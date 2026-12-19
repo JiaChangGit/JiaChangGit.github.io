@@ -107,49 +107,32 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/asynchronous-events/en/#q-089">Q89 · Q154 · Q211 · Does every operation send an event when it finishes?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/asynchronous-events/en/#q-091">Q91 · How are waiting AERs withdrawn?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/asynchronous-events/en/#q-092">Q92 · Q300 · An event arrived but the log shows nothing to match. Why?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-093">Q93 · How do opcode, field, CID and sequence errors differ?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-094">Q94 · How are namespace, log, queue, size and vector errors located?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-095">Q95 · Why must firmware, format and capacity errors be tied to their commands?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-096">Q96 · How do transfer, internal and namespace-readiness errors differ?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-097">Q97 · How do power loss, abort, SQ deletion and fused failures appear?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-098">Q98 · How do status, More, DNR and CRD guide recovery?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-099">Q99 · Which errors require Error Information?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-100">Q100 · How is an error entry correlated with its command and parameter?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-101">Q101 · Must an error entry match every CQE status bit?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-102">Q102 · How do concurrent errors, log capacity and Error Count interact?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-103">Q103 · Is a non-success CQE without a new error entry always nonconforming?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-104">Q104 · Can other commands continue after an ordinary command error?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-105">Q105 · When may serious failures set CFS, and how should the host interpret it?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-106">Q106 · How are CQEs, Error Information and persistent events correlated?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/recovery/en/#q-107">Q107 · How does Abort identify its target with SQID and CID?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/recovery/en/#q-108">Q108 · What happens when Abort targets a completed or missing command?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/recovery/en/#q-109">Q109 · How does ACL apply to repeated and concurrent Abort commands?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/recovery/en/#q-110">Q110 · Does successful Abort prove that the target never executed?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/recovery/en/#q-111">Q111 · Can a target complete normally if Abort did not immediately cancel it?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/recovery/en/#q-112">Q112 · How does the host handle racing Abort and target completions?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/recovery/en/#q-113">Q113 · Must every timeout follow Abort, queue reset, then controller reset?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/recovery/en/#q-114">Q114 · How should the host recover when Abort itself times out?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/recovery/en/#q-115">Q115 · How are old commands, completions and queues handled after reset?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/recovery/en/#q-116">Q116 · How do command, ready and long-operation timeouts differ?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/recovery/en/#q-117">Q117 · How is a timeout located along submission, execution and completion?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-118">Q118 · How is support for Format, Sanitize and Sanitize Namespace discovered?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-119">Q119 · How do Format, secure erase and the two sanitize targets differ?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-120">Q120 · How are Format data format, metadata, PI and SES selected?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-121">Q121 · How are invalid Format parameters and states reported?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-122">Q122 · Which Admin operations can continue during Format?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-123">Q123 · How is interrupted Format assessed after reset or power loss?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-124">Q124 · Which namespace data must be refreshed after Format?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-125">Q125 · How are Format failures checked using CQE, Error Log and PEL?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-126">Q126 · How does SANICAP advertise sanitize methods?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-127">Q127 · How do NDAS, overwrite pattern, passes and inversion work?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-128">Q128 · How are progress, status, state and erased-data flags interpreted together?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-129">Q129 · Which commands are permitted during subsystem sanitization?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-130">Q130 · Does sanitization continue across reset or power loss?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-131">Q131 · How do success, failure and failure mode differ in the log?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-132">Q132 · What does Exit Failure Mode accomplish?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-133">Q133 · When are sanitize AERs and persistent events generated?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-134">Q134 · How is namespace sanitization targeted and isolated?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-135">Q135 · How are invalid or unsupported namespace sanitize requests handled?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-094">Q94 · Q95 · When status names look alike, how do you know what to correct?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-096">Q96 · Where is the problem with Data Transfer Error, Internal Error and Namespace Not Ready?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-097">Q97 · When a command is aborted, how does the status tell who caused it?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-099">Q99 · Q103 · Q301 · Does every failed command add an entry to the Error Information log?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-100">Q100 · Q101 · Q102 · How is an error entry traced back to the command and the field?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-104">Q104 · Does one failed command affect the others?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-106">Q106 · Q302 · Q320 · When different records disagree, how do you judge whether the firmware is wrong?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/recovery/en/#q-107">Q107 · Q109 · How does Abort name its target, and how many may be sent at once?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/recovery/en/#q-110">Q110 · Q108 · Q111 · Once Abort completes successfully, has the target really stopped?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/recovery/en/#q-112">Q112 · Q312 · How many CQEs follow an Abort, and in what order?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/recovery/en/#q-113">Q113 · Q114 · After a timeout, what can be done to recover, and is there a fixed order?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/recovery/en/#q-115">Q115 · After a reset, what becomes of unfinished commands, and may they be sent again?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/recovery/en/#q-116">Q116 · How long is too long? Does the specification say?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/recovery/en/#q-117">Q117 · A command does not finish. How do you see where it is stuck?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-118">Q118 · Q126 · How do you find out which erase methods a device supports?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-119">Q119 · How do Format, Secure Erase and Sanitize differ?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-120">Q120 · Q124 · What does Format change, and what must be read again afterwards?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-121">Q121 · Why is a Format command usually rejected?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-122">Q122 · Q129 · Which commands may be sent while a Format or sanitize is running?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-123">Q123 · Q125 · Power was lost or a reset came during Format. How do you tell whether it finished?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-127">Q127 · What is read after a sanitize, and what is NDAS for?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-128">Q128 · Q306 · The Sanitize command succeeded, so why is it still in progress, and how is progress read?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-130">Q130 · Does a sanitize stop when a reset or power loss comes halfway?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-131">Q131 · Q132 · How do you recover from a failed sanitize?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-133">Q133 · How does the host learn that a sanitize has ended?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-134">Q134 · Q135 · How is a single namespace sanitized, and does it affect the others?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/en/#q-136">Q136 · Where are firmware slot count, protection and usage reported?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/en/#q-137">Q137 · How do OFST and NUMD describe firmware download pieces?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/en/#q-138">Q138 · How are overlap, gaps, order and invalid images handled?</a></li>

@@ -63,7 +63,7 @@
 .qv .qv-list li {border-bottom:1px solid var(--st-line);}
 .qv .qv-list a {display:flex;gap:.9rem;padding:.55rem 0;text-decoration:none;color:var(--st-ink);line-height:1.6;}
 .qv .qv-list a:hover {color:var(--st-accent);}
-.qv .qv-list .qv-number {flex:0 0 2.6rem;}
+.qv .qv-list .qv-number {flex:0 0 3.2rem;white-space:nowrap;}
 .qv .qv-number {color:var(--st-accent);font-weight:700;font-size:.9em;font-variant-numeric:tabular-nums;}
 .qv .qv-question {margin:0;padding:2.6rem 0 1rem;border-bottom:1px solid var(--st-line);scroll-margin-top:1rem;}
 .qv .qv-question:target,.qv .qv-anchor:target {outline:none;}

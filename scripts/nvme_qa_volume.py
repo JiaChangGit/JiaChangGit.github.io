@@ -350,7 +350,7 @@ def verify(pages_of: dict[str, list[str]]) -> dict:
         section = re.escape(item['section'])
         # Level-4 headings lose their numbers in the extracted text; their parent section is checked instead.
         parent = re.escape('.'.join(item['section'].split('.')[:3]))
-        heading = [n for n, page in enumerate(pages, 1) if n > 25 and re.search(rf'^\s*(?:{section}|{parent})\s+[A-Za-z]', page, re.M)]
+        heading = [n for n, page in enumerate(pages, 1) if n > 25 and re.search(rf'^\s*(?:{section}|{parent})\.?\s+[A-Za-z]', page, re.M)]
         if item['doc'] == 'B' and (not heading or min(heading) > item['pdf'][1]):
             raise ValueError(f'{label}: section heading not found up to PDF page {item["pdf"][1]}')
         found[label] = _digest('\f'.join(pages[n - 1] for n in numbers))

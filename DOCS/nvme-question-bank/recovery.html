@@ -131,7 +131,7 @@ html[data-theme="light"] .nvme-quickref { --qr-paper:#f0f4f7; --qr-surface:#fff;
 .qv .qv-list li {border-bottom:1px solid var(--st-line);}
 .qv .qv-list a {display:flex;gap:.9rem;padding:.55rem 0;text-decoration:none;color:var(--st-ink);line-height:1.6;}
 .qv .qv-list a:hover {color:var(--st-accent);}
-.qv .qv-list .qv-number {flex:0 0 2.6rem;}
+.qv .qv-list .qv-number {flex:0 0 3.2rem;white-space:nowrap;}
 .qv .qv-number {color:var(--st-accent);font-weight:700;font-size:.9em;font-variant-numeric:tabular-nums;}
 .qv .qv-question {margin:0;padding:2.6rem 0 1rem;border-bottom:1px solid var(--st-line);scroll-margin-top:1rem;}
 .qv .qv-question:target,.qv .qv-anchor:target {outline:none;}
@@ -251,346 +251,111 @@ html[data-theme="dark"] .spec-teaching[data-spec-series="nvme"] { --st-accent:#7
  .spec-teaching .st-step { break-inside:avoid; }
 }
 </style></head><body class="qr-standalone">
-<div class="nvme-quickref nvme-qa spec-teaching" data-spec-series="nvme">
-<nav class="qr-top" aria-label="題庫與版本"><a href="#content">跳到內容</a><a href="index.html">題庫總索引</a><a href="/nvme/question-bank/recovery/zh-tw/">Pages 中文</a><a href="/nvme/question-bank/recovery/en/">English</a></nav>
-<button class="qa-theme" type="button" data-theme-toggle>切換明／暗色</button>
-<main id="content"><p class="qr-eyebrow">NVMe · Q1–328</p>
+<div class="nvme-quickref nvme-qa spec-teaching qv" data-spec-series="nvme">
+<nav class="qv-top" aria-label="題庫與版本"><a href="index.html">題庫總索引</a><a href="/nvme/question-bank/recovery/zh-tw/">重點版</a><a href="/nvme/question-bank/recovery/en/">Key points (English)</a><button type="button" data-theme-toggle>切換明暗</button></nav>
+<main id="content">
 <div class="st-specs" aria-label="Specification editions"><span>NVM Express Base 2.4</span><span>NVM Command Set 1.3</span><span>NVMe over PCIe Transport 1.4</span></div>
-<header><p class="qa-range">Q107–Q117</p><h1>Abort、Timeout 與錯誤恢復</h1><aside class="st-context"><p>Abort 是要求中止指定命令的 Admin 命令；其本身與目標命令各有完成結果。CQE（Completion Queue Entry）提供命令完成資訊，CSTS（Controller Status）提供控制器狀態。以下先定位等待發生在哪個層次，再選擇適用的復原範圍。</p></aside><p class="qr-intro">Timeout 是 Host 的觀察，未必能說明命令停在哪裡。本冊沿提交、取得、執行、完成與處理的路徑找證據，再決定 Abort 或較大範圍 reset。</p><p>每個問題都接著完整解說，依內容帶讀欄位、比較機制或追蹤流程。先看本冊總覽，再沿問題閱讀；必要條件與正常路徑直接顯示。所有數字案例均為教學假設；Status 以 SCT/SC 表示，代碼後的 h 代表十六進位。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>SCT</dt><dd>Status Code Type，完成狀態代碼類型</dd></div></dl></header>
-<section id="overview" class="qa-overview"><h2>先確認命令走到哪一步</h2><p class="qa-takeaway">未看到完成，不代表命令沒有執行，也不代表媒體沒有變動。</p>
-<div class="qr-table" tabindex="0" role="region" aria-label="可橫向捲動的比較表"><table><thead><tr><th scope="col">可觀察階段</th><th scope="col">主要證據</th><th scope="col">下一個疑點</th></tr></thead><tbody><tr><td>已提交</td><td>SQE、Tail Doorbell</td><td>Controller 是否取得</td></tr><tr><td>已取得</td><td>適用的 SQHD 與追蹤資料</td><td>是否正在長操作</td></tr><tr><td>已完成</td><td>CQE 與 Phase</td><td>Host 是否漏處理</td></tr><tr><td>恢復中</td><td>Abort CQE／reset 狀態</td><td>原操作結果是否仍不確定</td></tr></tbody></table><dl class="st-terms" aria-label="本段名詞"><div><dt>SQE</dt><dd>Submission Queue Entry，佇列中的命令項目</dd></div><div><dt>CQE</dt><dd>Completion Queue Entry，佇列中的完成項目</dd></div></dl></div>
-<p><strong>舉例看懂：</strong>Abort 指向 SQ5/CID9，Abort 本身是另一筆 Admin command。兩者各回一筆 CQE 可以正常；只有同一目標命令真的完成兩次，才是重複完成問題。</p>
-<p class="qa-citations">來源：<a href="#ref-abort">Base 2.4 §5.2.1</a> · <a href="#ref-commrecovery">Base 2.4 §9.1–9.6.2.1 (PCIe-applicable rules; stop before 9.6.2.2)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cqe">Base 2.4 §4.2.1, 4.2.3–4.2.4</a></p>
-</section>
-<section class="qa-lesson"><h2>先把觀念接起來</h2>
-<article><h3>教學 1 · 先分清三種時間</h3><p>Ready Timeout 用於 controller 狀態切換，Host 的 Command Timeout 用於軟體等待，而長時間管理操作另有其進度與限制。把這三者套同一秒數，可能將正常 Sanitize 或 AER 判成故障。每次量測都要寫下起點、等待的條件及規範是否真的給了上限。</p>
+<header><p class="qv-edition">NVMe 自問自答題庫 · 詳細版</p><h1>恢復：命令沒有回應時怎麼辦</h1><p class="qv-intro">命令遲遲沒有完成，有可能只是比較慢，也可能是哪裡壞了。這一冊先教怎麼看出卡在哪一段、該等多久，再講 Abort 命令能做到什麼、不能保證什麼，最後是恢復的方法有哪些，以及重設之後哪些命令可以重送。</p><p class="qv-note">undefined 表示規格沒有規定結果。頁碼是文件上印的頁碼，Base 2.4 的 PDF 頁碼要再加 26。</p></header>
+<nav class="qv-list" id="question-index" aria-label="本冊題目"><ol>
+<li><a href="#q-117"><span class="qv-number">Q117</span>命令一直沒有完成，怎麼看出卡在哪一段？</a></li>
+<li><a href="#q-116"><span class="qv-number">Q116</span>該等多久才算逾時？規格有沒有規定？</a></li>
+<li><a href="#q-107"><span class="qv-number">Q107</span>Abort 怎麼指定要中止的命令？一次可以送幾筆？</a></li>
+<li><a href="#q-110"><span class="qv-number">Q110</span>Abort 成功完成，目標命令就一定停了嗎？</a></li>
+<li><a href="#q-112"><span class="qv-number">Q112</span>送出 Abort 之後，會收到幾筆 CQE？順序是什麼？</a></li>
+<li><a href="#q-113"><span class="qv-number">Q113</span>命令逾時之後，有哪些恢復方法？要照順序做嗎？</a></li>
+<li><a href="#q-115"><span class="qv-number">Q115</span>重設之後，還沒完成的命令怎麼辦？可以直接重送嗎？</a></li>
+</ol></nav>
+<article class="qv-question" id="q-117" data-question="117" data-merged=""><h2><span class="qv-number">Q117</span>命令一直沒有完成，怎麼看出卡在哪一段？</h2>
+<section><h3>答案</h3><p class="qv-answer">沿著命令走的路，一段一段找證據：Doorbell 寫了沒有、SQHD 有沒有越過它、CQ 裡有沒有它的新 CQE、Host 有沒有去處理。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">PCIe Transport 1.4 Figure 8（12–13 頁）</th><td data-label="看哪裡">圖和前面的八個步驟</td><td data-label="讀出什麼">一筆命令從送出到處理完，要經過哪些地方</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §3.3.1.2（89–90 頁）</th><td data-label="看哪裡">submitted、consumed、posted 的說明</td><td data-label="讀出什麼">怎樣才算送出、取走、寫回結果</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/command.html#figure-b98">Figure 98</a>（144 頁）</th><td data-label="看哪裡">SQHD 欄位</td><td data-label="讀出什麼">這個數字代表什麼，為什麼可能已經過時</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §3.3.1.2.1（90 頁）</th><td data-label="看哪裡">整節</td><td data-label="讀出什麼">CQ 滿了，controller 就不能寫結果</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/init.html#figure-b42">Figure 42</a>（64–65 頁）</th><td data-label="看哪裡">PP、CFS、RDY</td><td data-label="讀出什麼">controller 暫停、嚴重錯誤或還沒準備好</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>一筆命令會依序經過五個地方。每經過一處，會留下不同的痕跡：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 250" role="img" aria-labelledby="q-117-d-f1-t"><title id="q-117-d-f1-t">五個階段由左到右：Host 放好命令並寫 Doorbell，controller 取走命令，執行，寫回 CQE，Host 處理。每個階段下方是能看到的證據，執行階段看不到。</title><defs><marker id="q-117-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="q-117-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="q-117-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><rect x="10" y="40" width="130" height="64" rx="4" class="qv-box "/><text x="75" y="77" text-anchor="middle" class="qv-text"><tspan x="75" dy="0">Host 送出</tspan></text><path d="M140 72 L162 72" class="qv-line qv-l-accent" marker-end="url(#q-117-d-f1-accent)"/><rect x="166" y="40" width="130" height="64" rx="4" class="qv-box "/><text x="231" y="67" text-anchor="middle" class="qv-text"><tspan x="231" dy="0">controller</tspan><tspan x="231" dy="20">取走</tspan></text><path d="M296 72 L318 72" class="qv-line qv-l-accent" marker-end="url(#q-117-d-f1-accent)"/><rect x="322" y="40" width="130" height="64" rx="4" class="qv-box qv-dash"/><text x="387" y="77" text-anchor="middle" class="qv-text"><tspan x="387" dy="0">執行</tspan></text><path d="M452 72 L474 72" class="qv-line qv-l-accent" marker-end="url(#q-117-d-f1-accent)"/><rect x="478" y="40" width="130" height="64" rx="4" class="qv-box "/><text x="543" y="77" text-anchor="middle" class="qv-text"><tspan x="543" dy="0">寫回 CQE</tspan></text><path d="M608 72 L630 72" class="qv-line qv-l-accent" marker-end="url(#q-117-d-f1-accent)"/><rect x="634" y="40" width="116" height="64" rx="4" class="qv-box qv-soft"/><text x="692" y="77" text-anchor="middle" class="qv-text"><tspan x="692" dy="0">Host 處理</tspan></text><text x="75" y="136" text-anchor="middle" class="qv-text qv-accent"><tspan x="75" dy="0">SQ Tail Doorbell</tspan></text><text x="75" y="158" text-anchor="middle" class="qv-text qv-muted"><tspan x="75" dy="0">寫過才算送出</tspan></text><text x="231" y="136" text-anchor="middle" class="qv-text qv-accent"><tspan x="231" dy="0">SQHD</tspan></text><text x="231" y="158" text-anchor="middle" class="qv-text qv-muted"><tspan x="231" dy="0">越過它就是取走了</tspan></text><text x="387" y="136" text-anchor="middle" class="qv-text qv-accent"><tspan x="387" dy="0">看不到</tspan></text><text x="387" y="158" text-anchor="middle" class="qv-text qv-muted"><tspan x="387" dy="0">只能間接推測</tspan></text><text x="543" y="136" text-anchor="middle" class="qv-text qv-accent"><tspan x="543" dy="0">Phase Tag</tspan></text><text x="543" y="158" text-anchor="middle" class="qv-text qv-muted"><tspan x="543" dy="0">反轉就是新的 CQE</tspan></text><text x="692" y="136" text-anchor="middle" class="qv-text qv-accent"><tspan x="692" dy="0">CQ Head</tspan></text><text x="692" y="158" text-anchor="middle" class="qv-text qv-muted"><tspan x="692" dy="0">往前才算處理完</tspan></text><text x="380" y="214" text-anchor="middle" class="qv-text qv-strong"><tspan x="380" dy="0">從右往左查最快：先看 CQ 裡是不是已經有結果</tspan></text></svg></div><figcaption>依 PCIe Transport 1.4 Figure 8 的步驟簡化。</figcaption></figure>
+<p>建議從右邊開始查。如果 CQE 早就寫好了，問題就在 Host 這邊，例如漏看或中斷沒有送到，不必懷疑命令的執行。</p>
+<div class="qr-table qv-table qv-rows" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col">看到什麼</th><th scope="col">卡在哪裡</th><th scope="col">可能的原因</th></tr></thead><tbody><tr><th scope="row" data-label="看到什麼">CQ 裡已經有它的新 CQE</th><td data-label="卡在哪裡">Host 還沒處理</td><td data-label="可能的原因">沒有收到中斷，或 Host 沒有去看</td></tr><tr><th scope="row" data-label="看到什麼">命令已經取走，CQ 是滿的</th><td data-label="卡在哪裡">結果寫不進去</td><td data-label="可能的原因">Host 太久沒有更新 CQ Head</td></tr><tr><th scope="row" data-label="看到什麼">命令已經取走，CQ 有空位，沒有 CQE</th><td data-label="卡在哪裡">還在執行</td><td data-label="可能的原因">比較慢、內部錯誤，或正在暫停處理</td></tr><tr><th scope="row" data-label="看到什麼">SQHD 沒有越過它</th><td data-label="卡在哪裡">controller 還沒取走</td><td data-label="可能的原因">排隊中、暫停，或 controller 沒有準備好</td></tr><tr><th scope="row" data-label="看到什麼">Doorbell 沒有更新</th><td data-label="卡在哪裡">根本沒有送出</td><td data-label="可能的原因">Host 放好命令卻沒有通知</td></tr></tbody></table></div>
+<p><strong>SQHD 有一個限制</strong>：它是寫在 CQE 裡帶回來的。如果這個 SQ 很久沒有任何命令完成，Host 手上的 SQHD 就是舊的。這時看到「還沒取走」，只能說不知道，不能說 controller 沒有動作。</p>
+<p><strong>controller 的狀態也要一起看。</strong> CSTS.PP 是 1，表示它為了某件事（例如啟用韌體）暫時停止處理，這是正常的等待。CFS 是 1，表示已經嚴重錯誤（<a href="initialization.html#q-006">Q6</a>）。RDY 是 0，命令本來就不會處理。</p>
+<p>最後和其他命令比較也很有用。同一個 SQ 的其他命令都正常，問題多半在這一筆；整個 SQ 都沒動，看 queue；連 Admin 命令都不回，就是 controller 的問題。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">SQHD 已經越過它，所以命令做完了</th><td data-label="其實">只表示被取走，完成要看它自己的 CQE</td></tr><tr><th scope="row" data-label="容易以為">寫了 Doorbell，controller 就已經拿到命令</th><td data-label="其實">只表示通知了，什麼時候取走由 controller 決定</td></tr><tr><th scope="row" data-label="容易以為">沒有中斷就是沒有 CQE</th><td data-label="其實">中斷只是提醒，還可能被合併或延後，要看 Phase Tag</td></tr><tr><th scope="row" data-label="容易以為">比較晚送的先完成了，所以前面那筆遺失了</th><td data-label="其實">完成的順序本來就不固定</td></tr></tbody></table></div></section>
 </article>
-<article><h3>教學 2 · Abort 不是撤銷交易</h3><p>命令在被中止前可能已產生部分效果。即使 Abort 有立即效果，也不能保證把已寫資料回復成舊內容。Host 應先保留目標命令與結果的不確定性，再決定是否能安全重試；對有副作用的管理操作，重新查目前狀態尤其重要。</p>
+<article class="qv-question" id="q-116" data-question="116" data-merged=""><h2><span class="qv-number">Q116</span>該等多久才算逾時？規格有沒有規定？</h2>
+<section><h3>答案</h3><p class="qv-answer">規格沒有替一般命令訂統一的期限，要等多久由 Host 決定。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/init.html#figure-b36">Figure 36</a>（57 頁）</th><td data-label="看哪裡">CAP.TO</td><td data-label="讀出什麼">只說 RDY 改變最多要等多久</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §3.5.4（111–112 頁）</th><td data-label="看哪裡">整節</td><td data-label="讀出什麼">啟用時，三個時間欄位怎麼分工</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/identify.html#figure-b338">Figure 338</a>（342 頁）</th><td data-label="看哪裡">RTD3E</td><td data-label="讀出什麼">關機通常要多久</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/identify.html#figure-b338">Figure 338</a>（357–358 頁）</th><td data-label="看哪裡">MTFA、EDSTT</td><td data-label="讀出什麼">啟用韌體最長要停多久、完整自我檢測大約多久</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/maintenance.html#figure-b312">Figure 312</a>（317 頁）</th><td data-label="看哪裡">三個 Estimated Time 欄位</td><td data-label="讀出什麼">清除大約要多久</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §5.2.2（183 頁）</th><td data-label="看哪裡">說明用途的第二段</td><td data-label="讀出什麼">為什麼 AER 不要設逾時</td></tr><tr><th scope="row" data-label="圖表或章節">NVM Command Set 1.3 Figure 97（66 頁）</th><td data-label="看哪裡">TLER 欄位</td><td data-label="讀出什麼">讀寫出錯時，重試可以花多少時間</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>規格不訂統一的期限，是因為命令之間差太多。讀一小塊資料可能不到一毫秒，Format 可能要很久，非同步事件的命令則本來就要一直等。所以先問「我在等什麼」，再找對應的欄位：</p>
+<div class="qr-table qv-table qv-rows" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col">在等什麼</th><th scope="col">看哪個欄位</th><th scope="col">這個時間的性質</th></tr></thead><tbody><tr><th scope="row" data-label="在等什麼">controller 啟用或停用完成</th><td data-label="看哪個欄位">CAP.TO、CRTO</td><td data-label="這個時間的性質">最壞情況，超過就不正常</td></tr><tr><th scope="row" data-label="在等什麼">不重設就啟用韌體時的暫停</th><td data-label="看哪個欄位">MTFA</td><td data-label="這個時間的性質">最長時間，0 表示沒有說明</td></tr><tr><th scope="row" data-label="在等什麼">關機完成</th><td data-label="看哪個欄位">RTD3E</td><td data-label="這個時間的性質">通常的時間</td></tr><tr><th scope="row" data-label="在等什麼">完整的自我檢測</th><td data-label="看哪個欄位">EDSTT</td><td data-label="這個時間的性質">大約的時間，以 power state 0 為準</td></tr><tr><th scope="row" data-label="在等什麼">清除完成</th><td data-label="看哪個欄位">Sanitize Status log 的預估欄位</td><td data-label="這個時間的性質">預估</td></tr><tr><th scope="row" data-label="在等什麼">讀寫出錯時的重試</th><td data-label="看哪個欄位">TLER</td><td data-label="這個時間的性質">Host 自己設定的上限</td></tr><tr><th scope="row" data-label="在等什麼">一般讀寫命令</th><td data-label="看哪個欄位">沒有</td><td data-label="這個時間的性質">Host 自己決定</td></tr><tr><th scope="row" data-label="在等什麼">非同步事件</th><td data-label="看哪個欄位">沒有</td><td data-label="這個時間的性質">不應該設逾時</td></tr></tbody></table></div>
+<p>「最壞情況」和「預估」的用法不同。超過最壞情況還沒好，可以當成異常來處理。超過預估時間，只能提醒 Host 去看看進度還有沒有在動，不能直接判定失敗。</p>
+<p>另一個常見的誤會，是把「命令完成」和「工作完成」當成同一件事：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 190" role="img" aria-labelledby="q-116-d-f1-t"><title id="q-116-d-f1-t">上排：一般命令，命令完成就是工作完成。下排：清除這類背景工作，命令很快完成，工作在背景繼續，之後才真正做完。</title><defs><marker id="q-116-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="q-116-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="q-116-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><text x="10" y="46" text-anchor="start" class="qv-text qv-strong"><tspan x="10" dy="0">一般命令</tspan></text><path d="M120 40 L420 40" class="qv-line qv-l-accent"/><text x="270" y="30" text-anchor="middle" class="qv-text"><tspan x="270" dy="0">執行</tspan></text><text x="430" y="46" text-anchor="start" class="qv-text"><tspan x="430" dy="0">命令完成，工作也完成</tspan></text><text x="10" y="126" text-anchor="start" class="qv-text qv-strong"><tspan x="10" dy="0">背景工作</tspan></text><path d="M120 120 L200 120" class="qv-line qv-l-accent"/><text x="160" y="110" text-anchor="middle" class="qv-text"><tspan x="160" dy="0">檢查</tspan></text><path d="M200 120 L560 120" class="qv-line qv-l-ink qv-dashed"/><text x="380" y="110" text-anchor="middle" class="qv-text"><tspan x="380" dy="0">命令已經完成，背景還在做</tspan></text><text x="570" y="126" text-anchor="start" class="qv-text"><tspan x="570" dy="0">工作完成</tspan></text><text x="200" y="162" text-anchor="middle" class="qv-text qv-muted"><tspan x="200" dy="0">這裡收到 CQE</tspan></text><path d="M200 144 L200 124" class="qv-line qv-l-muted" marker-end="url(#q-116-d-f1-muted)"/><text x="560" y="162" text-anchor="middle" class="qv-text qv-muted"><tspan x="560" dy="0">要看 Log 或通知</tspan></text><path d="M560 144 L560 124" class="qv-line qv-l-muted" marker-end="url(#q-116-d-f1-muted)"/></svg></div><figcaption>以 Sanitize 為例的示意圖，長度不代表實際時間。</figcaption></figure>
+<p>清除和自我檢測都屬於下面這一種。命令的期限只用來等 CQE，背景工作要用各自的 Log 查進度（<a href="format-sanitize.html#q-128">Q128</a>）。</p>
+<p><strong>TLER 和逾時不同。</strong> 它限制的是 controller 發現讀寫出錯後，可以花多少時間重試，而且只用在有要求「限制重試」的命令。它不包括排隊和正常執行的時間，所以不能當成整筆命令的期限。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">CAP.TO 就是命令的逾時時間</th><td data-label="其實">它只管 RDY 改變</td></tr><tr><th scope="row" data-label="容易以為">超過預估時間還沒做完，就是不合規格</th><td data-label="其實">預估不是上限，先看進度有沒有在動</td></tr><tr><th scope="row" data-label="容易以為">所有 Admin 命令可以用同一個期限</th><td data-label="其實">Format 可能很久，AER 根本不設期限</td></tr><tr><th scope="row" data-label="容易以為">Host 逾時之後，controller 會回一個逾時的 Status</th><td data-label="其實">逾時是 Host 自己的計時，controller 並不知道</td></tr></tbody></table></div></section>
 </article>
-<article><h3>教學 3 · 恢復範圍要跟問題相稱</h3><p>一筆命令卡住不一定需要整個 subsystem reset，但通道已無法使用時，繼續送 Abort 也可能沒有幫助。先判斷 CQ 是否滿、命令是否已完成但 Host 漏看，以及 Admin 通道是否可用。選擇較大範圍 reset 後，必須一起重建該範圍內的 queues 與命令追蹤，不能只重送原命令。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>CQ</dt><dd>Completion Queue，完成佇列</dd></div></dl>
+<article class="qv-question" id="q-107" data-question="107" data-merged="109"><span class="qv-anchor" id="q-109"></span><h2><span class="qv-number">Q107 · Q109</span>Abort 怎麼指定要中止的命令？一次可以送幾筆？</h2>
+<section><h3>答案</h3><p class="qv-answer">用目標命令的 SQID 加 CID 指定。同時等待的 Abort 數量有上限，寫在 Identify 的 ACL 欄位，超過的可能得到 Abort Command Limit Exceeded。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 §5.2.1（181 頁）</th><td data-label="看哪裡">整頁</td><td data-label="讀出什麼">Abort 的用途、數量限制，以及大量中止的建議</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 147（182 頁）</th><td data-label="看哪裡">CID、SQID</td><td data-label="讀出什麼">怎麼指定目標</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 149（182 頁）</th><td data-label="看哪裡">唯一的代碼</td><td data-label="讀出什麼">同時送太多時的 Status</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/identify.html#figure-b338">Figure 338</a>（353 頁）</th><td data-label="看哪裡">ACL 欄位</td><td data-label="讀出什麼">同時可以有幾筆，建議至少支援幾筆</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 647（566 頁）</th><td data-label="看哪裡">兩種 Action</td><td data-label="讀出什麼">Cancel 可以中止一筆或一整個 queue</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>Abort 是 Admin 命令，從 Admin Queue 送出，去中止另一個 queue 裡的命令。所以這裡有兩組編號，最容易弄混：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 220" role="img" aria-labelledby="q-107-d-f1-t"><title id="q-107-d-f1-t">Admin SQ 裡的 Abort 有自己的 CID；它的內容寫著目標的 SQID 和 CID，指向 I/O SQ 3 裡的一筆命令。</title><defs><marker id="q-107-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="q-107-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="q-107-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><text x="150" y="30" text-anchor="middle" class="qv-text qv-strong"><tspan x="150" dy="0">Admin SQ</tspan></text><rect x="20" y="46" width="260" height="120" rx="4" class="qv-box qv-soft"/><text x="150" y="74" text-anchor="middle" class="qv-text qv-strong"><tspan x="150" dy="0">Abort 命令</tspan></text><text x="150" y="102" text-anchor="middle" class="qv-text"><tspan x="150" dy="0">自己的 CID：12</tspan></text><text x="150" y="136" text-anchor="middle" class="qv-text qv-accent"><tspan x="150" dy="0">目標：SQID 3、CID 87</tspan></text><path d="M280 132 L486 110" class="qv-line qv-l-accent" marker-end="url(#q-107-d-f1-accent)"/><text x="610" y="30" text-anchor="middle" class="qv-text qv-strong"><tspan x="610" dy="0">I/O SQ 3</tspan></text><rect x="490" y="46" width="240" height="32" rx="4" class="qv-box "/><text x="610" y="67" text-anchor="middle" class="qv-text"><tspan x="610" dy="0">CID 86</tspan></text><rect x="490" y="86" width="240" height="32" rx="4" class="qv-box qv-accent"/><text x="610" y="107" text-anchor="middle" class="qv-text"><tspan x="610" dy="0">CID 87</tspan></text><rect x="490" y="126" width="240" height="32" rx="4" class="qv-box "/><text x="610" y="147" text-anchor="middle" class="qv-text"><tspan x="610" dy="0">CID 88</tspan></text><text x="380" y="200" text-anchor="middle" class="qv-text qv-muted"><tspan x="380" dy="0">Abort 的 CQE 用 CID 12，目標的 CQE 用 CID 87</tspan></text></svg></div><figcaption>編號是自行假設的例子。欄位依 Base 2.4 Figure 147。</figcaption></figure>
+<p>CID 只在同一個 SQ 裡不重複，所以一定要連 SQID 一起給。目標也可以是 Admin Queue 的命令，例如收回一筆非同步事件的請求（<a href="asynchronous-events.html#q-091">Q91</a>）。</p>
+<p><strong>數量限制</strong>算的是「同時還沒完成的 Abort」，不是累計送過幾筆。有一筆完成了，就可以再送下一筆。這個限制和 queue 的深度無關，Admin Queue 還有空位，也不代表可以一直送 Abort。超過時，規格說 controller「可以」回 Abort Command Limit Exceeded，並沒有要求一定要回。</p>
+<p>要中止的命令很多時，有兩個更合適的方法：</p>
+<div class="qr-table qv-table qv-rows" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col">方法</th><th scope="col">從哪裡送</th><th scope="col">一次能中止多少</th></tr></thead><tbody><tr><th scope="row" data-label="方法">Abort</th><td data-label="從哪裡送">Admin Queue</td><td data-label="一次能中止多少">一筆</td></tr><tr><th scope="row" data-label="方法">Cancel</th><td data-label="從哪裡送">目標所在的 I/O SQ</td><td data-label="一次能中止多少">一筆，或這個 SQ 裡的全部（可以只限某個 namespace）</td></tr><tr><th scope="row" data-label="方法">刪除 I/O SQ 再重建</th><td data-label="從哪裡送">Admin Queue</td><td data-label="一次能中止多少">這個 SQ 裡的全部</td></tr></tbody></table></div>
+<p>Cancel 是選配的命令。它一定會處理的，只有 controller 在它之前已經取走的命令；還沒取走的，規格沒有要求處理。它自己也在同一個 SQ 裡排隊，所以 SQ 卡住時，可能也輪不到它。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">只要給 CID 就能中止</th><td data-label="其實">不同 SQ 可能有相同的 CID，要加上 SQID</td></tr><tr><th scope="row" data-label="容易以為">送出 Abort，目標就會停</th><td data-label="其實">只是請求，目標可能已經完成，或來不及停</td></tr><tr><th scope="row" data-label="容易以為">ACL 是可以中止的命令總數</th><td data-label="其實">是同時可以等待的 Abort 數量</td></tr><tr><th scope="row" data-label="容易以為">Cancel 可以中止 Admin 命令</th><td data-label="其實">不行，Admin 命令要用 Abort</td></tr></tbody></table></div></section>
 </article>
-</section>
-<details class="qa-glossary st-glossary"><summary>需要時回顧本篇名詞</summary><dl><dt>Controller / namespace</dt><dd>controller 接收命令並管理存取；namespace 是命令可指定的一份邏輯儲存空間。NVM subsystem 則包含 controller 與非揮發儲存資源，同一 subsystem 可以有多個 controller。</dd><dt>SQ / CQ / SQE / CQE</dt><dd>Submission Queue（SQ）是提交佇列，Completion Queue（CQ）是完成佇列；SQE 與 CQE 分別是其中的一筆命令及完成項目。QID 識別 queue，CID 區分同一 SQ 中尚未完成的命令，NSID 則識別 namespace。</dd><dt>Register / Identify / Feature / Log</dt><dd>Register 提供可存取的控制或狀態資訊；Identify 查詢物件的能力與屬性；Feature 用來讀取或變更工作設定；Log Page 回報特定種類的狀態或紀錄。FID、LID、CNS、CSI 則分別用來選擇 Feature、Log Page、Identify 資料結構及命令集。</dd><dt>index / offset / zero-based</dt><dd>index 指出清單中的第幾筆，通常從 0 起算；offset 表示與起點相隔多遠，解讀時必須確認單位。若數量欄位採 zero-based 編碼，實際數量等於欄位值加 1；但不是所有欄位看到 0 都要加 1。Dword 是 4 bytes，1 byte 是 8 bits。</dd><dt>Scope / reset / retention</dt><dd>scope 表示操作影響哪些物件；retention 表示狀態是否保留。清除 CC.EN 所觸發的 Controller Reset，是 Controller Level Reset（CLR）的一種。同屬 CLR 的不同觸發方式，仍可能採用不同的 Register 保留規則。</dd></dl></details>
-<div class="qa-controls" hidden><label>搜尋本頁 <input type="search" id="qa-search" placeholder="題號、欄位或關鍵字"></label><button type="button" data-expand="true">展開全部解答</button><button type="button" data-expand="false">收合全部解答</button><output id="qa-count" aria-live="polite"></output></div>
-<section id="question-index"><h2>本冊題目</h2><ol class="qa-index">
-<li><a href="#q-107">Q107 · Abort 如何用 SQID 與 CID 指定目標？</a></li>
-<li><a href="#q-108">Q108 · Abort 已完成、不存在或指定錯誤 SQID／CID 的命令時會怎樣？</a></li>
-<li><a href="#q-109">Q109 · 重複 Abort 與並行 Abort 如何套用 ACL？</a></li>
-<li><a href="#q-110">Q110 · Abort 成功是否代表目標完全沒有執行？</a></li>
-<li><a href="#q-111">Q111 · Abort 未立即中止時，目標還能正常完成嗎？</a></li>
-<li><a href="#q-112">Q112 · Abort 與目標完成同時到達，Host 如何避免重複處理？</a></li>
-<li><a href="#q-113">Q113 · Timeout 後一定要依 Abort、Queue Reset、Controller Reset 的順序嗎？</a></li>
-<li><a href="#q-114">Q114 · Abort 本身也 Timeout，Host 應如何復原？</a></li>
-<li><a href="#q-115">Q115 · Reset 後如何處理舊命令、舊完成與舊 Queue？</a></li>
-<li><a href="#q-116">Q116 · 如何區分 Command Timeout、Ready Timeout 與長時間操作？</a></li>
-<li><a href="#q-117">Q117 · Timeout 時如何定位提交、取得、執行、完成或 Host 處理階段？</a></li>
-</ol></section>
-<article class="qa-question" id="q-107" data-question="107" data-answer-kind="process"><h2><a class="qa-qid" href="#q-107">Q107</a> Abort 如何用 SQID 與 CID 指定目標？</h2><dl class="st-terms" aria-label="本段名詞"><div><dt>SQID</dt><dd>Submission Queue Identifier，提交佇列識別碼</dd></div><div><dt>CID</dt><dd>Command Identifier，同一提交佇列內的命令識別碼</dd></div></dl>
-
-<details open class="qa-answer" id="q-107-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-107-a-01">Abort 請求中止一筆先前提交的命令，讓 Host 不必只為一筆逾時操作立即重設整個 controller。它是請求，不是保證目標尚未執行。</p><div class="qa-sections">
-<section class="qa-section" id="q-107-s-01" data-answer-section="1"><h3><span>1.</span> 操作前先準備什麼</h3>
-<span class="qa-anchor" id="q-107-a-02"></span><p>目標可以位於 Admin SQ 或 I/O SQ。Abort 自己也是 Admin 命令，有自己的 CID 與完成結果。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>SQ</dt><dd>Submission Queue，提交佇列</dd></div><div><dt>CID</dt><dd>Command Identifier，同一提交佇列內的命令識別碼</dd></div></dl>
-<span class="qa-anchor" id="q-107-a-03"></span><p>Identify.ACL 宣告可同時 outstanding 的 Abort 數量，零起算；一般命令的 queue 深度不能代替 ACL。</p>
-<span class="qa-anchor" id="q-107-a-04"></span><p>Abort CDW10 bits31:16 是目標 CID，15:0 是目標 SQID；Abort 自己的 CDW0.CID 則用來配對 Abort 的 CQE。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>SQID</dt><dd>Submission Queue Identifier，提交佇列識別碼</dd></div></dl>
-</section>
-<section class="qa-section" id="q-107-s-02" data-answer-section="2"><h3><span>2.</span> 先後順序與完成條件</h3>
-<span class="qa-anchor" id="q-107-a-05"></span><p>從 outstanding 清單找到目標 SQID／CID，保留目標的 buffer，再以新的 Admin CID 提交 Abort；分別追蹤兩筆完成。</p>
-<span class="qa-anchor" id="q-107-a-06"></span><p>Abort 成功 CQE 的 DW0.IANP=0 表示立即中止已執行；IANP=1 表示未執行立即中止，仍可能稍後中止。最後也要查看目標 CQE。</p>
-</section>
-<section class="qa-section" id="q-107-s-03" data-answer-section="3"><h3><span>3.</span> 未符合條件時如何處理</h3>
-<span class="qa-anchor" id="q-107-a-07"></span><p>超過 ACL 時，controller 可回 Abort Command Limit Exceeded（1/03h）。目標找不到則可由成功 Abort 的 IANP=1 表示，不應固定要求 Invalid Queue Identifier。</p>
-<span class="qa-anchor" id="q-107-a-16"></span><p>模擬 SQ3／CID7 與 SQ4／CID7 同時存在時，CDW10=(7&lt;&lt;16)|3 只指定前者。用這個例子驗證解析是否把兩個欄位顛倒。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-abort">Base 2.4 §5.2.1</a> · <a href="#ref-sqe">Base 2.4 §4.1.1</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-107-a-17"></span><span class="qa-anchor" id="q-107-a-08"></span><span class="qa-anchor" id="q-107-a-09"></span><span class="qa-anchor" id="q-107-a-10"></span><span class="qa-anchor" id="q-107-a-11"></span><span class="qa-anchor" id="q-107-a-12"></span><span class="qa-anchor" id="q-107-a-13"></span><span class="qa-anchor" id="q-107-a-14"></span><span class="qa-anchor" id="q-107-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-abort">Base 2.4 §5.2.1</a> · <a href="#ref-sqe">Base 2.4 §4.1.1</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-108" data-question="108" data-answer-kind="error"><h2><a class="qa-qid" href="#q-108">Q108</a> Abort 已完成、不存在或指定錯誤 SQID／CID 的命令時會怎樣？</h2>
-
-<details open class="qa-answer" id="q-108-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-108-a-01">目標在 Host 決定中止與 controller 處理 Abort 之間可能已完成，所以「沒找到」是必須處理的正常競爭情況。</p><div class="qa-sections">
-<section class="qa-section" id="q-108-s-01" data-answer-section="1"><h3><span>1.</span> 先區分是哪一種失敗</h3>
-<span class="qa-anchor" id="q-108-a-02"></span><p>判斷的是指定 SQID／CID 在那個時點的命令，不是 Host 曾經提交過同一編號就永遠存在。</p>
-<span class="qa-anchor" id="q-108-a-04"></span><p>讀 Abort 的 CQE Status 及 DW0.IANP，並檢查目標是否已留下有效 CQE。IANP=1 的原因可以是找不到目標，也可以是無法立即中止。</p>
-<span class="qa-anchor" id="q-108-a-07"></span><p>不要把所有不存在的 SQID／CID 都要求成某個固定錯誤 Status。若 Abort 本身欄位另有非法值，則依該非法條件處理。</p>
-</section>
-<section class="qa-section" id="q-108-s-02" data-answer-section="2"><h3><span>2.</span> 用哪些資料確認原因</h3>
-<span class="qa-anchor" id="q-108-a-03"></span><p>保留 queue 使用期間與 CID 配置紀錄，避免 Abort 延遲到 CID 已被下一筆命令重用。</p>
-<span class="qa-anchor" id="q-108-a-05"></span><p>先處理已收到的目標完成，再處理 Abort 結果；如果目標仍 outstanding 且 IANP=1，繼續追蹤目標，不能擅自釋放 buffer。</p>
-</section>
-<section class="qa-section" id="q-108-s-03" data-answer-section="3"><h3><span>3.</span> 結果與後續驗證</h3>
-<span class="qa-anchor" id="q-108-a-06"></span><p>有效的 Abort 命令即使沒中止目標，也可回成功且 IANP=1。這表示請求處理完成，不是目標操作成功或回復。</p>
-<span class="qa-anchor" id="q-108-a-16"></span><p>如果測試期待「目標已完成後 Abort 必須失敗」，應修正為核對 IANP 與既有目標結果。</p>
-<span class="qa-anchor" id="q-108-a-17"></span><p>先查目標是否其實早已完成，只是 Host 尚未消費 CQE。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-abort">Base 2.4 §5.2.1</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-108-a-08"></span><span class="qa-anchor" id="q-108-a-09"></span><span class="qa-anchor" id="q-108-a-10"></span><span class="qa-anchor" id="q-108-a-11"></span><span class="qa-anchor" id="q-108-a-12"></span><span class="qa-anchor" id="q-108-a-13"></span><span class="qa-anchor" id="q-108-a-14"></span><span class="qa-anchor" id="q-108-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-abort">Base 2.4 §5.2.1</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-109" data-question="109" data-answer-kind="error"><h2><a class="qa-qid" href="#q-109">Q109</a> 重複 Abort 與並行 Abort 如何套用 ACL？</h2>
-
-<details open class="qa-answer" id="q-109-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-109-a-01">ACL 限制同時處理的 Abort 請求數量，不是每秒可中止多少命令，也不是可被中止的 namespace 數。</p><div class="qa-sections">
-<section class="qa-section" id="q-109-s-01" data-answer-section="1"><h3><span>1.</span> 先區分是哪一種失敗</h3>
-<span class="qa-anchor" id="q-109-a-02"></span><p>每一筆尚未完成的 Abort 都占用其並行配額；多筆指向同一目標，也不能當成只送了一筆。</p>
-<span class="qa-anchor" id="q-109-a-04"></span><p>分開記錄 Abort 自己的 Admin CID、目標 SQID／CID 及結果。大量中止可考慮支援的 Cancel，或刪除並重建 I/O SQ。</p>
-<span class="qa-anchor" id="q-109-a-07"></span><p>controller 可將超額請求完成為 Abort Command Limit Exceeded（1/03h），規範不是要求每個超額時點都必定看到此碼。</p>
-</section>
-<section class="qa-section" id="q-109-s-02" data-answer-section="2"><h3><span>2.</span> 用哪些資料確認原因</h3>
-<span class="qa-anchor" id="q-109-a-03"></span><p>Identify.ACL=0 表示支援至少 1 筆並行 Abort；ACL=3 表示 4 筆。Host 應依完成回收這份配額。</p>
-<span class="qa-anchor" id="q-109-a-05"></span><p>提交前檢查配額，達上限就等待先前 Abort 完成。重複目標時仍逐筆處理 Abort CQE，但目標命令不能因此完成兩次。</p>
-</section>
-<section class="qa-section" id="q-109-s-03" data-answer-section="3"><h3><span>3.</span> 結果與後續驗證</h3>
-<span class="qa-anchor" id="q-109-a-06"></span><p>例如 ACL=1，兩筆 Abort outstanding 符合配額；其中一筆完成後才提交下一筆，就不會因 Host 超量造成干擾。</p>
-<span class="qa-anchor" id="q-109-a-16"></span><p>測量 outstanding 數時，以提交到完成的期間計算；不要拿累計 Abort 次數與 ACL 比較。</p>
-<span class="qa-anchor" id="q-109-a-17"></span><p>先確認測試是否漏掉 ACL 的零起算，或重複計入已完成的 Abort。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-abort">Base 2.4 §5.2.1</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-109-a-08"></span><span class="qa-anchor" id="q-109-a-09"></span><span class="qa-anchor" id="q-109-a-10"></span><span class="qa-anchor" id="q-109-a-11"></span><span class="qa-anchor" id="q-109-a-12"></span><span class="qa-anchor" id="q-109-a-13"></span><span class="qa-anchor" id="q-109-a-14"></span><span class="qa-anchor" id="q-109-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-abort">Base 2.4 §5.2.1</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-110" data-question="110" data-answer-kind="concept"><h2><a class="qa-qid" href="#q-110">Q110</a> Abort 成功是否代表目標完全沒有執行？</h2>
-
-<details open class="qa-answer" id="q-110-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-110-a-01">不代表。Abort 能停止後續處理，卻不是交易回復機制；目標可能在中止前已傳輸部分資料或改變狀態。</p><div class="qa-sections">
-<section class="qa-section" id="q-110-s-01" data-answer-section="1"><h3><span>1.</span> IANP 決定的是中止後的保證</h3>
-<span class="qa-anchor" id="q-110-a-03"></span><p>Base 2.4 的關鍵證據是成功 Abort 的 IANP，而不是單看 Status=Success。</p>
-<span class="qa-anchor" id="q-110-a-04"></span><p>IANP=0 時，除之後張貼目標 CQE 外，Abort CQE 張貼後不得再有目標命令造成的 Host memory 存取或媒體／管理狀態改變。</p>
-<span class="qa-anchor" id="q-110-a-06"></span><p>立即中止後，目標以 Command Abort Requested 完成。目標 CQE 可在 Abort CQE 之前，也可在滿足無後續效果條件下之後出現。</p>
-<span class="qa-anchor" id="q-110-a-07"></span><p>IANP=1 不保證無後續效果；如果資料傳輸已開始而未完成，且目標 CQE 尚未張貼，就不能宣稱符合立即中止條件。</p>
-</section>
-<section class="qa-section" id="q-110-s-02" data-answer-section="2"><h3><span>2.</span> 已經發生的效果仍要另外確認</h3>
-<span class="qa-anchor" id="q-110-a-05"></span><p>記錄 Abort CQE 時點及 IANP，等待並處理目標 CQE，再依命令語意確認資料結果。若需重試 Write，先處理可能已執行部分與重試的關係。</p>
-<span class="qa-anchor" id="q-110-a-16"></span><p>合規測試應檢查 Abort CQE 之後是否仍有被禁止的目標效果，而不是要求整個命令從來沒有做過任何事。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-abort">Base 2.4 §5.2.1</a> · <a href="#ref-order">Base 2.4 §3.4.1–3.4.5</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-110-a-02"></span><span class="qa-anchor" id="q-110-a-17"></span><span class="qa-anchor" id="q-110-a-08"></span><span class="qa-anchor" id="q-110-a-09"></span><span class="qa-anchor" id="q-110-a-10"></span><span class="qa-anchor" id="q-110-a-11"></span><span class="qa-anchor" id="q-110-a-12"></span><span class="qa-anchor" id="q-110-a-13"></span><span class="qa-anchor" id="q-110-a-14"></span><span class="qa-anchor" id="q-110-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-abort">Base 2.4 §5.2.1</a> · <a href="#ref-order">Base 2.4 §3.4.1–3.4.5</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-111" data-question="111" data-answer-kind="concept"><h2><a class="qa-qid" href="#q-111">Q111</a> Abort 未立即中止時，目標還能正常完成嗎？</h2>
-
-<details open class="qa-answer" id="q-111-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-111-a-01">可以。IANP=1 表示未執行立即中止，controller 仍可稍後中止，也可能讓目標正常完成。Host 必須保留兩種可能。</p><div class="qa-sections">
-<section class="qa-section" id="q-111-s-01" data-answer-section="1"><h3><span>1.</span> 先分開判讀 Abort 與目標的 CQE</h3>
-<span class="qa-anchor" id="q-111-a-03"></span><p>查看成功 Abort 的 IANP 及目標 CQE。若 Abort 自己以錯誤完成，不應把保留或未定義的 DW0 當成有效 IANP 結果。</p>
-<span class="qa-anchor" id="q-111-a-04"></span><p>目標若延後被中止，Status 必須是 Command Abort Requested；若正常執行完成，則依目標命令回報實際結果。</p>
-<span class="qa-anchor" id="q-111-a-06"></span><p>收到目標成功 CQE 是合法可能；收到 Command Abort Requested 也是合法可能。兩者都不需要再產生第二筆目標完成。</p>
-</section>
-<section class="qa-section" id="q-111-s-02" data-answer-section="2"><h3><span>2.</span> IANP=1 後仍要追蹤目標</h3>
-<span class="qa-anchor" id="q-111-a-05"></span><p>IANP=1 後持續等待有效目標 CQE，同時依 Host 復原策略控制等待時間。若需要擴大到 Reset，先完成 queue 使用期間的切換與資源保護。</p>
-<span class="qa-anchor" id="q-111-a-07"></span><p>不要將 IANP=1 解釋成「永遠不會中止」，也不要解釋成「一定晚一點中止」。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-abort">Base 2.4 §5.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-111-a-02"></span><span class="qa-anchor" id="q-111-a-16"></span><span class="qa-anchor" id="q-111-a-17"></span><span class="qa-anchor" id="q-111-a-08"></span><span class="qa-anchor" id="q-111-a-09"></span><span class="qa-anchor" id="q-111-a-10"></span><span class="qa-anchor" id="q-111-a-11"></span><span class="qa-anchor" id="q-111-a-12"></span><span class="qa-anchor" id="q-111-a-13"></span><span class="qa-anchor" id="q-111-a-14"></span><span class="qa-anchor" id="q-111-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-abort">Base 2.4 §5.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-112" data-question="112" data-answer-kind="process"><h2><a class="qa-qid" href="#q-112">Q112</a> Abort 與目標完成同時到達，Host 如何避免重複處理？</h2>
-
-<details open class="qa-answer" id="q-112-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-112-a-01">並行完成會讓 Host 的 timeout 路徑與一般完成路徑同時碰到同一份追蹤資料。需要同步的是 Host 狀態，不是要求 controller 將所有完成排成固定順序。</p><div class="qa-sections">
-<section class="qa-section" id="q-112-s-01" data-answer-section="1"><h3><span>1.</span> 操作前先準備什麼</h3>
-<span class="qa-anchor" id="q-112-a-02"></span><p>一筆 Abort 與一筆目標命令有各自的生命週期；共享目標不代表兩個 CQE 是同一個完成。</p>
-<span class="qa-anchor" id="q-112-a-03"></span><p>用 CQE.SQID＋CID、有效 Phase 與 queue 使用期間識別命令；只比 CID 不足以跨 queue 關聯。</p>
-<span class="qa-anchor" id="q-112-a-04"></span><p>追蹤資料要能表示目標未完成、已完成，以及 Abort 尚未完成／已完成。只有目標結果才能交付目標的上層完成。</p>
-</section>
-<section class="qa-section" id="q-112-s-02" data-answer-section="2"><h3><span>2.</span> 先後順序與完成條件</h3>
-<span class="qa-anchor" id="q-112-a-05"></span><p>收到任一 CQE 時，以同步方式更新相應狀態。目標先完成就保存結果，之後 Abort CQE 只結束 Abort；Abort 先完成則依 IANP 與目標狀態繼續處理。</p>
-<span class="qa-anchor" id="q-112-a-06"></span><p>每筆命令各完成一次，每份資源各回收一次。兩個不同命令的 CQE 都存在是正常，不能誤算成目標完成兩次。</p>
-</section>
-<section class="qa-section" id="q-112-s-03" data-answer-section="3"><h3><span>3.</span> 未符合條件時如何處理</h3>
-<span class="qa-anchor" id="q-112-a-07"></span><p>不能固定要求目標 CQE 一定先於 Abort CQE；Base 2.4 在滿足立即中止的無後續效果保證時，允許任一張貼順序。</p>
-<span class="qa-anchor" id="q-112-a-16"></span><p>驗證同一 target SQID／CID 沒有被上層完成兩次，且新的 CID 使用期間不會吃到舊 Abort 的結果。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-abort">Base 2.4 §5.2.1</a> · <a href="#ref-cqe">Base 2.4 §4.2.1, 4.2.3–4.2.4</a> · <a href="#ref-queue">Base 2.4 §3.3.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-112-a-17"></span><span class="qa-anchor" id="q-112-a-08"></span><span class="qa-anchor" id="q-112-a-09"></span><span class="qa-anchor" id="q-112-a-10"></span><span class="qa-anchor" id="q-112-a-11"></span><span class="qa-anchor" id="q-112-a-12"></span><span class="qa-anchor" id="q-112-a-13"></span><span class="qa-anchor" id="q-112-a-14"></span><span class="qa-anchor" id="q-112-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-abort">Base 2.4 §5.2.1</a> · <a href="#ref-cqe">Base 2.4 §4.2.1, 4.2.3–4.2.4</a> · <a href="#ref-queue">Base 2.4 §3.3.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-113" data-question="113" data-answer-kind="diagnose"><h2><a class="qa-qid" href="#q-113">Q113</a> Timeout 後一定要依 Abort、Queue Reset、Controller Reset 的順序嗎？</h2>
-
-<details open class="qa-answer" id="q-113-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-113-a-01">沒有適用於所有命令的固定三步程序。Host 要先判斷是單筆命令太慢、queue 失效，還是 controller 已無法通訊，再選擇能解決問題的範圍。</p><div class="qa-sections">
-<section class="qa-section" id="q-113-s-01" data-answer-section="1"><h3><span>1.</span> 先保留哪些證據</h3>
-<span class="qa-anchor" id="q-113-a-02"></span><p>Abort 針對命令；I/O queue 刪除／重建針對相關 queue；Controller Reset 會影響該 controller 的全部 queue 與未完成命令。</p>
-<span class="qa-anchor" id="q-113-a-03"></span><p>保存 CQ 指標、Phase、中斷設定、CSTS 與其他命令的進度。CAP.TO 不代表每條 I/O 的 timeout。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>CQ</dt><dd>Completion Queue，完成佇列</dd></div></dl>
-<span class="qa-anchor" id="q-113-a-04"></span><p>可用操作包括 Abort、Delete I/O SQ／CQ、重新建立 queue，以及 CC.EN 觸發的重設；每種操作都需要有效的前提與完成確認。</p>
-</section>
-<section class="qa-section" id="q-113-s-02" data-answer-section="2"><h3><span>2.</span> 依什麼順序排除原因</h3>
-<span class="qa-anchor" id="q-113-a-05"></span>
-<span class="qa-anchor" id="q-113-a-17"></span>
-<figure class="qa-flow" id="q-113-flow"><figcaption>先定位失效範圍，再選復原方式</figcaption>
-<p>下列分支是 Host 選擇復原範圍的判斷方式，不是規格要求每次都走完的固定三步。</p><ol class="qa-flow-steps">
-<li class="qa-flow-step"><strong>先看 CQ：是否已經有有效 Completion？</strong><p>若只是 Host 漏處理或沒有收到中斷，先處理 CQE 並追查通知路徑。</p></li>
-<li class="qa-flow-branch"><strong>單筆命令仍未完成，Admin 通道正常</strong><p>可考慮針對目標送 Abort，再分別追蹤 Abort 與目標命令的結果。</p></li>
-<li class="qa-flow-branch"><strong>Queue 受損，但管理通道可用</strong><p>按 Delete／Create 規則復原相關 queue，確認舊存取已停止，再交接記憶體。</p></li>
-<li class="qa-flow-branch"><strong>Admin 嚴重失效，或 Delete 沒有完成</strong><p>考慮 Controller Reset；不必先強迫送出一筆已無法完成的 Abort。</p></li>
-</ol><p class="qa-flow-conclusion">沒有 CQE 時，Host timeout 本身沒有 DNR 可讀。復原後仍需確認背景管理操作是否持續，不能只以新 queue 能送命令作為全部完成的證據。</p></figure><dl class="st-terms" aria-label="本段名詞"><div><dt>DNR</dt><dd>Do Not Retry，命令重試的狀態提示</dd></div></dl>
-</section>
-<section class="qa-section" id="q-113-s-03" data-answer-section="3"><h3><span>3.</span> 把觀察結果接回規格條件</h3>
-<span class="qa-anchor" id="q-113-a-06"></span><p>復原完成應同時建立可用新通道、結束舊命令的後續存取風險，並重新確認可能持續的背景管理操作。</p>
-<span class="qa-anchor" id="q-113-a-07"></span><p>Host 計時器到期不是 controller 回傳的 NVMe Status。不能為「沒收到 CQE」捏造 Timeout CQE，也不能無條件要求先送一筆注定無法完成的 Abort。</p>
-<span class="qa-anchor" id="q-113-a-16"></span><p>測試計畫要標示哪些是 Spec 要求，哪些是 Host 選定的 timeout 與升級策略。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-abort">Base 2.4 §5.2.1</a> · <a href="#ref-fatal">Base 2.4 §9.1–9.6.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-commrecovery">Base 2.4 §9.1–9.6.2.1 (PCIe-applicable rules; stop before 9.6.2.2)</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-113-a-08"></span><span class="qa-anchor" id="q-113-a-09"></span><span class="qa-anchor" id="q-113-a-10"></span><span class="qa-anchor" id="q-113-a-11"></span><span class="qa-anchor" id="q-113-a-12"></span><span class="qa-anchor" id="q-113-a-13"></span><span class="qa-anchor" id="q-113-a-14"></span><span class="qa-anchor" id="q-113-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-abort">Base 2.4 §5.2.1</a> · <a href="#ref-fatal">Base 2.4 §9.1–9.6.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-commrecovery">Base 2.4 §9.1–9.6.2.1 (PCIe-applicable rules; stop before 9.6.2.2)</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-114" data-question="114" data-answer-kind="diagnose"><h2><a class="qa-qid" href="#q-114">Q114</a> Abort 本身也 Timeout，Host 應如何復原？</h2>
-
-<details open class="qa-answer" id="q-114-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-114-a-01">這時不只目標結果不明，連 Admin 通道是否可完成命令都需要確認。無限追加 Abort 會增加未完成請求，卻不能證明舊命令已停止。</p><div class="qa-sections">
-<section class="qa-section" id="q-114-s-01" data-answer-section="1"><h3><span>1.</span> 先保留哪些證據</h3>
-<span class="qa-anchor" id="q-114-a-02"></span><p>復原可能從單一命令擴大到 controller；應先通知使用這個 controller 的 queue 管理與資源回收邏輯。</p>
-<span class="qa-anchor" id="q-114-a-03"></span><p>檢查 Admin CQ 的 Phase／Head、CSTS.CFS／RDY，以及 Abort outstanding 是否超過 ACL。</p>
-<span class="qa-anchor" id="q-114-a-04"></span><p>保存 Abort 的 Admin CID、目標 IDs、提交時間及已觀察的 CQE。後續 Reset 是另一項操作，不應偽造 Abort 的完成結果。</p>
-</section>
-<section class="qa-section" id="q-114-s-02" data-answer-section="2"><h3><span>2.</span> 依什麼順序排除原因</h3>
-<span class="qa-anchor" id="q-114-a-17"></span><p>先檢查 Admin CQ 是否已滿或被 Host 停止消費。</p>
-<span class="qa-anchor" id="q-114-a-05"></span><p>先排除 Admin CQ 已有完成但 Host 漏讀。若確認嚴重 Admin 問題，依 Base 9.1／9.5 進行 Controller Reset、等待狀態，再重建操作環境。</p>
-</section>
-<section class="qa-section" id="q-114-s-03" data-answer-section="3"><h3><span>3.</span> 把觀察結果接回規格條件</h3>
-<span class="qa-anchor" id="q-114-a-06"></span><p>成功復原後，新命令可以使用新 queue；舊目標是否曾完成其資料效果，仍需依命令與持久化語意判斷。</p>
-<span class="qa-anchor" id="q-114-a-07"></span><p>沒有 Abort CQE 就沒有可解讀的 IANP、DNR 或 More。也不能將 Reset 成功當成目標 Write 從未發生的證明。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>DNR</dt><dd>Do Not Retry，命令重試的狀態提示</dd></div></dl>
-<span class="qa-anchor" id="q-114-a-16"></span><p>以 Register 狀態、新 queue 的可用性及持續操作的 Log 交叉確認，不只用「Reset 函式回傳成功」當成全部證據。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-fatal">Base 2.4 §9.1–9.6.1</a> · <a href="#ref-abort">Base 2.4 §5.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-114-a-08"></span><span class="qa-anchor" id="q-114-a-09"></span><span class="qa-anchor" id="q-114-a-10"></span><span class="qa-anchor" id="q-114-a-11"></span><span class="qa-anchor" id="q-114-a-12"></span><span class="qa-anchor" id="q-114-a-13"></span><span class="qa-anchor" id="q-114-a-14"></span><span class="qa-anchor" id="q-114-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-fatal">Base 2.4 §9.1–9.6.1</a> · <a href="#ref-abort">Base 2.4 §5.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-115" data-question="115" data-answer-kind="lifecycle"><h2><a class="qa-qid" href="#q-115">Q115</a> Reset 後如何處理舊命令、舊完成與舊 Queue？</h2>
-
-<details open class="qa-answer" id="q-115-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-115-a-01">Reset 劃分命令與 queue 的使用期間。記憶體內還看得到舊 bytes，不代表它們仍是可用的命令或完成。</p><div class="qa-sections">
-<section class="qa-section" id="q-115-s-01" data-answer-section="1"><h3><span>1.</span> 先界定觸發方式與影響對象</h3>
-<span class="qa-anchor" id="q-115-a-02"></span><p>受影響 controller 的 I/O queues 與未完成追蹤要重建。媒體上的既有資料與獨立背景操作，則有各自的保留或繼續規則。</p>
-<span class="qa-anchor" id="q-115-a-03"></span><p>查看 Reset 類型、CC／CSTS 及 Admin Queue Register 保留條件；不要把清 CC.EN 的例外套到所有 Reset 來源。</p>
-</section>
-<section class="qa-section" id="q-115-s-02" data-answer-section="2"><h3><span>2.</span> 哪些狀態改變，恢復後怎麼處理</h3>
-<span class="qa-anchor" id="q-115-a-04"></span><p>Host 重設 SQ／CQ 指標與期待 Phase，將新提交與舊追蹤隔離；背景 Sanitize 等另用對應 Log 查進度。</p>
-<span class="qa-anchor" id="q-115-a-05"></span><p>先停止新提交，完成 Reset 的等待與存取停止確認，再建立新 queue，最後恢復 I/O。需要重試時，先分析原命令是否可能已產生效果。</p>
-<span class="qa-anchor" id="q-115-a-06"></span><p>新 queue 只接受新生命週期的有效完成；Host 不再以舊 CID 清單等待已被 Reset 結束的所有 CQE。</p>
-</section>
-<section class="qa-section" id="q-115-s-03" data-answer-section="3"><h3><span>3.</span> 如何驗證保留或恢復結果</h3>
-<span class="qa-anchor" id="q-115-a-07"></span><p>Reset 通常不是逐筆回傳某個固定錯誤碼。AER 更明定因 Reset 中止時不得回 CQE；其他命令也不能一律要求 Command Abort Requested。</p>
-<span class="qa-anchor" id="q-115-a-16"></span><p>同時驗證新 queue 正常，以及舊 buffer 不再被舊命令使用；僅看新命令成功，無法排除舊命令晚到的存取。</p>
-<span class="qa-anchor" id="q-115-a-17"></span><p>先查 Host 是否重用了舊 Phase 或追蹤資料，造成把舊 CQE 當成新完成。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-queue">Base 2.4 §3.3.1</a> · <a href="#ref-cqe">Base 2.4 §4.2.1, 4.2.3–4.2.4</a> · <a href="#ref-commrecovery">Base 2.4 §9.1–9.6.2.1 (PCIe-applicable rules; stop before 9.6.2.2)</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-115-a-08"></span><span class="qa-anchor" id="q-115-a-09"></span><span class="qa-anchor" id="q-115-a-10"></span><span class="qa-anchor" id="q-115-a-11"></span><span class="qa-anchor" id="q-115-a-12"></span><span class="qa-anchor" id="q-115-a-13"></span><span class="qa-anchor" id="q-115-a-14"></span><span class="qa-anchor" id="q-115-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-queue">Base 2.4 §3.3.1</a> · <a href="#ref-cqe">Base 2.4 §4.2.1, 4.2.3–4.2.4</a> · <a href="#ref-commrecovery">Base 2.4 §9.1–9.6.2.1 (PCIe-applicable rules; stop before 9.6.2.2)</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-116" data-question="116" data-answer-kind="compare"><h2><a class="qa-qid" href="#q-116">Q116</a> 如何區分 Command Timeout、Ready Timeout 與長時間操作？</h2>
-
-<details open class="qa-answer" id="q-116-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-116-a-01">不同等待對象需要不同期限：命令等待 CQE，初始化等待 RDY，背景操作則可能在命令已完成後持續。混用期限會造成不必要的 Reset。</p><div class="qa-sections">
-<section class="qa-section" id="q-116-s-01" data-answer-section="1"><h3><span>1.</span> 差別在哪裡</h3>
-<span class="qa-anchor" id="q-116-a-02"></span><p>Host 命令 timeout 是軟體政策；Ready 等待針對 controller 狀態；Sanitize 等進度則屬指定管理操作的範圍。</p>
-<span class="qa-anchor" id="q-116-a-04"></span><p>觀察 CQE、CSTS.RDY 及操作狀態 Log。AER 沒事件時應保持 outstanding，規範建議不套一般命令 timeout。</p>
-</section>
-<section class="qa-section" id="q-116-s-02" data-answer-section="2"><h3><span>2.</span> 如何選擇與確認</h3>
-<span class="qa-anchor" id="q-116-a-03"></span><p>停用看 CAP.TO；啟用依 Ready Mode 與 CRTO／CAP 規則；個別功能若宣告預估時間或最大時間，則按其欄位定義使用。</p>
-<span class="qa-anchor" id="q-116-a-05"></span><p>先寫清楚正在等待哪個狀態轉移，再從正確起點計時。例如成功啟動 Sanitize 後，改查 Sanitize Status，不繼續等第二個 Sanitize CQE。</p>
-<span class="qa-anchor" id="q-116-a-06"></span><p>期限內達到指定狀態才是該項等待成功。命令回 Success 與媒體工作完成，可能分屬不同時間。</p>
-</section>
-<section class="qa-section" id="q-116-s-03" data-answer-section="3"><h3><span>3.</span> 比較時要保留的條件</h3>
-<span class="qa-anchor" id="q-116-a-07"></span><p>沒有全 NVMe 命令共用的 CAP.TO。預估完成時間也不應自動升級成必須遵守的硬性 timeout。</p>
-<span class="qa-anchor" id="q-116-a-16"></span><p>將測試報告中的每個 timeout 註明來源、單位、起算時點與是估計還是上限。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-cap">Base 2.4 §3.1.4 (CAP, VS)</a> · <a href="#ref-crto">Base 2.4 §3.1.4 (CRTO)</a> · <a href="#ref-ready">Base 2.4 §3.5.3–3.5.4</a> · <a href="#ref-abort">Base 2.4 §5.2.1</a> · <a href="#ref-aerfull">Base 2.4 §5.2.2 (PCIe-applicable events)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-116-a-17"></span><span class="qa-anchor" id="q-116-a-08"></span><span class="qa-anchor" id="q-116-a-09"></span><span class="qa-anchor" id="q-116-a-10"></span><span class="qa-anchor" id="q-116-a-11"></span><span class="qa-anchor" id="q-116-a-12"></span><span class="qa-anchor" id="q-116-a-13"></span><span class="qa-anchor" id="q-116-a-14"></span><span class="qa-anchor" id="q-116-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-cap">Base 2.4 §3.1.4 (CAP, VS)</a> · <a href="#ref-crto">Base 2.4 §3.1.4 (CRTO)</a> · <a href="#ref-ready">Base 2.4 §3.5.3–3.5.4</a> · <a href="#ref-abort">Base 2.4 §5.2.1</a> · <a href="#ref-aerfull">Base 2.4 §5.2.2 (PCIe-applicable events)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-117" data-question="117" data-answer-kind="diagnose"><h2><a class="qa-qid" href="#q-117">Q117</a> Timeout 時如何定位提交、取得、執行、完成或 Host 處理階段？</h2>
-
-<details open class="qa-answer" id="q-117-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-117-a-01">沿命令生命週期保存證據，可以把「沒完成」拆成可查的階段，而不急著歸咎韌體執行太慢。</p><div class="qa-sections">
-<section class="qa-section" id="q-117-s-01" data-answer-section="1"><h3><span>1.</span> 先保留哪些證據</h3>
-<span class="qa-anchor" id="q-117-a-02"></span><p>分析一筆目標命令時，也要觀察其 SQ、關聯 CQ、共享向量與其他命令，因為瓶頸可能位於共用資源。</p>
-<span class="qa-anchor" id="q-117-a-03"></span><p>使用 SQE 快照、SQ Tail Doorbell、回報的 SQHD、CQ Phase／Head、中斷設定與 CSTS；這些都是 PCIe NVMe 介面層證據。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>SQE</dt><dd>Submission Queue Entry，佇列中的命令項目</dd></div></dl>
-<span class="qa-anchor" id="q-117-a-04"></span><p>SQHD 前進表示已消費位置，不表示每筆命令完成；有效目標 CQE 才提供完成結果；中斷則是通知 Host 查 CQ 的機制。</p>
-</section>
-<section class="qa-section" id="q-117-s-02" data-answer-section="2"><h3><span>2.</span> 依什麼順序排除原因</h3>
-<span class="qa-anchor" id="q-117-a-17"></span><p>先直接檢查目標 CQ 的期待 Phase 位置；這通常最快區分「尚未回報」與「已回報但未處理」。</p>
-<span class="qa-anchor" id="q-117-a-05"></span><p>依序確認 SQE 對 controller 可見、Doorbell 已更新、CQ 是否有新 Phase、Host 是否消費並更新 Head。若無法觀察內部取得時點，就明確保留這項不確定性。</p>
-</section>
-<section class="qa-section" id="q-117-s-03" data-answer-section="3"><h3><span>3.</span> 把觀察結果接回規格條件</h3>
-<span class="qa-anchor" id="q-117-a-06"></span><p>能定位到「CQE 已存在但中斷或 Host 處理遺漏」，就不應再宣稱命令未執行。若只有 Doorbell 證據，也不能宣稱 controller 已取得命令。</p>
-<span class="qa-anchor" id="q-117-a-07"></span><p>這項診斷本身沒有固定 NVMe Status。不同階段的錯誤應保留各自證據，不用一個自創 Timeout Status 取代。</p>
-<span class="qa-anchor" id="q-117-a-16"></span><p>比對同時間的有效 CQE、共享 CQ 空間及中斷遮蔽，排除 Host 端的進度阻塞。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-sqe">Base 2.4 §4.1.1</a> · <a href="#ref-cqe">Base 2.4 §4.2.1, 4.2.3–4.2.4</a> · <a href="#ref-queue">Base 2.4 §3.3.1</a> · <a href="#ref-pcie">PCIe Transport 1.4 §3.1–3.4</a> · <a href="#ref-irq">PCIe Transport 1.4 §3.5</a> · <a href="#ref-fatal">Base 2.4 §9.1–9.6.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-117-a-08"></span><span class="qa-anchor" id="q-117-a-09"></span><span class="qa-anchor" id="q-117-a-10"></span><span class="qa-anchor" id="q-117-a-11"></span><span class="qa-anchor" id="q-117-a-12"></span><span class="qa-anchor" id="q-117-a-13"></span><span class="qa-anchor" id="q-117-a-14"></span><span class="qa-anchor" id="q-117-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-sqe">Base 2.4 §4.1.1</a> · <a href="#ref-cqe">Base 2.4 §4.2.1, 4.2.3–4.2.4</a> · <a href="#ref-queue">Base 2.4 §3.3.1</a> · <a href="#ref-pcie">PCIe Transport 1.4 §3.1–3.4</a> · <a href="#ref-irq">PCIe Transport 1.4 §3.5</a> · <a href="#ref-fatal">Base 2.4 §9.1–9.6.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-
-<section id="source-index"><h2>原文定位與既有圖表判讀</h2><p>Base 的文件頁碼等於 PDF 頁碼減 26；NVM 與 PCIe 兩份規格的文件頁碼則與 PDF 頁碼相同。以下依提供的 PDF 本文列出章節、頁碼及 Figure 編號。若同一頁包含其他主題，只引用本題需要的定義，不納入 Fabrics 或 PCIe Link、封包內容。</p><ul class="qa-references">
-<li id="ref-cap"><strong>Base 2.4 · §3.1.4 (CAP, VS)</strong><br>文件頁 54–59 · PDF 80–85 · Figure 36–37</li>
-<li id="ref-crto"><strong>Base 2.4 · §3.1.4 (CRTO)</strong><br>文件頁 72–73 · PDF 98–99 · Figure 57</li>
-<li id="ref-queue"><strong>Base 2.4 · §3.3.1</strong><br>文件頁 88–91 · PDF 114–117 · Figure 73–74</li>
-<li id="ref-order"><strong>Base 2.4 · §3.4.1–3.4.5</strong><br>文件頁 101–105 · PDF 127–131 · Figure 80–81</li>
-<li id="ref-ready"><strong>Base 2.4 · §3.5.3–3.5.4</strong><br>文件頁 109–113 · PDF 135–139 · Figure 84–85</li>
-<li id="ref-reset"><strong>Base 2.4 · §3.7.1–3.7.4</strong><br>文件頁 120–124 · PDF 146–150</li>
-<li id="ref-sqe"><strong>Base 2.4 · §4.1.1</strong><br>文件頁 139–142 · PDF 165–168 · Figure 92–93</li>
-<li id="ref-cqe"><strong>Base 2.4 · §4.2.1, 4.2.3–4.2.4</strong><br>文件頁 144–157 · PDF 170–183 · Figure 97–105, 109</li>
-<li id="ref-status"><strong>Base 2.4 · §4.2.3</strong><br>文件頁 145–155 · PDF 171–181 · Figure 101–105</li>
-<li id="ref-abort"><strong>Base 2.4 · §5.2.1</strong><br>文件頁 181–182 · PDF 207–208 · Figure 147–149</li>
-<li id="ref-aer"><strong>Base 2.4 · §5.2.2</strong><br>文件頁 183–190 · PDF 209–216 · Figure 150–156</li>
-<li id="ref-aerfull"><strong>Base 2.4 · §5.2.2 (PCIe-applicable events)</strong><br>文件頁 183–191 · PDF 209–217 · Figure 150–160</li>
-<li id="ref-error"><strong>Base 2.4 · §5.2.13.1.2</strong><br>文件頁 218–220 · PDF 244–246 · Figure 212</li>
-<li id="ref-pel"><strong>Base 2.4 · §5.2.13.1.14 (header, reset, hardware, Set Feature events)</strong><br>文件頁 244–256, 258, 262–264 · PDF 270–282, 284, 288–290 · Figure 232–244, 246, 252–253</li>
-<li id="ref-idctrl"><strong>Base 2.4 · §5.2.14.2.1</strong><br>文件頁 340–387 · PDF 366–413 · Figure 338–341</li>
-<li id="ref-commrecovery"><strong>Base 2.4 · §9.1–9.6.2.1 (PCIe-applicable rules; stop before 9.6.2.2)</strong><br>文件頁 825–828 · PDF 851–854</li>
-<li id="ref-fatal"><strong>Base 2.4 · §9.1–9.6.1</strong><br>文件頁 825–826 · PDF 851–852</li>
-<li id="ref-pcie"><strong>PCIe Transport 1.4 · §3.1–3.4</strong><br>文件頁 9–13 · PDF 9–13 · Figure 3–8</li>
-<li id="ref-irq"><strong>PCIe Transport 1.4 · §3.5</strong><br>文件頁 13–16 · PDF 13–16 · Figure 9</li>
-</ul><h3>需要看欄位圖時</h3><p>以下連結可開啟對應的圖表教學，查閱欄位及判讀方式。每張圖保留固定的教學位置，方便之後反覆查詢。</p><ul>
-<li><a href="../nvme-quick-reference/command.html#figure-b101">Base 2.4 Figure 101 · Completion Queue Entry: Status Field</a></li>
-<li><a href="../nvme-quick-reference/command.html#figure-b104">Base 2.4 Figure 104 · Status Code – Command Specific Status Values</a></li>
-<li><a href="../nvme-quick-reference/identify.html#figure-b338">Base 2.4 Figure 338 · Identify – Identify Controller Data Structure, I/O Command Set Independent</a></li>
-<li><a href="../nvme-quick-reference/init.html#figure-b36">Base 2.4 Figure 36 · Offset 0h: CAP – Controller Capabilities</a></li>
-<li><a href="../nvme-quick-reference/command.html#figure-b93">Base 2.4 Figure 93 · Common Command Format</a></li>
-<li><a href="../nvme-quick-reference/command.html#figure-b97">Base 2.4 Figure 97 · Common Completion Queue Entry Layout – Admin and All I/O Command Sets</a></li>
-</ul><details><summary>使用的原始文件</summary><ul class="qr-sources">
-<li>NVM Express Base Specification · Revision 2.4 · 2026-07-31<br><code>NVM-Express-Base-Specification-Revision-2.4-Ratified-2026.07.31.pdf</code></li>
-<li>NVM Express NVM Command Set Specification · Revision 1.3 · 2026-07-31<br><code>NVM-Express-NVM-Command-Set-Specification-Revision-1.3-Ratified-2026.07.31.pdf</code></li>
-<li>NVM Express NVMe over PCIe Transport Specification · Revision 1.4 · 2026-07-31<br><code>NVM-Express-NVMe-over-PCIe-Transport-Specification-Revision-1.4-Ratified-2026.07.31.pdf</code></li>
-</ul></details></section>
-</main>
-<nav class="qr-top" aria-label="題庫與版本"><a href="#content">跳到內容</a><a href="index.html">題庫總索引</a><a href="/nvme/question-bank/recovery/zh-tw/">Pages 中文</a><a href="/nvme/question-bank/recovery/en/">English</a></nav>
-</div>
+<article class="qv-question" id="q-110" data-question="110" data-merged="108 111"><span class="qv-anchor" id="q-108"></span><span class="qv-anchor" id="q-111"></span><h2><span class="qv-number">Q110 · Q108 · Q111</span>Abort 成功完成，目標命令就一定停了嗎？</h2>
+<section><h3>答案</h3><p class="qv-answer">不一定，要看 Abort 的 CQE 裡的 IANP。0 表示目標已經停下，之後不會再有任何作用。1 表示當下沒有中止，可能稍後才中止，也可能正常做完，甚至根本找不到。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 148（182 頁）</th><td data-label="看哪裡">IANP 位元</td><td data-label="讀出什麼">當下有沒有中止，哪些情況算沒有</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §5.2.1.1（182 頁）</th><td data-label="看哪裡">整節</td><td data-label="讀出什麼">立即中止必須保證什麼，什麼時候不能這樣做</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §5.2.1（181 頁）</th><td data-label="看哪裡">immediate 和 deferred abort 的說明</td><td data-label="讀出什麼">兩種中止的差別</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §5.2.1.2（182 頁）</th><td data-label="看哪裡">Figure 148 後面那一段</td><td data-label="讀出什麼">延後中止時，目標的 Status 是什麼</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>Abort 送到的時候，目標可能在任何階段：還在排隊、正在執行，或已經做完。所以 Abort 的「成功」只表示這個請求處理完了，目標的情況要另外看：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 330" role="img" aria-labelledby="q-110-d-f1-t"><title id="q-110-d-f1-t">Abort 成功後看 IANP。0：目標已停止，之後不再有作用，目標的 Status 是 Command Abort Requested。1：看目標的 CQE，可能是 Command Abort Requested、正常的結果，或者早就完成了。</title><defs><marker id="q-110-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="q-110-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="q-110-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><rect x="10" y="20" width="220" height="64" rx="4" class="qv-box qv-soft"/><text x="120" y="47" text-anchor="middle" class="qv-text"><tspan x="120" dy="0">Abort 成功完成</tspan><tspan x="120" dy="20">IANP 是多少？</tspan></text><path d="M230 52 L296 52" class="qv-line qv-l-accent" marker-end="url(#q-110-d-f1-accent)"/><text x="263" y="42" text-anchor="middle" class="qv-text"><tspan x="263" dy="0">0</tspan></text><rect x="300" y="20" width="450" height="64" rx="4" class="qv-box qv-accent"/><text x="525" y="47" text-anchor="middle" class="qv-text"><tspan x="525" dy="0">目標已經停下，之後不再有作用</tspan><tspan x="525" dy="20">Status 是 Command Abort Requested</tspan></text><path d="M120 84 L120 136" class="qv-line qv-l-accent" marker-end="url(#q-110-d-f1-accent)"/><text x="132" y="114" text-anchor="start" class="qv-text"><tspan x="132" dy="0">1</tspan></text><rect x="10" y="140" width="220" height="64" rx="4" class="qv-box "/><text x="120" y="167" text-anchor="middle" class="qv-text"><tspan x="120" dy="0">當下沒有中止</tspan><tspan x="120" dy="20">看目標自己的 CQE</tspan></text><path d="M230 160 L296 160" class="qv-line qv-l-accent" marker-end="url(#q-110-d-f1-accent)"/><text x="306" y="157" text-anchor="start" class="qv-text qv-strong"><tspan x="306" dy="0">Command Abort Requested</tspan></text><text x="306" y="179" text-anchor="start" class="qv-text qv-muted"><tspan x="306" dy="0">稍後中止了</tspan></text><path d="M120 204 L120 234" class="qv-line qv-l-accent"/><path d="M120 234 L296 234" class="qv-line qv-l-accent" marker-end="url(#q-110-d-f1-accent)"/><text x="306" y="231" text-anchor="start" class="qv-text qv-strong"><tspan x="306" dy="0">正常的結果</tspan></text><text x="306" y="253" text-anchor="start" class="qv-text qv-muted"><tspan x="306" dy="0">來不及中止，命令做完了</tspan></text><path d="M120 234 L120 298" class="qv-line qv-l-accent"/><path d="M120 298 L296 298" class="qv-line qv-l-accent" marker-end="url(#q-110-d-f1-accent)"/><text x="306" y="295" text-anchor="start" class="qv-text qv-strong"><tspan x="306" dy="0">之前就收過它的 CQE</tspan></text><text x="306" y="317" text-anchor="start" class="qv-text qv-muted"><tspan x="306" dy="0">Abort 到達時，命令已經不在了</tspan></text></svg></div><figcaption>依 Base 2.4 §5.2.1 整理。</figcaption></figure>
+<p><strong>為什麼要分立即和延後？</strong> 差別在 Host 能不能放心重用記憶體。立即中止有嚴格的條件：Abort 的 CQE 寫出來之後，目標不能再碰 Host 的記憶體，也不能再改變儲存媒體或任何狀態。做不到的時候，controller 就不可以回報立即中止。例如資料傳到一半、停不下來，就只能回 IANP 為 1。</p>
+<p>所以 IANP 為 0，Host 就知道這筆命令不會再動它的資料。IANP 為 1，目標還可能繼續讀寫那塊記憶體，要等到目標的 CQE 才能重用。</p>
+<p><strong>「找不到目標」不是錯誤。</strong> Host 決定中止的同時，命令可能剛好完成。這種交錯很常見，規格用 IANP 為 1 表示，Abort 本身仍然是成功。</p>
+<p><strong>中止不是復原。</strong> 一筆寫入命令被中止時，可能一部分已經寫進去了。規格只保證「之後」不再有作用，沒有說會把做過的部分還原。要知道資料現在是什麼，只能重新讀取或重新寫入。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">Abort 成功，表示目標已經中止</th><td data-label="其實">先看 IANP。1 表示當下沒有中止</td></tr><tr><th scope="row" data-label="容易以為">IANP 是 1，表示目標永遠不會中止</th><td data-label="其實">可能稍後才中止，也可能正常完成</td></tr><tr><th scope="row" data-label="容易以為">目標早就完成了，Abort 應該回錯誤</th><td data-label="其實">仍然可以成功，IANP 會是 1</td></tr><tr><th scope="row" data-label="容易以為">中止的寫入命令，資料和寫之前一樣</th><td data-label="其實">可能已經寫了一部分</td></tr></tbody></table></div></section>
+</article>
+<article class="qv-question" id="q-112" data-question="112" data-merged="312"><h2><span class="qv-number">Q112 · Q312</span>送出 Abort 之後，會收到幾筆 CQE？順序是什麼？</h2>
+<section><h3>答案</h3><p class="qv-answer">正常是兩筆：Abort 一筆，目標一筆。兩筆的 SQID 和 CID 不同，不是重複。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 §5.2.1（181 頁）</th><td data-label="看哪裡">If an immediate abort is performed 那一段</td><td data-label="讀出什麼">兩筆 CQE 的順序可以任意</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/command.html#figure-b99">Figure 99</a>（145 頁）</th><td data-label="看哪裡">CID 欄位</td><td data-label="讀出什麼">用什麼組合認出是哪一筆命令</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §3.4.5（105 頁）</th><td data-label="看哪裡">不再 outstanding 的條件</td><td data-label="讀出什麼">哪些情況可以確定命令已經結束</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>Abort 走 Admin Queue，目標多半在某個 I/O queue。兩個 queue 的 CQE 寫在不同的地方，Host 也可能用不同的程序處理，所以先看到哪一筆都有可能：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 250" role="img" aria-labelledby="q-112-d-f1-t"><title id="q-112-d-f1-t">兩種都合法的時間順序。上排：目標的 CQE 先到，Abort 的後到。下排：Abort 的 CQE 先到且 IANP 為 0，目標的 CQE 後到。</title><defs><marker id="q-112-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="q-112-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="q-112-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><text x="10" y="34" text-anchor="start" class="qv-text qv-strong"><tspan x="10" dy="0">順序一</tspan></text><path d="M90 70 L740 70" class="qv-line qv-l-muted" marker-end="url(#q-112-d-f1-muted)"/><rect x="130" y="50" width="150" height="40" rx="4" class="qv-box "/><text x="205" y="75" text-anchor="middle" class="qv-text"><tspan x="205" dy="0">送出 Abort</tspan></text><rect x="330" y="50" width="170" height="40" rx="4" class="qv-box qv-accent"/><text x="415" y="75" text-anchor="middle" class="qv-text"><tspan x="415" dy="0">目標的 CQE</tspan></text><rect x="550" y="50" width="170" height="40" rx="4" class="qv-box qv-soft"/><text x="635" y="75" text-anchor="middle" class="qv-text"><tspan x="635" dy="0">Abort 的 CQE</tspan></text><text x="10" y="144" text-anchor="start" class="qv-text qv-strong"><tspan x="10" dy="0">順序二</tspan></text><path d="M90 180 L740 180" class="qv-line qv-l-muted" marker-end="url(#q-112-d-f1-muted)"/><rect x="130" y="160" width="150" height="40" rx="4" class="qv-box "/><text x="205" y="185" text-anchor="middle" class="qv-text"><tspan x="205" dy="0">送出 Abort</tspan></text><rect x="330" y="160" width="170" height="40" rx="4" class="qv-box qv-soft"/><text x="415" y="185" text-anchor="middle" class="qv-text"><tspan x="415" dy="0">Abort 的 CQE</tspan></text><rect x="550" y="160" width="170" height="40" rx="4" class="qv-box qv-accent"/><text x="635" y="185" text-anchor="middle" class="qv-text"><tspan x="635" dy="0">目標的 CQE</tspan></text><text x="415" y="226" text-anchor="middle" class="qv-text qv-muted"><tspan x="415" dy="0">IANP 為 0 時，目標在這之後不能再有其他作用</tspan></text></svg></div><figcaption>依 Base 2.4 §5.2.1 整理。</figcaption></figure>
+<p>順序二看起來奇怪：Abort 都說中止了，目標才回報。其實不矛盾。規格要求的是目標在 Abort 完成之後不再有任何作用，唯一的例外就是寫它自己的 CQE。</p>
+<p>這會影響 Host 怎麼管理 CID。從規格的角度，收到 Abort 成功而且 IANP 為 0，目標就不算「還沒完成」了。但是它的 CQE 可能還在路上。如果這時馬上把同一個 CID 給新的命令，稍後到的 CQE 就會被當成新命令的結果。比較安全的做法，是等目標自己的 CQE 到了，才重新使用那個 CID。</p>
+<p>看到疑似重複的完成時，這樣分辨：</p>
+<div class="qr-table qv-table qv-rows" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col">看到的情況</th><th scope="col">判斷</th></tr></thead><tbody><tr><th scope="row" data-label="看到的情況">一筆是 Abort 的 CID，一筆是目標的</th><td data-label="判斷">正常，是兩筆不同的命令</td></tr><tr><th scope="row" data-label="看到的情況">CID 相同，SQID 不同</th><td data-label="判斷">正常，不同 SQ 可以用相同的 CID</td></tr><tr><th scope="row" data-label="看到的情況">SQID 和 CID 都相同，中間這個 CID 分配過新的命令</th><td data-label="判斷">第二筆可能是新命令的，也可能是舊命令晚到</td></tr><tr><th scope="row" data-label="看到的情況">SQID 和 CID 都相同，中間沒有重新分配</th><td data-label="判斷">先確認 Phase Tag 判斷正確，不是把舊的內容又讀了一次</td></tr></tbody></table></div>
+<p>前三種都不是 controller 的問題。最後一種排除 Host 重複讀取之後，才值得懷疑 controller 寫了兩次。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">Abort 的 CQE 一定最後才到</th><td data-label="其實">兩種順序都可以</td></tr><tr><th scope="row" data-label="容易以為">收到兩筆 CQE，就是目標完成了兩次</th><td data-label="其實">一筆是 Abort 自己的</td></tr><tr><th scope="row" data-label="容易以為">目標中止了，就不會有 CQE</th><td data-label="其實">中止的命令也會有 CQE，Status 是 Command Abort Requested</td></tr><tr><th scope="row" data-label="容易以為">IANP 為 0，就可以馬上重用那個 CID</th><td data-label="其實">目標的 CQE 可能還沒到，等它到了比較安全</td></tr></tbody></table></div></section>
+</article>
+<article class="qv-question" id="q-113" data-question="113" data-merged="114"><span class="qv-anchor" id="q-114"></span><h2><span class="qv-number">Q113 · Q114</span>命令逾時之後，有哪些恢復方法？要照順序做嗎？</h2>
+<section><h3>答案</h3><p class="qv-answer">由小到大有：Abort 一筆命令、刪除並重建 queue、Controller Reset、NVM Subsystem Reset。規格沒有規定一定要從第一個做起。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 §9.1（825 頁）</th><td data-label="看哪裡">第一、二段</td><td data-label="讀出什麼">什麼時候重建 queue，什麼時候重設 controller</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §3.3.1.3（90 頁）</th><td data-label="看哪裡">整節</td><td data-label="讀出什麼">怎麼中止一整個 SQ 的命令</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §3.7.3（124 頁）</th><td data-label="看哪裡">整節</td><td data-label="讀出什麼">重建 queue 的正確順序</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §9.5（826 頁）</th><td data-label="看哪裡">第二段以後</td><td data-label="讀出什麼">逾時後先看 CFS，Controller Reset 沒用再擴大</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §3.7.2（122 頁）</th><td data-label="看哪裡">列出的動作</td><td data-label="讀出什麼">Controller Reset 會清掉哪些東西</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>每種方法都需要某個部分還能運作，這也決定了什麼時候不能用它：</p>
+<div class="qr-table qv-table qv-rows" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col">方法</th><th scope="col">影響誰</th><th scope="col">要靠什麼</th><th scope="col">怎麼知道做完了</th></tr></thead><tbody><tr><th scope="row" data-label="方法">Abort</th><td data-label="影響誰">一筆命令</td><td data-label="要靠什麼">Admin Queue</td><td data-label="怎麼知道做完了">Abort 的 CQE 和目標的 CQE</td></tr><tr><th scope="row" data-label="方法">刪除並重建 SQ</th><td data-label="影響誰">這個 SQ 的所有命令</td><td data-label="要靠什麼">Admin Queue</td><td data-label="怎麼知道做完了">刪除命令的 CQE</td></tr><tr><th scope="row" data-label="方法">Controller Reset</th><td data-label="影響誰">這個 controller 的所有命令和 queue</td><td data-label="要靠什麼">能讀寫 Register</td><td data-label="怎麼知道做完了">CSTS.RDY 變成 0</td></tr><tr><th scope="row" data-label="方法">NVM Subsystem Reset</th><td data-label="影響誰">整個 subsystem 或 domain</td><td data-label="要靠什麼">能寫 Register，而且有支援</td><td data-label="怎麼知道做完了">每個 controller 重新初始化</td></tr></tbody></table></div>
+<p>前兩種都要從 Admin Queue 送命令。所以先判斷 Admin Queue 還有沒有回應，就能省下很多無效的嘗試：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 310" role="img" aria-labelledby="q-113-d-f1-t"><title id="q-113-d-f1-t">先讀 CFS。CFS 為 1 或 Admin Queue 沒有回應，直接 Controller Reset，沒用再考慮 NVM Subsystem Reset。Admin Queue 有回應時，只有一筆慢就 Abort，整個 queue 不動就刪除重建。</title><defs><marker id="q-113-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="q-113-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="q-113-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><rect x="10" y="20" width="230" height="64" rx="4" class="qv-box qv-soft"/><text x="125" y="47" text-anchor="middle" class="qv-text"><tspan x="125" dy="0">CFS 是 1？</tspan><tspan x="125" dy="20">Admin Queue 沒有回應？</tspan></text><path d="M240 52 L306 52" class="qv-line qv-l-accent" marker-end="url(#q-113-d-f1-accent)"/><text x="273" y="42" text-anchor="middle" class="qv-text"><tspan x="273" dy="0">是</tspan></text><rect x="310" y="20" width="190" height="64" rx="4" class="qv-box qv-accent"/><text x="405" y="57" text-anchor="middle" class="qv-text"><tspan x="405" dy="0">Controller Reset</tspan></text><path d="M500 52 L556 52" class="qv-line qv-l-accent" marker-end="url(#q-113-d-f1-accent)"/><text x="528" y="42" text-anchor="middle" class="qv-text"><tspan x="528" dy="0">沒用</tspan></text><rect x="560" y="20" width="190" height="64" rx="4" class="qv-box "/><text x="655" y="47" text-anchor="middle" class="qv-text"><tspan x="655" dy="0">NVM Subsystem Reset</tspan><tspan x="655" dy="20">（要有支援）</tspan></text><path d="M125 84 L125 146" class="qv-line qv-l-accent" marker-end="url(#q-113-d-f1-accent)"/><text x="137" y="120" text-anchor="start" class="qv-text"><tspan x="137" dy="0">都不是</tspan></text><rect x="10" y="150" width="230" height="64" rx="4" class="qv-box "/><text x="125" y="187" text-anchor="middle" class="qv-text"><tspan x="125" dy="0">只有一筆命令太慢？</tspan></text><path d="M240 182 L306 182" class="qv-line qv-l-accent" marker-end="url(#q-113-d-f1-accent)"/><text x="273" y="172" text-anchor="middle" class="qv-text"><tspan x="273" dy="0">是</tspan></text><rect x="310" y="150" width="190" height="64" rx="4" class="qv-box "/><text x="405" y="187" text-anchor="middle" class="qv-text"><tspan x="405" dy="0">Abort</tspan></text><path d="M125 214 L125 236" class="qv-line qv-l-accent" marker-end="url(#q-113-d-f1-accent)"/><rect x="10" y="240" width="230" height="64" rx="4" class="qv-box "/><text x="125" y="277" text-anchor="middle" class="qv-text"><tspan x="125" dy="0">整個 queue 都不動？</tspan></text><path d="M240 272 L306 272" class="qv-line qv-l-accent" marker-end="url(#q-113-d-f1-accent)"/><text x="273" y="262" text-anchor="middle" class="qv-text"><tspan x="273" dy="0">是</tspan></text><rect x="310" y="240" width="190" height="64" rx="4" class="qv-box "/><text x="405" y="277" text-anchor="middle" class="qv-text"><tspan x="405" dy="0">刪除並重建 queue</tspan></text><path d="M500 182 L560 182" class="qv-line qv-l-ink"/><path d="M500 272 L560 272" class="qv-line qv-l-ink"/><path d="M560 272 L560 118" class="qv-line qv-l-ink"/><path d="M560 118 L405 118" class="qv-line qv-l-ink"/><path d="M405 118 L405 88" class="qv-line qv-l-ink" marker-end="url(#q-113-d-f1-ink)"/><text x="572" y="188" text-anchor="start" class="qv-text qv-muted"><tspan x="572" dy="0">送了也沒有回應，</tspan></text><text x="572" y="210" text-anchor="start" class="qv-text qv-muted"><tspan x="572" dy="0">就改用重設</tspan></text></svg></div><figcaption>依 Base 2.4 §9.1、§9.5 和 §3.7.3 整理的選擇方式，規格沒有規定這個順序。</figcaption></figure>
+<p><strong>Abort 也逾時代表什麼？</strong> 這時知道的事變多了：不只那筆命令有問題，Admin Queue 可能也不通了。再送更多 Abort，會超過同時等待的上限，也得不到新的資訊。規格對類似的情況說得很清楚：刪除 queue 的命令沒有回覆，就應該重設整個 controller。</p>
+<p><strong>刪除 queue 有順序。</strong> 要先刪 SQ 再刪 CQ，重建時相反，先建 CQ 再建 SQ。因為 SQ 的結果要寫到 CQ，不能讓 SQ 找不到對應的 CQ。</p>
+<p><strong>重設的代價。</strong> Controller Reset 會刪掉所有 I/O queue，其他正常的命令也一起中斷，之後要重新初始化。但是它不會停掉已經在背景進行的清除（<a href="format-sanitize.html#q-130">Q130</a>）。重設之後，哪些命令可以重送，見 <a href="#q-115">Q115</a>。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">一定要先 Abort，再重建 queue，最後才重設</th><td data-label="其實">規格沒有規定順序，看哪一部分還能運作</td></tr><tr><th scope="row" data-label="容易以為">Abort 沒有回應，就再送一次</th><td data-label="其實">Admin Queue 可能不通了，改用重設</td></tr><tr><th scope="row" data-label="容易以為">只要逾時就重設 controller</th><td data-label="其實">範圍太大，會中斷其他正常的命令</td></tr><tr><th scope="row" data-label="容易以為">重設之後，背景的清除也會停</th><td data-label="其實">清除會繼續進行</td></tr></tbody></table></div></section>
+</article>
+<article class="qv-question" id="q-115" data-question="115" data-merged=""><h2><span class="qv-number">Q115</span>重設之後，還沒完成的命令怎麼辦？可以直接重送嗎？</h2>
+<section><h3>答案</h3><p class="qv-answer">CSTS.RDY 變成 0 之後，舊的命令不會再處理，也不用再等它們的 CQE。但 Host 不知道它們做了多少，重設也不會把做過的部分還原。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 §3.7.2（122–123 頁）</th><td data-label="看哪裡">列出的動作，以及 To continue 之後</td><td data-label="讀出什麼">重設做了什麼，之後要重新做什麼</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §3.4.5（105 頁）</th><td data-label="看哪裡">不再 outstanding 的條件</td><td data-label="讀出什麼">為什麼讀到 RDY 為 0 就能確定命令結束</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §9.6.3（829–831 頁）</th><td data-label="看哪裡">三種重試分類</td><td data-label="讀出什麼">哪些命令可以馬上重送，哪些要先等</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 891（838–839 頁）</th><td data-label="看哪裡">整張圖</td><td data-label="讀出什麼">太早重送寫入，舊資料怎麼蓋掉新資料</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>重設把命令分成兩個世代。重設之前送出的都結束了，不管有沒有收到 CQE；之後的都是新的 queue、新的命令。舊 CQ 的記憶體裡可能還看得到以前的內容，但那些已經不代表任何結果。</p>
+<p>「結束」不等於「沒做」。一筆寫入可能完全沒開始、做了一半，或全部做完只差回報，Host 分不出來。所以規格用「重送會不會造成傷害」把命令分成三類：</p>
+<div class="qr-table qv-table qv-rows" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col">類別</th><th scope="col">特點</th><th scope="col">例子</th><th scope="col">什麼時候可以重送</th></tr></thead><tbody><tr><th scope="row" data-label="類別">Unrestricted Retry</th><td data-label="特點">重做結果一樣，而且不改變任何東西</td><td data-label="例子">讀取</td><td data-label="什麼時候可以重送">馬上可以</td></tr><tr><th scope="row" data-label="類別">Delayed Retry</th><td data-label="特點">重做結果一樣，但會改變資料或狀態</td><td data-label="例子">寫入</td><td data-label="什麼時候可以重送">確定舊的那筆不會再有作用之後</td></tr><tr><th scope="row" data-label="類別">State-Dependent Retry</th><td data-label="特點">重做的結果可能不同，或會影響其他 Host</td><td data-label="例子">建立 namespace</td><td data-label="什麼時候可以重送">先查清楚原本做到哪裡，再決定</td></tr></tbody></table></div>
+<p><strong>寫入為什麼要等？</strong> 下面是規格舉的例子。Host 和第一個 controller 失去聯繫，就馬上改由第二個 controller 重送：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 250" role="img" aria-labelledby="q-115-d-f1-t"><title id="q-115-d-f1-t">時間由左到右。寫入 A 送給 controller 1 後失聯；Host 馬上向 controller 2 重送寫入 A，成功；接著寫入 B，成功；最後 controller 1 裡的舊寫入 A 才生效，資料變回 A。</title><defs><marker id="q-115-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="q-115-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="q-115-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><text x="10" y="54" text-anchor="start" class="qv-text qv-strong"><tspan x="10" dy="0">controller 1</tspan></text><text x="10" y="154" text-anchor="start" class="qv-text qv-strong"><tspan x="10" dy="0">controller 2</tspan></text><path d="M120 50 L740 50" class="qv-line qv-l-muted" marker-end="url(#q-115-d-f1-muted)"/><path d="M120 150 L740 150" class="qv-line qv-l-muted" marker-end="url(#q-115-d-f1-muted)"/><rect x="130" y="30" width="110" height="40" rx="4" class="qv-box qv-dash"/><text x="185" y="55" text-anchor="middle" class="qv-text"><tspan x="185" dy="0">寫入 A</tspan></text><text x="250" y="44" text-anchor="start" class="qv-text qv-muted"><tspan x="250" dy="0">沒有回覆</tspan></text><rect x="280" y="130" width="110" height="40" rx="4" class="qv-box "/><text x="335" y="155" text-anchor="middle" class="qv-text"><tspan x="335" dy="0">重送 A</tspan></text><rect x="430" y="130" width="110" height="40" rx="4" class="qv-box qv-soft"/><text x="485" y="155" text-anchor="middle" class="qv-text"><tspan x="485" dy="0">寫入 B</tspan></text><rect x="600" y="30" width="130" height="40" rx="4" class="qv-box qv-accent"/><text x="665" y="55" text-anchor="middle" class="qv-text"><tspan x="665" dy="0">舊的 A 生效</tspan></text><path d="M665 70 L665 190" class="qv-line qv-l-accent" marker-end="url(#q-115-d-f1-accent)"/><text x="665" y="214" text-anchor="middle" class="qv-text qv-accent"><tspan x="665" dy="0">資料變回 A，B 不見了</tspan></text></svg></div><figcaption>依 Base 2.4 Figure 891 改畫。</figcaption></figure>
+<p>同樣的內容寫兩次本來沒有關係，問題出在舊的那一筆還活著，在新資料之後才生效。所以重點是先確定舊的不會再動。</p>
+<p>在 PCIe 上，讀到 CSTS.RDY 為 0 就能確定這件事。如果連 Register 都讀不到，例如 link 斷了，就不能用這個方法，規格在 §9.6 另外說明要等多久。</p>
+<p><strong>背景工作不算在內。</strong> Sanitize 的命令很早就完成了，真正的清除在背景進行，會跨過重設繼續做（<a href="format-sanitize.html#q-130">Q130</a>）。非同步事件的請求則相反：重設時全部取消，而且不會有 CQE，要重新送。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">重設後，舊命令都會收到失敗的 CQE</th><td data-label="其實">可能完全沒有 CQE</td></tr><tr><th scope="row" data-label="容易以為">重設之後，沒完成的寫入等於沒寫</th><td data-label="其實">可能已經寫了一部分或全部</td></tr><tr><th scope="row" data-label="容易以為">寫入同樣的資料，什麼時候重送都安全</th><td data-label="其實">舊的那筆可能還沒停，會蓋掉之後的新資料</td></tr><tr><th scope="row" data-label="容易以為">命令沒有 CQE，就當作失敗再做一次</th><td data-label="其實">建立 namespace 這類命令，重做會多出一個</td></tr></tbody></table></div></section>
+</article>
+</main></div>
 <script>
 (function(){
- const root=document.querySelector('.nvme-qa'); if(!root)return;
- root.querySelectorAll('.qa-controls').forEach(x=>x.hidden=false);
- root.querySelectorAll('[data-expand]').forEach(b=>b.addEventListener('click',()=>root.querySelectorAll('.qa-answer').forEach(d=>d.open=b.dataset.expand==='true')));
- const input=root.querySelector('#qa-search'),items=[...root.querySelectorAll('.qa-question,.qa-search-item')],output=root.querySelector('#qa-count');
- if(input)input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();let n=0;items.forEach(el=>{el.hidden=!el.textContent.toLowerCase().includes(q);if(!el.hidden)n++;});output.textContent=n+' / '+items.length;});
- function reveal(){let el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el){for(let p=el;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}el.hidden=false;}}
- addEventListener('hashchange',reveal);reveal();
- let printState=[];addEventListener('beforeprint',()=>{printState=[...root.querySelectorAll('details')].map(d=>[d,d.open]);printState.forEach(([d])=>d.open=true);});addEventListener('afterprint',()=>printState.forEach(([d,open])=>d.open=open));
- const toggle=root.querySelector('[data-theme-toggle]');if(toggle)toggle.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=dark?'light':'dark';});
+ const id=location.hash.slice(1),old=/^(q-\d{3})-a-\d{2}$/.exec(id);
+ if(old&&!document.getElementById(id))location.replace('#'+old[1]);
+ const toggle=document.querySelector('[data-theme-toggle]'),root=document.documentElement;
+ if(toggle)toggle.addEventListener('click',()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';});
 })();
 </script>
 </body></html>

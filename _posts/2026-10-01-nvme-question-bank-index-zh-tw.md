@@ -107,49 +107,32 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/asynchronous-events/zh-tw/#q-089">Q89 · Q154 · Q211 · 每一種操作完成時，都會有事件通知嗎？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/asynchronous-events/zh-tw/#q-091">Q91 · 不想再等事件時，AER 怎麼收回？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/asynchronous-events/zh-tw/#q-092">Q92 · Q300 · 收到事件，但 Log 裡看不到對應的內容，是怎麼回事？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/zh-tw/#q-093">Q93 · Invalid Opcode、Invalid Field、CID Conflict 與 Sequence Error 如何區分？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/zh-tw/#q-094">Q94 · Namespace、Log、Queue、Queue Size 與 Interrupt Vector 錯誤如何定位？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/zh-tw/#q-095">Q95 · Firmware、Format 與容量錯誤為何不能只看名稱？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/zh-tw/#q-096">Q96 · Data Transfer Error、Internal Error 與 Namespace Not Ready 有何不同？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/zh-tw/#q-097">Q97 · Power Loss、Abort、SQ Deletion 與 Fused 失敗如何反映於完成？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/zh-tw/#q-098">Q98 · Host 如何依 Status、More、DNR 與 CRD 決定下一步？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/zh-tw/#q-099">Q99 · 哪些錯誤需要 Error Information？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/zh-tw/#q-100">Q100 · 如何從 Error Information 對回原始命令與錯誤欄位？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/zh-tw/#q-101">Q101 · Error Log 的 Status 必須與 CQE 完全逐 bit 相同嗎？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/zh-tw/#q-102">Q102 · 多個錯誤、Log 容量與 Error Count 如何處理？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/zh-tw/#q-103">Q103 · 非 Success CQE 沒有新增 Error Entry，一定違規嗎？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/zh-tw/#q-104">Q104 · 一般命令錯誤後，其他命令是否可以繼續？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/zh-tw/#q-105">Q105 · 哪些嚴重情況可能設定 CSTS.CFS，Host 應怎麼判斷？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/zh-tw/#q-106">Q106 · 如何交叉比對 CQE、Error Information 與 Persistent Event？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/recovery/zh-tw/#q-107">Q107 · Abort 如何用 SQID 與 CID 指定目標？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/recovery/zh-tw/#q-108">Q108 · Abort 已完成、不存在或指定錯誤 SQID／CID 的命令時會怎樣？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/recovery/zh-tw/#q-109">Q109 · 重複 Abort 與並行 Abort 如何套用 ACL？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/recovery/zh-tw/#q-110">Q110 · Abort 成功是否代表目標完全沒有執行？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/recovery/zh-tw/#q-111">Q111 · Abort 未立即中止時，目標還能正常完成嗎？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/recovery/zh-tw/#q-112">Q112 · Abort 與目標完成同時到達，Host 如何避免重複處理？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/recovery/zh-tw/#q-113">Q113 · Timeout 後一定要依 Abort、Queue Reset、Controller Reset 的順序嗎？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/recovery/zh-tw/#q-114">Q114 · Abort 本身也 Timeout，Host 應如何復原？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/recovery/zh-tw/#q-115">Q115 · Reset 後如何處理舊命令、舊完成與舊 Queue？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/recovery/zh-tw/#q-116">Q116 · 如何區分 Command Timeout、Ready Timeout 與長時間操作？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/recovery/zh-tw/#q-117">Q117 · Timeout 時如何定位提交、取得、執行、完成或 Host 處理階段？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-118">Q118 · 如何查詢 Format、Sanitize 與 Sanitize Namespace 的支援能力？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-119">Q119 · Format、Secure Erase、Subsystem Sanitize 與 Namespace Sanitize 有何差別？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-120">Q120 · Format 如何選 LBA Format、Metadata、PI 與 SES？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-121">Q121 · Format 的非法格式、參數與狀態如何回報？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-122">Q122 · Format 期間哪些 Admin 操作可以繼續？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-123">Q123 · Format 過程遇到 Reset 或斷電，如何判斷結果？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-124">Q124 · Format 成功後哪些 Identify 與 Namespace 狀態要更新？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-125">Q125 · Format 失敗時如何使用 CQE、Error Log 與 PEL？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-126">Q126 · SANICAP 如何表示 Block Erase、Overwrite 與 Crypto Erase？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-127">Q127 · NDAS、Overwrite Pattern、Pass Count 與反轉 Pattern 如何使用？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-128">Q128 · SPROG、SOS、SANS 與 GDE／NDE 要怎麼一起看？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-129">Q129 · Subsystem Sanitize 期間哪些 Command 允許執行？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-130">Q130 · Sanitize 遇到 Reset 或 Power Loss 會繼續嗎？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-131">Q131 · 成功、失敗與 Failure Mode 在 Log 中如何區分？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-132">Q132 · Exit Failure Mode 能做什麼，不能做什麼？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-133">Q133 · Sanitize 的 AER 與 PEL 應在何時產生？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-134">Q134 · Namespace Sanitize 如何指定目標並確認其他 Namespace 未被清除？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-135">Q135 · Namespace Sanitize 遇到不存在、Inactive 或不支援的目標如何回應？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/errors/zh-tw/#q-094">Q94 · Q95 · Status 的名稱很像時，怎麼知道該改哪裡？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/errors/zh-tw/#q-096">Q96 · Data Transfer Error、Internal Error、Namespace Not Ready，問題各在哪裡？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/errors/zh-tw/#q-097">Q97 · 命令被中止時，怎麼從 Status 看出是誰造成的？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/errors/zh-tw/#q-099">Q99 · Q103 · Q301 · 命令失敗了，Error Information log 一定會多一筆紀錄嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/errors/zh-tw/#q-100">Q100 · Q101 · Q102 · 怎麼把一筆錯誤紀錄，對回出錯的命令和欄位？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/errors/zh-tw/#q-104">Q104 · 一筆命令失敗，會不會影響其他命令？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/errors/zh-tw/#q-106">Q106 · Q302 · Q320 · 幾種紀錄對不起來時，怎麼判斷是不是韌體有問題？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/recovery/zh-tw/#q-107">Q107 · Q109 · Abort 怎麼指定要中止的命令？一次可以送幾筆？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/recovery/zh-tw/#q-110">Q110 · Q108 · Q111 · Abort 成功完成，目標命令就一定停了嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/recovery/zh-tw/#q-112">Q112 · Q312 · 送出 Abort 之後，會收到幾筆 CQE？順序是什麼？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/recovery/zh-tw/#q-113">Q113 · Q114 · 命令逾時之後，有哪些恢復方法？要照順序做嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/recovery/zh-tw/#q-115">Q115 · 重設之後，還沒完成的命令怎麼辦？可以直接重送嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/recovery/zh-tw/#q-116">Q116 · 該等多久才算逾時？規格有沒有規定？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/recovery/zh-tw/#q-117">Q117 · 命令一直沒有完成，怎麼看出卡在哪一段？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-118">Q118 · Q126 · 怎麼知道裝置支援哪些清除方法？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-119">Q119 · Format、Secure Erase 和 Sanitize 差在哪裡？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-120">Q120 · Q124 · Format 會改變什麼？做完之後要重新讀哪些資料？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-121">Q121 · Format 被拒絕，通常是什麼原因？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-122">Q122 · Q129 · Format 或清除進行中，還能送哪些命令？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-123">Q123 · Q125 · Format 中途斷電或重設，怎麼知道有沒有做完？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-127">Q127 · 清除之後，讀出來會是什麼？NDAS 有什麼用？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-128">Q128 · Q306 · Sanitize 的命令已經成功，為什麼還在進行中？怎麼看進度？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-130">Q130 · 清除到一半重設或斷電，會停下來嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-131">Q131 · Q132 · 清除失敗之後，要怎麼恢復？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-133">Q133 · 清除結束時，Host 會怎麼知道？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-134">Q134 · Q135 · 怎麼只清除一個 namespace？會影響其他的嗎？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/zh-tw/#q-136">Q136 · Firmware Slot 的數量、唯讀限制與使用狀態從哪裡查？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/zh-tw/#q-137">Q137 · Firmware Image Download 如何使用 OFST 與 NUMD？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/zh-tw/#q-138">Q138 · 下載重疊、缺漏、順序與無效 Image 如何處理？</a></li>
