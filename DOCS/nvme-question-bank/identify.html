@@ -248,326 +248,88 @@ html[data-theme="dark"] .spec-teaching[data-spec-series="nvme"] { --st-accent:#7
  .spec-teaching .st-step { break-inside:avoid; }
 }
 </style></head><body class="qr-standalone">
-<div class="nvme-quickref nvme-qa spec-teaching" data-spec-series="nvme">
-<nav class="qr-top" aria-label="題庫與版本"><a href="#content">跳到內容</a><a href="index.html">題庫總索引</a><a href="/nvme/question-bank/identify/zh-tw/">Pages 中文</a><a href="/nvme/question-bank/identify/en/">English</a></nav>
-<button class="qa-theme" type="button" data-theme-toggle>切換明／暗色</button>
-<main id="content"><p class="qr-eyebrow">NVMe · Q1–328</p>
+<div class="nvme-quickref nvme-qa spec-teaching qv" data-spec-series="nvme">
+<nav class="qv-top" aria-label="題庫與版本"><a href="index.html">題庫總索引</a><a href="/nvme/question-bank/identify/zh-tw/">重點版</a><a href="/nvme/question-bank/identify/en/">Key points (English)</a><button type="button" data-theme-toggle>切換明暗</button></nav>
+<main id="content">
 <div class="st-specs" aria-label="Specification editions"><span>NVM Express Base 2.4</span><span>NVM Command Set 1.3</span><span>NVMe over PCIe Transport 1.4</span></div>
-<header><p class="qa-range">Q44–Q53</p><h1>Identify 與能力探索</h1><aside class="st-context"><p>Identify 是查詢物件能力與屬性的命令。CNS（Controller or Namespace Structure）選擇回覆結構，NSID（Namespace Identifier）識別 namespace；需要命令集專屬資料時，還會用到 CSI（Command Set Identifier）。namespace 是可由命令指定的邏輯儲存空間。</p></aside><p class="qr-intro">Identify 提供多種查詢結構。先確定要查哪個物件、需要哪一種資訊，再選擇 CNS、CSI、NSID 及其他欄位。本冊分別說明能力、目前配置與清單變更，讓你知道不同回覆如何互相補充，以及哪些差異才可能構成矛盾。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>CNS</dt><dd>Controller or Namespace Structure，選擇Identify回傳結構</dd></div><div><dt>CSI</dt><dd>Command Set Identifier，命令集識別碼</dd></div><div><dt>NSID</dt><dd>Namespace Identifier，邏輯儲存空間識別碼</dd></div></dl><p>每個問題都接著完整解說，依內容帶讀欄位、比較機制或追蹤流程。先看本冊總覽，再沿問題閱讀；必要條件與正常路徑直接顯示。所有數字案例均為教學假設；Status 以 SCT/SC 表示，代碼後的 h 代表十六進位。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>SCT</dt><dd>Status Code Type，完成狀態代碼類型</dd></div></dl></header>
-<section id="overview" class="qa-overview"><h2>先選問題，再選 Identify 結構</h2><p class="qa-takeaway">每個 CNS 回答的問題不同。namespace 已配置，只表示它存在，不能直接推論目前這個 controller 已能存取它。</p>
-<div class="qr-table" tabindex="0" role="region" aria-label="可橫向捲動的比較表"><table><thead><tr><th scope="col">想知道什麼</th><th scope="col">查詢入口</th><th scope="col">回覆如何使用</th></tr></thead><tbody><tr><td>controller 宣告的能力</td><td>CNS=01h</td><td>讀取 OACS、ONCS、MDTS 等欄位，並依各欄位的有效條件判讀</td></tr><tr><td>目前可存取的 namespaces</td><td>CNS=02h</td><td>取得此 controller 的 Active List；這不是全部已配置 namespace 的清單</td></tr><tr><td>已配置的 namespaces</td><td>支援 Namespace Management 時用 CNS=10h</td><td>清單可包含未 attach 到此 controller 的 namespace</td></tr><tr><td>單一 NVM namespace 的格式</td><td>CNS=00h；需要時加 CNS=05h、CSI=00h</td><td>NSZE／NCAP、FLBAS、LBAF 與 PI 格式共同解讀</td></tr><tr><td>不依賴命令集的 namespace 屬性</td><td>CNS=08h</td><td>使用此結構解讀共通屬性，不要套用 NVM 特定 LBA 格式結構的欄位位置</td></tr></tbody></table><dl class="st-terms" aria-label="本段名詞"><div><dt>PI</dt><dd>Protection Information，資料保護資訊</dd></div><div><dt>LBA</dt><dd>Logical Block Address，邏輯區塊位址</dd></div></dl></div>
-<p><strong>舉例看懂：</strong>假設 Allocated List={1,2}，而目前 controller 的 Active List={1}。這表示 namespace 2 不在此 controller 的 Active List 中，但不能據此判定它已被刪除。下一步應確認附加關係及適用狀態，並保留 controller 身分與查詢時間，讓前後資料可以正確比較。</p>
-<p class="qa-citations">來源：<a href="#ref-idcmd">Base 2.4 §5.2.14.1</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-idlist">Base 2.4 §5.2.14.2.2–5.2.14.2.19, 5.2.14.3.1–5.2.14.3.2</a> · <a href="#ref-idns">NVM Command Set 1.3 §4.1.5.1–4.1.5.4</a> · <a href="#ref-nsmanage">Base 2.4 §5.2.24–5.2.25, 8.1.17</a></p>
-</section>
-<section class="qa-lesson"><h2>先把觀念接起來</h2>
-<article><h3>教學 1 · 先查控制器，再找可存取的 namespace</h3><p>Identify Controller 描述 controller 的能力與屬性；Identify Namespace 描述指定 namespace 的格式及容量；Active List 則列出目前可經由這個 controller 使用的 namespace。先用 Active List 取得可存取的 NSID，再逐一讀取格式與容量；控制器能力則由 Identify Controller 補足。不能只讀到 Controller.NN，就認定 NSID 從 1 到 NN 全都存在，而且全部可存取。</p>
+<header><p class="qv-edition">NVMe 自問自答題庫 · 詳細版</p><h1>Identify：認識 controller 和 namespace</h1><p class="qv-intro">暫存器只能說明最基本的能力，其他資料要靠 Identify 命令查詢。這一冊先講怎麼選對要查的資料、怎麼看懂常用欄位，再講 namespace 的清單為什麼有好幾種。後半談三個實際會遇到的問題：宣告支援和實際行為不同怎麼看、namespace 變動後要重查什麼、更新韌體後哪些資料會變。</p><p class="qv-note">undefined 表示規格沒有規定結果。頁碼是文件上印的頁碼，Base 2.4 的 PDF 頁碼要再加 26。</p></header>
+<nav class="qv-list" id="question-index" aria-label="本冊題目"><ol>
+<li><a href="#q-044"><span class="qv-number">Q44</span>一個 Identify 命令，怎麼查到這麼多種資料？</a></li>
+<li><a href="#q-049"><span class="qv-number">Q49</span>Identify Controller 的識別資訊和能力欄位怎麼看？</a></li>
+<li><a href="#q-045"><span class="qv-number">Q45</span>Active 和 Allocated 的 namespace 清單差在哪裡？</a></li>
+<li><a href="#q-050"><span class="qv-number">Q50</span>Identify 說支援，實際卻失敗，是誰錯了？</a></li>
+<li><a href="#q-051"><span class="qv-number">Q51</span>namespace 變動之後，要重新查哪些資料？</a></li>
+<li><a href="#q-052"><span class="qv-number">Q52</span>更新韌體或重設之後，哪些 Identify 資料會改變？</a></li>
+</ol></nav>
+<article class="qv-question" id="q-044" data-question="44" data-merged="46 47 48"><span class="qv-anchor" id="q-046"></span><span class="qv-anchor" id="q-047"></span><span class="qv-anchor" id="q-048"></span><h2><span class="qv-number">Q44 · Q46 · Q47 · Q48</span>一個 Identify 命令，怎麼查到這麼多種資料？</h2>
+<section><h3>答案</h3><p class="qv-answer">靠 CNS 欄位選擇。不同的 CNS 值回傳不同的資料，例如 controller 的能力、某個 namespace 的屬性，或 namespace 的清單。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/identify.html#figure-b336">Figure 336</a>（338–339 頁）</th><td data-label="看哪裡">CNS 的定義，以及 NSID、CNTID、CSI 三欄的 Y 和 N</td><td data-label="讀出什麼">每種資料要搭配哪些欄位</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/identify.html#figure-b333">Figure 333–334</a>（337 頁）</th><td data-label="看哪裡">CNS、CNTID、CSI 欄位</td><td data-label="讀出什麼">這些欄位放在命令的哪裡</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 337（340 頁）</th><td data-label="看哪裡">命令集的編號</td><td data-label="讀出什麼">CSI 可以填哪些命令集</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §5.2.14（337 頁）</th><td data-label="看哪裡">Figure 335 後面的說明文字</td><td data-label="讀出什麼">不支援時回哪個 Status</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>Identify 像一個查詢櫃台，CNS 就是要填的「查詢項目」。每次只回一種資料，長度固定 4 KiB。</p>
+<p>常用的項目可以依描述的對象分成幾類：</p>
+<div class="qr-table qv-table" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col">想知道什麼</th><th scope="col">查哪一種資料</th><th scope="col">還要指定什麼</th></tr></thead><tbody><tr><th scope="row">這個 controller 的能力</th><td>Identify Controller</td><td>不用</td></tr><tr><th scope="row">某個 namespace 的屬性</th><td>Identify Namespace</td><td>NSID</td></tr><tr><th scope="row">有哪些 namespace 可以用</th><td>Active Namespace ID list</td><td>NSID，代表從哪個編號之後開始列</td></tr><tr><th scope="row">某個命令集專用的資料</th><td>I/O Command Set specific 的版本</td><td>CSI，有些還要 NSID</td></tr><tr><th scope="row">subsystem 裡有哪些 controller</th><td>Controller List</td><td>CNTID，代表從哪個編號開始列</td></tr><tr><th scope="row">儲存空間怎麼分組</th><td>NVM Set List、Endurance Group List、Domain List</td><td>依各自的說明</td></tr><tr><th scope="row">虛擬化的 controller 關係</th><td>Secondary Controller list</td><td>CNTID</td></tr></tbody></table></div>
+<p>為什麼同一個 namespace 的屬性要分成好幾份？因為 NVMe 支援的命令集不只一種。和命令集無關的資料放在共用的一份，只有特定命令集才用得到的另外放，要用 CSI 說明是哪一種。Host 看不懂某個命令集時，仍然可以讀共用的那一份。</p>
+<p>Figure 336 的表格值得學會怎麼讀。每一列的 Y 和 N 說明哪些欄位會用到；沒用到的欄位應該填 0。O/M 欄說明這一項是必備還是選配，選配的項目要先確認支援。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">CNS 是 namespace 的編號</th><td data-label="其實">CNS 選的是資料種類，NSID 才是 namespace 的編號</td></tr><tr><th scope="row" data-label="容易以為">查清單時，NSID 填的是想查的 namespace</th><td data-label="其實">這時 NSID 是起點，清單只列出比它大的編號，填 0 表示從頭列</td></tr><tr><th scope="row" data-label="容易以為">沒用到的 CSI 可以隨便填</th><td data-label="其實">應該填 0。填了別的值，controller 可以回 Invalid Field in Command</td></tr><tr><th scope="row" data-label="容易以為">清單沒填滿就是有錯</th><td data-label="其實">項目比較少時，後面會補 0</td></tr></tbody></table></div></section>
 </article>
-<article><h3>教學 2 · 欄位是位元遮罩還是索引，會改變算式</h3><p>解讀數值前，先確認欄位的資料型態：CNS 選擇資料結構，CSI 選擇命令集，bitmap 的各位元代表不同能力，index 則指出清單中的某一筆。例如讀取 LBA 格式時，先從 FLBAS 解出索引，再讀取對應的 LBAF 描述；不能把 FLBAS 的原始數字直接當成 byte 數。知道數值用來選擇什麼，比單獨背下十六進位值更容易正確運用。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>LBA</dt><dd>Logical Block Address，邏輯區塊位址</dd></div></dl>
+<article class="qv-question" id="q-049" data-question="49" data-merged=""><h2><span class="qv-number">Q49</span>Identify Controller 的識別資訊和能力欄位怎麼看？</h2>
+<section><h3>答案</h3><p class="qv-answer">識別資訊回答「這是誰」：SN 是序號，MN 是型號，FR 是目前執行中的韌體版本。能力欄位回答「能做什麼」：OACS 和 ONCS 列出選配的命令，MDTS 限制一筆命令最多傳多少資料。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/identify.html#figure-b338">Figure 338</a>（340 頁）</th><td data-label="看哪裡">SN、MN、FR</td><td data-label="讀出什麼">裝置的身分和目前的韌體</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/identify.html#figure-b338">Figure 338</a>（342 頁）</th><td data-label="看哪裡">MDTS、CNTLID、VER</td><td data-label="讀出什麼">單筆命令的資料上限、controller 的編號和規格版本</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/identify.html#figure-b338">Figure 338</a>（352–353 頁）</th><td data-label="看哪裡">OACS 的各個位元</td><td data-label="讀出什麼">支援哪些選配的 Admin 命令</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/identify.html#figure-b338">Figure 338</a>（370–371 頁）</th><td data-label="看哪裡">ONCS 的各個位元</td><td data-label="讀出什麼">支援哪些選配的 I/O 命令</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §4.7.1（174 頁）</th><td data-label="看哪裡">三種識別碼的說明</td><td data-label="讀出什麼">應該用什麼來辨認裝置</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>這份資料有上百個欄位，不需要從頭背到尾。先分清楚一個欄位屬於哪一種，就知道該怎麼用：</p>
+<div class="qr-table qv-table" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col">種類</th><th scope="col">例子</th><th scope="col">用途</th></tr></thead><tbody><tr><th scope="row">身分</th><td>SN、MN、CNTLID</td><td>認出是哪一個裝置、哪一個 controller</td></tr><tr><th scope="row">目前狀態</th><td>FR</td><td>現在執行的是哪一版韌體</td></tr><tr><th scope="row">支不支援</th><td>OACS、ONCS</td><td>某個選配命令能不能用</td></tr><tr><th scope="row">數量和大小的上限</th><td>MDTS、ACL、NN</td><td>一次最多多少</td></tr></tbody></table></div>
+<p><strong>身分欄位</strong>有一個容易用錯的地方。要辨認一個 NVM subsystem，規格建議用 NQN，不是只看序號。用 PCI Vendor ID、SN、MN 組合起來，是給還沒有 NQN 的舊裝置用的方法。CNTLID 只在同一個 subsystem 裡不重複，單獨拿來比較沒有意義。</p>
+<p><strong>支不支援</strong>用一個位元代表一種能力。OACS 管 Admin 命令，例如韌體更新、Format、自我測試；ONCS 管 I/O 命令。controller 支援好幾種命令集時，ONCS 回報的是合起來的結果，要知道個別命令集的情況，得查 <a href="#q-050">Q50</a> 提到的 log。</p>
+<p><strong>MDTS</strong> 用 2 的次方表示，單位是 controller 支援的最小 page。命令要求的資料超過這個上限，會得到 Invalid Field in Command，所以比較大的讀寫要由 Host 拆成好幾筆。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">FR 是韌體檔案裡最新的版本</th><td data-label="其實">FR 是目前正在執行的版本。已經下載但還沒啟用的，要看 Firmware Slot Information log</td></tr><tr><th scope="row" data-label="容易以為">序號相同，就是同一個 controller</th><td data-label="其實">同一個 subsystem 的所有 controller 序號都一樣，要用 CNTLID 區分</td></tr><tr><th scope="row" data-label="容易以為">MDTS 是效能最好的傳輸大小</th><td data-label="其實">它只是上限，和效能無關</td></tr><tr><th scope="row" data-label="容易以為">ONCS 的某個位元是 1，每個命令集都能用那個命令</th><td data-label="其實">支援好幾種命令集時，那是合起來的結果</td></tr></tbody></table></div></section>
 </article>
-<article><h3>教學 3 · 查詢結果也有時間</h3><p>要觀察管理操作的結果，必須等操作成功後再查詢：Create 成功後查 Allocated List，Attach 成功後查目標 controller 的 Active List。如果另一個管理者同時修改配置，兩份清單可能來自不同時點。先確認查詢順序及對象，再判斷 controller 是否漏了更新，才能避免把正常的時間差當成錯誤。</p>
+<article class="qv-question" id="q-045" data-question="45" data-merged=""><h2><span class="qv-number">Q45</span>Active 和 Allocated 的 namespace 清單差在哪裡？</h2>
+<section><h3>答案</h3><p class="qv-answer">Active 清單列出接到這個 controller、可以直接使用的 namespace。Allocated 清單列出整個 NVM subsystem 裡存在的 namespace，包括沒有接到這裡的。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 §5.2.14.2.2（387 頁）</th><td data-label="看哪裡">整節</td><td data-label="讀出什麼">Active 清單的內容和排列方式</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §5.2.14.2.9（395 頁）</th><td data-label="看哪裡">整節</td><td data-label="讀出什麼">Allocated 清單的內容</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 65–66（79 頁）</th><td data-label="看哪裡">Allocated、Active 的範圍</td><td data-label="讀出什麼">兩種分類的關係</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §5.2.14.2.3（387 頁）</th><td data-label="看哪裡">描述 NID 的那一段</td><td data-label="讀出什麼">識別碼在 namespace 存在期間不會改變</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §4.7.1（174–175 頁）</th><td data-label="看哪裡">Namespace Unique Identifier</td><td data-label="讀出什麼">哪些識別碼可以認出同一個 namespace</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>用一個例子看最清楚。假設 subsystem 裡有三個 namespace，兩個 controller 各接了一部分：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 280" role="img" aria-labelledby="q-045-d-f1-t"><title id="q-045-d-f1-t">NVM subsystem 裡有 namespace 1、2、3。Controller A 接了 1 和 2，Controller B 接了 2。Allocated 清單在兩邊都是 1、2、3；Active 清單在 A 是 1、2，在 B 是 2。</title><defs><marker id="q-045-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="q-045-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="q-045-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><rect x="10" y="20" width="170" height="60" rx="4" class="qv-box qv-soft"/><text x="95" y="45" text-anchor="middle" class="qv-text"><tspan x="95" dy="0">Controller A</tspan><tspan x="95" dy="20">Active：1、2</tspan></text><rect x="10" y="190" width="170" height="60" rx="4" class="qv-box qv-soft"/><text x="95" y="215" text-anchor="middle" class="qv-text"><tspan x="95" dy="0">Controller B</tspan><tspan x="95" dy="20">Active：2</tspan></text><rect x="290" y="10" width="180" height="260" rx="4" class="qv-box "/><text x="380" y="36" text-anchor="middle" class="qv-text qv-strong"><tspan x="380" dy="0">NVM subsystem</tspan></text><rect x="315" y="54" width="130" height="50" rx="4" class="qv-box "/><text x="380" y="84" text-anchor="middle" class="qv-text"><tspan x="380" dy="0">Namespace 1</tspan></text><rect x="315" y="124" width="130" height="50" rx="4" class="qv-box "/><text x="380" y="154" text-anchor="middle" class="qv-text"><tspan x="380" dy="0">Namespace 2</tspan></text><rect x="315" y="194" width="130" height="50" rx="4" class="qv-box qv-dash"/><text x="380" y="224" text-anchor="middle" class="qv-text"><tspan x="380" dy="0">Namespace 3</tspan></text><path d="M184 44 L311 76" class="qv-line qv-l-accent"/><path d="M184 60 L311 140" class="qv-line qv-l-accent"/><path d="M184 216 L311 156" class="qv-line qv-l-accent"/><text x="500" y="84" text-anchor="start" class="qv-text"><tspan x="500" dy="0">兩個 controller 看到的</tspan><tspan x="500" dy="20">Allocated 清單相同：1、2、3</tspan></text><text x="500" y="216" text-anchor="start" class="qv-text qv-muted"><tspan x="500" dy="0">3 已經建立，</tspan><tspan x="500" dy="20">但還沒有接到任何 controller</tspan></text></svg></div><figcaption>依 Base 2.4 §3.2.1 和 §5.2.14.2 的定義舉例。</figcaption></figure>
+<p>Namespace 3 已經占用了空間，但從 Active 清單看不到它。只看 Active 清單，可能誤以為空間不見了。</p>
+<p>Active 清單是每個 controller 自己的，所以兩個 controller 的結果可以不同。Allocated 清單描述整個 subsystem，支援 namespace 管理的 controller 必須提供，其他 controller 則是選配。</p>
+<p>第三種資料是 Namespace Identification Descriptor list。它不列出 namespace，而是回答「這一個到底是誰」。識別碼在建立時就決定，在 namespace 存在期間不會改變；NSID 則可能在 namespace 刪除後給別人使用。所以要記住一個 namespace 時，應該記識別碼。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">Active 表示正在讀寫</th><td data-label="其實">只表示已經接到這個 controller，和有沒有讀寫無關</td></tr><tr><th scope="row" data-label="容易以為">不在 Active 清單，就是不存在</th><td data-label="其實">可能存在但沒有接到這裡，要看 Allocated 清單</td></tr><tr><th scope="row" data-label="容易以為">NSID 相同，就是同一個 namespace</th><td data-label="其實">原來的可能已經刪除，同一個編號換成了新的 namespace</td></tr><tr><th scope="row" data-label="容易以為">清單一次就列完</th><td data-label="其實">一次最多 1,024 個，超過時要從最後一個編號繼續查</td></tr></tbody></table></div></section>
 </article>
-</section>
-<details class="qa-glossary st-glossary"><summary>需要時回顧本篇名詞</summary><dl><dt>Controller / namespace</dt><dd>controller 接收命令並管理存取；namespace 是命令可指定的一份邏輯儲存空間。NVM subsystem 則包含 controller 與非揮發儲存資源，同一 subsystem 可以有多個 controller。</dd><dt>SQ / CQ / SQE / CQE</dt><dd>Submission Queue（SQ）是提交佇列，Completion Queue（CQ）是完成佇列；SQE 與 CQE 分別是其中的一筆命令及完成項目。QID 識別 queue，CID 區分同一 SQ 中尚未完成的命令，NSID 則識別 namespace。</dd><dt>Register / Identify / Feature / Log</dt><dd>Register 提供可存取的控制或狀態資訊；Identify 查詢物件的能力與屬性；Feature 用來讀取或變更工作設定；Log Page 回報特定種類的狀態或紀錄。FID、LID、CNS、CSI 則分別用來選擇 Feature、Log Page、Identify 資料結構及命令集。</dd><dt>index / offset / zero-based</dt><dd>index 指出清單中的第幾筆，通常從 0 起算；offset 表示與起點相隔多遠，解讀時必須確認單位。若數量欄位採 zero-based 編碼，實際數量等於欄位值加 1；但不是所有欄位看到 0 都要加 1。Dword 是 4 bytes，1 byte 是 8 bits。</dd><dt>Scope / reset / retention</dt><dd>scope 表示操作影響哪些物件；retention 表示狀態是否保留。清除 CC.EN 所觸發的 Controller Reset，是 Controller Level Reset（CLR）的一種。同屬 CLR 的不同觸發方式，仍可能採用不同的 Register 保留規則。</dd></dl></details>
-<div class="qa-controls" hidden><label>搜尋本頁 <input type="search" id="qa-search" placeholder="題號、欄位或關鍵字"></label><button type="button" data-expand="true">展開全部解答</button><button type="button" data-expand="false">收合全部解答</button><output id="qa-count" aria-live="polite"></output></div>
-<section id="question-index"><h2>本冊題目</h2><ol class="qa-index">
-<li><a href="#q-044">Q44 · Identify Controller 與 Identify Namespace 分別提供哪些重要資訊？</a></li>
-<li><a href="#q-045">Q45 · Active Namespace ID List、Allocated Namespace ID List 及 Namespace Descriptor List 有什麼差異？</a></li>
-<li><a href="#q-046">Q46 · Controller List、UUID List 及 I/O Command Set Identify 資料分別有什麼用途？</a></li>
-<li><a href="#q-047">Q47 · NVM Set、Endurance Group、Domain 及 Secondary Controller 資訊應從哪種 Identify 資料取得？</a></li>
-<li><a href="#q-048">Q48 · CNS、CSI、NSID 或 UUID Index 不支援或不合法時，Controller 應如何回應？</a></li>
-<li><a href="#q-049">Q49 · Serial Number、Model Number、Firmware Revision、MDTS 及 Optional Admin Command 欄位應如何解讀？</a></li>
-<li><a href="#q-050">Q50 · Identify 宣告支援某功能後，應如何透過對應 Command 及 Commands Supported and Effects Log 驗證？</a></li>
-<li><a href="#q-051">Q51 · Namespace 建立、刪除、Attach、Detach 或 Format 後，哪些 Identify 資料與 Namespace List 應更新？</a></li>
-<li><a href="#q-052">Q52 · Firmware Activation、Reset 及 Power Cycle 後，哪些 Identify 資料可能改變，哪些應保持不變？</a></li>
-<li><a href="#q-053">Q53 · Identify、Feature、Log Page 與實際 Command 行為不一致時，應如何定位問題？</a></li>
-</ol></section>
-<article class="qa-question" id="q-044" data-question="44" data-answer-kind="compare"><h2><a class="qa-qid" href="#q-044">Q44</a> Identify Controller 與 Identify Namespace 分別提供哪些重要資訊？</h2>
-
-<details open class="qa-answer" id="q-044-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-044-a-01">Identify Controller 用來了解 controller 支援哪些能力；Identify Namespace 則用來了解指定 namespace 的容量、格式及資料保護設定。先分清楚查詢對象，才知道該讀哪一組欄位。</p><div class="qa-sections">
-<section class="qa-section" id="q-044-s-01" data-answer-section="1"><h3><span>1.</span> 差別在哪裡</h3>
-<span class="qa-anchor" id="q-044-a-02"></span><p>Identify Controller 以接收命令的 controller 為查詢入口。Namespace 資料則要搭配 NSID、CNS 及 CSI，確認要查的是哪個 namespace，以及哪一種資料結構。</p>
-<span class="qa-anchor" id="q-044-a-04"></span><p>Controller 看 SN、MN、FR、MDTS、OACS、ONCS、LPA、SQES／CQES；NVM Namespace 看 NSZE／NCAP／NUSE、FLBAS／LBAF、MC／DPC／DPS、原子性及群組識別。</p>
-</section>
-<section class="qa-section" id="q-044-s-02" data-answer-section="2"><h3><span>2.</span> 如何選擇與確認</h3>
-<span class="qa-anchor" id="q-044-a-03"></span><p>基本查詢入口是 CNS01h 的 Controller 資料，以及 CNS00h 的 NVM Namespace 資料。CNS05h／06h 查詢命令集特定的補充結構，CNS08h 則提供不依賴特定命令集的 Namespace 資料。</p>
-<span class="qa-anchor" id="q-044-a-05"></span><p>先查 Controller 資料及 Active Namespace ID List，再逐一查詢各 namespace 適用的資料結構。計算容量時，使用目前選定的 LBA format，將 block 數換算成 bytes。</p>
-<span class="qa-anchor" id="q-044-a-06"></span><p>Identify 回傳 4096-byte 結構與成功 CQE。例：NSZE=8192、LBADS=12，邏輯位址空間為 8192×4096=32 MiB。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>CQE</dt><dd>Completion Queue Entry，佇列中的完成項目</dd></div></dl>
-</section>
-<section class="qa-section" id="q-044-s-03" data-answer-section="3"><h3><span>3.</span> 比較時要保留的條件</h3>
-<span class="qa-anchor" id="q-044-a-07"></span><p>不支援 CNS 時，回報 Invalid Field（0/02h）；namespace 所屬命令集不支援該 CNS 時，回報 Invalid I/O Command Set（1/2Ch）。至於 NSID 是否合法，則依該 CNS 的使用規則判斷。</p>
-<span class="qa-anchor" id="q-044-a-16"></span><p>controller 宣告支援某個命令，不代表每個 namespace 都具備適合的格式，或目前都能由此 controller 存取。因此，驗證時必須同時確認 controller 能力與目標 namespace 的條件。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-idcmd">Base 2.4 §5.2.14.1</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-idns">NVM Command Set 1.3 §4.1.5.1–4.1.5.4</a> · <a href="#ref-idlist">Base 2.4 §5.2.14.2.2–5.2.14.2.19, 5.2.14.3.1–5.2.14.3.2</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-044-a-17"></span><span class="qa-anchor" id="q-044-a-08"></span><span class="qa-anchor" id="q-044-a-09"></span><span class="qa-anchor" id="q-044-a-10"></span><span class="qa-anchor" id="q-044-a-11"></span><span class="qa-anchor" id="q-044-a-12"></span><span class="qa-anchor" id="q-044-a-13"></span><span class="qa-anchor" id="q-044-a-14"></span><span class="qa-anchor" id="q-044-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-idcmd">Base 2.4 §5.2.14.1</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-idns">NVM Command Set 1.3 §4.1.5.1–4.1.5.4</a> · <a href="#ref-idlist">Base 2.4 §5.2.14.2.2–5.2.14.2.19, 5.2.14.3.1–5.2.14.3.2</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-045" data-question="45" data-answer-kind="compare"><h2><a class="qa-qid" href="#q-045">Q45</a> Active Namespace ID List、Allocated Namespace ID List 及 Namespace Descriptor List 有什麼差異？</h2>
-
-<details open class="qa-answer" id="q-045-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-045-a-01">這三種查詢分別回答：哪些 namespace 可由此 controller 使用、哪些 namespace 已經配置，以及某個 namespace 有哪些識別資料。它們不是同一份清單的不同名稱。</p><div class="qa-sections">
-<section class="qa-section" id="q-045-s-01" data-answer-section="1"><h3><span>1.</span> 差別在哪裡</h3>
-<span class="qa-anchor" id="q-045-a-02"></span><p>Active List 反映此 controller 可使用的 namespace；Allocated List 可以包含已配置但尚未附加的 namespace。Descriptor List 則不是 namespace 名單，而是單一 NSID 的識別屬性集合。</p>
-<span class="qa-anchor" id="q-045-a-04"></span><p>查詢 ID List 時，NSID 是分頁的起點，回傳清單列出大於該起點的 ID。Descriptor 則透過 NIDT、NIDL、NID 描述識別資料，例如 EUI64、NGUID、UUID 或 CSI；它不是用來列出其他 namespace。</p>
-</section>
-<section class="qa-section" id="q-045-s-02" data-answer-section="2"><h3><span>2.</span> 如何選擇與確認</h3>
-<span class="qa-anchor" id="q-045-a-03"></span><p>CNS02h 查詢 Active List，CNS10h 查詢 Allocated List，CNS03h 查詢 Namespace Identification Descriptor List。使用 Allocated List 查詢前，還要確認 Namespace Management 支援能力。</p>
-<span class="qa-anchor" id="q-045-a-05"></span><p>讀取 ID List 時，先以 NSID=0 查詢，再依回傳的遞增 ID 繼續讀取下一批。查詢 Descriptor List 時，NSID 改為指定要查的 namespace。因此，同一個 NSID 欄位在這兩類查詢中的用途不同。</p>
-<span class="qa-anchor" id="q-045-a-06"></span><p>例如 Allocated={1,3,8}，而 Active={1,8}，表示 namespace 3 已配置，但目前不在此 controller 的 Active List 中。這個差異本身不代表 namespace 3 已損壞。</p>
-</section>
-<section class="qa-section" id="q-045-s-03" data-answer-section="3"><h3><span>3.</span> 比較時要保留的條件</h3>
-<span class="qa-anchor" id="q-045-a-07"></span><p>CNS02h 或 CNS10h 若將起點設為 FFFFFFFEh 或 FFFFFFFFh，必須回報 Invalid Namespace or Format（0/0Bh）。若問題是 controller 不支援所選 CNS，則回報 0/02h。</p>
-<span class="qa-anchor" id="q-045-a-16"></span><p>跨時間比對 namespace 時，使用 Descriptor 提供的穩定識別資料，不要假設 NSID 永遠不變。如果分頁讀取期間發生配置變更，則需重新取得彼此一致的清單內容。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-idlist">Base 2.4 §5.2.14.2.2–5.2.14.2.19, 5.2.14.3.1–5.2.14.3.2</a> · <a href="#ref-nsid">Base 2.4 §3.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-045-a-17"></span><span class="qa-anchor" id="q-045-a-08"></span><span class="qa-anchor" id="q-045-a-09"></span><span class="qa-anchor" id="q-045-a-10"></span><span class="qa-anchor" id="q-045-a-11"></span><span class="qa-anchor" id="q-045-a-12"></span><span class="qa-anchor" id="q-045-a-13"></span><span class="qa-anchor" id="q-045-a-14"></span><span class="qa-anchor" id="q-045-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-idlist">Base 2.4 §5.2.14.2.2–5.2.14.2.19, 5.2.14.3.1–5.2.14.3.2</a> · <a href="#ref-nsid">Base 2.4 §3.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-046" data-question="46" data-answer-kind="compare"><h2><a class="qa-qid" href="#q-046">Q46</a> Controller List、UUID List 及 I/O Command Set Identify 資料分別有什麼用途？</h2>
-
-<details open class="qa-answer" id="q-046-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-046-a-01">這些資料分別回答三個問題：哪些 controller 與 namespace 有存取關係、應使用哪一套廠商定義解讀資料，以及哪些 I/O command sets 可以同時使用。</p><div class="qa-sections">
-<section class="qa-section" id="q-046-s-01" data-answer-section="1"><h3><span>1.</span> 差別在哪裡</h3>
-<span class="qa-anchor" id="q-046-a-02"></span><p>Controller List 描述 controller 的名單或附加關係。UUID List 則讓 Host 選擇廠商特定資料所使用的定義；它與 namespace 自身的 UUID Descriptor 是不同資訊。</p>
-<span class="qa-anchor" id="q-046-a-04"></span><p>CNTID 的用途取決於 CNS，可能是清單的查詢起點，也可能指定目標 controller。UIDX=0 表示不指定 UUID。CNS1Ch 回傳的每個 vector，則表示一組可同時使用的 CSI。</p>
-</section>
-<section class="qa-section" id="q-046-s-02" data-answer-section="2"><h3><span>2.</span> 如何選擇與確認</h3>
-<span class="qa-anchor" id="q-046-a-03"></span><p>CNS12h 查某 namespace 附加的 controllers，13h 查 subsystem I/O controllers，17h 查 UUID List，1Ch 查 command-set combinations。</p>
-<span class="qa-anchor" id="q-046-a-05"></span><p>先依查詢目的選擇 CNS，再設定它使用的選擇欄位。若從 CNS1Ch 選定一組命令集組合，設定 FID19h 時，IOCSCI 要填該組合的索引，不能直接填入 CSI bitmap。</p>
-<span class="qa-anchor" id="q-046-a-06"></span><p>Controller List 回傳 controller 識別值及數量；UUID List 回傳依規定順序排列的 entries；命令集組合 vectors 則列出 Host 可選的配置。查到某個組合，不表示它已自動啟用。</p>
-</section>
-<section class="qa-section" id="q-046-s-03" data-answer-section="3"><h3><span>3.</span> 比較時要保留的條件</h3>
-<span class="qa-anchor" id="q-046-a-07"></span><p>不支援 CNS 時，回報 0/02h；CNS12h 使用 NSID=FFFFFFFFh 時，也回報 0/02h。UUID 選擇錯誤則依 §8.1.31 判斷，不能一律解釋為 namespace 不存在。</p>
-<span class="qa-anchor" id="q-046-a-16"></span><p>先核對 CNTID 與 NSID 在所選 CNS 中各自的用途，不要把 Controller List 當成 Active Namespace ID List。設定命令集組合後，另以 FID19h 的 Current 值確認是否選到預期的 vector。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-idlist">Base 2.4 §5.2.14.2.2–5.2.14.2.19, 5.2.14.3.1–5.2.14.3.2</a> · <a href="#ref-idcmd">Base 2.4 §5.2.14.1</a> · <a href="#ref-uuid">Base 2.4 §8.1.31.1–8.1.31.2</a> · <a href="#ref-profile">Base 2.4 §5.2.30.1.18</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-046-a-17"></span><span class="qa-anchor" id="q-046-a-08"></span><span class="qa-anchor" id="q-046-a-09"></span><span class="qa-anchor" id="q-046-a-10"></span><span class="qa-anchor" id="q-046-a-11"></span><span class="qa-anchor" id="q-046-a-12"></span><span class="qa-anchor" id="q-046-a-13"></span><span class="qa-anchor" id="q-046-a-14"></span><span class="qa-anchor" id="q-046-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-idlist">Base 2.4 §5.2.14.2.2–5.2.14.2.19, 5.2.14.3.1–5.2.14.3.2</a> · <a href="#ref-idcmd">Base 2.4 §5.2.14.1</a> · <a href="#ref-uuid">Base 2.4 §8.1.31.1–8.1.31.2</a> · <a href="#ref-profile">Base 2.4 §5.2.30.1.18</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-047" data-question="47" data-answer-kind="lookup"><h2><a class="qa-qid" href="#q-047">Q47</a> NVM Set、Endurance Group、Domain 及 Secondary Controller 資訊應從哪種 Identify 資料取得？</h2>
-
-<details open class="qa-answer" id="q-047-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-047-a-01">這些 Identify 資料用來建立資源歸屬關係。NVM Set、Endurance Group、Domain 與 controller 分別描述不同的管理對象，不能當成同一層的物件。</p><div class="qa-sections">
-<section class="qa-section" id="q-047-s-01" data-answer-section="1"><h3><span>1.</span> 要查哪個對象、哪份資料</h3>
-<span class="qa-anchor" id="q-047-a-02"></span><p>每種清單都有自己的 ID、容量或資源欄位。本題著重查明它們的關係與屬性，不涉及修改容量配置或虛擬化資源。</p>
-<span class="qa-anchor" id="q-047-a-03"></span><p>先查 CTRATT 的相關能力與 OACS.VMS；CNS04h、19h、18h、14h／15h 分別對應 Set、Endurance Group、Domain、Primary／Secondary Controller。</p>
-<span class="qa-anchor" id="q-047-a-04"></span><p>NVM Set Attributes 透過 ENDGID 表示所屬 Endurance Group；Namespace 資料則提供 NVMSETID 與 ENDGID。Domain entry 的 DID、TDC、UDC 用來描述識別及容量；Secondary Controller entry 的 SCID、PCID、狀態及 VQ／VI 數量，則用來描述 controller 關係與資源。</p>
-</section>
-<section class="qa-section" id="q-047-s-02" data-answer-section="2"><h3><span>2.</span> 查詢順序與回覆判讀</h3>
-<span class="qa-anchor" id="q-047-a-05"></span><p>先由 namespace 的群組識別資料，查出對應的 NVM Set 與 Endurance Group。再利用 Domain List 確認容量歸屬，並透過 Primary Controller Capabilities 及 Secondary Controller List，了解 queue 與 interrupt 資源的配置。</p>
-<span class="qa-anchor" id="q-047-a-06"></span><p>成功查詢後，應取得能互相對應的 ID 與屬性。但欄位為零不一定表示資源數量為零；必須先確認相關能力受支援，而且這個欄位在目前配置下有效。</p>
-</section>
-<section class="qa-section" id="q-047-s-03" data-answer-section="3"><h3><span>3.</span> 證據不足或不一致時怎麼判斷</h3>
-<span class="qa-anchor" id="q-047-a-07"></span><p>不支援的 CNS 回報 0/02h。某些清單查詢若將起點設在目前最大 ID 之後，則會回傳空清單；不能只因沒有 entry，就要求 controller 回報錯誤。</p>
-<span class="qa-anchor" id="q-047-a-16"></span><p>比對清單中的資源數、Number of Queues，以及實際可建立的 QID 與可用 IV。同時分清楚 Primary Controller 宣告的能力，與 Secondary Controller 已獲配置的資源，兩者不一定是相同數量。</p>
-<span class="qa-anchor" id="q-047-a-17"></span><p>先確認查詢是送到哪個 Primary Controller，再確認清單的查詢起點是否符合預期。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-idlist">Base 2.4 §5.2.14.2.2–5.2.14.2.19, 5.2.14.3.1–5.2.14.3.2</a> · <a href="#ref-virtual">Base 2.4 §8.2.7</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-idns">NVM Command Set 1.3 §4.1.5.1–4.1.5.4</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-047-a-08"></span><span class="qa-anchor" id="q-047-a-09"></span><span class="qa-anchor" id="q-047-a-10"></span><span class="qa-anchor" id="q-047-a-11"></span><span class="qa-anchor" id="q-047-a-12"></span><span class="qa-anchor" id="q-047-a-13"></span><span class="qa-anchor" id="q-047-a-14"></span><span class="qa-anchor" id="q-047-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-idlist">Base 2.4 §5.2.14.2.2–5.2.14.2.19, 5.2.14.3.1–5.2.14.3.2</a> · <a href="#ref-virtual">Base 2.4 §8.2.7</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-idns">NVM Command Set 1.3 §4.1.5.1–4.1.5.4</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-048" data-question="48" data-answer-kind="error"><h2><a class="qa-qid" href="#q-048">Q48</a> CNS、CSI、NSID 或 UUID Index 不支援或不合法時，Controller 應如何回應？</h2>
-
-<details open class="qa-answer" id="q-048-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-048-a-01">Identify 失敗時，必須先看哪個選擇欄位不符合使用規則。CNS、CSI、NSID 與 UUID Index 的用途不同，不能將所有失敗都歸為 Invalid Namespace。</p><div class="qa-sections">
-<section class="qa-section" id="q-048-s-01" data-answer-section="1"><h3><span>1.</span> 先區分是哪一種失敗</h3>
-<span class="qa-anchor" id="q-048-a-02"></span><p>相同的 NSID 或 CSI，用在不同 CNS 時，合法性可能不同。因此，測試某個欄位前，必須固定 CNS 及相關前提。</p>
-<span class="qa-anchor" id="q-048-a-04"></span><p>CNS 不使用 CNTID 時，Host 將它清零，controller 忽略它。對不使用的 CSI，規範建議 Host 清零，並建議 controller 忽略；若 Host 填入非零值，controller 也可以回報 Invalid Field。</p>
-<span class="qa-anchor" id="q-048-a-07"></span><p>不支援 CNS 時回報 0/02h；namespace 所屬命令集不支援該 CNS 時回報 1/2Ch；CNS02h／10h 使用非法的末端起點時回報 0/0Bh。如果命令使用 UUID 選擇，而 UIDX 指向不支援該資料的 UUID、全零 UUID 或 NVMe Invalid UUID，則必須回報 0/02h。CSI 的合法性則要看該 CNS 是否使用它，以及 namespace 所屬的命令集。</p>
-</section>
-<section class="qa-section" id="q-048-s-02" data-answer-section="2"><h3><span>2.</span> 用哪些資料確認原因</h3>
-<span class="qa-anchor" id="q-048-a-03"></span><p>Figure 336 指定每個 CNS 是否使用 NSID、CNTID、CSI；UIDX 使用還受 UUID 選擇能力控制。</p>
-<span class="qa-anchor" id="q-048-a-05"></span><p>驗證時先固定其他選擇欄位，每次只改動待測欄位。先列出所選 CNS 的專用規則，再用通用規則補足，避免忽略例外。</p>
-</section>
-<section class="qa-section" id="q-048-s-03" data-answer-section="3"><h3><span>3.</span> 結果與後續驗證</h3>
-<span class="qa-anchor" id="q-048-a-06"></span><p>有效查詢回傳 4096 bytes。例如，CNS11h 對符合定義的未配置 NSID，可以回傳全零資料；這與指定無效 NSID 而回報錯誤，是不同情況。</p>
-<span class="qa-anchor" id="q-048-a-16"></span><p>保留 CQE 及原命令的 CDW10、CDW11、CDW14。不同欄位錯誤都可能得到 0/02h，只有 Status 數值不足以指出是哪個參數造成失敗。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>CQE</dt><dd>Completion Queue Entry，佇列中的完成項目</dd></div></dl>
-<span class="qa-anchor" id="q-048-a-17"></span><p>先確認這個 CNS 是否使用待測欄位。若規範要求或允許忽略該欄位，controller 沒有因它報錯，就不能直接判為漏做檢查。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-idcmd">Base 2.4 §5.2.14.1</a> · <a href="#ref-idlist">Base 2.4 §5.2.14.2.2–5.2.14.2.19, 5.2.14.3.1–5.2.14.3.2</a> · <a href="#ref-uuid">Base 2.4 §8.1.31.1–8.1.31.2</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-idns">NVM Command Set 1.3 §4.1.5.1–4.1.5.4</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-048-a-08"></span><span class="qa-anchor" id="q-048-a-09"></span><span class="qa-anchor" id="q-048-a-10"></span><span class="qa-anchor" id="q-048-a-11"></span><span class="qa-anchor" id="q-048-a-12"></span><span class="qa-anchor" id="q-048-a-13"></span><span class="qa-anchor" id="q-048-a-14"></span><span class="qa-anchor" id="q-048-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-idcmd">Base 2.4 §5.2.14.1</a> · <a href="#ref-idlist">Base 2.4 §5.2.14.2.2–5.2.14.2.19, 5.2.14.3.1–5.2.14.3.2</a> · <a href="#ref-uuid">Base 2.4 §8.1.31.1–8.1.31.2</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-idns">NVM Command Set 1.3 §4.1.5.1–4.1.5.4</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-049" data-question="49" data-answer-kind="fields"><h2><a class="qa-qid" href="#q-049">Q49</a> Serial Number、Model Number、Firmware Revision、MDTS 及 Optional Admin Command 欄位應如何解讀？</h2>
-
-<details open class="qa-answer" id="q-049-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-049-a-01">Identify Controller 同時包含識別字串、傳輸限制及能力 bitmap。這些欄位的資料型態不同，必須各自解讀，不能全部當成一般整數。</p><div class="qa-sections">
-<section class="qa-section" id="q-049-s-01" data-answer-section="1"><h3><span>1.</span> 先確認資料的來源與範圍</h3>
-<span class="qa-anchor" id="q-049-a-02"></span><p>SN 與 MN 識別 NVM subsystem，FR 描述目前啟用的韌體版本。MDTS 限制單次資料傳輸大小，OACS 則宣告選配 Admin 功能的支援能力。</p>
-<span class="qa-anchor" id="q-049-a-03"></span><p>CNS01h：SN bytes23:4、MN63:24、FR71:64、MDTS byte77、OACS bytes257:256。</p>
-</section>
-<section class="qa-section" id="q-049-s-02" data-answer-section="2"><h3><span>2.</span> 欄位、單位與判讀例子</h3>
-<span class="qa-anchor" id="q-049-a-04"></span><p>識別字串依 ASCII 解讀，並注意尾端的空白填補。MDTS 非零時，傳輸上限為 2^MDTS×2^(12+CAP.MPSMIN) bytes；計算使用 CAP.MPSMIN，不是 CC.MPS。MDTS=0 只表示此欄位不設定上限，命令本身仍可能有其他長度限制。</p>
-<span class="qa-anchor" id="q-049-a-05"></span><p>先確認回傳結構及欄位位置，再依資料型態分別讀取字串、能力位及指數編碼。計算傳輸長度時，另查 CTRATT.MEM，確認 metadata 是否計入限制。</p>
-<span class="qa-anchor" id="q-049-a-06"></span><p>例如 MPSMIN=0、MDTS=5，傳輸上限為 128 KiB。若 MEM=0，傳送 32 個 4096-byte 資料區塊時，還要計入每塊 16-byte 的 metadata；加總後就超過 128 KiB。</p>
-</section>
-<section class="qa-section" id="q-049-s-03" data-answer-section="3"><h3><span>3.</span> 判讀時要保留的條件</h3>
-<span class="qa-anchor" id="q-049-a-07"></span><p>超過 MDTS 的命令回報 Invalid Field（0/02h）；不支援的選配 Opcode 通常回報 0/01h。NVMe 版本較新，不代表所有選配命令都必須支援。</p>
-<span class="qa-anchor" id="q-049-a-16"></span><p>將 FR 與 Firmware Slot Information 中目前 active slot 的版本比對，不要誤拿尚待啟用的 slot 比較。OACS 宣告的能力，則應與 Commands Supported and Effects Log 中對應命令的支援欄位一致。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-cap">Base 2.4 §3.1.4 (CAP, VS)</a> · <a href="#ref-conventions">Base 2.4 §1.4.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-049-a-17"></span><span class="qa-anchor" id="q-049-a-08"></span><span class="qa-anchor" id="q-049-a-09"></span><span class="qa-anchor" id="q-049-a-10"></span><span class="qa-anchor" id="q-049-a-11"></span><span class="qa-anchor" id="q-049-a-12"></span><span class="qa-anchor" id="q-049-a-13"></span><span class="qa-anchor" id="q-049-a-14"></span><span class="qa-anchor" id="q-049-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-cap">Base 2.4 §3.1.4 (CAP, VS)</a> · <a href="#ref-conventions">Base 2.4 §1.4.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-050" data-question="50" data-answer-kind="lookup"><h2><a class="qa-qid" href="#q-050">Q50</a> Identify 宣告支援某功能後，應如何透過對應 Command 及 Commands Supported and Effects Log 驗證？</h2>
-
-<details open class="qa-answer" id="q-050-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-050-a-01">驗證能力時，要確認 Host 能在合法條件下使用該功能，不能只確認 Identify 的支援位為 1，就認定功能已驗證完成。</p><div class="qa-sections">
-<section class="qa-section" id="q-050-s-01" data-answer-section="1"><h3><span>1.</span> 要查哪個對象、哪份資料</h3>
-<span class="qa-anchor" id="q-050-a-02"></span><p>查詢與測試應針對同一 controller、命令集及 namespace 配置，並注意資料取得的時間。不同配置或不同時點的結果，不能直接當成同一狀態比較。</p>
-<span class="qa-anchor" id="q-050-a-03"></span><p>先查 Identify 的功能支援欄位，再確認 LPA.CSES。接著從 LID05h 選出正確的 Admin 或 I/O Opcode entry，讀取 CSUPP 與命令效果欄位。</p>
-<span class="qa-anchor" id="q-050-a-04"></span><p>除了 CSUPP，還要讀取 LBCC、NCC、NIC、CCC、CSE 等欄位。它們用來說明命令可能如何影響資料、能力與 namespace 清單，以及執行時有哪些限制。</p>
-</section>
-<section class="qa-section" id="q-050-s-02" data-answer-section="2"><h3><span>2.</span> 查詢順序與回覆判讀</h3>
-<span class="qa-anchor" id="q-050-a-05"></span><p>先確認合法前提與支援能力，準備好參數及資源，再執行命令。完成後檢查 CQE 與實際結果，並依 effects 欄位指出的變更，重新查詢可能受影響的資訊。</p>
-<span class="qa-anchor" id="q-050-a-06"></span><p>宣告支援表示這項功能有合法的使用方式，不表示任何參數或任何狀態下都會成功。驗證成功時，也不能只看 CQE，還要確認命令產生了規範要求的效果。</p>
-</section>
-<section class="qa-section" id="q-050-s-03" data-answer-section="3"><h3><span>3.</span> 證據不足或不一致時怎麼判斷</h3>
-<span class="qa-anchor" id="q-050-a-07"></span><p>若回報 0/01h，可能與 Opcode 支援宣告矛盾。但若回報 0/02h、Namespace Not Ready，或受到 Lockdown 限制，則應先查參數與目前狀態，不能立即判定支援宣告錯誤。</p>
-<span class="qa-anchor" id="q-050-a-16"></span><p>Commands Supported and Effects Log 描述命令支援能力及可能影響，不是執行歷史。某個 entry 宣告命令受支援，不表示這條命令最近曾經執行過。</p>
-<span class="qa-anchor" id="q-050-a-17"></span><p>先檢查拿的是 Admin 還是 I/O opcode entry，以及 CSI 是否選對。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-effects">Base 2.4 §5.2.13.1.6</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-idcmd">Base 2.4 §5.2.14.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-050-a-08"></span><span class="qa-anchor" id="q-050-a-09"></span><span class="qa-anchor" id="q-050-a-10"></span><span class="qa-anchor" id="q-050-a-11"></span><span class="qa-anchor" id="q-050-a-12"></span><span class="qa-anchor" id="q-050-a-13"></span><span class="qa-anchor" id="q-050-a-14"></span><span class="qa-anchor" id="q-050-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-effects">Base 2.4 §5.2.13.1.6</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-idcmd">Base 2.4 §5.2.14.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-051" data-question="51" data-answer-kind="process"><h2><a class="qa-qid" href="#q-051">Q51</a> Namespace 建立、刪除、Attach、Detach 或 Format 後，哪些 Identify 資料與 Namespace List 應更新？</h2>
-
-<details open class="qa-answer" id="q-051-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-051-a-01">namespace 配置改變後，Host 必須重新取得受影響的資訊，才能避免沿用舊容量、舊格式或舊的附加關係。</p><div class="qa-sections">
-<section class="qa-section" id="q-051-s-01" data-answer-section="1"><h3><span>1.</span> 操作前先準備什麼</h3>
-<span class="qa-anchor" id="q-051-a-02"></span><p>Create／Delete 改變 namespace 是否存在；Attach／Detach 改變 controller 是否能使用它；Format 則改變操作範圍內的資料格式。不同操作需要檢查的資料也不同。</p>
-<span class="qa-anchor" id="q-051-a-03"></span><p>OACS.NMS 確認管理支援；Format 還看 OACS／FNA 及 NVM 支援格式。</p>
-<span class="qa-anchor" id="q-051-a-04"></span><p>分別檢查 Allocated List、Active List、CNS12h 回傳的已附加 Controller List，以及 Namespace 資料中的 FLBAS、DPS、NSZE、NCAP 等欄位，不要期待每種操作都改變相同欄位。</p>
-</section>
-<section class="qa-section" id="q-051-s-02" data-answer-section="2"><h3><span>2.</span> 先後順序與完成條件</h3>
-<span class="qa-anchor" id="q-051-a-05"></span><p>先記錄操作前的資料，等待管理命令完成，再重新查詢受影響的清單及 namespace。尤其 Create 成功只表示 namespace 已建立，不表示它已自動附加到 controller。</p>
-<span class="qa-anchor" id="q-051-a-06"></span><p>Create 後，namespace 應出現在 Allocated List；Attach 後，應出現在目標 controller 的 Active List。Detach 後，它會從該 Active List 移除，但仍可能留在 Allocated List。Format 後則要檢查選定格式是否正確，不能假設 NSID 必須改變。</p>
-</section>
-<section class="qa-section" id="q-051-s-03" data-answer-section="3"><h3><span>3.</span> 未符合條件時如何處理</h3>
-<span class="qa-anchor" id="q-051-a-07"></span><p>管理命令失敗時，不能直接假設所有資料都已更新，也不能假設完全沒有變動。先查該命令對失敗及部分完成的規則，再重新查詢實際狀態。</p>
-<span class="qa-anchor" id="q-051-a-16"></span><p>將管理命令結果、相關清單、Namespace 資料結構，以及適用的 Changed Namespace 通知一起比對。事件用來通知變更，不能代替 Identify 所提供的完整配置資料。</p>
-</section>
-<section class="qa-section" id="q-051-s-04" data-answer-section="4"><h3><span>4.</span> 用 Log 補充哪些證據</h3>
-<span class="qa-anchor" id="q-051-a-10"></span><p>將 Changed Namespace List（LID 04h）與重新讀取的 Identify 一起檢查。前者指出哪些 NSID 曾經變更，後者提供目前配置，兩者不能互相代替。讀取 Log 時的 RAE 會影響事件確認，因此先保存原事件與清單，再進行後續查詢。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>LID</dt><dd>Log Page Identifier，紀錄頁識別碼</dd></div></dl>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-idlist">Base 2.4 §5.2.14.2.2–5.2.14.2.19, 5.2.14.3.1–5.2.14.3.2</a> · <a href="#ref-idns">NVM Command Set 1.3 §4.1.5.1–4.1.5.4</a> · <a href="#ref-nsmanage">Base 2.4 §5.2.24–5.2.25, 8.1.17</a> · <a href="#ref-effects">Base 2.4 §5.2.13.1.6</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a> · <a href="#ref-nschange">Base 2.4 §5.2.13.1.5, 5.2.13.1.14.2.6–5.2.13.1.14.2.8</a></p>
-<span class="qa-anchor" id="q-051-a-17"></span><span class="qa-anchor" id="q-051-a-08"></span><span class="qa-anchor" id="q-051-a-09"></span><span class="qa-anchor" id="q-051-a-11"></span><span class="qa-anchor" id="q-051-a-12"></span><span class="qa-anchor" id="q-051-a-13"></span><span class="qa-anchor" id="q-051-a-14"></span><span class="qa-anchor" id="q-051-a-15"></span>
-<p class="qa-related">相關機制：<a href="namespace-management.html#q-167">Q167</a></p>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-idlist">Base 2.4 §5.2.14.2.2–5.2.14.2.19, 5.2.14.3.1–5.2.14.3.2</a> · <a href="#ref-idns">NVM Command Set 1.3 §4.1.5.1–4.1.5.4</a> · <a href="#ref-nsmanage">Base 2.4 §5.2.24–5.2.25, 8.1.17</a> · <a href="#ref-effects">Base 2.4 §5.2.13.1.6</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a> · <a href="#ref-nschange">Base 2.4 §5.2.13.1.5, 5.2.13.1.14.2.6–5.2.13.1.14.2.8</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-052" data-question="52" data-answer-kind="lifecycle"><h2><a class="qa-qid" href="#q-052">Q52</a> Firmware Activation、Reset 及 Power Cycle 後，哪些 Identify 資料可能改變，哪些應保持不變？</h2>
-
-<details open class="qa-answer" id="q-052-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-052-a-01">是否允許 Identify 資料改變，要逐欄依性質判斷。不能將整個 4096-byte buffer 一律要求完全相同，因為其中包含動態狀態及可能更新的能力。</p><div class="qa-sections">
-<section class="qa-section" id="q-052-s-01" data-answer-section="1"><h3><span>1.</span> 先界定觸發方式與影響對象</h3>
-<span class="qa-anchor" id="q-052-a-02"></span><p>可先分成固定身分、韌體宣告能力、持續配置與動態狀態四類。這四類資料允許改變的原因不同，因此比較時也要使用不同的判斷條件。</p>
-<span class="qa-anchor" id="q-052-a-03"></span><p>保存 SN／MN、namespace 穩定識別、FR、能力位、容量／格式／附加關係及動態欄位作比較基準。</p>
-</section>
-<section class="qa-section" id="q-052-s-02" data-answer-section="2"><h3><span>2.</span> 哪些狀態改變，恢復後怎麼處理</h3>
-<span class="qa-anchor" id="q-052-a-04"></span><p>FR 應描述目前已啟用的韌體；韌體更新後，MDTS 及能力位需要重新確認。NUSE 等動態數值則可能隨使用狀態改變，不能拿來當固定的裝置識別資料。</p>
-<span class="qa-anchor" id="q-052-a-05"></span><p>先記錄發生了哪些操作：只有 Reset 或 Power Cycle，還是同時有韌體啟用或管理配置變更。恢復後，使用相同的 CNS、NSID、CSI 查詢，再逐欄對照其保留及變更規則。</p>
-<span class="qa-anchor" id="q-052-a-06"></span><p>一般 Reset 並不是重新命名裝置、刪除 namespace 或執行 Format。如果重設同時啟用了新韌體，則 FR 及規範允許隨之變更的能力，不能一律要求保留舊值。</p>
-</section>
-<section class="qa-section" id="q-052-s-03" data-answer-section="3"><h3><span>3.</span> 如何驗證保留或恢復結果</h3>
-<span class="qa-anchor" id="q-052-a-07"></span><p>比較前後資料本身不會產生新的 CQE Status。如果重設後 Identify 失敗，應先分辨是初始化尚未完成、NSID 無效，還是 CNS 選錯，不能把所有差異都直接歸為韌體錯誤。</p>
-<span class="qa-anchor" id="q-052-a-16"></span><p>先用穩定識別資料確認比較的是同一物件，並保留原始 bytes。再分別處理填補空白、Reserved 欄位、動態值及真正有意義的屬性變更，避免只做逐 byte 比較就下結論。</p>
-<span class="qa-anchor" id="q-052-a-17"></span><p>先確認這次 Reset 是否同時啟用了待啟用的韌體，或查詢是否實際送到另一個 controller／namespace。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-identity">Base 2.4 §4.7.1</a> · <a href="#ref-idns">NVM Command Set 1.3 §4.1.5.1–4.1.5.4</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-effects">Base 2.4 §5.2.13.1.6</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-052-a-08"></span><span class="qa-anchor" id="q-052-a-09"></span><span class="qa-anchor" id="q-052-a-10"></span><span class="qa-anchor" id="q-052-a-11"></span><span class="qa-anchor" id="q-052-a-12"></span><span class="qa-anchor" id="q-052-a-13"></span><span class="qa-anchor" id="q-052-a-14"></span><span class="qa-anchor" id="q-052-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-identity">Base 2.4 §4.7.1</a> · <a href="#ref-idns">NVM Command Set 1.3 §4.1.5.1–4.1.5.4</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-effects">Base 2.4 §5.2.13.1.6</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-053" data-question="53" data-answer-kind="diagnose"><h2><a class="qa-qid" href="#q-053">Q53</a> Identify、Feature、Log Page 與實際 Command 行為不一致時，應如何定位問題？</h2>
-
-<details open class="qa-answer" id="q-053-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-053-a-01">判定不一致時，要把能力、設定、當下狀態及命令結果連起來檢查。不能只因某個介面顯示支援，就忽略實際使用所需的其他條件。</p><div class="qa-sections">
-<section class="qa-section" id="q-053-s-01" data-answer-section="1"><h3><span>1.</span> 先保留哪些證據</h3>
-<span class="qa-anchor" id="q-053-a-02"></span><p>比對前，先固定 controller、NSID、CSI、時間及配置。來自不同 controller 或不同時點的資料，可能本來就在描述不同狀態。</p>
-<span class="qa-anchor" id="q-053-a-03"></span><p>Identify 描述能力與屬性；Get Features 查詢設定；Log Page 則依種類提供狀態、事件或命令效果。三者用途不同，數值不相同本身不代表矛盾。</p>
-<span class="qa-anchor" id="q-053-a-04"></span><p>保留原 SQE、CQE、Identify 原始 buffer，以及 Get Features 使用的 SEL、Get Log Page 使用的 LID 和其他選擇欄位。尤其要分清楚讀到的是 Current 值，還是 Supported Capabilities。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>SQE</dt><dd>Submission Queue Entry，佇列中的命令項目</dd></div><div><dt>LID</dt><dd>Log Page Identifier，紀錄頁識別碼</dd></div></dl>
-</section>
-<section class="qa-section" id="q-053-s-02" data-answer-section="2"><h3><span>2.</span> 依什麼順序排除原因</h3>
-<span class="qa-anchor" id="q-053-a-17"></span><p>第一步先確認這些資料是否來自同一 controller／namespace、同一設定期間，並且使用相同或互相對應的選擇欄位。</p>
-<span class="qa-anchor" id="q-053-a-05"></span><p>先確認規格版本與解碼方式，再檢查操作範圍及選擇欄位。接著確認參數合法、目前狀態允許執行，而且先後順序正確，最後才判斷結果。若仍有矛盾，可用每次只改一項條件的情境重現。</p>
-</section>
-<section class="qa-section" id="q-053-s-03" data-answer-section="3"><h3><span>3.</span> 把觀察結果接回規格條件</h3>
-<span class="qa-anchor" id="q-053-a-06"></span><p>一致是指各介面符合規範定義的關係，不是回傳值必須全部相同。例如 CHANG=1 表示 Feature 可變更，Current=0 表示目前設定為 0，兩者可以同時正確。</p>
-<span class="qa-anchor" id="q-053-a-07"></span><p>先依原命令的 SCT／SC 決定下一步；More=1 時，再查可與命令關聯的 Error Information。如果只有 Host timeout 而沒有 CQE，則先追查命令是否提交及完成，不能直接套用某個 Status 的處理方式。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>SCT</dt><dd>Status Code Type，完成狀態代碼類型</dd></div></dl>
-<span class="qa-anchor" id="q-053-a-16"></span><p>只有確認必要前提成立、資料來自同一物件，而且時間順序一致後，結果仍違反明確規定，才能提出可驗證的不符合規範結論。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-idcmd">Base 2.4 §5.2.14.1</a> · <a href="#ref-effects">Base 2.4 §5.2.13.1.6</a> · <a href="#ref-feature">Base 2.4 §4.4</a> · <a href="#ref-getfeat">Base 2.4 §5.2.12</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-053-a-08"></span><span class="qa-anchor" id="q-053-a-09"></span><span class="qa-anchor" id="q-053-a-10"></span><span class="qa-anchor" id="q-053-a-11"></span><span class="qa-anchor" id="q-053-a-12"></span><span class="qa-anchor" id="q-053-a-13"></span><span class="qa-anchor" id="q-053-a-14"></span><span class="qa-anchor" id="q-053-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-idcmd">Base 2.4 §5.2.14.1</a> · <a href="#ref-effects">Base 2.4 §5.2.13.1.6</a> · <a href="#ref-feature">Base 2.4 §4.4</a> · <a href="#ref-getfeat">Base 2.4 §5.2.12</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-
-<section id="source-index"><h2>原文定位與既有圖表判讀</h2><p>Base 的文件頁碼等於 PDF 頁碼減 26；NVM 與 PCIe 兩份規格的文件頁碼則與 PDF 頁碼相同。以下依提供的 PDF 本文列出章節、頁碼及 Figure 編號。若同一頁包含其他主題，只引用本題需要的定義，不納入 Fabrics 或 PCIe Link、封包內容。</p><ul class="qa-references">
-<li id="ref-conventions"><strong>Base 2.4 · §1.4.1</strong><br>文件頁 2–3 · PDF 28–29</li>
-<li id="ref-cap"><strong>Base 2.4 · §3.1.4 (CAP, VS)</strong><br>文件頁 54–59 · PDF 80–85 · Figure 36–37</li>
-<li id="ref-nsid"><strong>Base 2.4 · §3.2.1</strong><br>文件頁 78–81 · PDF 104–107</li>
-<li id="ref-reset"><strong>Base 2.4 · §3.7.1–3.7.4</strong><br>文件頁 120–124 · PDF 146–150</li>
-<li id="ref-status"><strong>Base 2.4 · §4.2.3</strong><br>文件頁 145–155 · PDF 171–181 · Figure 101–105</li>
-<li id="ref-feature"><strong>Base 2.4 · §4.4</strong><br>文件頁 166–169 · PDF 192–195 · Figure 126–127</li>
-<li id="ref-identity"><strong>Base 2.4 · §4.7.1</strong><br>文件頁 173–175 · PDF 199–201</li>
-<li id="ref-aer"><strong>Base 2.4 · §5.2.2</strong><br>文件頁 183–190 · PDF 209–216 · Figure 150–156</li>
-<li id="ref-getfeat"><strong>Base 2.4 · §5.2.12</strong><br>文件頁 209–212 · PDF 235–238 · Figure 197–202</li>
-<li id="ref-error"><strong>Base 2.4 · §5.2.13.1.2</strong><br>文件頁 218–220 · PDF 244–246 · Figure 212</li>
-<li id="ref-effects"><strong>Base 2.4 · §5.2.13.1.6</strong><br>文件頁 226–229 · PDF 252–255 · Figure 216–217</li>
-<li id="ref-nschange"><strong>Base 2.4 · §5.2.13.1.5, 5.2.13.1.14.2.6–5.2.13.1.14.2.8</strong><br>文件頁 226, 258–261 · PDF 252, 284–287 · Figure 247–249</li>
-<li id="ref-pel"><strong>Base 2.4 · §5.2.13.1.14 (header, reset, hardware, Set Feature events)</strong><br>文件頁 244–256, 258, 262–264 · PDF 270–282, 284, 288–290 · Figure 232–244, 246, 252–253</li>
-<li id="ref-idcmd"><strong>Base 2.4 · §5.2.14.1</strong><br>文件頁 336–340 · PDF 362–366 · Figure 332–337</li>
-<li id="ref-idctrl"><strong>Base 2.4 · §5.2.14.2.1</strong><br>文件頁 340–387 · PDF 366–413 · Figure 338–341</li>
-<li id="ref-idlist"><strong>Base 2.4 · §5.2.14.2.2–5.2.14.2.19, 5.2.14.3.1–5.2.14.3.2</strong><br>文件頁 387–399, 402–404 · PDF 413–425, 428–430 · Figure 342–355, 360–362</li>
-<li id="ref-nsmanage"><strong>Base 2.4 · §5.2.24–5.2.25, 8.1.17</strong><br>文件頁 442–448, 660–664 · PDF 468–474, 686–690 · Figure 442–450</li>
-<li id="ref-profile"><strong>Base 2.4 · §5.2.30.1.18</strong><br>文件頁 478–479 · PDF 504–505 · Figure 494–495</li>
-<li id="ref-uuid"><strong>Base 2.4 · §8.1.31.1–8.1.31.2</strong><br>文件頁 737–738 · PDF 763–764 · Figure 782</li>
-<li id="ref-virtual"><strong>Base 2.4 · §8.2.7</strong><br>文件頁 754–758 · PDF 780–784 · Figure 796</li>
-<li id="ref-idns"><strong>NVM Command Set 1.3 · §4.1.5.1–4.1.5.4</strong><br>文件頁 84–107 · PDF 84–107 · Figure 123–130</li>
-</ul><h3>需要看欄位圖時</h3><p>以下連結可開啟對應的圖表教學，查閱欄位及判讀方式。每張圖保留固定的教學位置，方便之後反覆查詢。</p><ul>
-<li><a href="../nvme-quick-reference/command.html#figure-b101">Base 2.4 Figure 101 · Completion Queue Entry: Status Field</a></li>
-<li><a href="../nvme-quick-reference/command.html#figure-b104">Base 2.4 Figure 104 · Status Code – Command Specific Status Values</a></li>
-<li><a href="../nvme-quick-reference/identify.html#figure-b338">Base 2.4 Figure 338 · Identify – Identify Controller Data Structure, I/O Command Set Independent</a></li>
-<li><a href="../nvme-quick-reference/init.html#figure-b36">Base 2.4 Figure 36 · Offset 0h: CAP – Controller Capabilities</a></li>
-<li><a href="../nvme-quick-reference/identify.html#figure-n123">NVM Command Set 1.3 Figure 123 · Identify – Identify Namespace Data Structure, NVM Command Set</a></li>
-</ul><details><summary>使用的原始文件</summary><ul class="qr-sources">
-<li>NVM Express Base Specification · Revision 2.4 · 2026-07-31<br><code>NVM-Express-Base-Specification-Revision-2.4-Ratified-2026.07.31.pdf</code></li>
-<li>NVM Express NVM Command Set Specification · Revision 1.3 · 2026-07-31<br><code>NVM-Express-NVM-Command-Set-Specification-Revision-1.3-Ratified-2026.07.31.pdf</code></li>
-<li>NVM Express NVMe over PCIe Transport Specification · Revision 1.4 · 2026-07-31<br><code>NVM-Express-NVMe-over-PCIe-Transport-Specification-Revision-1.4-Ratified-2026.07.31.pdf</code></li>
-</ul></details></section>
-</main>
-<nav class="qr-top" aria-label="題庫與版本"><a href="#content">跳到內容</a><a href="index.html">題庫總索引</a><a href="/nvme/question-bank/identify/zh-tw/">Pages 中文</a><a href="/nvme/question-bank/identify/en/">English</a></nav>
-</div>
+<article class="qv-question" id="q-050" data-question="50" data-merged="53 297 298"><span class="qv-anchor" id="q-053"></span><h2><span class="qv-number">Q50 · Q53 · Q297 · Q298</span>Identify 說支援，實際卻失敗，是誰錯了？</h2>
+<section><h3>答案</h3><p class="qv-answer">不一定有誰錯。「支援」只表示 controller 認得並能處理這個命令，這一次能不能成功，還要看欄位、namespace 的狀態和其他條件。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/logs.html#figure-b217">Figure 217</a>（228–229 頁）</th><td data-label="看哪裡">CSUPP 和其他位元</td><td data-label="讀出什麼">命令支不支援，執行後可能影響什麼</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §5.2.13.1.6（227 頁）</th><td data-label="看哪裡">Figure 216 後面的說明文字</td><td data-label="讀出什麼">可能改變能力的命令，執行後應該重新查詢</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/identify.html#figure-b338">Figure 338</a>（352–353 頁）</th><td data-label="看哪裡">OACS 的各個位元</td><td data-label="讀出什麼">Identify 宣告的支援範圍</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/command.html#figure-b103">Figure 103</a>（147 頁）</th><td data-label="看哪裡">Invalid Command Opcode 和 Invalid Field in Command</td><td data-label="讀出什麼">兩種失敗的差別</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>同一個能力可能在好幾個地方出現，各自回答不同的問題：</p>
+<div class="qr-table qv-table" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col">看哪裡</th><th scope="col">回答的問題</th></tr></thead><tbody><tr><th scope="row">Identify 的 OACS、ONCS</th><td>這一類選配功能有沒有？</td></tr><tr><th scope="row">Commands Supported and Effects log</th><td>這個 Opcode 支不支援？會影響什麼？</td></tr><tr><th scope="row">這次的 CQE</th><td>這一筆成功了嗎？</td></tr></tbody></table></div>
+<p>所以「宣告支援」和「這次失敗」可以同時成立。判斷時由外往內看：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 250" role="img" aria-labelledby="q-050-d-f1-t"><title id="q-050-d-f1-t">判斷順序：先看 Status 是不是 Invalid Command Opcode。是的話，和宣告支援矛盾，要核對有沒有查對 controller 和命令集。不是的話，檢查這次的欄位和當時的狀態。</title><defs><marker id="q-050-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="q-050-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="q-050-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><rect x="10" y="30" width="220" height="70" rx="4" class="qv-box "/><text x="120" y="60" text-anchor="middle" class="qv-text"><tspan x="120" dy="0">Status 是</tspan><tspan x="120" dy="20">Invalid Command Opcode？</tspan></text><path d="M230 65 L306 65" class="qv-line qv-l-accent" marker-end="url(#q-050-d-f1-accent)"/><text x="268" y="55" text-anchor="middle" class="qv-text"><tspan x="268" dy="0">是</tspan></text><rect x="310" y="30" width="440" height="70" rx="4" class="qv-box qv-accent"/><text x="530" y="60" text-anchor="middle" class="qv-text"><tspan x="530" dy="0">和宣告的支援矛盾</tspan><tspan x="530" dy="20">先確認查的是同一個 controller、同一個命令集</tspan></text><path d="M120 100 L120 156" class="qv-line qv-l-accent" marker-end="url(#q-050-d-f1-accent)"/><text x="132" y="134" text-anchor="start" class="qv-text"><tspan x="132" dy="0">否</tspan></text><rect x="10" y="160" width="220" height="70" rx="4" class="qv-box qv-soft"/><text x="120" y="190" text-anchor="middle" class="qv-text"><tspan x="120" dy="0">命令認得，</tspan><tspan x="120" dy="20">只是這次的條件不符合</tspan></text><path d="M230 195 L306 195" class="qv-line qv-l-accent" marker-end="url(#q-050-d-f1-accent)"/><rect x="310" y="160" width="440" height="70" rx="4" class="qv-box "/><text x="530" y="190" text-anchor="middle" class="qv-text"><tspan x="530" dy="0">看是哪個欄位不合法，或當時的狀態不允許</tspan><tspan x="530" dy="20">例如 namespace 沒有接上、媒體還沒準備好</tspan></text></svg></div><figcaption>依 Base 2.4 Figure 103 和 Figure 217 整理。</figcaption></figure>
+<p>反過來的情況也會遇到：沒有宣告支援，命令卻成功了。這時同樣要先核對查詢的對象，特別是命令集。log 的內容會隨選用的命令集改變，沒有啟用的命令集會被當成不支援。如果對象都正確，仍然不一致，才可能是 controller 回報的內容有問題。</p>
+<p>Effects log 還有一個用途：告訴 Host 執行命令之後要重查什麼。例如某個命令標示「可能改變 namespace 的能力」，規格建議先暫停使用那個 namespace，等命令完成後再重新 Identify。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">支援，就是任何時候都會成功</th><td data-label="其實">支援的是命令，不是每一種參數組合，也不是任何狀態</td></tr><tr><th scope="row" data-label="容易以為">Effects log 說會改變，就一定會改變</th><td data-label="其實">它描述可能的影響，實際要看這次的參數</td></tr><tr><th scope="row" data-label="容易以為">OACS 已經宣告，就不必看 Effects log</th><td data-label="其實">OACS 只分大類，個別 Opcode 和影響範圍要看 log</td></tr><tr><th scope="row" data-label="容易以為">兩個 controller 在同一個 subsystem，支援的命令就相同</th><td data-label="其實">能力由每個 controller 各自回報</td></tr></tbody></table></div></section>
+</article>
+<article class="qv-question" id="q-051" data-question="51" data-merged="304"><h2><span class="qv-number">Q51 · Q304</span>namespace 變動之後，要重新查哪些資料？</h2>
+<section><h3>答案</h3><p class="qv-answer">看改變的是什麼。接上或移除，影響 Active 清單；建立或刪除，影響 Allocated 清單；重新格式化，改變那個 namespace 自己的屬性。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 155（186 頁）</th><td data-label="看哪裡">Attached Namespace Attribute Changed</td><td data-label="讀出什麼">哪些變動會有通知，哪些不會</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §5.2.13.1.5（226 頁）</th><td data-label="看哪裡">整節</td><td data-label="讀出什麼">怎樣的 namespace 會列在清單裡</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §8.1.17（660 頁）</th><td data-label="看哪裡">移除和刪除的說明</td><td data-label="讀出什麼">NSID 會變成 inactive 還是 unallocated</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/logs.html#figure-b217">Figure 217</a>（229 頁）</th><td data-label="看哪裡">NIC 和 NCC 位元</td><td data-label="讀出什麼">哪些命令可能改變 namespace</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>先把操作和受影響的資料對起來：</p>
+<div class="qr-table qv-table" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col">做了什麼</th><th scope="col">Active 清單</th><th scope="col">Allocated 清單</th><th scope="col">namespace 的屬性</th></tr></thead><tbody><tr><th scope="row">建立</th><td>不變，還沒接上</td><td>多一個</td><td>新的</td></tr><tr><th scope="row">接到 controller</th><td>多一個</td><td>不變</td><td>不變</td></tr><tr><th scope="row">從 controller 移除</th><td>少一個</td><td>不變</td><td>不變</td></tr><tr><th scope="row">刪除</th><td>原本接著的 controller 少一個</td><td>少一個</td><td>不再存在</td></tr><tr><th scope="row">重新格式化</th><td>不變</td><td>不變</td><td>可能改變，例如 LBA 大小</td></tr></tbody></table></div>
+<p>操作由別的 Host 或別的 controller 進行時，這個 Host 不會知道，所以需要通知：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 170" role="img" aria-labelledby="q-051-d-f1-t"><title id="q-051-d-f1-t">通知的流程：namespace 變動，controller 送出非同步事件，Host 讀取 Changed Attached Namespace List 找出是哪幾個，再用 Identify 查新的內容。</title><defs><marker id="q-051-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="q-051-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="q-051-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><rect x="10" y="40" width="160" height="70" rx="4" class="qv-box "/><text x="90" y="70" text-anchor="middle" class="qv-text"><tspan x="90" dy="0">namespace</tspan><tspan x="90" dy="20">有變動</tspan></text><path d="M170 75 L196 75" class="qv-line qv-l-accent" marker-end="url(#q-051-d-f1-accent)"/><rect x="200" y="40" width="160" height="70" rx="4" class="qv-box qv-accent"/><text x="280" y="70" text-anchor="middle" class="qv-text"><tspan x="280" dy="0">非同步事件</tspan><tspan x="280" dy="20">有東西變了</tspan></text><path d="M360 75 L386 75" class="qv-line qv-l-accent" marker-end="url(#q-051-d-f1-accent)"/><rect x="390" y="40" width="170" height="70" rx="4" class="qv-box "/><text x="475" y="70" text-anchor="middle" class="qv-text"><tspan x="475" dy="0">Changed List</tspan><tspan x="475" dy="20">是哪幾個</tspan></text><path d="M560 75 L586 75" class="qv-line qv-l-accent" marker-end="url(#q-051-d-f1-accent)"/><rect x="590" y="40" width="160" height="70" rx="4" class="qv-box qv-soft"/><text x="670" y="70" text-anchor="middle" class="qv-text"><tspan x="670" dy="0">Identify</tspan><tspan x="670" dy="20">變成什麼</tspan></text><text x="280" y="140" text-anchor="middle" class="qv-text qv-muted"><tspan x="280" dy="0">只是提醒</tspan></text><text x="475" y="140" text-anchor="middle" class="qv-text qv-muted"><tspan x="475" dy="0">讀取後，記錄重新開始累積</tspan></text></svg></div><figcaption>依 Base 2.4 Figure 155 和 §5.2.13.1.5 整理。</figcaption></figure>
+<p>清單記錄的是「上次讀取之後」的變動。一次最多列 1,024 個，超過時第一項會放一個特殊值，表示「太多了，列不完」，這時 Host 應該把所有 namespace 重新查一遍。</p>
+<p>事件也有不送的時候。例如刪除 namespace 的命令就是從這個 controller 送的，規格不讓它再通知一次，因為下命令的 Host 已經知道了。所以沒有收到事件，不能證明沒有變動。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">建立 namespace 之後就能直接讀寫</th><td data-label="其實">還要接到 controller，才會出現在 Active 清單</td></tr><tr><th scope="row" data-label="容易以為">移除就是刪除</th><td data-label="其實">移除只是不再接到這個 controller，資料還在</td></tr><tr><th scope="row" data-label="容易以為">沒收到事件，就是沒有變動</th><td data-label="其實">Host 可能沒有開啟通知、沒有等待中的 AER，或屬於規格不通知的情況</td></tr><tr><th scope="row" data-label="容易以為">Changed List 會寫出改了什麼</th><td data-label="其實">它只列出 NSID，內容要重新 Identify</td></tr></tbody></table></div></section>
+</article>
+<article class="qv-question" id="q-052" data-question="52" data-merged=""><h2><span class="qv-number">Q52</span>更新韌體或重設之後，哪些 Identify 資料會改變？</h2>
+<section><h3>答案</h3><p class="qv-answer">啟用新韌體之後，FR 會變成新的版本，支援的功能和上限也可能跟著改變。單純重設或重新上電，這些能力通常不會變。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/identify.html#figure-b338">Figure 338</a>（340 頁）</th><td data-label="看哪裡">FR 欄位</td><td data-label="讀出什麼">目前執行中的韌體版本</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/logs.html#figure-b217">Figure 217</a>（229 頁）</th><td data-label="看哪裡">CCC 位元</td><td data-label="讀出什麼">更新韌體可能改變 CAP 回報的能力</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §3.11（135–137 頁）</th><td data-label="看哪裡">啟用韌體的步驟</td><td data-label="讀出什麼">新韌體什麼時候才開始執行，失敗時會怎樣</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §3.11.1（137–138 頁）</th><td data-label="看哪裡">Modified UUID list</td><td data-label="讀出什麼">新舊韌體的 UUID 清單可能不同</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §5.2.14.2.3（387 頁）</th><td data-label="看哪裡">描述 NID 的那一段</td><td data-label="讀出什麼">識別碼在 namespace 存在期間不變</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>可以把資料分成三種來源，來源沒有變，資料就不會變：</p>
+<div class="qr-table qv-table" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col">資料</th><th scope="col">由什麼決定</th><th scope="col">什麼時候可能改變</th></tr></thead><tbody><tr><th scope="row">FR、支援的命令、各種上限</th><td>執行中的韌體</td><td>啟用另一版韌體之後</td></tr><tr><th scope="row">namespace 的清單和屬性</th><td>namespace 的管理操作</td><td>建立、刪除、接上、移除、格式化之後</td></tr><tr><th scope="row">namespace 的識別碼</th><td>建立 namespace 的那一刻</td><td>存在期間不變</td></tr></tbody></table></div>
+<p>更新韌體有一個常見的誤會：下載完成不等於開始使用。下載之後還要放進 slot，再經過重設或立即啟用，新韌體才會真的執行。所以 FR 沒有變，可能只是還沒走到最後一步。</p>
+<p>如果新韌體載入失敗，controller 會退回先前的版本，並用非同步事件 Firmware Image Load Error 說明。這時 FR 會顯示退回之後的版本。</p>
+<p>換韌體還可能影響一個不起眼的地方：UUID 清單。有些命令用「清單裡的第幾個」來指定廠商自訂的內容，清單順序變了，同一個號碼就可能指到別的東西。規格因此提醒廠商，新韌體不要更動清單裡已有的項目。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">下載新韌體之後，FR 就會改變</th><td data-label="其實">要等啟用完成。FR 說的是正在執行的版本</td></tr><tr><th scope="row" data-label="容易以為">重設之後，所有 Identify 資料都要當成未知</th><td data-label="其實">能力通常不變，但重設可能同時啟用等待中的韌體，所以還是要看 FR</td></tr><tr><th scope="row" data-label="容易以為">namespace 的識別碼會隨韌體更新改變</th><td data-label="其實">不會。它在 namespace 存在期間固定不變</td></tr><tr><th scope="row" data-label="容易以為">韌體版本較新，功能一定比較多</th><td data-label="其實">以重新讀到的 Identify 和支援清單為準</td></tr></tbody></table></div></section>
+</article>
+</main></div>
 <script>
 (function(){
- const root=document.querySelector('.nvme-qa'); if(!root)return;
- root.querySelectorAll('.qa-controls').forEach(x=>x.hidden=false);
- root.querySelectorAll('[data-expand]').forEach(b=>b.addEventListener('click',()=>root.querySelectorAll('.qa-answer').forEach(d=>d.open=b.dataset.expand==='true')));
- const input=root.querySelector('#qa-search'),items=[...root.querySelectorAll('.qa-question,.qa-search-item')],output=root.querySelector('#qa-count');
- if(input)input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();let n=0;items.forEach(el=>{el.hidden=!el.textContent.toLowerCase().includes(q);if(!el.hidden)n++;});output.textContent=n+' / '+items.length;});
- function reveal(){let el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el){for(let p=el;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}el.hidden=false;}}
- addEventListener('hashchange',reveal);reveal();
- let printState=[];addEventListener('beforeprint',()=>{printState=[...root.querySelectorAll('details')].map(d=>[d,d.open]);printState.forEach(([d])=>d.open=true);});addEventListener('afterprint',()=>printState.forEach(([d,open])=>d.open=open));
- const toggle=root.querySelector('[data-theme-toggle]');if(toggle)toggle.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=dark?'light':'dark';});
+ const id=location.hash.slice(1),old=/^(q-\d{3})-a-\d{2}$/.exec(id);
+ if(old&&!document.getElementById(id))location.replace('#'+old[1]);
+ const toggle=document.querySelector('[data-theme-toggle]'),root=document.documentElement;
+ if(toggle)toggle.addEventListener('click',()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';});
 })();
 </script>
 </body></html>

@@ -73,16 +73,12 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/commands/en/#q-035">Q35 · Q36 · Q98 · How is the status read, and may a failed command simply be sent again?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/commands/en/#q-038">Q38 · Q39 · Do commands finish in the order they were sent?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/commands/en/#q-041">Q41 · Q42 · Q43 · When several SQs hold commands, which does the controller serve first?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/identify/en/#q-044">Q44 · What important information is provided by Identify Controller and Identify Namespace?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/identify/en/#q-045">Q45 · How do active, allocated and namespace descriptor lists differ?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/identify/en/#q-046">Q46 · What are Controller Lists, the UUID List and I/O Command Set Identify data used for?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/identify/en/#q-047">Q47 · Which Identify structures describe NVM Sets, Endurance Groups, Domains and Secondary Controllers?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/identify/en/#q-048">Q48 · How should unsupported or invalid CNS, CSI, NSID and UUID Index values be handled?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/identify/en/#q-049">Q49 · How are SN, MN, FR, MDTS and optional Admin capability fields interpreted?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/identify/en/#q-050">Q50 · How can advertised Identify support be cross-checked against commands and the Commands Supported and Effects Log?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/identify/en/#q-051">Q51 · Which Identify data and lists change after namespace creation, deletion, attachment, detachment or format?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/identify/en/#q-052">Q52 · Which Identify data may change after firmware activation, reset or power cycling?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/identify/en/#q-053">Q53 · How should inconsistencies among Identify, features, logs and command behavior be investigated?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/identify/en/#q-044">Q44 · Q46 · Q47 · Q48 · How does one Identify command return so many kinds of data?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/identify/en/#q-045">Q45 · How do the active and allocated namespace lists differ?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/identify/en/#q-049">Q49 · How are the identity and capability fields of Identify Controller read?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/identify/en/#q-050">Q50 · Q53 · Q297 · Q298 · Identify declares support but the command fails. What went wrong?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/identify/en/#q-051">Q51 · Q304 · Which data must be read again after namespaces change?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/identify/en/#q-052">Q52 · Which Identify data changes after a firmware update or a reset?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-054">Q54 · What do Current, Default, Saved and Supported Capabilities mean?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-055">Q55 · How does Set Features.Save affect values after reset and power cycling?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-056">Q56 · Which errors apply to unsupported features, invalid values and unsupported Save?</a></li>

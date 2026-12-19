@@ -73,16 +73,12 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/commands/zh-tw/#q-035">Q35 · Q36 · Q98 · Status 怎麼讀？失敗後可以直接重送嗎？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/commands/zh-tw/#q-038">Q38 · Q39 · 命令會照送出的順序完成嗎？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/commands/zh-tw/#q-041">Q41 · Q42 · Q43 · 很多個 SQ 都有命令時，controller 先處理哪一個？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/identify/zh-tw/#q-044">Q44 · Identify Controller 與 Identify Namespace 分別提供哪些重要資訊？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/identify/zh-tw/#q-045">Q45 · Active Namespace ID List、Allocated Namespace ID List 及 Namespace Descriptor List 有什麼差異？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/identify/zh-tw/#q-046">Q46 · Controller List、UUID List 及 I/O Command Set Identify 資料分別有什麼用途？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/identify/zh-tw/#q-047">Q47 · NVM Set、Endurance Group、Domain 及 Secondary Controller 資訊應從哪種 Identify 資料取得？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/identify/zh-tw/#q-048">Q48 · CNS、CSI、NSID 或 UUID Index 不支援或不合法時，Controller 應如何回應？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/identify/zh-tw/#q-049">Q49 · Serial Number、Model Number、Firmware Revision、MDTS 及 Optional Admin Command 欄位應如何解讀？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/identify/zh-tw/#q-050">Q50 · Identify 宣告支援某功能後，應如何透過對應 Command 及 Commands Supported and Effects Log 驗證？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/identify/zh-tw/#q-051">Q51 · Namespace 建立、刪除、Attach、Detach 或 Format 後，哪些 Identify 資料與 Namespace List 應更新？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/identify/zh-tw/#q-052">Q52 · Firmware Activation、Reset 及 Power Cycle 後，哪些 Identify 資料可能改變，哪些應保持不變？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/identify/zh-tw/#q-053">Q53 · Identify、Feature、Log Page 與實際 Command 行為不一致時，應如何定位問題？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/identify/zh-tw/#q-044">Q44 · Q46 · Q47 · Q48 · 一個 Identify 命令，怎麼查到這麼多種資料？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/identify/zh-tw/#q-045">Q45 · Active 和 Allocated 的 namespace 清單差在哪裡？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/identify/zh-tw/#q-049">Q49 · Identify Controller 的識別資訊和能力欄位怎麼看？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/identify/zh-tw/#q-050">Q50 · Q53 · Q297 · Q298 · Identify 說支援，實際卻失敗，是誰錯了？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/identify/zh-tw/#q-051">Q51 · Q304 · namespace 變動之後，要重新查哪些資料？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/identify/zh-tw/#q-052">Q52 · 更新韌體或重設之後，哪些 Identify 資料會改變？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/features/zh-tw/#q-054">Q54 · Feature 的 Current、Default、Saved Value 及 Supported Capabilities 分別代表什麼？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/features/zh-tw/#q-055">Q55 · Set Features 的 Save 位元如何影響 Controller Reset 與 Power Cycle 後的 Feature 值？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/features/zh-tw/#q-056">Q56 · 不支援的 Feature、不合法 Feature 值或 Controller 不支援 Save 時，應如何回應？</a></li>
