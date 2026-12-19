@@ -138,7 +138,7 @@ B §5.2.13.1.3 220 | 這一節開頭的幾段 | 指定 namespace 時會得到什
 
 Error Information 的 ECNT 是每筆錯誤的編號，從 1 開始往上加，斷電也不會歸零。讀到 0 表示這一格沒有資料，不是「第 0 筆錯誤」。有些錯誤不屬於任何命令，這時 SQID 和 CID 會填一個特別的值，不要拿去比對命令。
 
-SMART 可以用 NSID 指定 namespace 嗎？要看 controller 支不支援。但就算支援，這一版規格裡也沒有任何 namespace 專用的欄位，所以讀到的內容和整個 controller 的完全相同。不要把它當成某個 namespace 自己的使用量。
+有的 controller 允許用 NSID 指定 namespace 來讀 SMART。不過這一版規格裡，SMART 沒有任何 namespace 專用的欄位，所以讀到的內容和整個 controller 的完全相同。不要把它當成某個 namespace 自己的使用量。
 --- confuse
 有錯誤記錄，裝置就壞了 | 可能只是命令填錯
 SMART 沒有警告，就是從來沒出過問題 | 警告是讀取當時的狀態，例如溫度降回來之後，就看不到警告了
@@ -296,9 +296,9 @@ caption 依 Base 2.4 §8.1.30 和 §5.2.13.1.14 整理。
 
 兩份常用的 Log 都有版本編號，但保護的方式不同。
 
-**遙測**（Telemetry）：controller 只有一組自己發起的資料。新的蓋掉舊的，編號就加 1。分段讀取時，Host 要用 RAE 保留事件，讀完、確認沒有換過之後，才告訴 controller「我讀完了」。
+**遙測**（Telemetry）：controller 只有一組自己發起的資料。新的蓋掉舊的，編號就加 1。分段讀取時，規格建議用 RAE 保留事件，讀完、確認沒有換過之後，才告訴 controller「我讀完了」。
 
-**Persistent Event** 多了一層做法。Host 先請 controller 建立一份讀取用的內容（reporting context），決定這次要報告哪些事件。建立之後新發生的事件還是會記錄下來，但不會出現在這一份裡。讀完再請 controller 釋放它。已經有一份的時候又要求建立，會得到 Command Sequence Error，但只讀開頭的那種方式不會。
+**Persistent Event** 多了一層做法。Host 先請 controller 建立一份讀取用的內容（reporting context），決定這次要報告哪些事件。建立之後新發生的事件還是會記錄下來，但不會出現在這一份裡。讀完再請 controller 釋放它。已經有一份的時候又要求建立，會得到 Command Sequence Error。有一種要求例外，它只讀這份 log 的開頭：沒有就建立一份，已經有了就直接回傳開頭，不算錯誤。
 
 既然內容已經固定，為什麼還要看編號？因為這一份可能在中途消失，例如發生重設，或隔得太久，controller 已經釋放。編號不同，就表示讀到的內容可能無效。
 --- confuse
@@ -429,9 +429,9 @@ B §5.2.13.1.6 227 | Figure 216 後面的說明文字 | 建議的四個步驟
 
 **影響到哪裡？** CSP 說明範圍，例如單一 namespace、某個 Endurance Group，或整個 subsystem。一個命令可以同時標示好幾種，因為參數不同，影響的對象也不同。CSP 是 0 表示沒有說明，不是沒有影響。
 
-**能不能和別的命令一起跑？** CSE 給出建議，例如「同一個 namespace 沒有其他命令時才送」。CSER 是比較寬鬆的版本，Host 看得懂就用它，看不懂就照 CSE。
+**能不能和別的命令一起跑？** CSE 給出建議，例如「同一個 namespace 沒有其他命令時才送」。CSER 是後來加的欄位，條件比較寬鬆。它有填、而且 Host 支援那個值，就照 CSER；否則照 CSE。
 
-規格建議的做法是：
+命令可能改變 namespace 的能力時，規格建議這樣做：
 
 1. 先暫停使用會受影響的 namespace。
 2. 送出命令。

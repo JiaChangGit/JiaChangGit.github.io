@@ -34,9 +34,9 @@ last_modified_at: 2026-12-19
 </article>
 <article class="qv-question" id="q-116" data-question="116" data-merged=""><h2><span class="qv-number">Q116</span>How long is too long? Does the specification say?</h2>
 <h3>Answer</h3><p>The specification sets no general limit for ordinary commands. How long to wait is the host&#x27;s decision.</p>
-<h3>Why</h3><p>The times it does give each serve one purpose. CAP.TO and CRTO, for example, apply only to waiting for CSTS.RDY to change and are not limits for reads or writes.</p>
+<h3>Why</h3><p>The times it does give each serve one purpose. CAP.TO and CRTO, for example, apply only to waiting until the controller is enabled or disabled, and are not limits for reads or writes.</p>
 <h3>Easily confused</h3><p>The fields also differ in kind. Some are worst cases and some only estimates, and passing an estimate does not mean something is wrong.</p>
-<p class="qv-source">Read from: Base 2.4 <a href="/nvme/figure-reference/init/en/#figure-b36">Figure 36</a> (p. 57), §3.5.4 (p. 111–112), <a href="/nvme/figure-reference/identify/en/#figure-b338">Figure 338</a> (p. 342), <a href="/nvme/figure-reference/identify/en/#figure-b338">Figure 338</a> (p. 357–358), <a href="/nvme/figure-reference/maintenance/en/#figure-b312">Figure 312</a> (p. 317), §5.2.2 (p. 183); NVM Command Set 1.3 Figure 97 (p. 66)</p>
+<p class="qv-source">Read from: Base 2.4 <a href="/nvme/figure-reference/init/en/#figure-b36">Figure 36</a> (p. 57), §3.5.4 (p. 111–112), §3.6.1 (p. 114), <a href="/nvme/figure-reference/identify/en/#figure-b338">Figure 338</a> (p. 357–358), <a href="/nvme/figure-reference/maintenance/en/#figure-b312">Figure 312</a> (p. 317), §5.2.2 (p. 183); NVM Command Set 1.3 Figure 97 (p. 66)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/recovery.html#q-116">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-107" data-question="107" data-merged="109"><span class="qv-anchor" id="q-109"></span><h2><span class="qv-number">Q107 · Q109</span>How does Abort name its target, and how many may be sent at once?</h2>
@@ -54,7 +54,7 @@ last_modified_at: 2026-12-19
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/recovery.html#q-110">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-112" data-question="112" data-merged="312"><h2><span class="qv-number">Q112 · Q312</span>How many CQEs follow an Abort, and in what order?</h2>
-<h3>Answer</h3><p>Normally two: one for the Abort and one for the target. Their SQID and CID differ, so they are not duplicates.</p>
+<h3>Answer</h3><p>Normally two: one for the Abort and one for the target. The pair of SQID and CID differs, so they are not duplicates.</p>
 <h3>Why</h3><p>No order is fixed between them. Even with an immediate abort the target&#x27;s CQE may arrive after that of the Abort.</p>
 <h3>Easily confused</h3><p>A command completes only once. If two CQEs show the same CID, first check whether they belong to the same SQ and whether that CID has already gone to a newer command.</p>
 <p class="qv-source">Read from: Base 2.4 §5.2.1 (p. 181), <a href="/nvme/figure-reference/command/en/#figure-b99">Figure 99</a> (p. 145), §3.4.5 (p. 105)</p>

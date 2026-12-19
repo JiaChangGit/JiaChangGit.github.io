@@ -58,7 +58,7 @@ last_modified_at: 2026-12-19
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/features.html#q-066">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-055" data-question="55" data-merged="67 303"><span class="qv-anchor" id="q-067"></span><h2><span class="qv-number">Q55 · Q67 · Q303</span>重設或斷電之後，Feature 會變成什麼值？</h2>
-<h3>答案</h3><p>可以保存的 Feature 回到 Saved，沒存過就回到 Default。不能保存的，要看規格的表：標示會保留的維持原值，其他回到 Default。</p>
+<h3>答案</h3><p>可以保存的 Feature 回到 Saved，沒存過就回到 Default。不能保存的，要看 Figure 466 的 Persists 欄：標示會保留的維持原值，其他回到 Default。</p>
 <h3>原因</h3><p>Set Features 沒有要求保存時，只改了 Current，所以重設後會消失。</p>
 <h3>容易搞混</h3><p>好幾個 controller 共用的設定，不會因為其中一個重設就改變。另外，有些 Feature 有自己的規則，例如 Host Memory Buffer。</p>
 <p class="qv-source">答案來自：Base 2.4 Figure 126（167 頁）、Figure 127（168 頁）、<a href="/nvme/figure-reference/features/zh-tw/#figure-b466">Figure 466</a>（457–459 頁）、<a href="/nvme/figure-reference/features/zh-tw/#figure-b464">Figure 464</a>（457 頁）、§4.4（167 頁）</p>
@@ -86,7 +86,7 @@ last_modified_at: 2026-12-19
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/features.html#q-060">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-062" data-question="62" data-merged=""><h2><span class="qv-number">Q62</span>三種省電和控溫的 Feature，差別在哪裡？</h2>
-<h3>答案</h3><p>差在誰決定、看什麼決定。Power Management 由 Host 直接指定 power state。Autonomous Power State Transition（APST）由 controller 依閒置時間，自己換到更省電的狀態。Host Controlled Thermal Management（HCTM）依溫度降低速度。</p>
+<h3>答案</h3><p>差在誰決定、看什麼決定。Power Management 由 Host 直接指定 power state。Autonomous Power State Transition（APST）由 controller 依閒置時間，自己換到更省電的狀態。Host Controlled Thermal Management（HCTM）在溫度超過 Host 設定的門檻時，讓 controller 採取降溫的措施。</p>
 <h3>原因</h3><p>三個可以同時使用，所以看到狀態改變時，不一定是 Host 下的命令。</p>
 <h3>容易搞混</h3><p>HCTM 是為了降溫，不是為了省電。</p>
 <p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/features/zh-tw/#figure-b468">Figure 468</a>（460–461 頁）、<a href="/nvme/figure-reference/features/zh-tw/#figure-b475">Figure 475–477</a>（468–469 頁）、<a href="/nvme/figure-reference/features/zh-tw/#figure-b482">Figure 482</a>（472 頁）、Figure 741（670–671 頁）</p>

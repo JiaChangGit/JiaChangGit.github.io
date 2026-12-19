@@ -54,14 +54,14 @@ caption 依 Base 2.4 Figure 103、165、449 整理，省略 domain 這一層。
 |---|---|---|
 | Invalid Namespace or Format | 指定 namespace 的命令 | namespace 或它的格式不能用 |
 | Invalid Log Page | Get Log Page | 這份 Log 不存在或不支援 |
-| Invalid Queue Identifier | 建立或刪除 I/O queue | 編號是 Admin Queue 的、超出範圍，或建立時已經有人用 |
-| Completion Queue Invalid | 建立 I/O SQ | 要配對的 CQ 還沒建立 |
+| Invalid Queue Identifier | 建立或刪除 I/O queue | 編號是 Admin Queue 的、超出範圍，或新 queue 的編號已經有人用 |
+| Completion Queue Invalid | 建立 I/O SQ | 要配對的 CQ 編號合理，但還沒建立 |
 | Invalid Queue Size | 建立 I/O queue | 項目數量不合法 |
 | Invalid Interrupt Vector | 建立 I/O CQ | 指定的中斷不能用 |
 
-Completion Queue Invalid 和 Invalid Queue Identifier 特別容易混淆。建立 SQ 時會同時填兩個編號：SQ 自己的和 CQ 的。前者說的是 CQ 那個編號，後者說的是 SQ 自己的。
+Completion Queue Invalid 和 Invalid Queue Identifier 特別容易混淆。建立 SQ 時會同時填兩個編號：SQ 自己的和要配對的 CQ 的。CQ 的編號在範圍內、只是還沒建立，才是 Completion Queue Invalid。SQ 的編號有問題，或 CQ 的編號是 0、超出範圍，都是 Invalid Queue Identifier（[[Q15]]）。
 
-韌體的 Status 要分成兩群。Invalid Firmware Slot 和 Invalid Firmware Image 是真的沒有做成。三個 Firmware Activation Requires 開頭的 Status，意思是韌體已經存好，但要經過指定的重設才會開始使用。它們分別要求不同程度的重設，做了不夠的重設，裝置會繼續用原來的韌體。
+韌體的 Status 要分成兩群。Invalid Firmware Slot 和 Invalid Firmware Image 是真的沒有做成。三個 Firmware Activation Requires 開頭的 Status，意思是韌體已經存好，但要經過指定的重設才會開始使用。名稱後半就是要求的重設：Controller Level Reset、Conventional Reset 或 NVM Subsystem Reset。做了範圍比較小的重設，裝置會繼續用原來的韌體。
 
 同一個名稱換了命令，意思也會變。Sanitize 也可能回 Firmware Activation Requires 開頭的 Status，這時說的是「有韌體在等重設，所以清除沒有開始」。
 --- confuse
@@ -113,7 +113,7 @@ caption 以讀取為例，箭頭是資料的方向。依 Base 2.4 Figure 103 整
 
 **Internal Error** 是 controller 處理這筆命令時內部故障，例如它自己的記憶體出錯。規格提醒，這時就算有資料傳過來，也只能用來回報或診斷錯誤，不能當成正確的資料。詳細內容應該另外用非同步事件通知，Host 可以選擇重送，或把錯誤往上回報。
 
-**Namespace Not Ready** 最常出現在剛啟用的時候。如果 Host 選了不等儲存媒體的 ready 模式，controller 會先說自己準備好，namespace 隨後才好。這段期間收到這個 Status、而且 DNR 是 0，是規格允許的。過了 controller 自己宣告的等待時間，就不能再這樣回。如果 Host 選的是另一種「等媒體」的模式，RDY 變成 1 之後就不允許用這個理由要 Host 等。
+**Namespace Not Ready** 最常出現在剛啟用的時候。如果 Host 選了不等儲存媒體的 ready 模式，controller 會先說自己準備好，namespace 隨後才好。這段期間收到這個 Status、而且 DNR 是 0，是規格允許的。過了 CRTO 裡宣告的等待時間，就不能再用這個理由要 Host 等。如果 Host 選的是另一種「等媒體」的模式，RDY 變成 1 之後就不允許這樣回。
 
 還有一個很像的 Status，Admin Command Media Not Ready。它只用在 Admin 命令：命令需要讀寫儲存媒體，但媒體還沒準備好。只有上面那種「不等媒體」的模式才會出現。
 --- confuse
@@ -222,7 +222,7 @@ caption 依 Base 2.4 §9.1 整理。
 
 **為什麼多數錯誤可以不管其他命令？** controller 把每筆命令當成獨立的工作，一筆的欄位填錯，不會讓別筆變成錯的。CQE 能正常送到，也證明 queue 還在運作。因為一筆錯誤就重設，反而會讓其他正常的命令全部中斷。
 
-**什麼時候 queue 也不能用？** 當雙方對 queue 的狀況已經認知不同時。例如命令指定了不存在的 CQ，結果就沒有地方可以寫；Doorbell 寫了不合理的位置，controller 不會再從這個 SQ 取命令。這時繼續送也沒有用，要把 queue 刪除再建立。刪除 SQ 會中止裡面所有的命令，所以同一個 SQ 的其他命令也會受影響。
+**什麼時候 queue 也不能用？** 當雙方對 queue 的狀況已經認知不同時。規格舉的例子是命令指定了無效的 CQ，相關的 queue 可能就不能正常運作。另一個例子是 Doorbell 寫了不合理的位置，controller 不會再從這個 SQ 取命令。這時繼續送也沒有用，要把 queue 刪除再建立。刪除 SQ 會中止裡面所有的命令，所以同一個 SQ 的其他命令也會受影響。
 
 **為什麼刪除 queue 沒有回覆就要重設？** 刪除和建立 queue 都要靠 Admin Queue。Admin Queue 已經不回應，就沒有更小範圍的工具可以用了。
 --- confuse
@@ -321,7 +321,7 @@ caption 依 Base 2.4 Figure 212 整理。
 
 1. **先確認是新的。** 把 Error Count 和上次讀到的比較，比較大的才是之後發生的。編號在斷電之後仍然往上加，0 表示這一格沒有內容。
 2. **找到命令。** SQID 加 CID 才能指到一筆命令。只看 CID 不夠，不同的 SQ 可以用同樣的 CID。紀錄裡也有 Opcode 和 NSID，可以再確認一次。
-3. **找到欄位。** Parameter Error Location 說出錯的是命令的第幾個 byte、第幾個 bit。如果欄位很長，它指的是最低的那一個位置，所以要看這個位置屬於哪個欄位，不是只看那一個 bit。
+3. **找到欄位。** Parameter Error Location 說出錯的是命令的第幾個 byte、第幾個 bit。如果出錯的欄位跨了好幾個 byte 或 bit，它指的是其中最低的 byte 和 bit，也就是欄位開始的地方。所以要對照命令格式，看從那裡開始的是哪個欄位。
 4. **對照原來的內容。** controller 不會把整筆命令還給 Host，要用 Host 自己留的內容，才能知道當時填了什麼。
 
 **STS 和 CQE 的 Status 要一樣嗎？** Status 的部分應該一樣，因為它就是從那筆 CQE 來的。Phase Tag 例外：規格只說「可以」放，所以比對時不要算進去。

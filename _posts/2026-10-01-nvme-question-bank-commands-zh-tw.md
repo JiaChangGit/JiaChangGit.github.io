@@ -15,7 +15,7 @@ last_modified_at: 2026-12-19
 <nav class="qv-top" aria-label="題庫與版本"><a href="/nvme/question-bank/zh-tw/">題庫總索引</a><a href="/DOCS/nvme-question-bank/commands.html">詳細版（圖表和解說）</a><a href="/nvme/question-bank/commands/en/">English</a></nav>
 <main id="content">
 <div class="st-specs" aria-label="Specification editions"><span>NVM Express Base 2.4</span><span>NVM Command Set 1.3</span><span>NVMe over PCIe Transport 1.4</span></div>
-<header><p class="qv-edition">NVMe 自問自答題庫 · 重點版</p><p class="qv-intro">所有 NVMe 命令都用同一種格式送出，也用同一種格式回報。這一冊先看一筆命令和一筆 CQE 各寫了什麼，再看 Status 怎麼讀、欄位填錯時會怎樣。最後兩題談很多命令同時存在的情況：誰先開始、誰先完成。</p><p class="qv-note">undefined 表示規格沒有規定結果。頁碼是文件上印的頁碼，Base 2.4 的 PDF 頁碼要再加 26。</p></header>
+<header><p class="qv-edition">NVMe 自問自答題庫 · 重點版</p><p class="qv-intro">Admin 命令和 I/O 命令都用同一種格式送出，也用同一種格式回報。這一冊先看一筆命令和一筆 CQE 各寫了什麼，再看 Status 怎麼讀、欄位填錯時會怎樣。最後兩題談很多命令同時存在的情況：誰先開始、誰先完成。</p><p class="qv-note">undefined 表示規格沒有規定結果。頁碼是文件上印的頁碼，Base 2.4 的 PDF 頁碼要再加 26。</p></header>
 <nav class="qv-list" id="question-index" aria-label="本冊題目"><ol>
 <li><a href="#q-031"><span class="qv-number">Q31</span>一筆命令裡寫了哪些事？</a></li>
 <li><a href="#q-034"><span class="qv-number">Q34</span>CQE 告訴 Host 哪些事？</a></li>

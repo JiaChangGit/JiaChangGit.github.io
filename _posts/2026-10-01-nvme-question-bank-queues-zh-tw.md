@@ -55,7 +55,7 @@ last_modified_at: 2026-12-19
 </article>
 <article class="qv-question" id="q-015" data-question="15" data-merged=""><h2><span class="qv-number">Q15</span>建立 queue 失敗時，Status 說明了什麼？</h2>
 <h3>答案</h3><p>Status 會指出哪一類欄位有問題。編號錯是 Invalid Queue Identifier，長度錯是 Invalid Queue Size，CQ 還沒建立是 Completion Queue Invalid，中斷號碼錯是 Invalid Interrupt Vector。</p>
-<h3>原因</h3><p>建立命令的每個欄位各管一件事，錯誤也分開定義，所以看 Status 就能找回對應的欄位。</p>
+<h3>原因</h3><p>建立命令的每個欄位各管一件事，所以看 Status 就能縮小範圍。同一個 Status 可能來自兩個欄位，例如 QID 和 CQID，要回頭對照命令。</p>
 <h3>容易搞混</h3><p>CQID 有兩種錯法：填 0 或超出範圍，是編號無效；編號合理但還沒建立，才是 Completion Queue Invalid。</p>
 <p class="qv-source">答案來自：Base 2.4 Figure 574（528 頁）、Figure 579（530–531 頁）、Figure 577（529–530 頁）、Figure 576（529 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/queues.html#q-015">看詳細版的圖表和解說</a></p>
@@ -68,7 +68,7 @@ last_modified_at: 2026-12-19
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/queues.html#q-017">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-019" data-question="19" data-merged="20 313"><span class="qv-anchor" id="q-020"></span><h2><span class="qv-number">Q19 · Q20 · Q313</span>刪除 SQ 時，還沒完成的命令會怎樣？</h2>
-<h3>答案</h3><p>刪除成功時，每一筆命令都算有了結論。有些在那之前已經收到 CQE；沒收到的不會再有 CQE，一律視為 Command Aborted due to SQ Deletion。</p>
+<h3>答案</h3><p>刪除成功時，每一筆命令都算有了結論。有些在那之前 controller 已經寫好 CQE；沒有寫 CQE 的，之後也不會再有，一律視為 Command Aborted due to SQ Deletion。</p>
 <h3>原因</h3><p>刪除命令成功的 CQE 是分界線。controller 要等舊命令都完成或中止才會放出它，之後不能再替舊命令回報結果。</p>
 <h3>容易搞混</h3><p>中止不代表什麼都沒發生。寫入命令被中止時，不能假設資料一定沒變。</p>
 <p class="qv-source">答案來自：Base 2.4 §5.3.4（531–532 頁）、<a href="/nvme/figure-reference/command/zh-tw/#figure-b103">Figure 103</a>（147 頁）、§3.7.3（124 頁）、§3.3.1（90 頁）、§5.2.1（182 頁）</p>

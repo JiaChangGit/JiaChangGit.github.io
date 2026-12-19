@@ -79,19 +79,19 @@ en: How long is too long? Does the specification say?
 --- zh
 規格沒有替一般命令訂統一的期限，要等多久由 Host 決定。
 
-規格給的時間都有特定用途。例如 CAP.TO 和 CRTO，只用在等 CSTS.RDY 改變，不能拿來當讀寫命令的期限。
+規格給的時間都有特定用途。例如 CAP.TO 和 CRTO，只用在等 controller 啟用或停用完成，不能拿來當讀寫命令的期限。
 
 欄位的性質也不同：有的是最壞情況，有的只是預估。超過預估時間，不代表出錯。
 --- en
 The specification sets no general limit for ordinary commands. How long to wait is the host's decision.
 
-The times it does give each serve one purpose. CAP.TO and CRTO, for example, apply only to waiting for CSTS.RDY to change and are not limits for reads or writes.
+The times it does give each serve one purpose. CAP.TO and CRTO, for example, apply only to waiting until the controller is enabled or disabled, and are not limits for reads or writes.
 
 The fields also differ in kind. Some are worst cases and some only estimates, and passing an estimate does not mean something is wrong.
 --- figures
 B §3.1.4 F36 57 | CAP.TO | 只說 RDY 改變最多要等多久
 B §3.5.4 111-112 | 整節 | 啟用時，三個時間欄位怎麼分工
-B §5.2.14.2.1 F338 342 | RTD3E | 關機通常要多久
+B §3.6.1 114 | 提到 RTD3 Entry Latency 的那一段 | 關機建議至少等多久
 B §5.2.14.2.1 F338 357-358 | MTFA、EDSTT | 啟用韌體最長要停多久、完整自我檢測大約多久
 B §5.2.13.1.38 F312 317 | 三個 Estimated Time 欄位 | 清除大約要多久
 B §5.2.2 183 | 說明用途的第二段 | 為什麼 AER 不要設逾時
@@ -101,9 +101,10 @@ N §4.1.3.3 F97 66 | TLER 欄位 | 讀寫出錯時，重試可以花多少時間
 
 | 在等什麼 | 看哪個欄位 | 這個時間的性質 |
 |---|---|---|
-| controller 啟用或停用完成 | CAP.TO、CRTO | 最壞情況，超過就不正常 |
+| controller 啟用完成 | CRTO；沒有支援時看 CAP.TO | 最壞情況，超過就不正常 |
+| controller 停用完成 | CAP.TO | 最壞情況，超過就不正常 |
 | 不重設就啟用韌體時的暫停 | MTFA | 最長時間，0 表示沒有說明 |
-| 關機完成 | RTD3E | 通常的時間 |
+| 關機完成 | RTD3E | 通常的時間，建議至少等這麼久 |
 | 完整的自我檢測 | EDSTT | 大約的時間，以 power state 0 為準 |
 | 清除完成 | Sanitize Status log 的預估欄位 | 預估 |
 | 讀寫出錯時的重試 | TLER | Host 自己設定的上限 |
@@ -261,13 +262,13 @@ IANP 是 1，表示目標永遠不會中止 | 可能稍後才中止，也可能�
 zh: 送出 Abort 之後，會收到幾筆 CQE？順序是什麼？
 en: How many CQEs follow an Abort, and in what order?
 --- zh
-正常是兩筆：Abort 一筆，目標一筆。兩筆的 SQID 和 CID 不同，不是重複。
+正常是兩筆：Abort 一筆，目標一筆。SQID 加 CID 的組合不同，所以不是重複。
 
 先後順序沒有規定。即使是立即中止，目標的 CQE 也可能比 Abort 的晚到。
 
 同一筆命令只會完成一次。看到兩筆 CID 相同的 CQE，先確認是不是同一個 SQ，以及 CID 是否已經分給新的命令。
 --- en
-Normally two: one for the Abort and one for the target. Their SQID and CID differ, so they are not duplicates.
+Normally two: one for the Abort and one for the target. The pair of SQID and CID differs, so they are not duplicates.
 
 No order is fixed between them. Even with an immediate abort the target's CQE may arrive after that of the Abort.
 
@@ -296,7 +297,7 @@ caption 依 Base 2.4 §5.2.1 整理。
 
 順序二看起來奇怪：Abort 都說中止了，目標才回報。其實不矛盾。規格要求的是目標在 Abort 完成之後不再有任何作用，唯一的例外就是寫它自己的 CQE。
 
-這會影響 Host 怎麼管理 CID。從規格的角度，收到 Abort 成功而且 IANP 為 0，目標就不算「還沒完成」了。但是它的 CQE 可能還在路上。如果這時馬上把同一個 CID 給新的命令，稍後到的 CQE 就會被當成新命令的結果。比較安全的做法，是等目標自己的 CQE 到了，才重新使用那個 CID。
+這會影響 Host 怎麼管理 CID。收到 Abort 成功而且 IANP 為 0，規格就把目標當成已經結束，它不會再做任何事。但是它自己的 CQE 可能還沒寫到 CQ。如果這時馬上把同一個 CID 給新的命令，稍後到的 CQE 就會被當成新命令的結果。比較安全的做法，是等目標自己的 CQE 到了，才重新使用那個 CID。
 
 看到疑似重複的完成時，這樣分辨：
 
@@ -408,13 +409,13 @@ B §3.4.5 105 | 不再 outstanding 的條件 | 為什麼讀到 RDY 為 0 就能�
 B §9.6.3 829-831 | 三種重試分類 | 哪些命令可以馬上重送，哪些要先等
 B §B.6.1 F891 838-839 | 整張圖 | 太早重送寫入，舊資料怎麼蓋掉新資料
 --- explain
-重設把命令分成兩個世代。重設之前送出的都結束了，不管有沒有收到 CQE；之後的都是新的 queue、新的命令。舊 CQ 的記憶體裡可能還看得到以前的內容，但那些已經不代表任何結果。
+重設像一條分界線。之前送出的命令都結束了，不管有沒有收到 CQE；之後用的都是新的 queue、新的命令。舊 CQ 的記憶體裡可能還看得到以前的內容，但那些已經不代表任何結果。
 
 「結束」不等於「沒做」。一筆寫入可能完全沒開始、做了一半，或全部做完只差回報，Host 分不出來。所以規格用「重送會不會造成傷害」把命令分成三類：
 
 | 類別 | 特點 | 例子 | 什麼時候可以重送 |
 |---|---|---|---|
-| Unrestricted Retry | 重做結果一樣，而且不改變任何東西 | 讀取 | 馬上可以 |
+| Unrestricted Retry | 重做結果一樣，而且不改變資料和狀態（統計數字不算） | 讀取 | 馬上可以 |
 | Delayed Retry | 重做結果一樣，但會改變資料或狀態 | 寫入 | 確定舊的那筆不會再有作用之後 |
 | State-Dependent Retry | 重做的結果可能不同，或會影響其他 Host | 建立 namespace | 先查清楚原本做到哪裡，再決定 |
 
@@ -437,7 +438,7 @@ caption 依 Base 2.4 Figure 891 改畫。
 
 同樣的內容寫兩次本來沒有關係，問題出在舊的那一筆還活著，在新資料之後才生效。所以重點是先確定舊的不會再動。
 
-在 PCIe 上，讀到 CSTS.RDY 為 0 就能確定這件事。如果連 Register 都讀不到，例如 link 斷了，就不能用這個方法，規格在 §9.6 另外說明要等多久。
+在 PCIe 上，讀到 CSTS.RDY 為 0 就能確定這件事，因為 controller 要先停下所有命令，才會把 RDY 變成 0。如果連 Register 都讀不到，例如 link 斷了，就不能用這個方法，規格在 §9.6 另外說明要等多久。
 
 **背景工作不算在內。** Sanitize 的命令很早就完成了，真正的清除在背景進行，會跨過重設繼續做（[[Q130]]）。非同步事件的請求則相反：重設時全部取消，而且不會有 CQE，要重新送。
 --- confuse

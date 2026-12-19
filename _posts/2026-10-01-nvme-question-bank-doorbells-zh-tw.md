@@ -53,7 +53,7 @@ last_modified_at: 2026-12-19
 </article>
 <article class="qv-question" id="q-023" data-question="23" data-merged="25"><span class="qv-anchor" id="q-025"></span><h2><span class="qv-number">Q23 · Q25</span>Doorbell 寫錯值或寫錯 queue，會怎樣？</h2>
 <h3>答案</h3><p>規格分成兩種：queue 存在但值不合理，是 Invalid Doorbell Write Value；寫到沒有建立的 queue，是 Write to Invalid Doorbell Register。</p>
-<h3>原因</h3><p>寫 Doorbell 沒有自己的 CQE，controller 只能用非同步事件回報，前提是 Host 先送過 Asynchronous Event Request。</p>
+<h3>原因</h3><p>寫 Doorbell 沒有自己的 CQE，controller 只能用非同步事件回報，前提是當時有 Asynchronous Event Request 在等。</p>
 <h3>容易搞混</h3><p>沒收到事件，不代表寫對了。PCIe 規格說，寫不存在的 Doorbell，結果是 undefined。</p>
 <p class="qv-source">答案來自：Base 2.4 Figure 153（185 頁）、§3.3.1（89 頁）；PCIe Transport 1.4 §3.1.2（10 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/doorbells.html#q-023">看詳細版的圖表和解說</a></p>

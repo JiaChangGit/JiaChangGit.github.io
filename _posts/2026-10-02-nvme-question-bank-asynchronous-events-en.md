@@ -62,7 +62,7 @@ last_modified_at: 2026-12-19
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/asynchronous-events.html#q-089">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-086" data-question="86" data-merged="87"><span class="qv-anchor" id="q-087"></span><h2><span class="qv-number">Q86 · Q87</span>Is an event lost if no AER is waiting when it happens?</h2>
-<h3>Answer</h3><p>Usually not. For ordinary events the controller should remember the event and report it with the next AER. Immediate events are reported only at that moment and are never sent later.</p>
+<h3>Answer</h3><p>Usually not. For ordinary events that are enabled, the controller should remember the event and report it with the next AER. Immediate events are reported only at that moment and are never sent later.</p>
 <h3>Why</h3><p>A remembered event can also lapse before it is sent, if the host reads the log first or the controller is reset.</p>
 <h3>Easily confused</h3><p>When many things happen together, identical events may be combined into one notice. Receiving one notice does not mean that it happened once.</p>
 <p class="qv-source">Read from: Base 2.4 §5.2.2 (p. 184), §5.2.2 (p. 183), Figure 157 (p. 190)</p>

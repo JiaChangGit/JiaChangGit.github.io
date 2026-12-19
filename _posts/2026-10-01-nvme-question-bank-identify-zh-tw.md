@@ -47,7 +47,7 @@ last_modified_at: 2026-12-19
 </article>
 <article class="qv-question" id="q-050" data-question="50" data-merged="53 297 298"><span class="qv-anchor" id="q-053"></span><h2><span class="qv-number">Q50 · Q53 · Q297 · Q298</span>Identify 說支援，實際卻失敗，是誰錯了？</h2>
 <h3>答案</h3><p>不一定有誰錯。「支援」只表示 controller 認得並能處理這個命令，這一次能不能成功，還要看欄位、namespace 的狀態和其他條件。</p>
-<h3>原因</h3><p>先看 Status：Invalid Command Opcode 才和「支援」矛盾，其他錯誤多半是這次的條件不符合。</p>
+<h3>原因</h3><p>先看 Status：Invalid Command Opcode 才和「支援」矛盾。其他 Status 說的是這一次為什麼沒做成，要照它的意思找原因。</p>
 <h3>容易搞混</h3><p>要確認個別命令，看 Commands Supported and Effects log。它逐一列出每個 Opcode 支不支援，還有執行後可能改變什麼。</p>
 <p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/logs/zh-tw/#figure-b217">Figure 217</a>（228–229 頁）、§5.2.13.1.6（227 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（352–353 頁）、<a href="/nvme/figure-reference/command/zh-tw/#figure-b103">Figure 103</a>（147 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/identify.html#q-050">看詳細版的圖表和解說</a></p>
@@ -60,7 +60,7 @@ last_modified_at: 2026-12-19
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/identify.html#q-051">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-052" data-question="52" data-merged=""><h2><span class="qv-number">Q52</span>更新韌體或重設之後，哪些 Identify 資料會改變？</h2>
-<h3>答案</h3><p>啟用新韌體之後，FR 會變成新的版本，支援的功能和上限也可能跟著改變。單純重設或重新上電，這些能力通常不會變。</p>
+<h3>答案</h3><p>新韌體成功啟用之後，FR 會變成新的版本，支援的功能和上限也可能跟著改變。單純重設或重新上電，這些能力通常不會變。</p>
 <h3>原因</h3><p>能力是由韌體實作的，所以換了韌體，就應該把 Identify、CAP 和各種支援清單重新讀一次。</p>
 <h3>容易搞混</h3><p>namespace 的識別碼不會因為重設改變。它從建立到刪除都固定。</p>
 <p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（340 頁）、<a href="/nvme/figure-reference/logs/zh-tw/#figure-b217">Figure 217</a>（229 頁）、§3.11（135–137 頁）、§3.11.1（137–138 頁）、§5.2.14.2.3（387 頁）</p>

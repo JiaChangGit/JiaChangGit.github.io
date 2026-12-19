@@ -62,7 +62,7 @@ last_modified_at: 2026-12-19
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/asynchronous-events.html#q-089">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-086" data-question="86" data-merged="87"><span class="qv-anchor" id="q-087"></span><h2><span class="qv-number">Q86 · Q87</span>沒有 AER 在等時發生事件，會不會漏掉？</h2>
-<h3>答案</h3><p>多半不會。一般的事件，controller 應該先記下來，等下一筆 AER 再回報。但 Immediate 類的事件只在當下通知，沒有人等就不會補報。</p>
+<h3>答案</h3><p>多半不會。有啟用的一般事件，controller 應該先記下來，等下一筆 AER 再回報。但 Immediate 類的事件只在當下通知，沒有人等就不會補報。</p>
 <h3>原因</h3><p>記下來的事件也可能在送出之前失效：Host 先讀了 Log，或 controller 重設。</p>
 <h3>容易搞混</h3><p>很多件事同時發生時，內容完全相同的可以合併成一次，所以收到一次通知，不代表只發生一次。</p>
 <p class="qv-source">答案來自：Base 2.4 §5.2.2（184 頁）、§5.2.2（183 頁）、Figure 157（190 頁）</p>

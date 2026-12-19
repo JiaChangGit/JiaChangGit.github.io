@@ -96,7 +96,7 @@ caption 依 PCIe Transport 1.4 Figure 4 繪製。
 
 要找某個 queue 的 Doorbell，只需要三件事：queue 的編號、是 SQ 還是 CQ、間隔多大。編號 0 固定是 Admin Queue，所以它的 Doorbell 永遠在最前面。
 
-間隔為什麼可以調整？§8.2.3 說明這是為了用軟體模擬的 controller。模擬程式要隨時留意有沒有人寫 Doorbell，把它們分散到不同的 cache line，監看起來比較有效率。真正的硬體通常不需要，規格預期的值是最緊密的排列。
+間隔為什麼可以調整？§8.2.3 說明這是為了用軟體模擬的 controller。模擬程式要隨時留意有沒有人寫 Doorbell，把它們分散到不同的 cache line，監看起來比較有效率。真正的硬體，規格預期的值是最緊密的排列。
 --- confuse
 SQ 和 CQ 的 Doorbell 各排成一區 | 它們交錯排列：SQ 0、CQ 0、SQ 1、CQ 1
 DSTRD 越大，Doorbell 就越大 | 每個 Doorbell 的大小固定，變的是中間的空隙
@@ -203,7 +203,7 @@ caption 依 Base 2.4 §3.3.1 的 Completion Queue Flow Control 整理。
 
 恢復不需要特別的命令。Host 只要照平常的方式讀取結果、更新 CQ Head Doorbell，controller 看到有空格就會接著做。之前沒放進去的結果也會在這時出現。
 
-Host 也可以事先避免這種情況。Identify Controller 的 MAXCMD 說明 controller 對一個 queue 最多同時處理幾筆命令，規格建議 Host 參考它來決定 CQ 的長度。這個欄位在 PCIe 上是選配，值為 0 表示沒有提供。
+Host 也可以事先避免這種情況。Identify Controller 的 MAXCMD 說明 controller 對一個 queue 最多同時處理幾筆命令，Host 可以參考它來決定 CQ 的長度。這個欄位在 PCIe 上是選配，值為 0 表示沒有提供。
 
 從 Host 的角度看，CQ 滿了很像命令逾時：送出去的命令遲遲沒有結果。所以看到一個 CQ 上的命令全部沒有回應時，也要想到是不是 Host 自己沒有把結果讀走。
 --- confuse
@@ -218,7 +218,7 @@ en: What happens when a doorbell gets a wrong value or the wrong queue?
 --- zh
 規格分成兩種：queue 存在但值不合理，是 Invalid Doorbell Write Value；寫到沒有建立的 queue，是 Write to Invalid Doorbell Register。
 
-寫 Doorbell 沒有自己的 CQE，controller 只能用非同步事件回報，前提是 Host 先送過 Asynchronous Event Request。
+寫 Doorbell 沒有自己的 CQE，controller 只能用非同步事件回報，前提是當時有 Asynchronous Event Request 在等。
 
 沒收到事件，不代表寫對了。PCIe 規格說，寫不存在的 Doorbell，結果是 undefined。
 --- en

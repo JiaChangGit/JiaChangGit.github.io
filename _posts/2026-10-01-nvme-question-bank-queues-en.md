@@ -55,7 +55,7 @@ last_modified_at: 2026-12-19
 </article>
 <article class="qv-question" id="q-015" data-question="15" data-merged=""><h2><span class="qv-number">Q15</span>What does the status say when creating a queue fails?</h2>
 <h3>Answer</h3><p>The status points to the kind of field at fault: Invalid Queue Identifier for a bad number, Invalid Queue Size for a bad length, Completion Queue Invalid for a CQ that has not been created, and Invalid Interrupt Vector for a bad vector.</p>
-<h3>Why</h3><p>Each field of a create command covers one matter and the errors are defined separately, so the status leads back to the field.</p>
+<h3>Why</h3><p>Each field of a create command covers one matter, so the status narrows the search. One status may come from two fields, such as QID and CQID, so compare it with the command.</p>
 <h3>Easily confused</h3><p>A CQID can be wrong in two ways. Zero or out of range is an invalid identifier; a reasonable number that has not been created is Completion Queue Invalid.</p>
 <p class="qv-source">Read from: Base 2.4 Figure 574 (p. 528), Figure 579 (p. 530–531), Figure 577 (p. 529–530), Figure 576 (p. 529)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/queues.html#q-015">Detailed explanation with figures (Chinese)</a></p>

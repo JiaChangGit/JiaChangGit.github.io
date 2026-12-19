@@ -34,9 +34,9 @@ last_modified_at: 2026-12-19
 </article>
 <article class="qv-question" id="q-116" data-question="116" data-merged=""><h2><span class="qv-number">Q116</span>該等多久才算逾時？規格有沒有規定？</h2>
 <h3>答案</h3><p>規格沒有替一般命令訂統一的期限，要等多久由 Host 決定。</p>
-<h3>原因</h3><p>規格給的時間都有特定用途。例如 CAP.TO 和 CRTO，只用在等 CSTS.RDY 改變，不能拿來當讀寫命令的期限。</p>
+<h3>原因</h3><p>規格給的時間都有特定用途。例如 CAP.TO 和 CRTO，只用在等 controller 啟用或停用完成，不能拿來當讀寫命令的期限。</p>
 <h3>容易搞混</h3><p>欄位的性質也不同：有的是最壞情況，有的只是預估。超過預估時間，不代表出錯。</p>
-<p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/init/zh-tw/#figure-b36">Figure 36</a>（57 頁）、§3.5.4（111–112 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（342 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（357–358 頁）、<a href="/nvme/figure-reference/maintenance/zh-tw/#figure-b312">Figure 312</a>（317 頁）、§5.2.2（183 頁）；NVM Command Set 1.3 Figure 97（66 頁）</p>
+<p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/init/zh-tw/#figure-b36">Figure 36</a>（57 頁）、§3.5.4（111–112 頁）、§3.6.1（114 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（357–358 頁）、<a href="/nvme/figure-reference/maintenance/zh-tw/#figure-b312">Figure 312</a>（317 頁）、§5.2.2（183 頁）；NVM Command Set 1.3 Figure 97（66 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/recovery.html#q-116">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-107" data-question="107" data-merged="109"><span class="qv-anchor" id="q-109"></span><h2><span class="qv-number">Q107 · Q109</span>Abort 怎麼指定要中止的命令？一次可以送幾筆？</h2>
@@ -54,7 +54,7 @@ last_modified_at: 2026-12-19
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/recovery.html#q-110">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-112" data-question="112" data-merged="312"><h2><span class="qv-number">Q112 · Q312</span>送出 Abort 之後，會收到幾筆 CQE？順序是什麼？</h2>
-<h3>答案</h3><p>正常是兩筆：Abort 一筆，目標一筆。兩筆的 SQID 和 CID 不同，不是重複。</p>
+<h3>答案</h3><p>正常是兩筆：Abort 一筆，目標一筆。SQID 加 CID 的組合不同，所以不是重複。</p>
 <h3>原因</h3><p>先後順序沒有規定。即使是立即中止，目標的 CQE 也可能比 Abort 的晚到。</p>
 <h3>容易搞混</h3><p>同一筆命令只會完成一次。看到兩筆 CID 相同的 CQE，先確認是不是同一個 SQ，以及 CID 是否已經分給新的命令。</p>
 <p class="qv-source">答案來自：Base 2.4 §5.2.1（181 頁）、<a href="/nvme/figure-reference/command/zh-tw/#figure-b99">Figure 99</a>（145 頁）、§3.4.5（105 頁）</p>

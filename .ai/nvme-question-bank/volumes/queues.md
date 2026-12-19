@@ -218,13 +218,13 @@ en: What does the status say when creating a queue fails?
 --- zh
 Status 會指出哪一類欄位有問題。編號錯是 Invalid Queue Identifier，長度錯是 Invalid Queue Size，CQ 還沒建立是 Completion Queue Invalid，中斷號碼錯是 Invalid Interrupt Vector。
 
-建立命令的每個欄位各管一件事，錯誤也分開定義，所以看 Status 就能找回對應的欄位。
+建立命令的每個欄位各管一件事，所以看 Status 就能縮小範圍。同一個 Status 可能來自兩個欄位，例如 QID 和 CQID，要回頭對照命令。
 
 CQID 有兩種錯法：填 0 或超出範圍，是編號無效；編號合理但還沒建立，才是 Completion Queue Invalid。
 --- en
 The status points to the kind of field at fault: Invalid Queue Identifier for a bad number, Invalid Queue Size for a bad length, Completion Queue Invalid for a CQ that has not been created, and Invalid Interrupt Vector for a bad vector.
 
-Each field of a create command covers one matter and the errors are defined separately, so the status leads back to the field.
+Each field of a create command covers one matter, so the status narrows the search. One status may come from two fields, such as QID and CQID, so compare it with the command.
 
 A CQID can be wrong in two ways. Zero or out of range is an invalid identifier; a reasonable number that has not been created is Completion Queue Invalid.
 --- figures
@@ -297,7 +297,7 @@ SQ 裡還有命令就不能刪 | 可以刪。沒做完的命令會一起有結�
 zh: 刪除 SQ 時，還沒完成的命令會怎樣？
 en: What happens to unfinished commands when an SQ is deleted?
 --- zh
-刪除成功時，每一筆命令都算有了結論。有些在那之前已經收到 CQE；沒收到的不會再有 CQE，一律視為 Command Aborted due to SQ Deletion。
+刪除成功時，每一筆命令都算有了結論。有些在那之前 controller 已經寫好 CQE；沒有寫 CQE 的，之後也不會再有，一律視為 Command Aborted due to SQ Deletion。
 
 刪除命令成功的 CQE 是分界線。controller 要等舊命令都完成或中止才會放出它，之後不能再替舊命令回報結果。
 
@@ -332,7 +332,7 @@ caption 依 Base 2.4 §5.3.4 整理。
 
 只刪除 I/O queue 再重新建立，規格稱為 Queue Level Reset。它只處理有問題的 queue，其他 queue 照常運作，影響比重設整個 controller 小得多（[[Q8]] 有比較）。如果不急，規格建議先等命令做完再刪；如果目的就是中止大量命令，直接刪除 SQ 也是規格列出的做法。
 
-至於命令做到哪裡，刪除成功並沒有回答。規格只對 Abort 命令的 immediate abort 保證「被中止的命令沒有影響」，刪除 SQ 沒有這樣的保證，所以重送之前要先想清楚能不能重做（[[Q115]]）。
+至於命令做到哪裡，刪除成功並沒有回答。規格只對 Abort 命令的 immediate abort 保證「中止之後，那筆命令不再有任何影響」，刪除 SQ 沒有這樣的保證，所以重送之前要先想清楚能不能重做（[[Q115]]）。
 --- confuse
 每筆被中止的命令都會有一個 CQE | 刪除成功之後就不會再有。沒收到 CQE 的，由刪除成功代表結束
 送出刪除命令之後，就可以回收記憶體 | 要等刪除成功。等太久而逾時，不等於刪除成功

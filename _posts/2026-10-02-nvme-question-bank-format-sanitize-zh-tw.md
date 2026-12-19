@@ -69,7 +69,7 @@ last_modified_at: 2026-12-19
 <h3>答案</h3><p>不能靠 CQE，因為可能根本沒有收到。要從現在的狀態和紀錄判斷：FPI 說明還剩多少，FLBAS 說明現在是哪種格式，Persistent Event Log 的完成事件說明結果。</p>
 <h3>原因</h3><p>規格沒有保證 Format 會在重設後繼續，這點和 Sanitize 不同。</p>
 <h3>容易搞混</h3><p>沒有做完時，資料可能已經改了一部分。不能當成沒發生過，通常要重新 Format。</p>
-<p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/identify/zh-tw/#figure-b346">Figure 346</a>（393 頁）、Figure 248（260 頁）、Figure 249（260–261 頁）、§3.7.2（122 頁）</p>
+<p class="qv-source">答案來自：Base 2.4 §5.2.11（209 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b346">Figure 346</a>（393 頁）、Figure 248（260 頁）、Figure 249（260–261 頁）、§3.7.2（122 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/format-sanitize.html#q-123">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-128" data-question="128" data-merged="306"><h2><span class="qv-number">Q128 · Q306</span>Sanitize 的命令已經成功，為什麼還在進行中？怎麼看進度？</h2>

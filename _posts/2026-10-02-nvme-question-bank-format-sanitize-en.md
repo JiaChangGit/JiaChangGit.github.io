@@ -69,7 +69,7 @@ last_modified_at: 2026-12-19
 <h3>Answer</h3><p>The CQE is no help, since it may never have arrived. Judge by the present state and the records: FPI shows how much remains, FLBAS which format is in use, and the completion event in the Persistent Event Log what the result was.</p>
 <h3>Why</h3><p>The specification does not promise that Format continues after a reset. In this it differs from Sanitize.</p>
 <h3>Easily confused</h3><p>If it did not finish, part of the data may already have changed. Do not treat it as if nothing happened; usually Format has to be run again.</p>
-<p class="qv-source">Read from: Base 2.4 <a href="/nvme/figure-reference/identify/en/#figure-b346">Figure 346</a> (p. 393), Figure 248 (p. 260), Figure 249 (p. 260–261), §3.7.2 (p. 122)</p>
+<p class="qv-source">Read from: Base 2.4 §5.2.11 (p. 209), <a href="/nvme/figure-reference/identify/en/#figure-b346">Figure 346</a> (p. 393), Figure 248 (p. 260), Figure 249 (p. 260–261), §3.7.2 (p. 122)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/format-sanitize.html#q-123">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-128" data-question="128" data-merged="306"><h2><span class="qv-number">Q128 · Q306</span>The Sanitize command succeeded, so why is it still in progress, and how is progress read?</h2>

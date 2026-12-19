@@ -1,7 +1,7 @@
 slug: commands
 zh: 命令、CQE 與執行順序
 en: Commands, completions and ordering
-intro-zh: 所有 NVMe 命令都用同一種格式送出，也用同一種格式回報。這一冊先看一筆命令和一筆 CQE 各寫了什麼，再看 Status 怎麼讀、欄位填錯時會怎樣。最後兩題談很多命令同時存在的情況：誰先開始、誰先完成。
+intro-zh: Admin 命令和 I/O 命令都用同一種格式送出，也用同一種格式回報。這一冊先看一筆命令和一筆 CQE 各寫了什麼，再看 Status 怎麼讀、欄位填錯時會怎樣。最後兩題談很多命令同時存在的情況：誰先開始、誰先完成。
 intro-en: Every NVMe command is sent in one format and reported in another. This volume looks at what a command and a CQE contain, how to read the status, and what wrong fields lead to. The last two questions cover many commands at once, which starts first and which finishes first.
 
 === 31
@@ -234,7 +234,7 @@ B §4.1.1 F93 140 | NSID 欄位 | 每種情況回哪個 Status
 --- explain
 Figure 66 把所有可能的編號切成幾段。把 Status 標上去，就是這一題的答案：
 
-```draw 760 270 | NSID 的範圍：0 和大於 NN 的編號是 invalid；1 到 NN 是 valid，其中接到這個 controller 的是 active，其他是 inactive；最後一個值是廣播值。
+```draw 760 270 | NSID 的範圍：0 和大於 NN 的編號（廣播值除外）是 invalid；1 到 NN 是 valid，其中接到這個 controller 的是 active，其他是 inactive；最後一個值是廣播值。
 text 10 24 "NSID 由小到大" start muted
 box a 10 40 60 70 "0" dash
 box b 78 40 190 70 "active\n接到這個 controller" soft

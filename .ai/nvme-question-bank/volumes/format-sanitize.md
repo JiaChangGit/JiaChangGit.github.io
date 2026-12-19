@@ -292,6 +292,7 @@ The specification does not promise that Format continues after a reset. In this 
 
 If it did not finish, part of the data may already have changed. Do not treat it as if nothing happened; usually Format has to be run again.
 --- figures
+B §5.2.11 209 | Command Completion 那一段 | Format 做完才會有 CQE
 B §5.2.14.2.8 F346 393 | FPI 欄位 | 還剩多少沒有做完，0 代表什麼
 B §5.2.13.1.14 F248 260 | 整張表和前面的說明 | 什麼時候會記錄開始
 B §5.2.13.1.14 F249 260-261 | FNVMS、INFO | 有沒有成功、有沒有只做一半、當時有沒有 CQE
@@ -392,7 +393,7 @@ text 362 268 "釋放空間後回到 Idle" middle muted
 caption 依 Base 2.4 Figure 772 簡化。Processing 和 Failure 各有 Restricted 和 Unrestricted 兩種。
 ```
 
-**SPROG 為什麼不能單獨看？** 它表示「目前階段」的進度。規格規定，只要不是在清除，或正在驗證階段，它就固定是最大值。所以從來沒有清除過的裝置，讀到的也是滿的。另外，進入下一個階段時會重新從 0 算起，看到數字變小不是異常。
+**SPROG 為什麼不能單獨看？** 只有在清除資料或最後釋放空間的階段，它才是真的進度。其他時候，也就是沒有在清除，或停在驗證階段，規格規定它固定是最大值。所以從來沒有清除過的裝置，讀到的也是滿的。另外，進入下一個階段時會重新從 0 算起，看到數字變小不是異常。
 
 **GDE 和 SOS 也不同。** SOS 說最近一次清除成功了，之後就算寫了新資料，它還是成功。GDE 說的是現在：清除之後有沒有再寫入。所以要確認「現在是不是乾淨的」，看 GDE。清除單一 namespace 的對應欄位是 NDE。
 
@@ -622,7 +623,7 @@ text 380 180 "事後查歷史用" middle muted
 caption 整理自 Base 2.4 §8.1.27.1 和 §5.2.13.1.14。
 ```
 
-收到事件後，除了看類別，還要看 CQE 的 Dword 1：是 0 表示整個 subsystem，否則就是那個 namespace 的編號。讀 log 時要用同一個 NSID，才不會查錯對象。
+收到事件後，除了看類別，還要看 CQE 的 Dword 1。它在這裡用來說明清除的對象：0 是整個 subsystem，其他數字是那個 namespace 的編號。讀 log 時要用同一個 NSID，才不會查錯對象。
 
 **為什麼失敗也叫 Completed？** 這個事件的意思是「背景工作不再進行」，成功和失敗都算。所以收到之後一定要讀 SOS，不能直接告訴使用者清除成功。
 
@@ -672,7 +673,7 @@ B §5.2.13.1.38 F312 319 | MNSOIP、STNSID | 同時可以清幾個，這份結�
 | 對象 | 一個 namespace | 整個 subsystem |
 | 方法 | Crypto Erase | Block Erase、Crypto Erase、Overwrite |
 | 其他 namespace | 照常使用 | 全部不能讀寫 |
-| 可以同時進行幾個 | 依 MNSOIP（在整個 subsystem 的那份 log 裡） | 一個 |
+| 可以同時進行幾個 | 上限是 MNSOIP，要讀整個 subsystem 的那份 log；0 表示沒有說明 | 一個 |
 | CMB、PMR | 不影響 | 一部分會處理 |
 | 清乾淨的標記 | 那個 namespace 的 NDE | GDE |
 
@@ -689,7 +690,7 @@ B §5.2.13.1.38 F312 319 | MNSOIP、STNSID | 同時可以清幾個，這份結�
 
 不管是哪一種拒絕，規格都保證沒有開始清除、沒有改變使用者資料，也不會更新 Sanitize Status log。
 
-驗證時有個地方要小心：超過同時數量的那個 Status，規格在總表和這個命令自己的表裡寫了不同的代碼。這是規格本身的不一致，看到裝置回其中任何一個，都不能直接判定錯誤。
+驗證時有個地方要小心：超過同時數量的那個 Status，規格在總表（Figure 104，152 頁）和這個命令自己的表（Figure 455，454 頁）裡寫了不同的代碼。這是規格本身的不一致，看到裝置回其中任何一個，都不能直接判定錯誤。
 
 要確認只影響一個 namespace，可以在清除前後讀另一個 namespace 的同一段資料，並分別查看兩個 namespace 的 NDE。
 --- confuse

@@ -147,13 +147,13 @@ en: Identify declares support but the command fails. What went wrong?
 --- zh
 不一定有誰錯。「支援」只表示 controller 認得並能處理這個命令，這一次能不能成功，還要看欄位、namespace 的狀態和其他條件。
 
-先看 Status：Invalid Command Opcode 才和「支援」矛盾，其他錯誤多半是這次的條件不符合。
+先看 Status：Invalid Command Opcode 才和「支援」矛盾。其他 Status 說的是這一次為什麼沒做成，要照它的意思找原因。
 
 要確認個別命令，看 Commands Supported and Effects log。它逐一列出每個 Opcode 支不支援，還有執行後可能改變什麼。
 --- en
 Perhaps nothing. Support means only that the controller knows the command and can process it. Whether this attempt succeeds also depends on its fields, the state of the namespace and other conditions.
 
-Look at the status first. Only Invalid Command Opcode contradicts declared support; other errors usually mean that a condition was not met this time.
+Look at the status first. Only Invalid Command Opcode contradicts declared support. Any other status tells why this attempt failed, so follow its meaning.
 
 For a single command, read the Commands Supported and Effects log. It lists for each Opcode whether it is supported and what it may change.
 --- figures
@@ -253,13 +253,13 @@ Changed List 會寫出改了什麼 | 它只列出 NSID，內容要重新 Identif
 zh: 更新韌體或重設之後，哪些 Identify 資料會改變？
 en: Which Identify data changes after a firmware update or a reset?
 --- zh
-啟用新韌體之後，FR 會變成新的版本，支援的功能和上限也可能跟著改變。單純重設或重新上電，這些能力通常不會變。
+新韌體成功啟用之後，FR 會變成新的版本，支援的功能和上限也可能跟著改變。單純重設或重新上電，這些能力通常不會變。
 
 能力是由韌體實作的，所以換了韌體，就應該把 Identify、CAP 和各種支援清單重新讀一次。
 
 namespace 的識別碼不會因為重設改變。它從建立到刪除都固定。
 --- en
-After new firmware is activated, FR shows the new revision, and supported features and limits may change too. A plain reset or power cycle does not normally change these capabilities.
+After new firmware is activated successfully, FR shows the new revision, and supported features and limits may change too. A plain reset or power cycle does not normally change these capabilities.
 
 Firmware implements the capabilities, so after it changes the host should read Identify, CAP and the support lists again.
 
@@ -283,7 +283,7 @@ B §5.2.14.2.3 387 | 描述 NID 的那一段 | 識別碼在 namespace 存在期�
 
 如果新韌體載入失敗，controller 會退回先前的版本，並用非同步事件 Firmware Image Load Error 說明。這時 FR 會顯示退回之後的版本。
 
-換韌體還可能影響一個不起眼的地方：UUID 清單。有些命令用「清單裡的第幾個」來指定廠商自訂的內容，清單順序變了，同一個號碼就可能指到別的東西。規格因此提醒廠商，新韌體不要更動清單裡已有的項目。
+換韌體還可能影響一個不起眼的地方：UUID 清單。有些命令用「清單裡的第幾個」來指定廠商自訂的內容，清單順序變了，同一個號碼就可能指到別的東西。規格因此提醒廠商：新增的放在最後，不要的在原位置標成無效，不要讓同一個號碼換成別的東西。
 --- confuse
 下載新韌體之後，FR 就會改變 | 要等啟用完成。FR 說的是正在執行的版本
 重設之後，所有 Identify 資料都要當成未知 | 能力通常不變，但重設可能同時啟用等待中的韌體，所以還是要看 FR

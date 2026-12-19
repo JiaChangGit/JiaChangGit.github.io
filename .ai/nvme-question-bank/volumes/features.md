@@ -177,7 +177,7 @@ B §5.2.30.1.5 F473 466 | NCQA 和 NSQA | 實際配置的數量可能和要求�
 | Number of Queues | 配置到的數量 | controller 可能給得比較少，也可能比較多 |
 | Timestamp | 設定值加上經過的時間 | 設定之後會一直往前走 |
 | Power Management | 現在的 power state | 開啟自動轉換後，controller 可能已經換到別的狀態 |
-| Host Memory Buffer | 狀態在 CQE，大小和位置在資料 buffer | 只看 CQE 會漏掉一半 |
+| Host Memory Buffer | 狀態在 CQE，大小和位置在資料 buffer | 只看 CQE，就不知道大小和位置 |
 
 如果不屬於這些情況，再檢查是不是讀錯了：
 
@@ -199,7 +199,7 @@ Timestamp 是準確的時鐘 | controller 可能在省電時停止計時，SYNC 
 zh: 重設或斷電之後，Feature 會變成什麼值？
 en: What value does a Feature have after a reset or power loss?
 --- zh
-可以保存的 Feature 回到 Saved，沒存過就回到 Default。不能保存的，要看規格的表：標示會保留的維持原值，其他回到 Default。
+可以保存的 Feature 回到 Saved，沒存過就回到 Default。不能保存的，要看 Figure 466 的 Persists 欄：標示會保留的維持原值，其他回到 Default。
 
 Set Features 沒有要求保存時，只改了 Current，所以重設後會消失。
 
@@ -443,7 +443,7 @@ controller 有快取，資料就一定有風險 | 要看 WCE 現在開不開。�
 zh: 三種省電和控溫的 Feature，差別在哪裡？
 en: How do the three power and thermal Features differ?
 --- zh
-差在誰決定、看什麼決定。Power Management 由 Host 直接指定 power state。Autonomous Power State Transition（APST）由 controller 依閒置時間，自己換到更省電的狀態。Host Controlled Thermal Management（HCTM）依溫度降低速度。
+差在誰決定、看什麼決定。Power Management 由 Host 直接指定 power state。Autonomous Power State Transition（APST）由 controller 依閒置時間，自己換到更省電的狀態。Host Controlled Thermal Management（HCTM）在溫度超過 Host 設定的門檻時，讓 controller 採取降溫的措施。
 
 三個可以同時使用，所以看到狀態改變時，不一定是 Host 下的命令。
 

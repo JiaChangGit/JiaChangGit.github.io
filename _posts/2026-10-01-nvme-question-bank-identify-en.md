@@ -47,7 +47,7 @@ last_modified_at: 2026-12-19
 </article>
 <article class="qv-question" id="q-050" data-question="50" data-merged="53 297 298"><span class="qv-anchor" id="q-053"></span><h2><span class="qv-number">Q50 · Q53 · Q297 · Q298</span>Identify declares support but the command fails. What went wrong?</h2>
 <h3>Answer</h3><p>Perhaps nothing. Support means only that the controller knows the command and can process it. Whether this attempt succeeds also depends on its fields, the state of the namespace and other conditions.</p>
-<h3>Why</h3><p>Look at the status first. Only Invalid Command Opcode contradicts declared support; other errors usually mean that a condition was not met this time.</p>
+<h3>Why</h3><p>Look at the status first. Only Invalid Command Opcode contradicts declared support. Any other status tells why this attempt failed, so follow its meaning.</p>
 <h3>Easily confused</h3><p>For a single command, read the Commands Supported and Effects log. It lists for each Opcode whether it is supported and what it may change.</p>
 <p class="qv-source">Read from: Base 2.4 <a href="/nvme/figure-reference/logs/en/#figure-b217">Figure 217</a> (p. 228–229), §5.2.13.1.6 (p. 227), <a href="/nvme/figure-reference/identify/en/#figure-b338">Figure 338</a> (p. 352–353), <a href="/nvme/figure-reference/command/en/#figure-b103">Figure 103</a> (p. 147)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/identify.html#q-050">Detailed explanation with figures (Chinese)</a></p>
@@ -60,7 +60,7 @@ last_modified_at: 2026-12-19
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/identify.html#q-051">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-052" data-question="52" data-merged=""><h2><span class="qv-number">Q52</span>Which Identify data changes after a firmware update or a reset?</h2>
-<h3>Answer</h3><p>After new firmware is activated, FR shows the new revision, and supported features and limits may change too. A plain reset or power cycle does not normally change these capabilities.</p>
+<h3>Answer</h3><p>After new firmware is activated successfully, FR shows the new revision, and supported features and limits may change too. A plain reset or power cycle does not normally change these capabilities.</p>
 <h3>Why</h3><p>Firmware implements the capabilities, so after it changes the host should read Identify, CAP and the support lists again.</p>
 <h3>Easily confused</h3><p>A reset does not change a namespace&#x27;s identifier. It stays fixed from creation to deletion.</p>
 <p class="qv-source">Read from: Base 2.4 <a href="/nvme/figure-reference/identify/en/#figure-b338">Figure 338</a> (p. 340), <a href="/nvme/figure-reference/logs/en/#figure-b217">Figure 217</a> (p. 229), §3.11 (p. 135–137), §3.11.1 (p. 137–138), §5.2.14.2.3 (p. 387)</p>

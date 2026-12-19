@@ -171,7 +171,7 @@ Immediate 和 One-Shot 不適用這套流程。Immediate 不會擋住後面的�
 補送 AER 就等於清除事件 | 補送只是多一個通知的機會，清除要靠讀 Log
 清除事件，問題就解決了 | 只是讓通知可以再來，溫度還是一樣高
 讀任何一份 Log 都可以清除 | 要讀事件指定的那一份
-RAE 設為 1，Log 的內容就會固定不變 | 它保留的是事件，內容還是可能更新
+RAE 設為 1，Log 的內容就會固定不變 | 它只是讓這個事件先不算處理完，Log 的內容還是可能更新
 
 === 88 61 309
 zh: 狀況改變了，卻沒有收到事件，先看什麼？
@@ -279,13 +279,13 @@ Sanitize 有三種事件，容易看錯：
 zh: 沒有 AER 在等時發生事件，會不會漏掉？
 en: Is an event lost if no AER is waiting when it happens?
 --- zh
-多半不會。一般的事件，controller 應該先記下來，等下一筆 AER 再回報。但 Immediate 類的事件只在當下通知，沒有人等就不會補報。
+多半不會。有啟用的一般事件，controller 應該先記下來，等下一筆 AER 再回報。但 Immediate 類的事件只在當下通知，沒有人等就不會補報。
 
 記下來的事件也可能在送出之前失效：Host 先讀了 Log，或 controller 重設。
 
 很多件事同時發生時，內容完全相同的可以合併成一次，所以收到一次通知，不代表只發生一次。
 --- en
-Usually not. For ordinary events the controller should remember the event and report it with the next AER. Immediate events are reported only at that moment and are never sent later.
+Usually not. For ordinary events that are enabled, the controller should remember the event and report it with the next AER. Immediate events are reported only at that moment and are never sent later.
 
 A remembered event can also lapse before it is sent, if the host reads the log first or the controller is reset.
 
