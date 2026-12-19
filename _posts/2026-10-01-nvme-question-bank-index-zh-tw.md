@@ -61,15 +61,11 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/queues/zh-tw/#q-016">Q16 · Number of Queues 回報的數量代表什麼？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/queues/zh-tw/#q-017">Q17 · Q18 · 為什麼要先刪 SQ，才能刪 CQ？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/queues/zh-tw/#q-019">Q19 · Q20 · Q313 · 刪除 SQ 時，還沒完成的命令會怎樣？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/zh-tw/#q-022">Q22 · Host 應在什麼時候更新 SQ Tail Doorbell 與 CQ Head Doorbell？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/zh-tw/#q-023">Q23 · Doorbell 值重複、倒退、超過 Queue 範圍或寫到錯誤 QID 時，可能造成什麼問題？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/zh-tw/#q-024">Q24 · Host 如何根據 CAP.DSTRD 計算每個 SQ 與 CQ Doorbell 的位置？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/zh-tw/#q-025">Q25 · Host 能否存取未建立、已刪除或 Controller 未 Enable 時的 Queue Doorbell？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/zh-tw/#q-026">Q26 · SQ Tail 與 CQ Head 發生 Wrap-around 時，Host 與 Controller 應如何處理？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/zh-tw/#q-027">Q27 · CQ Wrap-around 後 Phase Tag 如何變化？Host 如何利用 Phase Tag 辨識新 Completion？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/zh-tw/#q-028">Q28 · CQ Full 通常如何形成？CQ Full 時 Controller 能否繼續處理相關 SQ？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/zh-tw/#q-029">Q29 · Host 釋放 CQ 空間後，Controller 應如何恢復 Command 處理？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/zh-tw/#q-030">Q30 · 多個 SQ 共用一個 CQ 時，Host 如何依 SQID 與 CID 辨識 Completion 來源？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/zh-tw/#q-022">Q22 · SQ 和 CQ 的 Doorbell 各在什麼時候寫？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/zh-tw/#q-023">Q23 · Q25 · Doorbell 寫錯值或寫錯 queue，會怎樣？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/zh-tw/#q-024">Q24 · 每個 queue 的 Doorbell 放在哪裡？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/zh-tw/#q-026">Q26 · Q27 · queue 繞回開頭之後，Host 怎麼分辨新舊結果？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/zh-tw/#q-028">Q28 · Q29 · CQ 滿了會怎樣？之後怎麼恢復？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/commands/zh-tw/#q-031">Q31 · 一筆 NVMe Command 的 Opcode、CID、NSID、Data Pointer 及 Command Dword 各有什麼用途？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/commands/zh-tw/#q-032">Q32 · Reserved 欄位非零、不合法 Command Dword 組合或不支援 Opcode 應如何處理？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/commands/zh-tw/#q-033">Q33 · NSID 不存在、Inactive、不適用或錯誤使用 Broadcast NSID 時，應回傳什麼類型的 Status？</a></li>

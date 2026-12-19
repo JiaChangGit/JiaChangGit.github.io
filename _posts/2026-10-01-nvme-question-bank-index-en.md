@@ -61,15 +61,11 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/queues/en/#q-016">Q16 · What does Number of Queues report?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/queues/en/#q-017">Q17 · Q18 · Why must SQs be deleted before their CQ?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/queues/en/#q-019">Q19 · Q20 · Q313 · What happens to unfinished commands when an SQ is deleted?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/en/#q-022">Q22 · When should the host update SQ Tail and CQ Head doorbells?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/en/#q-023">Q23 · What happens with repeated, apparently backward, out-of-range or wrong-QID doorbells?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/en/#q-024">Q24 · How are SQ/CQ doorbell addresses calculated from CAP.DSTRD?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/en/#q-025">Q25 · May the host access doorbells of uncreated/deleted queues or a disabled controller?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/en/#q-026">Q26 · How should SQ Tail and CQ Head wrap around?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/en/#q-027">Q27 · How does the CQ phase change across wrap, and how does the host identify a new completion?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/en/#q-028">Q28 · How does CQ Full arise, and may related SQ processing continue?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/en/#q-029">Q29 · How does processing resume when the host releases CQ space?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/en/#q-030">Q30 · How does the host identify completions from SQs sharing a CQ?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/en/#q-022">Q22 · When does the host write the SQ doorbell and the CQ doorbell?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/en/#q-023">Q23 · Q25 · What happens when a doorbell gets a wrong value or the wrong queue?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/en/#q-024">Q24 · Where is each queue&#x27;s doorbell?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/en/#q-026">Q26 · Q27 · After a queue wraps, how does the host tell new results from old?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/en/#q-028">Q28 · Q29 · What happens when a CQ is full, and how does it recover?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/commands/en/#q-031">Q31 · What do Opcode, CID, NSID, Data Pointer and command dwords mean?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/commands/en/#q-032">Q32 · How are nonzero reserved fields, illegal field combinations and unsupported opcodes handled?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/commands/en/#q-033">Q33 · Which statuses apply to invalid, inactive, unused and improperly broadcast NSIDs?</a></li>
