@@ -44,11 +44,11 @@ last_modified_at: 2026-12-19
 <p class="qv-source">Read from: Base 2.4 §4.2.4 (p. 155–156), Figure 109 (p. 156–157), §3.3.1 (p. 89), <a href="/nvme/figure-reference/command/en/#figure-b99">Figure 99</a> (p. 145), §4.2.1 (p. 144)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/doorbells.html#q-026">Detailed explanation with figures (Chinese)</a></p>
 </article>
-<article class="qv-question" id="q-028" data-question="28" data-merged="29"><span class="qv-anchor" id="q-029"></span><h2><span class="qv-number">Q28 · Q29</span>What happens when a CQ is full, and how does it recover?</h2>
+<article class="qv-question" id="q-028" data-question="28" data-merged="29 40"><span class="qv-anchor" id="q-029"></span><h2><span class="qv-number">Q28 · Q29 · Q40</span>What happens when a CQ is full, and how does it recover?</h2>
 <h3>Answer</h3><p>The controller may not post further results and may pause the SQs that use this CQ. It can continue once the host has handled some results and written the CQ Head Doorbell.</p>
 <h3>Why</h3><p>Every result needs a place. Writing before a slot is free would overwrite results the host has not read.</p>
 <h3>Easily confused</h3><p>A full CQ is not an error. Results appear later but are not lost. SQs that use other CQs are unaffected.</p>
-<p class="qv-source">Read from: Base 2.4 §3.3.1 (p. 90), Figure 74 (p. 91); PCIe Transport 1.4 <a href="/nvme/figure-reference/init/en/#figure-p6">Figure 6</a> (p. 10–11)</p>
+<p class="qv-source">Read from: Base 2.4 §3.3.1 (p. 90), Figure 74 (p. 91), <a href="/nvme/figure-reference/identify/en/#figure-b338">Figure 338</a> (p. 370); PCIe Transport 1.4 <a href="/nvme/figure-reference/init/en/#figure-p6">Figure 6</a> (p. 10–11)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/doorbells.html#q-028">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-023" data-question="23" data-merged="25"><span class="qv-anchor" id="q-025"></span><h2><span class="qv-number">Q23 · Q25</span>What happens when a doorbell gets a wrong value or the wrong queue?</h2>

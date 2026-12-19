@@ -65,20 +65,14 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/doorbells/en/#q-023">Q23 · Q25 · What happens when a doorbell gets a wrong value or the wrong queue?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/doorbells/en/#q-024">Q24 · Where is each queue&#x27;s doorbell?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/doorbells/en/#q-026">Q26 · Q27 · After a queue wraps, how does the host tell new results from old?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/en/#q-028">Q28 · Q29 · What happens when a CQ is full, and how does it recover?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/commands/en/#q-031">Q31 · What do Opcode, CID, NSID, Data Pointer and command dwords mean?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/commands/en/#q-032">Q32 · How are nonzero reserved fields, illegal field combinations and unsupported opcodes handled?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/commands/en/#q-033">Q33 · Which statuses apply to invalid, inactive, unused and improperly broadcast NSIDs?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/commands/en/#q-034">Q34 · What are SQHD, SQID, CID, phase and status used for in a CQE?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/commands/en/#q-035">Q35 · How should Status Code Type and Status Code be decoded?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/commands/en/#q-036">Q36 · What do More and DNR mean, and does DNR=0 guarantee an immediate safe retry?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/commands/en/#q-037">Q37 · Why might a posted completion remain unprocessed by the host?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/commands/en/#q-038">Q38 · Must outstanding commands complete in submission order?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/commands/en/#q-039">Q39 · Which commands have ordering dependencies, and why is universal ordered completion unsafe to assume?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/commands/en/#q-040">Q40 · How do outstanding limits and CQ Full constrain further command handling?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/commands/en/#q-041">Q41 · How do Round Robin and Weighted Round Robin arbitration differ?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/commands/en/#q-042">Q42 · When do Urgent, High, Medium and Low queue priorities take effect?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/commands/en/#q-043">Q43 · How can arbitration be evaluated when multiple queues compete?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/en/#q-028">Q28 · Q29 · Q40 · What happens when a CQ is full, and how does it recover?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/commands/en/#q-031">Q31 · What does one command contain?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/commands/en/#q-032">Q32 · Q93 · What status follows when a command is filled in wrongly?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/commands/en/#q-033">Q33 · Why does a wrong NSID give two different statuses?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/commands/en/#q-034">Q34 · Q37 · What does a CQE tell the host?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/commands/en/#q-035">Q35 · Q36 · Q98 · How is the status read, and may a failed command simply be sent again?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/commands/en/#q-038">Q38 · Q39 · Do commands finish in the order they were sent?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/commands/en/#q-041">Q41 · Q42 · Q43 · When several SQs hold commands, which does the controller serve first?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/identify/en/#q-044">Q44 · What important information is provided by Identify Controller and Identify Namespace?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/identify/en/#q-045">Q45 · How do active, allocated and namespace descriptor lists differ?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/identify/en/#q-046">Q46 · What are Controller Lists, the UUID List and I/O Command Set Identify data used for?</a></li>

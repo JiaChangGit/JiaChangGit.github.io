@@ -44,11 +44,11 @@ last_modified_at: 2026-12-19
 <p class="qv-source">答案來自：Base 2.4 §4.2.4（155–156 頁）、Figure 109（156–157 頁）、§3.3.1（89 頁）、<a href="/nvme/figure-reference/command/zh-tw/#figure-b99">Figure 99</a>（145 頁）、§4.2.1（144 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/doorbells.html#q-026">看詳細版的圖表和解說</a></p>
 </article>
-<article class="qv-question" id="q-028" data-question="28" data-merged="29"><span class="qv-anchor" id="q-029"></span><h2><span class="qv-number">Q28 · Q29</span>CQ 滿了會怎樣？之後怎麼恢復？</h2>
+<article class="qv-question" id="q-028" data-question="28" data-merged="29 40"><span class="qv-anchor" id="q-029"></span><h2><span class="qv-number">Q28 · Q29 · Q40</span>CQ 滿了會怎樣？之後怎麼恢復？</h2>
 <h3>答案</h3><p>controller 不能再放結果，也可以暫停處理用到這個 CQ 的 SQ。Host 處理掉一些結果並寫 CQ Head Doorbell 之後，它就能繼續。</p>
 <h3>原因</h3><p>結果一定要有地方放。格子還沒空出來就寫進去，會蓋掉 Host 還沒讀的結果。</p>
 <h3>容易搞混</h3><p>CQ 滿了不是錯誤，結果只是晚一點才出現，不會因此消失。用其他 CQ 的 SQ 不受影響。</p>
-<p class="qv-source">答案來自：Base 2.4 §3.3.1（90 頁）、Figure 74（91 頁）；PCIe Transport 1.4 <a href="/nvme/figure-reference/init/zh-tw/#figure-p6">Figure 6</a>（10–11 頁）</p>
+<p class="qv-source">答案來自：Base 2.4 §3.3.1（90 頁）、Figure 74（91 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（370 頁）；PCIe Transport 1.4 <a href="/nvme/figure-reference/init/zh-tw/#figure-p6">Figure 6</a>（10–11 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/doorbells.html#q-028">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-023" data-question="23" data-merged="25"><span class="qv-anchor" id="q-025"></span><h2><span class="qv-number">Q23 · Q25</span>Doorbell 寫錯值或寫錯 queue，會怎樣？</h2>

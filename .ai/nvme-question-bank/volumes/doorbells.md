@@ -163,7 +163,7 @@ Host 讀完結果後，要把 Phase Tag 清掉 | 不用。下一圈 controller �
 寫 CQ Head Doorbell 會改變 Phase Tag | 兩者無關。Doorbell 只告訴 controller 哪些格子可以再用
 Phase Tag 表示命令成功 | 它只表示這一格是新的，成敗要看同一個 CQE 的 Status
 
-=== 28 29
+=== 28 29 40
 zh: CQ 滿了會怎樣？之後怎麼恢復？
 en: What happens when a CQ is full, and how does it recover?
 --- zh
@@ -182,6 +182,7 @@ A full CQ is not an error. Results appear later but are not lost. SQs that use o
 B §3.3.1 90 | Completion Queue Flow Control 那一段 | CQ 沒有空位時，controller 可以做什麼、不可以做什麼
 B §3.3.1 F74 91 | Head 和 Tail 的位置 | 怎樣算滿
 P §3.1.2 F6 10-11 | CQH 欄位 | Host 怎麼告訴 controller 有空位了
+B §5.2.14.2.1 F338 370 | MAXCMD 欄位 | 一個 queue 同時處理的命令上限
 --- explain
 CQ 會滿，通常是 Host 讀得比 controller 放得慢，或是幾個 SQ 一起用一個比較短的 CQ。這時 controller 手上可能已經有做完的命令，卻沒有地方回報。
 
@@ -201,6 +202,8 @@ caption 依 Base 2.4 §3.3.1 的 Completion Queue Flow Control 整理。
 規格對兩件事的要求不一樣。不能把結果放進滿的 CQ，用的是 shall，一定要遵守；暫停處理相關的 SQ，用的是 may，由 controller 自己決定。另外，用其他 CQ 的 SQ 必須繼續處理，不能因為一個 CQ 滿了就全部停下來。
 
 恢復不需要特別的命令。Host 只要照平常的方式讀取結果、更新 CQ Head Doorbell，controller 看到有空格就會接著做。之前沒放進去的結果也會在這時出現。
+
+Host 也可以事先避免這種情況。Identify Controller 的 MAXCMD 說明 controller 對一個 queue 最多同時處理幾筆命令，規格建議 Host 參考它來決定 CQ 的長度。這個欄位在 PCIe 上是選配，值為 0 表示沒有提供。
 
 從 Host 的角度看，CQ 滿了很像命令逾時：送出去的命令遲遲沒有結果。所以看到一個 CQ 上的命令全部沒有回應時，也要想到是不是 Host 自己沒有把結果讀走。
 --- confuse

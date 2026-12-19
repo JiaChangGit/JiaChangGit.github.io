@@ -65,20 +65,14 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/doorbells/zh-tw/#q-023">Q23 · Q25 · Doorbell 寫錯值或寫錯 queue，會怎樣？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/doorbells/zh-tw/#q-024">Q24 · 每個 queue 的 Doorbell 放在哪裡？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/doorbells/zh-tw/#q-026">Q26 · Q27 · queue 繞回開頭之後，Host 怎麼分辨新舊結果？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/zh-tw/#q-028">Q28 · Q29 · CQ 滿了會怎樣？之後怎麼恢復？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/commands/zh-tw/#q-031">Q31 · 一筆 NVMe Command 的 Opcode、CID、NSID、Data Pointer 及 Command Dword 各有什麼用途？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/commands/zh-tw/#q-032">Q32 · Reserved 欄位非零、不合法 Command Dword 組合或不支援 Opcode 應如何處理？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/commands/zh-tw/#q-033">Q33 · NSID 不存在、Inactive、不適用或錯誤使用 Broadcast NSID 時，應回傳什麼類型的 Status？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/commands/zh-tw/#q-034">Q34 · CQE 中的 SQHD、SQID、CID、Phase Tag 及 Status 分別有什麼用途？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/commands/zh-tw/#q-035">Q35 · Status Code Type 與 Status Code 應如何解析？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/commands/zh-tw/#q-036">Q36 · More 與 Do Not Retry 位元分別代表什麼？DNR 為 0 是否代表一定能直接重試？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/commands/zh-tw/#q-037">Q37 · Completion 已寫入但 Host 未處理，可能與 Phase Tag、CQ 位置或 Interrupt 有什麼關係？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/commands/zh-tw/#q-038">Q38 · 多個 Command 同時 Outstanding 時，Controller 是否必須按照提交順序完成？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/commands/zh-tw/#q-039">Q39 · 哪些 Command 具有順序相依性？Host 為什麼不能假設所有 Command 都依序完成？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/commands/zh-tw/#q-040">Q40 · Outstanding Command 達到限制或 CQ Full 時，Controller 如何限制取得新 Command？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/commands/zh-tw/#q-041">Q41 · Round Robin 與 Weighted Round Robin Arbitration 有什麼差異？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/commands/zh-tw/#q-042">Q42 · Urgent、High、Medium 及 Low Queue Priority 在哪些情況下生效？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/commands/zh-tw/#q-043">Q43 · 多個 Queue 競爭資源時，如何判斷 Arbitration 是否符合設定？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/doorbells/zh-tw/#q-028">Q28 · Q29 · Q40 · CQ 滿了會怎樣？之後怎麼恢復？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/commands/zh-tw/#q-031">Q31 · 一筆命令裡寫了哪些事？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/commands/zh-tw/#q-032">Q32 · Q93 · 命令的內容填錯時，會得到什麼 Status？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/commands/zh-tw/#q-033">Q33 · NSID 填錯時，為什麼有兩種 Status？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/commands/zh-tw/#q-034">Q34 · Q37 · CQE 告訴 Host 哪些事？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/commands/zh-tw/#q-035">Q35 · Q36 · Q98 · Status 怎麼讀？失敗後可以直接重送嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/commands/zh-tw/#q-038">Q38 · Q39 · 命令會照送出的順序完成嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/commands/zh-tw/#q-041">Q41 · Q42 · Q43 · 很多個 SQ 都有命令時，controller 先處理哪一個？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/identify/zh-tw/#q-044">Q44 · Identify Controller 與 Identify Namespace 分別提供哪些重要資訊？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/identify/zh-tw/#q-045">Q45 · Active Namespace ID List、Allocated Namespace ID List 及 Namespace Descriptor List 有什麼差異？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/identify/zh-tw/#q-046">Q46 · Controller List、UUID List 及 I/O Command Set Identify 資料分別有什麼用途？</a></li>
