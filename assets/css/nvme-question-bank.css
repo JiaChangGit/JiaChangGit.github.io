@@ -51,3 +51,58 @@
 .nvme-qa :focus-visible {outline:3px solid var(--qr-accent);outline-offset:3px;}
 @media(max-width:600px){.nvme-qa .qa-question{padding:1rem}.nvme-qa .qa-glossary{padding:1rem}.nvme-qa .qa-state{flex-direction:column}.nvme-qa .qa-flow{padding:.8rem}.nvme-qa .qa-flow-steps>li.qa-flow-branch{margin-left:.3rem}}
 @media print{.nvme-qa .qa-controls,.nvme-qa .qa-theme,.nvme-qa .qa-back{display:none}.nvme-qa details::details-content{display:block}.nvme-qa details>*{display:block!important}.nvme-qa .qa-question{break-inside:auto}.nvme-qa .qa-flow-steps>li{break-inside:avoid}}
+/* Volumes rewritten from 2026-12-19: plain reading column, rules instead of boxes, figures drawn in theme colours. */
+.qv main {max-width:820px;}
+.qv .qv-top {display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;align-items:center;font-size:.9em;margin-bottom:1rem;}
+.qv .qv-top button {margin-left:auto;}
+.qv .qv-edition {margin:1.2rem 0 0;color:var(--st-muted);font-size:.9em;}
+.qv h1 {margin:.2rem 0 1rem;}
+.qv .qv-note {color:var(--st-muted);font-size:.9em;}
+.qv .qv-list {margin:1.6rem 0 0;border-top:1px solid var(--st-line);}
+.qv .qv-list ol {list-style:none;margin:0;padding:0;}
+.qv .qv-list li {border-bottom:1px solid var(--st-line);}
+.qv .qv-list a {display:flex;gap:.9rem;padding:.55rem 0;text-decoration:none;color:var(--st-ink);line-height:1.6;}
+.qv .qv-list a:hover {color:var(--st-accent);}
+.qv .qv-list .qv-number {flex:0 0 2.6rem;}
+.qv .qv-number {color:var(--st-accent);font-weight:700;font-size:.9em;font-variant-numeric:tabular-nums;}
+.qv .qv-question {margin:0;padding:2.6rem 0 1rem;border-bottom:1px solid var(--st-line);scroll-margin-top:1rem;}
+.qv .qv-question:target,.qv .qv-anchor:target {outline:none;}
+.qv .qv-question h2 {margin:0 0 1rem;}
+.qv .qv-question h2 .qv-number {display:block;line-height:1.6;font-size:.62em;}
+.qv .qv-question h3 {margin:2.1rem 0 .6rem;font-size:1.12em;}
+.qv :is(ul,ol) {padding-left:1.5rem;}
+.qv :is(.qv-question li) {margin:.4rem 0;}
+.qv code {font-size:.92em;background:var(--st-soft);color:var(--st-ink);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere;}
+.qv .qv-table {border:0;border-top:2px solid var(--st-ink);border-bottom:1px solid var(--st-ink);border-radius:0;margin:1.2rem 0 1.6rem;}
+html .qv .qv-table,html .qv .qv-table table {background:transparent;border-radius:0;}
+html .qv .qv-table table,html .qv .qv-table :is(tr,th,td) {border-left:0;border-right:0;border-top:0;}
+html .qv .qv-table :is(th,td) {background:transparent;padding:.6rem .8rem .6rem 0;min-width:7.5em;border-bottom:1px solid var(--st-line);font-size:.95em;line-height:1.7;}
+.qv .qv-table thead th {position:static;color:var(--st-muted);font-weight:600;font-size:.88em;}
+.qv .qv-table tbody th {font-weight:600;}
+html .qv .qv-table :is(th,td) {overflow-wrap:normal;}
+.qv .qv-table table {min-width:33em;}
+html .qv .st-specs {font-size:.8em;}
+html .qv .qv-table tbody tr:last-child :is(th,td) {border-bottom:0;}
+.qv .qv-figure {margin:1.4rem 0 1.8rem;}
+.qv .qv-scroll {overflow-x:auto;}
+.qv .qv-figure svg {display:block;width:100%;min-width:640px;height:auto;}
+.qv .qv-figure figcaption {margin-top:.5rem;font-size:.88em;line-height:1.7;color:var(--st-muted);}
+.qv .qv-text {fill:var(--st-ink);font-size:14px;}
+.qv .qv-text.qv-small {font-size:12px;}
+.qv .qv-text.qv-strong {font-weight:700;}
+.qv .qv-text.qv-muted {fill:var(--st-muted);}
+.qv .qv-text.qv-accent {fill:var(--st-accent);font-weight:700;}
+.qv .qv-text.qv-mono {font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;}
+.qv .qv-box {fill:var(--st-surface);stroke:var(--st-muted);stroke-width:1;}
+.qv .qv-box.qv-soft {fill:var(--st-soft);stroke:var(--st-accent);}
+.qv .qv-box.qv-accent {fill:var(--st-surface);stroke:var(--st-accent);stroke-width:2.5;}
+.qv .qv-box.qv-dash {stroke-dasharray:5 4;}
+.qv .qv-line {fill:none;stroke-width:1.6;}
+.qv .qv-l-ink {stroke:var(--st-ink);} .qv .qv-l-accent {stroke:var(--st-accent);stroke-width:2;} .qv .qv-l-muted {stroke:var(--st-muted);}
+.qv .qv-dashed {stroke-dasharray:6 5;}
+.qv marker .qv-ink {fill:var(--st-ink);} .qv marker .qv-accent {fill:var(--st-accent);} .qv marker .qv-muted {fill:var(--st-muted);}
+.qv .qv-source {font-size:.85em;line-height:1.75;color:var(--st-muted);margin-top:1.4rem;}
+.qv .qv-source a {display:inline;min-height:0;color:inherit;}
+.qv .qv-question p a,.qv .qv-question :is(li,td) a {display:inline;min-height:0;}
+.qv .qv-more {margin:.4rem 0 0;}
+@media print {.qv .qv-top{display:none}.qv .qv-figure{break-inside:avoid}.qv .qv-figure svg{min-width:0}}

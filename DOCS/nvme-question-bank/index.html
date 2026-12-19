@@ -119,6 +119,61 @@ html[data-theme="light"] .nvme-quickref { --qr-paper:#f0f4f7; --qr-surface:#fff;
 .nvme-qa :focus-visible {outline:3px solid var(--qr-accent);outline-offset:3px;}
 @media(max-width:600px){.nvme-qa .qa-question{padding:1rem}.nvme-qa .qa-glossary{padding:1rem}.nvme-qa .qa-state{flex-direction:column}.nvme-qa .qa-flow{padding:.8rem}.nvme-qa .qa-flow-steps>li.qa-flow-branch{margin-left:.3rem}}
 @media print{.nvme-qa .qa-controls,.nvme-qa .qa-theme,.nvme-qa .qa-back{display:none}.nvme-qa details::details-content{display:block}.nvme-qa details>*{display:block!important}.nvme-qa .qa-question{break-inside:auto}.nvme-qa .qa-flow-steps>li{break-inside:avoid}}
+/* Volumes rewritten from 2026-12-19: plain reading column, rules instead of boxes, figures drawn in theme colours. */
+.qv main {max-width:820px;}
+.qv .qv-top {display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;align-items:center;font-size:.9em;margin-bottom:1rem;}
+.qv .qv-top button {margin-left:auto;}
+.qv .qv-edition {margin:1.2rem 0 0;color:var(--st-muted);font-size:.9em;}
+.qv h1 {margin:.2rem 0 1rem;}
+.qv .qv-note {color:var(--st-muted);font-size:.9em;}
+.qv .qv-list {margin:1.6rem 0 0;border-top:1px solid var(--st-line);}
+.qv .qv-list ol {list-style:none;margin:0;padding:0;}
+.qv .qv-list li {border-bottom:1px solid var(--st-line);}
+.qv .qv-list a {display:flex;gap:.9rem;padding:.55rem 0;text-decoration:none;color:var(--st-ink);line-height:1.6;}
+.qv .qv-list a:hover {color:var(--st-accent);}
+.qv .qv-list .qv-number {flex:0 0 2.6rem;}
+.qv .qv-number {color:var(--st-accent);font-weight:700;font-size:.9em;font-variant-numeric:tabular-nums;}
+.qv .qv-question {margin:0;padding:2.6rem 0 1rem;border-bottom:1px solid var(--st-line);scroll-margin-top:1rem;}
+.qv .qv-question:target,.qv .qv-anchor:target {outline:none;}
+.qv .qv-question h2 {margin:0 0 1rem;}
+.qv .qv-question h2 .qv-number {display:block;line-height:1.6;font-size:.62em;}
+.qv .qv-question h3 {margin:2.1rem 0 .6rem;font-size:1.12em;}
+.qv :is(ul,ol) {padding-left:1.5rem;}
+.qv :is(.qv-question li) {margin:.4rem 0;}
+.qv code {font-size:.92em;background:var(--st-soft);color:var(--st-ink);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere;}
+.qv .qv-table {border:0;border-top:2px solid var(--st-ink);border-bottom:1px solid var(--st-ink);border-radius:0;margin:1.2rem 0 1.6rem;}
+html .qv .qv-table,html .qv .qv-table table {background:transparent;border-radius:0;}
+html .qv .qv-table table,html .qv .qv-table :is(tr,th,td) {border-left:0;border-right:0;border-top:0;}
+html .qv .qv-table :is(th,td) {background:transparent;padding:.6rem .8rem .6rem 0;min-width:7.5em;border-bottom:1px solid var(--st-line);font-size:.95em;line-height:1.7;}
+.qv .qv-table thead th {position:static;color:var(--st-muted);font-weight:600;font-size:.88em;}
+.qv .qv-table tbody th {font-weight:600;}
+html .qv .qv-table :is(th,td) {overflow-wrap:normal;}
+.qv .qv-table table {min-width:33em;}
+html .qv .st-specs {font-size:.8em;}
+html .qv .qv-table tbody tr:last-child :is(th,td) {border-bottom:0;}
+.qv .qv-figure {margin:1.4rem 0 1.8rem;}
+.qv .qv-scroll {overflow-x:auto;}
+.qv .qv-figure svg {display:block;width:100%;min-width:640px;height:auto;}
+.qv .qv-figure figcaption {margin-top:.5rem;font-size:.88em;line-height:1.7;color:var(--st-muted);}
+.qv .qv-text {fill:var(--st-ink);font-size:14px;}
+.qv .qv-text.qv-small {font-size:12px;}
+.qv .qv-text.qv-strong {font-weight:700;}
+.qv .qv-text.qv-muted {fill:var(--st-muted);}
+.qv .qv-text.qv-accent {fill:var(--st-accent);font-weight:700;}
+.qv .qv-text.qv-mono {font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;}
+.qv .qv-box {fill:var(--st-surface);stroke:var(--st-muted);stroke-width:1;}
+.qv .qv-box.qv-soft {fill:var(--st-soft);stroke:var(--st-accent);}
+.qv .qv-box.qv-accent {fill:var(--st-surface);stroke:var(--st-accent);stroke-width:2.5;}
+.qv .qv-box.qv-dash {stroke-dasharray:5 4;}
+.qv .qv-line {fill:none;stroke-width:1.6;}
+.qv .qv-l-ink {stroke:var(--st-ink);} .qv .qv-l-accent {stroke:var(--st-accent);stroke-width:2;} .qv .qv-l-muted {stroke:var(--st-muted);}
+.qv .qv-dashed {stroke-dasharray:6 5;}
+.qv marker .qv-ink {fill:var(--st-ink);} .qv marker .qv-accent {fill:var(--st-accent);} .qv marker .qv-muted {fill:var(--st-muted);}
+.qv .qv-source {font-size:.85em;line-height:1.75;color:var(--st-muted);margin-top:1.4rem;}
+.qv .qv-source a {display:inline;min-height:0;color:inherit;}
+.qv .qv-question p a,.qv .qv-question :is(li,td) a {display:inline;min-height:0;}
+.qv .qv-more {margin:.4rem 0 0;}
+@media print {.qv .qv-top{display:none}.qv .qv-figure{break-inside:avoid}.qv .qv-figure svg{min-width:0}}
 
 /* Applied only to explicitly authorized teaching roots. */
 html .spec-teaching[data-spec-series] .st-terms { margin:.35rem 0 1rem; padding:.5rem .8rem; border-inline-start:3px solid var(--st-accent); background:var(--st-soft); font-size:.88em; color:var(--st-muted); }
@@ -214,15 +269,14 @@ html[data-theme="dark"] .spec-teaching[data-spec-series="nvme"] { --st-accent:#7
 </div><section><h2>怎麼使用這份題庫</h2><ol><li>先說出功能的目的、影響對象與正常順序，再選查詢欄位。</li><li>每題依問題安排解答：查詢題跟著欄位找證據，操作題看先後順序，比較題先分清對象。事件、錯誤與重設只在和問題有關時說明；流程圖中的分支條件與等待點也是答案的一部分。</li><li>判斷韌體是否符合規範前，先確認要求適用的前提。shall 表示強制要求，should 表示建議，may 表示允許。若規範將行為列為 undefined，就沒有固定結果可供驗收，不能自行指定必須回報的 Status。</li></ol><p>所有算例皆為教學假設，不是實體裝置量測。範圍是 PCIe SSD 使用的三份規格；不含 NVMe over Fabrics、PCIe Link 與封包細節。必要的 PCIe 設定、中斷、Register 及 Doorbell 仍包含在內。</p></section>
 <div class="qa-controls" hidden><label>搜尋本頁 <input type="search" id="qa-search" placeholder="題號、欄位或關鍵字"></label><output id="qa-count" aria-live="polite"></output></div>
 <section id="question-index"><h2>全部題目</h2><ol class="qa-index">
-<li class="qa-search-item"><a href="initialization.html#q-001">Q01 · Host 應如何從 CAP 與 VS 確認 NVMe 版本、最大 Queue 大小、Timeout、Doorbell 間距、Memory Page Size 及支援的 Command Set？</a></li>
-<li class="qa-search-item"><a href="initialization.html#q-002">Q02 · AQA、ASQ、ACQ 與 CC 各欄位應按照什麼順序設定？設定錯誤時可能發生什麼？</a></li>
-<li class="qa-search-item"><a href="initialization.html#q-003">Q03 · Host 設定 CC.EN 後，應如何根據 CAP.TO 與 CSTS.RDY 判斷 Controller 是否成功 Enable？</a></li>
-<li class="qa-search-item"><a href="initialization.html#q-004">Q04 · Host 清除 CC.EN 後，應如何判斷 Controller 是否成功 Disable？尚未 Disable 完成時能否重新 Enable？</a></li>
-<li class="qa-search-item"><a href="initialization.html#q-005">Q05 · Host 能否在 CSTS.RDY 為 0 時送出 Command 或更新 Doorbell？</a></li>
-<li class="qa-search-item"><a href="initialization.html#q-006">Q06 · CSTS.CFS 代表什麼？Controller 初始化失敗或進入 Fatal 狀態時，Host 應如何恢復？</a></li>
-<li class="qa-search-item"><a href="initialization.html#q-007">Q07 · Controller 初始化後可能進入哪些 Ready Mode？Host 應如何處理暫時或限制性的 Ready 狀態？</a></li>
-<li class="qa-search-item"><a href="initialization.html#q-008">Q08 · Controller Enable、Disable、Controller Reset、NVM Subsystem Reset 與 Shutdown 有什麼差異？</a></li>
-<li class="qa-search-item"><a href="initialization.html#q-009">Q09 · Controller Reset 後，哪些 Register、Admin Queue、Feature 與 I/O Queue 需要重新設定？</a></li>
+<li class="qa-search-item"><a href="initialization.html#q-001">Q1 · 從 CAP 和 VS 可以知道 controller 的哪些能力？</a></li>
+<li class="qa-search-item"><a href="initialization.html#q-002">Q2 · Q10 · Admin Queue 和 CC 要怎麼設定？順序有什麼要求？</a></li>
+<li class="qa-search-item"><a href="initialization.html#q-003">Q3 · Q7 · EN 設為 1 之後要等多久，才算就緒？兩種 ready mode 差在哪？</a></li>
+<li class="qa-search-item"><a href="initialization.html#q-004">Q4 · Q177 · 清除 CC.EN 之後，什麼時候才能重新啟用？</a></li>
+<li class="qa-search-item"><a href="initialization.html#q-005">Q5 · RDY=0 時，可以送命令或寫 Doorbell 嗎？</a></li>
+<li class="qa-search-item"><a href="initialization.html#q-006">Q6 · Q105 · Q181 · Q311 · CSTS.CFS=1 表示什麼？Host 要怎麼恢復？</a></li>
+<li class="qa-search-item"><a href="initialization.html#q-008">Q8 · Q174 · 停用、各種重設和關機，差在哪裡？</a></li>
+<li class="qa-search-item"><a href="initialization.html#q-009">Q9 · Q21 · Q178 · Controller Reset 之後，什麼還在、什麼要重做？</a></li>
 <li class="qa-search-item"><a href="queues.html#q-010">Q10 · Admin Submission Queue 與 Admin Completion Queue 如何透過 AQA、ASQ 及 ACQ 建立？</a></li>
 <li class="qa-search-item"><a href="queues.html#q-011">Q11 · Admin Queue 與 I/O Queue 的 Size、Base Address 及 Memory Page 對齊有哪些要求？</a></li>
 <li class="qa-search-item"><a href="queues.html#q-012">Q12 · Host 如何建立 I/O Completion Queue 與 I/O Submission Queue？兩者必須遵守什麼建立順序？</a></li>

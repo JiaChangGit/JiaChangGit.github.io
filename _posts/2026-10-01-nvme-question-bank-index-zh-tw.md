@@ -46,15 +46,14 @@ last_modified_at: 2026-10-23
 </div><section><h2>怎麼使用這份題庫</h2><ol><li>先說出功能的目的、影響對象與正常順序，再選查詢欄位。</li><li>每題依問題安排解答：查詢題跟著欄位找證據，操作題看先後順序，比較題先分清對象。事件、錯誤與重設只在和問題有關時說明；流程圖中的分支條件與等待點也是答案的一部分。</li><li>判斷韌體是否符合規範前，先確認要求適用的前提。shall 表示強制要求，should 表示建議，may 表示允許。若規範將行為列為 undefined，就沒有固定結果可供驗收，不能自行指定必須回報的 Status。</li></ol><p>所有算例皆為教學假設，不是實體裝置量測。範圍是 PCIe SSD 使用的三份規格；不含 NVMe over Fabrics、PCIe Link 與封包細節。必要的 PCIe 設定、中斷、Register 及 Doorbell 仍包含在內。</p></section>
 <div class="qa-controls" hidden><label>搜尋本頁 <input type="search" id="qa-search" placeholder="題號、欄位或關鍵字"></label><output id="qa-count" aria-live="polite"></output></div>
 <section id="question-index"><h2>全部題目</h2><ol class="qa-index">
-<li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-001">Q01 · Host 應如何從 CAP 與 VS 確認 NVMe 版本、最大 Queue 大小、Timeout、Doorbell 間距、Memory Page Size 及支援的 Command Set？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-002">Q02 · AQA、ASQ、ACQ 與 CC 各欄位應按照什麼順序設定？設定錯誤時可能發生什麼？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-003">Q03 · Host 設定 CC.EN 後，應如何根據 CAP.TO 與 CSTS.RDY 判斷 Controller 是否成功 Enable？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-004">Q04 · Host 清除 CC.EN 後，應如何判斷 Controller 是否成功 Disable？尚未 Disable 完成時能否重新 Enable？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-005">Q05 · Host 能否在 CSTS.RDY 為 0 時送出 Command 或更新 Doorbell？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-006">Q06 · CSTS.CFS 代表什麼？Controller 初始化失敗或進入 Fatal 狀態時，Host 應如何恢復？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-007">Q07 · Controller 初始化後可能進入哪些 Ready Mode？Host 應如何處理暫時或限制性的 Ready 狀態？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-008">Q08 · Controller Enable、Disable、Controller Reset、NVM Subsystem Reset 與 Shutdown 有什麼差異？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-009">Q09 · Controller Reset 後，哪些 Register、Admin Queue、Feature 與 I/O Queue 需要重新設定？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-001">Q1 · 從 CAP 和 VS 可以知道 controller 的哪些能力？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-002">Q2 · Q10 · Admin Queue 和 CC 要怎麼設定？順序有什麼要求？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-003">Q3 · Q7 · EN 設為 1 之後要等多久，才算就緒？兩種 ready mode 差在哪？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-004">Q4 · Q177 · 清除 CC.EN 之後，什麼時候才能重新啟用？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-005">Q5 · RDY=0 時，可以送命令或寫 Doorbell 嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-006">Q6 · Q105 · Q181 · Q311 · CSTS.CFS=1 表示什麼？Host 要怎麼恢復？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-008">Q8 · Q174 · 停用、各種重設和關機，差在哪裡？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-009">Q9 · Q21 · Q178 · Controller Reset 之後，什麼還在、什麼要重做？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/queues/zh-tw/#q-010">Q10 · Admin Submission Queue 與 Admin Completion Queue 如何透過 AQA、ASQ 及 ACQ 建立？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/queues/zh-tw/#q-011">Q11 · Admin Queue 與 I/O Queue 的 Size、Base Address 及 Memory Page 對齊有哪些要求？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/queues/zh-tw/#q-012">Q12 · Host 如何建立 I/O Completion Queue 與 I/O Submission Queue？兩者必須遵守什麼建立順序？</a></li>

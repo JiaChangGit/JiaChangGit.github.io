@@ -1,5 +1,26 @@
 # Independent NVMe question bank — Q1–Q328
 
+## 2026-12-19 rewrite, volume by volume
+
+The user asked for a rewrite of the whole bank: a key edition (both posts) that is really short, a detailed
+Chinese HTML with figures and worked values, explanations that answer first, and every question checked against
+the PDFs again. Similar questions may be merged. The decisions are at the top of `AGENTS.md`.
+
+- A rewritten volume is one file, `.ai/nvme-question-bank/volumes/<slug>.md`; `scripts/nvme_qa_volume.py`
+  documents the markup and renders it. Figures are text (`bits` and `draw` blocks) turned into inline SVG.
+- `=== 3 7` means Q7 was merged into Q3. Old numbers of the same volume keep an anchor in the merged question.
+  A number from another volume is listed there under "merged into other volumes" once that volume is rewritten.
+- `volume-evidence.json` holds the cited pages and their digests. `--refresh` fails when a Figure caption is not on
+  the cited page. A changed citation makes `--check` fail until it is verified against the PDFs again.
+- `tests/test_nvme_qa_volume.py` checks that every original number has one home, that links and anchors resolve, that
+  the key edition stays short, that both languages give the same numbers, and recomputes the worked values.
+
+Source finding: Base 2.4 Figure 38 prints MJR 2h, MNR 3h, TER 0h for both 2.3 and 2.4, so VS alone cannot separate
+them. Checked on the rendered page, not only in extracted text. No errata were supplied; the text says so and does not
+guess a value.
+
+Everything below describes the earlier format, which the volumes not yet rewritten still use.
+
 Expanded with explicit authorization on 2026-10-02. Purpose: learn the specification and judge firmware behavior.
 The current delivery is 27 volumes plus an index, each in standalone Traditional Chinese
 HTML and equivalent Traditional Chinese/English Pages. The Chinese HTML adds

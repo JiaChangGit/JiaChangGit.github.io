@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import re
 import unittest
-from scripts.build_nvme_question_bank import artifacts,QUESTIONS,ROOT
+from scripts.build_nvme_question_bank import artifacts,QUESTIONS,ROOT,REWRITTEN
 from scripts.nvme_qa_teaching import VOLUMES,AIDS,LESSONS
 from scripts.nvme_qa_sources import check
 from scripts.nvme_qa_presentation import reading_plan
@@ -49,6 +49,7 @@ class QuestionBankTests(unittest.TestCase):
             if 'question-bank-index-' in path.name or path.name=='index.html':
                 self.assertEqual(doc.questions,[]);continue
             slug=next(v for v in VOLUMES if v[0] in path.name)
+            if slug[0] in REWRITTEN:continue  # tests/test_nvme_qa_volume.py
             self.assertEqual(doc.questions,list(range(slug[1],slug[2]+1)))
             for article in text.split('<article class="qa-question"')[1:]:
                 content=article.split('</article>')[0]
@@ -71,7 +72,7 @@ class QuestionBankTests(unittest.TestCase):
         for path,text in self.outputs.items():
             if path.suffix!='.html':continue
             self.assertNotRegex(text,r'<(?:script|link|img)\b[^>]*(?:src|href)="(?:https?:)?//')
-            if path.name!='index.html':
+            if path.name!='index.html' and path.stem not in REWRITTEN:
                 self.assertIn('先把觀念接起來',text)
                 self.assertIn('教學 3',text)
 

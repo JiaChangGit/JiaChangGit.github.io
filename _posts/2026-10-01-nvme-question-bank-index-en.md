@@ -46,15 +46,14 @@ last_modified_at: 2026-10-23
 </div><section><h2>How to use this bank</h2><ol><li>Explain purpose, affected objects and sequence before selecting query fields.</li><li>Answers follow the question: trace evidence for lookups, dependencies for operations and distinctions for comparisons. Events, errors and resets appear when relevant. Conditions and wait points in the flows are part of the explanation.</li><li>Establish preconditions before judging firmware. Shall is a requirement, should a recommendation, may permission. Undefined behavior does not supply a fixed expected status.</li></ol><p>All numerical examples are hypothetical, not hardware measurements. The scope is the three specifications as used by PCIe SSDs, excluding NVMe over Fabrics and PCIe link/packet details while retaining necessary PCIe configuration, interrupts, registers and doorbells.</p></section>
 <div class="qa-controls" hidden><label>Search this page <input type="search" id="qa-search" placeholder="Question number, field or keyword"></label><output id="qa-count" aria-live="polite"></output></div>
 <section id="question-index"><h2>All questions</h2><ol class="qa-index">
-<li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-001">Q01 · How does a host discover version, queue limits, timeouts, doorbell stride, page sizes and command sets from CAP and VS?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-002">Q02 · In what order are AQA, ASQ, ACQ and CC programmed, and what happens if they are wrong?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-003">Q03 · How does a host judge enable completion using CC.EN, CSTS.RDY and the timeout fields?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-004">Q04 · How is disable completion detected, and may the host re-enable before it completes?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-005">Q05 · May a host submit commands or update doorbells while CSTS.RDY is zero?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-006">Q06 · What does CSTS.CFS mean, and how should the host recover from initialization failure or a fatal state?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-007">Q07 · Which ready modes exist, and how should the host handle limited readiness?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-008">Q08 · How do Enable, Disable, Controller Reset, NVM Subsystem Reset and Shutdown differ?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-009">Q09 · What must be reinitialized after Controller Reset?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-001">Q1 · What do CAP and VS tell the host about a controller?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-002">Q2 · Q10 · How are the Admin Queue and CC programmed, and in what order?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-003">Q3 · Q7 · How long does the host wait after setting EN, and how do the two ready modes differ?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-004">Q4 · Q177 · After clearing CC.EN, when may the host enable the controller again?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-005">Q5 · May the host send commands or write doorbells while RDY=0?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-006">Q6 · Q105 · Q181 · Q311 · What does CSTS.CFS=1 mean, and how does the host recover?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-008">Q8 · Q174 · How do disable, the resets and shutdown differ?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-009">Q9 · Q21 · Q178 · What survives a Controller Reset, and what must be rebuilt?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/queues/en/#q-010">Q10 · How are the Admin Submission and Completion Queues established through AQA, ASQ and ACQ?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/queues/en/#q-011">Q11 · What are the size, base-address and page-alignment requirements for Admin and I/O queues?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/queues/en/#q-012">Q12 · How are I/O CQs and SQs created, and why must the CQ be created first?</a></li>

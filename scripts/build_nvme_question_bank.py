@@ -14,6 +14,7 @@ from scripts.nvme_qa_visuals import VISUALS
 from scripts.spec_teaching import specification_badges
 from scripts.spec_terms import explain_terms
 from scripts.nvme_volume_context import volume_context
+from scripts import nvme_qa_volume as volume_files
 
 ROOT=Path(__file__).resolve().parents[1]
 QUESTIONS=load()
@@ -22,6 +23,9 @@ SHORT={'B':'Base 2.4','N':'NVM Command Set 1.3','P':'PCIe Transport 1.4'}
 SOURCES=json.loads((ROOT/'.ai/nvme-report/source-register.json').read_text())['sources']
 FIGURES=json.loads((ROOT/'.ai/nvme-quickref/figures.json').read_text())['figures']
 DATE='2026-10-01'
+# Volumes rewritten as one content file each (see nvme_qa_volume.py); the others still use the older modules.
+REWRITTEN={slug:volume_files.load(slug) for slug in volume_files.slugs()}
+MERGED={old:q['id'] for v in REWRITTEN.values() for q in v['questions'] for old in q['merged']}
 
 def post_date(slug):
     return DATE if slug in ['index']+[v[0] for v in VOLUMES[:6]] else ('2026-10-03' if slug=='data-io' else '2026-10-02')
@@ -211,12 +215,47 @@ def index_body(lang,standalone):
         out+=['<article><h2><a href="'+url(slug,lang,standalone)+'">'+tr(zh,en,lang)+'</a></h2><p class="qr-tags">Q'+str(a)+'–Q'+str(b)+'</p><p>'+txt(INTRO[slug],lang)+'</p></article>']
     out+=['</div><section><h2>'+tr('怎麼使用這份題庫','How to use this bank',lang)+'</h2><ol><li>'+tr('先說出功能的目的、影響對象與正常順序，再選查詢欄位。','Explain purpose, affected objects and sequence before selecting query fields.',lang)+'</li><li>'+tr('每題依問題安排解答：查詢題跟著欄位找證據，操作題看先後順序，比較題先分清對象。事件、錯誤與重設只在和問題有關時說明；流程圖中的分支條件與等待點也是答案的一部分。','Answers follow the question: trace evidence for lookups, dependencies for operations and distinctions for comparisons. Events, errors and resets appear when relevant. Conditions and wait points in the flows are part of the explanation.',lang)+'</li><li>'+tr('判斷韌體是否符合規範前，先確認要求適用的前提。shall 表示強制要求，should 表示建議，may 表示允許。若規範將行為列為 undefined，就沒有固定結果可供驗收，不能自行指定必須回報的 Status。','Establish preconditions before judging firmware. Shall is a requirement, should a recommendation, may permission. Undefined behavior does not supply a fixed expected status.',lang)+'</li></ol><p>'+tr('所有算例皆為教學假設，不是實體裝置量測。範圍是 PCIe SSD 使用的三份規格；不含 NVMe over Fabrics、PCIe Link 與封包細節。必要的 PCIe 設定、中斷、Register 及 Doorbell 仍包含在內。','All numerical examples are hypothetical, not hardware measurements. The scope is the three specifications as used by PCIe SSDs, excluding NVMe over Fabrics and PCIe link/packet details while retaining necessary PCIe configuration, interrupts, registers and doorbells.',lang)+'</p></section>',controls(lang,True),'<section id="question-index"><h2>'+tr('全部題目','All questions',lang)+'</h2><ol class="qa-index">']
     for q in QUESTIONS:
-        slug=next(v[0] for v in VOLUMES if v[1]<=q['id']<=v[2])
+        slug=volume_of(q['id'])
+        if slug in REWRITTEN:
+            new=next((n for n in REWRITTEN[slug]['questions'] if n['id']==q['id']),None)
+            if new:
+                label=volume_files.badge(new)
+                out+=['<li class="qa-search-item"><a href="'+url(slug,lang,standalone)+f'#q-{q["id"]:03d}">'+label+' · '+txt(new['title'],lang)+'</a></li>']
+            continue
         out+=['<li class="qa-search-item"><a href="'+url(slug,lang,standalone)+f'#q-{q["id"]:03d}">Q{q["id"]:02d} · '+txt(q['title'],lang)+'</a></li>']
     return '\n'.join(out+['</ol></section>'])
 
 def controls(lang,index=False):
     return '<div class="qa-controls" hidden><label>'+tr('搜尋本頁','Search this page',lang)+' <input type="search" id="qa-search" placeholder="'+tr('題號、欄位或關鍵字','Question number, field or keyword',lang)+'"></label>'+('' if index else '<button type="button" data-expand="true">'+tr('展開全部解答','Expand all answers',lang)+'</button><button type="button" data-expand="false">'+tr('收合全部解答','Collapse all answers',lang)+'</button>')+'<output id="qa-count" aria-live="polite"></output></div>'
+
+def volume_of(number):return next(v[0] for v in VOLUMES if v[1]<=number<=v[2])
+
+REWRITTEN_SCRIPT='''<script>
+(function(){
+ const id=location.hash.slice(1),old=/^(q-\\d{3})-a-\\d{2}$/.exec(id);
+ if(old&&!document.getElementById(id))location.replace('#'+old[1]);
+ const toggle=document.querySelector('[data-theme-toggle]'),root=document.documentElement;
+ if(toggle)toggle.addEventListener('click',()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';});
+})();
+</script>'''
+
+def rewritten_nav(slug,lang,standalone):
+    zh=lang=='zh'
+    if standalone:items=[(url('index',lang,True),'題庫總索引'),(url(slug,'zh'),'重點版'),(url(slug,'en'),'Key points (English)')]
+    else:items=[(url('index',lang),tr('題庫總索引','Question index',lang)),('/DOCS/nvme-question-bank/'+slug+'.html',tr('詳細版（含圖和算例）','Detailed edition (Chinese)',lang)),(url(slug,'en' if zh else 'zh'),tr('English','中文重點版',lang))]
+    return '<nav class="qv-top" aria-label="'+tr('題庫與版本','Bank and editions',lang)+'">'+''.join('<a href="'+u+'">'+t+'</a>' for u,t in items)+('<button type="button" data-theme-toggle>切換明暗</button>' if standalone else '')+'</nav>'
+
+def rewritten_body(slug,lang,standalone):
+    row=next(v for v in VOLUMES if v[0]==slug);local=range(row[1],row[2]+1)
+    link=lambda n:(url(volume_of(n),lang,standalone) if volume_of(n)!=slug else '')+f'#q-{n:03d}'
+    def figure_link(key):
+        if key not in FIGURES:return ''
+        group=FIGURES[key]['group']
+        return ('../nvme-quick-reference/'+group+'.html' if standalone else '/nvme/figure-reference/'+group+'/'+tr('zh-tw','en',lang)+'/')+'#figure-'+key.lower()
+    here={q['id'] for q in REWRITTEN[slug]['questions']}
+    moved={old:new for old,new in MERGED.items() if old in local and new not in here}
+    body=volume_files.volume_html(REWRITTEN[slug],lang,standalone,link,figure_link,'/DOCS/nvme-question-bank/'+slug+'.html',local,moved)
+    return '\n'.join(['<div class="nvme-quickref nvme-qa spec-teaching qv" data-spec-series="nvme">',rewritten_nav(slug,lang,standalone),'<main id="content">',specification_badges(),body,'</main></div>',REWRITTEN_SCRIPT])
 
 SCRIPT='''<script>
 (function(){
@@ -233,6 +272,7 @@ SCRIPT='''<script>
 </script>'''
 
 def body(slug,lang,standalone):
+    if slug in REWRITTEN:return rewritten_body(slug,lang,standalone)
     out=['<div class="nvme-quickref nvme-qa spec-teaching" data-spec-series="nvme">',nav(slug,lang,standalone)]
     if standalone:out+=['<button class="qa-theme" type="button" data-theme-toggle>切換明／暗色</button>']
     out+=['<main id="content"><p class="qr-eyebrow">NVMe · Q1–328</p>',specification_badges()]
@@ -257,7 +297,7 @@ def artifacts():
     for slug in ['index']+[v[0] for v in VOLUMES]:
         for lang in ['zh','en']:
             title=tr('NVMe 自問自答題庫：','NVMe Self-Study Bank: ',lang)+(tr('總索引 · Q1–328','Index · Q1–328',lang) if slug=='index' else next(v[3 if lang=='zh' else 4] for v in VOLUMES if v[0]==slug))
-            front='---\nlayout: post\ntitle: '+json.dumps(title,ensure_ascii=False)+'\ndate: '+post_date(slug)+' 00:00:00 +0800\ncategories: [nvme]\npermalink: '+url(slug,lang)+'\nlang: '+tr('zh-TW','en',lang)+'\nnvme_quickref: true\nnvme_qa: true\nspec_teaching: true\nlast_modified_at: 2026-10-23\n---\n\n'
+            front='---\nlayout: post\ntitle: '+json.dumps(title,ensure_ascii=False)+'\ndate: '+post_date(slug)+' 00:00:00 +0800\ncategories: [nvme]\npermalink: '+url(slug,lang)+'\nlang: '+tr('zh-TW','en',lang)+'\nnvme_quickref: true\nnvme_qa: true\nspec_teaching: true\nlast_modified_at: '+('2026-12-19' if slug in REWRITTEN else '2026-10-23')+'\n---\n\n'
             result[ROOT/'_posts'/f'{post_date(slug)}-nvme-question-bank-{slug}-{tr("zh-tw","en",lang)}.md']=front+body(slug,lang,False)+'\n'
         title='NVMe 自問自答題庫：'+('總索引 · Q1–328' if slug=='index' else next(v[3] for v in VOLUMES if v[0]==slug))
         result[ROOT/'DOCS/nvme-question-bank'/f'{slug}.html']='<!doctype html>\n<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>'+E(title)+'</title><style>'+css+'</style></head><body class="qr-standalone">\n'+body(slug,'zh',True)+'\n</body></html>\n'
