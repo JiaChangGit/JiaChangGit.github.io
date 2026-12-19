@@ -179,13 +179,16 @@ html .qv .qv-table tbody tr:last-child :is(th,td) {border-bottom:0;}
 /* The abbreviation boxes of the older volumes: keep a term on the same line as its definition. */
 .nvme-qa .st-terms dt {margin:0;}
 .nvme-qa .st-terms > div {align-items:baseline;}
-/* On a phone the fixed tables become labelled lists, so no column is cut off. */
+/* On a phone every table becomes a labelled list, so no column is cut off. The fixed tables keep their labels in a
+   column of their own; tables in an explanation have longer headings, so the label leads the line instead. */
 @media (max-width:640px) {
-  .qv .qv-stack table {min-width:0;}
-  .qv .qv-stack thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
-  .qv .qv-stack :is(table,tbody,tr) {display:block;}
-  .qv .qv-stack tbody tr {padding:.7em 0;border-bottom:1px solid var(--st-line);}
-  .qv .qv-stack tbody tr:last-child {border-bottom:0;}
+  .qv :is(.qv-stack,.qv-rows) table {min-width:0;}
+  .qv :is(.qv-stack,.qv-rows) thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  .qv :is(.qv-stack,.qv-rows) :is(table,tbody,tr) {display:block;}
+  .qv :is(.qv-stack,.qv-rows) tbody tr {padding:.7em 0;border-bottom:1px solid var(--st-line);}
+  .qv :is(.qv-stack,.qv-rows) tbody tr:last-child {border-bottom:0;}
+  html .qv .qv-rows tbody :is(th,td) {display:block;padding:.15em 0;border:0;}
+  .qv .qv-rows tbody :is(th,td):not([data-label=""])::before {content:attr(data-label) "：";color:var(--st-muted);font-size:.88em;font-weight:400;}
   html .qv .qv-stack tbody :is(th,td) {display:block;position:relative;padding:.15em 0 .15em 5.4em;border:0;}
   .qv .qv-stack tbody :is(th,td)::before {content:attr(data-label);position:absolute;left:0;color:var(--st-muted);font-size:.88em;font-weight:400;}
 }
@@ -317,45 +320,34 @@ html[data-theme="dark"] .spec-teaching[data-spec-series="nvme"] { --st-accent:#7
 <li class="qa-search-item"><a href="identify.html#q-050">Q50 · Q53 · Q297 · Q298 · Identify 說支援，實際卻失敗，是誰錯了？</a></li>
 <li class="qa-search-item"><a href="identify.html#q-051">Q51 · Q304 · namespace 變動之後，要重新查哪些資料？</a></li>
 <li class="qa-search-item"><a href="identify.html#q-052">Q52 · 更新韌體或重設之後，哪些 Identify 資料會改變？</a></li>
-<li class="qa-search-item"><a href="features.html#q-054">Q54 · Feature 的 Current、Default、Saved Value 及 Supported Capabilities 分別代表什麼？</a></li>
-<li class="qa-search-item"><a href="features.html#q-055">Q55 · Set Features 的 Save 位元如何影響 Controller Reset 與 Power Cycle 後的 Feature 值？</a></li>
-<li class="qa-search-item"><a href="features.html#q-056">Q56 · 不支援的 Feature、不合法 Feature 值或 Controller 不支援 Save 時，應如何回應？</a></li>
-<li class="qa-search-item"><a href="features.html#q-057">Q57 · Host 如何判斷某個 Feature 是否需要指定 NSID？</a></li>
-<li class="qa-search-item"><a href="features.html#q-058">Q58 · Arbitration、Number of Queues 及 I/O Command Set Profile Feature 如何設定與驗證？</a></li>
-<li class="qa-search-item"><a href="features.html#q-059">Q59 · Interrupt Coalescing 與 Interrupt Vector Configuration 如何設定與驗證？</a></li>
-<li class="qa-search-item"><a href="features.html#q-060">Q60 · Volatile Write Cache 與 Write Atomicity Normal 控制什麼行為？</a></li>
-<li class="qa-search-item"><a href="features.html#q-061">Q61 · Asynchronous Event Configuration 如何決定哪些事件需要回報？</a></li>
-<li class="qa-search-item"><a href="features.html#q-062">Q62 · Power Management、Autonomous Power State Transition 及 Host Controlled Thermal Management 有何差異？</a></li>
-<li class="qa-search-item"><a href="features.html#q-063">Q63 · Timestamp、Keep Alive Timer 及 Host Memory Buffer 如何設定與驗證？</a></li>
-<li class="qa-search-item"><a href="features.html#q-064">Q64 · Host Behavior Support、Error Recovery 及 Read Recovery Level 有什麼用途？</a></li>
-<li class="qa-search-item"><a href="features.html#q-065">Q65 · Namespace Write Protection 如何設定？不同保護模式在 Reset 與 Power Cycle 後是否保留？</a></li>
-<li class="qa-search-item"><a href="features.html#q-066">Q66 · Set Features 成功後，為什麼還應使用 Get Features 確認？</a></li>
-<li class="qa-search-item"><a href="features.html#q-067">Q67 · Firmware Activation、Namespace 刪除、Controller Reset 及 Power Cycle 後，Feature 應如何變化？</a></li>
-<li class="qa-search-item"><a href="features.html#q-068">Q68 · Feature 宣告支援但 Get、Set 或實際功能行為不一致時，應如何驗證？</a></li>
-<li class="qa-search-item"><a href="logs.html#q-069">Q69 · Supported Log Pages 有什麼用途？讀取其他 Log 前，應如何確認支援能力？</a></li>
-<li class="qa-search-item"><a href="logs.html#q-070">Q70 · Error Information Log 與 SMART / Health Information Log 分別記錄什麼？</a></li>
-<li class="qa-search-item"><a href="logs.html#q-071">Q71 · Firmware Slot Information、Changed Namespace List 及 Commands Supported and Effects Log 分別用來確認什麼？</a></li>
-<li class="qa-search-item"><a href="logs.html#q-072">Q72 · Device Self-test、Persistent Event 及 Sanitize Status Log 分別適用於哪些情境？</a></li>
-<li class="qa-search-item"><a href="logs.html#q-073">Q73 · Endurance Group、Predictable Latency、Lockdown、Boot Partition 及 Media Unit Status Log 各記錄什麼？</a></li>
-<li class="qa-search-item"><a href="logs.html#q-074">Q74 · Host 如何依 Log Page 的 Scope 正確設定 NSID 及其他欄位？</a></li>
-<li class="qa-search-item"><a href="logs.html#q-075">Q75 · 大型 Log 如何分段讀取？Offset、Length、重疊及缺口應如何處理？</a></li>
-<li class="qa-search-item"><a href="logs.html#q-076">Q76 · Log Specific Identifier、UUID Index 及 Retain Asynchronous Event 有什麼用途？</a></li>
-<li class="qa-search-item"><a href="logs.html#q-077">Q77 · 分段讀取期間 Log 內容改變時，Host 如何判斷資料是否一致？</a></li>
-<li class="qa-search-item"><a href="logs.html#q-078">Q78 · Error Information Log 或 Persistent Event Log 到達容量上限時，舊紀錄如何處理？</a></li>
-<li class="qa-search-item"><a href="logs.html#q-079">Q79 · 哪些 Log 資料在 Controller Reset、NVM Subsystem Reset 或 Power Cycle 後仍可保留？</a></li>
-<li class="qa-search-item"><a href="logs.html#q-080">Q80 · Supported Log Pages 或 Commands Supported and Effects 的宣告與實際行為不一致時，如何判斷？</a></li>
-<li class="qa-search-item"><a href="logs.html#q-081">Q81 · Host 如何從 Commands Supported and Effects Log 確認 Opcode 支援及影響範圍？</a></li>
-<li class="qa-search-item"><a href="asynchronous-events.html#q-082">Q82 · Host 為什麼需要預先送出 Asynchronous Event Request？沒有事件時為何保持 Outstanding？</a></li>
-<li class="qa-search-item"><a href="asynchronous-events.html#q-083">Q83 · 事件發生後，Host 如何從 AER Completion 取得事件種類與 Log 位置？</a></li>
-<li class="qa-search-item"><a href="asynchronous-events.html#q-084">Q84 · Host 處理事件後，為什麼需要讀取對應 Log 並重新送出 AER？</a></li>
-<li class="qa-search-item"><a href="asynchronous-events.html#q-085">Q85 · AER Request 數量超過 Controller 上限時，應如何回應？</a></li>
-<li class="qa-search-item"><a href="asynchronous-events.html#q-086">Q86 · 沒有掛入 AER 時發生事件，Controller 如何保留與回報？</a></li>
-<li class="qa-search-item"><a href="asynchronous-events.html#q-087">Q87 · 多個相同或不同事件同時發生時，Controller 如何合併與回報？</a></li>
-<li class="qa-search-item"><a href="asynchronous-events.html#q-088">Q88 · Asynchronous Event Configuration 如何啟用或遮蔽特定事件？</a></li>
-<li class="qa-search-item"><a href="asynchronous-events.html#q-089">Q89 · SMART、Namespace、Firmware、Telemetry、Sanitize、Self-test 與 PEL 各有哪些通知條件？</a></li>
-<li class="qa-search-item"><a href="asynchronous-events.html#q-090">Q90 · Host 讀取 Log 後，事件如何清除或保留？</a></li>
-<li class="qa-search-item"><a href="asynchronous-events.html#q-091">Q91 · AER 能否被 Abort？Reset 時尚未完成的 Request 如何處理？</a></li>
-<li class="qa-search-item"><a href="asynchronous-events.html#q-092">Q92 · AER 已完成，但對應 Log 看不到預期資訊時，應如何定位？</a></li>
+<li class="qa-search-item"><a href="features.html#q-054">Q54 · 同一個 Feature，為什麼可以讀出四種不同的內容？</a></li>
+<li class="qa-search-item"><a href="features.html#q-055">Q55 · Q67 · Q303 · 重設或斷電之後，Feature 會變成什麼值？</a></li>
+<li class="qa-search-item"><a href="features.html#q-056">Q56 · Set Features 被拒絕，可能是哪幾種原因？</a></li>
+<li class="qa-search-item"><a href="features.html#q-057">Q57 · 設定 Feature 時，什麼時候要填 NSID？</a></li>
+<li class="qa-search-item"><a href="features.html#q-058">Q58 · 為什麼有些 Feature 要在初始化時就設定好？</a></li>
+<li class="qa-search-item"><a href="features.html#q-059">Q59 · Q288 · Q289 · 中斷合併是什麼？設定了就一定會照做嗎？</a></li>
+<li class="qa-search-item"><a href="features.html#q-060">Q60 · 關掉寫入快取，和寫入的原子性有什麼關係？</a></li>
+<li class="qa-search-item"><a href="features.html#q-062">Q62 · 三種省電和控溫的 Feature，差別在哪裡？</a></li>
+<li class="qa-search-item"><a href="features.html#q-064">Q64 · 遇到讀寫錯誤時，Host 可以先交代 controller 怎麼做嗎？</a></li>
+<li class="qa-search-item"><a href="features.html#q-065">Q65 · Q171 · Q172 · Q173 · Namespace 的寫入保護有哪幾種？重設後還在嗎？</a></li>
+<li class="qa-search-item"><a href="features.html#q-066">Q66 · Q63 · Q68 · Q299 · Set Features 成功了，讀回來的值為什麼可能不一樣？</a></li>
+<li class="qa-search-item"><a href="logs.html#q-069">Q69 · Q80 · 怎麼知道 controller 有哪些 Log？讀不到代表不支援嗎？</a></li>
+<li class="qa-search-item"><a href="logs.html#q-070">Q70 · Error Information 和 SMART 差在哪裡？</a></li>
+<li class="qa-search-item"><a href="logs.html#q-071">Q71 · Q72 · Q73 · 想查一件事，該看哪一份 Log？</a></li>
+<li class="qa-search-item"><a href="logs.html#q-074">Q74 · Q76 · 讀 Log 時，怎麼指定要看誰的資料？</a></li>
+<li class="qa-search-item"><a href="logs.html#q-075">Q75 · 很大的 Log 怎麼分段讀？</a></li>
+<li class="qa-search-item"><a href="logs.html#q-077">Q77 · 讀到一半，Log 的內容變了怎麼辦？</a></li>
+<li class="qa-search-item"><a href="logs.html#q-078">Q78 · Q210 · 記錄滿了，舊的會不會不見？</a></li>
+<li class="qa-search-item"><a href="logs.html#q-079">Q79 · 重設或斷電之後，哪些 Log 還在？</a></li>
+<li class="qa-search-item"><a href="logs.html#q-081">Q81 · 執行命令之前，怎麼知道它會影響什麼？</a></li>
+<li class="qa-search-item"><a href="asynchronous-events.html#q-082">Q82 · Q85 · 為什麼要先送一筆命令，等事件發生？可以送幾筆？</a></li>
+<li class="qa-search-item"><a href="asynchronous-events.html#q-083">Q83 · 收到事件之後，怎麼知道發生了什麼？</a></li>
+<li class="qa-search-item"><a href="asynchronous-events.html#q-084">Q84 · Q90 · 收到事件之後，Host 要做哪兩件事？</a></li>
+<li class="qa-search-item"><a href="asynchronous-events.html#q-086">Q86 · Q87 · 沒有 AER 在等時發生事件，會不會漏掉？</a></li>
+<li class="qa-search-item"><a href="asynchronous-events.html#q-088">Q88 · Q61 · Q309 · 狀況改變了，卻沒有收到事件，先看什麼？</a></li>
+<li class="qa-search-item"><a href="asynchronous-events.html#q-089">Q89 · Q154 · Q211 · 每一種操作完成時，都會有事件通知嗎？</a></li>
+<li class="qa-search-item"><a href="asynchronous-events.html#q-091">Q91 · 不想再等事件時，AER 怎麼收回？</a></li>
+<li class="qa-search-item"><a href="asynchronous-events.html#q-092">Q92 · Q300 · 收到事件，但 Log 裡看不到對應的內容，是怎麼回事？</a></li>
 <li class="qa-search-item"><a href="errors.html#q-093">Q93 · Invalid Opcode、Invalid Field、CID Conflict 與 Sequence Error 如何區分？</a></li>
 <li class="qa-search-item"><a href="errors.html#q-094">Q94 · Namespace、Log、Queue、Queue Size 與 Interrupt Vector 錯誤如何定位？</a></li>
 <li class="qa-search-item"><a href="errors.html#q-095">Q95 · Firmware、Format 與容量錯誤為何不能只看名稱？</a></li>

@@ -79,45 +79,34 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/identify/en/#q-050">Q50 · Q53 · Q297 · Q298 · Identify declares support but the command fails. What went wrong?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/identify/en/#q-051">Q51 · Q304 · Which data must be read again after namespaces change?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/identify/en/#q-052">Q52 · Which Identify data changes after a firmware update or a reset?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-054">Q54 · What do Current, Default, Saved and Supported Capabilities mean?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-055">Q55 · How does Set Features.Save affect values after reset and power cycling?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-056">Q56 · Which errors apply to unsupported features, invalid values and unsupported Save?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-057">Q57 · How does the host determine whether a feature requires NSID?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-058">Q58 · How are Arbitration, Number of Queues and I/O Command Set Profile configured and checked?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-059">Q59 · How are interrupt coalescing and vector configuration set and verified?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-060">Q60 · What do Volatile Write Cache and Write Atomicity Normal control?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-061">Q61 · How does Asynchronous Event Configuration select reported events?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-062">Q62 · How do Power Management, APST and Host Controlled Thermal Management differ?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-063">Q63 · How are Timestamp, Keep Alive Timer and Host Memory Buffer configured and verified?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-064">Q64 · What do Host Behavior Support, Error Recovery and Read Recovery Level do?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-065">Q65 · How is namespace write protection configured, and which modes survive reset or power cycling?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-066">Q66 · Why read Get Features after a successful Set Features?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-067">Q67 · How should features change after activation, namespace deletion, reset and power cycling?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-068">Q68 · How should supported-feature claims be checked when Get, Set and behavior appear inconsistent?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/logs/en/#q-069">Q69 · What does Supported Log Pages provide, and how should support be checked before reading another log?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/logs/en/#q-070">Q70 · What do Error Information and SMART/Health Information record?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/logs/en/#q-071">Q71 · What do Firmware Slot, Changed Namespace and Commands Supported and Effects logs establish?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/logs/en/#q-072">Q72 · When should Device Self-test, Persistent Event and Sanitize Status logs be used?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/logs/en/#q-073">Q73 · What do Endurance Group, Predictable Latency, Lockdown, Boot Partition and Media Unit Status logs contain?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/logs/en/#q-074">Q74 · How should NSID and other selectors follow a log’s scope?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/logs/en/#q-075">Q75 · How are large logs read in chunks, including offsets, lengths, overlaps and gaps?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/logs/en/#q-076">Q76 · What are LSI, UUID Index and Retain Asynchronous Event used for?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/logs/en/#q-077">Q77 · How can a host detect inconsistent log chunks when content changes?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/logs/en/#q-078">Q78 · How are old records handled when Error Information or PEL reaches capacity?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/logs/en/#q-079">Q79 · Which log data survives controller reset, subsystem reset or power cycling?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/logs/en/#q-080">Q80 · How should advertised log/command support be checked against actual behavior?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/logs/en/#q-081">Q81 · How does Commands Supported and Effects describe opcode support and impact?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/asynchronous-events/en/#q-082">Q82 · Why post Asynchronous Event Requests before events, and why do they remain outstanding?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/asynchronous-events/en/#q-083">Q83 · How does AER completion identify the event and its log?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/asynchronous-events/en/#q-084">Q84 · Why read the associated log and post another AER after an event?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/asynchronous-events/en/#q-085">Q85 · What happens when outstanding AERs exceed the controller limit?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/asynchronous-events/en/#q-086">Q86 · How are events handled when no AER is outstanding?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/asynchronous-events/en/#q-087">Q87 · How can concurrent identical or different events be combined and reported?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/asynchronous-events/en/#q-088">Q88 · How does Asynchronous Event Configuration enable or disable notifications?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/asynchronous-events/en/#q-089">Q89 · What notification conditions apply to SMART, namespaces, firmware, telemetry, sanitize, self-test and PEL?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/asynchronous-events/en/#q-090">Q90 · How does reading a log clear or retain an event?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/asynchronous-events/en/#q-091">Q91 · Can AER be aborted, and what happens to pending requests during reset?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/asynchronous-events/en/#q-092">Q92 · How should an AER be investigated when the associated log lacks expected information?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-054">Q54 · Why can one Feature return four different things?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-055">Q55 · Q67 · Q303 · What value does a Feature have after a reset or power loss?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-056">Q56 · Why might Set Features be refused?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-057">Q57 · When does a Feature need an NSID?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-058">Q58 · Why should some Features be set during initialization?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-059">Q59 · Q288 · Q289 · What is interrupt coalescing, and is the setting always followed?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-060">Q60 · Is turning off the write cache related to write atomicity?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-062">Q62 · How do the three power and thermal Features differ?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-064">Q64 · Can the host tell the controller in advance how to handle errors?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-065">Q65 · Q171 · Q172 · Q173 · What kinds of namespace write protection exist, and do they survive a reset?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-066">Q66 · Q63 · Q68 · Q299 · Set Features succeeded, so why might the value read back differ?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/logs/en/#q-069">Q69 · Q80 · Which logs does the controller have, and does a failed read mean no support?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/logs/en/#q-070">Q70 · How do Error Information and SMART differ?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/logs/en/#q-071">Q71 · Q72 · Q73 · Which log answers a given question?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/logs/en/#q-074">Q74 · Q76 · How does the host say whose data it wants from a log?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/logs/en/#q-075">Q75 · How is a large log read in pieces?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/logs/en/#q-077">Q77 · What if a log changes while it is being read?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/logs/en/#q-078">Q78 · Q210 · Do old entries disappear when a log is full?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/logs/en/#q-079">Q79 · Which logs remain after a reset or power loss?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/logs/en/#q-081">Q81 · How can the host tell what a command will affect before sending it?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/asynchronous-events/en/#q-082">Q82 · Q85 · Why send a command in advance to wait for events, and how many are allowed?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/asynchronous-events/en/#q-083">Q83 · How does the host tell what happened from an event?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/asynchronous-events/en/#q-084">Q84 · Q90 · What two things must the host do after receiving an event?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/asynchronous-events/en/#q-086">Q86 · Q87 · Is an event lost if no AER is waiting when it happens?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/asynchronous-events/en/#q-088">Q88 · Q61 · Q309 · Something changed but no event arrived. What should be checked first?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/asynchronous-events/en/#q-089">Q89 · Q154 · Q211 · Does every operation send an event when it finishes?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/asynchronous-events/en/#q-091">Q91 · How are waiting AERs withdrawn?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/asynchronous-events/en/#q-092">Q92 · Q300 · An event arrived but the log shows nothing to match. Why?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-093">Q93 · How do opcode, field, CID and sequence errors differ?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-094">Q94 · How are namespace, log, queue, size and vector errors located?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-095">Q95 · Why must firmware, format and capacity errors be tied to their commands?</a></li>

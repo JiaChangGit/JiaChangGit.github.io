@@ -111,13 +111,16 @@ html .qv .qv-table tbody tr:last-child :is(th,td) {border-bottom:0;}
 /* The abbreviation boxes of the older volumes: keep a term on the same line as its definition. */
 .nvme-qa .st-terms dt {margin:0;}
 .nvme-qa .st-terms > div {align-items:baseline;}
-/* On a phone the fixed tables become labelled lists, so no column is cut off. */
+/* On a phone every table becomes a labelled list, so no column is cut off. The fixed tables keep their labels in a
+   column of their own; tables in an explanation have longer headings, so the label leads the line instead. */
 @media (max-width:640px) {
-  .qv .qv-stack table {min-width:0;}
-  .qv .qv-stack thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
-  .qv .qv-stack :is(table,tbody,tr) {display:block;}
-  .qv .qv-stack tbody tr {padding:.7em 0;border-bottom:1px solid var(--st-line);}
-  .qv .qv-stack tbody tr:last-child {border-bottom:0;}
+  .qv :is(.qv-stack,.qv-rows) table {min-width:0;}
+  .qv :is(.qv-stack,.qv-rows) thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  .qv :is(.qv-stack,.qv-rows) :is(table,tbody,tr) {display:block;}
+  .qv :is(.qv-stack,.qv-rows) tbody tr {padding:.7em 0;border-bottom:1px solid var(--st-line);}
+  .qv :is(.qv-stack,.qv-rows) tbody tr:last-child {border-bottom:0;}
+  html .qv .qv-rows tbody :is(th,td) {display:block;padding:.15em 0;border:0;}
+  .qv .qv-rows tbody :is(th,td):not([data-label=""])::before {content:attr(data-label) "：";color:var(--st-muted);font-size:.88em;font-weight:400;}
   html .qv .qv-stack tbody :is(th,td) {display:block;position:relative;padding:.15em 0 .15em 5.4em;border:0;}
   .qv .qv-stack tbody :is(th,td)::before {content:attr(data-label);position:absolute;left:0;color:var(--st-muted);font-size:.88em;font-weight:400;}
 }

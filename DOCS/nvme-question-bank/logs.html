@@ -179,13 +179,16 @@ html .qv .qv-table tbody tr:last-child :is(th,td) {border-bottom:0;}
 /* The abbreviation boxes of the older volumes: keep a term on the same line as its definition. */
 .nvme-qa .st-terms dt {margin:0;}
 .nvme-qa .st-terms > div {align-items:baseline;}
-/* On a phone the fixed tables become labelled lists, so no column is cut off. */
+/* On a phone every table becomes a labelled list, so no column is cut off. The fixed tables keep their labels in a
+   column of their own; tables in an explanation have longer headings, so the label leads the line instead. */
 @media (max-width:640px) {
-  .qv .qv-stack table {min-width:0;}
-  .qv .qv-stack thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
-  .qv .qv-stack :is(table,tbody,tr) {display:block;}
-  .qv .qv-stack tbody tr {padding:.7em 0;border-bottom:1px solid var(--st-line);}
-  .qv .qv-stack tbody tr:last-child {border-bottom:0;}
+  .qv :is(.qv-stack,.qv-rows) table {min-width:0;}
+  .qv :is(.qv-stack,.qv-rows) thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  .qv :is(.qv-stack,.qv-rows) :is(table,tbody,tr) {display:block;}
+  .qv :is(.qv-stack,.qv-rows) tbody tr {padding:.7em 0;border-bottom:1px solid var(--st-line);}
+  .qv :is(.qv-stack,.qv-rows) tbody tr:last-child {border-bottom:0;}
+  html .qv .qv-rows tbody :is(th,td) {display:block;padding:.15em 0;border:0;}
+  .qv .qv-rows tbody :is(th,td):not([data-label=""])::before {content:attr(data-label) "：";color:var(--st-muted);font-size:.88em;font-weight:400;}
   html .qv .qv-stack tbody :is(th,td) {display:block;position:relative;padding:.15em 0 .15em 5.4em;border:0;}
   .qv .qv-stack tbody :is(th,td)::before {content:attr(data-label);position:absolute;left:0;color:var(--st-muted);font-size:.88em;font-weight:400;}
 }
@@ -248,411 +251,129 @@ html[data-theme="dark"] .spec-teaching[data-spec-series="nvme"] { --st-accent:#7
  .spec-teaching .st-step { break-inside:avoid; }
 }
 </style></head><body class="qr-standalone">
-<div class="nvme-quickref nvme-qa spec-teaching" data-spec-series="nvme">
-<nav class="qr-top" aria-label="題庫與版本"><a href="#content">跳到內容</a><a href="index.html">題庫總索引</a><a href="/nvme/question-bank/logs/zh-tw/">Pages 中文</a><a href="/nvme/question-bank/logs/en/">English</a></nav>
-<button class="qa-theme" type="button" data-theme-toggle>切換明／暗色</button>
-<main id="content"><p class="qr-eyebrow">NVMe · Q1–328</p>
+<div class="nvme-quickref nvme-qa spec-teaching qv" data-spec-series="nvme">
+<nav class="qv-top" aria-label="題庫與版本"><a href="index.html">題庫總索引</a><a href="/nvme/question-bank/logs/zh-tw/">重點版</a><a href="/nvme/question-bank/logs/en/">Key points (English)</a><button type="button" data-theme-toggle>切換明暗</button></nav>
+<main id="content">
 <div class="st-specs" aria-label="Specification editions"><span>NVM Express Base 2.4</span><span>NVM Command Set 1.3</span><span>NVMe over PCIe Transport 1.4</span></div>
-<header><p class="qa-range">Q69–Q81</p><h1>Get Log Page 與資料一致性</h1><aside class="st-context"><p>Get Log Page 讀取指定種類的狀態或紀錄。LID（Log Page Identifier）選紀錄頁，LPO（Log Page Offset）指定讀取位置；RAE（Retain Asynchronous Event）影響相應事件的保留或確認。以下先選資料與範圍，再說明分段及一致性。</p></aside><p class="qr-intro">Log 回答狀態、歷史或支援能力，但不是每份 Log 都保存歷史，也不是讀取後一定不變。本冊先選對資料與範圍，再處理長度、分段、事件確認與一致性。</p><p>每個問題都接著完整解說，依內容帶讀欄位、比較機制或追蹤流程。先看本冊總覽，再沿問題閱讀；必要條件與正常路徑直接顯示。所有數字案例均為教學假設；Status 以 SCT/SC 表示，代碼後的 h 代表十六進位。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>SCT</dt><dd>Status Code Type，完成狀態代碼類型</dd></div></dl></header>
-<section id="overview" class="qa-overview"><h2>同樣是讀 Log，四個問題要分開</h2><p class="qa-takeaway">先決定要證明什麼，再選 Log；讀成功只代表查詢成功，不代表被查的管理操作已完成。</p>
-<div class="qr-table" tabindex="0" role="region" aria-label="可橫向捲動的比較表"><table><thead><tr><th scope="col">需要的證據</th><th scope="col">查詢對象</th><th scope="col">判讀限制</th></tr></thead><tbody><tr><td>支援哪些 Log</td><td>LID00h</td><td>支援不等於目前有事件</td></tr><tr><td>目前健康</td><td>SMART LID02h</td><td>警告可恢復；累計值則有生命週期</td></tr><tr><td>這次命令的錯誤細節</td><td>Error LID01h</td><td>需對回命令，且舊 entries 可能消失</td></tr><tr><td>持續事件歷史</td><td>PEL LID0Dh</td><td>容量與事件支援限制仍存在</td></tr></tbody></table></div>
-<p><strong>舉例看懂：</strong>假設一次讀 4096 bytes，NUMD=1023。下一段若採 byte offset，LPO=4096；若 Log 使用 index offset，則要依該 Log 的索引規則前進，不能照抄 4096。</p>
-<p class="qa-citations">來源：<a href="#ref-getlog">Base 2.4 §5.2.13–5.2.13.1.1</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-pelcontext">Base 2.4 §5.2.13.1.14–5.2.13.1.14.2.5 (exclude PCIe link/packet decoding)</a></p>
-</section>
-<section class="qa-lesson"><h2>先把觀念接起來</h2>
-<article><h3>教學 1 · 先知道 Log 是快照還是歷史</h3><p>想知道目前溫度時，SMART 的現在值比一筆很早的事件有用；想知道剛才是否發生短暫異常時，現在值又不一定足夠。先寫出要回答的問題，再選目前狀態、累計計數或歷史事件。這樣即使讀到的資料不同，也能分辨是觀察時間不同，還是真的互相矛盾。</p>
+<header><p class="qv-edition">NVMe 自問自答題庫 · 詳細版</p><h1>Log Page：查詢狀態、記錄和支援能力</h1><p class="qv-intro">Log Page 是 controller 整理好的資料，用 Get Log Page 命令讀取。這一冊先講怎麼知道有哪些 Log、一件事該查哪一份，再講怎麼指定對象、怎麼把很大的 Log 分段讀完整。最後談記錄滿了或重設之後，還剩下什麼。</p><p class="qv-note">undefined 表示規格沒有規定結果。頁碼是文件上印的頁碼，Base 2.4 的 PDF 頁碼要再加 26。</p></header>
+<nav class="qv-list" id="question-index" aria-label="本冊題目"><ol>
+<li><a href="#q-069"><span class="qv-number">Q69</span>怎麼知道 controller 有哪些 Log？讀不到代表不支援嗎？</a></li>
+<li><a href="#q-071"><span class="qv-number">Q71</span>想查一件事，該看哪一份 Log？</a></li>
+<li><a href="#q-070"><span class="qv-number">Q70</span>Error Information 和 SMART 差在哪裡？</a></li>
+<li><a href="#q-074"><span class="qv-number">Q74</span>讀 Log 時，怎麼指定要看誰的資料？</a></li>
+<li><a href="#q-075"><span class="qv-number">Q75</span>很大的 Log 怎麼分段讀？</a></li>
+<li><a href="#q-077"><span class="qv-number">Q77</span>讀到一半，Log 的內容變了怎麼辦？</a></li>
+<li><a href="#q-078"><span class="qv-number">Q78</span>記錄滿了，舊的會不會不見？</a></li>
+<li><a href="#q-079"><span class="qv-number">Q79</span>重設或斷電之後，哪些 Log 還在？</a></li>
+<li><a href="#q-081"><span class="qv-number">Q81</span>執行命令之前，怎麼知道它會影響什麼？</a></li>
+</ol></nav>
+<article class="qv-question" id="q-069" data-question="69" data-merged="80"><span class="qv-anchor" id="q-080"></span><h2><span class="qv-number">Q69 · Q80</span>怎麼知道 controller 有哪些 Log？讀不到代表不支援嗎？</h2>
+<section><h3>答案</h3><p class="qv-answer">讀 Supported Log Pages。它逐一列出每種 Log，LSUPP 位元說明支不支援。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 210（217 頁）</th><td data-label="看哪裡">每種 Log 各一筆</td><td data-label="讀出什麼">從哪裡找到某一種 Log 的說明</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/logs.html#figure-b211">Figure 211</a>（217–218 頁）</th><td data-label="看哪裡">LSUPP 和 IOS</td><td data-label="讀出什麼">支不支援，能不能用「第幾筆」來指定位置</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §5.2.13（213 頁）</th><td data-label="看哪裡">開頭兩段</td><td data-label="讀出什麼">不支援時回哪個 Status</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/identify.html#figure-b338">Figure 338</a>（355–356 頁）</th><td data-label="看哪裡">LPA 的各個位元</td><td data-label="讀出什麼">Identify 裡和 Log 有關的支援能力</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>Supported Log Pages 是一份目錄。它本身也是一種 Log，但內容只有「哪些 Log 可以讀」，沒有那些 Log 的資料。讀到 Sanitize Status 有支援，只能說明查得到清除的狀態，不能說明裝置曾經清除過。</p>
+<p>不是每個 controller 都有這份目錄。LPA 的 MLPS 位元為 1 時保證有；為 0 時可能有，也可能沒有。沒有目錄的話，改看 LPA 的其他位元，它們會說明遙測、Persistent Event 這類選配的 Log 支不支援。</p>
+<p>讀取失敗時，照這個順序判斷：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 250" role="img" aria-labelledby="q-069-d-f1-t"><title id="q-069-d-f1-t">讀取 Log 失敗時，先看 Status 是不是 Invalid Log Page。是的話，這個介面沒有這種 Log。不是的話，檢查 NSID、起始位置等欄位，以及當時的狀態。</title><defs><marker id="q-069-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="q-069-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="q-069-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><rect x="10" y="30" width="220" height="70" rx="4" class="qv-box "/><text x="120" y="60" text-anchor="middle" class="qv-text"><tspan x="120" dy="0">Status 是</tspan><tspan x="120" dy="20">Invalid Log Page？</tspan></text><path d="M230 65 L306 65" class="qv-line qv-l-accent" marker-end="url(#q-069-d-f1-accent)"/><text x="268" y="55" text-anchor="middle" class="qv-text"><tspan x="268" dy="0">是</tspan></text><rect x="310" y="30" width="440" height="70" rx="4" class="qv-box qv-accent"/><text x="530" y="60" text-anchor="middle" class="qv-text"><tspan x="530" dy="0">這個介面沒有這種 Log</tspan><tspan x="530" dy="20">目錄卻說有的話，先確認介面和命令集相同</tspan></text><path d="M120 100 L120 156" class="qv-line qv-l-accent" marker-end="url(#q-069-d-f1-accent)"/><text x="132" y="134" text-anchor="start" class="qv-text"><tspan x="132" dy="0">否</tspan></text><rect x="10" y="160" width="220" height="70" rx="4" class="qv-box qv-soft"/><text x="120" y="190" text-anchor="middle" class="qv-text"><tspan x="120" dy="0">有這種 Log，</tspan><tspan x="120" dy="20">只是這次沒有讀成</tspan></text><path d="M230 195 L306 195" class="qv-line qv-l-accent" marker-end="url(#q-069-d-f1-accent)"/><rect x="310" y="160" width="440" height="70" rx="4" class="qv-box "/><text x="530" y="190" text-anchor="middle" class="qv-text"><tspan x="530" dy="0">檢查 NSID、起始位置和讀取方式</tspan><tspan x="530" dy="20">再看媒體是不是還沒準備好</tspan></text></svg></div><figcaption>依 Base 2.4 §5.2.13 和 Figure 211 整理。</figcaption></figure>
+<p>目錄說有、讀取卻得到 Invalid Log Page，才是真正的矛盾。即使如此，也要先確認兩次的條件相同：</p>
+<ul><li><strong>介面</strong>：一個 subsystem 可能有好幾個入口，例如 Admin Queue 和管理用的介面，每個入口支援的 Log 可以不同。目錄只描述收到命令的那一個。</li><li><strong>命令集</strong>：有些 Log 跟著命令集走。沒有啟用的命令集，它的 Log 會被當成不支援。</li></ul></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">目錄列出某種 Log，表示裡面有資料</th><td data-label="其實">只表示可以讀，內容可能是空的</td></tr><tr><th scope="row" data-label="容易以為">Invalid Field in Command 表示不支援這種 Log</th><td data-label="其實">多半是有這種 Log，但欄位填得不對</td></tr><tr><th scope="row" data-label="容易以為">每次讀 Log 之前都要先讀目錄</th><td data-label="其實">查一次就可以記住，更新韌體或改變設定後再重查</td></tr><tr><th scope="row" data-label="容易以為">LSUPP 為 1，任何讀法都可以</th><td data-label="其實">用「第幾筆」指定位置，還要 IOS 也是 1</td></tr></tbody></table></div></section>
 </article>
-<article><h3>教學 2 · 分段的難處在於內容也可能改變</h3><p>一份 Log 分兩次讀取，不保證兩段來自同一時點。第一段讀完後，如果資料長度或 entries 順序改變，第二段可能接到不同版本。對有 generation 或 context 的 Log，先建立一致的觀察範圍，再分段讀取；沒有這類保證時，必須說明資料可能在讀取期間變動，不能自行宣稱原子快照。</p>
+<article class="qv-question" id="q-071" data-question="71" data-merged="72 73"><span class="qv-anchor" id="q-072"></span><span class="qv-anchor" id="q-073"></span><h2><span class="qv-number">Q71 · Q72 · Q73</span>想查一件事，該看哪一份 Log？</h2>
+<section><h3>答案</h3><p class="qv-answer">先想清楚要查的是哪一種事：現在的狀態、過去的記錄、最近的變動，還是支援的能力。不同的 Log 各回答其中一種。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 209（215–216 頁）</th><td data-label="看哪裡">Log Page Name 和 Scope 兩欄</td><td data-label="讀出什麼">有哪些 Log，各描述什麼範圍</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/maintenance.html#figure-b215">Figure 215</a>（226 頁）</th><td data-label="看哪裡">CAFS 和 NAFS</td><td data-label="讀出什麼">正在用的 slot，和下次重設要換的 slot</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/maintenance.html#figure-b218">Figure 218</a>（230 頁）</th><td data-label="看哪裡">目前的操作、完成百分比和結果清單</td><td data-label="讀出什麼">自我測試的進度和結果在同一份 Log</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/maintenance.html#figure-b312">Figure 312</a>（314–316 頁）</th><td data-label="看哪裡">SPROG 和 SOS</td><td data-label="讀出什麼">清除的進度和結果</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §5.2.13.1.5（226 頁）</th><td data-label="看哪裡">整節</td><td data-label="讀出什麼">清單記錄的是上次讀取之後的變動</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>Log 很多，不用全部記住。先分成四種，再找名字：</p>
+<div class="qr-table qv-table qv-rows" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col">種類</th><th scope="col">回答的問題</th><th scope="col">例子</th></tr></thead><tbody><tr><th scope="row" data-label="種類">目前的狀態</th><td data-label="回答的問題">現在怎麼樣？</td><td data-label="例子">SMART / Health、Sanitize Status、Firmware Slot Information</td></tr><tr><th scope="row" data-label="種類">過去的記錄</th><td data-label="回答的問題">發生過什麼？</td><td data-label="例子">Error Information、Persistent Event</td></tr><tr><th scope="row" data-label="種類">變動的清單</th><td data-label="回答的問題">哪些東西變了？</td><td data-label="例子">Changed Attached Namespace List</td></tr><tr><th scope="row" data-label="種類">支援的能力</th><td data-label="回答的問題">能做什麼？</td><td data-label="例子">Supported Log Pages、Commands Supported and Effects</td></tr></tbody></table></div>
+<p>依問題來查的話，可以看這張表：</p>
+<div class="qr-table qv-table qv-rows" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col">想知道</th><th scope="col">看哪一份</th><th scope="col">重點</th></tr></thead><tbody><tr><th scope="row" data-label="想知道">這筆命令為什麼失敗</th><td data-label="看哪一份">Error Information</td><td data-label="重點">用 SQID 和 CID 對回命令（<a href="#q-070">Q70</a>）</td></tr><tr><th scope="row" data-label="想知道">裝置健不健康</th><td data-label="看哪一份">SMART / Health</td><td data-label="重點">警告和累計的使用量</td></tr><tr><th scope="row" data-label="想知道">正在跑哪一版韌體</th><td data-label="看哪一份">Firmware Slot Information</td><td data-label="重點">目前的 slot，和下次要換的 slot</td></tr><tr><th scope="row" data-label="想知道">自我測試做完了沒、結果如何</th><td data-label="看哪一份">Device Self-test</td><td data-label="重點">進度和最近 20 次的結果</td></tr><tr><th scope="row" data-label="想知道">清除做完了沒、結果如何</th><td data-label="看哪一份">Sanitize Status</td><td data-label="重點">命令成功只表示開始了</td></tr><tr><th scope="row" data-label="想知道">這一群媒體還能用多久</th><td data-label="看哪一份">Endurance Group Information</td><td data-label="重點">要指定是哪一群</td></tr><tr><th scope="row" data-label="想知道">回應時間是不是在可預測的時段</th><td data-label="看哪一份">Predictable Latency Per NVM Set</td><td data-label="重點">要指定是哪一個 NVM Set</td></tr><tr><th scope="row" data-label="想知道">哪些命令被禁止</th><td data-label="看哪一份">Command and Feature Lockdown</td><td data-label="重點">列出禁止的項目，不是執行記錄</td></tr><tr><th scope="row" data-label="想知道">開機分割區的內容</th><td data-label="看哪一份">Boot Partition</td><td data-label="重點">分割區的資訊和資料</td></tr><tr><th scope="row" data-label="想知道">各個媒體單元的配置和磨損</th><td data-label="看哪一份">Media Unit Status</td><td data-label="重點">屬於哪個 Endurance Group 和 NVM Set</td></tr></tbody></table></div>
+<p>很多操作會在背景繼續進行，例如清除和自我測試。命令的 CQE 只表示「已經開始」，所以要一直看 Log 才知道結果。反過來，Get Log Page 成功也只表示讀到資料，Log 裡面寫的可能是「上一次失敗了」。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">Log 就是歷史記錄</th><td data-label="其實">有些是歷史，有些是現在的狀態，有些是支援清單</td></tr><tr><th scope="row" data-label="容易以為">Sanitize 命令成功，資料就清除好了</th><td data-label="其實">那只表示開始了，要看 Sanitize Status</td></tr><tr><th scope="row" data-label="容易以為">Firmware Slot Information 列出的新版本，就是正在跑的版本</th><td data-label="其實">正在跑的要看 CAFS 指到哪個 slot</td></tr><tr><th scope="row" data-label="容易以為">自我測試失敗，讀 Log 的命令也會失敗</th><td data-label="其實">讀取會成功，失敗寫在 Log 的內容裡</td></tr></tbody></table></div></section>
 </article>
-<article><h3>教學 3 · RAE 是確認事件，不是取消資料讀取</h3><p>RAE=1 仍然會讀取資料，只是保留相應事件；RAE=0 的成功讀取可能確認事件。假設兩個程式先後讀同一 Log，第一個已確認，第二個看到的通知狀態就可能不同。因此做事件驗證時，要同時保存讀取順序、RAE 與結果，不能只比較最後一份 buffer。</p>
+<article class="qv-question" id="q-070" data-question="70" data-merged=""><h2><span class="qv-number">Q70</span>Error Information 和 SMART 差在哪裡？</h2>
+<section><h3>答案</h3><p class="qv-answer">Error Information 說明某一次錯誤：哪筆命令、哪個欄位、什麼 Status。SMART / Health 說明整個裝置：現在有沒有警告，到目前為止用了多少。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/logs.html#figure-b212">Figure 212</a>（218–219 頁）</th><td data-label="看哪裡">ECNT、SQID、CID、STS、PEL</td><td data-label="讀出什麼">錯誤屬於哪筆命令，錯在哪個欄位</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/logs.html#figure-b213">Figure 213</a>（221–223 頁）</th><td data-label="看哪裡">CW 和後面的累計欄位</td><td data-label="讀出什麼">目前的警告和累計的使用量</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §5.2.13.1.3（220 頁）</th><td data-label="看哪裡">這一節開頭的幾段</td><td data-label="讀出什麼">指定 namespace 時會得到什麼</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>可以用看病來比喻。Error Information 像一次就診的記錄，寫著哪一天、哪裡不舒服。SMART 像健康檢查報告，寫著目前的狀況和累積的數字。</p>
+<div class="qr-table qv-table qv-rows" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col"></th><th scope="col">Error Information</th><th scope="col">SMART / Health</th></tr></thead><tbody><tr><th scope="row" data-label="">描述什麼</th><td data-label="Error Information">一次一次的錯誤</td><td data-label="SMART / Health">整個裝置</td></tr><tr><th scope="row" data-label="">一份裡有什麼</th><td data-label="Error Information">很多筆，最新的排最前面</td><td data-label="SMART / Health">固定的一組欄位</td></tr><tr><th scope="row" data-label="">什麼時候看</th><td data-label="Error Information">CQE 的 More 是 1，或收到 Error 類的事件</td><td data-label="SMART / Health">定期查看，或收到健康類的事件</td></tr><tr><th scope="row" data-label="">重設後</th><td data-label="Error Information">建議清空</td><td data-label="SMART / Health">累計值保留</td></tr></tbody></table></div>
+<p>Error Information 的 ECNT 是每筆錯誤的編號，從 1 開始往上加，斷電也不會歸零。讀到 0 表示這一格沒有資料，不是「第 0 筆錯誤」。有些錯誤不屬於任何命令，這時 SQID 和 CID 會填一個特別的值，不要拿去比對命令。</p>
+<p>SMART 可以用 NSID 指定 namespace 嗎？要看 controller 支不支援。但就算支援，這一版規格裡也沒有任何 namespace 專用的欄位，所以讀到的內容和整個 controller 的完全相同。不要把它當成某個 namespace 自己的使用量。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">有錯誤記錄，裝置就壞了</th><td data-label="其實">可能只是命令填錯</td></tr><tr><th scope="row" data-label="容易以為">SMART 沒有警告，就是從來沒出過問題</th><td data-label="其實">警告是讀取當時的狀態，例如溫度降回來之後，就看不到警告了</td></tr><tr><th scope="row" data-label="容易以為">Percentage Used 到 100，裝置就不能用了</th><td data-label="其實">它是壽命的估計值，可以超過 100，不代表故障</td></tr><tr><th scope="row" data-label="容易以為">每次命令失敗，都會多一筆錯誤記錄</th><td data-label="其實">不一定，More 是 1 才保證有更多資訊，見 <a href="errors.html#q-103">Q103</a></td></tr></tbody></table></div></section>
 </article>
-</section>
-<details class="qa-glossary st-glossary"><summary>需要時回顧本篇名詞</summary><dl><dt>Controller / namespace</dt><dd>controller 接收命令並管理存取；namespace 是命令可指定的一份邏輯儲存空間。NVM subsystem 則包含 controller 與非揮發儲存資源，同一 subsystem 可以有多個 controller。</dd><dt>SQ / CQ / SQE / CQE</dt><dd>Submission Queue（SQ）是提交佇列，Completion Queue（CQ）是完成佇列；SQE 與 CQE 分別是其中的一筆命令及完成項目。QID 識別 queue，CID 區分同一 SQ 中尚未完成的命令，NSID 則識別 namespace。</dd><dt>Register / Identify / Feature / Log</dt><dd>Register 提供可存取的控制或狀態資訊；Identify 查詢物件的能力與屬性；Feature 用來讀取或變更工作設定；Log Page 回報特定種類的狀態或紀錄。FID、LID、CNS、CSI 則分別用來選擇 Feature、Log Page、Identify 資料結構及命令集。</dd><dt>index / offset / zero-based</dt><dd>index 指出清單中的第幾筆，通常從 0 起算；offset 表示與起點相隔多遠，解讀時必須確認單位。若數量欄位採 zero-based 編碼，實際數量等於欄位值加 1；但不是所有欄位看到 0 都要加 1。Dword 是 4 bytes，1 byte 是 8 bits。</dd><dt>Scope / reset / retention</dt><dd>scope 表示操作影響哪些物件；retention 表示狀態是否保留。清除 CC.EN 所觸發的 Controller Reset，是 Controller Level Reset（CLR）的一種。同屬 CLR 的不同觸發方式，仍可能採用不同的 Register 保留規則。</dd></dl></details>
-<div class="qa-controls" hidden><label>搜尋本頁 <input type="search" id="qa-search" placeholder="題號、欄位或關鍵字"></label><button type="button" data-expand="true">展開全部解答</button><button type="button" data-expand="false">收合全部解答</button><output id="qa-count" aria-live="polite"></output></div>
-<section id="question-index"><h2>本冊題目</h2><ol class="qa-index">
-<li><a href="#q-069">Q69 · Supported Log Pages 有什麼用途？讀取其他 Log 前，應如何確認支援能力？</a></li>
-<li><a href="#q-070">Q70 · Error Information Log 與 SMART / Health Information Log 分別記錄什麼？</a></li>
-<li><a href="#q-071">Q71 · Firmware Slot Information、Changed Namespace List 及 Commands Supported and Effects Log 分別用來確認什麼？</a></li>
-<li><a href="#q-072">Q72 · Device Self-test、Persistent Event 及 Sanitize Status Log 分別適用於哪些情境？</a></li>
-<li><a href="#q-073">Q73 · Endurance Group、Predictable Latency、Lockdown、Boot Partition 及 Media Unit Status Log 各記錄什麼？</a></li>
-<li><a href="#q-074">Q74 · Host 如何依 Log Page 的 Scope 正確設定 NSID 及其他欄位？</a></li>
-<li><a href="#q-075">Q75 · 大型 Log 如何分段讀取？Offset、Length、重疊及缺口應如何處理？</a></li>
-<li><a href="#q-076">Q76 · Log Specific Identifier、UUID Index 及 Retain Asynchronous Event 有什麼用途？</a></li>
-<li><a href="#q-077">Q77 · 分段讀取期間 Log 內容改變時，Host 如何判斷資料是否一致？</a></li>
-<li><a href="#q-078">Q78 · Error Information Log 或 Persistent Event Log 到達容量上限時，舊紀錄如何處理？</a></li>
-<li><a href="#q-079">Q79 · 哪些 Log 資料在 Controller Reset、NVM Subsystem Reset 或 Power Cycle 後仍可保留？</a></li>
-<li><a href="#q-080">Q80 · Supported Log Pages 或 Commands Supported and Effects 的宣告與實際行為不一致時，如何判斷？</a></li>
-<li><a href="#q-081">Q81 · Host 如何從 Commands Supported and Effects Log 確認 Opcode 支援及影響範圍？</a></li>
-</ol></section>
-<article class="qa-question" id="q-069" data-question="69" data-answer-kind="lookup"><h2><a class="qa-qid" href="#q-069">Q69</a> Supported Log Pages 有什麼用途？讀取其他 Log 前，應如何確認支援能力？</h2>
-<p class="qa-prompt">需求：確認能不能讀 Sanitize Status，並判斷可否用 index offset 讀取。以下先找到支援清單的目標項目，再分別讀取功能支援與位移使用方式。</p>
-<details open class="qa-answer" id="q-069-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-069-a-01">Supported Log Pages 提供查詢目錄，讓 Host 知道目前這個介面支援哪些 LID，以及各 LID 是否允許用 entry 索引讀取。它能避免把不支援誤認為資料為零；不過，先讀它是探索方法，不是每次 Get Log Page 前都必須重送的命令。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>LID</dt><dd>Log Page Identifier，紀錄頁識別碼</dd></div></dl><div class="qa-sections">
-<section class="qa-section" id="q-069-s-01" data-answer-section="1"><h3><span>1.</span> 要查哪個對象、哪份資料</h3>
-<span class="qa-anchor" id="q-069-a-02"></span><p>回覆屬於收到命令的介面與 controller。不同介面可能支援不同 Log；CC.CSS=110b 時，CSI 與已啟用的 Command Set Profile 也會影響結果，不能把另一個介面的清單直接當成本介面的能力。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>CSI</dt><dd>Command Set Identifier，命令集識別碼</dd></div></dl>
-<span class="qa-anchor" id="q-069-a-03"></span><p>Get Log Page 使用 LID=00h。Identify.LPA.MLPS=1 保證提供 Supported Log Pages；MLPS=0 仍可能提供，不能直接判成所有 Log 都不支援。LPA.LPEDS（Figure338 bit2）說明延伸 offset 與長度能力；目標 entry 的 LSUPP、IOS 則分別表示該 LID 是否支援及是否接受 index offset。</p>
-<section class="qa-lookup" id="q-069-lookup"><h4>查詢範例：支援 Log，不等於支援每一種讀法</h4>
-<p>教學假設：同一 PCIe Admin 介面，CC.CSS=000b、UUID Index=0，LPA.MLPS=1、LPEDS=1。此處要查的是 Sanitize Status 的 LID81h，不是 Sanitize Namespace 的 Opcode8Ch。</p>
-<div class="qr-table" tabindex="0" role="region" aria-label="可橫向捲動的比較表"><table><thead><tr><th scope="col">查詢步驟與原文位置</th><th scope="col">要取出的資訊</th><th scope="col">這一步能判斷什麼</th></tr></thead><tbody><tr><td>1 · §5.2.13.1.1、Figure 210，文件頁 217／PDF 243</td><td>Get Log Page：LID=00h、NSID=0、NUMDL=00FFh、NUMDU=0、LPO=0、OT=0、RAE=0。</td><td>讀取 256 筆、每筆 4 bytes，共 1024 bytes 的支援清單；查詢成功不表示 256 個 LID 全部受支援。</td></tr><tr><td>2 · Figure 210，文件頁 217／PDF 243</td><td>目標 LID=81h=129；entry 位於 4×129=516=204h，取 bytes516～519。</td><td>用 LID 當索引。Opcode 與 FID 即使同為 81h，也不是這張清單要查的對象。</td></tr><tr><td>3 · Figure 211，文件頁 217～218／PDF 243～244</td><td>假設 entry=00000001h：bit0 LSUPP=1，bit1 IOS=0。</td><td>支援 Sanitize Status，但不支援該 Log 的 index offset。LPEDS=1 只提供一般延伸讀取能力，不能推翻 IOS=0。</td></tr><tr><td>4 · Figures 206、312，文件頁 214、313 起／PDF 240、339 起</td><td>後續讀 LID81h 時使用 OT=0，依目標 scope 選 NSID；再解讀回傳的 Sanitize Status。</td><td>LSUPP 只回答 Log 是否提供；清除是否進行或完成，要看後續 Status 內容。即使 LSUPP=1，強行使用不支援的 OT=1 仍須回 Invalid Field。</td></tr></tbody></table><dl class="st-terms" aria-label="本段名詞"><div><dt>NSID</dt><dd>Namespace Identifier，邏輯儲存空間識別碼</dd></div><div><dt>FID</dt><dd>Feature Identifier，功能識別碼</dd></div></dl></div>
-<p>如果 Supported Log Pages 本身不可取得，不能把缺少清單當成所有 LID 都不支援；應改查該 Log 在規格中的支援條件及對應 Identify 欄位。任何查詢失敗後留下的 buffer，都不能拿來解讀 LSUPP。</p>
-<p class="qa-citations">來源：<a href="#ref-getlog">Base 2.4 §5.2.13–5.2.13.1.1</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-sanitizelog">Base 2.4 §5.2.13.1.38</a></p>
-</section>
-<span class="qa-anchor" id="q-069-a-04"></span><p>整張表有 256 個 4-byte entries。LID=n 的 entry 位於 4×n；bit0 是 LSUPP，bit1 是 IOS，高位 LIDSP 另依該 Log 定義。LSUPP=0 時，Host 應忽略其餘欄位。</p>
-</section>
-<section class="qa-section" id="q-069-s-02" data-answer-section="2"><h3><span>2.</span> 查詢順序與回覆判讀</h3>
-<span class="qa-anchor" id="q-069-a-05"></span><p>先選對 controller 與命令集，讀取 00h，再找到目標 LID 的 entry。確認支援後，才依該 Log 的 scope、長度及參數讀取內容；能力在韌體或配置變更後需要重新確認。</p>
-<span class="qa-anchor" id="q-069-a-06"></span><p>成功取得的是能力表，不是各 Log 的內容。例如 LID=81h 的 LSUPP=1，只能證明可以查 Sanitize Status，不能據此宣稱已執行或完成 Sanitize。</p>
-</section>
-<section class="qa-section" id="q-069-s-03" data-answer-section="3"><h3><span>3.</span> 證據不足或不一致時怎麼判斷</h3>
-<span class="qa-anchor" id="q-069-a-07"></span><p>不支援的 LID 一般回 Invalid Log Page（1/09h）；若 LSUPP=1，卻使用不支援的 OT=1，回 Invalid Field（0/02h）。兩者分別是 Log 不支援與讀取方式非法。</p>
-<span class="qa-anchor" id="q-069-a-16"></span><p>將 LSUPP、IOS、LPA 與實際合法查詢一起比較。不能要求所有支援的 Log 都支援 index offset，也不能用一次非法參數失敗推翻 LSUPP。</p>
-<span class="qa-anchor" id="q-069-a-17"></span><p>先確認清單與後續命令來自同一介面、相同 CSI 及設定期間，再檢查目標 entry 是否按 4 bytes 定位。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>CSI</dt><dd>Command Set Identifier，命令集識別碼</dd></div></dl>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-getlog">Base 2.4 §5.2.13–5.2.13.1.1</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-profile">Base 2.4 §5.2.30.1.18</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a> · <a href="#ref-sanitizelog">Base 2.4 §5.2.13.1.38</a></p>
-<span class="qa-anchor" id="q-069-a-08"></span><span class="qa-anchor" id="q-069-a-09"></span><span class="qa-anchor" id="q-069-a-10"></span><span class="qa-anchor" id="q-069-a-11"></span><span class="qa-anchor" id="q-069-a-12"></span><span class="qa-anchor" id="q-069-a-13"></span><span class="qa-anchor" id="q-069-a-14"></span><span class="qa-anchor" id="q-069-a-15"></span>
-<p class="qa-related">相關機制：<a href="logs.html#q-081">Q81</a> · <a href="features.html#q-054">Q54</a> · <a href="format-sanitize.html#q-128">Q128</a></p>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-getlog">Base 2.4 §5.2.13–5.2.13.1.1</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-profile">Base 2.4 §5.2.30.1.18</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a> · <a href="#ref-sanitizelog">Base 2.4 §5.2.13.1.38</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-070" data-question="70" data-answer-kind="compare"><h2><a class="qa-qid" href="#q-070">Q70</a> Error Information Log 與 SMART / Health Information Log 分別記錄什麼？</h2>
-
-<details open class="qa-answer" id="q-070-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-070-a-01">Error Information 用來追查某次錯誤的細節；SMART / Health 則提供目前警告及生命週期累計資訊。前者回答哪筆命令或哪個錯誤，後者回答目前健康狀態與長期使用情況，不能互相替代。</p><div class="qa-sections">
-<section class="qa-section" id="q-070-s-01" data-answer-section="1"><h3><span>1.</span> 差別在哪裡</h3>
-<span class="qa-anchor" id="q-070-a-02"></span><p>LID01h 是 controller 的錯誤紀錄。LID02h 可依支援情況接受 namespace 查詢，但 Base 2.4 明確指出本版沒有 namespace-specific SMART 欄位，因此兩種回覆包含相同資訊，不能自行標成各 namespace 的獨立使用量。</p>
-<span class="qa-anchor" id="q-070-a-04"></span><p>01h 每筆 64 bytes，重點是 ECNT、SQID、CID、Status、參數錯誤位置與 NSID。02h 為 512 bytes，重點是 Critical Warning、溫度、spare、Percentage Used，以及資料量、命令、時間和錯誤累計。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>SQID</dt><dd>Submission Queue Identifier，提交佇列識別碼</dd></div><div><dt>CID</dt><dd>Command Identifier，同一提交佇列內的命令識別碼</dd></div></dl>
-</section>
-<section class="qa-section" id="q-070-s-02" data-answer-section="2"><h3><span>2.</span> 如何選擇與確認</h3>
-<span class="qa-anchor" id="q-070-a-03"></span><p>ELPE+1 表示最多可讀多少個 Error Information entries；LPA 的 SMART 支援位決定是否接受 per-namespace 請求。先確認支援，再解讀 Log 內容。</p>
-<span class="qa-anchor" id="q-070-a-05"></span><p>遇到錯誤時先保存 CQE，接著讀 01h 對回命令，再以同時段 02h 觀察健康狀態。先記錄取樣時間，避免將很久以前的錯誤與目前警告錯配。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>CQE</dt><dd>Completion Queue Entry，佇列中的完成項目</dd></div></dl>
-<span class="qa-anchor" id="q-070-a-06"></span><p>成功讀取不代表裝置沒有錯誤。ECNT=0 表示該 entry 無效；Percentage Used=100 表示估計耐久度已耗用，並不直接表示裝置已失效。</p>
-</section>
-<section class="qa-section" id="q-070-s-03" data-answer-section="3"><h3><span>3.</span> 比較時要保留的條件</h3>
-<span class="qa-anchor" id="q-070-a-07"></span><p>不支援 per-namespace SMART 卻指定一般 NSID，須回 Invalid Field（0/02h）。Log 中的舊錯誤 Status 是紀錄內容，與本次 Get Log Page 的完成 Status 不同。</p>
-<span class="qa-anchor" id="q-070-a-16"></span><p>SMART 的 Error Log Entries 累計不等於目前 01h buffer 裡的有效筆數；有限容量與重設清除可能讓歷史總量大於現存 entries。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-getlog">Base 2.4 §5.2.13–5.2.13.1.1</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-070-a-17"></span><span class="qa-anchor" id="q-070-a-08"></span><span class="qa-anchor" id="q-070-a-09"></span><span class="qa-anchor" id="q-070-a-10"></span><span class="qa-anchor" id="q-070-a-11"></span><span class="qa-anchor" id="q-070-a-12"></span><span class="qa-anchor" id="q-070-a-13"></span><span class="qa-anchor" id="q-070-a-14"></span><span class="qa-anchor" id="q-070-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-getlog">Base 2.4 §5.2.13–5.2.13.1.1</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-071" data-question="71" data-answer-kind="compare"><h2><a class="qa-qid" href="#q-071">Q71</a> Firmware Slot Information、Changed Namespace List 及 Commands Supported and Effects Log 分別用來確認什麼？</h2>
-
-<details open class="qa-answer" id="q-071-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-071-a-01">這三張 Log 分別回答韌體從哪個 slot 執行、哪些 namespace 發生過變更，以及命令受不受支援、可能造成什麼影響。它們不是通用的操作歷史清單。</p><div class="qa-sections">
-<section class="qa-section" id="q-071-s-01" data-answer-section="1"><h3><span>1.</span> 差別在哪裡</h3>
-<span class="qa-anchor" id="q-071-a-02"></span><p>03h 的資料依 multi-domain 能力屬於 domain 或 subsystem；04h 描述此 controller 的 attached namespace 變更；05h 的命令支援則以接收命令的 controller 與命令集為準。</p>
-<span class="qa-anchor" id="q-071-a-04"></span><p>03h 讀 CAFS、NAFS 與 FRS1～7；04h 讀 NSID 清單及首筆 FFFFFFFFh 的溢位標記；05h 讀各 Opcode 的 CSUPP、effects、CSE／CSER 與 CSP。</p>
-</section>
-<section class="qa-section" id="q-071-s-02" data-answer-section="2"><h3><span>2.</span> 如何選擇與確認</h3>
-<span class="qa-anchor" id="q-071-a-03"></span><p>先查 00h 支援表及相關 Identify 能力。Firmware 的 slot 數與唯讀限制由 Identify.FRMW 提供，不能只靠 03h 中非零字串的數量推算。</p>
-<span class="qa-anchor" id="q-071-a-05"></span><p>先根據問題選 Log：更新韌體後比較 03h 與 Identify.FR；收到 namespace 通知後讀 04h，再查 Identify；執行管理命令前讀 05h，完成後重查可能被改變的能力。</p>
-<span class="qa-anchor" id="q-071-a-06"></span><p>例如 NAFS=2 只表示 slot 2 等待適用的 CLR 啟用，不表示目前已從 slot 2 執行。04h 出現 NSID=7 也只指出有變更，不能單憑清單判斷它被 Format 或刪除。</p>
-</section>
-<section class="qa-section" id="q-071-s-03" data-answer-section="3"><h3><span>3.</span> 比較時要保留的條件</h3>
-<span class="qa-anchor" id="q-071-a-07"></span><p>各次 Get 的錯誤與 Log 所描述的事件分開。不存在支援的 LID 回 1/09h；非法已定義參數依 Get 規則回 0/02h，不能把空 slot 或空變更清單本身當成失敗。</p>
-<span class="qa-anchor" id="q-071-a-16"></span><p>核對 active slot 與 FR、變更清單與新的 Identify，以及 CSUPP 與合法命令行為。每一組對照有不同目的，不要求三張 Log 的數值彼此相同。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-fwlog">Base 2.4 §5.2.13.1.4</a> · <a href="#ref-changedlog">Base 2.4 §5.2.13.1.5</a> · <a href="#ref-commandseffects">Base 2.4 §5.2.13.1.6</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-071-a-17"></span><span class="qa-anchor" id="q-071-a-08"></span><span class="qa-anchor" id="q-071-a-09"></span><span class="qa-anchor" id="q-071-a-10"></span><span class="qa-anchor" id="q-071-a-11"></span><span class="qa-anchor" id="q-071-a-12"></span><span class="qa-anchor" id="q-071-a-13"></span><span class="qa-anchor" id="q-071-a-14"></span><span class="qa-anchor" id="q-071-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-fwlog">Base 2.4 §5.2.13.1.4</a> · <a href="#ref-changedlog">Base 2.4 §5.2.13.1.5</a> · <a href="#ref-commandseffects">Base 2.4 §5.2.13.1.6</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-072" data-question="72" data-answer-kind="compare"><h2><a class="qa-qid" href="#q-072">Q72</a> Device Self-test、Persistent Event 及 Sanitize Status Log 分別適用於哪些情境？</h2>
-
-<details open class="qa-answer" id="q-072-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-072-a-01">Self-test Log 用來看測試進度與最近結果；PEL 用來追查跨時間的特定事件；Sanitize Status 用來判斷清除操作的目前狀態及最後結果。先選對證據種類，才不會把命令接受當成工作完成。</p><div class="qa-sections">
-<section class="qa-section" id="q-072-s-01" data-answer-section="1"><h3><span>1.</span> 差別在哪裡</h3>
-<span class="qa-anchor" id="q-072-a-02"></span><p>Self-test scope 受 DSTO.SDSO 等能力影響；PEL 屬於 subsystem；81h 的 NSID 則用來区分 subsystem 與 namespace sanitization target。查詢的 controller 不一定就是事件影響的全部範圍。</p>
-<span class="qa-anchor" id="q-072-a-04"></span><p>06h 先讀 DSTOS，再解釋進度與結果有效位；0Dh 先建立或取得 reporting context，再依事件長度走訪；81h 先看 SSTAT，再使用 SPROG 及相關結果欄位。</p>
-</section>
-<section class="qa-section" id="q-072-s-02" data-answer-section="2"><h3><span>2.</span> 如何選擇與確認</h3>
-<span class="qa-anchor" id="q-072-a-03"></span><p>讀 OACS 的 Self-test 能力、LPA 的 PEL 能力，以及 SANICAP／namespace Sanitize 能力，再確認 LID06h、0Dh、81h 受支援。Log 可讀不代表任意操作方法都可用。</p>
-<span class="qa-anchor" id="q-072-a-05"></span><p>例如 Sanitize 命令完成後，持續查 81h 判斷背景操作；Self-test 結束後讀 06h 最新有效結果；要追查先前重設或管理操作，才到 PEL 找支援的事件。</p>
-<span class="qa-anchor" id="q-072-a-06"></span><p>Get 成功表示讀取成功，不表示 Self-test 通過或 Sanitize 成功。PEL 沒有某筆事件，也要先確認事件支援、記錄條件與保存範圍。</p>
-</section>
-<section class="qa-section" id="q-072-s-03" data-answer-section="3"><h3><span>3.</span> 比較時要保留的條件</h3>
-<span class="qa-anchor" id="q-072-a-07"></span><p>不支援的 LID 回 1/09h；PEL context 順序錯誤可能回 Command Sequence Error（0/0Ch）。操作本身失敗要看其專用 Log 狀態，不能替本次成功 Get 改成失敗 CQE。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>CQE</dt><dd>Completion Queue Entry，佇列中的完成項目</dd></div></dl>
-<span class="qa-anchor" id="q-072-a-16"></span><p>以操作目標、時間及最新結果交叉比對。不得將舊 Self-test 結果或上次 Sanitize 成功，當成目前這次作業已成功的證據。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-dstlog">Base 2.4 §5.2.13.1.7</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a> · <a href="#ref-getlog">Base 2.4 §5.2.13–5.2.13.1.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a></p>
-<span class="qa-anchor" id="q-072-a-17"></span><span class="qa-anchor" id="q-072-a-08"></span><span class="qa-anchor" id="q-072-a-09"></span><span class="qa-anchor" id="q-072-a-10"></span><span class="qa-anchor" id="q-072-a-11"></span><span class="qa-anchor" id="q-072-a-12"></span><span class="qa-anchor" id="q-072-a-13"></span><span class="qa-anchor" id="q-072-a-14"></span><span class="qa-anchor" id="q-072-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-dstlog">Base 2.4 §5.2.13.1.7</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a> · <a href="#ref-getlog">Base 2.4 §5.2.13–5.2.13.1.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-073" data-question="73" data-answer-kind="compare"><h2><a class="qa-qid" href="#q-073">Q73</a> Endurance Group、Predictable Latency、Lockdown、Boot Partition 及 Media Unit Status Log 各記錄什麼？</h2>
-
-<details open class="qa-answer" id="q-073-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-073-a-01">這些 Log 分別描述群組耐久度、可預測延遲狀態、禁止操作清單、開機分割區狀態，以及媒體單元資源。目的不同，不能把它們統稱為健康資訊後使用相同欄位判讀。</p><div class="qa-sections">
-<section class="qa-section" id="q-073-s-01" data-answer-section="1"><h3><span>1.</span> 差別在哪裡</h3>
-<span class="qa-anchor" id="q-073-a-02"></span><p>先辨認管理對象：Endurance Group 使用 ENDGID，Predictable Latency 針對 NVM Set；Lockdown 依選擇與支援範圍，Boot Partition 透過 controller 查詢，Media Unit 則反映 domain 或 subsystem 資源。</p>
-<span class="qa-anchor" id="q-073-a-04"></span><p>09h 看警告、spare 與壽命計數；0Ah／0Bh 看 Set 的 latency 狀態及事件集合；14h 看禁止的 Opcode／FID；15h 看分割區識別與保護狀態；10h 看 Media Unit 識別、歸屬及狀態。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>FID</dt><dd>Feature Identifier，功能識別碼</dd></div></dl>
-</section>
-<section class="qa-section" id="q-073-s-02" data-answer-section="2"><h3><span>2.</span> 如何選擇與確認</h3>
-<span class="qa-anchor" id="q-073-a-03"></span><p>先查 00h 及相關 Identify 能力。主要 LID 為 09h、0Ah／0Bh、14h、15h、10h；同一個 LSI 在不同 LID 的意義可能不同。</p>
-<span class="qa-anchor" id="q-073-a-05"></span><p>由待回答的問題選 LID，再由 Identify 建立資源 ID 的對應，最後依該 Log 的參數與結構解碼。例如要查 group 3 的健康狀態，LSI 應選 ENDGID=3，而不是隨手填 NSID。</p>
-<span class="qa-anchor" id="q-073-a-06"></span><p>成功回覆只描述選定對象。例如一個 group 的警告不能推論成全部 namespace 都有相同媒體故障；Lockdown 列出禁止項目，也不是那些命令的執行歷史。</p>
-</section>
-<section class="qa-section" id="q-073-s-03" data-answer-section="3"><h3><span>3.</span> 比較時要保留的條件</h3>
-<span class="qa-anchor" id="q-073-a-07"></span><p>不支援的 LID 與非法資源選擇須分開處理。前者是 1/09h；後者依該 Log 的已定義參數與專用 Status 判斷，不能一律改成 Invalid Namespace。</p>
-<span class="qa-anchor" id="q-073-a-16"></span><p>核對資源歸屬、Log 狀態及實際功能。例如被禁止的 FID，應與 Lockdown 設定一致；Media Unit 狀態則要連同 namespace 所依賴的資源判斷。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-getlog">Base 2.4 §5.2.13–5.2.13.1.1</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-073-a-17"></span><span class="qa-anchor" id="q-073-a-08"></span><span class="qa-anchor" id="q-073-a-09"></span><span class="qa-anchor" id="q-073-a-10"></span><span class="qa-anchor" id="q-073-a-11"></span><span class="qa-anchor" id="q-073-a-12"></span><span class="qa-anchor" id="q-073-a-13"></span><span class="qa-anchor" id="q-073-a-14"></span><span class="qa-anchor" id="q-073-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-getlog">Base 2.4 §5.2.13–5.2.13.1.1</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-074" data-question="74" data-answer-kind="lookup"><h2><a class="qa-qid" href="#q-074">Q74</a> Host 如何依 Log Page 的 Scope 正確設定 NSID 及其他欄位？</h2>
-
-<details open class="qa-answer" id="q-074-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-074-a-01">scope 決定資料描述哪個物件；選擇欄位則指出這次要查哪個實例。NSID 出現在公共命令格式中，不表示每張 Log 都可以查任意 namespace。</p><div class="qa-sections">
-<section class="qa-section" id="q-074-s-01" data-answer-section="1"><h3><span>1.</span> 要查哪個對象、哪份資料</h3>
-<span class="qa-anchor" id="q-074-a-02"></span><p>Figure 209 列出 controller、namespace、domain、subsystem 等範圍，但個別欄位也可能有更具體的定義。讀完整張表後，仍要核對該 LID 的例外。</p>
-<span class="qa-anchor" id="q-074-a-03"></span><p>用 LSUPP 確認 Log 支援，再查 LPA、multi-domain 能力，以及該 LID 是否使用 CSI 或 UUID 選擇。這些能力決定哪些查詢組合有效。</p>
-<span class="qa-anchor" id="q-074-a-04"></span><p>controller 或 subsystem scope 的 Log，一般使用 NSID=0 或 FFFFFFFFh；LSI、LSP、CSI 與 UIDX 各有獨立用途。不能把 LSI 當成 NSID 的延伸位元。</p>
-</section>
-<section class="qa-section" id="q-074-s-02" data-answer-section="2"><h3><span>2.</span> 查詢順序與回覆判讀</h3>
-<span class="qa-anchor" id="q-074-a-05"></span><p>先寫出要查的物件，例如某 controller、ENDGID=3 或某 sanitization target，再把它映射到正確欄位。其餘未定義欄位依 Reserved 規則填寫。</p>
-<span class="qa-anchor" id="q-074-a-06"></span><p>合法查詢回傳所選範圍的資料。例如 aggregate SMART 與某 group 的耐久度是不同範圍，不能複製同一份資料後標成每個 namespace 的獨立統計。</p>
-</section>
-<section class="qa-section" id="q-074-s-03" data-answer-section="3"><h3><span>3.</span> 證據不足或不一致時怎麼判斷</h3>
-<span class="qa-anchor" id="q-074-a-07"></span><p>依共同規則，controller 或 subsystem scope 的 Log 若指定 0／FFFFFFFFh 以外的 NSID，須回 Invalid Field（0/02h）。其他 scope 則按各 LID 與 NSID 規則處理。</p>
-<span class="qa-anchor" id="q-074-a-16"></span><p>將命令中的選擇欄位、Identify 的資源對應與回傳內容一起保存，才能確定比較的是同一物件。</p>
-<span class="qa-anchor" id="q-074-a-17"></span><p>先查該 LID 的 scope，而不是看到 NSID 非零就認定回覆是 namespace 專屬資料。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-getlog">Base 2.4 §5.2.13–5.2.13.1.1</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-uuid">Base 2.4 §8.1.31.1–8.1.31.2</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-074-a-08"></span><span class="qa-anchor" id="q-074-a-09"></span><span class="qa-anchor" id="q-074-a-10"></span><span class="qa-anchor" id="q-074-a-11"></span><span class="qa-anchor" id="q-074-a-12"></span><span class="qa-anchor" id="q-074-a-13"></span><span class="qa-anchor" id="q-074-a-14"></span><span class="qa-anchor" id="q-074-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-getlog">Base 2.4 §5.2.13–5.2.13.1.1</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-uuid">Base 2.4 §8.1.31.1–8.1.31.2</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-075" data-question="75" data-answer-kind="process"><h2><a class="qa-qid" href="#q-075">Q75</a> 大型 Log 如何分段讀取？Offset、Length、重疊及缺口應如何處理？</h2>
-
-<details open class="qa-answer" id="q-075-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-075-a-01">分段讀取讓 Host 用有限 buffer 取得大型 Log，但必須同時保證位址連續及內容一致。每段 Get 都成功，只能證明各段傳輸成功，不能自動證明合併檔完整。</p><div class="qa-sections">
-<section class="qa-section" id="q-075-s-01" data-answer-section="1"><h3><span>1.</span> 操作前先準備什麼</h3>
-<span class="qa-anchor" id="q-075-a-02"></span><p>Offset 是 Log 內的位置，不是 Host buffer 位址。OT=0 使用 byte offset；OT=1 使用該 Log 定義的 entry index，兩種單位不能混算。</p>
-<span class="qa-anchor" id="q-075-a-03"></span><p>LPA.LPEDS 確認延伸長度與 offset，目標 LID 的 IOS 確認 index offset；另依 MDTS 與此 Log 的長度規則選擇每次傳輸量。</p>
-<span class="qa-anchor" id="q-075-a-04"></span><p>NUMD=(NUMDU&lt;&lt;16)|NUMDL，通常傳輸 bytes=4×(NUMD+1)。LPOU／LPOL 組成 64-bit offset；byte offset 要 Dword 對齊。某些 Log 另有 entry 或 header 規則。</p>
-</section>
-<section class="qa-section" id="q-075-s-02" data-answer-section="2"><h3><span>2.</span> 先後順序與完成條件</h3>
-<span class="qa-anchor" id="q-075-a-06"></span><p>成功後應取得預定範圍。若要求長度超過 Log 尾端，除另有規定外，超出部分的結果未定義；不能把那些 bytes 當成 Log 的延伸資料。</p>
-<span class="qa-anchor" id="q-075-a-05"></span>
-<figure class="qa-flow" id="q-075-flow"><figcaption>把每一段放回正確的 Log 位置</figcaption>
-<p>教學假設：以 OT=0 讀取 8192 bytes 的 Log，每次傳輸 4096 bytes。</p><ol class="qa-flow-steps">
-<li class="qa-flow-step"><strong>第 1 段：LPO=0、NUMD=1023</strong><p>這一段對應 Log 的 bytes 0～4095；保存查詢目標、回覆與取樣資訊。</p></li>
-<li class="qa-flow-step"><span class="qa-flow-arrow" aria-hidden="true">↓</span><strong>第 2 段：LPO=4096、NUMD=1023</strong><p>這一段對應 Log 的 bytes 4096～8191，接在前一段後面，沒有缺口。</p></li>
-<li class="qa-flow-step"><span class="qa-flow-arrow" aria-hidden="true">↓</span><strong>合併前分別檢查範圍與一致性</strong><p>重疊 bytes 可用來比對；若兩次讀取期間內容變更，不能任意挑一份覆蓋另一份。</p></li>
-</ol><p class="qa-flow-conclusion">完整覆蓋 8192 bytes 只證明沒有漏段。各段是否屬於同一份資料，仍要依目標 Log 的 generation 或 context 機制確認。</p></figure>
-</section>
-<section class="qa-section" id="q-075-s-03" data-answer-section="3"><h3><span>3.</span> 未符合條件時如何處理</h3>
-<span class="qa-anchor" id="q-075-a-07"></span><p>Offset 大於 Log 大小，或不支援 IOS 卻使用 OT=1，須回 0/02h。byte offset 低兩位非零時，controller 可回 0/02h，也可依低兩位為零處理；不能把這個允許選擇寫成唯一錯誤結果。</p>
-<span class="qa-anchor" id="q-075-a-16"></span><p>核對總長度、各段 offset／NUMD、generation 或 reporting context。涵蓋完整與同一份快照，是兩個都要成立的條件。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-getlog">Base 2.4 §5.2.13–5.2.13.1.1</a> · <a href="#ref-telemetrylog">Base 2.4 §5.2.13.1.8–5.2.13.1.9</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-075-a-17"></span><span class="qa-anchor" id="q-075-a-08"></span><span class="qa-anchor" id="q-075-a-09"></span><span class="qa-anchor" id="q-075-a-10"></span><span class="qa-anchor" id="q-075-a-11"></span><span class="qa-anchor" id="q-075-a-12"></span><span class="qa-anchor" id="q-075-a-13"></span><span class="qa-anchor" id="q-075-a-14"></span><span class="qa-anchor" id="q-075-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-getlog">Base 2.4 §5.2.13–5.2.13.1.1</a> · <a href="#ref-telemetrylog">Base 2.4 §5.2.13.1.8–5.2.13.1.9</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-076" data-question="76" data-answer-kind="fields"><h2><a class="qa-qid" href="#q-076">Q76</a> Log Specific Identifier、UUID Index 及 Retain Asynchronous Event 有什麼用途？</h2>
-
-<details open class="qa-answer" id="q-076-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-076-a-01">這三個欄位分別選資源、選資料定義，以及決定讀取後是否保留事件。它們控制不同部分，不能因為都叫參數就互相替代。</p><div class="qa-sections">
-<section class="qa-section" id="q-076-s-01" data-answer-section="1"><h3><span>1.</span> 先確認資料的來源與範圍</h3>
-<span class="qa-anchor" id="q-076-a-02"></span><p>LSI 的意義由 LID 決定；UIDX 從 UUID List 選擇適用定義；RAE 則影響這次讀取所對應的非同步事件。不是所有 Log 都使用三者。</p>
-<span class="qa-anchor" id="q-076-a-03"></span><p>先看該 LID 是否定義 LSI，以及 Get Log Page 是否支援 UUID 選擇。RAE 是否有實際作用，則要看該事件如何確認與清除。</p>
-</section>
-<section class="qa-section" id="q-076-s-02" data-answer-section="2"><h3><span>2.</span> 欄位、單位與判讀例子</h3>
-<span class="qa-anchor" id="q-076-a-04"></span><p>LSI 在 CDW11 bits31:16；UIDX 在 CDW14 bits6:0，0 表示不指定 UUID；RAE 在 CDW10 bit15。UIDX 是索引，不是 UUID 的數值本體。</p>
-<span class="qa-anchor" id="q-076-a-05"></span><p>先固定目標與 UUID 定義，再決定是否要保留事件以繼續取樣。若需要分段讀取與事後確認，保存每次 RAE，並遵守該 Log 的特定確認方式。</p>
-<span class="qa-anchor" id="q-076-a-06"></span><p>RAE=1 的成功讀取保留對應事件；RAE=0 的成功讀取依規則清除。若命令未成功，事件必須保留，不能因 Host 已嘗試讀取就視為確認。</p>
-</section>
-<section class="qa-section" id="q-076-s-03" data-answer-section="3"><h3><span>3.</span> 判讀時要保留的條件</h3>
-<span class="qa-anchor" id="q-076-a-07"></span><p>非法 UUID 選擇依 §8.1.31 回 Invalid Field（0/02h）；LSI 非法則按該 LID 定義處理。不能用改 RAE 的方式修正錯誤的資源 ID。</p>
-<span class="qa-anchor" id="q-076-a-16"></span><p>核對 LSI 的目標、UIDX 對應資料及事件是否仍 pending。讀取相同 bytes 但 RAE 不同，後續通知行為可能不同。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-getlog">Base 2.4 §5.2.13–5.2.13.1.1</a> · <a href="#ref-uuid">Base 2.4 §8.1.31.1–8.1.31.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-076-a-17"></span><span class="qa-anchor" id="q-076-a-08"></span><span class="qa-anchor" id="q-076-a-09"></span><span class="qa-anchor" id="q-076-a-10"></span><span class="qa-anchor" id="q-076-a-11"></span><span class="qa-anchor" id="q-076-a-12"></span><span class="qa-anchor" id="q-076-a-13"></span><span class="qa-anchor" id="q-076-a-14"></span><span class="qa-anchor" id="q-076-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-getlog">Base 2.4 §5.2.13–5.2.13.1.1</a> · <a href="#ref-uuid">Base 2.4 §8.1.31.1–8.1.31.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-077" data-question="77" data-answer-kind="diagnose"><h2><a class="qa-qid" href="#q-077">Q77</a> 分段讀取期間 Log 內容改變時，Host 如何判斷資料是否一致？</h2>
-
-<details open class="qa-answer" id="q-077-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-077-a-01">這題要防止把不同時點的資料拼成一份看似完整的報告。長度正確、沒有缺口，仍不代表所有欄位屬於同一次擷取。</p><div class="qa-sections">
-<section class="qa-section" id="q-077-s-01" data-answer-section="1"><h3><span>1.</span> 先保留哪些證據</h3>
-<span class="qa-anchor" id="q-077-a-02"></span><p>一致性判斷由各 Log 提供的機制決定。Telemetry 有 generation，PEL 有 reporting context；沒有此類機制的動態 Log，不能自行假設跨命令原子快照。</p>
-<span class="qa-anchor" id="q-077-a-03"></span><p>先確認支援的 Log 結構與版本，再找 generation、總長度、可用狀態或 context action。不能只查看 Get Log Page 的公共欄位。</p>
-<span class="qa-anchor" id="q-077-a-04"></span><p>Telemetry 記錄 TCDGN／相關 generation 及資料區邊界；PEL 記錄 context、TLL、事件長度與版本。每段同時保存 offset、length 及取得時間。</p>
-</section>
-<section class="qa-section" id="q-077-s-02" data-answer-section="2"><h3><span>2.</span> 依什麼順序排除原因</h3>
-<span class="qa-anchor" id="q-077-a-17"></span><p>先看 generation 或 context 是否在整段讀取期間保持一致，再檢查解析器。</p>
-<span class="qa-anchor" id="q-077-a-05"></span><p>先取得 header，再按同一擷取或 context 讀取；必要時重讀 header。若前後 generation 改變，應重新取得一致資料，或明確標示無法證明一致，不能只換掉最後一份 header。</p>
-</section>
-<section class="qa-section" id="q-077-s-03" data-answer-section="3"><h3><span>3.</span> 把觀察結果接回規格條件</h3>
-<span class="qa-anchor" id="q-077-a-06"></span><p>例如最初 TCDGN=10、最後=11，兩次 Get 都成功仍不足以證明中間所有 chunks 來自第 10 代。成功的分析結果必須連同一致性證據保存。</p>
-<span class="qa-anchor" id="q-077-a-07"></span><p>內容改變不一定產生錯誤 CQE；動態更新本身可以合法。PEL 的非法 context 操作則可能得到 0/0Ch，應和資料版本改變分開判斷。</p>
-<span class="qa-anchor" id="q-077-a-16"></span><p>將 header、每段資料及查詢順序當成一組證據，不能拿最後讀到的 capability 或 generation 回頭替所有舊 chunks 背書。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-getlog">Base 2.4 §5.2.13–5.2.13.1.1</a> · <a href="#ref-telemetrylog">Base 2.4 §5.2.13.1.8–5.2.13.1.9</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a></p>
-<span class="qa-anchor" id="q-077-a-08"></span><span class="qa-anchor" id="q-077-a-09"></span><span class="qa-anchor" id="q-077-a-10"></span><span class="qa-anchor" id="q-077-a-11"></span><span class="qa-anchor" id="q-077-a-12"></span><span class="qa-anchor" id="q-077-a-13"></span><span class="qa-anchor" id="q-077-a-14"></span><span class="qa-anchor" id="q-077-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-getlog">Base 2.4 §5.2.13–5.2.13.1.1</a> · <a href="#ref-telemetrylog">Base 2.4 §5.2.13.1.8–5.2.13.1.9</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-078" data-question="78" data-answer-kind="concept"><h2><a class="qa-qid" href="#q-078">Q78</a> Error Information Log 或 Persistent Event Log 到達容量上限時，舊紀錄如何處理？</h2>
-
-<details open class="qa-answer" id="q-078-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-078-a-01">有限容量的 Log 不可能無限保存歷史，因此必須分清楚累計事件數與目前還能讀到的紀錄。缺少舊 entry 不一定表示事件從未發生。</p><div class="qa-sections">
-<section class="qa-section" id="q-078-s-01" data-answer-section="1"><h3><span>1.</span> 機制與適用範圍</h3>
-<span class="qa-anchor" id="q-078-a-02"></span><p>Error Information 以 controller 為範圍；PEL 保存 subsystem 的支援事件，並透過 reporting context 提供報告。兩者的容量與讀取生命週期不同。</p>
-<span class="qa-anchor" id="q-078-a-04"></span><p>Error entries 依新到舊排列，ECNT 識別每次錯誤。PEL 依 event header 的 EHL、EL、ET、ETR 走訪，不能假設每筆固定 64 bytes。</p>
-</section>
-<section class="qa-section" id="q-078-s-02" data-answer-section="2"><h3><span>2.</span> 用操作與結果理解</h3>
-<span class="qa-anchor" id="q-078-a-03"></span><p>Error Information 的容量由 ELPE+1 決定；PEL 先看支援能力、報告 TLL、事件數與最大容量資訊。不能把 SMART 累計值當成目前 buffer 的長度。</p>
-<span class="qa-anchor" id="q-078-a-05"></span><p>取樣時記錄有效 entries 與首尾識別，再於後次取樣找重疊範圍。若最舊紀錄已不在可讀範圍，標示歷史缺口，不能補造它的內容或順序。</p>
-<span class="qa-anchor" id="q-078-a-06"></span><p>Error Log 已滿又新增 entry 時，規範建議插入新 entry 並丟棄最舊 entry。PEL 是有限的持續歷史，讀完整份報告也不等於讀到裝置全部生命週期事件。</p>
-</section>
-<section class="qa-section" id="q-078-s-03" data-answer-section="3"><h3><span>3.</span> 容易誤判的地方</h3>
-<span class="qa-anchor" id="q-078-a-07"></span><p>容量用完不會使合法 Get 自動回失敗；應檢查回覆內容與各 Log 的保存規則。只有查詢參數或 context 不合法時，才依相應 Status 處理。</p>
-<span class="qa-anchor" id="q-078-a-16"></span><p>ECNT／SMART 的累計變化與目前筆數可能不同；應以容量及保留規則解釋，不能要求每次取樣都仍含所有舊紀錄。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a></p>
-<span class="qa-anchor" id="q-078-a-17"></span><span class="qa-anchor" id="q-078-a-08"></span><span class="qa-anchor" id="q-078-a-09"></span><span class="qa-anchor" id="q-078-a-10"></span><span class="qa-anchor" id="q-078-a-11"></span><span class="qa-anchor" id="q-078-a-12"></span><span class="qa-anchor" id="q-078-a-13"></span><span class="qa-anchor" id="q-078-a-14"></span><span class="qa-anchor" id="q-078-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-079" data-question="79" data-answer-kind="lifecycle"><h2><a class="qa-qid" href="#q-079">Q79</a> 哪些 Log 資料在 Controller Reset、NVM Subsystem Reset 或 Power Cycle 後仍可保留？</h2>
-
-<details open class="qa-answer" id="q-079-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-079-a-01">判斷保留性時，要把查詢命令、暫時回報狀態與真正保存的歷史分開。重設使 Get 中止，不表示它原本要讀的所有資料都被清除。</p><div class="qa-sections">
-<section class="qa-section" id="q-079-s-01" data-answer-section="1"><h3><span>1.</span> 先界定觸發方式與影響對象</h3>
-<span class="qa-anchor" id="q-079-a-02"></span><p>保留規則可能適用整張 Log，也可能只適用其中某個欄位。多 controller 或 multi-domain 配置還要先確認重設影響哪些範圍。</p>
-<span class="qa-anchor" id="q-079-a-03"></span><p>讀各 Log 的保留敘述與 Reset 章節。Figure 209 的 Restore to Default Content 指製造預設內容的恢復，並不是「遇到任何 Reset 就清空」的能力位。</p>
-</section>
-<section class="qa-section" id="q-079-s-02" data-answer-section="2"><h3><span>2.</span> 哪些狀態改變，恢復後怎麼處理</h3>
-<span class="qa-anchor" id="q-079-a-04"></span><p>典型比較是 Error Information entries、其 ECNT、SMART 累計值、即時溫度、PEL 事件及 PEL context。這六種資訊即使相鄰，也不能套用同一保留結論。</p>
-<span class="qa-anchor" id="q-079-a-05"></span><p>先取得同一對象的前置快照，執行指定重設，恢復查詢後再讀。記錄中間是否同時發生 Firmware Activation、Format 或出廠配置恢復，避免把多個原因混成一個。</p>
-<span class="qa-anchor" id="q-079-a-06"></span><p>Error entries 在 CLR 與 Power Cycle 後建議清除，但 ECNT 持續；SMART 生命週期資訊原則上跨 Power Cycle 保留，個別欄位另有例外；PEL 事件的持續性不能套到 reporting context。</p>
-</section>
-<section class="qa-section" id="q-079-s-03" data-answer-section="3"><h3><span>3.</span> 重設或斷電時，要確認什麼</h3>
-<span class="qa-anchor" id="q-079-a-12"></span>
-<span class="qa-anchor" id="q-079-a-13"></span>
-<span class="qa-anchor" id="q-079-a-14"></span>
-<div class="qr-table" tabindex="0" role="region" aria-label="可橫向捲動的比較表"><table><thead><tr><th scope="col">觸發方式</th><th scope="col">這項操作或狀態會如何變化</th></tr></thead><tbody><tr><td>Controller Reset 後是否保留或繼續？</td><td>Controller Reset 會中止未完成的查詢，Host 恢復 Admin Queue 後重新讀取。Log 內容是否保留則是另一個問題：Error Information entries 建議清除，但 Error Count 保留；SMART 的累計資訊與 PEL 依各欄位規則持續，不能隨查詢一起當成遺失。</td></tr><tr><td>NVM Subsystem Reset 後是否保留或繼續？</td><td>NVM Subsystem Reset 後，先恢復受影響 controller 的查詢通道，再讀取 Log。它不等於恢復出廠設定；Figure 209 的 Restore to Default Content 欄描述製造預設內容的恢復，不能拿來當一般 Reset 的保留表。</td></tr><tr><td>Power Cycle 後是否保留或繼續？</td><td>Power Cycle 後重新提交查詢。SMART 的生命週期資訊及 PEL 具有跨斷電的保留規則；Error Information entries 則建議清除，但其累計 Error Count 仍保留。目前溫度、正在執行的操作及回報 context 必須依各自定義重新判讀，不能把所有 bytes 當成固定不變。</td></tr></tbody></table></div>
-</section>
-<section class="qa-section" id="q-079-s-04" data-answer-section="4"><h3><span>4.</span> 如何驗證保留或恢復結果</h3>
-<span class="qa-anchor" id="q-079-a-07"></span><p>比較前後值本身沒有新的 Status。如果恢復後 Get 失敗，先檢查 controller 是否 Ready、選擇欄位與 context 是否有效，不能將查詢失敗解釋成內容已被清零。</p>
-<span class="qa-anchor" id="q-079-a-16"></span><p>以欄位的有效條件與單位比較，而不是要求整個 buffer 完全相同。累計保留與目前狀態重新取樣可以同時成立。</p>
-<span class="qa-anchor" id="q-079-a-17"></span><p>先確認是在比較內容保留，還是在比較一個已失效的 context 或未完成查詢。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-getlog">Base 2.4 §5.2.13–5.2.13.1.1</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a></p>
-<span class="qa-anchor" id="q-079-a-08"></span><span class="qa-anchor" id="q-079-a-09"></span><span class="qa-anchor" id="q-079-a-10"></span><span class="qa-anchor" id="q-079-a-11"></span><span class="qa-anchor" id="q-079-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-getlog">Base 2.4 §5.2.13–5.2.13.1.1</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-080" data-question="80" data-answer-kind="diagnose"><h2><a class="qa-qid" href="#q-080">Q80</a> Supported Log Pages 或 Commands Supported and Effects 的宣告與實際行為不一致時，如何判斷？</h2>
-
-<details open class="qa-answer" id="q-080-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-080-a-01">這題要建立可重現的能力一致性檢查。宣告支援只表示存在合法用法，不能把任何參數下的失敗都判為能力造假。</p><div class="qa-sections">
-<section class="qa-section" id="q-080-s-01" data-answer-section="1"><h3><span>1.</span> 先保留哪些證據</h3>
-<span class="qa-anchor" id="q-080-a-02"></span><p>固定接收介面、controller、CSI、UUID 選擇及配置時間。尤其 CC.CSS=110b 時，尚未啟用的命令集會被視為不支援。</p>
-<span class="qa-anchor" id="q-080-a-03"></span><p>一起保存 LSUPP、IOS、CSUPP、Identify 的功能位與 FID19h 設定。不要拿 LID 的支援位去判斷任意 Opcode，也不要反過來混用。</p>
-<span class="qa-anchor" id="q-080-a-04"></span><p>測試命令保留 LID 或 Opcode、NSID、CSI、LSP、LSI、OT、長度及資料指標。取得 CQE 後再讀 SCT／SC，而不是只記一個工具錯誤訊息。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>SCT</dt><dd>Status Code Type，完成狀態代碼類型</dd></div></dl>
-</section>
-<section class="qa-section" id="q-080-s-02" data-answer-section="2"><h3><span>2.</span> 依什麼順序排除原因</h3>
-<span class="qa-anchor" id="q-080-a-17"></span><p>先確認兩份證據來自同一介面與同一命令集配置，這通常比先懷疑韌體更能排除誤判。</p>
-<span class="qa-anchor" id="q-080-a-05"></span><p>先構造符合能力、scope 及狀態的合法命令，再執行並核對結果。若失敗，逐項排除非法參數、被 Lockdown 禁止、namespace 未就緒及配置變更。</p>
-</section>
-<section class="qa-section" id="q-080-s-03" data-answer-section="3"><h3><span>3.</span> 把觀察結果接回規格條件</h3>
-<span class="qa-anchor" id="q-080-a-06"></span><p>在同一穩定配置下，明確宣告支援卻對合法請求回不支援，才形成需要追查的矛盾；合法的限制性 Status 不能直接當成不支援。</p>
-<span class="qa-anchor" id="q-080-a-07"></span><p>Get 不支援 LID 使用 1/09h；不支援 Opcode 使用 0/01h；0/02h 通常需要回頭檢查參數。保留規範的專用例外與多重錯誤選擇，不能只比一個預期數字。</p>
-<span class="qa-anchor" id="q-080-a-16"></span><p>比較內容、行為與時間關係三者。若韌體已啟用新版本，應先重讀宣告，不能用舊表要求新 controller 行為。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-getlog">Base 2.4 §5.2.13–5.2.13.1.1</a> · <a href="#ref-commandseffects">Base 2.4 §5.2.13.1.6</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-profile">Base 2.4 §5.2.30.1.18</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-080-a-08"></span><span class="qa-anchor" id="q-080-a-09"></span><span class="qa-anchor" id="q-080-a-10"></span><span class="qa-anchor" id="q-080-a-11"></span><span class="qa-anchor" id="q-080-a-12"></span><span class="qa-anchor" id="q-080-a-13"></span><span class="qa-anchor" id="q-080-a-14"></span><span class="qa-anchor" id="q-080-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-getlog">Base 2.4 §5.2.13–5.2.13.1.1</a> · <a href="#ref-commandseffects">Base 2.4 §5.2.13.1.6</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-profile">Base 2.4 §5.2.30.1.18</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-081" data-question="81" data-answer-kind="lookup"><h2><a class="qa-qid" href="#q-081">Q81</a> Host 如何從 Commands Supported and Effects Log 確認 Opcode 支援及影響範圍？</h2>
-
-<details open class="qa-answer" id="q-081-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-081-a-01">這張表讓 Host 在執行命令前，了解是否支援，以及操作可能改變資料、namespace 配置或 controller 能力。它描述可能效果，不是每次執行一定發生的全部效果。</p><div class="qa-sections">
-<section class="qa-section" id="q-081-s-01" data-answer-section="1"><h3><span>1.</span> 要查哪個對象、哪份資料</h3>
-<span class="qa-anchor" id="q-081-a-02"></span><p>Admin Opcode 與 I/O Opcode 使用不同區域；I/O 區還要選對命令集。CSP 可以同時表示多種 scope，因為實際參數可能決定不同影響對象。</p>
-<span class="qa-anchor" id="q-081-a-03"></span><p>先讀 Identify Controller 的 LPA.CSES（Figure338 bit1），確認是否提供 LID05h，再固定命令集與 UUID 選擇。這個位元只表示能力 Log 可讀，Log 裡各 Opcode 是否受支援仍要逐筆查 CSUPP。CSP=0 則表示未回報 scope，不能解成「不影響任何物件」。</p>
-<span class="qa-anchor" id="q-081-a-04"></span><p>Figure216 先決定 entry 位置：Admin 使用 4×Opcode，I/O 使用 1024+4×Opcode，單位都是 bytes。Figure217 再定義這 4 bytes 中的 CSUPP、LBCC、NCC、NIC、CCC、CSE、CSER、USS 及 CSP。例如 Admin Opcode02h 是 Get Log Page，NVM I/O Opcode02h 卻是 Read；即使編碼相同，也不能查同一筆 entry。</p>
-</section>
-<section class="qa-section" id="q-081-s-02" data-answer-section="2"><h3><span>2.</span> 查詢順序與回覆判讀</h3>
-<span class="qa-anchor" id="q-081-a-05"></span><p>先找到正確 entry，再依 CSE／CSER 的建議協調其他工作。Host 支援非零 CSER 值時，使用其放寬建議；不支援時回到 CSE。命令完成後，重新查詢可能改變的能力或清單。</p>
-<span class="qa-anchor" id="q-081-a-06"></span><p>例如 NIC=1 表示命令可能改變 namespace 數量或多個 namespace 的能力，不表示這次呼叫一定新增一個 namespace。CSUPP=0 時，其餘 entry 欄位須為零。</p>
-</section>
-<section class="qa-section" id="q-081-s-03" data-answer-section="3"><h3><span>3.</span> 證據不足或不一致時怎麼判斷</h3>
-<span class="qa-anchor" id="q-081-a-07"></span><p>讀表失敗依 Get Log Page 處理；實際命令失敗則依該命令 Status。CSE 的建議不能任意提高成一個固定的強制錯誤碼。</p>
-<span class="qa-anchor" id="q-081-a-16"></span><p>將 effects 與操作前後 Identify、清單及使用者資料影響交叉比對。CSUPP 與 Identify 宣告應一致，但實際效果仍須依本次參數判斷。</p>
-<span class="qa-anchor" id="q-081-a-17"></span><p>先確認 Admin 或 I/O 區，再核對 Opcode、byte offset 與成功的查詢 CQE。Log 中資料的起點、分段 buffer 的起點，以及 entry 內的 bit 位置是三種座標；把任一種誤當另一種，都可能讀到別的命令或欄位。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-commandseffects">Base 2.4 §5.2.13.1.6</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-profile">Base 2.4 §5.2.30.1.18</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a> · <a href="#ref-adminsupport">Base 2.4 §3.1.3.4 (Figure 28 PCIe I/O-controller rows and O/M/P note only)</a></p>
-<span class="qa-anchor" id="q-081-a-08"></span><span class="qa-anchor" id="q-081-a-09"></span><span class="qa-anchor" id="q-081-a-10"></span><span class="qa-anchor" id="q-081-a-11"></span><span class="qa-anchor" id="q-081-a-12"></span><span class="qa-anchor" id="q-081-a-13"></span><span class="qa-anchor" id="q-081-a-14"></span><span class="qa-anchor" id="q-081-a-15"></span>
-<p class="qa-related">相關機制：<a href="format-sanitize.html#q-118">Q118</a> · <a href="logs.html#q-069">Q69</a> · <a href="features.html#q-054">Q54</a></p>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-commandseffects">Base 2.4 §5.2.13.1.6</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-profile">Base 2.4 §5.2.30.1.18</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a> · <a href="#ref-adminsupport">Base 2.4 §3.1.3.4 (Figure 28 PCIe I/O-controller rows and O/M/P note only)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-
-<section id="source-index"><h2>原文定位與既有圖表判讀</h2><p>Base 的文件頁碼等於 PDF 頁碼減 26；NVM 與 PCIe 兩份規格的文件頁碼則與 PDF 頁碼相同。以下依提供的 PDF 本文列出章節、頁碼及 Figure 編號。若同一頁包含其他主題，只引用本題需要的定義，不納入 Fabrics 或 PCIe Link、封包內容。</p><ul class="qa-references">
-<li id="ref-adminsupport"><strong>Base 2.4 · §3.1.3.4 (Figure 28 PCIe I/O-controller rows and O/M/P note only)</strong><br>文件頁 45–47 · PDF 71–73 · Figure 28</li>
-<li id="ref-reset"><strong>Base 2.4 · §3.7.1–3.7.4</strong><br>文件頁 120–124 · PDF 146–150</li>
-<li id="ref-status"><strong>Base 2.4 · §4.2.3</strong><br>文件頁 145–155 · PDF 171–181 · Figure 101–105</li>
-<li id="ref-aer"><strong>Base 2.4 · §5.2.2</strong><br>文件頁 183–190 · PDF 209–216 · Figure 150–156</li>
-<li id="ref-getlog"><strong>Base 2.4 · §5.2.13–5.2.13.1.1</strong><br>文件頁 212–218 · PDF 238–244 · Figure 203–211</li>
-<li id="ref-error"><strong>Base 2.4 · §5.2.13.1.2</strong><br>文件頁 218–220 · PDF 244–246 · Figure 212</li>
-<li id="ref-smart"><strong>Base 2.4 · §5.2.13.1.3</strong><br>文件頁 220–225 · PDF 246–251 · Figure 213–214</li>
-<li id="ref-fwlog"><strong>Base 2.4 · §5.2.13.1.4</strong><br>文件頁 225–226 · PDF 251–252 · Figure 215</li>
-<li id="ref-changedlog"><strong>Base 2.4 · §5.2.13.1.5</strong><br>文件頁 226 · PDF 252</li>
-<li id="ref-commandseffects"><strong>Base 2.4 · §5.2.13.1.6</strong><br>文件頁 226–229 · PDF 252–255 · Figure 216–217</li>
-<li id="ref-dstlog"><strong>Base 2.4 · §5.2.13.1.7</strong><br>文件頁 229–232 · PDF 255–258 · Figure 218–219</li>
-<li id="ref-telemetrylog"><strong>Base 2.4 · §5.2.13.1.8–5.2.13.1.9</strong><br>文件頁 232–237 · PDF 258–263 · Figure 220–223</li>
-<li id="ref-pel"><strong>Base 2.4 · §5.2.13.1.14 (header, reset, hardware, Set Feature events)</strong><br>文件頁 244–256, 258, 262–264 · PDF 270–282, 284, 288–290 · Figure 232–244, 246, 252–253</li>
-<li id="ref-pelcontext"><strong>Base 2.4 · §5.2.13.1.14–5.2.13.1.14.2.5 (exclude PCIe link/packet decoding)</strong><br>文件頁 244–256, 258 · PDF 270–282, 284 · Figure 232–244, 246</li>
-<li id="ref-sanitizelog"><strong>Base 2.4 · §5.2.13.1.38</strong><br>文件頁 313–320 · PDF 339–346 · Figure 312</li>
-<li id="ref-idctrl"><strong>Base 2.4 · §5.2.14.2.1</strong><br>文件頁 340–387 · PDF 366–413 · Figure 338–341</li>
-<li id="ref-profile"><strong>Base 2.4 · §5.2.30.1.18</strong><br>文件頁 478–479 · PDF 504–505 · Figure 494–495</li>
-<li id="ref-uuid"><strong>Base 2.4 · §8.1.31.1–8.1.31.2</strong><br>文件頁 737–738 · PDF 763–764 · Figure 782</li>
-</ul><h3>需要看欄位圖時</h3><p>以下連結可開啟對應的圖表教學，查閱欄位及判讀方式。每張圖保留固定的教學位置，方便之後反覆查詢。</p><ul>
-<li><a href="../nvme-quick-reference/command.html#figure-b101">Base 2.4 Figure 101 · Completion Queue Entry: Status Field</a></li>
-<li><a href="../nvme-quick-reference/command.html#figure-b104">Base 2.4 Figure 104 · Status Code – Command Specific Status Values</a></li>
-<li><a href="../nvme-quick-reference/logs.html#figure-b217">Base 2.4 Figure 217 · Commands Supported and Effects Data Structure</a></li>
-<li><a href="../nvme-quick-reference/identify.html#figure-b338">Base 2.4 Figure 338 · Identify – Identify Controller Data Structure, I/O Command Set Independent</a></li>
-</ul><details><summary>使用的原始文件</summary><ul class="qr-sources">
-<li>NVM Express Base Specification · Revision 2.4 · 2026-07-31<br><code>NVM-Express-Base-Specification-Revision-2.4-Ratified-2026.07.31.pdf</code></li>
-<li>NVM Express NVM Command Set Specification · Revision 1.3 · 2026-07-31<br><code>NVM-Express-NVM-Command-Set-Specification-Revision-1.3-Ratified-2026.07.31.pdf</code></li>
-<li>NVM Express NVMe over PCIe Transport Specification · Revision 1.4 · 2026-07-31<br><code>NVM-Express-NVMe-over-PCIe-Transport-Specification-Revision-1.4-Ratified-2026.07.31.pdf</code></li>
-</ul></details></section>
-</main>
-<nav class="qr-top" aria-label="題庫與版本"><a href="#content">跳到內容</a><a href="index.html">題庫總索引</a><a href="/nvme/question-bank/logs/zh-tw/">Pages 中文</a><a href="/nvme/question-bank/logs/en/">English</a></nav>
-</div>
+<article class="qv-question" id="q-074" data-question="74" data-merged="76"><span class="qv-anchor" id="q-076"></span><h2><span class="qv-number">Q74 · Q76</span>讀 Log 時，怎麼指定要看誰的資料？</h2>
+<section><h3>答案</h3><p class="qv-answer">看 Log 描述的是誰。描述 controller 或整個 subsystem 的，NSID 填 0 或廣播值；描述 Endurance Group 這類資源的，用 LSI 欄位指定編號。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 209（215–216 頁）</th><td data-label="看哪裡">Scope 和 CSI 兩欄</td><td data-label="讀出什麼">每種 Log 描述誰，要不要指定命令集</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §5.2.13.1（216–217 頁）</th><td data-label="看哪裡">兩頁交界的說明</td><td data-label="讀出什麼">範圍的意思，NSID 用錯時的結果</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/logs.html#figure-b205">Figure 205</a>（214 頁）</th><td data-label="看哪裡">LSI 欄位</td><td data-label="讀出什麼">各種 Log 自己定義的編號放在這裡</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/logs.html#figure-b208">Figure 208</a>（214–215 頁）</th><td data-label="看哪裡">CSI 和 UIDX</td><td data-label="讀出什麼">選命令集，選廠商的定義</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §8.1.31（737–738 頁）</th><td data-label="看哪裡">整節</td><td data-label="讀出什麼">為什麼同一個編號會有好幾種定義</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>Get Log Page 有好幾個「指定」用的欄位，各管一件事：</p>
+<div class="qr-table qv-table qv-rows" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col">欄位</th><th scope="col">指定什麼</th><th scope="col">例子</th></tr></thead><tbody><tr><th scope="row" data-label="欄位">LID</th><td data-label="指定什麼">哪一種 Log</td><td data-label="例子">每次都要填</td></tr><tr><th scope="row" data-label="欄位">NSID</th><td data-label="指定什麼">哪個 namespace，或整個 controller、subsystem</td><td data-label="例子">Sanitize Status：填編號看那個 namespace，填 0 看整個 subsystem</td></tr><tr><th scope="row" data-label="欄位">LSI</th><td data-label="指定什麼">Log 自己定義的對象</td><td data-label="例子">Endurance Group Information：填是哪一群</td></tr><tr><th scope="row" data-label="欄位">CSI</th><td data-label="指定什麼">哪一種命令集</td><td data-label="例子">Commands Supported and Effects</td></tr><tr><th scope="row" data-label="欄位">UIDX</th><td data-label="指定什麼">哪一家的定義</td><td data-label="例子">廠商自訂的 Log</td></tr></tbody></table></div>
+<p>沒有用到的欄位是保留欄位，應該填 0。</p>
+<p><strong>先看 Scope，再決定填什麼。</strong> Scope 是 controller 或 NVM subsystem 的 Log，NSID 只能是 0 或廣播值。Scope 有好幾種的，則由 NSID 或其他條件決定回傳哪一種。</p>
+<p>NSID 填的編號在範圍裡，不代表資料就是那個 namespace 專用的。SMART 就是例子：就算可以指定 namespace，內容也和整個 controller 的一樣（<a href="#q-070">Q70</a>）。</p>
+<p><strong>UUID Index 解決的是撞號的問題。</strong> 規格留了一段編號讓廠商自己定義 Log。裝置廠和客戶可能都用了同一個編號，內容卻完全不同。controller 把各家的 UUID 排成一份清單，Host 用「清單裡的第幾個」說明要哪一家的。填 0 表示沒有指定。清單的內容可能隨韌體改變，所以更新之後要重新查（<a href="identify.html#q-052">Q52</a>）。</p>
+<p>還有一個欄位 RAE 看起來也像選項，但它和「讀誰的資料」無關，決定的是讀完之後要不要清除事件，見 <a href="asynchronous-events.html#q-084">Q84</a>。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">填了 NSID，就會得到那個 namespace 的資料</th><td data-label="其實">要看 Scope。多數 Log 不接受指定 namespace</td></tr><tr><th scope="row" data-label="容易以為">LSI 就是 Log 的編號</th><td data-label="其實">LID 才是。LSI 是那種 Log 裡面的對象</td></tr><tr><th scope="row" data-label="容易以為">UUID Index 填的是 UUID</th><td data-label="其實">填的是它在清單裡的位置</td></tr><tr><th scope="row" data-label="容易以為">Log 描述 subsystem，所以每個 controller 讀到的都一樣</th><td data-label="其實">其中的個別欄位可能另外規定了範圍，要看欄位說明</td></tr></tbody></table></div></section>
+</article>
+<article class="qv-question" id="q-075" data-question="75" data-merged=""><h2><span class="qv-number">Q75</span>很大的 Log 怎麼分段讀？</h2>
+<section><h3>答案</h3><p class="qv-answer">每次指定「從哪裡開始」和「讀多長」，下一段從上一段的結尾接著讀，直到讀完整份。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/logs.html#figure-b204">Figure 204</a>（213 頁）</th><td data-label="看哪裡">NUMDL 欄位</td><td data-label="讀出什麼">要讀多長，超過結尾時會怎樣</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 206（214 頁）</th><td data-label="看哪裡">LPOL 欄位裡 OT 的兩種情況</td><td data-label="讀出什麼">起始位置怎麼算，不合法時的結果</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/logs.html#figure-b208">Figure 208</a>（215 頁）</th><td data-label="看哪裡">OT 位元</td><td data-label="讀出什麼">位置用 byte 算，還是用第幾筆算</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/identify.html#figure-b338">Figure 338</a>（355–356 頁）</th><td data-label="看哪裡">LPA 的 LPEDS 位元</td><td data-label="讀出什麼">支不支援指定起始位置</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>假設一份 Log 要分三次讀，理想的情況是各段剛好接上：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 230" role="img" aria-labelledby="q-075-d-f1-t"><title id="q-075-d-f1-t">上排是三段剛好接上。下排第二段開始得太晚，第一段和第二段之間漏了一塊，而三筆命令都會成功。</title><defs><marker id="q-075-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="q-075-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="q-075-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><text x="10" y="52" text-anchor="start" class="qv-text qv-strong"><tspan x="10" dy="0">正確</tspan></text><rect x="120" y="24" width="200" height="48" rx="4" class="qv-box qv-soft"/><text x="220" y="53" text-anchor="middle" class="qv-text"><tspan x="220" dy="0">第一段</tspan></text><rect x="320" y="24" width="200" height="48" rx="4" class="qv-box qv-soft"/><text x="420" y="53" text-anchor="middle" class="qv-text"><tspan x="420" dy="0">第二段</tspan></text><rect x="520" y="24" width="200" height="48" rx="4" class="qv-box qv-soft"/><text x="620" y="53" text-anchor="middle" class="qv-text"><tspan x="620" dy="0">第三段</tspan></text><text x="10" y="142" text-anchor="start" class="qv-text qv-strong"><tspan x="10" dy="0">有缺口</tspan></text><rect x="120" y="114" width="180" height="48" rx="4" class="qv-box qv-soft"/><text x="210" y="143" text-anchor="middle" class="qv-text"><tspan x="210" dy="0">第一段</tspan></text><rect x="300" y="114" width="40" height="48" rx="4" class="qv-box qv-accent"/><rect x="340" y="114" width="180" height="48" rx="4" class="qv-box qv-soft"/><text x="430" y="143" text-anchor="middle" class="qv-text"><tspan x="430" dy="0">第二段</tspan></text><rect x="520" y="114" width="200" height="48" rx="4" class="qv-box qv-soft"/><text x="620" y="143" text-anchor="middle" class="qv-text"><tspan x="620" dy="0">第三段</tspan></text><path d="M320 196 L320 168" class="qv-line qv-l-accent" marker-end="url(#q-075-d-f1-accent)"/><text x="320" y="216" text-anchor="middle" class="qv-text qv-accent"><tspan x="320" dy="0">這一塊沒有讀到，但三筆命令都會成功</tspan></text></svg></div><figcaption>示意圖。</figcaption></figure>
+<p>所以 Host 要自己記下每一段的起點和長度，最後檢查有沒有漏掉。</p>
+<p><strong>先知道全長</strong>：有些 Log 大小固定，有些會變。會變的通常把大小寫在開頭，例如遙測和 Persistent Event，所以先讀開頭，再算要分幾段。</p>
+<p><strong>位置有兩種算法</strong>，由 OT 位元選擇：</p>
+<div class="qr-table qv-table qv-rows" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col">OT</th><th scope="col">位置的單位</th><th scope="col">什麼時候可以用</th></tr></thead><tbody><tr><th scope="row" data-label="OT">0</th><td data-label="位置的單位">byte</td><td data-label="什麼時候可以用">controller 支援指定起始位置時，每種 Log 都可以</td></tr><tr><th scope="row" data-label="OT">1</th><td data-label="位置的單位">第幾筆資料</td><td data-label="什麼時候可以用">這種 Log 的 IOS 也要是 1</td></tr></tbody></table></div>
+<p>兩種單位不能混用，同一個數字代表的位置差很多。</p>
+<p><strong>起始位置超過 Log 的結尾</strong>，會得到 Invalid Field in Command。<strong>起點在範圍內，但長度超過結尾</strong>，命令會成功，後面多出來的部分沒有定義。</p>
+<p>個別的 Log 還可能有自己的限制，例如遙測的起點和長度都必須是固定區塊的整數倍。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">每一段都成功，整份就是完整的</th><td data-label="其實">缺口要自己檢查，內容中途改變則看 <a href="#q-077">Q77</a></td></tr><tr><th scope="row" data-label="容易以為">多讀一點沒關係，後面會補 0</th><td data-label="其實">一般來說內容沒有定義，只有某些 Log 規定補 0</td></tr><tr><th scope="row" data-label="容易以為">每個 controller 都能從中間開始讀</th><td data-label="其實">要先看 LPEDS 支不支援</td></tr><tr><th scope="row" data-label="容易以為">起始位置是 Host 記憶體的位址</th><td data-label="其實">是 Log 裡面的位置。資料要放到哪裡，由 Data Pointer 決定</td></tr></tbody></table></div></section>
+</article>
+<article class="qv-question" id="q-077" data-question="77" data-merged=""><h2><span class="qv-number">Q77</span>讀到一半，Log 的內容變了怎麼辦？</h2>
+<section><h3>答案</h3><p class="qv-answer">有些 Log 附了一個版本編號。讀之前記下來，讀完再看一次，兩次相同才表示內容是同一份；不同就要重讀。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/logs.html#figure-b223">Figure 223</a>（237 頁）</th><td data-label="看哪裡">TCDGN 和 TCDA</td><td data-label="讀出什麼">遙測資料換過沒有，有沒有新的還沒讀</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §8.1.30（734 頁）</th><td data-label="看哪裡">第 5 步的 a 到 d</td><td data-label="讀出什麼">讀取遙測資料的完整順序</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §5.2.13.1.14（245 頁）</th><td data-label="看哪裡">下半頁</td><td data-label="讀出什麼">Persistent Event 怎麼比對版本編號</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/logs.html#figure-b233">Figure 233</a>（247 頁）</th><td data-label="看哪裡">GNUM 欄位</td><td data-label="讀出什麼">版本編號什麼時候會增加</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/logs.html#figure-b232">Figure 232</a>（246 頁）</th><td data-label="看哪裡">ACT 欄位</td><td data-label="讀出什麼">怎麼建立和釋放讀取用的內容</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>做法和檢查借來的書有沒有換版一樣，開頭看一次，結尾再看一次：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 250" role="img" aria-labelledby="q-077-d-f1-t"><title id="q-077-d-f1-t">讀取步驟：先讀開頭，記下版本編號；分段讀完內容；再讀一次開頭。編號相同就可以使用，不同就重讀。</title><defs><marker id="q-077-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="q-077-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="q-077-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><rect x="10" y="30" width="170" height="64" rx="4" class="qv-box "/><text x="95" y="57" text-anchor="middle" class="qv-text"><tspan x="95" dy="0">讀開頭</tspan><tspan x="95" dy="20">記下版本編號</tspan></text><path d="M180 62 L206 62" class="qv-line qv-l-accent" marker-end="url(#q-077-d-f1-accent)"/><rect x="210" y="30" width="170" height="64" rx="4" class="qv-box "/><text x="295" y="57" text-anchor="middle" class="qv-text"><tspan x="295" dy="0">分段讀完</tspan><tspan x="295" dy="20">全部內容</tspan></text><path d="M380 62 L406 62" class="qv-line qv-l-accent" marker-end="url(#q-077-d-f1-accent)"/><rect x="410" y="30" width="170" height="64" rx="4" class="qv-box "/><text x="495" y="67" text-anchor="middle" class="qv-text"><tspan x="495" dy="0">再讀一次開頭</tspan></text><path d="M580 62 L606 62" class="qv-line qv-l-accent" marker-end="url(#q-077-d-f1-accent)"/><rect x="610" y="30" width="140" height="64" rx="4" class="qv-box qv-soft"/><text x="680" y="67" text-anchor="middle" class="qv-text"><tspan x="680" dy="0">編號相同？</tspan></text><path d="M710 94 L710 160" class="qv-line qv-l-accent" marker-end="url(#q-077-d-f1-accent)"/><text x="702" y="146" text-anchor="end" class="qv-text"><tspan x="702" dy="0">相同</tspan></text><rect x="560" y="164" width="190" height="50" rx="4" class="qv-box qv-accent"/><text x="655" y="194" text-anchor="middle" class="qv-text"><tspan x="655" dy="0">可以使用</tspan></text><path d="M640 94 L640 120" class="qv-line qv-l-muted"/><path d="M640 120 L95 120" class="qv-line qv-l-muted"/><path d="M95 120 L95 98" class="qv-line qv-l-muted" marker-end="url(#q-077-d-f1-muted)"/><text x="420" y="142" text-anchor="middle" class="qv-text qv-muted"><tspan x="420" dy="0">不同，重讀</tspan></text></svg></div><figcaption>依 Base 2.4 §8.1.30 和 §5.2.13.1.14 整理。</figcaption></figure>
+<p>兩份常用的 Log 都有版本編號，但保護的方式不同。</p>
+<p><strong>遙測</strong>（Telemetry）：controller 只有一組自己發起的資料。新的蓋掉舊的，編號就加 1。分段讀取時，Host 要用 RAE 保留事件，讀完、確認沒有換過之後，才告訴 controller「我讀完了」。</p>
+<p><strong>Persistent Event</strong> 多了一層做法。Host 先請 controller 建立一份讀取用的內容（reporting context），決定這次要報告哪些事件。建立之後新發生的事件還是會記錄下來，但不會出現在這一份裡。讀完再請 controller 釋放它。已經有一份的時候又要求建立，會得到 Command Sequence Error，但只讀開頭的那種方式不會。</p>
+<p>既然內容已經固定，為什麼還要看編號？因為這一份可能在中途消失，例如發生重設，或隔得太久，controller 已經釋放。編號不同，就表示讀到的內容可能無效。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">命令全部成功，內容就一定是同一份</th><td data-label="其實">更新內容不會讓命令失敗</td></tr><tr><th scope="row" data-label="容易以為">讀完只看一次版本編號就夠了</th><td data-label="其實">要有前後兩次才能比較</td></tr><tr><th scope="row" data-label="容易以為">編號差 1，只有最後一段需要重讀</th><td data-label="其實">不知道是哪一段變了，要整份重讀</td></tr><tr><th scope="row" data-label="容易以為">建立 reporting context 之後，新的事件會遺失</th><td data-label="其實">還是會記錄，下次建立時就看得到</td></tr></tbody></table></div></section>
+</article>
+<article class="qv-question" id="q-078" data-question="78" data-merged="210"><h2><span class="qv-number">Q78 · Q210</span>記錄滿了，舊的會不會不見？</h2>
+<section><h3>答案</h3><p class="qv-answer">會，但每種 Log 丟掉的方式不同。Error Information 建議丟掉最舊的一筆。Persistent Event 由廠商決定，重要的事件可能留下來，反而丟掉比較新的。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 §5.2.13.1.2（218 頁）</th><td data-label="看哪裡">Figure 212 前面的說明</td><td data-label="讀出什麼">滿了之後丟掉哪一筆，排列的順序</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/logs.html#figure-b212">Figure 212</a>（218 頁）</th><td data-label="看哪裡">ECNT 欄位</td><td data-label="讀出什麼">每筆錯誤的編號，不會因為記錄減少而倒退</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §5.2.13.1.14（244 頁）</th><td data-label="看哪裡">後半頁</td><td data-label="讀出什麼">Persistent Event 滿了怎麼處理，太頻繁的事件可以不記</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/identify.html#figure-b338">Figure 338</a>（356 頁）</th><td data-label="看哪裡">ELPE 欄位</td><td data-label="讀出什麼">最多保留幾筆錯誤</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/identify.html#figure-b338">Figure 338</a>（364 頁）</th><td data-label="看哪裡">PELS 欄位</td><td data-label="讀出什麼">Persistent Event 最大的容量</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>各種記錄滿了之後的做法：</p>
+<div class="qr-table qv-table qv-rows" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col">Log</th><th scope="col">能放多少</th><th scope="col">放不下時</th></tr></thead><tbody><tr><th scope="row" data-label="Log">Error Information</th><td data-label="能放多少">controller 在 Identify 裡說明</td><td data-label="放不下時">建議放入新的，丟掉最舊的</td></tr><tr><th scope="row" data-label="Log">Persistent Event</th><td data-label="能放多少">廠商決定</td><td data-label="放不下時">丟掉哪些由廠商決定</td></tr><tr><th scope="row" data-label="Log">Device Self-test</th><td data-label="能放多少">最近 20 次</td><td data-label="放不下時">只看得到最近 20 次的結果</td></tr><tr><th scope="row" data-label="Log">遙測（controller 發起）</th><td data-label="能放多少">一組</td><td data-label="放不下時">controller 決定要不要用新的取代</td></tr><tr><th scope="row" data-label="Log">Changed Attached Namespace List</th><td data-label="能放多少">1,024 個</td><td data-label="放不下時">放一個特殊值，表示列不完</td></tr></tbody></table></div>
+<p>Error Information 可以用編號檢查有沒有遺漏。假設上次讀到的最新編號是 50，這次的最舊編號是 58，就知道中間有 7 筆已經看不到了，可能被擠掉，也可能在重設時清空。</p>
+<p>Persistent Event 不能用同樣的方法推測。規格希望容量大到在裝置的壽命內都不會滿，但真的滿了，廠商可以選擇保留重要的事件。另外，同一種事件發生得太頻繁時，controller 也可以不再一筆一筆記。所以同一段時間裡，可能有的事件留著、有的不見了。</p>
+<p>寫報告時，最好分清楚三種說法：有記錄，所以確定發生過；沒有記錄，而且這段時間的記錄是完整的；沒有記錄，但可能已經被擠掉。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">沒有記錄，就是沒有發生</th><td data-label="其實">可能被擠掉、太頻繁所以沒記，或不支援這種事件</td></tr><tr><th scope="row" data-label="容易以為">錯誤記錄讀過就會刪除</th><td data-label="其實">不會。讀取清除的是事件通知</td></tr><tr><th scope="row" data-label="容易以為">滿了之後，讀取會失敗</th><td data-label="其實">照樣成功，只是看不到被擠掉的部分</td></tr><tr><th scope="row" data-label="容易以為">一定是最舊的先丟掉</th><td data-label="其實">Error Information 是建議這樣做，Persistent Event 由廠商決定</td></tr></tbody></table></div></section>
+</article>
+<article class="qv-question" id="q-079" data-question="79" data-merged=""><h2><span class="qv-number">Q79</span>重設或斷電之後，哪些 Log 還在？</h2>
+<section><h3>答案</h3><p class="qv-answer">壽命和歷史類的會保留：SMART 的累計值、Persistent Event。Error Information 的內容則建議在重設和斷電時清空，但錯誤的編號會接著往上加。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/logs.html#figure-b212">Figure 212</a>（218 頁）</th><td data-label="看哪裡">表格前的最後一句，和 ECNT 欄位</td><td data-label="讀出什麼">內容建議清空，編號會保留</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §5.2.13.1.3（220 頁）</th><td data-label="看哪裡">第一段</td><td data-label="讀出什麼">SMART 的資料跨越斷電</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §5.2.13.1.14（244–245 頁）</th><td data-label="看哪裡">第一段，和讀取用內容的保留條件</td><td data-label="讀出什麼">事件會保留，讀到一半的狀態不會</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/logs.html#figure-b223">Figure 223</a>（235–237 頁）</th><td data-label="看哪裡">第一段，和 TCDA、TCDGN</td><td data-label="讀出什麼">遙測資料哪些部分一定保留</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>把幾種 Log 放在一起比較：</p>
+<div class="qr-table qv-table qv-rows" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col">Log</th><th scope="col">重設後</th><th scope="col">斷電後</th></tr></thead><tbody><tr><th scope="row" data-label="Log">SMART 的累計值</th><td data-label="重設後">保留</td><td data-label="斷電後">保留</td></tr><tr><th scope="row" data-label="Log">SMART 的警告位元</th><td data-label="重設後">反映當時的狀態</td><td data-label="斷電後">反映當時的狀態</td></tr><tr><th scope="row" data-label="Log">Error Information 的內容</th><td data-label="重設後">建議清空</td><td data-label="斷電後">建議清空</td></tr><tr><th scope="row" data-label="Log">錯誤的編號 ECNT</th><td data-label="重設後">繼續往上加</td><td data-label="斷電後">繼續往上加</td></tr><tr><th scope="row" data-label="Log">Persistent Event 的事件</th><td data-label="重設後">保留</td><td data-label="斷電後">保留</td></tr><tr><th scope="row" data-label="Log">Persistent Event 讀到一半的內容</th><td data-label="重設後">消失，要重新建立</td><td data-label="斷電後">消失</td></tr><tr><th scope="row" data-label="Log">遙測（controller 發起）的前三區</th><td data-label="重設後">保留</td><td data-label="斷電後">保留</td></tr><tr><th scope="row" data-label="Log">遙測的第四區</th><td data-label="重設後">可能保留</td><td data-label="斷電後">可能保留</td></tr></tbody></table></div>
+<p>這張表有一個實際的影響：出問題時，<strong>先讀 Error Information，再重設</strong>。重設之後，錯誤的內容很可能就不見了。如果已經重設，還可以看 Persistent Event 和 SMART，它們雖然沒有每筆命令的細節，但會留下比較大的事件和累計的次數。</p>
+<p>SMART 的累計值有些例外，個別欄位可能另外規定更新或歸零的時機，所以要看欄位自己的說明。</p>
+<p>也要注意，重設會中止正在讀取的命令。那筆 Get Log Page 沒有完成，只表示這次沒有讀到，不表示 Log 的內容被清掉了。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">重設之後錯誤記錄是空的，表示沒有發生過錯誤</th><td data-label="其實">內容可能是重設時清掉的，要看編號有沒有往前跳</td></tr><tr><th scope="row" data-label="容易以為">Persistent Event 會保留，所以讀到一半可以接著讀</th><td data-label="其實">事件會保留，但讀取用的內容要重新建立</td></tr><tr><th scope="row" data-label="容易以為">SMART 的所有欄位都不會變</th><td data-label="其實">累計值保留，警告和溫度是當時的狀態</td></tr><tr><th scope="row" data-label="容易以為">Error Information 一定會清空</th><td data-label="其實">規格用的是「應該」，不是強制</td></tr></tbody></table></div></section>
+</article>
+<article class="qv-question" id="q-081" data-question="81" data-merged=""><h2><span class="qv-number">Q81</span>執行命令之前，怎麼知道它會影響什麼？</h2>
+<section><h3>答案</h3><p class="qv-answer">查 Commands Supported and Effects。每個 Opcode 有一筆，說明支不支援、會不會改變資料、會不會改變 namespace 或 controller 的能力，以及影響的範圍。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 216（227 頁）</th><td data-label="看哪裡">Admin 和 I/O 兩個區域</td><td data-label="讀出什麼">依 Opcode 找到自己的那一筆</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/logs.html#figure-b217">Figure 217</a>（228–229 頁）</th><td data-label="看哪裡">CSP、CSE、CSER</td><td data-label="讀出什麼">影響的範圍，能不能和別的命令同時進行</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/logs.html#figure-b217">Figure 217</a>（229 頁）</th><td data-label="看哪裡">CCC、NIC、NCC、LBCC、CSUPP</td><td data-label="讀出什麼">支不支援，可能改變什麼</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §5.2.13.1.6（227 頁）</th><td data-label="看哪裡">Figure 216 後面的說明文字</td><td data-label="讀出什麼">建議的四個步驟</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>每一筆資料回答三個問題。</p>
+<p><strong>會改變什麼？</strong> 四個位元各管一種改變，也告訴 Host 做完之後要重查哪裡：</p>
+<div class="qr-table qv-table qv-rows" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col">位元</th><th scope="col">可能改變</th><th scope="col">例子</th><th scope="col">之後要重查</th></tr></thead><tbody><tr><th scope="row" data-label="位元">LBCC</th><td data-label="可能改變">使用者的資料</td><td data-label="例子">寫入、格式化</td><td data-label="之後要重查">快取在 Host 的資料</td></tr><tr><th scope="row" data-label="位元">NCC</th><td data-label="可能改變">單一 namespace 的能力</td><td data-label="例子">換一種格式</td><td data-label="之後要重查">那個 namespace 的 Identify</td></tr><tr><th scope="row" data-label="位元">NIC</th><td data-label="可能改變">namespace 的數量，或好幾個 namespace</td><td data-label="例子">建立、刪除</td><td data-label="之後要重查">namespace 的清單</td></tr><tr><th scope="row" data-label="位元">CCC</th><td data-label="可能改變">controller 的能力</td><td data-label="例子">更新韌體</td><td data-label="之後要重查">CAP 和 Identify Controller</td></tr></tbody></table></div>
+<p><strong>影響到哪裡？</strong> CSP 說明範圍，例如單一 namespace、某個 Endurance Group，或整個 subsystem。一個命令可以同時標示好幾種，因為參數不同，影響的對象也不同。CSP 是 0 表示沒有說明，不是沒有影響。</p>
+<p><strong>能不能和別的命令一起跑？</strong> CSE 給出建議，例如「同一個 namespace 沒有其他命令時才送」。CSER 是比較寬鬆的版本，Host 看得懂就用它，看不懂就照 CSE。</p>
+<p>規格建議的做法是：</p>
+<ol><li>先暫停使用會受影響的 namespace。</li><li>送出命令。</li><li>等命令完成。</li><li>重新 Identify，看看改變了什麼，再繼續使用。</li></ol>
+<p>如果 namespace 同時接在好幾個 controller 上，其他 Host 也要一起配合。怎麼協調，規格沒有規定。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">標示會改變資料，執行後資料就一定變了</th><td data-label="其實">只是可能，要看這次用了什麼選項</td></tr><tr><th scope="row" data-label="容易以為">CSE 的建議沒有遵守，命令會失敗</th><td data-label="其實">它是建議，controller 不一定會擋</td></tr><tr><th scope="row" data-label="容易以為">標示為不支援時，其他位元還可以參考</th><td data-label="其實">不支援時，其他欄位都必須是 0</td></tr><tr><th scope="row" data-label="容易以為">查到支援，這次就會成功</th><td data-label="其實">還要看欄位和當時的狀態，見 <a href="identify.html#q-050">Q50</a></td></tr></tbody></table></div></section>
+</article>
+</main></div>
 <script>
 (function(){
- const root=document.querySelector('.nvme-qa'); if(!root)return;
- root.querySelectorAll('.qa-controls').forEach(x=>x.hidden=false);
- root.querySelectorAll('[data-expand]').forEach(b=>b.addEventListener('click',()=>root.querySelectorAll('.qa-answer').forEach(d=>d.open=b.dataset.expand==='true')));
- const input=root.querySelector('#qa-search'),items=[...root.querySelectorAll('.qa-question,.qa-search-item')],output=root.querySelector('#qa-count');
- if(input)input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();let n=0;items.forEach(el=>{el.hidden=!el.textContent.toLowerCase().includes(q);if(!el.hidden)n++;});output.textContent=n+' / '+items.length;});
- function reveal(){let el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el){for(let p=el;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}el.hidden=false;}}
- addEventListener('hashchange',reveal);reveal();
- let printState=[];addEventListener('beforeprint',()=>{printState=[...root.querySelectorAll('details')].map(d=>[d,d.open]);printState.forEach(([d])=>d.open=true);});addEventListener('afterprint',()=>printState.forEach(([d,open])=>d.open=open));
- const toggle=root.querySelector('[data-theme-toggle]');if(toggle)toggle.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=dark?'light':'dark';});
+ const id=location.hash.slice(1),old=/^(q-\d{3})-a-\d{2}$/.exec(id);
+ if(old&&!document.getElementById(id))location.replace('#'+old[1]);
+ const toggle=document.querySelector('[data-theme-toggle]'),root=document.documentElement;
+ if(toggle)toggle.addEventListener('click',()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';});
 })();
 </script>
 </body></html>

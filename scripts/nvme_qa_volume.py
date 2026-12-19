@@ -211,10 +211,13 @@ class Writer:
                 if any(len(row) != len(head) for row in rows):
                     raise ValueError(f'{self.key}: uneven table near {head}')
                 label = '可橫向捲動的表格' if self.lang == 'zh' else 'Scrollable table'
-                out.append(f'<div class="qr-table qv-table" tabindex="0" role="region" aria-label="{label}"><table><thead><tr>'
+                # Each cell names its column, so a phone can show a row as lines of "column: content".
+                names = [E(space(cell), quote=True) for cell in head]
+                out.append(f'<div class="qr-table qv-table qv-rows" tabindex="0" role="region" aria-label="{label}"><table><thead><tr>'
                            + ''.join(f'<th scope="col">{self.inline(cell)}</th>' for cell in head) + '</tr></thead><tbody>'
-                           + ''.join('<tr>' + ''.join((f'<th scope="row">{self.inline(cell)}</th>' if not i else f'<td>{self.inline(cell)}</td>')
-                                                      for i, cell in enumerate(row)) + '</tr>' for row in body) + '</tbody></table></div>')
+                           + ''.join('<tr>' + ''.join((f'<th scope="row" data-label="{name}">{self.inline(cell)}</th>' if not i else
+                                                       f'<td data-label="{name}">{self.inline(cell)}</td>')
+                                                      for i, (name, cell) in enumerate(zip(names, row))) + '</tr>' for row in body) + '</tbody></table></div>')
             elif re.match(r'(?:- |\d+\. )', line):
                 tag, items = ('ul', []) if line.startswith('- ') else ('ol', [])
                 while n < len(lines) and re.match(r'- ' if tag == 'ul' else r'\d+\. ', lines[n]):

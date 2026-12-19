@@ -253,7 +253,8 @@ class QuestionBankTests(unittest.TestCase):
                 self.assertEqual(len(value),2);self.assertTrue(all(value))
                 self.assertNotRegex(value[1],r'[\u4e00-\u9fff]')
             for path,content in self.outputs.items():
-                if f'data-question="{n}"' in content:
+                # Rewritten volumes explain the query order in words: concepts only, no raw values (2026-12-19).
+                if f'data-question="{n}"' in content and 'class="qv-question"' not in content:
                     self.assertEqual(content.count(f'id="q-{n:03d}-lookup"'),1)
         self.assertNotIn('LPA.CELP',' '.join(self.outputs.values()))
         self.assertNotIn('LPA.SPEDS',' '.join(self.outputs.values()))
