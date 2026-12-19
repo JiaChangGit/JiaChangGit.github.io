@@ -52,20 +52,15 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-004">Q4 · Q177 · After clearing CC.EN, when may the host enable the controller again?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-005">Q5 · May the host send commands or write doorbells while RDY=0?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-006">Q6 · Q105 · Q181 · Q311 · What does CSTS.CFS=1 mean, and how does the host recover?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-008">Q8 · Q174 · How do disable, the resets and shutdown differ?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-009">Q9 · Q21 · Q178 · What survives a Controller Reset, and what is gone?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/queues/en/#q-010">Q10 · How are the Admin Submission and Completion Queues established through AQA, ASQ and ACQ?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/queues/en/#q-011">Q11 · What are the size, base-address and page-alignment requirements for Admin and I/O queues?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/queues/en/#q-012">Q12 · How are I/O CQs and SQs created, and why must the CQ be created first?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/queues/en/#q-013">Q13 · How does sharing a CQ differ from giving every SQ its own CQ?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/queues/en/#q-014">Q14 · How does the host determine supported queue memory layouts?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/queues/en/#q-015">Q15 · Which statuses apply to duplicate/zero QIDs, missing CQIDs, oversized queues and invalid vectors?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/queues/en/#q-016">Q16 · How do Number of Queues results relate to queues that can actually be created?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/queues/en/#q-017">Q17 · Why must associated SQs be deleted before their CQ?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/queues/en/#q-018">Q18 · What happens when deleting a missing queue, a referenced CQ or an SQ with outstanding commands?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/queues/en/#q-019">Q19 · May the controller access deleted queue memory or post completions for its old commands?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/queues/en/#q-020">Q20 · What is the scope of Queue Level Reset, and how is outstanding work handled?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/queues/en/#q-021">Q21 · Are old I/O queues valid after Controller Reset, and what must the host do again?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-008">Q8 · Q174 · Q318 · How do disable, the resets and shutdown differ?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-009">Q9 · Q21 · Q178 · Q314 · What survives a Controller Reset, and what is gone?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/queues/en/#q-011">Q11 · Q14 · What limits apply to a queue&#x27;s length and memory?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/queues/en/#q-012">Q12 · How are I/O queues created, and why does the CQ come before the SQ?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/queues/en/#q-013">Q13 · Q30 · Can several SQs share a CQ, and how is each result matched to its command?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/queues/en/#q-015">Q15 · What does the status say when creating a queue fails?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/queues/en/#q-016">Q16 · What does Number of Queues report?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/queues/en/#q-017">Q17 · Q18 · Why must SQs be deleted before their CQ?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/queues/en/#q-019">Q19 · Q20 · Q313 · What happens to unfinished commands when an SQ is deleted?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/doorbells/en/#q-022">Q22 · When should the host update SQ Tail and CQ Head doorbells?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/doorbells/en/#q-023">Q23 · What happens with repeated, apparently backward, out-of-range or wrong-QID doorbells?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/doorbells/en/#q-024">Q24 · How are SQ/CQ doorbell addresses calculated from CAP.DSTRD?</a></li>

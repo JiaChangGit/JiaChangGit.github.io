@@ -68,14 +68,14 @@ last_modified_at: 2026-12-19
 <p class="qv-source">Read from: Base 2.4 §9.5 (p. 825–826), <a href="/nvme/figure-reference/init/en/#figure-b42">Figure 42</a> (p. 65), §3.9.5 (p. 134), Figure 153 (p. 185), §8.2.7 (p. 757), Figure 243 (p. 255–256)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/initialization.html#q-006">Detailed explanation with figures (Chinese)</a></p>
 </article>
-<article class="qv-question" id="q-008" data-question="8" data-merged="174"><h2><span class="qv-number">Q8 · Q174</span>How do disable, the resets and shutdown differ?</h2>
+<article class="qv-question" id="q-008" data-question="8" data-merged="174 318"><h2><span class="qv-number">Q8 · Q174 · Q318</span>How do disable, the resets and shutdown differ?</h2>
 <h3>Answer</h3><p>Disabling is a Controller Reset and affects one controller. An NVM Subsystem Reset affects the whole subsystem or a domain, and a Queue Level Reset affects a single queue. Shutdown is not a reset; it prepares for power removal.</p>
 <h3>Why</h3><p>A reset clears the current state to start again, while a shutdown brings data safely to rest. The purposes differ, so one cannot replace the other.</p>
 <h3>Easily confused</h3><p>After a shutdown the controller does not become usable by itself. It takes a reset and a new enable.</p>
 <p class="qv-source">Read from: Base 2.4 §3.7.3 (p. 124), §3.7.2 (p. 122–123), §3.7.1 (p. 120–122), §3.6.1 (p. 114–115), <a href="/nvme/figure-reference/init/en/#figure-b42">Figure 42</a> (p. 64–65); PCIe Transport 1.4 §3.3 (p. 11)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/initialization.html#q-008">Detailed explanation with figures (Chinese)</a></p>
 </article>
-<article class="qv-question" id="q-009" data-question="9" data-merged="21 178"><h2><span class="qv-number">Q9 · Q21 · Q178</span>What survives a Controller Reset, and what is gone?</h2>
+<article class="qv-question" id="q-009" data-question="9" data-merged="21 178 314"><h2><span class="qv-number">Q9 · Q21 · Q178 · Q314</span>What survives a Controller Reset, and what is gone?</h2>
 <h3>Answer</h3><p>The place and size of the Admin Queue survive, but its contents are void. All I/O queues are deleted and the settings in CC are reset, so they have to be set up again.</p>
 <h3>Why</h3><p>A Controller Reset returns the controller to a clean state while keeping the little that lets the host reach it, so only a few registers and the PCIe configuration survive.</p>
 <h3>Easily confused</h3><p>A surviving address does not make old completions valid. The host clears the Admin CQ first so that it does not take an old result for a new one.</p>

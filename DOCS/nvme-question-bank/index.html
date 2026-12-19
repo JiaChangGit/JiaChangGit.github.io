@@ -290,20 +290,15 @@ html[data-theme="dark"] .spec-teaching[data-spec-series="nvme"] { --st-accent:#7
 <li class="qa-search-item"><a href="initialization.html#q-004">Q4 · Q177 · 清除 CC.EN 之後，什麼時候才能重新啟用？</a></li>
 <li class="qa-search-item"><a href="initialization.html#q-005">Q5 · RDY=0 時，可以送命令或寫 Doorbell 嗎？</a></li>
 <li class="qa-search-item"><a href="initialization.html#q-006">Q6 · Q105 · Q181 · Q311 · CSTS.CFS=1 表示什麼？Host 要怎麼恢復？</a></li>
-<li class="qa-search-item"><a href="initialization.html#q-008">Q8 · Q174 · 停用、各種重設和關機，差在哪裡？</a></li>
-<li class="qa-search-item"><a href="initialization.html#q-009">Q9 · Q21 · Q178 · Controller Reset 之後，什麼還在、什麼不見了？</a></li>
-<li class="qa-search-item"><a href="queues.html#q-010">Q10 · Admin Submission Queue 與 Admin Completion Queue 如何透過 AQA、ASQ 及 ACQ 建立？</a></li>
-<li class="qa-search-item"><a href="queues.html#q-011">Q11 · Admin Queue 與 I/O Queue 的 Size、Base Address 及 Memory Page 對齊有哪些要求？</a></li>
-<li class="qa-search-item"><a href="queues.html#q-012">Q12 · Host 如何建立 I/O Completion Queue 與 I/O Submission Queue？兩者必須遵守什麼建立順序？</a></li>
-<li class="qa-search-item"><a href="queues.html#q-013">Q13 · 多個 SQ 共用一個 CQ 與每個 SQ 使用獨立 CQ 有什麼差異？</a></li>
-<li class="qa-search-item"><a href="queues.html#q-014">Q14 · Host 如何確認 Controller 支援 Physically Contiguous 或其他 Queue 形式？</a></li>
-<li class="qa-search-item"><a href="queues.html#q-015">Q15 · QID 重複、QID 為 0、CQID 不存在、Queue Size 超過 CAP.MQES 或 Interrupt Vector 非法時，Controller 應如何回應？</a></li>
-<li class="qa-search-item"><a href="queues.html#q-016">Q16 · Number of Queues Feature 回傳的數值與實際可建立的 Queue 數量有什麼關係？</a></li>
-<li class="qa-search-item"><a href="queues.html#q-017">Q17 · Host 刪除 I/O Queue 時，SQ 與 CQ 的相依關係如何限制刪除順序？</a></li>
-<li class="qa-search-item"><a href="queues.html#q-018">Q18 · 刪除不存在的 Queue、仍被 SQ 使用的 CQ 或仍有 Outstanding Command 的 SQ 時，應如何處理？</a></li>
-<li class="qa-search-item"><a href="queues.html#q-019">Q19 · Queue 刪除後，Controller 是否還能存取原 Queue Memory 或回報原 Queue 的 Completion？</a></li>
-<li class="qa-search-item"><a href="queues.html#q-020">Q20 · Queue Level Reset 的影響範圍是什麼？Outstanding Command 應如何處理？</a></li>
-<li class="qa-search-item"><a href="queues.html#q-021">Q21 · Controller Reset 後，原有 I/O Queue 是否有效？Host 需要重新執行哪些操作？</a></li>
+<li class="qa-search-item"><a href="initialization.html#q-008">Q8 · Q174 · Q318 · 停用、各種重設和關機，差在哪裡？</a></li>
+<li class="qa-search-item"><a href="initialization.html#q-009">Q9 · Q21 · Q178 · Q314 · Controller Reset 之後，什麼還在、什麼不見了？</a></li>
+<li class="qa-search-item"><a href="queues.html#q-011">Q11 · Q14 · queue 的長度和記憶體有什麼限制？</a></li>
+<li class="qa-search-item"><a href="queues.html#q-012">Q12 · I/O queue 怎麼建立？為什麼 CQ 要比 SQ 先建？</a></li>
+<li class="qa-search-item"><a href="queues.html#q-013">Q13 · Q30 · 幾個 SQ 可以共用一個 CQ 嗎？怎麼知道結果是誰的？</a></li>
+<li class="qa-search-item"><a href="queues.html#q-015">Q15 · 建立 queue 失敗時，Status 說明了什麼？</a></li>
+<li class="qa-search-item"><a href="queues.html#q-016">Q16 · Number of Queues 回報的數量代表什麼？</a></li>
+<li class="qa-search-item"><a href="queues.html#q-017">Q17 · Q18 · 為什麼要先刪 SQ，才能刪 CQ？</a></li>
+<li class="qa-search-item"><a href="queues.html#q-019">Q19 · Q20 · Q313 · 刪除 SQ 時，還沒完成的命令會怎樣？</a></li>
 <li class="qa-search-item"><a href="doorbells.html#q-022">Q22 · Host 應在什麼時候更新 SQ Tail Doorbell 與 CQ Head Doorbell？</a></li>
 <li class="qa-search-item"><a href="doorbells.html#q-023">Q23 · Doorbell 值重複、倒退、超過 Queue 範圍或寫到錯誤 QID 時，可能造成什麼問題？</a></li>
 <li class="qa-search-item"><a href="doorbells.html#q-024">Q24 · Host 如何根據 CAP.DSTRD 計算每個 SQ 與 CQ Doorbell 的位置？</a></li>

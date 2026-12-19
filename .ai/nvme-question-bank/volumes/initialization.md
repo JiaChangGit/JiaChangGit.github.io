@@ -306,7 +306,7 @@ CFS=1 一定是硬體壞了 | Offline 的 secondary controller 依規定也會�
 發生嚴重錯誤時會有中斷通知 | CFS 沒有對應的中斷，Host 要主動讀 CSTS
 CFS 變回 0 就全部恢復了 | 那只表示嚴重狀態解除。queue 要重新建立，之前沒收到結果的命令也還不確定
 
-=== 8 174
+=== 8 174 318
 zh: 停用、各種重設和關機，差在哪裡？
 en: How do disable, the resets and shutdown differ?
 --- zh
@@ -360,7 +360,7 @@ Controller Reset 和 Controller Level Reset 是同一件事 | 前者是 Host 清
 關機完成後可以直接再送命令 | 要先重設並重新啟用。直接送命令的行為是 undefined
 NVM Subsystem Reset 一定影響整個 subsystem | 有多個 domain 時，可能只影響其中一個 domain
 
-=== 9 21 178
+=== 9 21 178 314
 zh: Controller Reset 之後，什麼還在、什麼不見了？
 en: What survives a Controller Reset, and what is gone?
 --- zh
