@@ -47,13 +47,13 @@ last_modified_at: 2026-10-23
 <div class="qa-controls" hidden><label>Search this page <input type="search" id="qa-search" placeholder="Question number, field or keyword"></label><output id="qa-count" aria-live="polite"></output></div>
 <section id="question-index"><h2>All questions</h2><ol class="qa-index">
 <li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-001">Q1 · What do CAP and VS tell the host about a controller?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-002">Q2 · Q10 · How are the Admin Queue and CC programmed, and in what order?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-003">Q3 · Q7 · How long does the host wait after setting EN, and how do the two ready modes differ?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-002">Q2 · Q10 · Why is the Admin Queue set up through registers, and why does the order matter?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-003">Q3 · Q7 · How long after setting EN is the controller ready, and how do the two ready modes differ?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-004">Q4 · Q177 · After clearing CC.EN, when may the host enable the controller again?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-005">Q5 · May the host send commands or write doorbells while RDY=0?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-006">Q6 · Q105 · Q181 · Q311 · What does CSTS.CFS=1 mean, and how does the host recover?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-008">Q8 · Q174 · How do disable, the resets and shutdown differ?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-009">Q9 · Q21 · Q178 · What survives a Controller Reset, and what must be rebuilt?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/initialization/en/#q-009">Q9 · Q21 · Q178 · What survives a Controller Reset, and what is gone?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/queues/en/#q-010">Q10 · How are the Admin Submission and Completion Queues established through AQA, ASQ and ACQ?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/queues/en/#q-011">Q11 · What are the size, base-address and page-alignment requirements for Admin and I/O queues?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/queues/en/#q-012">Q12 · How are I/O CQs and SQs created, and why must the CQ be created first?</a></li>

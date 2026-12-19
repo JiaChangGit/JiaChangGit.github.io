@@ -171,9 +171,24 @@ html .qv .qv-table tbody tr:last-child :is(th,td) {border-bottom:0;}
 .qv marker .qv-ink {fill:var(--st-ink);} .qv marker .qv-accent {fill:var(--st-accent);} .qv marker .qv-muted {fill:var(--st-muted);}
 .qv .qv-source {font-size:.85em;line-height:1.75;color:var(--st-muted);margin-top:1.4rem;}
 .qv .qv-source a {display:inline;min-height:0;color:inherit;}
-.qv .qv-question p a,.qv .qv-question :is(li,td) a {display:inline;min-height:0;}
+.qv .qv-question p a,.qv .qv-question :is(li,td,th) a {display:inline;min-height:0;}
 .qv .qv-more {margin:.4rem 0 0;}
 @media print {.qv .qv-top{display:none}.qv .qv-figure{break-inside:avoid}.qv .qv-figure svg{min-width:0}}
+.qv .qv-question h3 {margin:1.6em 0 .4em;color:var(--st-accent);font-size:1em;font-weight:700;}
+.qv .qv-answer {font-size:1.08em;font-weight:600;}
+/* The abbreviation boxes of the older volumes: keep a term on the same line as its definition. */
+.nvme-qa .st-terms dt {margin:0;}
+.nvme-qa .st-terms > div {align-items:baseline;}
+/* On a phone the fixed tables become labelled lists, so no column is cut off. */
+@media (max-width:640px) {
+  .qv .qv-stack table {min-width:0;}
+  .qv .qv-stack thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  .qv .qv-stack :is(table,tbody,tr) {display:block;}
+  .qv .qv-stack tbody tr {padding:.7em 0;border-bottom:1px solid var(--st-line);}
+  .qv .qv-stack tbody tr:last-child {border-bottom:0;}
+  html .qv .qv-stack tbody :is(th,td) {display:block;position:relative;padding:.15em 0 .15em 5.4em;border:0;}
+  .qv .qv-stack tbody :is(th,td)::before {content:attr(data-label);position:absolute;left:0;color:var(--st-muted);font-size:.88em;font-weight:400;}
+}
 
 /* Applied only to explicitly authorized teaching roots. */
 html .spec-teaching[data-spec-series] .st-terms { margin:.35rem 0 1rem; padding:.5rem .8rem; border-inline-start:3px solid var(--st-accent); background:var(--st-soft); font-size:.88em; color:var(--st-muted); }

@@ -47,13 +47,13 @@ last_modified_at: 2026-10-23
 <div class="qa-controls" hidden><label>搜尋本頁 <input type="search" id="qa-search" placeholder="題號、欄位或關鍵字"></label><output id="qa-count" aria-live="polite"></output></div>
 <section id="question-index"><h2>全部題目</h2><ol class="qa-index">
 <li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-001">Q1 · 從 CAP 和 VS 可以知道 controller 的哪些能力？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-002">Q2 · Q10 · Admin Queue 和 CC 要怎麼設定？順序有什麼要求？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-003">Q3 · Q7 · EN 設為 1 之後要等多久，才算就緒？兩種 ready mode 差在哪？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-002">Q2 · Q10 · Admin Queue 為什麼用暫存器設定？設定順序有什麼道理？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-003">Q3 · Q7 · EN 設為 1 之後要等多久才算就緒？兩種 ready mode 差在哪？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-004">Q4 · Q177 · 清除 CC.EN 之後，什麼時候才能重新啟用？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-005">Q5 · RDY=0 時，可以送命令或寫 Doorbell 嗎？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-006">Q6 · Q105 · Q181 · Q311 · CSTS.CFS=1 表示什麼？Host 要怎麼恢復？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-008">Q8 · Q174 · 停用、各種重設和關機，差在哪裡？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-009">Q9 · Q21 · Q178 · Controller Reset 之後，什麼還在、什麼要重做？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-009">Q9 · Q21 · Q178 · Controller Reset 之後，什麼還在、什麼不見了？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/queues/zh-tw/#q-010">Q10 · Admin Submission Queue 與 Admin Completion Queue 如何透過 AQA、ASQ 及 ACQ 建立？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/queues/zh-tw/#q-011">Q11 · Admin Queue 與 I/O Queue 的 Size、Base Address 及 Memory Page 對齊有哪些要求？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/queues/zh-tw/#q-012">Q12 · Host 如何建立 I/O Completion Queue 與 I/O Submission Queue？兩者必須遵守什麼建立順序？</a></li>

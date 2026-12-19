@@ -1,287 +1,189 @@
 slug: initialization
 zh: Controller 初始化與停用
 en: Controller initialization and disable
-intro-zh: Host 要先把 controller 從停用帶到就緒，才能送命令；出錯或要重來時，再把它停用、重設。這一冊照這個順序走：讀能力、設定 Admin Queue、啟用並等就緒、停用、處理嚴重錯誤，最後比較各種重設，整理重設後要重建什麼。
-intro-en: A host brings a controller from disabled to ready before sending commands, and disables or resets it when something goes wrong. This volume follows that order: read the capabilities, set up the Admin Queue, enable and wait for ready, disable, handle fatal errors, then compare the resets and list what to rebuild.
+intro-zh: controller 剛上電時還不能處理命令。Host 要先了解它的能力、告訴它管理用的 queue 放在哪裡，再請它啟用，等它回報就緒。這一冊從這裡講起，接著說明怎麼停用、出了嚴重錯誤怎麼辦，最後比較幾種重設。
+intro-en: A controller cannot process commands right after power-on. The host first learns what it can do, tells it where the management queue is, asks it to start, and waits until it reports ready. This volume begins there, then covers disabling, serious errors, and how the resets differ.
 
 === 1
 zh: 從 CAP 和 VS 可以知道 controller 的哪些能力？
 en: What do CAP and VS tell the host about a controller?
-src: B §3.1.4 F36 55-58; B §3.1.4 F37-38 58-59; B §3.5.1 105-106
 --- zh
-**VS 說明照哪一版規格做，CAP 說明介面做得到什麼**；CC 才是 Host 選定的設定，不能把 CAP 的位元直接抄過去。
+VS 說明 controller 照哪一版規格做，CAP 說明它的介面支援什麼，例如 queue 最長多長、可以用哪些 page size、有哪些命令集。
 
-常用換算：單一 I/O queue 最多 MQES+1 個 entry；TO 的單位是 500 ms；Doorbell 間距是 2^(2+DSTRD) bytes；page size 可選 2^(12+MPSMIN) 到 2^(12+MPSMAX) bytes。例如 MQES=03FFh 是 1024 個 entry。
+Host 必須先知道對方做得到什麼，才能在 CC 裡選出合法的設定，所以這兩個暫存器要最先讀。
 
-版本相同，選配功能仍可能不同，要逐項查。
+CAP 是 controller 的能力，CC 是 Host 的選擇。兩邊即使有同名的欄位，編碼方式也不一定相同。
 --- en
-**VS gives the specification version; CAP gives what the interface can do.** CC holds the host's choices, so CAP bits are never copied into it.
+VS says which version of the specification the controller follows. CAP says what its interface supports, such as the longest queue, the page sizes and the command sets.
 
-Common conversions: an I/O queue holds at most MQES+1 entries; TO counts 500 ms units; doorbells are 2^(2+DSTRD) bytes apart; page sizes run from 2^(12+MPSMIN) to 2^(12+MPSMAX) bytes. MQES=03FFh means 1024 entries.
+The host has to know what is possible before it can choose legal settings in CC, so these two registers are read first.
 
-Two controllers with the same version can still differ in optional features, so check each one.
---- detail
-VS（Version，版本）回答「照哪一版規格做的」，CAP（Controller Capabilities，控制器能力）回答「介面做得到什麼」。Host 讀完這兩個唯讀暫存器，才知道 CC（Controller Configuration，控制器設定）可以填哪些值。
+CAP is what the controller can do; CC is what the host picks. Fields with the same name in both may still be encoded differently.
+--- figures
+B §3.1.4 F36 55-58 | CAP 的各個欄位 | controller 支援什麼、上限在哪裡
+B §3.1.4 F37-38 58-59 | VS 的主版本、次版本和第三碼 | 它照哪一版規格做
+B §3.1.4 F41 60-63 | CC 裡對應的欄位 | Host 能選哪些值，要受 CAP 限制
+B §3.5.1 105-106 | 初始化步驟中的第 3 步 | CAP.CSS 和 CC.CSS 怎麼對應
+--- explain
+Host 和 controller 第一次見面時，彼此都不了解對方。NVMe 的做法是讓 controller 先自我介紹，再由 Host 決定怎麼合作。四個暫存器剛好分擔這件事：
 
-### 拆一個 CAP 來看
-
-假設讀到 `CAP = 18400030_1E0303FFh`。CAP 有 64 位元，底線只是方便閱讀。先看低 32 位元：
-
-```bits CAP 的低 32 位元，讀值 1E0303FFh
-31:24 TO 1Eh
-23:19 保留 0
-18:17 AMS 01b
-16 CQR 1
-15:0 MQES 03FFh
+```draw 760 250 | controller 用 VS 和 CAP 說明自己，Host 看過之後把選擇寫進 CC，controller 再用 CSTS 回報目前的狀態。
+box h 10 20 170 210 "" soft
+text 95 130 "Host" middle strong
+box c 580 20 170 210 "" soft
+text 665 130 "controller" middle strong
+line 576 60 184 60 arrow accent
+text 380 50 "VS、CAP：我照哪一版做、支援什麼" middle
+line 184 130 576 130 arrow accent
+text 380 120 "CC：我選這些設定，請啟用" middle
+line 576 200 184 200 arrow accent
+text 380 190 "CSTS：我現在的狀態" middle
+caption 依 Base 2.4 §3.1.4 整理。VS、CAP、CSTS 由 controller 提供，CC 由 Host 寫入。
 ```
 
-再看高 32 位元：
+CAP 的欄位很多，可以先分成三類來記：
 
-```bits CAP 的高 32 位元，讀值 18400030h；沒有用到的功能位元合併成「其他」
-63:61 其他 0
-60:59 CRMS 11b
-58:56 其他 0
-55:52 MPSMAX 4h
-51:48 MPSMIN 0h
-47:45 其他 0
-44:37 CSS 01h
-36 NSSRS 1
-35:32 DSTRD 0h
-```
+- **大小和範圍**：I/O queue 最長多長（MQES）、page size 的上下限（MPSMIN、MPSMAX）、相鄰 Doorbell 隔多遠（DSTRD）。
+- **支援哪些選項**：命令集（CSS）、仲裁方式（AMS）、就緒模式（CRMS）、能不能做 NVM Subsystem Reset（NSSRS）。
+- **時間**：狀態切換最久要等多久（TO）。
 
-| 欄位 | 怎麼換算 | Host 拿來做什麼 |
-|---|---|---|
-| MQES=03FFh | 0's based，1023+1=1024 個 entry | 建立 I/O queue 時，長度不能超過這個值。Admin Queue 另外受 AQA 限制，最多 4096 個 |
-| CQR=1 | I/O queue 必須放在實體連續的記憶體 | Create I/O CQ／SQ 命令的 PC 位元必須設為 1 |
-| AMS=01b | 除了一定要支援的 Round Robin，還支援 Weighted Round Robin with Urgent | CC.AMS 可以填 000b 或 001b |
-| TO=1Eh | 30×500 ms=15 s | 停用時的等待上限。啟用時要改看 CRTO，見 [[Q3]] |
-| DSTRD=0h | 2^(2+0)=4 bytes | 相鄰 Doorbell 的間距，位址算法見 [[Q24]] |
-| NSSRS=1 | 支援 NVM Subsystem Reset | 決定能不能用 NSSR 觸發，見 [[Q8]] |
-| CSS=01h | 只有 NCSS=1，也就是支援 NVM Command Set | CC.CSS 填 000b |
-| MPSMIN=0h、MPSMAX=4h | 2^12 到 2^16 bytes，也就是 4 KiB 到 64 KiB | CC.MPS 只能填 0 到 4 |
-| CRMS=11b | 兩種 ready mode 都支援 | Host 可以用 CC.CRIME 選，見 [[Q3]] |
+讀到這些值之後，Host 才去填 CC。例如 page size 要落在 MPSMIN 和 MPSMAX 之間；仲裁方式只能選 CAP.AMS 宣告過的，或每個 controller 都支援的 Round Robin。
 
-「0's based」表示欄位填的是「數量減 1」。讀到 MQES=1023 卻只當成 1023 個 entry，就少算了一個。
-
-### CAP.CSS 和 CC.CSS 的編碼不一樣
-
-上面的 CAP.CSS 讀到 01h，CC.CSS 卻要填 000b。前者每個位元代表一種支援能力，後者是一個選項代碼，§3.5.1 建議這樣對應：
-
-| CAP.CSS 的內容 | CC.CSS 填入 | 意思 |
-|---|---|---|
-| NOIOCSS=1 | 111b | 只用 Admin Command Set |
-| IOCSS=1 | 110b | 使用 controller 支援的所有 I/O Command Set；啟用後再用 Identify CNS 1Ch 查組合，用 Feature 19h 選定 |
-| IOCSS=0 而且 NCSS=1 | 000b | 使用 NVM Command Set |
-
-### 只看 VS，分不出 2.3 和 2.4
-
-VS 的 MJR、MNR、TER 分別放在 bits 31:16、15:8、7:0。讀到 `00020300h`，就是 MJR=2、MNR=3、TER=0。
-
-查 Figure 38 會發現，2.3 和 2.4 兩列印的都是 2h、3h、0h。所以照這張表，只看 VS 分不出這兩版。手上的規格沒有附勘誤，這裡照原表說明，不自行推測 2.4 應該是多少。
+VS 回答的是另一個問題。版本決定了規則寫在哪一本規格裡，卻不能代替逐項查詢，因為許多功能在同一版規格裡也是選配的。
+--- confuse
+版本新，功能就一定齊全 | 選配功能要看 CAP 和 Identify。版本相同的兩台 controller，支援的功能可以不同
+CAP.CSS 的值可以直接填進 CC.CSS | CAP.CSS 用一個位元代表一種能力，CC.CSS 是選項代碼。§3.5.1 有對照方法
+MQES 就是 queue 的長度上限 | MQES 填的是數量減 1。而且它管的是 I/O queue，Admin Queue 的上限寫在 AQA
+從 VS 可以分出 2.3 和 2.4 | Figure 38 把這兩版印成相同的值，所以照這張表分不出來
 
 === 2 10
-zh: Admin Queue 和 CC 要怎麼設定？順序有什麼要求？
-en: How are the Admin Queue and CC programmed, and in what order?
-src: B §3.5.1 105-106; B §3.1.4 F41 59-63; B §3.1.4 F44-46 66-67; B §3.7.4 124; B §5.2.14 F338 370; B §4.2.3 F104 151
+zh: Admin Queue 為什麼用暫存器設定？設定順序有什麼道理？
+en: Why is the Admin Queue set up through registers, and why does the order matter?
 --- zh
-**先等 RDY=0，在 EN=0 時寫好 AQA、ASQ、ACQ 和 CC，最後才把 EN 設為 1。** Admin Queue 用暫存器設定，是因為這時還沒有任何 queue 能送命令。
+建立一般的 queue 要送命令，可是第一個 queue 出現之前沒有地方送命令，所以 Admin Queue 的位置和長度改用 AQA、ASQ、ACQ 三個暫存器告訴 controller。
 
-AQA 的兩個長度都填「數量減 1」，最少 2、最多 4096 個 entry；ASQ、ACQ 要對齊 CC.MPS 選的 page size；Admin CQ 的 Phase Tag（辨認新完成用的位元）要先清成 0。例如兩個 queue 都是 32 個 entry，AQA=001F001Fh。
+這些設定和 CC 的主要選項要在 controller 停用時寫好，最後才啟用。controller 一啟用就會照著它們工作，中途更換的結果沒有保證。
 
-填錯多半是 undefined，不會收到錯誤 CQE。
+寫暫存器不會產生 CQE，所以設定錯誤通常收不到錯誤回報。
 --- en
-**Wait for RDY=0, write AQA, ASQ, ACQ and CC while EN=0, and set EN=1 last.** The Admin Queue is set up through registers because no queue exists yet to carry commands.
+Creating an ordinary queue takes a command, but before the first queue exists there is nowhere to send one. The controller learns the place and size of the Admin Queue from three registers instead: AQA, ASQ and ACQ.
 
-Both AQA sizes hold the number of entries minus one, from 2 to 4096 entries. ASQ and ACQ are aligned to the page size chosen in CC.MPS, and every Phase Tag in the Admin CQ starts at 0. With 32 entries in each queue, AQA=001F001Fh.
+These values and the main choices in CC are written while the controller is disabled, and enabling comes last. The controller works from them as soon as it starts, and changing them midway has no guaranteed result.
 
-Most mistakes here are undefined behavior, not an error CQE.
---- detail
-先等 CSTS.RDY=0（CSTS 是 Controller Status，RDY 是其中的就緒位元），在 CC.EN=0 的狀態下寫好 AQA、ASQ、ACQ 和 CC，最後才把 EN 設為 1。
+Writing a register produces no CQE, so a wrong setting usually brings no error report.
+--- figures
+B §3.1.4 F44 66 | 兩個長度欄位 | Admin SQ 和 Admin CQ 各有多長
+B §3.1.4 F45-46 66-67 | 位址欄位和對齊要求 | 兩塊記憶體從哪裡開始
+B §3.1.4 F41 59-63 | EN、MPS、AMS、CSS 的說明 | 哪些設定只能在停用時改，選錯會怎樣
+B §3.5.1 105-106 | 第 1 步到第 6 步 | 建議的先後順序
+B §3.7.4 124 | 最後一段對 Phase Tag 的要求 | 為什麼 Admin CQ 要先清乾淨
+--- explain
+NVMe 的命令都從 SQ（Submission Queue，提交佇列）送出，結果放在 CQ（Completion Queue，完成佇列）。I/O 用的 queue 也是靠命令建立的，這就出現先有雞還是先有蛋的問題：第一筆建立命令要從哪裡送？
 
-命令要放在 SQ（Submission Queue，提交佇列）裡送出，完成結果 CQE 則放在 CQ（Completion Queue，完成佇列）裡。建立 I/O queue 要靠 Admin 命令，但第一個 Admin Queue 沒有命令可用，所以它的位置和長度直接寫在暫存器裡。
+答案是準備一對特別的 queue，叫做 Admin Queue。它不靠命令建立，Host 直接把三件事寫進暫存器：多長（AQA）、提交佇列在哪裡（ASQ）、完成佇列在哪裡（ACQ）。有了它，之後的 queue 才能用命令建立。
 
-### 照順序做
-
-1. 等 CSTS.RDY=0，確認上一次重設已經做完。
-2. 準備 Admin SQ 和 Admin CQ 的記憶體。兩塊都要實體連續，起點對齊 CC.MPS 選的 page size。Admin CQ 每個 entry 的 Phase Tag（Host 用來辨認新 CQE 的位元）都要清成 0，最簡單的做法是把整塊記憶體清成 0。
-3. 寫 AQA（兩個 queue 的長度）、ASQ 和 ACQ（兩塊記憶體的實體位址）。
-4. 寫 CC 的 CSS、AMS、MPS。兩種 ready mode 都支援時，也在這裡用 CRIME 選一種。
-5. 把 CC.EN 設為 1，等 RDY=1。要等多久見 [[Q3]]。
-6. 送 Identify Controller（CNS 01h）讀出 SQES、CQES，在建立第一個 I/O queue 之前，把 CC.IOSQES、CC.IOCQES 設好。
-
-這是 §3.5 建議的流程。其中兩件事是強制要求：EN 設為 1 之前，AMS、MPS、CSS 必須是有效值；AQA、ASQ、ACQ 只能在 EN=0 時修改。
-
-### 算一組實際的值
-
-假設兩個 Admin queue 都要 32 個 entry，page size 用 4 KiB，使用 NVM Command Set：
-
-| 要決定的值 | 計算 | 結果 |
-|---|---|---|
-| Admin SQ 記憶體 | 32 個 × 64 bytes | 2048 bytes |
-| Admin CQ 記憶體 | 32 個 × 16 bytes | 512 bytes |
-| AQA | ACQS（bits 27:16）和 ASQS（bits 11:0）都填 32−1=31，也就是 1Fh | `001F001Fh` |
-| ASQ、ACQ | 對齊 4 KiB，所以低 12 位元都是 0 | 例如 `1_00000000h`、`1_00001000h` |
-| CC，還沒啟用 | IOCQES=4（2^4=16 bytes）、IOSQES=6（2^6=64 bytes），其餘填 0 | `00460000h` |
-| CC，啟用 | 只把 EN 改成 1 | `00460001h` |
-
-NVM Command Set 必須支援的 entry 大小固定是 64 和 16 bytes，所以這個例子把 IOSQES、IOCQES 提早一起寫好。
-
-```bits CC 的讀值 00460001h
-31:25 保留 0
-24 CRIME 0
-23:20 IOCQES 4
-19:16 IOSQES 6
-15:14 SHN 00b
-13:11 AMS 000b
-10:7 MPS 0
-6:4 CSS 000b
-3:1 保留 0
-0 EN 1
+```draw 760 150 | 設定的先後順序：先確認 controller 已停用，再準備 Admin Queue 的記憶體，接著寫入位置、長度和 CC 的選項，然後啟用，最後等待就緒。
+box a 6 40 136 66 "確認已停用\nRDY=0"
+line 142 73 158 73 arrow accent
+box b 162 40 136 66 "準備記憶體\n清乾淨 CQ"
+line 298 73 314 73 arrow accent
+box c 318 40 136 66 "寫 AQA、ASQ、\nACQ 和 CC"
+line 454 73 470 73 arrow accent
+box d 474 40 136 66 "啟用\nEN=1" soft
+line 610 73 626 73 arrow accent
+box e 630 40 124 66 "等就緒\nRDY=1"
+text 230 26 "以下三步都在停用時完成" middle muted
+caption 依 Base 2.4 §3.5.1 的建議流程整理。
 ```
 
-### 設錯會怎樣
+順序的道理在於「啟用」是一條分界線。啟用之前，controller 不會碰這些記憶體，Host 可以慢慢準備；啟用之後，controller 隨時可能去讀命令、寫完成結果，這時位置或 page size 還在變動，兩邊看到的就不是同一份資料。因此規格只允許在 EN=0 時修改 AQA、ASQ、ACQ，也要求啟用前就選好 page size、仲裁方式和命令集。
 
-| 錯在哪裡 | 規格怎麼寫 |
-|---|---|
-| ASQS 或 ACQS 是 0 就啟用 | 結果 undefined。填 0 等於只有 1 個 entry，而最少要 2 個 |
-| MPS 超出 MPSMIN 到 MPSMAX，或 EN=1 時才改 MPS | controller 的行為 undefined |
-| AMS 選了 CAP.AMS 沒有宣告的機制 | controller 的行為 undefined |
-| 已經有 I/O queue，才改對應的 IOSQES 或 IOCQES | 結果 undefined |
-| 還沒設 IOSQES、IOCQES，就送 Create I/O CQ 或 SQ | controller 必須中止命令，回報 Invalid Queue Size（1/02h） |
-
-只有最後一列會收到錯誤 CQE，因為它是一筆命令。其他都是寫暫存器，規格沒有規定固定的回應，所以測試時不能寫「應該回某個 Status」。
-
-要確認設定真的有效，就看第一筆 Identify 能不能在 Admin CQ 收到 CID 相符的完成。暫存器讀回來的值正確，只證明有寫進去，不證明 controller 讀得到那塊記憶體。
+完成佇列要先清乾淨，是因為 Host 靠每一格的 Phase Tag 判斷「這格是不是新的」。如果記憶體裡留著舊內容，Host 可能把它當成新的完成結果，[[Q9]] 會再說明。
+--- confuse
+Admin Queue 也是用命令建立的 | 只有 I/O queue 用命令建立。Admin Queue 的位置和長度寫在暫存器裡
+長度填 0 表示不使用 Admin Queue | 欄位填的是數量減 1，填 0 代表只有一格，不符合最少兩格的要求，啟用的結果是 undefined
+設錯了會收到錯誤 Status | 寫暫存器沒有 CQE。規格對多數設定錯誤只寫 undefined，沒有規定 controller 要怎麼回應
+暫存器讀回來正確，Admin Queue 就能用 | 那只表示值寫進去了。第一筆 Admin 命令能正常完成，才表示 controller 真的用得到那塊記憶體
 
 === 3 7
-zh: EN 設為 1 之後要等多久，才算就緒？兩種 ready mode 差在哪？
-en: How long does the host wait after setting EN, and how do the two ready modes differ?
-src: B §3.5.3 F84 109-111; B §3.5.4 111-112; B §3.1.4 F57 73; B §3.1.4 F36 57; B §3.1.4 F42 64-65; B §4.2.3 F103 149-150; B §5.2.13.1.14 F243 256
+zh: EN 設為 1 之後要等多久才算就緒？兩種 ready mode 差在哪？
+en: How long after setting EN is the controller ready, and how do the two ready modes differ?
 --- zh
-**從 EN 由 0 變 1 起算，等 CSTS.RDY 變成 1；期限看選了哪種 ready mode。**
+從 EN 變成 1 開始計時，等 CSTS.RDY 變成 1。最久等多久，要看選的是哪一種 ready mode。
 
-With Media（CC.CRIME=0）看 CRTO.CRWMT，RDY=1 時媒體也要就緒。Independent of Media（CC.CRIME=1）看 CRTO.CRIMT，RDY=1 時媒體可能還沒好，最晚到 CRWMT 才必須就緒。兩個期限的單位都是 500 ms，也都從 EN 變成 1 起算。
+With Media 模式要等儲存媒體也準備好，才回報就緒，期限是 CRWMT。Independent of Media 模式讓 controller 先回報就緒，期限是較短的 CRIMT，媒體則最晚在 CRWMT 之前準備好。
 
-例如 CRIMT=4、CRWMT=20，就是 2 s 內介面就緒、10 s 內媒體就緒。只看 CAP.TO 可能太早放棄，因為它最多只能表示 127.5 s。
+兩個期限都從 EN 變成 1 算起，CRWMT 不會等 RDY=1 之後才重新計時。
 --- en
-**Count from the moment EN goes from 0 to 1 and wait for CSTS.RDY=1. The deadline depends on the ready mode.**
+Count from the moment EN becomes 1 and wait for CSTS.RDY to become 1. The longest wait depends on the ready mode.
 
-With Media (CC.CRIME=0) uses CRTO.CRWMT, and media must be ready when RDY=1. Independent of Media (CC.CRIME=1) uses CRTO.CRIMT; media may still be unready at RDY=1 but must be ready by CRWMT. Both fields count 500 ms units from the same starting point.
+In With Media mode the controller reports ready only when the storage media is ready too, within CRWMT. In Independent of Media mode it may report ready earlier, within the shorter CRIMT, and the media follows no later than CRWMT.
 
-CRIMT=4 and CRWMT=20 mean the interface is ready within 2 s and media within 10 s. CAP.TO alone can make the host give up early, because it tops out at 127.5 s.
---- detail
-從 EN 由 0 變 1 的那一刻起算，等 CSTS.RDY 變成 1。期限寫在 CRTO（Controller Ready Timeouts，就緒期限）裡，要看選了哪種 ready mode：With Media 看 CRWMT 欄位，Independent of Media 看 CRIMT 欄位。只有 CAP.CRMS=00b 的舊 controller，才用 CAP.TO 判斷。
+Both limits count from the moment EN becomes 1. CRWMT does not start over when RDY becomes 1.
+--- figures
+B §3.5.3 109-110 | 兩種模式的定義 | RDY=1 時，各自保證了什麼
+B §3.1.4 F57 73 | CRIMT 和 CRWMT | 兩個期限各在等什麼
+B §3.1.4 F36 57 | TO 欄位 | 它和 CRTO 的關係，以及為什麼可能不夠用
+B §3.5.3 F84 110-111 | Admin 命令清單 | 哪些 Admin 命令可以回報媒體還沒好
+B §3.5.4 111-112 | 期限的用法和失敗時的處理 | 超過期限時 controller 該做什麼
+--- explain
+SSD 上電之後，有兩件事要準備：一是 controller 本身，二是存放資料的媒體。controller 通常很快就能回應，媒體可能要久一點，例如上次突然斷電，需要整理內部資料。
 
-### 兩種 ready mode 差在媒體
+兩種 ready mode 的差別，就在要不要讓 Host 等媒體：
 
-| | Controller Ready With Media | Controller Ready Independent of Media |
-|---|---|---|
-| 怎麼選 | CC.CRIME=0 | CC.CRIME=1，只有 CAP.CRMS=11b 時可以選 |
-| RDY=1 代表什麼 | 所有命令都能處理，已 attach 的 namespace 和 Admin 命令需要的媒體也都就緒 | 不碰這些 namespace 的命令、不需要媒體的 Admin 命令可以處理；媒體可能還沒好 |
-| 等 RDY=1 的期限 | CRWMT | CRIMT |
-| 等媒體就緒的期限 | 同一個 CRWMT | CRWMT，一樣從 EN 變成 1 起算 |
-
-CC.CRIME 要在啟用前選好，啟用的當下才決定模式。
-
-### 一條時間軸，兩個期限
-
-假設選了 Independent of Media，CRIMT=4、CRWMT=20。單位都是 500 ms，所以兩個期限是 2 s 和 10 s。這台 controller 在 1.2 s 時把 RDY 設為 1：
-
-```draw 760 268 | Independent of Media 的時間軸：EN 在 0 秒變成 1，RDY 在 1.2 秒變成 1，CRIMT 期限是 2 秒，CRWMT 期限是 10 秒。RDY=1 之後，不需要媒體的 Admin 命令要能處理；需要媒體的命令在 10 秒前可以暫時回報未就緒，10 秒後必須就緒。
-line 60 92 745 92 arrow
-line 70 84 70 100
-line 142 84 142 100 accent
-line 190 84 190 100
-line 670 84 670 100
-text 70 46 "EN 0→1\n0 s" middle
-text 142 46 "RDY=1\n1.2 s" middle accent
-text 190 124 "CRIMT 期限\n2 s" middle muted
-text 670 46 "CRWMT 期限\n10 s" middle
-box a 142 170 598 34 "不需要媒體的 Admin 命令：必須能正常處理" soft
-box b 142 216 524 34 "需要媒體的命令：可以暫時回 0/82h 或 0/24h，DNR=0" dash
-box c 670 216 70 34 "必須就緒" soft
-text 70 192 "命令種類" middle muted
-caption 時間軸依 Figure 57 和 §3.5.3 繪製；1.2 s 是教學假設。
+```draw 760 270 | 兩種 ready mode 的時間軸。With Media 模式在媒體準備好之後才讓 RDY 變成 1，期限是 CRWMT。Independent of Media 模式先讓 RDY 變成 1，期限是 CRIMT，之後媒體最晚在 CRWMT 準備好。
+text 10 62 "With Media" start strong
+box a1 180 36 440 42 "controller 和媒體都在準備" dash
+box a2 620 36 130 42 "全部可用" soft
+text 10 152 "Independent\nof Media" start strong
+box b1 180 136 150 42 "controller 準備" dash
+box b2 330 136 290 42 "不需媒體的命令可用" 
+box b3 620 136 130 42 "全部可用" soft
+line 180 216 750 216 arrow
+text 180 244 "EN=1" middle
+text 330 244 "CRIMT 期限" middle accent
+text 620 244 "CRWMT 期限" middle accent
+line 330 182 330 212 dash muted
+line 620 82 620 212 dash muted
+caption 依 Base 2.4 §3.5.3 和 Figure 57 繪製。圖中畫的是剛好用滿期限的情況，實際通常更快。
 ```
 
-在 1.2 s 到 10 s 之間：
+With Media 比較單純：看到 RDY=1，就表示什麼都準備好了。Independent of Media 則讓 Host 早一點開始做不需要媒體的事，例如查詢 controller 的基本資料。代價是 RDY=1 之後的一段時間裡，有些命令可能得到「還沒準備好」的回覆。
 
-- Identify Controller 這類命令不指定 namespace，也不在 Figure 84 的清單裡，controller 必須能正常處理。
-- 讀寫 namespace 的命令，可能收到 Namespace Not Ready（0/82h）。
-- Figure 84 列出的 Admin 命令，例如 Format NVM 和 Firmware Commit，可能收到 Admin Command Media Not Ready（0/24h）。
+這種回覆有兩種。namespace 還沒好，回 Namespace Not Ready；Admin 命令需要的媒體還沒好，回 Admin Command Media Not Ready，而且只有 Figure 84 列出的命令可以這樣回。過了 CRWMT，controller 就不能再用這兩個理由請 Host 稍後重試。
 
-這兩種 Status 都可以帶 DNR=0。DNR（Do Not Retry）是 CQE 裡的「不要重試」位元，0 表示晚一點重試可能成功。過了 10 s 還這樣回，就不符合規格。
-
-### 為什麼不能只看 CAP.TO
-
-CAP.TO 只有 8 位元，最大值 FFh 是 255×500 ms=127.5 s。假設 CRWMT=012Ch，也就是 300×500 ms=150 s，CAP.TO 只能填 FFh。Host 如果等 127.5 s 就放棄，會把正常的 controller 當成故障。
-
-停用時剛好相反：CRTO 只管啟用，等 RDY 從 1 變 0 仍然看 CAP.TO，見 [[Q4]]。
-
-### RDY=1，也可能是初始化失敗
-
-如果故障讓命令、namespace 或媒體沒辦法在期限內就緒，controller 還是必須在 CRWMT 之內把 RDY 設為 1。支援 Persistent Event Log 時，它還必須記一筆 NVM Subsystem Hardware Error Event，代碼是 0Bh（Controller Ready Timeout Exceeded）。這條規定適用於 CAP.CRMS 不是 0 的 controller。
-
-所以看到 RDY=1 之後，還要用命令的實際結果確認，不能直接當成一切正常。
-
-CSTS.PP（Processing Paused，暫停處理）也不是第三種 ready mode。PP=1 表示 controller 正在處理某個事件，例如啟用韌體，所以暫時不處理命令；只有 EN 和 RDY 都是 1 時，這個位元才有意義。
+CAP.TO 是較早就有的期限欄位，能表示的時間有限。CRTO 是後來加上的，可以表示更長的時間，所以支援 CRTO 的 controller，規格建議 Host 改看 CRTO。
+--- confuse
+RDY=1 就表示可以讀寫資料 | With Media 模式才是。Independent of Media 模式下，媒體可能還在準備
+CRWMT 從 RDY=1 開始算 | 兩個期限都從 EN 變成 1 開始算
+RDY=1 就表示初始化成功 | 發生某些故障時，controller 仍然必須在 CRWMT 內把 RDY 設為 1，所以還要看命令能不能正常完成
+CSTS.PP 是第三種 ready mode | PP 表示 controller 暫停處理命令，例如正在啟用韌體，和啟用時選的模式無關
 
 === 4 177
 zh: 清除 CC.EN 之後，什麼時候才能重新啟用？
 en: After clearing CC.EN, when may the host enable the controller again?
-src: B §3.1.4 F41 63; B §3.1.4 F42 63-65; B §3.1.4 F36 57; B §3.7.2 122-123; B §3.4.5 105
 --- zh
-**等 CSTS.RDY 從 1 變成 0，才算停用完成，才能再把 EN 設為 1。** 最多等 CAP.TO×500 ms。
+等 CSTS.RDY 從 1 變成 0，才能再把 EN 設為 1。最久等多久，看 CAP.TO。
 
-```draw 760 300 | 四個狀態：停用、啟用中、就緒、停用中。Host 改 EN，controller 改 RDY。還沒就緒就清 EN，或還沒停用完就設 EN，結果都是 undefined。
-box off 10 20 190 70 "停用\nEN=0，RDY=0"
-box up 560 20 190 70 "啟用中\nEN=1，RDY=0"
-box on 560 210 190 70 "就緒\nEN=1，RDY=1" soft
-box down 10 210 190 70 "停用中\nEN=0，RDY=1"
-line 200 38 556 38 arrow accent
-text 380 30 "Host 把 EN 設為 1" middle
-line 560 74 204 74 arrow dash muted
-text 380 94 "還沒就緒就清 EN：undefined" middle muted
-line 655 90 655 206 arrow accent
-text 645 144 "controller 把 RDY 設為 1\n期限看 CRTO" end
-line 560 228 204 228 arrow accent
-text 380 220 "Host 把 EN 清成 0" middle
-line 200 264 556 264 arrow dash muted
-text 380 284 "還沒停用完就設 EN：undefined" middle muted
-line 105 210 105 94 arrow accent
-text 115 144 "controller 把 RDY 清成 0\n期限看 CAP.TO" start
-```
+EN 是 Host 提出的要求，RDY 是 controller 的回報。controller 收到停用要求後需要時間收尾，RDY 變成 0 才表示它收完了。
 
-停用就是 Controller Reset：I/O queue 會全部刪除，沒完成的命令也不會再有 CQE，不必一筆一筆等。
+停用和重新啟用都要等 RDY 跟上。RDY 還沒變，就反過來改 EN，結果是 undefined。
 --- en
-**Wait until CSTS.RDY changes from 1 to 0; only then may EN be set to 1 again.** The wait is at most CAP.TO × 500 ms.
+Wait until CSTS.RDY changes from 1 to 0, then EN may be set to 1 again. CAP.TO gives the longest wait.
 
-```draw 760 300 | Four states: disabled, enabling, ready, disabling. The host changes EN and the controller changes RDY. Clearing EN before ready, or setting EN before disable completes, is undefined.
-box off 10 20 190 70 "Disabled\nEN=0, RDY=0"
-box up 560 20 190 70 "Enabling\nEN=1, RDY=0"
-box on 560 210 190 70 "Ready\nEN=1, RDY=1" soft
-box down 10 210 190 70 "Disabling\nEN=0, RDY=1"
-line 200 38 556 38 arrow accent
-text 380 30 "Host sets EN to 1" middle
-line 560 74 204 74 arrow dash muted
-text 380 94 "EN cleared before ready: undefined" middle muted
-line 655 90 655 206 arrow accent
-text 645 144 "Controller sets RDY\ndeadline: CRTO" end
-line 560 228 204 228 arrow accent
-text 380 220 "Host clears EN to 0" middle
-line 200 264 556 264 arrow dash muted
-text 380 284 "EN set before disable completes: undefined" middle muted
-line 105 210 105 94 arrow accent
-text 115 144 "Controller clears RDY\ndeadline: CAP.TO" start
-```
+EN is the host's request and RDY is the controller's report. The controller needs time to wind down after a request to disable, and RDY=0 means it has finished.
 
-Disabling is a Controller Reset: all I/O queues are deleted and unfinished commands get no CQE, so there is no need to wait for each one.
---- detail
-清除 CC.EN 後，要等 CSTS.RDY 變成 0 才算停用完成，等待上限看 CAP.TO。RDY 還是 1 的時候，不能把 EN 設回 1。
+Both directions have to wait for RDY to catch up. Reversing EN before RDY has changed is undefined.
+--- figures
+B §3.1.4 F41 63 | EN 欄位 | 清除 EN 會發生什麼，以及哪兩種改法的結果是 undefined
+B §3.1.4 F42 65 | RDY 欄位 | RDY 什麼時候會變成 0
+B §3.1.4 F36 57 | TO 欄位 | 等 RDY 改變的最長時間
+B §3.7.2 122-123 | Controller Level Reset 的動作 | 停用時 controller 清掉哪些東西
+B §3.4.5 105 | outstanding 的條件 | RDY=0 之後，舊命令怎麼看待
+--- explain
+可以把 EN 和 RDY 想成一問一答。Host 改變 EN，等於提出要求；controller 做完之後，用 RDY 回答。兩個值相同，表示雙方已經同步；兩個值不同，表示 controller 還在處理中。
 
-### EN 由 Host 改，RDY 由 controller 改
-
-```draw 760 300 | 四個狀態：停用、啟用中、就緒、停用中。Host 改 EN，controller 改 RDY。還沒就緒就清 EN，或還沒停用完就設 EN，結果都是 undefined。
+```draw 760 300 | 四個狀態：停用、啟用中、就緒、停用中。Host 改 EN，controller 改 RDY。還沒就緒就清除 EN，或還沒停用完就設定 EN，結果都是 undefined。
 box off 10 20 190 70 "停用\nEN=0，RDY=0"
 box up 560 20 190 70 "啟用中\nEN=1，RDY=0"
 box on 560 210 190 70 "就緒\nEN=1，RDY=1" soft
@@ -289,289 +191,227 @@ box down 10 210 190 70 "停用中\nEN=0，RDY=1"
 line 200 38 556 38 arrow accent
 text 380 30 "Host 把 EN 設為 1" middle
 line 560 74 204 74 arrow dash muted
-text 380 94 "還沒就緒就清 EN：undefined" middle muted
+text 380 94 "還沒就緒就清除 EN：undefined" middle muted
 line 655 90 655 206 arrow accent
-text 645 144 "controller 把 RDY 設為 1\n期限看 CRTO" end
+text 645 148 "controller 把 RDY 設為 1" end
 line 560 228 204 228 arrow accent
 text 380 220 "Host 把 EN 清成 0" middle
 line 200 264 556 264 arrow dash muted
-text 380 284 "還沒停用完就設 EN：undefined" middle muted
+text 380 284 "還沒停用完就設定 EN：undefined" middle muted
 line 105 210 105 94 arrow accent
-text 115 144 "controller 把 RDY 清成 0\n期限看 CAP.TO" start
-caption 實線是正常的轉移，虛線是 Figure 41 列為 undefined 的兩種操作。
+text 115 148 "controller 把 RDY 清成 0" start
+caption 依 Base 2.4 Figure 41 和 Figure 42 繪製。實線是正常的轉換，虛線是結果沒有保證的操作。
 ```
 
-EN 是要求，RDY 是回報。Host 寫了 EN 之後，要等 RDY 跟上，才能做下一步。假設 CAP.TO=1Eh，停用最多等 30×500 ms=15 s；超過還沒變成 0，就去看 CFS，見 [[Q6]]。
+停用在規格裡就是 Controller Reset。controller 會停止處理還沒完成的命令、刪除所有 I/O queue，再讓自己回到閒置狀態，這些都做完才把 RDY 清成 0。
 
-### RDY=0 之後，舊命令怎麼算
-
-EN 從 1 變成 0，就是 Controller Reset。controller 會停止處理還沒完成的命令、刪除所有 I/O queue，並把 Admin Queue 的指標歸零。
-
-- **還沒收到 CQE 的命令**：Host 讀到 RDY=0，這些命令就不再算 outstanding，controller 也不可能再處理它們（§3.4.5）。不必一筆一筆等 CQE，但也不能當成「完全沒執行」。重送之前要考慮什麼，見 [[Q115]]。
-- **重設前已經在 I/O CQ 貼出 CQE 的命令**：controller 必須確保結果不受這次重設影響，例如不能遺失資料。
-
-### 兩種特殊情況
-
-- **啟用一直沒完成**：這時 EN=1、RDY=0，正好落在圖中上方的虛線，直接清 EN 的結果沒有保證。先讀 CFS，再決定用哪一種重設。
-- **NVM Subsystem Shutdown 正在進行或已經完成**（CSTS.ST=1，SHST=01b 或 10b）：把 EN 設為 1 只會改變欄位的值，RDY 不會變成 1。要先做 NVM Subsystem Reset。
-
-重設期間，CSTS 的其他欄位可能短暫出現別的值，最後才停在重設後的值（Figure 42 的註 1）。所以要持續讀到 RDY 真的變成 0，不要用中途的一次讀值下結論。
+所以 RDY=0 也是一條分界線。Host 讀到它之後，之前沒有收到結果的命令就不再算 outstanding，controller 也不會再處理它們。Host 不必逐筆等結果，但也不能認定那些命令都沒有執行，因為有些可能已經做了一部分。重送之前要想什麼，見 [[Q115]]。
+--- confuse
+EN 讀到 0，就表示已經停用 | 那只表示 Host 提出了要求。要看 RDY 是不是變成 0
+要等所有命令都收到 CQE，才能重新啟用 | 停用時 controller 會停止處理未完成的命令，不保證每一筆都有 CQE。該等的是 RDY=0
+停用的等待時間看 CRTO | CRTO 只用在啟用。停用看 CAP.TO
+任何時候都可以重新啟用 | NVM Subsystem Shutdown 進行中或完成後，把 EN 設為 1 也不會就緒，要先做 NVM Subsystem Reset
 
 === 5
 zh: RDY=0 時，可以送命令或寫 Doorbell 嗎？
 en: May the host send commands or write doorbells while RDY=0?
-src: B §3.1.4 F41 63; B §3.1.4 F42 65; B §1.5.19 7; P §3.1.2 F5-6 10-11
 --- zh
-**不要。規格建議等 RDY=1 才提交命令，沒照做的結果是 undefined。**
+不應該。規格建議等 RDY=1 才提交命令，提早送的結果是 undefined。
 
-可以先把命令寫進 SQ 的記憶體，因為在 PCIe 上，要寫了 SQ Tail Doorbell 才算提交。所以正確的做法是：記憶體先準備好，等 RDY=1，再寫 Doorbell。
+在 PCIe 上，命令寫進記憶體還不算提交，寫了 SQ Tail Doorbell 才算。所以 Host 可以先把命令放好，等就緒之後再寫 Doorbell。
 
-太早送的命令可能完全沒有回應。這只表示送的時機不對，不能推論成 controller 不支援那個命令。
+命令送得太早而沒有回應，不代表 controller 不支援那個命令。
 --- en
-**No. The specification says commands should not be submitted until RDY=1; doing so anyway has undefined results.**
+It should not. The specification says to wait for RDY=1 before submitting commands, and sending them earlier has undefined results.
 
-The host may fill the SQ slot in memory first, because on PCIe a command is submitted only when the SQ Tail Doorbell is written. Prepare memory, wait for RDY=1, then write the doorbell.
+On PCIe, placing a command in memory does not submit it; writing the SQ Tail Doorbell does. The host may therefore prepare commands first and write the doorbell once the controller is ready.
 
-A command sent too early may get no response at all. That shows bad timing, not an unsupported command.
---- detail
-不要。規格建議等 RDY=1 才提交命令，沒照做的結果是 undefined。可以先把命令寫進記憶體，但 SQ Tail Doorbell 要等到 RDY=1 才能寫。
+No response to a command sent too early does not mean the controller lacks that command.
+--- figures
+B §3.1.4 F42 65 | RDY 欄位 | RDY=1 之前不應該提交命令
+B §3.1.4 F41 63 | EN 欄位 | EN=0 時，controller 不處理命令，也不寫 CQE
+B §1.5.19 7 | command submission 的定義 | 什麼動作才算提交
+P §3.1.2 F5 10 | SQ Tail Doorbell 的說明 | Doorbell 用來通知有新命令；寫到不存在的 queue，結果是 undefined
+--- explain
+送命令可以拆成兩個動作。第一個動作是把命令寫進 SQ 的記憶體，這時只有 Host 知道。第二個動作是寫 Doorbell，通知 controller 有新命令。規格把「提交」定義在第二個動作完成時。
 
-### 寫了 Doorbell 才算提交
+```draw 760 190 | Host 先把命令寫進記憶體，這一步在就緒前就可以做。等 RDY=1 之後再寫 Doorbell，命令才算提交，controller 才會來取。
+box a 10 50 220 70 "把命令寫進 SQ 記憶體\n只有 Host 知道"
+line 230 85 266 85 arrow accent
+box b 270 50 220 70 "寫 SQ Tail Doorbell\n通知 controller" accent
+line 490 85 526 85 arrow accent
+box c 530 50 220 70 "controller 取出命令\n開始處理" soft
+text 120 148 "RDY=1 之前就可以做" middle muted
+text 380 148 "等 RDY=1 才做，\n這時才算提交" middle accent
+caption 依 Base 2.4 §1.5.19 和 PCIe Transport 1.4 Figure 5 整理。
+```
 
-在 PCIe 這種用記憶體放 queue 的傳輸方式，§1.5.19 把「提交」定義為：寫 SQ Tail Doorbell，讓 Tail 越過放命令的那一格。照這個定義，RDY=0 時能做的事可以分開看：
+這樣分開看，就知道 RDY=0 時哪些事不能做：問題出在通知，不在準備。controller 停用時不處理命令，也不會寫回完成結果，所以提早通知它，Host 很可能等不到任何回應。
 
-| 動作 | RDY=0 時可以做嗎？ |
-|---|---|
-| 配置 queue 記憶體，把命令寫進 SQ 的格子 | 可以，這只是在寫 Host 自己的記憶體 |
-| 讀 CAP、VS、CSTS | 可以，等 RDY 本來就要一直讀 CSTS |
-| 寫 AQA、ASQ、ACQ 和 CC | 可以，但 AQA、ASQ、ACQ 要在 EN=0 時寫 |
-| 寫 Admin SQ 的 Tail Doorbell | 不要，等於提前提交命令 |
-| 寫 I/O queue 的 Doorbell | 不要。I/O queue 還沒建立，寫不存在的 Doorbell 結果也是 undefined |
-
-### 為什麼收不到錯誤回覆
-
-EN=0 時，controller 不處理命令，也不會貼 CQE。寫 Doorbell 又只是寫暫存器，本身沒有完成回報。所以太早送的命令可能石沉大海，Host 看不到任何錯誤。
-
-除錯時，如果第一筆 Identify 沒有回應，先比對兩個時間：寫 Doorbell 是在 RDY 變成 1 之前還是之後。順序錯了，就先修順序，不要急著判定 controller 不支援 Identify。
+I/O queue 的 Doorbell 更不能寫。重設之後，I/O queue 都已經刪除，要等就緒並重新建立之後，它們的 Doorbell 才有意義。
+--- confuse
+命令寫進記憶體就算送出了 | 寫了 Doorbell 才算提交
+太早送，controller 會回一個錯誤 | 停用中的 controller 不寫 CQE，所以可能完全沒有回應
+RDY=0 時什麼都不能做 | 可以讀狀態，也可以準備記憶體。EN=0 時還可以寫 Admin Queue 的設定
 
 === 6 105 181 311
 zh: CSTS.CFS=1 表示什麼？Host 要怎麼恢復？
 en: What does CSTS.CFS=1 mean, and how does the host recover?
-src: B §9.5 825-826; B §3.1.4 F42 65; B §3.9.5 134; B §5.2.2 F153 185; B §8.2.7 757; B §5.2.13.1.14 F243 255-256
 --- zh
-**CFS=1 表示 controller 發生嚴重錯誤，而且沒辦法用 CQE（完成項目）告訴 Host。** 它不會觸發中斷，所以命令逾時或錯誤一再發生時，Host 要主動讀 CSTS。
+CFS=1 表示 controller 發生嚴重錯誤，而且無法用一般的完成結果告訴 Host。Host 應該先做 Controller Reset；如果 CFS 還是 1，再考慮 NVM Subsystem Reset。
 
-恢復順序：先做 Controller Reset；CFS 還是 1，才考慮 NVM Subsystem Reset（要 CAP.NSSRS=1，而且平台承受得了 PCIe link 中斷）。清掉之後，要重新初始化。
+平常的錯誤寫在 CQE 裡，但嚴重錯誤可能讓 CQE 也寫不出來，所以規格另外留了這個狀態位元，讓 Host 直接讀取。
 
-例外：Offline 的 secondary controller 本來就會 CFS=1，不是故障。
+CFS 不會觸發中斷。Host 遇到命令逾時或錯誤一再發生時，要自己去讀。
 --- en
-**CFS=1 means a serious controller error that could not be reported through a CQE.** It raises no interrupt, so the host reads CSTS when commands time out or errors keep repeating.
+CFS=1 means a serious error that the controller could not report through an ordinary completion. The host tries a Controller Reset first; if CFS is still 1, it considers an NVM Subsystem Reset.
 
-Recover with a Controller Reset first. If CFS stays 1, consider an NVM Subsystem Reset, provided CAP.NSSRS=1 and the platform can tolerate PCIe links going down. Then initialize the controller again.
+Ordinary errors are written in a CQE, but a serious one may keep the controller from writing any CQE. The specification therefore keeps this status bit, which the host can read directly.
 
-One exception: an Offline secondary controller always reports CFS=1 and is not faulty.
---- detail
-CFS（Controller Fatal Status）=1 表示 controller 發生嚴重錯誤，而且沒辦法用 CQE 告訴 Host。它不會觸發中斷，所以遇到命令逾時或錯誤一再發生時，Host 要主動讀 CSTS。
+CFS raises no interrupt. The host has to read it when commands time out or errors keep coming back.
+--- figures
+B §9.5 825-826 | 整節 | 什麼情況會設定 CFS，以及建議的恢復順序
+B §3.1.4 F42 65 | CFS 欄位 | 這個位元的意思，以及初始化失敗時的值
+B §3.9.5 134 | Keep Alive Timeout 的動作 | 逾時後 controller 必須設定 CFS
+B §5.2.2 F153 185 | Persistent Internal Error | 回報這個事件時，也可能設定 CFS
+B §8.2.7 757 | Offline 狀態的說明 | 為什麼 Offline 的 secondary controller 也是 CFS=1
+B §5.2.13.1.14 F243 255-256 | 和 CFS、就緒逾時有關的事件 | 事後可以從哪裡找到紀錄
+--- explain
+正常情況下，controller 處理完命令，就在 CQE 裡寫成功或失敗，Host 看 CQE 就夠了。可是如果故障嚴重到連 CQE 都寫不出來，Host 只會看到命令一直沒有回應，分不出是還在忙，還是已經壞了。CFS 就是為了回答這個問題。
 
-### 恢復的順序
+恢復的原則是從影響小的做起，沒有用再擴大範圍：
 
-```draw 760 560 | 恢復流程：命令逾時或錯誤重複發生時讀 CFS。CFS=0 照一般逾時處理；CFS=1 先做 Controller Reset。清掉就重新初始化；清不掉，而且支援 NVM Subsystem Reset、平台也承受得了，才做 NVM Subsystem Reset，否則交給平台處理。
-box a 240 14 280 46 "命令逾時，或錯誤一再發生"
-line 380 60 380 96 arrow
-box b 240 100 280 46 "讀 CSTS.CFS"
-line 520 123 576 123 arrow
-text 548 114 "0" middle
-box b2 580 94 170 58 "照一般逾時處理\n見 Q113"
-line 380 146 380 196 arrow
-text 392 176 "1" start
-box c 240 200 280 60 "Controller Reset\n清除 CC.EN，等 RDY=0" soft
-line 380 260 380 296 arrow
-box d 240 300 280 46 "CFS 清掉了嗎？"
-line 520 323 576 323 arrow
-text 548 314 "清掉" middle
-box d2 580 294 170 58 "重新初始化\n見 Q9"
-line 380 346 380 396 arrow
-text 392 376 "還是 1" start
-box e 240 400 280 60 "CAP.NSSRS=1，而且平台\n承受得了 link 中斷？"
-line 520 430 576 430 arrow
-text 548 421 "是" middle
-box e2 580 400 170 60 "NVM Subsystem Reset\n再重新初始化" soft
-line 380 460 380 504 arrow
-text 392 487 "否" start
-box f 240 508 280 40 "交給平台或人工處理"
-text 8 200 "先排除 Offline 的\nsecondary controller：\n它的 CFS 一定是 1，\n不是故障" start muted
-caption 依 Base 2.4 §9.5 整理。最後一步「交給平台」是規格沒有再往下規定的部分。
+```draw 760 330 | CFS=1 時先做 Controller Reset。CFS 變回 0 就重新初始化；如果還是 1，而且有支援、平台也能承受，才做 NVM Subsystem Reset，再重新初始化。
+box a 10 30 200 60 "CFS=1"
+line 210 60 266 60 arrow accent
+box b 270 30 220 60 "Controller Reset\n只影響這個 controller" soft
+line 490 60 566 60 arrow accent
+text 528 50 "CFS=0" middle
+box c 570 30 180 60 "重新初始化"
+line 380 90 380 166 arrow accent
+text 392 132 "還是 1" start
+box d 270 170 220 60 "NVM Subsystem Reset\n影響範圍更大" accent
+line 490 200 660 200 accent
+line 660 200 660 94 arrow accent
+text 380 262 "要有支援，而且平台能承受\nPCIe link 中斷" middle muted
+caption 依 Base 2.4 §9.5 整理。
 ```
 
-NVM Subsystem Reset 可能讓 PCIe link 中斷，有些作業系統或 hypervisor 會因此當機。§9.5 明確建議，會受這種影響的 Host 不要用它來處理 CFS，包括採用 Firmware First 錯誤處理的作業系統。
+第二步要考慮平台，是因為 NVM Subsystem Reset 可能讓 PCIe link 中斷。有些作業系統遇到 link 中斷會當機，§9.5 建議這類 Host 不要用這個方法。
 
-### 哪些情況會看到 CFS=1
-
-| 情況 | 規格的要求 | 來源 |
-|---|---|---|
-| 嚴重錯誤，無法透過 CQE 和 Host 溝通 | 可以設定（may） | §9.5 |
-| 初始化期間偵測到嚴重錯誤 | CFS 的重設值就是 1 | Figure 42 |
-| 回報了 Persistent Internal Error 事件 | 可以設定（may） | Figure 153 |
-| 偵測到 Keep Alive Timeout | 必須設定（shall），同時要記一筆 Error Information | §3.9.5 |
-| Secondary controller 處於 Offline | 必須設定（shall），這不是故障 | §8.2.7 |
-
-最後一種要先排除。Offline 的 secondary controller 不能使用，除了 CSTS，其他暫存器的內容都沒有定義。
-
-### CFS=1，卻找不到錯誤紀錄
-
-這並不矛盾：CFS 就是用在「沒辦法正常回報」的時候。可以這樣收集線索：
-
-1. 重設之前，先存下 CSTS、CC 的讀值，以及已經收到的 CQE。
-2. 如果讀取本身失敗，拿到的值（例如全部是 1）不是真正的 CSTS，不能照位元解讀。
-3. 恢復之後，支援 Persistent Event Log 的話，找 NVM Subsystem Hardware Error Event：代碼 09h 表示 CFS 曾經被設為 1，0Bh 表示就緒逾時。
-4. 懷疑是 Keep Alive Timeout，就查 Error Information Log 有沒有 Keep Alive Timeout Expired。
-
-CFS 變回 0，只表示這個嚴重狀態解除了。還要確認 RDY、Identify 和新建的 queue 都正常；之前沒收到 CQE 的命令，結果仍然不確定。
+CFS=1 卻找不到錯誤紀錄，其實很合理：它原本就用在「無法正常回報」的時候。恢復之後，如果 controller 支援 Persistent Event Log，可以到那裡查當時留下的事件。
+--- confuse
+CFS=1 一定是硬體壞了 | Offline 的 secondary controller 依規定也會是 CFS=1，這是正常狀態
+命令失敗就會設定 CFS | 一般的命令錯誤寫在 CQE 裡。CFS 用在無法用 CQE 回報的嚴重錯誤
+發生嚴重錯誤時會有中斷通知 | CFS 沒有對應的中斷，Host 要主動讀 CSTS
+CFS 變回 0 就全部恢復了 | 那只表示嚴重狀態解除。queue 要重新建立，之前沒收到結果的命令也還不確定
 
 === 8 174
 zh: 停用、各種重設和關機，差在哪裡？
 en: How do disable, the resets and shutdown differ?
-src: B §3.7.1 120-122; B §3.7.2 122-123; B §3.7.3 124; B §3.6.1 114-115; B §9.1 825; B §3.1.4 F43 66; P §3.3 11
 --- zh
-**停用和 Controller Reset 是同一個動作，都是把 CC.EN 從 1 清成 0。Shutdown 則不是重設，而是斷電前的準備。**
+停用就是 Controller Reset，只影響一個 controller。NVM Subsystem Reset 影響整個 subsystem 或一個 domain，Queue Level Reset 只影響一個 queue。關機（Shutdown）不屬於重設，它是斷電前的準備。
 
-| 動作 | 怎麼觸發 | 影響範圍 | 完成看什麼 |
-|---|---|---|---|
-| Queue Level Reset | Delete 後再 Create | 一個 I/O queue | 命令的 CQE |
-| Controller Reset | CC.EN 1→0 | 一個 controller 的所有 queue | RDY=0 |
-| NVM Subsystem Reset | NSSR 寫 4E564D65h | 整個 subsystem 或 domain | 恢復連線後看 NSSRO |
-| Controller Shutdown | CC.SHN=01b 或 10b | 一個 controller | SHST=10b |
+重設的目的是清掉目前的狀態重新開始，關機的目的是讓資料安全地停下來。目的不同，所以不能互相代替。
+
+關機完成後，controller 不會自己回到可用狀態，要經過重設和重新啟用。
 --- en
-**Disabling and Controller Reset are the same action: clearing CC.EN from 1 to 0. Shutdown is not a reset; it prepares for power removal.**
+Disabling is a Controller Reset and affects one controller. An NVM Subsystem Reset affects the whole subsystem or a domain, and a Queue Level Reset affects a single queue. Shutdown is not a reset; it prepares for power removal.
 
-| Action | Trigger | Scope | Done when |
-|---|---|---|---|
-| Queue Level Reset | Delete, then Create | One I/O queue | The commands' CQEs |
-| Controller Reset | CC.EN 1→0 | All queues of one controller | RDY=0 |
-| NVM Subsystem Reset | Write 4E564D65h to NSSR | The whole subsystem or a domain | NSSRO after reconnecting |
-| Controller Shutdown | CC.SHN=01b or 10b | One controller | SHST=10b |
---- detail
-停用和 Controller Reset 是同一個動作，都是把 CC.EN 從 1 清成 0。NVM Subsystem Reset 的範圍更大；Shutdown 則不是重設，而是斷電前的準備。
+A reset clears the current state to start again, while a shutdown brings data safely to rest. The purposes differ, so one cannot replace the other.
 
-### 範圍一層包一層
+After a shutdown the controller does not become usable by itself. It takes a reset and a new enable.
+--- figures
+B §3.7.3 124 | 整節 | 只重設一個 queue 的做法
+B §3.7.2 122-123 | 觸發方式、動作和例外 | Controller Level Reset 有哪些觸發方式，各保留什麼
+B §3.7.1 120-122 | 觸發條件和範圍 | NVM Subsystem Reset 影響到哪裡
+B §3.6.1 114-115 | 正常和緊急關機的步驟 | 關機和重設的關係
+B §3.1.4 F42 64-65 | SHST 欄位 | 關機完成後，要做什麼才能再送命令
+P §3.3 11 | PCIe 專有的重設 | 哪些 PCIe 重設也會重設 controller
+--- explain
+先看範圍。三種重設像一層包一層的盒子，選哪一層，就只動到那一層裡面的東西：
 
-```draw 760 336 | 重設範圍：Queue Level Reset 只影響一個 I/O queue；Controller Reset 影響一個 controller 的所有 queue；NVM Subsystem Reset 影響整個 subsystem，多 domain 時至少是一個 domain。
-box s 10 10 740 316 "" 
+```draw 760 320 | 重設範圍：Queue Level Reset 只影響一個 I/O queue；Controller Reset 影響一個 controller 的所有 queue；NVM Subsystem Reset 影響整個 subsystem，有多個 domain 時至少是一個 domain。
+box s 10 10 740 300 ""
 text 28 38 "NVM subsystem" start strong
-text 732 38 "NVM Subsystem Reset：這一整塊" end accent
-box c1 34 60 440 244 "" soft
+text 732 38 "NVM Subsystem Reset 的範圍" end accent
+box c1 34 60 440 228 "" soft
 text 52 88 "Controller 1" start strong
-text 456 88 "Controller Reset：這一塊" end accent
-box q0 54 112 120 60 "Admin\nSQ／CQ"
+text 456 88 "Controller Reset 的範圍" end accent
+box q0 54 112 120 60 "Admin Queue"
 box q1 190 112 120 60 "I/O queue 1"
 box q2 326 112 130 60 "I/O queue 2" accent
-line 391 206 391 178 arrow accent
-text 456 226 "Queue Level Reset：只有這一個" end accent
-text 52 272 "PCIe 設定和 AQA、ASQ、ACQ 不受 Controller Reset 影響" start muted
-box c2 498 60 230 244 ""
+line 391 208 391 178 arrow accent
+text 456 230 "Queue Level Reset 的範圍" end accent
+box c2 498 60 230 228 ""
 text 516 88 "Controller 2" start strong
-text 516 124 "Controller 1 做\nController Reset 時，\n這裡照常運作" start muted
-caption 有多個 domain 時，NVM Subsystem Reset 的範圍由實作決定：一個 domain，或全部 domain（§3.7.1）。
+text 516 124 "Controller 1 重設時，\n這裡照常運作" start muted
+caption 依 Base 2.4 §3.7 整理。有多個 domain 時，NVM Subsystem Reset 影響一個 domain 或全部 domain，由實作決定。
 ```
 
-Controller Reset 只是 Controller Level Reset（CLR）的一種觸發方式。PCIe 的 Function Level Reset、Conventional Reset，以及 NVM Subsystem Reset，也會引發 CLR，而且清掉的東西更多，見 [[Q9]]。
+再看名稱。規格用 Controller Level Reset 統稱「會重設整個 controller 的動作」，Controller Reset 是其中一種，也就是 Host 清除 CC.EN。NVM Subsystem Reset，以及 PCIe 的 Conventional Reset 和 Function Level Reset，也都會引發 Controller Level Reset。它們的差別在於還會一起清掉哪些東西，[[Q9]] 有整理。
 
-### 一張表看完
+最後看關機。寫資料時，controller 可能還有一些內容沒有整理到媒體上。關機通知讓它有時間收尾，做完再用 CSTS.SHST 告訴 Host 可以斷電。重設沒有這層意思，它只要求 controller 趕快回到初始狀態。
 
-| 動作 | 怎麼觸發 | 影響範圍 | 完成看什麼 | 接下來 |
-|---|---|---|---|---|
-| Queue Level Reset | 對同一個 I/O queue 先 Delete 再 Create | 指定的 queue | 每筆命令的 CQE | 重設 CQ 之前，先刪除使用它的 SQ |
-| Controller Reset（停用） | CC.EN 從 1 清成 0 | 這個 controller 的所有 queue | RDY=0 | 重新設定並啟用 |
-| PCIe 的 FLR、Conventional Reset | PCIe 機制 | 同上，再加上 PCI 暫存器和 AQA、ASQ、ACQ | 恢復存取後看 RDY | 從 PCI 設定重新來過 |
-| NVM Subsystem Reset | NSSR 寫入 4E564D65h，也就是 ASCII 的「NVMe」 | 整個 subsystem，或至少一個 domain | 恢復連線後看 CSTS.NSSRO | 每個 controller 都要重新初始化 |
-| Controller Shutdown | CC.SHN 寫 01b（正常）或 10b（緊急） | 這個 controller | SHST=10b 而且 ST=0 | 可以斷電；要再使用，見下面的說明 |
-
-### 該用哪一個
-
-- 只有一個 I/O queue 出問題：Queue Level Reset，其他 queue 可以繼續工作。
-- Admin 命令嚴重出錯、刪除 queue 沒有回應，或 CFS=1：Controller Reset。
-- Controller Reset 清不掉 CFS：評估 NVM Subsystem Reset，見 [[Q6]]。
-- 準備斷電或進入 D3：走正常的 Shutdown 流程，不要用重設代替。
-
-### 容易弄錯的三件事
-
-- **關機完成後，不能直接送命令。** SHST=10b 之後要再用這個 controller，如果 EN 還是 1，必須先重設，再重新啟用；沒有重設就送命令，行為是 undefined。
-- **SHN 和 EN 可以在同一次寫入裡改變。** 如果這次寫入把 SHN 設成 01b，又把 EN 從 1 清成 0，重設和關機兩件事都會發生。
-- **NVM Subsystem Shutdown 期間，清除 EN 不一定會重設。** 它正在進行或已經完成，而且 CAP.NSSES=0 時，清除 EN 不會引發 CLR。
+Host 該選哪一個，可以從目的想起：一個 I/O queue 出問題，就重設那個 queue（如果是 CQ，用到它的 SQ 也要先刪除再重建）；整個 controller 沒有回應，就重設 controller；準備斷電，就用關機。
+--- confuse
+Controller Reset 和 Controller Level Reset 是同一件事 | 前者是 Host 清除 CC.EN，後者是所有「重設 controller」動作的總稱
+斷電前做一次重設就夠安全 | 重設不保證 controller 已經準備好斷電，要用關機流程
+關機完成後可以直接再送命令 | 要先重設並重新啟用。直接送命令的行為是 undefined
+NVM Subsystem Reset 一定影響整個 subsystem | 有多個 domain 時，可能只影響其中一個 domain
 
 === 9 21 178
-zh: Controller Reset 之後，什麼還在、什麼要重做？
-en: What survives a Controller Reset, and what must be rebuilt?
-src: B §3.7.2 122-123; B §3.7.4 124; B §3.1.4 F41 63; B §4.2.4 156-157; B §4.4 F126-127 167-168; B §5.2.30 F466 458-459; P §3.3 11
+zh: Controller Reset 之後，什麼還在、什麼不見了？
+en: What survives a Controller Reset, and what is gone?
 --- zh
-**AQA、ASQ、ACQ 的值還在，但 Admin Queue 已經清空，I/O queue 全部刪除，CC 也要重寫。**
+Admin Queue 的位置和長度設定還在，但裡面的內容作廢；I/O queue 全部刪除，CC 的設定也會重設，要重新來過。
 
-重建順序：把 Admin CQ 的 Phase Tag 全部清成 0 → 重寫 CC → EN 設為 1、等 RDY=1 → 重設需要的 Feature → 先建 CQ，再建 SQ → 重新送出 AER（等待事件通知的命令）。
+Controller Reset 的用意是讓 controller 回到乾淨的狀態，同時保留 Host 找得到它的最少資訊，所以只留下少數暫存器和 PCIe 的設定。
 
-位址還在，不代表裡面的舊 CQE 有效。沒清 Phase Tag，Host 會把上一輪留下的 CQE 當成新命令的完成。
+位置還在，不代表舊的完成結果還有效。Host 要先把 Admin CQ 清乾淨，才不會把舊結果當成新的。
 --- en
-**AQA, ASQ and ACQ keep their values, but the Admin Queue is empty, every I/O queue is deleted and CC must be written again.**
+The place and size of the Admin Queue survive, but its contents are void. All I/O queues are deleted and the settings in CC are reset, so they have to be set up again.
 
-Rebuild in this order: clear every Phase Tag in the Admin CQ → write CC → set EN=1 and wait for RDY=1 → set the features you need → create CQs, then SQs → submit the Asynchronous Event Requests again.
+A Controller Reset returns the controller to a clean state while keeping the little that lets the host reach it, so only a few registers and the PCIe configuration survive.
 
-A preserved address does not make old CQEs valid. If the Phase Tags are not cleared, the host takes leftovers from before the reset for new completions.
---- detail
-AQA、ASQ、ACQ 的值還在，但 Admin Queue 已經清空，I/O queue 全部刪除，CC 和多數 Feature 也回到重設後的值。位址還在，不代表裡面的舊 CQE 還有效。
+A surviving address does not make old completions valid. The host clears the Admin CQ first so that it does not take an old result for a new one.
+--- figures
+B §3.7.2 122-123 | 重設的動作和例外清單 | 哪些被清掉，哪些保留
+B §3.7.4 124 | Admin Queue 的重設 | 指標歸零，以及為什麼要清 Phase Tag
+B §4.2.4 156-157 | Phase Tag 的規則 | Host 怎麼分辨新舊 CQE
+B §4.4 F126-127 167-168 | 重設後的目前值 | Feature 會恢復成什麼
+B §5.2.30 F466 458-459 | 持續性欄位 | 各個 Feature 屬於哪一種
+P §3.3 11 | 最後一句 | Controller Reset 不會重設 PCI 暫存器
+--- explain
+重設之後，可以把東西分成三堆：
 
-### 逐項對照
-
-| 項目 | Controller Reset 之後 | Host 要做什麼 |
+| 還在 | 不見了 | 要看規則 |
 |---|---|---|
-| AQA、ASQ、ACQ | 保留 | 記憶體沒換的話，不必重寫 |
-| Admin Queue 的頭尾指標 | 歸零，queue 是空的 | 把 Admin CQ 每個 entry 的 Phase Tag 清成 0 |
-| CC | 不在保留清單裡，會重設 | 重新填 CSS、AMS、MPS、CRIME、IOSQES、IOCQES |
-| I/O SQ、CQ | 全部刪除 | 重新建立，先 CQ 後 SQ |
-| 沒完成的命令 | 停止處理，不會再有 CQE | 清掉追蹤紀錄；AER（事先送出、等事件發生才完成的命令）也要重新送 |
-| Feature | 依各自的規則恢復，見下方 | 重設需要的 Feature，例如 Number of Queues |
-| PCI 設定、MSI-X 暫存器 | 不受影響 | 不必重設 |
-| PMR 暫存器、CMBMSC | 保留 | 不必重設 |
+| AQA、ASQ、ACQ | 所有 I/O queue | 各個 Feature 的值 |
+| PCIe 設定和 MSI-X 暫存器 | CC 裡的設定 | |
+| PMR 的暫存器、CMBMSC | 還沒完成的命令，包括等待事件的 AER | |
 
-### 舊 CQE 為什麼會騙到 Host
+Admin Queue 比較特別：位置和長度保留，內容卻要當成全新的。controller 會從第一格重新開始，Host 則靠 Phase Tag 分辨哪些完成結果是新的。麻煩在於，重設不會清除 Host 的記憶體，上一輪的結果還留在那裡：
 
-假設 Admin CQ 有 4 格，重設前剛好寫滿一輪，每一格的 Phase Tag 都是 1。重設之後，controller 又從第 0 格開始，用 Phase Tag=1 表示新的完成：
-
-```draw 760 232 | 比較重設後的 Admin CQ。沒清記憶體時，四格都是 Phase Tag 1 的舊 CQE，Host 立刻誤認第 0 格是新完成。全部清成 0 時，Host 會等到第 0 格變成 1。
-text 8 66 "沒清記憶體" start strong
-box a0 112 30 100 62 "舊 CQE\nPhase=1" accent
-box a1 216 30 100 62 "舊 CQE\nPhase=1"
-box a2 320 30 100 62 "舊 CQE\nPhase=1"
-box a3 424 30 100 62 "舊 CQE\nPhase=1"
-text 540 58 "第 0 格已經是 1，\nHost 誤以為新命令完成了" start accent
-text 8 176 "全部清成 0" start strong
-box b0 112 140 100 62 "空\nPhase=0" soft
-box b1 216 140 100 62 "空\nPhase=0"
-box b2 320 140 100 62 "空\nPhase=0"
-box b3 424 140 100 62 "空\nPhase=0"
-text 540 168 "第 0 格變成 1，\n才是真正的新完成" start
-text 162 22 "第 0 格" middle muted
-text 266 22 "第 1 格" middle muted
-text 370 22 "第 2 格" middle muted
-text 474 22 "第 3 格" middle muted
-caption 4 格只是為了好畫。§3.7.4 要求 Host 在啟用前，把每個 entry 的 Phase Tag 初始化為 0。
+```draw 760 220 | 比較重設後的 Admin CQ。沒有清乾淨時，第一格留著 Phase 1 的舊結果，Host 會誤認為新的完成。清乾淨之後，Phase 是 0，等它變成 1 才是新的完成。
+text 8 56 "沒有清" start strong
+box a0 112 20 100 60 "舊結果\nPhase=1" accent
+box a1 216 20 100 60 "舊結果\nPhase=1"
+box a2 320 20 100 60 "舊結果\nPhase=1"
+text 440 46 "新結果也是用 Phase=1 表示，\nHost 會把第一格當成新的完成" start accent
+text 8 156 "清乾淨" start strong
+box b0 112 120 100 60 "空\nPhase=0" soft
+box b1 216 120 100 60 "空\nPhase=0"
+box b2 320 120 100 60 "空\nPhase=0"
+text 440 146 "第一格變成 Phase=1，\n才是真正的新完成" start
+caption 依 Base 2.4 §3.7.4 和 §4.2.4 繪製。
 ```
 
-### Feature 不是全部回到預設值
+Feature 沒有統一的答案。可以保存的，恢復成保存過的值，沒保存過就用預設值；不能保存的，有些回到預設值，有些會持續保留目前的值。Figure 466 列出每個 Feature 屬於哪一種，[[Q67]] 有更多說明。
 
-規則分三種，Figure 466 列出每個 Feature 屬於哪一種：
-
-- **可以保存**（saveable）：恢復成保存過的值；沒有保存過，就用預設值。
-- **不能保存，也不持續**：回到預設值。Number of Queues（07h）、Asynchronous Event Configuration（0Bh）和 Host Memory Buffer（0Dh）若不能保存，都屬於這一種。
-- **不能保存，但標示為持續**：維持目前的值。
-
-有多個 controller 的 subsystem 還要看範圍：只重設其中一個 controller，scope 比 controller 更大的 Feature（例如整個 namespace 或 NVM Set）不會跟著變，見 Figure 127。個別 Feature 另有規定時，以個別規定為準，更多例子見 [[Q67]]。
-
-### 換一種重設，保留的東西就不同
-
-| 項目 | Controller Reset | Function Level Reset | Conventional Reset、NVM Subsystem Reset |
-|---|---|---|---|
-| AQA、ASQ、ACQ | 保留 | 重設 | 重設 |
-| PMR 暫存器 | 保留 | 重設 | 重設 |
-| CMBMSC | 保留 | 保留 | 重設 |
-| PCI 暫存器 | 不受影響 | 依 PCIe 規則重設 | 依 PCIe 規則重設 |
-
-所以寫測試前，要先記錄這次用哪一種重設。只寫「reset 之後 ASQ 應該還在」，換成 FLR 就不成立。
+換一種重設，保留的範圍也會變。例如 AQA、ASQ、ACQ 只在 Controller Reset 時保留；PCIe 的重設和 NVM Subsystem Reset 會把它們一起清掉。
+--- confuse
+ASQ、ACQ 還在，Admin Queue 就可以接著用 | 保留的是位置。頭尾位置已經歸零，Admin CQ 也要先清乾淨
+I/O queue 的編號和記憶體沒變，就不用重建 | 重設已經刪除所有 I/O queue，要重新建立才能使用
+Feature 會全部回到預設值 | 要看它能不能保存、是否標示為持續，以及影響範圍
+所有重設保留的東西都一樣 | Controller Reset 保留得最多，其他重設會多清掉 AQA、ASQ、ACQ 和 PCI 暫存器

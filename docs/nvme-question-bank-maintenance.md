@@ -3,8 +3,9 @@
 ## 2026-12-19 rewrite, volume by volume
 
 The user asked for a rewrite of the whole bank: a key edition (both posts) that is really short, a detailed
-Chinese HTML with figures and worked values, explanations that answer first, and every question checked against
-the PDFs again. Similar questions may be merged. The decisions are at the top of `AGENTS.md`.
+Chinese HTML that shows which Figures the answer is read from, and every question checked against the PDFs again.
+Every question has the same sections, and the text explains concepts only, without worked values. Similar questions
+may be merged. The decisions are at the top of `AGENTS.md`.
 
 - A rewritten volume is one file, `.ai/nvme-question-bank/volumes/<slug>.md`; `scripts/nvme_qa_volume.py`
   documents the markup and renders it. Figures are text (`bits` and `draw` blocks) turned into inline SVG.
@@ -13,7 +14,8 @@ the PDFs again. Similar questions may be merged. The decisions are at the top of
 - `volume-evidence.json` holds the cited pages and their digests. `--refresh` fails when a Figure caption is not on
   the cited page. A changed citation makes `--check` fail until it is verified against the PDFs again.
 - `tests/test_nvme_qa_volume.py` checks that every original number has one home, that links and anchors resolve, that
-  the key edition stays short, that both languages give the same numbers, and recomputes the worked values.
+  every question has the same sections in order, that the key edition stays short, and that both languages name the
+  same registers and fields.
 
 Source finding: Base 2.4 Figure 38 prints MJR 2h, MNR 3h, TER 0h for both 2.3 and 2.4, so VS alone cannot separate
 them. Checked on the rendered page, not only in extracted text. No errata were supplied; the text says so and does not

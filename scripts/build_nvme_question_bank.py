@@ -242,7 +242,7 @@ REWRITTEN_SCRIPT='''<script>
 def rewritten_nav(slug,lang,standalone):
     zh=lang=='zh'
     if standalone:items=[(url('index',lang,True),'題庫總索引'),(url(slug,'zh'),'重點版'),(url(slug,'en'),'Key points (English)')]
-    else:items=[(url('index',lang),tr('題庫總索引','Question index',lang)),('/DOCS/nvme-question-bank/'+slug+'.html',tr('詳細版（含圖和算例）','Detailed edition (Chinese)',lang)),(url(slug,'en' if zh else 'zh'),tr('English','中文重點版',lang))]
+    else:items=[(url('index',lang),tr('題庫總索引','Question index',lang)),('/DOCS/nvme-question-bank/'+slug+'.html',tr('詳細版（圖表和解說）','Detailed edition (Chinese)',lang)),(url(slug,'en' if zh else 'zh'),tr('English','中文重點版',lang))]
     return '<nav class="qv-top" aria-label="'+tr('題庫與版本','Bank and editions',lang)+'">'+''.join('<a href="'+u+'">'+t+'</a>' for u,t in items)+('<button type="button" data-theme-toggle>切換明暗</button>' if standalone else '')+'</nav>'
 
 def rewritten_body(slug,lang,standalone):

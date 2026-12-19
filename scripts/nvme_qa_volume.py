@@ -1,8 +1,14 @@
 """Question-bank volumes written as one content file each (from 2026-12-19).
 
-`.ai/nvme-question-bank/volumes/<slug>.md` holds, per question, a short Chinese and English answer (the key
-edition: Pages posts) and a full Chinese explanation (the detailed edition: standalone HTML). The markup is a small
-Markdown subset plus two figure fences, so figures stay text in the repository:
+`.ai/nvme-question-bank/volumes/<slug>.md` holds every question in five blocks, always in this order:
+
+    --- zh, --- en    the key edition (Pages posts): three paragraphs each, answer / why / easily confused
+    --- figures       one line per place the answer is read from: SOURCE | where to look | what it tells you
+    --- explain       the Chinese explanation in the detailed edition (standalone HTML)
+    --- confuse       one line per mix-up: what people assume | what is true
+
+SOURCE reads "B §3.5.4 111-112" or "B §3.1.4 F57 73": source letter, section, figures, printed pages. The
+explanation is a small Markdown subset plus two figure fences, so figures stay text in the repository:
 
     ```bits CAPTION          one register row; each line is "31:24 NAME VALUE" or "0 NAME VALUE"
     ```draw WIDTH HEIGHT | ALT TEXT
@@ -12,7 +18,6 @@ Markdown subset plus two figure fences, so figures stay text in the repository:
     caption ...
     ```
 
-`src:` entries read "B §3.5.4 111-112" or "B §3.1.4 F57 73": source letter, section, figures, printed pages.
 The first number after === is the question's anchor; the others were merged into it and keep working anchors.
 """
 from __future__ import annotations
@@ -62,14 +67,21 @@ def load(slug: str) -> dict:
     questions = []
     for block in blocks:
         first, rest = block.split('\n', 1)
-        fields, *parts = re.split(r'^--- (zh|en|detail)\n', rest, flags=re.M)
+        fields, *parts = re.split(r'^--- (zh|en|figures|explain|confuse)\n', rest, flags=re.M)
         info = dict(line.split(': ', 1) for line in fields.strip().split('\n'))
         body = dict(zip(parts[::2], (part.strip('\n') for part in parts[1::2])))
-        if set(body) != {'zh', 'en', 'detail'}:
-            raise ValueError(f'{slug} Q{first}: needs zh, en and detail')
+        if set(body) != {'zh', 'en', 'figures', 'explain', 'confuse'}:
+            raise ValueError(f'{slug} Q{first}: needs zh, en, figures, explain and confuse')
+        key = {lang: body[lang].split('\n\n') for lang in ('zh', 'en')}
+        if any(len(parts) != 3 for parts in key.values()):
+            raise ValueError(f'{slug} Q{first}: a key answer is three paragraphs: answer, why, easily confused')
+        figures = [[cell.strip() for cell in line.split(' | ')] for line in body['figures'].split('\n')]
+        confuse = [[cell.strip() for cell in line.split(' | ')] for line in body['confuse'].split('\n')]
+        if any(len(row) != 3 for row in figures) or any(len(row) != 2 for row in confuse):
+            raise ValueError(f'{slug} Q{first}: figures take three cells and confuse two')
         numbers = [int(value) for value in first.split()]
-        questions.append(dict(id=numbers[0], merged=numbers[1:], title=(info['zh'], info['en']), body=body,
-                              sources=[parse_source(item) for item in info['src'].split(';')]))
+        questions.append(dict(id=numbers[0], merged=numbers[1:], title=(info['zh'], info['en']), key=key, explain=body['explain'],
+                              sources=[parse_source(row[0]) for row in figures], figures=[row[1:] for row in figures], confuse=confuse))
     return dict(slug=slug, title=(meta['zh'], meta['en']), intro=(meta['intro-zh'], meta['intro-en']), questions=questions)
 
 
@@ -222,20 +234,36 @@ def _range(pages: list[int]) -> str:
     return str(pages[0]) if pages[0] == pages[1] else f'{pages[0]}–{pages[1]}'
 
 
+def place(item: dict, lang: str, figure_link, document: bool) -> str:
+    """One cited place, such as "Base 2.4 Figure 41（63 頁）"; a figure links to its field guide when there is one."""
+    label = f'§{item["section"]}'
+    if item['figures']:
+        label = 'Figure ' + _range([item['figures'][0], item['figures'][-1]])
+        target = figure_link(f'{item["doc"]}{item["figures"][0]}')
+        label = f'<a href="{E(target, quote=True)}">{label}</a>' if target else label
+    pages = f'（{_range(item["printed"])} 頁）' if lang == 'zh' else f' (p. {_range(item["printed"])})'
+    return (SOURCES[item['doc']][0] + ' ' if document else '') + label + pages
+
+
 def source_line(question: dict, lang: str, figure_link) -> str:
-    """One line per question, in document order; every figure has its own printed pages and links to its field guide."""
-    zh = lang == 'zh'
-    documents: dict = {}
-    for item in sorted(question['sources'], key=lambda item: ('BNP'.index(item['doc']), item['printed'], item['figures'])):
-        pages = f'（{_range(item["printed"])} 頁）' if zh else f' (p. {_range(item["printed"])})'
-        label = ''
-        if item['figures']:
-            label = 'Figure ' + _range([item['figures'][0], item['figures'][-1]])
-            target = figure_link(f'{item["doc"]}{item["figures"][0]}')
-            label = ' ' + (f'<a href="{E(target, quote=True)}">{label}</a>' if target else label)
-        documents.setdefault(item['doc'], []).append(f'§{item["section"]}{label}{pages}')
+    zh, documents = lang == 'zh', {}
+    for item in question['sources']:
+        documents.setdefault(item['doc'], []).append(place(item, lang, figure_link, False))
     body = ('；' if zh else '; ').join(f'{SOURCES[doc][0]} ' + ('、' if zh else ', ').join(parts) for doc, parts in documents.items())
-    return f'<p class="qv-source">{"來源：" if zh else "Sources: "}{body}</p>'
+    return f'<p class="qv-source">{"答案來自：" if zh else "Read from: "}{body}</p>'
+
+
+# Every question has the same parts in the same order (user decision, 2026-12-19).
+KEY_PARTS = {'zh': ('答案', '原因', '容易搞混'), 'en': ('Answer', 'Why', 'Easily confused')}
+DETAIL_PARTS = ('答案', '答案在哪幾張圖表', '解說', '容易搞混')
+
+
+def _table(head: tuple, rows: list[list[str]]) -> str:
+    """The two fixed tables. Every cell names its column, so a phone can show a row as a short labelled list."""
+    body = ''.join('<tr>' + f'<th scope="row" data-label="{head[0]}">{row[0]}</th>'
+                   + ''.join(f'<td data-label="{name}">{cell}</td>' for name, cell in zip(head[1:], row[1:])) + '</tr>' for row in rows)
+    return ('<div class="qr-table qv-table qv-stack"><table><thead><tr>'
+            + ''.join(f'<th scope="col">{cell}</th>' for cell in head) + f'</tr></thead><tbody>{body}</tbody></table></div>')
 
 
 def badge(question: dict) -> str:
@@ -250,10 +278,18 @@ def question_html(question: dict, lang: str, detailed: bool, link, figure_link, 
     anchors = ''.join(f'<span class="qv-anchor" id="q-{number:03d}"></span>' for number in question['merged'] if number in local)
     out = [f'<article class="qv-question" id="{qid}" data-question="{question["id"]}" data-merged="{" ".join(map(str, question["merged"]))}">{anchors}'
            f'<h2><span class="qv-number">{badge(question)}</span>{E(space(question["title"][lang == "en"]) if lang == "zh" else question["title"][1])}</h2>',
-           writer.blocks(question['body']['detail' if detailed else lang])]
-    if not detailed:
-        out.append(f'<p class="qv-more"><a href="{E(detail_url, quote=True)}#{qid}">' + ('看完整推導、圖和算例' if lang == 'zh' else 'Full explanation with figures (Chinese)') + '</a></p>')
-    out.append(source_line(question, lang, figure_link))
+           ]
+    if detailed:
+        sections = (f'<p class="qv-answer">{writer.inline(question["key"]["zh"][0])}</p>',
+                    _table(('圖表或章節', '看哪裡', '讀出什麼'), [[place(item, 'zh', figure_link, True), *map(writer.inline, row)]
+                                                     for item, row in zip(question['sources'], question['figures'])]),
+                    writer.blocks(question['explain']),
+                    _table(('容易以為', '其實'), [[writer.inline(cell) for cell in row] for row in question['confuse']]))
+        out += [f'<section><h3>{title}</h3>{section}</section>' for title, section in zip(DETAIL_PARTS, sections)]
+    else:
+        out += [f'<h3>{title}</h3><p>{writer.inline(text)}</p>' for title, text in zip(KEY_PARTS[lang], question['key'][lang])]
+        out.append(source_line(question, lang, figure_link))
+        out.append(f'<p class="qv-more"><a href="{E(detail_url, quote=True)}#{qid}">' + ('看詳細版的圖表和解說' if lang == 'zh' else 'Detailed explanation with figures (Chinese)') + '</a></p>')
     return '\n'.join(out + ['</article>'])
 
 
@@ -261,8 +297,8 @@ def volume_html(volume: dict, lang: str, detailed: bool, link, figure_link, deta
     """moved: this volume's numbers that were merged into a question of another volume, as {number: new number}."""
     zh = lang == 'zh'
     edition = ('詳細版' if detailed else '重點版') if zh else 'Key points'
-    note = ('數值例子都是教學用的假設值，不是量測結果；尾碼 h 是十六進位，b 是二進位。Status 寫成 SCT/SC，例如 1/02h。來源標的是文件上印的頁碼，Base 2.4 的 PDF 頁碼要再加 26。' if zh else
-            'Number examples are teaching values, not measurements. h marks hexadecimal and b binary; a status is written SCT/SC, such as 1/02h. Sources give printed page numbers; add 26 for the PDF page in Base 2.4.')
+    note = ('undefined 表示規格沒有規定結果。頁碼是文件上印的頁碼，Base 2.4 的 PDF 頁碼要再加 26。' if zh else
+            'Undefined means the specification sets no result. Page numbers are the printed ones; add 26 for the PDF page in Base 2.4.')
     out = [f'<header><p class="qv-edition">{("NVMe 自問自答題庫 · " if zh else "NVMe self-study bank · ") + edition}</p>'
            # The site layout already prints a post's title.
            + (f'<h1>{E(volume["title"][0])}</h1>' if detailed else '')
