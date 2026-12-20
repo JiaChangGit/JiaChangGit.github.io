@@ -24,6 +24,7 @@ last_modified_at: 2026-12-20
 <li><a href="#q-153"><span class="qv-number">Q153</span>A test has ended. How do you tell passed, failed and aborted apart?</a></li>
 <li><a href="#q-155"><span class="qv-number">Q155</span>The test failed. How do you find where?</a></li>
 <li><a href="#q-156"><span class="qv-number">Q156</span>The test is over, but its result is not in the list. Why?</a></li>
+<li><a href="#q-356"><span class="qv-number">Q356</span>Is a Host-Initiated Refresh a test, and when is it useful?</a></li>
 </ol></nav>
 <article class="qv-question" id="q-149" data-question="149" data-merged=""><h2><span class="qv-number">Q149</span>What does a self-test cover?</h2>
 <h3>Answer</h3><p>NSID decides. With 0 only the controller is tested, a given namespace adds that one, and the broadcast value covers every namespace this controller can reach.</p>
@@ -73,6 +74,13 @@ last_modified_at: 2026-12-20
 <h3>Easily confused</h3><p>A common mistake is to take the first entry for the present test when it belongs to the previous one, because this one never started.</p>
 <p class="qv-source">Read from: Base 2.4 <a href="/nvme/figure-reference/maintenance/en/#figure-b218">Figure 218</a> (p. 230), §5.2.13.1.7 (p. 229), <a href="/nvme/figure-reference/maintenance/en/#figure-b219">Figure 219</a> (p. 232)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/self-test.html#q-156">Detailed explanation with figures (Chinese)</a></p>
+</article>
+<article class="qv-question" id="q-356" data-question="356" data-merged=""><h2><span class="qv-number">Q356</span>Is a Host-Initiated Refresh a test, and when is it useful?</h2>
+<h3>Answer</h3><p>It uses the self-test command, but its purpose is maintenance. The controller checks the media and rewrites data that has become error-prone, without changing what the user stored.</p>
+<h3>Why</h3><p>It suits a device that has been without power for a long time or has been through extreme temperatures.</p>
+<h3>Easily confused</h3><p>It always covers all media in the subsystem, whatever NSID is given. A reset aborts it, and it has to be started again.</p>
+<p class="qv-source">Read from: Base 2.4 §8.1.13 (p. 652), §8.1.13 (p. 652–653), <a href="/nvme/figure-reference/identify/en/#figure-b338">Figure 338</a> (p. 359)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/self-test.html#q-356">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <section class="qv-moved"><h2>Questions merged into other volumes</h2><ul><li id="q-154">Q154 → <a href="/nvme/question-bank/asynchronous-events/en/#q-089">Q89</a></li></ul></section>
 </main></div>

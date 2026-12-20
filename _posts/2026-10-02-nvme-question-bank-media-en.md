@@ -23,6 +23,7 @@ last_modified_at: 2026-12-20
 <li><a href="#q-271"><span class="qv-number">Q271</span>How does a write say which pile it belongs to?</a></li>
 <li><a href="#q-272"><span class="qv-number">Q272</span>A Media Unit is nearly worn out. Is the namespace on it lost?</a></li>
 <li><a href="#q-274"><span class="qv-number">Q274</span>How does the host learn that the media is getting worse?</a></li>
+<li><a href="#q-355"><span class="qv-number">Q355</span>Can one ask in advance which LBAs may become unreadable?</a></li>
 <li><a href="#q-275"><span class="qv-number">Q275</span>Does the same number always mean the same thing?</a></li>
 </ol></nav>
 <article class="qv-question" id="q-268" data-question="268" data-merged=""><h2><span class="qv-number">Q268</span>Are domain, Set, Group and Media Unit nested layers?</h2>
@@ -66,6 +67,13 @@ last_modified_at: 2026-12-20
 <h3>Easily confused</h3><p>For what happened in the past, look at the Persistent Event Log, provided that the device supports and records such events.</p>
 <p class="qv-source">Read from: Base 2.4 <a href="/nvme/figure-reference/logs/en/#figure-b213">Figure 213</a> (p. 221–222), <a href="/nvme/figure-reference/logs/en/#figure-b225">Figure 225</a> (p. 238), Figure 243 (p. 255)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/media.html#q-274">Detailed explanation with figures (Chinese)</a></p>
+</article>
+<article class="qv-question" id="q-355" data-question="355" data-merged=""><h2><span class="qv-number">Q355</span>Can one ask in advance which LBAs may become unreadable?</h2>
+<h3>Answer</h3><p>Yes, on a device that supports Get LBA Status. The controller lists ranges of LBAs that may be unrecoverable, and the host can rewrite them from another copy early.</p>
+<h3>Why</h3><p>There are two ways to ask. One returns what the controller already knows and is quick. The other has it scan a range now, which is more complete but slow.</p>
+<h3>Easily confused</h3><p>A listed LBA only may be unreadable, and one that is not listed is not guaranteed to be fine.</p>
+<p class="qv-source">Read from: NVM Command Set 1.3 §5.2.1 (p. 119–120), Figure 138 (p. 114), §4.2.1.1.2 (p. 115–116)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/media.html#q-355">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-275" data-question="275" data-merged=""><h2><span class="qv-number">Q275</span>Does the same number always mean the same thing?</h2>
 <h3>Answer</h3><p>First see over what range the number holds. NVMSETID and ENDGID are unique in the whole subsystem. Media Unit and Channel numbers are unique only within a domain.</p>

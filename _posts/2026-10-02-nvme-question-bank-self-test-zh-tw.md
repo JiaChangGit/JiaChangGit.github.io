@@ -24,6 +24,7 @@ last_modified_at: 2026-12-20
 <li><a href="#q-153"><span class="qv-number">Q153</span>測試結束了，怎麼分辨通過、失敗和中止？</a></li>
 <li><a href="#q-155"><span class="qv-number">Q155</span>測試失敗了，怎麼知道壞在哪裡？</a></li>
 <li><a href="#q-156"><span class="qv-number">Q156</span>測試做完了，清單裡卻找不到這次的結果，為什麼？</a></li>
+<li><a href="#q-356"><span class="qv-number">Q356</span>Host-Initiated Refresh 是測試嗎？什麼時候用？</a></li>
 </ol></nav>
 <article class="qv-question" id="q-149" data-question="149" data-merged=""><h2><span class="qv-number">Q149</span>自我測試會測到哪些東西？</h2>
 <h3>答案</h3><p>由 NSID 決定。填 0 只測 controller；填某個 namespace 就多測那一個；填廣播值，會測這個 controller 看得到的所有 namespace。</p>
@@ -73,6 +74,13 @@ last_modified_at: 2026-12-20
 <h3>容易搞混</h3><p>常見的誤會是拿第一筆當成這次的結果，其實那是上一次的，因為這次根本沒有開始。</p>
 <p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/maintenance/zh-tw/#figure-b218">Figure 218</a>（230 頁）、§5.2.13.1.7（229 頁）、<a href="/nvme/figure-reference/maintenance/zh-tw/#figure-b219">Figure 219</a>（232 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/self-test.html#q-156">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-356" data-question="356" data-merged=""><h2><span class="qv-number">Q356</span>Host-Initiated Refresh 是測試嗎？什麼時候用？</h2>
+<h3>答案</h3><p>它借用自我測試的命令，但目的是保養。controller 會檢查媒體，把容易出錯的資料重新寫好，不會改變使用者的資料。</p>
+<h3>原因</h3><p>適合放了很久沒通電，或經歷過高溫低溫的裝置。</p>
+<h3>容易搞混</h3><p>它一定處理整個 subsystem 的媒體，不管 NSID 填什麼。遇到重設會中止，要重新開始。</p>
+<p class="qv-source">答案來自：Base 2.4 §8.1.13（652 頁）、§8.1.13（652–653 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（359 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/self-test.html#q-356">看詳細版的圖表和解說</a></p>
 </article>
 <section class="qv-moved"><h2>併到其他冊的題目</h2><ul><li id="q-154">Q154 → <a href="/nvme/question-bank/asynchronous-events/zh-tw/#q-089">Q89</a></li></ul></section>
 </main></div>

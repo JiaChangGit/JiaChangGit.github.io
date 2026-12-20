@@ -31,7 +31,7 @@
 ## Log Page：查詢狀態、記錄和支援能力 | Log pages: status, history and support
 69 71 70 74 75 77 343 344 78 79 81
 ## 媒體與資源歸屬：資料放在哪一塊 | Media and ownership: which part holds the data
-268 269 270 271 272 274 275
+268 269 270 271 272 274 355 275
 ## HMB、CMB 與 PMR：記憶體借來借去 | HMB, CMB and PMR: memory lent in both directions
 223 224 226 228 231 232 235
 ## Namespace：建立、附加、刪除 | Namespaces: create, attach and delete
@@ -51,6 +51,6 @@
 ## 安全：上鎖、解鎖與禁止命令 | Security: locking, unlocking and prohibiting commands
 237 238 240 242 243 244 245
 ## 自我測試：讓裝置檢查自己 | Self-test: letting the device check itself
-149 150 151 152 153 155 156
+149 150 151 152 153 155 156 356
 ## 多個 controller 與虛擬化 | Multiple controllers and virtualization
 246 254 253 255 249 252

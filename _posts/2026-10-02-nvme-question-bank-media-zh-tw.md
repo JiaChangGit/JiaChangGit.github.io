@@ -23,6 +23,7 @@ last_modified_at: 2026-12-20
 <li><a href="#q-271"><span class="qv-number">Q271</span>寫入時，怎麼說「這筆放那一堆」？</a></li>
 <li><a href="#q-272"><span class="qv-number">Q272</span>某個 Media Unit 快用完了，上面的 namespace 就不能用了嗎？</a></li>
 <li><a href="#q-274"><span class="qv-number">Q274</span>媒體狀況變差時，會從哪裡知道？</a></li>
+<li><a href="#q-355"><span class="qv-number">Q355</span>哪些 LBA 以後可能讀不出來，可以先問出來嗎？</a></li>
 <li><a href="#q-275"><span class="qv-number">Q275</span>編號一樣，指的就是同一個東西嗎？</a></li>
 </ol></nav>
 <article class="qv-question" id="q-268" data-question="268" data-merged=""><h2><span class="qv-number">Q268</span>Domain、Set、Group、Media Unit，是一層包一層嗎？</h2>
@@ -66,6 +67,13 @@ last_modified_at: 2026-12-20
 <h3>容易搞混</h3><p>想知道過去發生過什麼，看 Persistent Event Log，前提是裝置有支援並記錄這類事件。</p>
 <p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/logs/zh-tw/#figure-b213">Figure 213</a>（221–222 頁）、<a href="/nvme/figure-reference/logs/zh-tw/#figure-b225">Figure 225</a>（238 頁）、Figure 243（255 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/media.html#q-274">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-355" data-question="355" data-merged=""><h2><span class="qv-number">Q355</span>哪些 LBA 以後可能讀不出來，可以先問出來嗎？</h2>
+<h3>答案</h3><p>支援 Get LBA Status 的裝置可以。controller 會列出「可能救不回來」的 LBA 範圍，Host 就能趁早從備份重新寫一次。</p>
+<h3>原因</h3><p>有兩種問法：只問 controller 已經知道的，很快；或要求它現在掃描指定的範圍，比較完整，但很花時間。</p>
+<h3>容易搞混</h3><p>名單上的 LBA 只是「可能」讀不出來，沒有列出的也不保證沒有問題。</p>
+<p class="qv-source">答案來自：NVM Command Set 1.3 §5.2.1（119–120 頁）、Figure 138（114 頁）、§4.2.1.1.2（115–116 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/media.html#q-355">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-275" data-question="275" data-merged=""><h2><span class="qv-number">Q275</span>編號一樣，指的就是同一個東西嗎？</h2>
 <h3>答案</h3><p>先看編號屬於哪個範圍。NVMSETID 和 ENDGID 在整個 subsystem 裡唯一，Media Unit 和 Channel 的編號只在一個 domain 裡唯一。</p>
