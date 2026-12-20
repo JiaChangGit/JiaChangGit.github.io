@@ -17,7 +17,13 @@
         54
       ],
       "group": "init",
-      "page_text_sha256": "5f9dbd39f1e6400843bb1bf3253c4a9674759f034c73948aacbf43e1b46f99b3"
+      "page_text_sha256": "5f9dbd39f1e6400843bb1bf3253c4a9674759f034c73948aacbf43e1b46f99b3",
+      "zh": "暫存器總覽：每個暫存器和 Doorbell 在哪裡",
+      "tags": [
+        "MMIO",
+        "doorbell",
+        "OFST"
+      ]
     },
     "B36": {
       "source_id": "NVME-BASE-2.4",
@@ -33,7 +39,18 @@
         58
       ],
       "group": "init",
-      "page_text_sha256": "6c12601e577b4188234dfe7ac45f2003b69bd4164f1d5128e63024e301154555"
+      "page_text_sha256": "6c12601e577b4188234dfe7ac45f2003b69bd4164f1d5128e63024e301154555",
+      "zh": "CAP：controller 的能力",
+      "tags": [
+        "CAP",
+        "MQES",
+        "MPSMIN",
+        "MPSMAX",
+        "DSTRD",
+        "TO",
+        "CRMS",
+        "CSS"
+      ]
     },
     "B41": {
       "source_id": "NVME-BASE-2.4",
@@ -49,7 +66,17 @@
         63
       ],
       "group": "init",
-      "page_text_sha256": "39db072f1ffd55a60cb266851aaf848c0b4eddf3a3c9080b24147cdf7a3139a6"
+      "page_text_sha256": "39db072f1ffd55a60cb266851aaf848c0b4eddf3a3c9080b24147cdf7a3139a6",
+      "zh": "CC：Host 選了什麼",
+      "tags": [
+        "CC",
+        "EN",
+        "MPS",
+        "IOSQES",
+        "IOCQES",
+        "SHN",
+        "CRIME"
+      ]
     },
     "B42": {
       "source_id": "NVME-BASE-2.4",
@@ -65,7 +92,15 @@
         65
       ],
       "group": "init",
-      "page_text_sha256": "4431984f1568d054c201856d8e24d8b1605f09f2d686dcbdde85708a75e43ba2"
+      "page_text_sha256": "4431984f1568d054c201856d8e24d8b1605f09f2d686dcbdde85708a75e43ba2",
+      "zh": "CSTS：controller 現在的狀態",
+      "tags": [
+        "CSTS",
+        "RDY",
+        "CFS",
+        "SHST",
+        "ST"
+      ]
     },
     "B43": {
       "source_id": "NVME-BASE-2.4",
@@ -81,7 +116,13 @@
         66
       ],
       "group": "init",
-      "page_text_sha256": "6a420a23e741e4695e7cc1270f8953ea502263bd43f9d223705deadeee90d934"
+      "page_text_sha256": "6a420a23e741e4695e7cc1270f8953ea502263bd43f9d223705deadeee90d934",
+      "zh": "NSSR：觸發整個 subsystem 重設",
+      "tags": [
+        "NSSR",
+        "NSSRC",
+        "NSSRS"
+      ]
     },
     "B44": {
       "source_id": "NVME-BASE-2.4",
@@ -97,7 +138,14 @@
         66
       ],
       "group": "init",
-      "page_text_sha256": "6a420a23e741e4695e7cc1270f8953ea502263bd43f9d223705deadeee90d934"
+      "page_text_sha256": "6a420a23e741e4695e7cc1270f8953ea502263bd43f9d223705deadeee90d934",
+      "zh": "AQA：Admin queue 的長度",
+      "tags": [
+        "AQA",
+        "ASQS",
+        "ACQS",
+        "queue depth"
+      ]
     },
     "B45": {
       "source_id": "NVME-BASE-2.4",
@@ -113,7 +161,14 @@
         66
       ],
       "group": "init",
-      "page_text_sha256": "6a420a23e741e4695e7cc1270f8953ea502263bd43f9d223705deadeee90d934"
+      "page_text_sha256": "6a420a23e741e4695e7cc1270f8953ea502263bd43f9d223705deadeee90d934",
+      "zh": "ASQ：Admin SQ 的位址",
+      "tags": [
+        "ASQ",
+        "ASQB",
+        "Admin SQ",
+        "alignment"
+      ]
     },
     "B46": {
       "source_id": "NVME-BASE-2.4",
@@ -129,7 +184,14 @@
         67
       ],
       "group": "init",
-      "page_text_sha256": "a8fe4d05398758f3c998009d1bd6ec4e6f9b08c7136bae1a45668a62607c0e04"
+      "page_text_sha256": "a8fe4d05398758f3c998009d1bd6ec4e6f9b08c7136bae1a45668a62607c0e04",
+      "zh": "ACQ：Admin CQ 的位址",
+      "tags": [
+        "ACQ",
+        "ACQB",
+        "Admin CQ",
+        "interrupt vector 0"
+      ]
     },
     "B57": {
       "source_id": "NVME-BASE-2.4",
@@ -145,7 +207,14 @@
         73
       ],
       "group": "init",
-      "page_text_sha256": "c79491d99e3301f0f0277ac9feb368be32e4ddbac33aa4f3cd2beca8024ca8dd"
+      "page_text_sha256": "c79491d99e3301f0f0277ac9feb368be32e4ddbac33aa4f3cd2beca8024ca8dd",
+      "zh": "CRTO：兩種 ready 各要等多久",
+      "tags": [
+        "CRTO",
+        "CRIMT",
+        "CRWMT",
+        "ready timeout"
+      ]
     },
     "B92": {
       "source_id": "NVME-BASE-2.4",
@@ -161,7 +230,15 @@
         140
       ],
       "group": "command",
-      "page_text_sha256": "a13b09211fdfe4744bb00507d6bbc20b3ae762bef352032fc8c0f69878f98b5c"
+      "page_text_sha256": "a13b09211fdfe4744bb00507d6bbc20b3ae762bef352032fc8c0f69878f98b5c",
+      "zh": "CDW0：命令編號和 CID",
+      "tags": [
+        "CDW0",
+        "OPC",
+        "CID",
+        "PSDT",
+        "FUSE"
+      ]
     },
     "B93": {
       "source_id": "NVME-BASE-2.4",
@@ -177,7 +254,16 @@
         142
       ],
       "group": "command",
-      "page_text_sha256": "7e7eba277cd803cbef231f13e05d7684258847cfbb1b9e706d098bc1c72b2ecf"
+      "page_text_sha256": "7e7eba277cd803cbef231f13e05d7684258847cfbb1b9e706d098bc1c72b2ecf",
+      "zh": "所有命令共用的格式",
+      "tags": [
+        "SQE",
+        "NSID",
+        "MPTR",
+        "DPTR",
+        "CDW10",
+        "PRP2"
+      ]
     },
     "B97": {
       "source_id": "NVME-BASE-2.4",
@@ -193,7 +279,15 @@
         144
       ],
       "group": "command",
-      "page_text_sha256": "c9cbca87bc308f0035d6c3eae931692f139e5f82af5af007047197778bdea591"
+      "page_text_sha256": "c9cbca87bc308f0035d6c3eae931692f139e5f82af5af007047197778bdea591",
+      "zh": "CQE 的整體格式",
+      "tags": [
+        "CQE",
+        "DW0",
+        "DW1",
+        "DW2",
+        "DW3"
+      ]
     },
     "B98": {
       "source_id": "NVME-BASE-2.4",
@@ -209,7 +303,13 @@
         144
       ],
       "group": "command",
-      "page_text_sha256": "c9cbca87bc308f0035d6c3eae931692f139e5f82af5af007047197778bdea591"
+      "page_text_sha256": "c9cbca87bc308f0035d6c3eae931692f139e5f82af5af007047197778bdea591",
+      "zh": "CQE Dword 2：SQID 和 SQHD",
+      "tags": [
+        "SQID",
+        "SQHD",
+        "CQE DW2"
+      ]
     },
     "B99": {
       "source_id": "NVME-BASE-2.4",
@@ -225,7 +325,15 @@
         145
       ],
       "group": "command",
-      "page_text_sha256": "e452050f851f8248d6a88b9a4b429e17daeff61609f63f86d1c5ea025bec90b9"
+      "page_text_sha256": "e452050f851f8248d6a88b9a4b429e17daeff61609f63f86d1c5ea025bec90b9",
+      "zh": "CQE Dword 3：Phase Tag、CID 和 Status",
+      "tags": [
+        "CID",
+        "P",
+        "Phase Tag",
+        "STATUS",
+        "CQE DW3"
+      ]
     },
     "B101": {
       "source_id": "NVME-BASE-2.4",
@@ -241,7 +349,16 @@
         146
       ],
       "group": "command",
-      "page_text_sha256": "52048fbcfefc16c5bed2223ba1024ca4de3b527e38a298378456883a26924d78"
+      "page_text_sha256": "52048fbcfefc16c5bed2223ba1024ca4de3b527e38a298378456883a26924d78",
+      "zh": "Status：分成哪幾部分",
+      "tags": [
+        "SCT",
+        "SC",
+        "DNR",
+        "M",
+        "CRD",
+        "ACRE"
+      ]
     },
     "B102": {
       "source_id": "NVME-BASE-2.4",
@@ -257,7 +374,15 @@
         146
       ],
       "group": "command",
-      "page_text_sha256": "ab5b4e03c45470487299620e15ff145c5774f270f3a76326002ce828b79d5ef6"
+      "page_text_sha256": "ab5b4e03c45470487299620e15ff145c5774f270f3a76326002ce828b79d5ef6",
+      "zh": "SCT：該查哪張錯誤表",
+      "tags": [
+        "SCT",
+        "Generic",
+        "Command Specific",
+        "Media",
+        "Path Related"
+      ]
     },
     "B103": {
       "source_id": "NVME-BASE-2.4",
@@ -273,7 +398,14 @@
         150
       ],
       "group": "command",
-      "page_text_sha256": "86ab7f3ee92ef5d9fd8a1ed2b59ced73f3b8bfe84f7ef53471bc285190e76aba"
+      "page_text_sha256": "86ab7f3ee92ef5d9fd8a1ed2b59ced73f3b8bfe84f7ef53471bc285190e76aba",
+      "zh": "通用的錯誤",
+      "tags": [
+        "generic status",
+        "Invalid Field",
+        "Invalid Namespace",
+        "SC"
+      ]
     },
     "B104": {
       "source_id": "NVME-BASE-2.4",
@@ -289,7 +421,14 @@
         152
       ],
       "group": "command",
-      "page_text_sha256": "48eebdee15d25db6cfe45153cc91ec21e5fabf2c2b98dd00c19ac7e52fb1dc0c"
+      "page_text_sha256": "48eebdee15d25db6cfe45153cc91ec21e5fabf2c2b98dd00c19ac7e52fb1dc0c",
+      "zh": "命令專屬的錯誤",
+      "tags": [
+        "command specific",
+        "queue error",
+        "firmware status",
+        "SCT 1"
+      ]
     },
     "B107": {
       "source_id": "NVME-BASE-2.4",
@@ -305,7 +444,15 @@
         155
       ],
       "group": "command",
-      "page_text_sha256": "ff9f4b3b4b8f4b421b7df816a148b672d836c275414b25361a95cbd9ace6faca"
+      "page_text_sha256": "ff9f4b3b4b8f4b421b7df816a148b672d836c275414b25361a95cbd9ace6faca",
+      "zh": "媒體和資料完整性的錯誤",
+      "tags": [
+        "SCT 2",
+        "Guard",
+        "Application Tag",
+        "Reference Tag",
+        "Media Error"
+      ]
     },
     "B110": {
       "source_id": "NVME-BASE-2.4",
@@ -321,7 +468,14 @@
         158
       ],
       "group": "command",
-      "page_text_sha256": "3e6ff28b4382bac2b281867bf3cb1b642bb09b19220b56a7dc73ff6d863fcd15"
+      "page_text_sha256": "3e6ff28b4382bac2b281867bf3cb1b642bb09b19220b56a7dc73ff6d863fcd15",
+      "zh": "PRP：頁的位址和 offset",
+      "tags": [
+        "PRP",
+        "Page Base Address",
+        "offset",
+        "CC.MPS"
+      ]
     },
     "B111": {
       "source_id": "NVME-BASE-2.4",
@@ -337,7 +491,14 @@
         158
       ],
       "group": "command",
-      "page_text_sha256": "3e6ff28b4382bac2b281867bf3cb1b642bb09b19220b56a7dc73ff6d863fcd15"
+      "page_text_sha256": "3e6ff28b4382bac2b281867bf3cb1b642bb09b19220b56a7dc73ff6d863fcd15",
+      "zh": "PRP：什麼時候可以有 offset",
+      "tags": [
+        "PBAO",
+        "PRP1",
+        "PRP2",
+        "alignment"
+      ]
     },
     "B113": {
       "source_id": "NVME-BASE-2.4",
@@ -353,7 +514,13 @@
         159
       ],
       "group": "command",
-      "page_text_sha256": "1d21ebad77b7278eb4f17404be63d4e2491e9dda8dd9835ad7da23f456c187ac"
+      "page_text_sha256": "1d21ebad77b7278eb4f17404be63d4e2491e9dda8dd9835ad7da23f456c187ac",
+      "zh": "PRP List：不連續的頁怎麼排",
+      "tags": [
+        "PRP List",
+        "page chain",
+        "non-contiguous"
+      ]
     },
     "B114": {
       "source_id": "NVME-BASE-2.4",
@@ -369,7 +536,13 @@
         161
       ],
       "group": "command",
-      "page_text_sha256": "7f2b6c3babec39efdd322397b4448e8be1f81dd2816bbfa3b06f9a8460170a90"
+      "page_text_sha256": "7f2b6c3babec39efdd322397b4448e8be1f81dd2816bbfa3b06f9a8460170a90",
+      "zh": "SGL 的錯誤和對應的 Status",
+      "tags": [
+        "SGL validation",
+        "Invalid Number of SGL Descriptors",
+        "Invalid SGL Segment Descriptor"
+      ]
     },
     "B116": {
       "source_id": "NVME-BASE-2.4",
@@ -385,7 +558,14 @@
         161
       ],
       "group": "command",
-      "page_text_sha256": "7f2b6c3babec39efdd322397b4448e8be1f81dd2816bbfa3b06f9a8460170a90"
+      "page_text_sha256": "7f2b6c3babec39efdd322397b4448e8be1f81dd2816bbfa3b06f9a8460170a90",
+      "zh": "SGL 描述子：種類在哪裡",
+      "tags": [
+        "SGLID",
+        "SGLDT",
+        "SGLDST",
+        "descriptor"
+      ]
     },
     "B119": {
       "source_id": "NVME-BASE-2.4",
@@ -401,7 +581,14 @@
         163
       ],
       "group": "command",
-      "page_text_sha256": "0146cf7d0c81c2658729a1eeaf1b0ccf3fd1851bdd5e7ae3da1f5c5c9dc90682"
+      "page_text_sha256": "0146cf7d0c81c2658729a1eeaf1b0ccf3fd1851bdd5e7ae3da1f5c5c9dc90682",
+      "zh": "SGL Data Block：指到資料",
+      "tags": [
+        "SGL Data Block",
+        "ADDR",
+        "LEN",
+        "SGLS"
+      ]
     },
     "B121": {
       "source_id": "NVME-BASE-2.4",
@@ -417,7 +604,14 @@
         163
       ],
       "group": "command",
-      "page_text_sha256": "d7fb19d3fd44be8ba268966bf1baefda414d171c134f42416f7345c3d73b33e4"
+      "page_text_sha256": "d7fb19d3fd44be8ba268966bf1baefda414d171c134f42416f7345c3d73b33e4",
+      "zh": "SGL Segment：指到下一段清單",
+      "tags": [
+        "SGL Segment",
+        "type 2",
+        "LEN",
+        "ADDR"
+      ]
     },
     "B122": {
       "source_id": "NVME-BASE-2.4",
@@ -433,7 +627,13 @@
         164
       ],
       "group": "command",
-      "page_text_sha256": "70901564517bc48685410b12f4144d98df72a0870788f7510066d5589c6c587d"
+      "page_text_sha256": "70901564517bc48685410b12f4144d98df72a0870788f7510066d5589c6c587d",
+      "zh": "SGL Last Segment：指到最後一段清單",
+      "tags": [
+        "SGL Last Segment",
+        "type 3",
+        "last segment"
+      ]
     },
     "B333": {
       "source_id": "NVME-BASE-2.4",
@@ -449,7 +649,13 @@
         337
       ],
       "group": "identify",
-      "page_text_sha256": "214bcb069b3ea043a2626d46d1b868065d9fa4faed21b902ca5850421f782aee"
+      "page_text_sha256": "214bcb069b3ea043a2626d46d1b868065d9fa4faed21b902ca5850421f782aee",
+      "zh": "Identify 的 Dword 10：選哪一種結構",
+      "tags": [
+        "Identify",
+        "CNS",
+        "CNTID"
+      ]
     },
     "B336": {
       "source_id": "NVME-BASE-2.4",
@@ -465,7 +671,15 @@
         339
       ],
       "group": "identify",
-      "page_text_sha256": "822d0a2e9c7121a442b9c4352b1497206acf3d3f5efb5ec83ef38678aa7f043e"
+      "page_text_sha256": "822d0a2e9c7121a442b9c4352b1497206acf3d3f5efb5ec83ef38678aa7f043e",
+      "zh": "CNS 總表：有哪些結構可以問",
+      "tags": [
+        "CNS",
+        "NSID",
+        "CNTID",
+        "CSI",
+        "Identify list"
+      ]
     },
     "B338": {
       "source_id": "NVME-BASE-2.4",
@@ -481,7 +695,22 @@
         382
       ],
       "group": "identify",
-      "page_text_sha256": "feba575267a5e47942ba3dd0db8b59d9ed88c0f3b53624d48884f62cc2df1866"
+      "page_text_sha256": "feba575267a5e47942ba3dd0db8b59d9ed88c0f3b53624d48884f62cc2df1866",
+      "zh": "Identify Controller：能力和限制",
+      "tags": [
+        "Identify Controller",
+        "MDTS",
+        "OACS",
+        "ONCS",
+        "LPA",
+        "ELPE",
+        "FRMW",
+        "SANICAP",
+        "SQES",
+        "CQES",
+        "SGLS",
+        "NPSS"
+      ]
     },
     "B342": {
       "source_id": "NVME-BASE-2.4",
@@ -497,7 +726,17 @@
         388
       ],
       "group": "identify",
-      "page_text_sha256": "41689031a5b9a7e7fd8b2d3493e11234ce77f0c6a52a9526006b8d21816c0927"
+      "page_text_sha256": "41689031a5b9a7e7fd8b2d3493e11234ce77f0c6a52a9526006b8d21816c0927",
+      "zh": "Namespace 識別碼的格式",
+      "tags": [
+        "NIDT",
+        "NIDL",
+        "NID",
+        "EUI64",
+        "NGUID",
+        "UUID",
+        "CSI"
+      ]
     },
     "B346": {
       "source_id": "NVME-BASE-2.4",
@@ -513,7 +752,17 @@
         394
       ],
       "group": "identify",
-      "page_text_sha256": "2de967f458185b74203e9857fa034d61d34f02e7bc04f8a1ed6c59b7c20b3e91"
+      "page_text_sha256": "2de967f458185b74203e9857fa034d61d34f02e7bc04f8a1ed6c59b7c20b3e91",
+      "zh": "Namespace 的共通狀態",
+      "tags": [
+        "NSTAT",
+        "NRDY",
+        "NSATTR",
+        "FPI",
+        "ENDGID",
+        "NVMSETID",
+        "ANAGRPID"
+      ]
     },
     "B198": {
       "source_id": "NVME-BASE-2.4",
@@ -529,7 +778,16 @@
         210
       ],
       "group": "features",
-      "page_text_sha256": "0c3208fd970a568ec39d8f3e48d3e0f301e7fec7cea0a19c520e5a4299c8487f"
+      "page_text_sha256": "0c3208fd970a568ec39d8f3e48d3e0f301e7fec7cea0a19c520e5a4299c8487f",
+      "zh": "Get Features：要讀哪一種內容",
+      "tags": [
+        "Get Features",
+        "FID",
+        "SEL",
+        "current",
+        "default",
+        "saved"
+      ]
     },
     "B201": {
       "source_id": "NVME-BASE-2.4",
@@ -545,7 +803,14 @@
         212
       ],
       "group": "features",
-      "page_text_sha256": "70b8f7340f05cdb70ee3ff9111fff5d36bec060590bb62e5b486c6dd8cc5f613"
+      "page_text_sha256": "70b8f7340f05cdb70ee3ff9111fff5d36bec060590bb62e5b486c6dd8cc5f613",
+      "zh": "Feature 的能力：能不能改、能不能保存",
+      "tags": [
+        "SEL 3",
+        "CHANG",
+        "NSSPEC",
+        "SVBL"
+      ]
     },
     "B464": {
       "source_id": "NVME-BASE-2.4",
@@ -561,7 +826,14 @@
         457
       ],
       "group": "features",
-      "page_text_sha256": "f4c93d8823da12731ea6c8f2662dd7b28e75f75fad119f156c99b13a0da10c93"
+      "page_text_sha256": "f4c93d8823da12731ea6c8f2662dd7b28e75f75fad119f156c99b13a0da10c93",
+      "zh": "Set Features 的共同部分",
+      "tags": [
+        "Set Features",
+        "SV",
+        "FID",
+        "Feature Identifier Not Saveable"
+      ]
     },
     "B466": {
       "source_id": "NVME-BASE-2.4",
@@ -577,7 +849,15 @@
         459
       ],
       "group": "features",
-      "page_text_sha256": "485aef49e92b8f8b661dc4891baf0c678fb9d000fa5490d445b7734b78206c9e"
+      "page_text_sha256": "485aef49e92b8f8b661dc4891baf0c678fb9d000fa5490d445b7734b78206c9e",
+      "zh": "Feature 總表",
+      "tags": [
+        "FID",
+        "Feature Identifier",
+        "scope",
+        "persistence",
+        "data buffer"
+      ]
     },
     "B340": {
       "source_id": "NVME-BASE-2.4",
@@ -593,7 +873,20 @@
         386
       ],
       "group": "features",
-      "page_text_sha256": "b607a38950307b260028aa7ebd616a36fdc088bc39a7275b51d097b165802af8"
+      "page_text_sha256": "b607a38950307b260028aa7ebd616a36fdc088bc39a7275b51d097b165802af8",
+      "zh": "Power State 的描述",
+      "tags": [
+        "PSD",
+        "NOPS",
+        "MP",
+        "MXPS",
+        "ENLAT",
+        "EXLAT",
+        "IDLP",
+        "IPS",
+        "RRT",
+        "RRL"
+      ]
     },
     "B467": {
       "source_id": "NVME-BASE-2.4",
@@ -609,7 +902,15 @@
         460
       ],
       "group": "features",
-      "page_text_sha256": "8d1978feffe967b4d83654fb072c4598803f81f0d3a991a2261bfb33302ef9a7"
+      "page_text_sha256": "8d1978feffe967b4d83654fb072c4598803f81f0d3a991a2261bfb33302ef9a7",
+      "zh": "Arbitration：權重和一次拿幾筆",
+      "tags": [
+        "HPW",
+        "MPW",
+        "LPW",
+        "AB",
+        "arbitration"
+      ]
     },
     "B468": {
       "source_id": "NVME-BASE-2.4",
@@ -625,7 +926,14 @@
         461
       ],
       "group": "features",
-      "page_text_sha256": "e181bdfce91cbb9188c8521e9048d3f0a6eb36289656101f3d7302144804a268"
+      "page_text_sha256": "e181bdfce91cbb9188c8521e9048d3f0a6eb36289656101f3d7302144804a268",
+      "zh": "Power Management：指定 power state",
+      "tags": [
+        "PS",
+        "WH",
+        "IIELL",
+        "IIELLSS"
+      ]
     },
     "B471": {
       "source_id": "NVME-BASE-2.4",
@@ -641,7 +949,14 @@
         465
       ],
       "group": "features",
-      "page_text_sha256": "1097d4b43764eb793a45f08afa8e7bf0d5a972adf8e3abcafce845e8dc298850"
+      "page_text_sha256": "1097d4b43764eb793a45f08afa8e7bf0d5a972adf8e3abcafce845e8dc298850",
+      "zh": "Volatile Write Cache：現在有沒有開啟",
+      "tags": [
+        "WCE",
+        "VWC",
+        "volatile cache",
+        "Flush"
+      ]
     },
     "B472": {
       "source_id": "NVME-BASE-2.4",
@@ -657,7 +972,13 @@
         465
       ],
       "group": "features",
-      "page_text_sha256": "746ef1ab2efc0ebc7517f0a6232f9ce67a83aee77fbbc5f52a2989b5fbd3c314"
+      "page_text_sha256": "746ef1ab2efc0ebc7517f0a6232f9ce67a83aee77fbbc5f52a2989b5fbd3c314",
+      "zh": "Number of Queues：要求的數量",
+      "tags": [
+        "NSQR",
+        "NCQR",
+        "queue allocation"
+      ]
     },
     "B473": {
       "source_id": "NVME-BASE-2.4",
@@ -673,7 +994,14 @@
         466
       ],
       "group": "features",
-      "page_text_sha256": "635b65bb06fde49ca0b0681c764fe1cdf4314c74050d5865e81a74f6021e8941"
+      "page_text_sha256": "635b65bb06fde49ca0b0681c764fe1cdf4314c74050d5865e81a74f6021e8941",
+      "zh": "Number of Queues：分配到的數量",
+      "tags": [
+        "NSQA",
+        "NCQA",
+        "CQE DW0",
+        "allocated queues"
+      ]
     },
     "B475": {
       "source_id": "NVME-BASE-2.4",
@@ -689,7 +1017,13 @@
         468
       ],
       "group": "features",
-      "page_text_sha256": "24b7c151db603607ef3e560320dc7c4b19e4764f9e25a64d9e62c1c5830ecd01"
+      "page_text_sha256": "24b7c151db603607ef3e560320dc7c4b19e4764f9e25a64d9e62c1c5830ecd01",
+      "zh": "APST：自動省電有沒有開啟",
+      "tags": [
+        "APSTE",
+        "APST",
+        "autonomous power"
+      ]
     },
     "B477": {
       "source_id": "NVME-BASE-2.4",
@@ -705,7 +1039,14 @@
         469
       ],
       "group": "features",
-      "page_text_sha256": "49f4eb589895d161d11f8bcd6c1f6566f164fd4d441402a6c5b3da8853fd1b38"
+      "page_text_sha256": "49f4eb589895d161d11f8bcd6c1f6566f164fd4d441402a6c5b3da8853fd1b38",
+      "zh": "APST 的一列：等多久、換到哪裡",
+      "tags": [
+        "ITPT",
+        "ITPS",
+        "APST entry",
+        "idle transition"
+      ]
     },
     "B482": {
       "source_id": "NVME-BASE-2.4",
@@ -721,7 +1062,15 @@
         472
       ],
       "group": "features",
-      "page_text_sha256": "fcc11ec21b14f88faa2814a145ccc5aaa7530c53e22b6e876c97fcde5c8fa3d8"
+      "page_text_sha256": "fcc11ec21b14f88faa2814a145ccc5aaa7530c53e22b6e876c97fcde5c8fa3d8",
+      "zh": "HCTM：兩個溫度門檻",
+      "tags": [
+        "HCTM",
+        "TMT1",
+        "TMT2",
+        "Kelvin",
+        "throttling"
+      ]
     },
     "B543": {
       "source_id": "NVME-BASE-2.4",
@@ -737,7 +1086,14 @@
         515
       ],
       "group": "features",
-      "page_text_sha256": "a2fe7ec32541ca804a52f5eca24b48bd2c8513447aab7c85ef591f4f5ceb6854"
+      "page_text_sha256": "a2fe7ec32541ca804a52f5eca24b48bd2c8513447aab7c85ef591f4f5ceb6854",
+      "zh": "Interrupt Coalescing：中斷合併的條件",
+      "tags": [
+        "TIME",
+        "THR",
+        "coalescing",
+        "interrupt latency"
+      ]
     },
     "B545": {
       "source_id": "NVME-BASE-2.4",
@@ -753,7 +1109,14 @@
         517
       ],
       "group": "features",
-      "page_text_sha256": "07066b515eb374a7915218c1e71bd880cbd1c16936a5f07acf7dbfa133b5b81c"
+      "page_text_sha256": "07066b515eb374a7915218c1e71bd880cbd1c16936a5f07acf7dbfa133b5b81c",
+      "zh": "HMB：啟用，以及是不是原來那一塊",
+      "tags": [
+        "HMB",
+        "EHM",
+        "MR",
+        "HMNARE"
+      ]
     },
     "B294": {
       "source_id": "NVME-BASE-2.4",
@@ -769,7 +1132,18 @@
         295
       ],
       "group": "features",
-      "page_text_sha256": "94ee22edfa59d6f12bb2ac8644d172897cbe96e96bd70239b257e25a79f59f12"
+      "page_text_sha256": "94ee22edfa59d6f12bb2ac8644d172897cbe96e96bd70239b257e25a79f59f12",
+      "zh": "FDP 的一種設定",
+      "tags": [
+        "FDP",
+        "DSZE",
+        "FDPCV",
+        "RGIF",
+        "NRG",
+        "NRUH",
+        "RUNS",
+        "ERUTL"
+      ]
     },
     "B204": {
       "source_id": "NVME-BASE-2.4",
@@ -785,7 +1159,15 @@
         213
       ],
       "group": "logs",
-      "page_text_sha256": "581f38c1f0f1e52aac6fb33b12f55a45a8e2d649f0e86c238913c5442209c668"
+      "page_text_sha256": "581f38c1f0f1e52aac6fb33b12f55a45a8e2d649f0e86c238913c5442209c668",
+      "zh": "Get Log Page Dword 10：讀哪份、讀多長",
+      "tags": [
+        "Get Log Page",
+        "LID",
+        "LSP",
+        "RAE",
+        "NUMDL"
+      ]
     },
     "B205": {
       "source_id": "NVME-BASE-2.4",
@@ -801,7 +1183,14 @@
         214
       ],
       "group": "logs",
-      "page_text_sha256": "5d51da8246b27fc396ec8ca9a937c2318b01bef48788ed41eec1f7b41ae34e73"
+      "page_text_sha256": "5d51da8246b27fc396ec8ca9a937c2318b01bef48788ed41eec1f7b41ae34e73",
+      "zh": "Get Log Page Dword 11：長度的高半部、對象",
+      "tags": [
+        "NUMDU",
+        "LSI",
+        "Endurance Group Identifier",
+        "Get Log Page"
+      ]
     },
     "B208": {
       "source_id": "NVME-BASE-2.4",
@@ -817,7 +1206,16 @@
         215
       ],
       "group": "logs",
-      "page_text_sha256": "2938156106f16c862b1246ee827eeeda47633fab3c33d0f7ab406977b482d233"
+      "page_text_sha256": "2938156106f16c862b1246ee827eeeda47633fab3c33d0f7ab406977b482d233",
+      "zh": "Get Log Page Dword 14：起點的單位",
+      "tags": [
+        "OT",
+        "LPO",
+        "index offset",
+        "byte offset",
+        "CSI",
+        "UIDX"
+      ]
     },
     "B211": {
       "source_id": "NVME-BASE-2.4",
@@ -833,7 +1231,14 @@
         218
       ],
       "group": "logs",
-      "page_text_sha256": "b82c23373b726f6aa4857a260e23bf0ea0795cd617550120a8e48ceac7c8545c"
+      "page_text_sha256": "b82c23373b726f6aa4857a260e23bf0ea0795cd617550120a8e48ceac7c8545c",
+      "zh": "Supported Log Pages：一份 log 有沒有支援",
+      "tags": [
+        "LSUPP",
+        "IOS",
+        "LIDSP",
+        "SPEDS"
+      ]
     },
     "B212": {
       "source_id": "NVME-BASE-2.4",
@@ -849,7 +1254,17 @@
         220
       ],
       "group": "logs",
-      "page_text_sha256": "b95148c88d411f9668c202746bc9d3d291d3a1095e288ae7cc1d74de9b2234ca"
+      "page_text_sha256": "b95148c88d411f9668c202746bc9d3d291d3a1095e288ae7cc1d74de9b2234ca",
+      "zh": "Error Information 的一筆",
+      "tags": [
+        "ECNT",
+        "SQID",
+        "CID",
+        "PEL",
+        "BYTLOC",
+        "BITLOC",
+        "LPVER"
+      ]
     },
     "B213": {
       "source_id": "NVME-BASE-2.4",
@@ -865,7 +1280,18 @@
         225
       ],
       "group": "logs",
-      "page_text_sha256": "34ac5e19b0b2073b531ed450e4d8944adefbd6875236ac3420b77228d160271b"
+      "page_text_sha256": "34ac5e19b0b2073b531ed450e4d8944adefbd6875236ac3420b77228d160271b",
+      "zh": "SMART／Health",
+      "tags": [
+        "SMART",
+        "CW",
+        "CTEMP",
+        "DUR",
+        "DUW",
+        "POH",
+        "PUSED",
+        "TMT"
+      ]
     },
     "B217": {
       "source_id": "NVME-BASE-2.4",
@@ -881,7 +1307,18 @@
         229
       ],
       "group": "logs",
-      "page_text_sha256": "4abc9b5413a846481e2db70d37b58ec1abc8692ec344336ea53904e218540005"
+      "page_text_sha256": "4abc9b5413a846481e2db70d37b58ec1abc8692ec344336ea53904e218540005",
+      "zh": "Commands Supported and Effects",
+      "tags": [
+        "CSUPP",
+        "LBCC",
+        "NCC",
+        "NIC",
+        "CCC",
+        "CSE",
+        "CSER",
+        "CSP"
+      ]
     },
     "B221": {
       "source_id": "NVME-BASE-2.4",
@@ -897,7 +1334,14 @@
         235
       ],
       "group": "logs",
-      "page_text_sha256": "707a0f427139a850718e76383c06cdcb187d3b02fd31f03d6718efa42bda3c45"
+      "page_text_sha256": "707a0f427139a850718e76383c06cdcb187d3b02fd31f03d6718efa42bda3c45",
+      "zh": "Host-Initiated Telemetry 的開頭",
+      "tags": [
+        "Telemetry Host-Initiated",
+        "THDA1LB",
+        "THDGN",
+        "THS"
+      ]
     },
     "B223": {
       "source_id": "NVME-BASE-2.4",
@@ -913,7 +1357,14 @@
         237
       ],
       "group": "logs",
-      "page_text_sha256": "97229ea87c48ba11e01c3c8bae42de4250571bc34f1bd19866e318fb4c82bf49"
+      "page_text_sha256": "97229ea87c48ba11e01c3c8bae42de4250571bc34f1bd19866e318fb4c82bf49",
+      "zh": "Controller-Initiated Telemetry 的開頭",
+      "tags": [
+        "TCDA",
+        "TCDGN",
+        "TCS",
+        "Telemetry Controller-Initiated"
+      ]
     },
     "B225": {
       "source_id": "NVME-BASE-2.4",
@@ -929,7 +1380,15 @@
         239
       ],
       "group": "logs",
-      "page_text_sha256": "c86d634c0028acb419d8e16258435d0b571c79c535f5f5dfc2f953fc6398604b"
+      "page_text_sha256": "c86d634c0028acb419d8e16258435d0b571c79c535f5f5dfc2f953fc6398604b",
+      "zh": "Endurance Group 的健康資料",
+      "tags": [
+        "Endurance Group",
+        "CW",
+        "AVSP",
+        "PUSED",
+        "ENDGID"
+      ]
     },
     "B232": {
       "source_id": "NVME-BASE-2.4",
@@ -945,7 +1404,14 @@
         246
       ],
       "group": "logs",
-      "page_text_sha256": "4357d48ab19c8d32ce2adfdacf5e7bd95533411c76211a0b02ef9bd0db2c224c"
+      "page_text_sha256": "4357d48ab19c8d32ce2adfdacf5e7bd95533411c76211a0b02ef9bd0db2c224c",
+      "zh": "Persistent Event Log 的動作",
+      "tags": [
+        "ACT",
+        "context",
+        "ACT 3",
+        "PEL"
+      ]
     },
     "B233": {
       "source_id": "NVME-BASE-2.4",
@@ -961,7 +1427,17 @@
         249
       ],
       "group": "logs",
-      "page_text_sha256": "c3ec34108a863a32978e2327f10a3ebaf3047630f95676de198d05cd6154dd2a"
+      "page_text_sha256": "c3ec34108a863a32978e2327f10a3ebaf3047630f95676de198d05cd6154dd2a",
+      "zh": "Persistent Event Log 的開頭",
+      "tags": [
+        "TLL",
+        "TNEV",
+        "LHL",
+        "LREV",
+        "GNUM",
+        "RCE",
+        "SEB"
+      ]
     },
     "B234": {
       "source_id": "NVME-BASE-2.4",
@@ -977,7 +1453,18 @@
         250
       ],
       "group": "logs",
-      "page_text_sha256": "f736f16b0d0287ecf510ce215b38d2a93177b6841df1969d43b8f8f213cb1a40"
+      "page_text_sha256": "f736f16b0d0287ecf510ce215b38d2a93177b6841df1969d43b8f8f213cb1a40",
+      "zh": "Persistent Event 的一筆",
+      "tags": [
+        "ET",
+        "ETR",
+        "EHL",
+        "VSIL",
+        "EL",
+        "VSI",
+        "ED",
+        "ETSTP"
+      ]
     },
     "B236": {
       "source_id": "NVME-BASE-2.4",
@@ -993,7 +1480,15 @@
         251
       ],
       "group": "logs",
-      "page_text_sha256": "85bd778cc80844bf2610626ef7114744ea1983163e7d5cfa18a9bc6a4c56d5ee"
+      "page_text_sha256": "85bd778cc80844bf2610626ef7114744ea1983163e7d5cfa18a9bc6a4c56d5ee",
+      "zh": "Persistent Event 的種類",
+      "tags": [
+        "ET",
+        "ETR",
+        "Firmware Event",
+        "Namespace Change",
+        "Sanitize Event"
+      ]
     },
     "B187": {
       "source_id": "NVME-BASE-2.4",
@@ -1009,7 +1504,15 @@
         203
       ],
       "group": "maintenance",
-      "page_text_sha256": "0bc6545a945b6bf5ceff751ea7de7ac30c26e5056c3db0ddfcd96fe375b001ad"
+      "page_text_sha256": "0bc6545a945b6bf5ceff751ea7de7ac30c26e5056c3db0ddfcd96fe375b001ad",
+      "zh": "Firmware Commit：要做的動作",
+      "tags": [
+        "Firmware Commit",
+        "CA",
+        "FS",
+        "BPID",
+        "activate"
+      ]
     },
     "B191": {
       "source_id": "NVME-BASE-2.4",
@@ -1025,7 +1528,14 @@
         205
       ],
       "group": "maintenance",
-      "page_text_sha256": "be9e03b202673c9a6393e962181a95c6b3a4c07f4376eccfc0d74275bc2d0fc6"
+      "page_text_sha256": "be9e03b202673c9a6393e962181a95c6b3a4c07f4376eccfc0d74275bc2d0fc6",
+      "zh": "Firmware Download：這一段多長",
+      "tags": [
+        "Firmware Image Download",
+        "NUMD",
+        "FWUG",
+        "chunk"
+      ]
     },
     "B215": {
       "source_id": "NVME-BASE-2.4",
@@ -1041,7 +1551,14 @@
         226
       ],
       "group": "maintenance",
-      "page_text_sha256": "9867ec7012d7ebf2a7122a0e5df3c2e5ebd11ccc90538bd2d49f0a9b2635eca4"
+      "page_text_sha256": "9867ec7012d7ebf2a7122a0e5df3c2e5ebd11ccc90538bd2d49f0a9b2635eca4",
+      "zh": "Firmware Slot Information",
+      "tags": [
+        "AFI",
+        "CAFS",
+        "NAFS",
+        "FRS"
+      ]
     },
     "B177": {
       "source_id": "NVME-BASE-2.4",
@@ -1057,7 +1574,15 @@
         199
       ],
       "group": "maintenance",
-      "page_text_sha256": "3dcb98a36dda9a795adb657e876e00083810e17843830fdbeed15440f84a4b95"
+      "page_text_sha256": "3dcb98a36dda9a795adb657e876e00083810e17843830fdbeed15440f84a4b95",
+      "zh": "Device Self-test：選哪一種測試",
+      "tags": [
+        "Device Self-test",
+        "STC",
+        "short",
+        "extended",
+        "Host-Initiated Refresh"
+      ]
     },
     "B218": {
       "source_id": "NVME-BASE-2.4",
@@ -1073,7 +1598,14 @@
         230
       ],
       "group": "maintenance",
-      "page_text_sha256": "cf6173fc8ffdbb9b8b81011c046dc811d592e0ba4ea0731b65e221931b079848"
+      "page_text_sha256": "cf6173fc8ffdbb9b8b81011c046dc811d592e0ba4ea0731b65e221931b079848",
+      "zh": "Device Self-test Log",
+      "tags": [
+        "CDSTO",
+        "CDSTC",
+        "DSTOS",
+        "RDS"
+      ]
     },
     "B219": {
       "source_id": "NVME-BASE-2.4",
@@ -1089,7 +1621,17 @@
         232
       ],
       "group": "maintenance",
-      "page_text_sha256": "b25cf6e1bcac6d65ad8326cacc33039a576b064179889043f408bcf2491c74a1"
+      "page_text_sha256": "b25cf6e1bcac6d65ad8326cacc33039a576b064179889043f408bcf2491c74a1",
+      "zh": "一次自我測試的結果",
+      "tags": [
+        "DSTS",
+        "DSTR",
+        "DSTC",
+        "VDINFO",
+        "FLBA",
+        "SEGN",
+        "POH"
+      ]
     },
     "B443": {
       "source_id": "NVME-BASE-2.4",
@@ -1105,7 +1647,15 @@
         445
       ],
       "group": "maintenance",
-      "page_text_sha256": "27aa41445797c37c35ea137a490897aea17114badb10a92dad576f1a6da95928"
+      "page_text_sha256": "27aa41445797c37c35ea137a490897aea17114badb10a92dad576f1a6da95928",
+      "zh": "Namespace Attachment：附加或分離",
+      "tags": [
+        "Namespace Attachment",
+        "SEL",
+        "Attach",
+        "Detach",
+        "Controller List"
+      ]
     },
     "B446": {
       "source_id": "NVME-BASE-2.4",
@@ -1121,7 +1671,15 @@
         447
       ],
       "group": "maintenance",
-      "page_text_sha256": "96427772b70e56b3a680a4576066819716fec3d359badbf2cc121eab19abbf74"
+      "page_text_sha256": "96427772b70e56b3a680a4576066819716fec3d359badbf2cc121eab19abbf74",
+      "zh": "Namespace Management：要做的動作",
+      "tags": [
+        "Namespace Management",
+        "SEL",
+        "Create",
+        "Delete",
+        "Restore"
+      ]
     },
     "B195": {
       "source_id": "NVME-BASE-2.4",
@@ -1137,7 +1695,17 @@
         209
       ],
       "group": "maintenance",
-      "page_text_sha256": "aea908b95c33f0e16c558d1b8f6e019d9e868b432b227fec8b2adaba7c7c5ade"
+      "page_text_sha256": "aea908b95c33f0e16c558d1b8f6e019d9e868b432b227fec8b2adaba7c7c5ade",
+      "zh": "Format 的選項",
+      "tags": [
+        "Format NVM",
+        "LBAFL",
+        "LBAFU",
+        "SES",
+        "LBAFEE",
+        "PI",
+        "MSET"
+      ]
     },
     "B451": {
       "source_id": "NVME-BASE-2.4",
@@ -1153,7 +1721,17 @@
         451
       ],
       "group": "maintenance",
-      "page_text_sha256": "11db31a8941fde43a97df2ef00dc95b43f86cbfdcc3f939bb3d67d5b87c27b2e"
+      "page_text_sha256": "11db31a8941fde43a97df2ef00dc95b43f86cbfdcc3f939bb3d67d5b87c27b2e",
+      "zh": "Sanitize 的選項",
+      "tags": [
+        "Sanitize",
+        "SANACT",
+        "AUSE",
+        "OWPASS",
+        "NDAS",
+        "EMVS",
+        "PREQ"
+      ]
     },
     "B454": {
       "source_id": "NVME-BASE-2.4",
@@ -1169,7 +1747,15 @@
         453
       ],
       "group": "maintenance",
-      "page_text_sha256": "54ba45cc57db6bf8ab628f1c637faf629dab53e4838913613ee34bff8789c975"
+      "page_text_sha256": "54ba45cc57db6bf8ab628f1c637faf629dab53e4838913613ee34bff8789c975",
+      "zh": "Sanitize Namespace 的選項",
+      "tags": [
+        "Sanitize Namespace",
+        "SANACT",
+        "PREQ bit4",
+        "EMVS",
+        "NSID"
+      ]
     },
     "B312": {
       "source_id": "NVME-BASE-2.4",
@@ -1185,7 +1771,17 @@
         319
       ],
       "group": "maintenance",
-      "page_text_sha256": "00633fc0cd0aa4bd1412adf61a498d1aa116d042873eff8d3d7f6610285bebd6"
+      "page_text_sha256": "00633fc0cd0aa4bd1412adf61a498d1aa116d042873eff8d3d7f6610285bebd6",
+      "zh": "Sanitize Status",
+      "tags": [
+        "SPROG",
+        "SOS",
+        "SCDW10",
+        "SSI",
+        "GDE",
+        "NDE",
+        "STNSID"
+      ]
     },
     "B541": {
       "source_id": "NVME-BASE-2.4",
@@ -1201,7 +1797,13 @@
         512
       ],
       "group": "maintenance",
-      "page_text_sha256": "c09d30649c47c951d11f2753c3995119afbe753aa36d845e8bc7fc83b8fe1d7c"
+      "page_text_sha256": "c09d30649c47c951d11f2753c3995119afbe753aa36d845e8bc7fc83b8fe1d7c",
+      "zh": "Namespace 的寫入保護",
+      "tags": [
+        "WPS",
+        "Write Protect",
+        "Permanent Write Protect"
+      ]
     },
     "B542": {
       "source_id": "NVME-BASE-2.4",
@@ -1217,7 +1819,14 @@
         514
       ],
       "group": "maintenance",
-      "page_text_sha256": "d6151075b858e8a7926f7dd90ac9ef95c9817b77db29b2944267d16498c120bc"
+      "page_text_sha256": "d6151075b858e8a7926f7dd90ac9ef95c9817b77db29b2944267d16498c120bc",
+      "zh": "Boot Partition 的寫入保護",
+      "tags": [
+        "BP0WPS",
+        "BP1WPS",
+        "RPMB",
+        "Boot Partition"
+      ]
     },
     "N18": {
       "source_id": "NVME-NVM-CS-1.3",
@@ -1233,7 +1842,14 @@
         25
       ],
       "group": "command",
-      "page_text_sha256": "d150b6acc321b6a70f322496d682bd6ae0345537205602647bd05f3e190cc428"
+      "page_text_sha256": "d150b6acc321b6a70f322496d682bd6ae0345537205602647bd05f3e190cc428",
+      "zh": "NVM Command Set 補充的通用錯誤",
+      "tags": [
+        "SCT 0",
+        "LBA Out of Range",
+        "Capacity Exceeded",
+        "Atomic Write Unit Exceeded"
+      ]
     },
     "N19": {
       "source_id": "NVME-NVM-CS-1.3",
@@ -1249,7 +1865,14 @@
         25
       ],
       "group": "command",
-      "page_text_sha256": "d150b6acc321b6a70f322496d682bd6ae0345537205602647bd05f3e190cc428"
+      "page_text_sha256": "d150b6acc321b6a70f322496d682bd6ae0345537205602647bd05f3e190cc428",
+      "zh": "NVM Command Set 的命令專屬錯誤",
+      "tags": [
+        "SCT 1",
+        "Conflicting Attributes",
+        "Invalid Protection Information",
+        "Copy errors"
+      ]
     },
     "N20": {
       "source_id": "NVME-NVM-CS-1.3",
@@ -1265,7 +1888,14 @@
         26
       ],
       "group": "command",
-      "page_text_sha256": "5fdc0d7a67ef5d3ce9dca5b80524b97636afaebfc82cb8a5c33400095b31df63"
+      "page_text_sha256": "5fdc0d7a67ef5d3ce9dca5b80524b97636afaebfc82cb8a5c33400095b31df63",
+      "zh": "NVM Command Set 補充的媒體錯誤",
+      "tags": [
+        "SCT 2",
+        "Compare Failure",
+        "Deallocated or Unwritten Logical Block",
+        "DULBE"
+      ]
     },
     "N123": {
       "source_id": "NVME-NVM-CS-1.3",
@@ -1281,7 +1911,19 @@
         93
       ],
       "group": "identify",
-      "page_text_sha256": "305a63912c0b8b59a749171c2fce48fcdc7de7ddd5e42dbcc8e430a8afca9267"
+      "page_text_sha256": "305a63912c0b8b59a749171c2fce48fcdc7de7ddd5e42dbcc8e430a8afca9267",
+      "zh": "Identify Namespace（NVM Command Set）",
+      "tags": [
+        "NSZE",
+        "NCAP",
+        "NUSE",
+        "FLBAS",
+        "DPS",
+        "DLFEAT",
+        "LBAF",
+        "NAWUN",
+        "NABSN"
+      ]
     },
     "N125": {
       "source_id": "NVME-NVM-CS-1.3",
@@ -1297,7 +1939,14 @@
         94
       ],
       "group": "identify",
-      "page_text_sha256": "97706904bf4590d4d22c634f9fbb8043b500f681692bcbbda2042da1a73d6075"
+      "page_text_sha256": "97706904bf4590d4d22c634f9fbb8043b500f681692bcbbda2042da1a73d6075",
+      "zh": "LBA 格式",
+      "tags": [
+        "LBAF",
+        "LBADS",
+        "MS",
+        "RP"
+      ]
     },
     "N127": {
       "source_id": "NVME-NVM-CS-1.3",
@@ -1313,7 +1962,14 @@
         101
       ],
       "group": "identify",
-      "page_text_sha256": "889d969aa1a2714311ead87e5b313c3595252e83412eca2bd2cd3b8bfff4312d"
+      "page_text_sha256": "889d969aa1a2714311ead87e5b313c3595252e83412eca2bd2cd3b8bfff4312d",
+      "zh": "NVM Command Set 專屬的 namespace 資料",
+      "tags": [
+        "LBSTM",
+        "PIC",
+        "ELBAF",
+        "Storage Tag"
+      ]
     },
     "N128": {
       "source_id": "NVME-NVM-CS-1.3",
@@ -1329,7 +1985,15 @@
         102
       ],
       "group": "identify",
-      "page_text_sha256": "d33068ec1df6eb947d72b8a65330b2480c1e083ff8fd9d3816b6c75d77b11812"
+      "page_text_sha256": "d33068ec1df6eb947d72b8a65330b2480c1e083ff8fd9d3816b6c75d77b11812",
+      "zh": "延伸的 LBA 格式",
+      "tags": [
+        "ELBAF",
+        "PIF",
+        "QPIF",
+        "STS",
+        "QPIFS"
+      ]
     },
     "N129": {
       "source_id": "NVME-NVM-CS-1.3",
@@ -1345,7 +2009,17 @@
         106
       ],
       "group": "identify",
-      "page_text_sha256": "5b10a44d1480c86e06562854afb165451326b296a57b356c9d74a613b278a366"
+      "page_text_sha256": "5b10a44d1480c86e06562854afb165451326b296a57b356c9d74a613b278a366",
+      "zh": "NVM Command Set 專屬的 controller 限制",
+      "tags": [
+        "VSL",
+        "WZSL",
+        "WUSL",
+        "DMRL",
+        "DMRSL",
+        "DMSL",
+        "NVMDSMSV"
+      ]
     },
     "N4": {
       "source_id": "NVME-NVM-CS-1.3",
@@ -1361,7 +2035,17 @@
         16
       ],
       "group": "io",
-      "page_text_sha256": "0bcbe4e97d796f8299306cc0901d5e529e961fb69d6f1c44e6e866a3bb42880b"
+      "page_text_sha256": "0bcbe4e97d796f8299306cc0901d5e529e961fb69d6f1c44e6e866a3bb42880b",
+      "zh": "原子性的各個參數",
+      "tags": [
+        "AWUN",
+        "AWUPF",
+        "NAWUN",
+        "NAWUPF",
+        "ACWU",
+        "NACWU",
+        "atomicity"
+      ]
     },
     "N8": {
       "source_id": "NVME-NVM-CS-1.3",
@@ -1377,7 +2061,15 @@
         19
       ],
       "group": "io",
-      "page_text_sha256": "8d00dc3bc4e2c62517b9554b046861f1638ec51ebcf250df3719668974eaf6ae"
+      "page_text_sha256": "8d00dc3bc4e2c62517b9554b046861f1638ec51ebcf250df3719668974eaf6ae",
+      "zh": "原子性邊界的例子",
+      "tags": [
+        "NABO",
+        "NABSN",
+        "NABSPF",
+        "atomic boundary",
+        "alignment"
+      ]
     },
     "N22": {
       "source_id": "NVME-NVM-CS-1.3",
@@ -1393,7 +2085,11 @@
         27
       ],
       "group": "io",
-      "page_text_sha256": "9d35417a1b9ad0d972b8e364fcbee102e8693006af0133385f735e689587a3a1"
+      "page_text_sha256": "9d35417a1b9ad0d972b8e364fcbee102e8693006af0133385f735e689587a3a1",
+      "zh": "I/O 命令的編號",
+      "tags": [
+        "opcode"
+      ]
     },
     "N53": {
       "source_id": "NVME-NVM-CS-1.3",
@@ -1409,7 +2105,14 @@
         49
       ],
       "group": "io",
-      "page_text_sha256": "4d67e9f1a2e5c1c48d2474c71e0166a7685784cb1b9e38d4b8d9ed21bc3fc368"
+      "page_text_sha256": "4d67e9f1a2e5c1c48d2474c71e0166a7685784cb1b9e38d4b8d9ed21bc3fc368",
+      "zh": "Read 的起點",
+      "tags": [
+        "Read",
+        "SLBA",
+        "CDW10",
+        "CDW11"
+      ]
     },
     "N54": {
       "source_id": "NVME-NVM-CS-1.3",
@@ -1425,7 +2128,16 @@
         49
       ],
       "group": "io",
-      "page_text_sha256": "4d67e9f1a2e5c1c48d2474c71e0166a7685784cb1b9e38d4b8d9ed21bc3fc368"
+      "page_text_sha256": "4d67e9f1a2e5c1c48d2474c71e0166a7685784cb1b9e38d4b8d9ed21bc3fc368",
+      "zh": "Read 的長度和選項",
+      "tags": [
+        "Read NLB",
+        "LR",
+        "FUA",
+        "PRINFO",
+        "STC",
+        "CETYPE"
+      ]
     },
     "N70": {
       "source_id": "NVME-NVM-CS-1.3",
@@ -1441,7 +2153,13 @@
         54
       ],
       "group": "io",
-      "page_text_sha256": "17be527988a31a5841b3649bee136bfca219ca522fa35aca35c423881b9b8701"
+      "page_text_sha256": "17be527988a31a5841b3649bee136bfca219ca522fa35aca35c423881b9b8701",
+      "zh": "Write 的起點",
+      "tags": [
+        "Write",
+        "SLBA",
+        "destination LBA"
+      ]
     },
     "N71": {
       "source_id": "NVME-NVM-CS-1.3",
@@ -1457,7 +2175,17 @@
         54
       ],
       "group": "io",
-      "page_text_sha256": "17be527988a31a5841b3649bee136bfca219ca522fa35aca35c423881b9b8701"
+      "page_text_sha256": "17be527988a31a5841b3649bee136bfca219ca522fa35aca35c423881b9b8701",
+      "zh": "Write 的長度和選項",
+      "tags": [
+        "Write NLB",
+        "FUA",
+        "LR",
+        "PRINFO",
+        "DTYPE",
+        "CETYPE",
+        "STC"
+      ]
     },
     "N39": {
       "source_id": "NVME-NVM-CS-1.3",
@@ -1473,7 +2201,14 @@
         32
       ],
       "group": "io",
-      "page_text_sha256": "f14f043b96729e9dc66060109798e6e4fffd2054a30fc9cacc6152e40b560e94"
+      "page_text_sha256": "f14f043b96729e9dc66060109798e6e4fffd2054a30fc9cacc6152e40b560e94",
+      "zh": "Copy 來源的格式",
+      "tags": [
+        "Copy",
+        "DF",
+        "SNSID",
+        "descriptor format"
+      ]
     },
     "N47": {
       "source_id": "NVME-NVM-CS-1.3",
@@ -1489,7 +2224,16 @@
         45
       ],
       "group": "io",
-      "page_text_sha256": "fbe2e27c3b5723b85100c3e5af1d74499d89c94ad469babdbe5050fef7746b7a"
+      "page_text_sha256": "fbe2e27c3b5723b85100c3e5af1d74499d89c94ad469babdbe5050fef7746b7a",
+      "zh": "Dataset Management 的範圍格式",
+      "tags": [
+        "DSM",
+        "CATTR",
+        "LLB",
+        "SLBA",
+        "range index",
+        "offset"
+      ]
     },
     "N83": {
       "source_id": "NVME-NVM-CS-1.3",
@@ -1505,7 +2249,16 @@
         60
       ],
       "group": "io",
-      "page_text_sha256": "edb0699831b910f91d5cbaf5318b1796fdc64580434143b7017c4020e153197e"
+      "page_text_sha256": "edb0699831b910f91d5cbaf5318b1796fdc64580434143b7017c4020e153197e",
+      "zh": "Write Zeroes 的選項",
+      "tags": [
+        "Write Zeroes",
+        "DEAC",
+        "NSZ",
+        "NLB",
+        "PRCHK",
+        "STC"
+      ]
     },
     "N153": {
       "source_id": "NVME-NVM-CS-1.3",
@@ -1521,7 +2274,14 @@
         129
       ],
       "group": "io",
-      "page_text_sha256": "2c494df2def6c801a34f63f822889f1568f48dbe46a29f021d8f00d2c3affbd0"
+      "page_text_sha256": "2c494df2def6c801a34f63f822889f1568f48dbe46a29f021d8f00d2c3affbd0",
+      "zh": "metadata 和資料接在一起",
+      "tags": [
+        "extended LBA",
+        "metadata",
+        "MS",
+        "FLBAS"
+      ]
     },
     "N154": {
       "source_id": "NVME-NVM-CS-1.3",
@@ -1537,7 +2297,14 @@
         130
       ],
       "group": "io",
-      "page_text_sha256": "2c541cd29d368501d98eaef553346085d775dfa6d36b4d386e9a876cd9e3b469"
+      "page_text_sha256": "2c541cd29d368501d98eaef553346085d775dfa6d36b4d386e9a876cd9e3b469",
+      "zh": "metadata 另外放",
+      "tags": [
+        "MPTR",
+        "separate metadata",
+        "DPTR",
+        "metadata buffer"
+      ]
     },
     "N155": {
       "source_id": "NVME-NVM-CS-1.3",
@@ -1553,7 +2320,15 @@
         131
       ],
       "group": "io",
-      "page_text_sha256": "1490dc41728c9e3cfcb432767f0874c7b6265fa787dcab815c44275f25504f53"
+      "page_text_sha256": "1490dc41728c9e3cfcb432767f0874c7b6265fa787dcab815c44275f25504f53",
+      "zh": "16-bit Guard 的保護資訊",
+      "tags": [
+        "16b Guard",
+        "Application Tag",
+        "Reference Tag",
+        "STS 0",
+        "PI endian"
+      ]
     },
     "N157": {
       "source_id": "NVME-NVM-CS-1.3",
@@ -1569,7 +2344,13 @@
         133
       ],
       "group": "io",
-      "page_text_sha256": "516e4b11f89745d41c0d639ead77ab17e07fca21d0a232b21453fd7cc96fa77f"
+      "page_text_sha256": "516e4b11f89745d41c0d639ead77ab17e07fca21d0a232b21453fd7cc96fa77f",
+      "zh": "32-bit Guard 的保護資訊",
+      "tags": [
+        "32b Guard",
+        "PI layout",
+        "Storage and Reference Space"
+      ]
     },
     "N159": {
       "source_id": "NVME-NVM-CS-1.3",
@@ -1585,7 +2366,14 @@
         134
       ],
       "group": "io",
-      "page_text_sha256": "abc2a5a6d829c0c19aef36888fe7c8aeb5f2b8bbc9446c0215be93065a99cd73"
+      "page_text_sha256": "abc2a5a6d829c0c19aef36888fe7c8aeb5f2b8bbc9446c0215be93065a99cd73",
+      "zh": "64-bit Guard 的保護資訊",
+      "tags": [
+        "64b Guard",
+        "PI layout",
+        "Storage Tag",
+        "Reference Tag"
+      ]
     },
     "N174": {
       "source_id": "NVME-NVM-CS-1.3",
@@ -1601,7 +2389,15 @@
         143
       ],
       "group": "io",
-      "page_text_sha256": "2b9fbc04398e53ac503865552c4952d4e3ceb2243ef1f9293b18b51a78a27730"
+      "page_text_sha256": "2b9fbc04398e53ac503865552c4952d4e3ceb2243ef1f9293b18b51a78a27730",
+      "zh": "Write 的保護資訊處理",
+      "tags": [
+        "PRACT",
+        "Write PI",
+        "MD 8",
+        "MD 16",
+        "16b Guard"
+      ]
     },
     "N175": {
       "source_id": "NVME-NVM-CS-1.3",
@@ -1617,7 +2413,14 @@
         145
       ],
       "group": "io",
-      "page_text_sha256": "c2a950b2dc63c2aad247205cd29bcd29ac41988e20825f479730397962082a76"
+      "page_text_sha256": "c2a950b2dc63c2aad247205cd29bcd29ac41988e20825f479730397962082a76",
+      "zh": "Read 的保護資訊處理",
+      "tags": [
+        "PRACT",
+        "Read PI",
+        "metadata transfer",
+        "16b Guard"
+      ]
     },
     "N21": {
       "source_id": "NVME-NVM-CS-1.3",
@@ -1633,7 +2436,16 @@
         26
       ],
       "group": "features",
-      "page_text_sha256": "5fdc0d7a67ef5d3ce9dca5b80524b97636afaebfc82cb8a5c33400095b31df63"
+      "page_text_sha256": "5fdc0d7a67ef5d3ce9dca5b80524b97636afaebfc82cb8a5c33400095b31df63",
+      "zh": "Reclaim Unit Handle 的狀態",
+      "tags": [
+        "RUH",
+        "PID",
+        "RUHID",
+        "EARUTR",
+        "RUAMW",
+        "I/O Management Receive"
+      ]
     },
     "N134": {
       "source_id": "NVME-NVM-CS-1.3",
@@ -1649,7 +2461,17 @@
         113
       ],
       "group": "maintenance",
-      "page_text_sha256": "8025e2226c3c15e1bdcd5afb026f2f0d35bc10c6aace5736f7c0a6d391aed5a4"
+      "page_text_sha256": "8025e2226c3c15e1bdcd5afb026f2f0d35bc10c6aace5736f7c0a6d391aed5a4",
+      "zh": "建立 namespace 時要填的欄位",
+      "tags": [
+        "NSZE",
+        "NCAP",
+        "FLBAS",
+        "DPS",
+        "NMIC",
+        "NPHNDLS",
+        "Placement Handle"
+      ]
     },
     "N91": {
       "source_id": "NVME-NVM-CS-1.3",
@@ -1665,7 +2487,17 @@
         63
       ],
       "group": "maintenance",
-      "page_text_sha256": "9304815df97d8019d78b325c24781e6b49d3c138212509d1768a4872be41f24b"
+      "page_text_sha256": "9304815df97d8019d78b325c24781e6b49d3c138212509d1768a4872be41f24b",
+      "zh": "Format 的選項（NVM Command Set）",
+      "tags": [
+        "Format NVM",
+        "PIL",
+        "PI",
+        "MSET",
+        "Type 1",
+        "Type 2",
+        "Type 3"
+      ]
     },
     "P5": {
       "source_id": "NVME-PCIE-TRANSPORT-1.4",
@@ -1681,7 +2513,15 @@
         10
       ],
       "group": "init",
-      "page_text_sha256": "ef739a02822a731f5d7ba75506796e1eb51fa5468435351a1c8a5eb2033c049f"
+      "page_text_sha256": "ef739a02822a731f5d7ba75506796e1eb51fa5468435351a1c8a5eb2033c049f",
+      "zh": "SQ tail Doorbell",
+      "tags": [
+        "SQyTDBL",
+        "SQT",
+        "DSTRD",
+        "tail",
+        "wrap"
+      ]
     },
     "P6": {
       "source_id": "NVME-PCIE-TRANSPORT-1.4",
@@ -1697,7 +2537,14 @@
         11
       ],
       "group": "init",
-      "page_text_sha256": "c6da863fbecbaa12e803f8c26601c373ffb81fca147c93a5551de913c95852c9"
+      "page_text_sha256": "c6da863fbecbaa12e803f8c26601c373ffb81fca147c93a5551de913c95852c9",
+      "zh": "CQ head Doorbell",
+      "tags": [
+        "CQyHDBL",
+        "CQH",
+        "head",
+        "wrap"
+      ]
     },
     "P12": {
       "source_id": "NVME-PCIE-TRANSPORT-1.4",
@@ -1713,7 +2560,16 @@
         17
       ],
       "group": "init",
-      "page_text_sha256": "94917f85d0c1b4ec58e5a0846c7512d2dc025149b103f38f9b32d8623da2195f"
+      "page_text_sha256": "94917f85d0c1b4ec58e5a0846c7512d2dc025149b103f38f9b32d8623da2195f",
+      "zh": "PCI Command：記憶體存取的開關",
+      "tags": [
+        "PCI CMD",
+        "BME",
+        "MSE",
+        "IOSE",
+        "MMIO",
+        "DMA"
+      ]
     },
     "P20": {
       "source_id": "NVME-PCIE-TRANSPORT-1.4",
@@ -1729,7 +2585,16 @@
         19
       ],
       "group": "init",
-      "page_text_sha256": "6e6c52e96af9395d6da487544d984abfb2a722e2845a5ccbced7a8eed768cf07"
+      "page_text_sha256": "6e6c52e96af9395d6da487544d984abfb2a722e2845a5ccbced7a8eed768cf07",
+      "zh": "BAR0：暫存器位址的低半部",
+      "tags": [
+        "BAR0",
+        "MLBAR",
+        "BA",
+        "TP",
+        "PF",
+        "RTE"
+      ]
     },
     "P21": {
       "source_id": "NVME-PCIE-TRANSPORT-1.4",
@@ -1745,7 +2610,14 @@
         19
       ],
       "group": "init",
-      "page_text_sha256": "6e6c52e96af9395d6da487544d984abfb2a722e2845a5ccbced7a8eed768cf07"
+      "page_text_sha256": "6e6c52e96af9395d6da487544d984abfb2a722e2845a5ccbced7a8eed768cf07",
+      "zh": "BAR1：暫存器位址的高半部",
+      "tags": [
+        "BAR1",
+        "MUBAR",
+        "BA",
+        "64-bit address"
+      ]
     },
     "P44": {
       "source_id": "NVME-PCIE-TRANSPORT-1.4",
@@ -1761,7 +2633,15 @@
         25
       ],
       "group": "init",
-      "page_text_sha256": "814bf881f1b9d9f571d90d58f7f92351af7d2bd72afe7611b1d5e28e3e53be36"
+      "page_text_sha256": "814bf881f1b9d9f571d90d58f7f92351af7d2bd72afe7611b1d5e28e3e53be36",
+      "zh": "MSI-X Message Control：開關、遮罩和數量",
+      "tags": [
+        "MSI-X",
+        "MXE",
+        "FM",
+        "TS",
+        "interrupt"
+      ]
     },
     "P45": {
       "source_id": "NVME-PCIE-TRANSPORT-1.4",
@@ -1777,7 +2657,14 @@
         25
       ],
       "group": "init",
-      "page_text_sha256": "3a4b3da542636e9c2764e3118904299215b6f33cb683ffc103963fb20e8ccf49"
+      "page_text_sha256": "3a4b3da542636e9c2764e3118904299215b6f33cb683ffc103963fb20e8ccf49",
+      "zh": "MSI-X Table 在哪裡",
+      "tags": [
+        "MTAB",
+        "TBIR",
+        "TO",
+        "MSI-X"
+      ]
     },
     "P46": {
       "source_id": "NVME-PCIE-TRANSPORT-1.4",
@@ -1793,7 +2680,15 @@
         25
       ],
       "group": "init",
-      "page_text_sha256": "3a4b3da542636e9c2764e3118904299215b6f33cb683ffc103963fb20e8ccf49"
+      "page_text_sha256": "3a4b3da542636e9c2764e3118904299215b6f33cb683ffc103963fb20e8ccf49",
+      "zh": "MSI-X PBA 在哪裡",
+      "tags": [
+        "MPBA",
+        "PBA",
+        "PBIR",
+        "PBAO",
+        "pending"
+      ]
     },
     "P55": {
       "source_id": "NVME-PCIE-TRANSPORT-1.4",
@@ -1809,7 +2704,16 @@
         29
       ],
       "group": "init",
-      "page_text_sha256": "7858b70a9abd005611907dea390232e24cdc6448acea6131467c2980ce5b04ed"
+      "page_text_sha256": "7858b70a9abd005611907dea390232e24cdc6448acea6131467c2980ce5b04ed",
+      "zh": "PCIe Link Status：現在的速度和寬度",
+      "tags": [
+        "PXLS",
+        "NLW",
+        "CLS",
+        "SCC",
+        "link speed",
+        "link width"
+      ]
     },
     "P60": {
       "source_id": "NVME-PCIE-TRANSPORT-1.4",
@@ -1825,7 +2729,17 @@
         32
       ],
       "group": "init",
-      "page_text_sha256": "18270ddcf1dbe25c79aa9d222181dd66a9a6589f9669ac22fd2fe8b132177827"
+      "page_text_sha256": "18270ddcf1dbe25c79aa9d222181dd66a9a6589f9669ac22fd2fe8b132177827",
+      "zh": "PCIe AER：不能自動更正的錯誤",
+      "tags": [
+        "AERUCES",
+        "CTS",
+        "URES",
+        "MTS",
+        "UCS",
+        "DLPES",
+        "PCIe AER"
+      ]
     },
     "P63": {
       "source_id": "NVME-PCIE-TRANSPORT-1.4",
@@ -1841,7 +2755,17 @@
         33
       ],
       "group": "init",
-      "page_text_sha256": "609611ca24bc508517ccb62fb65a35fc9af5cd88630d8286c985ef7d5a335887"
+      "page_text_sha256": "609611ca24bc508517ccb62fb65a35fc9af5cd88630d8286c985ef7d5a335887",
+      "zh": "PCIe AER：已經更正的錯誤",
+      "tags": [
+        "AERCES",
+        "RES",
+        "BTS",
+        "BDS",
+        "RTS",
+        "RRS",
+        "correctable"
+      ]
     },
     "P75": {
       "source_id": "NVME-PCIE-TRANSPORT-1.4",
@@ -1857,7 +2781,18 @@
         43
       ],
       "group": "logs",
-      "page_text_sha256": "d32a75e5a5e83a39684c723ad43b7cec03a9bee473e78368da4bd85362d3a56b"
+      "page_text_sha256": "d32a75e5a5e83a39684c723ad43b7cec03a9bee473e78368da4bd85362d3a56b",
+      "zh": "眼圖量測的開頭",
+      "tags": [
+        "EOM",
+        "EOMIP",
+        "EDGN",
+        "HSIZE",
+        "RSZ",
+        "DS",
+        "ND",
+        "EPL"
+      ]
     },
     "P76": {
       "source_id": "NVME-PCIE-TRANSPORT-1.4",
@@ -1873,7 +2808,18 @@
         45
       ],
       "group": "logs",
-      "page_text_sha256": "b9abb1b9f60851ce5ccc094cf996a71f38b3cdc2c9eea3050d101ec4114702bb"
+      "page_text_sha256": "b9abb1b9f60851ce5ccc094cf996a71f38b3cdc2c9eea3050d101ec4114702bb",
+      "zh": "一個 lane 的眼圖結果",
+      "tags": [
+        "MSTAT",
+        "LN",
+        "EYE",
+        "NROWS",
+        "NCOLS",
+        "EDLEN",
+        "Printable Eye",
+        "BER"
+      ]
     }
   }
 }

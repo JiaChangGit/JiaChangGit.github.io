@@ -1,6 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>NVMe 圖表判讀與情境練習 06 · 健康、事件與診斷紀錄</title><style>
-/* Independently scoped quick-reference layout. All text follows explicit theme colors. */
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>NVMe 圖表判讀與情境練習 · 健康、事件與診斷紀錄</title><style>/* Independently scoped quick-reference layout. All text follows explicit theme colors. */
 .nvme-quickref { --qr-paper:#f0f4f7; --qr-surface:#fff; --qr-ink:#172b3b; --qr-muted:#4b6070; --qr-line:#cbd7df; --qr-accent:#096e68; --qr-soft:#e1f2ee; color:var(--qr-ink); background:var(--qr-paper); font:17px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif; -webkit-text-size-adjust:100%; padding:clamp(16px,3vw,36px); border-radius:12px; }
 .nvme-quickref * { box-sizing:border-box; }
 @media(prefers-color-scheme:dark) { .nvme-quickref { --qr-paper:#111923; --qr-surface:#172330; --qr-ink:#e4eef5; --qr-muted:#b2c3d0; --qr-line:#3a5060; --qr-accent:#66d8c5; --qr-soft:#173b39; } }
@@ -67,6 +66,101 @@ html[data-theme="light"] .nvme-quickref { --qr-paper:#f0f4f7; --qr-surface:#fff;
 @media(forced-colors:active) { .nvme-quickref,.nvme-quickref .qr-card { background:Canvas; color:CanvasText; } .nvme-quickref a { color:LinkText; } }
 @media print { .nvme-quickref { --qr-paper:#fff!important; --qr-surface:#fff!important; --qr-ink:#000!important; --qr-muted:#333!important; --qr-line:#999!important; --qr-accent:#000!important; --qr-soft:#fff!important; font-size:11pt; padding:0; } .nvme-quickref .qr-top,.nvme-quickref .qr-toc { display:none; } .nvme-quickref .qr-card { border:0; border-top:1px solid #999; border-radius:0; } .nvme-quickref h2,.nvme-quickref h3 { break-after:avoid; } .nvme-quickref p { orphans:3; widows:3; } .nvme-quickref .qr-table { overflow:visible; } }
 
+/* Question bank: search, buttons and focus. */
+.nvme-qa [hidden] {display:none!important;}
+.nvme-qa input {font:inherit;color:var(--st-ink);background:var(--st-surface);border:1px solid var(--st-line);border-radius:5px;padding:.45rem .7rem;width:100%;max-width:26rem;box-sizing:border-box;}
+.nvme-qa button {font:inherit;font-size:.88em;background:var(--st-surface);color:var(--st-ink);border:1px solid var(--st-line);border-radius:5px;padding:.4rem .8rem;cursor:pointer;}
+.nvme-qa :focus-visible {outline:3px solid var(--st-accent);outline-offset:3px;}
+.nvme-qa .qa-controls {margin:1.6rem 0;}
+.nvme-qa .qa-controls label {display:block;margin-bottom:.4rem;}
+.nvme-qa .qa-controls output {display:block;margin-top:.3rem;font-size:.88em;color:var(--st-muted);min-height:1.6em;}
+/* The index: plain lists under headings, so a question is found by scanning, not by opening boxes. */
+.qv .qv-jump ul {list-style:none;display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;padding:.8rem 0;margin:0;border-top:1px solid var(--st-line);border-bottom:1px solid var(--st-line);}
+.qv .qv-situation {margin:2.6rem 0 0;}
+.qv .qv-situation h3 {margin:1.8rem 0 .3rem;font-size:1em;color:var(--st-accent);}
+.qv .qv-situation h3 + ul,.qv .qv-results {list-style:none;padding:0;margin:0;}
+.qv .qv-situation h3 + ul li,.qv .qv-results li {border-bottom:1px solid var(--st-line);}
+.qv .qv-situation h3 + ul a,.qv .qv-results a {display:flex;gap:.9rem;padding:.5rem 0;text-decoration:none;color:var(--st-ink);line-height:1.6;}
+.qv .qv-situation h3 + ul a:hover,.qv .qv-results a:hover {color:var(--st-accent);}
+.qv .qv-situation h3 + ul .qv-number {flex:0 0 3.2rem;}
+.qv .qv-results .qv-number {flex:0 0 auto;min-width:3.2rem;}
+.qv .qv-results p {margin:0 0 .8rem;font-size:.92em;line-height:1.75;color:var(--st-muted);}
+.qv .qv-results p a {display:inline;padding:0;}
+.qv .qv-situation dt {margin-top:1.1rem;}
+.qv .qv-situation dd {margin:.2rem 0 0;font-size:.92em;line-height:1.75;color:var(--st-muted);}
+@media print {.nvme-qa .qa-controls {display:none;}}
+/* The volumes: plain reading column, rules instead of boxes, figures drawn in theme colours. */
+.qv main {max-width:820px;}
+.qv .qv-top {display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;align-items:center;font-size:.9em;margin-bottom:1rem;}
+.qv .qv-top button {margin-left:auto;}
+.qv .qv-edition {margin:1.2rem 0 0;color:var(--st-muted);font-size:.9em;}
+.qv h1 {margin:.2rem 0 1rem;}
+.qv .qv-note {color:var(--st-muted);font-size:.9em;}
+.qv .qv-list {margin:1.6rem 0 0;border-top:1px solid var(--st-line);}
+.qv .qv-list ol {list-style:none;margin:0;padding:0;}
+.qv .qv-list li {border-bottom:1px solid var(--st-line);}
+.qv .qv-list a {display:flex;gap:.9rem;padding:.55rem 0;text-decoration:none;color:var(--st-ink);line-height:1.6;}
+.qv .qv-list a:hover {color:var(--st-accent);}
+.qv .qv-list .qv-number {flex:0 0 3.2rem;white-space:nowrap;}
+.qv .qv-number {color:var(--st-accent);font-weight:700;font-size:.9em;font-variant-numeric:tabular-nums;}
+.qv .qv-question {margin:0;padding:2.6rem 0 1rem;border-bottom:1px solid var(--st-line);scroll-margin-top:1rem;}
+.qv .qv-question:target,.qv .qv-anchor:target {outline:none;}
+.qv .qv-question h2 {margin:0 0 1rem;}
+.qv .qv-question h2 .qv-number {display:block;line-height:1.6;font-size:.62em;}
+.qv .qv-question h3 {margin:2.1rem 0 .6rem;font-size:1.12em;}
+.qv :is(ul,ol) {padding-left:1.5rem;}
+.qv :is(.qv-question li) {margin:.4rem 0;}
+.qv code {font-size:.92em;background:var(--st-soft);color:var(--st-ink);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere;}
+.qv .qv-table {border:0;border-top:2px solid var(--st-ink);border-bottom:1px solid var(--st-ink);border-radius:0;margin:1.2rem 0 1.6rem;}
+html .qv .qv-table,html .qv .qv-table table {background:transparent;border-radius:0;}
+html .qv .qv-table table,html .qv .qv-table :is(tr,th,td) {border-left:0;border-right:0;border-top:0;}
+html .qv .qv-table :is(th,td) {background:transparent;padding:.6rem .8rem .6rem 0;min-width:7.5em;border-bottom:1px solid var(--st-line);font-size:.95em;line-height:1.7;}
+.qv .qv-table thead th {position:static;color:var(--st-muted);font-weight:400;font-size:.88em;}
+.qv .qv-table tbody th {font-weight:400;}
+html .qv .qv-table :is(th,td) {overflow-wrap:normal;}
+.qv .qv-table table {min-width:33em;}
+html .qv .st-specs {font-size:.8em;}
+html .qv .qv-table tbody tr:last-child :is(th,td) {border-bottom:0;}
+.qv .qv-figure {margin:1.4rem 0 1.8rem;}
+.qv .qv-scroll {overflow-x:auto;}
+.qv .qv-figure svg {display:block;width:100%;min-width:640px;height:auto;}
+.qv .qv-figure figcaption {margin-top:.5rem;font-size:.88em;line-height:1.7;color:var(--st-muted);}
+.qv .qv-text {fill:var(--st-ink);font-size:14px;}
+.qv .qv-text.qv-small {font-size:12px;}
+.qv .qv-text.qv-strong {font-size:15px;}
+.qv .qv-text.qv-muted {fill:var(--st-muted);}
+.qv .qv-text.qv-accent {fill:var(--st-accent);}
+.qv .qv-text.qv-mono {font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;}
+.qv .qv-box {fill:var(--st-surface);stroke:var(--st-muted);stroke-width:1;}
+.qv .qv-box.qv-soft {fill:var(--st-soft);stroke:var(--st-accent);}
+.qv .qv-box.qv-accent {fill:var(--st-surface);stroke:var(--st-accent);stroke-width:2.5;}
+.qv .qv-box.qv-dash {stroke-dasharray:5 4;}
+.qv .qv-line {fill:none;stroke-width:1.6;}
+.qv .qv-l-ink {stroke:var(--st-ink);} .qv .qv-l-accent {stroke:var(--st-accent);stroke-width:2;} .qv .qv-l-muted {stroke:var(--st-muted);}
+.qv .qv-dashed {stroke-dasharray:6 5;}
+.qv marker .qv-ink {fill:var(--st-ink);} .qv marker .qv-accent {fill:var(--st-accent);} .qv marker .qv-muted {fill:var(--st-muted);}
+.qv .qv-source {font-size:.85em;line-height:1.75;color:var(--st-muted);margin-top:1.4rem;}
+.qv .qv-source a {display:inline;min-height:0;color:inherit;}
+.qv .qv-question p a,.qv .qv-question :is(li,td,th) a {display:inline;min-height:0;}
+.qv .qv-more {margin:.4rem 0 0;}
+@media print {.qv .qv-top{display:none}.qv .qv-figure{break-inside:avoid}.qv .qv-figure svg{min-width:0}}
+.qv .qv-question h3 {margin:1.6em 0 .4em;color:var(--st-accent);font-size:1em;font-weight:700;}
+/* Bold is kept for headings and one sentence per question (2026-12-20), so the answer stands out by size alone. */
+.qv .qv-answer {font-size:1.12em;}
+/* On a phone every table becomes a labelled list, so no column is cut off. The fixed tables keep their labels in a
+   column of their own; tables in an explanation have longer headings, so the label leads the line instead. */
+@media (max-width:640px) {
+  .qv :is(.qv-stack,.qv-rows) table {min-width:0;}
+  .qv :is(.qv-stack,.qv-rows) thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  .qv :is(.qv-stack,.qv-rows) :is(table,tbody,tr) {display:block;}
+  .qv :is(.qv-stack,.qv-rows) tbody tr {padding:.7em 0;border-bottom:1px solid var(--st-line);}
+  .qv :is(.qv-stack,.qv-rows) tbody tr:last-child {border-bottom:0;}
+  html .qv .qv-rows tbody :is(th,td) {display:block;padding:.15em 0;border:0;}
+  .qv .qv-rows tbody :is(th,td):not([data-label=""])::before {content:attr(data-label) "：";color:var(--st-muted);font-size:.88em;font-weight:400;}
+  html .qv .qv-stack tbody :is(th,td) {display:block;position:relative;padding:.15em 0 .15em 5.4em;border:0;}
+  .qv .qv-stack tbody :is(th,td)::before {content:attr(data-label);position:absolute;left:0;color:var(--st-muted);font-size:.88em;font-weight:400;}
+}
+
 /* Applied only to explicitly authorized teaching roots. */
 html .spec-teaching[data-spec-series] .st-terms { margin:.35rem 0 1rem; padding:.5rem .8rem; border-inline-start:3px solid var(--st-accent); background:var(--st-soft); font-size:.88em; color:var(--st-muted); }
 html .spec-teaching[data-spec-series] .st-terms > div { display:flex; flex-wrap:wrap; gap:.2em .7em; }
@@ -124,303 +218,117 @@ html[data-theme="dark"] .spec-teaching[data-spec-series="nvme"] { --st-accent:#7
  .spec-teaching details::details-content { content-visibility:visible!important; }
  .spec-teaching .st-step { break-inside:avoid; }
 }
-
 </style></head><body class="qr-standalone">
-<div class="nvme-quickref spec-teaching" data-spec-series="nvme">
-<nav class="qr-top" aria-label="版本與索引"><a href="#content">跳到內容</a><a href="index.html">總索引</a><a href="/nvme/figure-reference/logs/zh-tw/">GitHub Pages 中文</a><a href="/nvme/figure-reference/logs/en/">English</a></nav>
+<div class="nvme-quickref nvme-qa spec-teaching qv" data-spec-series="nvme">
+<nav class="qv-top" aria-label="系列與版本"><a href="index.html">圖表總索引</a><a href="/nvme/figure-reference/logs/zh-tw/">重點版</a><a href="/nvme/figure-reference/logs/en/">Key points (English)</a><a href="../nvme-question-bank/index.html">題庫</a><button type="button" data-theme-toggle>切換明暗</button></nav>
 <main id="content">
 <div class="st-specs" aria-label="Specification editions"><span>NVM Express Base 2.4</span><span>NVM Command Set 1.3</span><span>NVMe over PCIe Transport 1.4</span></div>
-<header><p class="qr-eyebrow">反覆查詢 · 欄位判讀 · 原文定位</p><h1>NVMe 圖表判讀與情境練習 06 · 健康、事件與診斷紀錄</h1><p class="qr-intro">先確認讀取參數與支援，再分清目前狀態、累計數與歷史快照。Telemetry 和持久事件的版本、長度與讀取生命週期，會決定資料能否正確串接。</p></header>
-<aside class="qr-note"><p>每張原圖都有用途、欄位和判讀例子。例子中的數值用於說明，不代表你的裝置設定；原文另有條件時，依該欄位與命令定義判斷。</p><p>用瀏覽器「在頁面中尋找」搜尋欄位、FID、LID、CNS 或 Figure。bit／byte 位置沿用原圖：bit 是位元，byte 是 8 bits，Dword 是 4 bytes；index 是第幾筆，offset 是相對起點的偏移，須看當處使用的單位。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>FID</dt><dd>Feature Identifier，功能識別碼</dd></div><div><dt>LID</dt><dd>Log Page Identifier，紀錄頁識別碼</dd></div><div><dt>CNS</dt><dd>Controller or Namespace Structure，選擇Identify回傳結構</dd></div></dl><p>FID（Feature Identifier）選擇功能；LID（Log Page Identifier）選擇紀錄頁；CNS（Controller or Namespace Structure）選擇 Identify 回傳的資料結構。</p></aside>
-<nav class="qr-top" aria-label="本冊閱讀入口"><a href="#exercises">從情境練習開始</a><a href="#figure-index">直接查圖表</a></nav>
-<section id="exercises"><h2>先跟著一個情境讀規格</h2>
-<p>以下回傳資料均為教學假設。先看需求與已知條件，再沿閱讀路線找到相關欄位，接著一起判讀結果。完整解說直接顯示，來源細節可另外展開。</p>
-<aside class="qr-note"><p>閱讀時先抓住角色與需求，再看欄位。解說會逐步交代查詢對象、使用的回覆、判讀結果，以及接下來要確認的條件。遇到不熟的欄位，可沿就近連結查看本冊的圖表說明。</p></aside>
-<nav class="qr-toc" id="exercise-toc" aria-label="情境索引"><ol>
-<li><a href="#exercise-logs-01">SMART 顯示 120%，是不是已經不能用了？</a></li>
-<li><a href="#exercise-logs-02">Data Units Written 增加 4，實際寫了多少？</a></li>
-<li><a href="#exercise-logs-03">指定 NSID，就能得到該 namespace 的 SMART 嗎？</a></li>
-<li><a href="#exercise-logs-04">兩個 namespace 的警告其實來自同一個 group？</a></li>
-<li><a href="#exercise-logs-05">Self-test 沒有在跑，FLBA=0 就表示 LBA 0 壞了？</a></li>
-<li><a href="#exercise-logs-06">分段 Telemetry 可以把兩個 generation 拼在一起嗎？</a></li>
-<li><a href="#exercise-logs-07">Persistent Event Log 的下一筆應從哪裡開始？</a></li>
+<header><p class="qv-edition">NVMe 圖表判讀與情境練習 · 詳細版</p><h1>健康、事件與診斷紀錄</h1><p class="qv-intro">log 裡的數字有三種：現在的狀態、從出廠累計到現在的數量，以及某個時間留下的快照。這一冊練習先分清楚是哪一種，再決定能說什麼。</p><p class="qv-note">頁碼是文件上印的頁碼，Base 2.4 的 PDF 頁碼要再加 26。</p></header>
+<nav class="qv-list" id="exercises" aria-label="本冊情境"><ol>
+<li><a href="#exercise-logs-01"><span class="qv-number">情境 1</span>Percentage Used 超過 100，是不是已經不能用了？</a></li>
+<li><a href="#exercise-logs-02"><span class="qv-number">情境 2</span>Data Units Written 的差值，能算出精確的寫入量嗎？</a></li>
+<li><a href="#exercise-logs-03"><span class="qv-number">情境 3</span>讀 SMART 時填了 NSID，就會得到那個 namespace 的資料嗎？</a></li>
+<li><a href="#exercise-logs-04"><span class="qv-number">情境 4</span>兩個 namespace 都發出警告，是兩個問題還是同一個？</a></li>
+<li><a href="#exercise-logs-05"><span class="qv-number">情境 5</span>自我測試沒有在跑，畫面為什麼還有進度和故障位置？</a></li>
+<li><a href="#exercise-logs-06"><span class="qv-number">情境 6</span>Telemetry 分段讀完，怎麼知道是同一次的資料？</a></li>
+<li><a href="#exercise-logs-07"><span class="qv-number">情境 7</span>Persistent Event Log 的第二筆，為什麼總是對不準？</a></li>
+<li><a href="#figure-index"><span class="qv-number">速查</span>本冊其他圖表</a></li>
 </ol></nav>
-<article class="qr-card qr-case" id="exercise-logs-01" data-scenario="logs-01"><h3><span class="qr-number">練習 01</span>SMART 顯示 120%，是不是已經不能用了？</h3>
-<p class="qr-case-question">健康報告只顯示一個紅色「120%」。請把真正能從 SMART 得到的結論拆開。</p><div class="qr-observations"><h4>模擬回傳與已知條件</h4><ul>
-<li>LID=02h：Percentage Used=120；Available Spare=9；Available Spare Threshold=10；Critical Warning 的 spare 位=1。</li>
-<li>Composite Temperature=300 K；本次沒有提供近期 I/O 成敗紀錄。</li>
-</ul></div><section class="st-route" id="route-logs-01"><h4>這個情境要連起哪些規格圖表？</h4>
-<p class="st-route-help">下面是閱讀規格的順序；實際操作的先後與等待條件，會在情境解說中另外交代。</p>
-<ol class="st-reading-route">
-<li><strong>先辨識每個量的用途</strong><p>在 SMART／Health 圖表分別找到 Percentage Used、Available Spare 與門檻，先讀各自的定義及單位。</p>
-<a href="#figure-b213">Base 2.4 · Figure 213</a>
-</li>
-<li><strong>把警告和對應數值配起來</strong><p>回到同一張表的 Critical Warning，對照備援空間的警告位元，再讀 Available Spare 與門檻。</p>
-<a href="#figure-b213">Base 2.4 · Figure 213</a>
-</li>
-<li><strong>分項說明觀察結果</strong><p>溫度、壽命估計與備援警告各自列出；需要判斷目前 I/O 行為時，再補實際操作資訊。</p>
-<a href="#figure-b213">Base 2.4 · Figure 213</a>
-</li>
-</ol></section><details open class="qr-answer"><summary>沿著欄位一步步理解</summary>
-<p class="qr-route"><strong>查詢次序：</strong>Get Log Page LID=02h 取得 SMART／Health；保留 warning bitmap 與各自的數值欄位，不合併成一個「健康分數」。</p>
-<p data-reasoning="logs-01-1"><span class="qr-step">推導 1</span>Percentage Used 是預估壽命耗用，容許超過 100；120 不等於已損壞 120%，也不能單獨證明裝置現在不能讀寫。</p>
-<p data-reasoning="logs-01-2"><span class="qr-step">推導 2</span>Available Spare=9 低於門檻 10，且對應 warning 已置位，這才是本例可直接說明的備援空間警告。300 K 約為 26.85°C，屬另一種量測，不應與百分比相加。</p>
-<p data-reasoning="logs-01-3"><span class="qr-step">推導 3</span>完整報告應分列壽命估計、目前警告及近期錯誤／I/O 行為。要判定能否繼續服務，還需要系統需求與實際行為資料；這份 log 不提供一個能替代全部判斷的總分。</p>
-<div class="qr-related">需要重看欄位時，接著查：<a href="logs.html#figure-b213">Base 2.4 Figure 213 · SMART：警告、累計量、溫度與時間</a></div>
-<details class="st-source"><summary>完整原文定位</summary><ul class="qr-case-sources"><li>Base 2.4 · §5.2.13.1.3 · Figure 213 · SMART / Health Information Log Page · 文件頁 221–225 · PDF 247–251</li></ul></details></details>
-<a href="#exercise-toc">回情境索引</a></article>
-<h3>接著看其他情境</h3>
-<article class="qr-card qr-case" id="exercise-logs-02" data-scenario="logs-02"><h3><span class="qr-number">練習 02</span>Data Units Written 增加 4，實際寫了多少？</h3>
-<p class="qr-case-question">監控程式將 SMART 的 Data Units Written 差值乘以 512，得到很小的寫入量。這少算了什麼？</p><div class="qr-observations"><h4>模擬回傳與已知條件</h4><ul>
-<li>相同對象的兩次 DUW：1000 → 1004；計數有效，無重置或飽和；取樣相隔 60 seconds。</li>
-<li>Host Write Commands 同期增加 80；沒有完整命令大小清單。</li>
-</ul></div><details open class="qr-answer"><summary>沿著欄位一步步理解</summary>
-<p class="qr-route"><strong>查詢次序：</strong>兩次 Get Log Page LID=02h；同時保存 NSID、取樣時間、DUW 與 Host Write Commands。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>NSID</dt><dd>Namespace Identifier，邏輯儲存空間識別碼</dd></div></dl>
-<p data-reasoning="logs-02-1"><span class="qr-step">推導 1</span>DUW 以 1000 個 512-byte units 為一個回報單位，並向上取整。差值 4 對應約 4×1000×512=2048000 bytes 的量級，不是 2048 bytes。</p>
-<p data-reasoning="logs-02-2"><span class="qr-step">推導 2</span>兩個端點都經過取整，因此這不是精確的 60 秒 payload byte 數。拿它除以 80，也只能得到粗略平均，不能反推每個 Write 都是同樣大小。</p>
-<p data-reasoning="logs-02-3"><span class="qr-step">推導 3</span>要驗證某筆命令的長度，回到命令 NLB 與使用中 LBA 格式；要看长期趨勢，才使用這種累計差值。也不要把 host 寫入量直接當作 NAND 實際寫入量。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>LBA</dt><dd>Logical Block Address，邏輯區塊位址</dd></div></dl>
-<div class="qr-related">需要重看欄位時，接著查：<a href="logs.html#figure-b213">Base 2.4 Figure 213 · SMART：警告、累計量、溫度與時間</a><a href="io.html#figure-n54">NVM Command Set 1.3 Figure 54 · Read CDW12：範圍、重試與保護要求</a><a href="identify.html#figure-n125">NVM Command Set 1.3 Figure 125 · LBAF：資料大小、metadata 大小與相對效能</a></div>
-<details class="st-source"><summary>完整原文定位</summary><ul class="qr-case-sources"><li>Base 2.4 · §5.2.13.1.3 · Figure 213 · SMART / Health Information Log Page · 文件頁 221–225 · PDF 247–251</li><li>NVM Command Set 1.3 · §3.3.4 · Figure 54 · Read – Command Dword 12 · 文件頁 49 · PDF 49</li><li>NVM Command Set 1.3 · §4.1.5.1 · Figure 125 · LBA Format Data Structure, NVM Command Set Specific · 文件頁 94 · PDF 94</li></ul></details></details>
-<a href="#exercise-toc">回情境索引</a></article>
-<article class="qr-card qr-case" id="exercise-logs-03" data-scenario="logs-03"><h3><span class="qr-number">練習 03</span>指定 NSID，就能得到該 namespace 的 SMART 嗎？</h3><dl class="st-terms" aria-label="本段名詞"><div><dt>NSID</dt><dd>Namespace Identifier，邏輯儲存空間識別碼</dd></div></dl>
-<p class="qr-case-question">報表把同一張 SMART 複製到每個 namespace，並聲稱是各自的使用量。能力資料是否支持這樣標示？</p><div class="qr-observations"><h4>模擬回傳與已知條件</h4><ul>
-<li>Identify Controller 的 LPA：per-namespace SMART／Health 支援位=0。</li>
-<li>目前讀取的是 NSID=FFFFFFFFh 的 LID=02h；controller 有 4 個 active namespaces。</li>
-</ul></div><details open class="qr-answer"><summary>沿著欄位一步步理解</summary>
-<p class="qr-route"><strong>查詢次序：</strong>Identify CNS=01h 查 LPA；按 SMART 定義選擇 NSID；能力不提供的細分資訊不能靠改報表標籤補出來。</p>
-<p data-reasoning="logs-03-1"><span class="qr-step">推導 1</span>此份資料不是 4 份獨立的 per-namespace 統計。NSID=FFFFFFFFh 的回報應依該 log 的總體範圍標示，不能複製後再相加，否則同一份量會被重複算 4 次。</p>
-<p data-reasoning="logs-03-2"><span class="qr-step">推導 2</span>想改用特定 NSID，先要有 per-namespace SMART 支援，並遵守該 log 的 namespace 規則。不能因 Get Log Page 有 NSID 欄位，就假設每個 LID 都提供任意層級的統計。</p>
-<p data-reasoning="logs-03-3"><span class="qr-step">推導 3</span>若需要區分 Endurance Group，可再查 namespace 的 ENDGID 與 LID=09h；那仍是 group 統計，不是自動變成單一 namespace 或檔案系統統計。</p>
-<div class="qr-related">需要重看欄位時，接著查：<a href="identify.html#figure-b338">Base 2.4 Figure 338 · Identify Controller：能力與限制的主要入口</a><a href="logs.html#figure-b213">Base 2.4 Figure 213 · SMART：警告、累計量、溫度與時間</a><a href="logs.html#figure-b225">Base 2.4 Figure 225 · Endurance Group：逐組健康與容量</a></div>
-<details class="st-source"><summary>完整原文定位</summary><ul class="qr-case-sources"><li>Base 2.4 · §5.2.14.2.1 · Figure 338 · Identify – Identify Controller Data Structure, I/O Command Set Independent · 文件頁 355–356 · PDF 381–382</li><li>Base 2.4 · §5.2.13.1.3 · Figure 213 · SMART / Health Information Log Page · 文件頁 221–225 · PDF 247–251</li><li>Base 2.4 · §5.2.13.1.10 · Figure 225 · Endurance Group Information Log Page · 文件頁 238–239 · PDF 264–265</li></ul></details></details>
-<a href="#exercise-toc">回情境索引</a></article>
-<article class="qr-card qr-case" id="exercise-logs-04" data-scenario="logs-04"><h3><span class="qr-number">練習 04</span>兩個 namespace 的警告其實來自同一個 group？</h3>
-<p class="qr-case-question">管理系統對 NSID=2、NSID=9 各發出一次耐久度警告。要怎麼判斷是否重複通報同一個對象？</p><div class="qr-observations"><h4>模擬回傳與已知條件</h4><ul>
-<li>兩個 namespace 的 Identify 資料均為 ENDGID=3；LID=09h、LSI=3 的 Critical Warning 非零。</li>
-<li>沒有 group 4 的查詢結果，也沒有證據顯示 namespace 配置在期間變更。</li>
-</ul></div><details open class="qr-answer"><summary>沿著欄位一步步理解</summary>
-<p class="qr-route"><strong>查詢次序：</strong>Identify CNS=00h、各自 NSID → ENDGID → Get Log Page LID=09h、LSI=ENDGID。</p>
-<p data-reasoning="logs-04-1"><span class="qr-step">推導 1</span>兩個 namespace 都指向 group 3，因此同一份 group log 可以影響兩個 namespace 的風險呈現；但警告來源只有一個 group。報表應保留 namespace 與 group 的對應，不把它算成兩個獨立 group 故障。</p>
-<p data-reasoning="logs-04-2"><span class="qr-step">推導 2</span>LSI 在這個 LID 用來選 Endurance Group，不是 NSID，也不是傳輸長度的高位。把 NSID=9 填成 LSI=9，會查另一個對象，無法回答 group 3 的問題。</p>
-<p data-reasoning="logs-04-3"><span class="qr-step">推導 3</span>group 3 的警告也不能延伸成所有 group 都有警告。若要比較 group 4，必須先確認其存在並取得同時段、相同欄位的資料。</p>
-<div class="qr-related">需要重看欄位時，接著查：<a href="logs.html#figure-b225">Base 2.4 Figure 225 · Endurance Group：逐組健康與容量</a><a href="logs.html#figure-b205">Base 2.4 Figure 205 · Get Log CDW11：長度高位與目標識別</a><a href="identify.html#figure-n123">NVM Command Set 1.3 Figure 123 · NVM Namespace：容量、格式、原子性與建議粒度</a></div>
-<details class="st-source"><summary>完整原文定位</summary><ul class="qr-case-sources"><li>Base 2.4 · §5.2.13.1.10 · Figure 225 · Endurance Group Information Log Page · 文件頁 238–239 · PDF 264–265</li><li>Base 2.4 · §5.2.13 · Figure 205 · Get Log Page – Command Dword 11 · 文件頁 214 · PDF 240</li><li>NVM Command Set 1.3 · §4.1.5.1 · Figure 123 · Identify – Identify Namespace Data Structure, NVM Command Set · 文件頁 90–93 · PDF 90–93</li></ul></details></details>
-<a href="#exercise-toc">回情境索引</a></article>
-<article class="qr-card qr-case" id="exercise-logs-05" data-scenario="logs-05"><h3><span class="qr-number">練習 05</span>Self-test 沒有在跑，FLBA=0 就表示 LBA 0 壞了？</h3><dl class="st-terms" aria-label="本段名詞"><div><dt>LBA</dt><dd>Logical Block Address，邏輯區塊位址</dd></div></dl>
-<p class="qr-case-question">工具同時顯示「測試卡在 45%」及「LBA 0 故障」。請用欄位有效性找出兩個誤判。</p><div class="qr-observations"><h4>模擬回傳與已知條件</h4><ul>
-<li>LID=06h：目前 DSTOS=0，完成百分比 bytes 留著 45。最新結果 DSTR=2。</li>
-<li>最新結果的 VDINFO.FVLD=0，而 FLBA 原始 bytes 全為 0。</li>
-</ul></div><details open class="qr-answer"><summary>沿著欄位一步步理解</summary>
-<p class="qr-route"><strong>查詢次序：</strong>Get Log Page LID=06h；先讀目前 operation，再讀最新 Result 的 DSTR 與 VDINFO，最後才使用診斷欄位。</p>
-<p data-reasoning="logs-05-1"><span class="qr-step">推導 1</span>DSTOS=0 表示沒有正在執行的 self-test，進度欄應忽略。它不是一個仍有效但停住的 45% 進度，不能拿來計算「已經卡住多久」。</p>
-<p data-reasoning="logs-05-2"><span class="qr-step">推導 2</span>DSTR=2 表示操作因 Controller Level Reset 中止，與測試發現媒體失敗不同。應報告中止原因，而不是將所有非零結果統稱為測試失敗。</p>
-<p data-reasoning="logs-05-3"><span class="qr-step">推導 3</span>FVLD=0 使 FLBA 無效；零只是無效欄位中的原始值，不是有效的故障 LBA 0。對 NSID、SCT、SC 也要依各自有效位判斷，不能從填充 bytes 編造診斷。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>SCT</dt><dd>Status Code Type，完成狀態代碼類型</dd></div></dl>
-<div class="qr-related">需要重看欄位時，接著查：<a href="maintenance.html#figure-b218">Base 2.4 Figure 218 · Self-test Log：目前進度與最近 20 筆結果</a><a href="maintenance.html#figure-b219">Base 2.4 Figure 219 · Self-test Result：先看有效位再讀失敗位置</a></div>
-<details class="st-source"><summary>完整原文定位</summary><ul class="qr-case-sources"><li>Base 2.4 · §5.2.13.1.7 · Figure 218 · Device Self-test Log Page · 文件頁 230 · PDF 256</li><li>Base 2.4 · §5.2.13.1.7 · Figure 219 · Self-test Result Data Structure · 文件頁 231–232 · PDF 257–258</li></ul></details></details>
-<a href="#exercise-toc">回情境索引</a></article>
-<article class="qr-card qr-case" id="exercise-logs-06" data-scenario="logs-06"><h3><span class="qr-number">練習 06</span>分段 Telemetry 可以把兩個 generation 拼在一起嗎？</h3>
-<p class="qr-case-question">你要保存一次 controller-initiated telemetry，讀完後才發現前後 header 不同。這份合併檔還能當同一次快照嗎？</p><div class="qr-observations"><h4>模擬回傳與已知條件</h4><ul>
-<li>LID=08h 首次 header：TCDGN=10、TCDA=1、DA1LB=3；最後重讀：TCDGN=11、TCDA=1。</li>
-<li>兩次 header 之間分段讀取資料；無完整紀錄證明各 chunk 屬於哪一代。</li>
-</ul></div><details open class="qr-answer"><summary>沿著欄位一步步理解</summary>
-<p class="qr-route"><strong>查詢次序：</strong>Get Log Page LID=08h，保留 RAE、header 與每次 offset；對照 TCDGN、TCDA 及 Data Area 邊界。</p>
-<p data-reasoning="logs-06-1"><span class="qr-step">推導 1</span>generation 改變表示不能直接把這些 chunks 宣稱為同一份 capture。應標示一致性未確認，重新按該 log 的擷取與確認流程取得一份可追蹤的資料，而非只保留最後的 header。</p>
-<p data-reasoning="logs-06-2"><span class="qr-step">推導 2</span>DA1LB=3 表示 Data Area 1 到 block 3；block 0 是 512-byte header，因此 header 加 Area 1 的範圍是 4×512=2048 bytes。這個長度資訊不會消除 generation 不一致。</p>
-<p data-reasoning="logs-06-3"><span class="qr-step">推導 3</span>TCDA 是更新確認相關狀態，不是 payload 格式解碼器。即使完整取到同一代資料，內部內容仍可能由廠商定義；不能從共同 header 推測每個 vendor byte 的意義。</p>
-<div class="qr-related">需要重看欄位時，接著查：<a href="logs.html#figure-b223">Base 2.4 Figure 223 · Controller Telemetry：更新通知與 generation</a><a href="logs.html#figure-b204">Base 2.4 Figure 204 · Get Log CDW10：讀哪份、讀多少、是否確認事件</a><a href="logs.html#figure-b208">Base 2.4 Figure 208 · Get Log offset：byte 位置或清單 index</a></div>
-<details class="st-source"><summary>完整原文定位</summary><ul class="qr-case-sources"><li>Base 2.4 · §5.2.13.1.9 · Figure 223 · Telemetry Controller-Initiated Log Page · 文件頁 236–237 · PDF 262–263</li><li>Base 2.4 · §5.2.13 · Figure 204 · Get Log Page – Command Dword 10 · 文件頁 213 · PDF 239</li><li>Base 2.4 · §5.2.13 · Figure 208 · Get Log Page – Command Dword 14 · 文件頁 214–215 · PDF 240–241</li></ul></details></details>
-<a href="#exercise-toc">回情境索引</a></article>
-<article class="qr-card qr-case" id="exercise-logs-07" data-scenario="logs-07"><h3><span class="qr-number">練習 07</span>Persistent Event Log 的下一筆應從哪裡開始？</h3>
-<p class="qr-case-question">解析器讀完第一筆就錯位，而且重新建立 context 後遇到 Command Sequence Error。請分別檢查生命週期與長度計算。</p><div class="qr-observations"><h4>模擬回傳與已知條件</h4><ul>
-<li>ACT=3 成功回傳 header，RCE=0；未釋放 context。第一筆 offset=512、EHL=21、EL=28、VSIL=8。</li>
-<li>header 的總長度足以容納此筆；ET／ETR 已確認為支援的格式。</li>
-</ul></div><details open class="qr-answer"><summary>沿著欄位一步步理解</summary>
-<p class="qr-route"><strong>查詢次序：</strong>Get Log Page LID=0Dh，以 ACT 管理 context；讀 header 後使用 ACT=0 讀取同一份 report，按 event header 走訪。</p>
-<p data-reasoning="logs-07-1"><span class="qr-step">推導 1</span>ACT=3 的 RCE=0 表示命令處理前沒有 reporting context，不表示成功後仍沒有。此時再送 ACT=1 去建立，會與已存在的 context 衝突；後續讀取應沿用它。</p>
-<p data-reasoning="logs-07-2"><span class="qr-step">推導 2</span>共同 header 長度為 EHL+3=24 bytes；EL=28 已包括 VSIL=8。Event Data 為 28−8=20 bytes，下一筆起點為 512+24+28=564，不能再加一次 VSIL。</p>
-<p data-reasoning="logs-07-3"><span class="qr-step">推導 3</span>每筆仍要檢查長度是否超出 TLL、ET／ETR 是否可解，再繼續讀。完成後按規則釋放 context；讀完整個報告並不代表其中一定保存了系統歷史上每件事。</p>
-<div class="qr-related">需要重看欄位時，接著查：<a href="logs.html#figure-b232">Base 2.4 Figure 232 · Persistent Event Log：建立、讀取與釋放 context</a><a href="logs.html#figure-b233">Base 2.4 Figure 233 · Persistent Event header：總長、筆數與讀取版本</a><a href="logs.html#figure-b234">Base 2.4 Figure 234 · Persistent Event：下一筆從哪裡開始</a></div>
-<details class="st-source"><summary>完整原文定位</summary><ul class="qr-case-sources"><li>Base 2.4 · §5.2.13.1.14 · Figure 232 · Persistent Event Log Specific Parameter Field · 文件頁 246 · PDF 272</li><li>Base 2.4 · §5.2.13.1.14 · Figure 233 · Persistent Event Log Page · 文件頁 247–249 · PDF 273–275</li><li>Base 2.4 · §5.2.13.1.14 · Figure 234 · Persistent Event Format · 文件頁 249–250 · PDF 275–276</li></ul></details></details>
-<a href="#exercise-toc">回情境索引</a></article>
-</section>
-<nav class="qr-toc" id="figure-index" aria-label="本冊圖表索引"><h2>本冊圖表</h2><ol>
-<li><a href="#figure-b204">Base 2.4 Figure 204 · Get Log CDW10：讀哪份、讀多少、是否確認事件</a></li>
-<li><a href="#figure-b205">Base 2.4 Figure 205 · Get Log CDW11：長度高位與目標識別</a></li>
-<li><a href="#figure-b208">Base 2.4 Figure 208 · Get Log offset：byte 位置或清單 index</a></li>
-<li><a href="#figure-b211">Base 2.4 Figure 211 · Supported Log Pages：這個 LID 能不能用</a></li>
-<li><a href="#figure-b212">Base 2.4 Figure 212 · Error Information：把錯誤對回命令與欄位</a></li>
-<li><a href="#figure-b213">Base 2.4 Figure 213 · SMART：警告、累計量、溫度與時間</a></li>
-<li><a href="#figure-b217">Base 2.4 Figure 217 · Command Effects：支援與執行影響</a></li>
-<li><a href="#figure-b221">Base 2.4 Figure 221 · Host Telemetry：header 與累積資料區邊界</a></li>
-<li><a href="#figure-b223">Base 2.4 Figure 223 · Controller Telemetry：更新通知與 generation</a></li>
-<li><a href="#figure-b225">Base 2.4 Figure 225 · Endurance Group：逐組健康與容量</a></li>
-<li><a href="#figure-b232">Base 2.4 Figure 232 · Persistent Event Log：建立、讀取與釋放 context</a></li>
-<li><a href="#figure-b233">Base 2.4 Figure 233 · Persistent Event header：總長、筆數與讀取版本</a></li>
-<li><a href="#figure-b234">Base 2.4 Figure 234 · Persistent Event：下一筆從哪裡開始</a></li>
-<li><a href="#figure-b236">Base 2.4 Figure 236 · Persistent Event 類型：去哪個內容格式查</a></li>
-<li><a href="#figure-p75">PCIe Transport 1.4 Figure 75 · PCIe EOM Header：量測完成了嗎、有多少描述子</a></li>
-<li><a href="#figure-p76">PCIe Transport 1.4 Figure 76 · EOM Lane Descriptor：眼圖外框與資料限制</a></li>
-</ol></nav>
-<article class="qr-card" id="figure-b204" data-figure="B204">
-<h2><span class="qr-number">01</span>Get Log CDW10：讀哪份、讀多少、是否確認事件</h2>
-<p class="qr-original">Base 2.4 · Figure 204 · Get Log Page – Command Dword 10</p>
-<p class="qr-location">§5.2.13 · 文件頁 213 · PDF 239</p>
-<p class="qr-explanation" data-paragraph="B204-1"><span class="qr-step">01.1 · 用途</span>同一個 log 讀取命令可能附帶確認非同步事件的效果。查此表時，同時保留 LID、LSP 和 RAE，不只記錄 buffer 長度。</p>
-<p class="qr-explanation" data-paragraph="B204-2"><span class="qr-step">01.2 · 欄位與關係</span>LID bits7:0 選 log；LSP bits14:8 由該 log 定義；RAE bit15 為保留事件；NUMDL bits31:16 是 Dwords 數量的低 16bits，與 NUMDU 合成後為減 1 編碼。RAE=0 通常在命令成功時確認相應事件，並非刪除所有 log 內容。</p>
-<p class="qr-explanation" data-paragraph="B204-3"><span class="qr-step">01.3 · 判讀與例子</span>一般 512-byte 讀取需 128 Dwords，因此 NUMD=127。失敗的 Get Log 不能視為已確認事件；各 log 若另定動作或長度規則，應使用該 log 規則，例如 PEL 的 ACT3。</p>
-<p class="qr-tags">搜尋詞：Get Log Page · LID · LSP · RAE · NUMDL</p>
-<div class="qr-related">接著查：<a href="logs.html#figure-b205">Base 2.4 Figure 205 · Get Log CDW11：長度高位與目標識別</a><a href="logs.html#figure-b232">Base 2.4 Figure 232 · Persistent Event Log：建立、讀取與釋放 context</a></div>
-<a href="#figure-index">回本冊圖表索引</a></article>
-<article class="qr-card" id="figure-b205" data-figure="B205">
-<h2><span class="qr-number">02</span>Get Log CDW11：長度高位與目標識別</h2>
-<p class="qr-original">Base 2.4 · Figure 205 · Get Log Page – Command Dword 11</p>
-<p class="qr-location">§5.2.13 · 文件頁 214 · PDF 240</p>
-<p class="qr-explanation" data-paragraph="B205-1"><span class="qr-step">02.1 · 用途</span>需要讀大型 log 或指定某個資源對象時，查 CDW11。上半部 LSI 不是 NUMD 的更多高位。</p>
-<p class="qr-explanation" data-paragraph="B205-2"><span class="qr-step">02.2 · 欄位與關係</span>NUMDU bits15:0 與 CDW10.NUMDL 組成 32-bit 減 1Dword 數；LSI bits31:16 是 log-specific identifier，含義由 LID 決定。一般長度為 4×(((NUMDU&lt;&lt;16)|NUMDL)+1) bytes。</p>
-<p class="qr-explanation" data-paragraph="B205-3"><span class="qr-step">02.3 · 判讀與例子</span>NUMDU=1、NUMDL=0 對應 262148bytes，不是 65536bytes。LID09h 則利用 LSI 指定 Endurance Group，不能把其值誤加到傳輸長度。</p>
-<p class="qr-tags">搜尋詞：NUMDU · LSI · Endurance Group Identifier · Get Log Page</p>
-<div class="qr-related">接著查：<a href="logs.html#figure-b204">Base 2.4 Figure 204 · Get Log CDW10：讀哪份、讀多少、是否確認事件</a><a href="logs.html#figure-b225">Base 2.4 Figure 225 · Endurance Group：逐組健康與容量</a></div>
-<a href="#figure-index">回本冊圖表索引</a></article>
-<article class="qr-card" id="figure-b208" data-figure="B208">
-<h2><span class="qr-number">03</span>Get Log offset：byte 位置或清單 index</h2>
-<p class="qr-original">Base 2.4 · Figure 208 · Get Log Page – Command Dword 14</p>
-<p class="qr-location">§5.2.13 · 文件頁 214–215 · PDF 240–241</p>
-<p class="qr-explanation" data-paragraph="B208-1"><span class="qr-step">03.1 · 用途</span>分段讀 log 位置不對時，先查 OT。相同 LPO 數字可以表示 bytes，也可以表示第幾個資料結構；這就是 index offset 與 byte offset 的差別。</p>
-<p class="qr-explanation" data-paragraph="B208-2"><span class="qr-step">03.2 · 欄位與關係</span>OT bit23 為 0 時，CDW12／13 的 LPO 表示 byte offset；為 1 時表示清單 index，需該 log 支援。CSI bits31:24 選相關 I/O command set，UIDX bits6:0 為 UUID index；兩者也有各自使用條件。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>CSI</dt><dd>Command Set Identifier，命令集識別碼</dd></div></dl>
-<p class="qr-explanation" data-paragraph="B208-3"><span class="qr-step">03.3 · 判讀與例子</span>對支援 index 的 log，LPO=2、OT=1 表示 index2；OT=0 則只是距 log 起點 2bytes，而且還需符合該讀取方式的對齊要求。不能把兩種值直接互換。</p>
-<p class="qr-tags">搜尋詞：OT · LPO · index offset · byte offset · CSI · UIDX</p><dl class="st-terms" aria-label="本段名詞"><div><dt>CSI</dt><dd>Command Set Identifier，命令集識別碼</dd></div></dl>
-<div class="qr-related">接著查：<a href="logs.html#figure-b211">Base 2.4 Figure 211 · Supported Log Pages：這個 LID 能不能用</a><a href="logs.html#figure-b204">Base 2.4 Figure 204 · Get Log CDW10：讀哪份、讀多少、是否確認事件</a></div>
-<a href="#figure-index">回本冊圖表索引</a></article>
-<article class="qr-card" id="figure-b211" data-figure="B211">
-<h2><span class="qr-number">04</span>Supported Log Pages：這個 LID 能不能用</h2>
-<p class="qr-original">Base 2.4 · Figure 211 · LID Supported and Effects Data Structure</p>
-<p class="qr-location">§5.2.13.1.1 · 文件頁 217–218 · PDF 243–244</p>
-<p class="qr-explanation" data-paragraph="B211-1"><span class="qr-step">04.1 · 用途</span>在送特殊 log 動作或 index-offset 讀取前，查該 LID 的能力描述子。知道 LID 有標準定義，不等於此裝置一定支援。</p>
-<p class="qr-explanation" data-paragraph="B211-2"><span class="qr-step">04.2 · 欄位與關係</span>LSUPP bit0 表示支援，IOS bit1 表示可用 index offset，LIDSP bits31:16 補此 LID 特定能力。LSUPP=0 時忽略其他欄位；IOS 也受 Get Log extended-data 能力條件限制。</p>
-<p class="qr-explanation" data-paragraph="B211-3"><span class="qr-step">04.3 · 判讀與例子</span>LSUPP=1、IOS=0 表示可讀此 log，但不能送 OT=1。PEL 的 LIDSP 還可告知擴充 context/header 能力，不能把所有 LIDSP 都當同一種 bitmap。</p>
-<p class="qr-tags">搜尋詞：LID 00h · LSUPP · IOS · LIDSP · SPEDS</p>
-<div class="qr-related">接著查：<a href="logs.html#figure-b208">Base 2.4 Figure 208 · Get Log offset：byte 位置或清單 index</a><a href="logs.html#figure-b232">Base 2.4 Figure 232 · Persistent Event Log：建立、讀取與釋放 context</a></div>
-<a href="#figure-index">回本冊圖表索引</a></article>
-<article class="qr-card" id="figure-b212" data-figure="B212">
-<h2><span class="qr-number">05</span>Error Information：把錯誤對回命令與欄位</h2>
-<p class="qr-original">Base 2.4 · Figure 212 · Error Information Log Entry Data Structure</p>
-<p class="qr-location">§5.2.13.1.2 · 文件頁 218–220 · PDF 244–246</p>
-<p class="qr-explanation" data-paragraph="B212-1"><span class="qr-step">05.1 · 用途</span>CQE 的 M=1 或錯誤事件需要更多資訊時，查此 64-byte entry。清單從較新錯誤開始，單筆 entry 包含命令身分、狀態與可能的參數位置。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>CQE</dt><dd>Completion Queue Entry，佇列中的完成項目</dd></div></dl>
-<p class="qr-explanation" data-paragraph="B212-2"><span class="qr-step">05.2 · 欄位與關係</span>ECNT bytes7:0 是錯誤序號，0 表示無效 entry；SQID9:8、CID11:10 對命令，STS13:12 對狀態。Parameter Error Location 在 15:14，BYTLOC 指定 SQE byte、BITLOC 指定該 byte 的 bit。NSID、CSI、OPC、CSINFO 與 LPVER 進一步限定解讀。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>SQE</dt><dd>Submission Queue Entry，佇列中的命令項目</dd></div></dl>
-<p class="qr-explanation" data-paragraph="B212-3"><span class="qr-step">05.3 · 判讀與例子</span>BYTLOC=40、BITLOC=3 指向 SQE byte40 的 bit3，即 CDW10 bit3，不是第 40 個 Dword。不是特定命令的錯誤可用 FFFFh 表示 SQID／CID；這裡 PEL 是 Parameter Error Location，與 Persistent Event Log 縮寫相同但含義不同。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>SQE</dt><dd>Submission Queue Entry，佇列中的命令項目</dd></div><div><dt>SQID</dt><dd>Submission Queue Identifier，提交佇列識別碼</dd></div><div><dt>CID</dt><dd>Command Identifier，同一提交佇列內的命令識別碼</dd></div></dl>
-<p class="qr-tags">搜尋詞：LID 01h · ECNT · SQID · CID · PEL · BYTLOC · BITLOC · LPVER</p><dl class="st-terms" aria-label="本段名詞"><div><dt>SQID</dt><dd>Submission Queue Identifier，提交佇列識別碼</dd></div><div><dt>CID</dt><dd>Command Identifier，同一提交佇列內的命令識別碼</dd></div></dl>
-<div class="qr-related">接著查：<a href="command.html#figure-b101">Base 2.4 Figure 101 · Status：類別、錯誤碼與重試提示</a><a href="command.html#figure-b93">Base 2.4 Figure 93 · 64-byte 命令的共同位置</a></div>
-<a href="#figure-index">回本冊圖表索引</a></article>
-<article class="qr-card" id="figure-b213" data-figure="B213">
-<h2><span class="qr-number">06</span>SMART：警告、累計量、溫度與時間</h2>
-<p class="qr-original">Base 2.4 · Figure 213 · SMART / Health Information Log Page</p>
-<p class="qr-location">§5.2.13.1.3 · 文件頁 221–225 · PDF 247–251</p>
-<p class="qr-explanation" data-paragraph="B213-1"><span class="qr-step">06.1 · 用途</span>健康與效能驗證常讀這張表，但它混合目前狀態、終生累計量與不同單位的時間。先分欄位種類，才有意義地比較兩次快照。</p>
-<p class="qr-explanation" data-paragraph="B213-2"><span class="qr-step">06.2 · 欄位與關係</span>CW 是警告 bitmap，CTEMP 是 Kelvin，PUSED 是壽命估計百分比；DUR／DUW 以 1000×512-byte 單位向上取整，0 表示未回報。HRC／HWC 計命令，CBT 計分鐘，POH 計小時；thermal 管理總時間則以秒計。sensor 值 0 表示未實作。</p>
-<p class="qr-explanation" data-paragraph="B213-3"><span class="qr-step">06.3 · 判讀與例子</span>DUR 增加 1 不必然等於剛好傳了 512000bytes，因為它是取整後計量。PUSED 超過 100 也不直接等於裝置已故障；需一起看警告、媒體錯誤與具體行為。</p>
-<p class="qr-tags">搜尋詞：LID 02h · SMART · CW · CTEMP · DUR · DUW · POH · PUSED · TMT</p>
-<div class="qr-related">接著查：<a href="features.html#figure-b482">Base 2.4 Figure 482 · HCTM：兩個熱管理門檻</a><a href="logs.html#figure-b225">Base 2.4 Figure 225 · Endurance Group：逐組健康與容量</a><a href="logs.html#figure-b233">Base 2.4 Figure 233 · Persistent Event header：總長、筆數與讀取版本</a></div>
-<a href="#figure-index">回本冊圖表索引</a></article>
-<article class="qr-card" id="figure-b217" data-figure="B217">
-<h2><span class="qr-number">07</span>Command Effects：支援與執行影響</h2>
-<p class="qr-original">Base 2.4 · Figure 217 · Commands Supported and Effects Data Structure</p>
-<p class="qr-location">§5.2.13.1.6 · 文件頁 228–229 · PDF 254–255</p>
-<p class="qr-explanation" data-paragraph="B217-1"><span class="qr-step">07.1 · 用途</span>操作前要知道會改資料、namespace 清單還是 controller 能力，查這張 effects 描述子。它提供能力與協調建議，不是某次命令已造成哪些改動的歷史紀錄。</p>
-<p class="qr-explanation" data-paragraph="B217-2"><span class="qr-step">07.2 · 欄位與關係</span>CSUPP bit0 為支援；LBCC1、NCC2、NIC3、CCC4 分別表示可能改資料、單一 namespace 能力、namespace inventory 與 controller 能力。CSE bits18:16 及 CSER15:14 給提交／執行建議；CSP31:20 描述可能作用範圍。</p>
-<p class="qr-explanation" data-paragraph="B217-3"><span class="qr-step">07.3 · 判讀與例子</span>NIC=1 表示操作可能改變 namespace 清單，成功後應考慮重新查詢；不能由此推論剛剛一定新增一個 namespace。理解非 0 CSER 的主機應依其較新建議判讀，而非把 CSE 與 CSER 不加區分地疊加。</p>
-<p class="qr-tags">搜尋詞：LID 05h · CSUPP · LBCC · NCC · NIC · CCC · CSE · CSER · CSP</p>
-<div class="qr-related">接著查：<a href="identify.html#figure-b338">Base 2.4 Figure 338 · Identify Controller：能力與限制的主要入口</a><a href="maintenance.html#figure-b446">Base 2.4 Figure 446 · Namespace Management：Create、Delete 或 Restore</a></div>
-<a href="#figure-index">回本冊圖表索引</a></article>
-<article class="qr-card" id="figure-b221" data-figure="B221">
-<h2><span class="qr-number">08</span>Host Telemetry：header 與累積資料區邊界</h2>
-<p class="qr-original">Base 2.4 · Figure 221 · Telemetry Host-Initiated Log Page</p>
-<p class="qr-location">§5.2.13.1.8 · 文件頁 234–235 · PDF 260–261</p>
-<p class="qr-explanation" data-paragraph="B221-1"><span class="qr-step">08.1 · 用途</span>擷取 host-initiated telemetry 後，用此 header 決定資料區大小和本次版本。資料 payload 通常由廠商定義，header 提供可共同判讀的外框。</p>
-<p class="qr-explanation" data-paragraph="B221-2"><span class="qr-step">08.2 · 欄位與關係</span>前 512bytes 為 header；DA1／2／3／4 Last Block 指出各區最後的 512-byte block 編號，資料從 block1 開始，區域是累積擴大的集合。THS 在 byte380、THDGN381；382／383 另帶 controller telemetry 的狀態與 generation 副本。</p>
-<p class="qr-explanation" data-paragraph="B221-3"><span class="qr-step">08.3 · 判讀與例子</span>DA1LB=2、DA2LB=5 代表區域 1 含 blocks1～2，區域 2 含 1～5，不是另外接 5blocks。分段讀取要保留 generation 及擷取操作，避免把不同時點資料拼在一起。</p>
-<p class="qr-tags">搜尋詞：LID 07h · Telemetry Host-Initiated · THDA1LB · THDGN · THS</p>
-<div class="qr-related">接著查：<a href="logs.html#figure-b223">Base 2.4 Figure 223 · Controller Telemetry：更新通知與 generation</a><a href="logs.html#figure-b204">Base 2.4 Figure 204 · Get Log CDW10：讀哪份、讀多少、是否確認事件</a></div>
-<a href="#figure-index">回本冊圖表索引</a></article>
-<article class="qr-card" id="figure-b223" data-figure="B223">
-<h2><span class="qr-number">09</span>Controller Telemetry：更新通知與 generation</h2>
-<p class="qr-original">Base 2.4 · Figure 223 · Telemetry Controller-Initiated Log Page</p>
-<p class="qr-location">§5.2.13.1.9 · 文件頁 236–237 · PDF 262–263</p>
-<p class="qr-explanation" data-paragraph="B223-1"><span class="qr-step">09.1 · 用途</span>controller 主動保存 telemetry 時，這張 header 用於判斷回報範圍、未確認更新與資料版本。不要把通知狀態當資料長度。</p>
-<p class="qr-explanation" data-paragraph="B223-2"><span class="qr-step">09.2 · 欄位與關係</span>TCS 在 byte381，TCDA382，TCDGN383；各 data-area last-block 欄仍描述累積範圍。Base2.4 的 TCDA 表示自上次成功 RAE=0 確認後是否有更新，TCDGN 則追蹤擷取代數。</p>
-<p class="qr-explanation" data-paragraph="B223-3"><span class="qr-step">09.3 · 判讀與例子</span>TCDA=0 可以是先前更新已確認，不足以證明沒有 saved telemetry 資料。把 LID07h 的 byte381 當 TCS 也會讀錯，因為 07h 在此位置是 THDGN。</p>
-<p class="qr-tags">搜尋詞：LID 08h · TCDA · TCDGN · TCS · Telemetry Controller-Initiated</p>
-<div class="qr-related">接著查：<a href="logs.html#figure-b221">Base 2.4 Figure 221 · Host Telemetry：header 與累積資料區邊界</a><a href="logs.html#figure-b204">Base 2.4 Figure 204 · Get Log CDW10：讀哪份、讀多少、是否確認事件</a></div>
-<a href="#figure-index">回本冊圖表索引</a></article>
-<article class="qr-card" id="figure-b225" data-figure="B225">
-<h2><span class="qr-number">10</span>Endurance Group：逐組健康與容量</h2>
-<p class="qr-original">Base 2.4 · Figure 225 · Endurance Group Information Log Page</p>
-<p class="qr-location">§5.2.13.1.10 · 文件頁 238–239 · PDF 264–265</p>
-<p class="qr-explanation" data-paragraph="B225-1"><span class="qr-step">10.1 · 用途</span>controller 的總體 SMART 不能完整回答每個 Endurance Group 的健康狀況時，查 LID09h。先用 LSI 指定 group，避免比較到不同群組。</p>
-<p class="qr-explanation" data-paragraph="B225-2"><span class="qr-step">10.2 · 欄位與關係</span>內容包括 Critical Warning、Available Spare／Threshold、Percentage Used、資料讀寫及媒體寫入累計量、錯誤數與容量欄位。每個欄位的計量不同，Group 的 ENDGID 可由 namespace Identify 找到。</p>
-<p class="qr-explanation" data-paragraph="B225-3"><span class="qr-step">10.3 · 判讀與例子</span>同一 controller 下 group1 出現警告，不表示 group2 同時有相同警告。比較兩份 log 時先固定 ENDGID 與時間；讀取確認通知，也不代表原健康問題已被修復。</p>
-<p class="qr-tags">搜尋詞：LID 09h · Endurance Group · CW · AVSP · PUSED · ENDGID</p>
-<div class="qr-related">接著查：<a href="logs.html#figure-b205">Base 2.4 Figure 205 · Get Log CDW11：長度高位與目標識別</a><a href="identify.html#figure-b346">Base 2.4 Figure 346 · Namespace 共通狀態：可用、受保護與儲存歸屬</a><a href="logs.html#figure-b213">Base 2.4 Figure 213 · SMART：警告、累計量、溫度與時間</a></div>
-<a href="#figure-index">回本冊圖表索引</a></article>
-<article class="qr-card" id="figure-b232" data-figure="B232">
-<h2><span class="qr-number">11</span>Persistent Event Log：建立、讀取與釋放 context</h2>
-<p class="qr-original">Base 2.4 · Figure 232 · Persistent Event Log Specific Parameter Field</p>
-<p class="qr-location">§5.2.13.1.14 · 文件頁 246 · PDF 272</p>
-<p class="qr-explanation" data-paragraph="B232-1"><span class="qr-step">11.1 · 用途</span>分多次讀持久事件時，用 ACT 管理 reporting context，也就是這次固定下來供讀取的事件集合。context 不是事件種類。</p>
-<p class="qr-explanation" data-paragraph="B232-2"><span class="qr-step">11.2 · 欄位與關係</span>ACT=0 讀既有 context，1 建立並讀取，2 釋放，3 在必要時建立或沿用並讀 header。ACT1 遇到已存在 context 會出錯；ACT3 成功時固定回 offset0 的 512-byte header，忽略一般 NUMD／LPO 長度位置，buffer 仍須足夠。</p>
-<p class="qr-explanation" data-paragraph="B232-3"><span class="qr-step">11.3 · 判讀與例子</span>ACT3 回 RCE=0 表示處理命令前尚無 context，不表示建立失敗。成功後接 ACT0 讀事件即可；再送 ACT1 反而可能得到 Command Sequence Error。</p>
-<p class="qr-tags">搜尋詞：LID 0Dh · ACT · context · ACT 3 · PEL</p>
-<div class="qr-related">接著查：<a href="logs.html#figure-b233">Base 2.4 Figure 233 · Persistent Event header：總長、筆數與讀取版本</a><a href="logs.html#figure-b234">Base 2.4 Figure 234 · Persistent Event：下一筆從哪裡開始</a></div>
-<a href="#figure-index">回本冊圖表索引</a></article>
-<article class="qr-card" id="figure-b233" data-figure="B233">
-<h2><span class="qr-number">12</span>Persistent Event header：總長、筆數與讀取版本</h2>
-<p class="qr-original">Base 2.4 · Figure 233 · Persistent Event Log Page</p>
-<p class="qr-location">§5.2.13.1.14 · 文件頁 247–249 · PDF 273–275</p>
-<p class="qr-explanation" data-paragraph="B233-1"><span class="qr-step">12.1 · 用途</span>開始走訪持久事件前，先從 header 取得總長與版本。log header 版本、generation 及單筆 event revision 是不同欄位。</p>
-<p class="qr-explanation" data-paragraph="B233-2"><span class="qr-step">12.2 · 欄位與關係</span>TNEV bytes7:4 為事件筆數，TLL15:8 為整份 bytes，LREV16 為版本，LHL19:18 加 20 才是 header 長度。GNUM373:372 用於識別新建立且內容不同的 report；RCI 含 RCE。SEB511:480 則表示事件種類支援，不是目前有哪些事件。</p>
-<p class="qr-explanation" data-paragraph="B233-3"><span class="qr-step">12.3 · 判讀與例子</span>LHL=492 得到 512-byte header；TNEV=0 仍有 header。分段讀取需比對 context 與 GNUM，但相同 generation 不應被當成跨 reset 資料必定相同的無限期保證。</p>
-<p class="qr-tags">搜尋詞：TLL · TNEV · LHL · LREV · GNUM · RCE · SEB</p>
-<div class="qr-related">接著查：<a href="logs.html#figure-b232">Base 2.4 Figure 232 · Persistent Event Log：建立、讀取與釋放 context</a><a href="logs.html#figure-b234">Base 2.4 Figure 234 · Persistent Event：下一筆從哪裡開始</a></div>
-<a href="#figure-index">回本冊圖表索引</a></article>
-<article class="qr-card" id="figure-b234" data-figure="B234">
-<h2><span class="qr-number">13</span>Persistent Event：下一筆從哪裡開始</h2>
-<p class="qr-original">Base 2.4 · Figure 234 · Persistent Event Format</p>
-<p class="qr-location">§5.2.13.1.14 · 文件頁 249–250 · PDF 275–276</p>
-<p class="qr-explanation" data-paragraph="B234-1"><span class="qr-step">13.1 · 用途</span>持久事件長度可變，這張表是逐筆走訪的關鍵。先由 header 決定事件邊界，再按種類解內容，不使用固定 stride。</p>
-<p class="qr-explanation" data-paragraph="B234-2"><span class="qr-step">13.2 · 欄位與關係</span>ET byte0 選種類，ETR1 選內容版本，EHL2 加 3 是共同 header 長度；VSIL bytes21:20 給 vendor 資訊長度，EL23:22 包含 VSI 與 Event Data。下一筆起點=目前起點+EHL+3+EL，ED 長度=EL−VSIL。</p>
-<p class="qr-explanation" data-paragraph="B234-3"><span class="qr-step">13.3 · 判讀與例子</span>起點 512、EHL21、VSIL4、EL20 時，header24bytes，ED16bytes，下一筆在 556。若再把 VSIL 加一次會走到 560 而錯位；也不能擅自讓每筆補到 4-byte 倍數。</p>
-<p class="qr-tags">搜尋詞：ET · ETR · EHL · VSIL · EL · VSI · ED · ETSTP</p>
-<div class="qr-related">接著查：<a href="logs.html#figure-b233">Base 2.4 Figure 233 · Persistent Event header：總長、筆數與讀取版本</a><a href="logs.html#figure-b236">Base 2.4 Figure 236 · Persistent Event 類型：去哪個內容格式查</a></div>
-<a href="#figure-index">回本冊圖表索引</a></article>
-<article class="qr-card" id="figure-b236" data-figure="B236">
-<h2><span class="qr-number">14</span>Persistent Event 類型：去哪個內容格式查</h2>
-<p class="qr-original">Base 2.4 · Figure 236 · Persistent Event Log Event Types</p>
-<p class="qr-location">§5.2.13.1.14.2 · 文件頁 251 · PDF 277</p>
-<p class="qr-explanation" data-paragraph="B236-1"><span class="qr-step">14.1 · 用途</span>共同 event header 解完後，用此表按 ET 找到內容格式。它也列出記錄要求和版本，適合查「這個 ET 代表什麼」及「應套哪版格式」。</p>
-<p class="qr-explanation" data-paragraph="B236-2"><span class="qr-step">14.2 · 欄位與關係</span>常用 01h 健康快照、02h 韌體、04hreset、05h 硬體、06hnamespace、07h／08h Format 開始／完成、09h／0Ah Sanitize 開始／完成、0Bh 設定、0Ch Telemetry、0Dh 溫度。支援要求還受起因命令與控制器條件影響。</p>
-<p class="qr-explanation" data-paragraph="B236-3"><span class="qr-step">14.3 · 判讀與例子</span>看見 ET0Ah 只能先辨認 Sanitize 完成事件類型，成功與否仍看其 payload 的結果狀態。ETR 不是事件計數；支援某種類型也不保證此次 report 一定包含該類事件。</p>
-<p class="qr-tags">搜尋詞：ET · ETR · Firmware Event · Namespace Change · Sanitize Event</p>
-<div class="qr-related">接著查：<a href="logs.html#figure-b234">Base 2.4 Figure 234 · Persistent Event：下一筆從哪裡開始</a><a href="maintenance.html#figure-b312">Base 2.4 Figure 312 · Sanitize Status：進度、結果與目前狀態</a></div>
-<a href="#figure-index">回本冊圖表索引</a></article>
-<article class="qr-card" id="figure-p75" data-figure="P75">
-<h2><span class="qr-number">15</span>PCIe EOM Header：量測完成了嗎、有多少描述子</h2>
-<p class="qr-original">PCIe Transport 1.4 · Figure 75 · EOM Header</p>
-<p class="qr-location">§3.9.1.1 · 文件頁 42–43 · PDF 42–43</p>
-<p class="qr-explanation" data-paragraph="P75-1"><span class="qr-step">15.1 · 用途</span>需要接收端眼圖資料時，先查 Eye Opening Measurement header，確認量測是否完成、版本與資料長度。不能看到 log 有回覆就直接分析眼圖。</p>
-<p class="qr-explanation" data-paragraph="P75-2"><span class="qr-step">15.2 · 欄位與關係</span>EOMIP byte1 的 0／1／2 為未啟動、進行中、已完成；HSIZE bytes3:2 為 64，RSZ7:4 為 log bytes，EDGN8 為 generation，LREV9 本版為 3。DS bytes23:20 給描述子大小，ND25:24 給筆數；ODP 決定可選眼圖資料是否存在。</p>
-<p class="qr-explanation" data-paragraph="P75-3"><span class="qr-step">15.3 · 判讀與例子</span>ND 是實際回傳描述子數，不能只用 lane 數當迴圈上限；每 lane 可能有多個 eye。先確認 EOMIP=2，再按 DS 前進，並保留量測時的 link 資訊。</p>
-<p class="qr-tags">搜尋詞：LID 19h · EOM · EOMIP · EDGN · HSIZE · RSZ · DS · ND · EPL</p>
-<div class="qr-related">接著查：<a href="logs.html#figure-p76">PCIe Transport 1.4 Figure 76 · EOM Lane Descriptor：眼圖外框與資料限制</a><a href="init.html#figure-p55">PCIe Transport 1.4 Figure 55 · PCIe Link：目前談成的速度與寬度</a></div>
-<a href="#figure-index">回本冊圖表索引</a></article>
-<article class="qr-card" id="figure-p76" data-figure="P76">
-<h2><span class="qr-number">16</span>EOM Lane Descriptor：眼圖外框與資料限制</h2>
-<p class="qr-original">PCIe Transport 1.4 · Figure 76 · EOM Lane Descriptor</p>
-<p class="qr-location">§3.9.1.1 · 文件頁 43–45 · PDF 43–45</p>
-<p class="qr-explanation" data-paragraph="P76-1"><span class="qr-step">16.1 · 用途</span>每份描述子對應一個 lane 的一個 eye。查此表可把量測對象、成功狀態與可列印圖形對上，避免把不同 lane 或 eye 混在一起。</p>
-<p class="qr-explanation" data-paragraph="P76-2"><span class="qr-step">16.2 · 欄位與關係</span>MSTAT byte1 的 bit0 為量測成功，LN2 為 lane、EYE3 為 eye；TOP／BTM／LFT／RGT 描述圖形邊界，NROWS13:12 與 NCOLS15:14 給字元矩陣大小，EDLEN19:16 給 vendor eye data 長度。Printable Eye 從 byte32 開始，是否存在看 header ODP。</p>
-<p class="qr-explanation" data-paragraph="P76-3"><span class="qr-step">16.3 · 判讀與例子</span>若 NROWS=5、NCOLS=7，字元矩陣佔 35bytes；若它存在，後面的 Eye Data 從 67 開始。可列印的 0／1 形狀不足以判定 signal integrity，還需電壓、時間尺度、BER 門檻等量測資訊。</p>
-<p class="qr-tags">搜尋詞：MSTAT · LN · EYE · NROWS · NCOLS · EDLEN · Printable Eye · BER</p>
-<div class="qr-related">接著查：<a href="logs.html#figure-p75">PCIe Transport 1.4 Figure 75 · PCIe EOM Header：量測完成了嗎、有多少描述子</a></div>
-<a href="#figure-index">回本冊圖表索引</a></article>
-<footer id="source-files"><h2>原始文件</h2><p>頁碼採本次提供的 ratified PDF；Base 的 PDF 頁＝文件頁＋26，另兩份相同。圖號與英文原名保留，可用 PDF 搜尋定位。公開網站不附原始 PDF。</p><ul class="qr-sources"><li>NVM Express Base Specification · Revision 2.4 · 2026-07-31<br><code>NVM-Express-Base-Specification-Revision-2.4-Ratified-2026.07.31.pdf</code></li><li>NVM Express NVM Command Set Specification · Revision 1.3 · 2026-07-31<br><code>NVM-Express-NVM-Command-Set-Specification-Revision-1.3-Ratified-2026.07.31.pdf</code></li><li>NVM Express NVMe over PCIe Transport Specification · Revision 1.4 · 2026-07-31<br><code>NVM-Express-NVMe-over-PCIe-Transport-Specification-Revision-1.4-Ratified-2026.07.31.pdf</code></li></ul></footer>
+<article class="qv-question" id="exercise-logs-01" data-situation="logs-01"><span class="qv-anchor" id="figure-b213"></span><h2><span class="qv-number">情境 1</span>Percentage Used 超過 100，是不是已經不能用了？</h2>
+<section><h3>答案</h3><div class="qv-answer"><p>不是。它是壽命的估計，規格允許超過 100。能不能用，要看其他欄位和實際的讀寫。</p>
+<p>在 Figure 213 裡把三種資訊分開看：Critical Warning 是現在的警告，Available Spare 是剩下的備用空間，Percentage Used 是估計用掉多少壽命。</p></div></section>
+<section><h3>要看哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表</th><th scope="col">看哪個欄位</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表">Base 2.4 Figure 213（221 頁）</th><td data-label="看哪個欄位">Critical Warning</td><td data-label="讀出什麼">現在有哪些警告，每個 bit 是不同的原因</td></tr><tr><th scope="row" data-label="圖表">Base 2.4 Figure 213（221 頁）</th><td data-label="看哪個欄位">Available Spare、Available Spare Threshold</td><td data-label="讀出什麼">備用空間剩多少、低於多少要警告</td></tr><tr><th scope="row" data-label="圖表">Base 2.4 Figure 213（221 頁）</th><td data-label="看哪個欄位">Percentage Used</td><td data-label="讀出什麼">估計的壽命，可以超過 100</td></tr><tr><th scope="row" data-label="圖表">Base 2.4 Figure 213（223 頁）</th><td data-label="看哪個欄位">Media and Data Integrity Errors</td><td data-label="讀出什麼">有沒有真的發生過救不回來的錯誤</td></tr></tbody></table></div></section>
+<section><h3>照著圖表讀</h3><p>監控畫面一個大大的紅字，寫著 120%。值班的人要決定今晚要不要換碟：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 250" role="img" aria-labelledby="logs-01-d-f1-t"><title id="logs-01-d-f1-t">把一份 SMART 拆成四個問題。現在有沒有警告，備用空間夠不夠，壽命估計用了多少，有沒有發生過資料錯誤。每個問題看不同的欄位。</title><defs><marker id="logs-01-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="logs-01-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="logs-01-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><rect x="10" y="40" width="175" height="100" rx="4" class="qv-box qv-accent"/><text x="97.5" y="85" text-anchor="middle" class="qv-text"><tspan x="97.5" dy="0">① 現在有警告嗎？</tspan><tspan x="97.5" dy="20">Critical Warning</tspan></text><rect x="200" y="40" width="175" height="100" rx="4" class="qv-box qv-soft"/><text x="287.5" y="75" text-anchor="middle" class="qv-text"><tspan x="287.5" dy="0">② 備用空間</tspan><tspan x="287.5" dy="20">還夠嗎？</tspan><tspan x="287.5" dy="20">Available Spare</tspan></text><rect x="390" y="40" width="175" height="100" rx="4" class="qv-box qv-soft"/><text x="477.5" y="85" text-anchor="middle" class="qv-text"><tspan x="477.5" dy="0">③ 壽命用了多少？</tspan><tspan x="477.5" dy="20">Percentage Used</tspan></text><rect x="580" y="40" width="170" height="100" rx="4" class="qv-box qv-soft"/><text x="665" y="85" text-anchor="middle" class="qv-text"><tspan x="665" dy="0">④ 出過錯嗎？</tspan><tspan x="665" dy="20">Media Errors</tspan></text><text x="97" y="170" text-anchor="middle" class="qv-text qv-accent"><tspan x="97" dy="0">今晚要處理</tspan></text><text x="287" y="170" text-anchor="middle" class="qv-text qv-muted"><tspan x="287" dy="0">和門檻比</tspan></text><text x="477" y="170" text-anchor="middle" class="qv-text qv-muted"><tspan x="477" dy="0">安排更換的時間</tspan></text><text x="665" y="170" text-anchor="middle" class="qv-text qv-muted"><tspan x="665" dy="0">看有沒有增加</tspan></text></svg></div><figcaption>依 Base 2.4 Figure 213 整理。</figcaption></figure>
+<p>先看 ①。它每個 bit 代表一種原因，例如備用空間太少、溫度超出範圍。有設定，再去看對應的細節。</p>
+<p>② 要和旁邊的門檻一起讀，單獨一個數字沒有意義。③ 只適合用來安排更換的時間，超過 100 表示用得比預估的壽命久，不表示壞了。</p>
+<p><strong>這張圖沒有一個欄位能直接回答「還能不能用」</strong>，要把四個答案和實際的讀寫放在一起判斷。觀念見 <a href="../nvme-question-bank/health.html#q-196">題庫 Q196</a> 和 <a href="../nvme-question-bank/health.html#q-197">題庫 Q197</a>。</p></section>
+<section><h3>容易讀錯</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">120% 表示壞了</th><td data-label="其實">是超過預估的壽命</td></tr><tr><th scope="row" data-label="容易以為">Critical Warning 是一個等級</th><td data-label="其實">它的每個 bit 是不同的原因</td></tr><tr><th scope="row" data-label="容易以為">Available Spare 低就一定會失敗</th><td data-label="其實">要和門檻比，它是提醒</td></tr></tbody></table></div></section>
+</article>
+<article class="qv-question" id="exercise-logs-02" data-situation="logs-02"><h2><span class="qv-number">情境 2</span>Data Units Written 的差值，能算出精確的寫入量嗎？</h2>
+<section><h3>答案</h3><div class="qv-answer"><p>不能，只能知道大概。它以一大塊為單位，而且會進位，所以前後兩次各有一點誤差。</p>
+<p>Figure 213 說明它的單位，也說明怎麼取整。想知道某一筆命令寫了多少，要看命令的 NLB 和 LBA 的大小。</p></div></section>
+<section><h3>要看哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表</th><th scope="col">看哪個欄位</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表">Base 2.4 <a href="#figure-b213">Figure 213</a>（222 頁）</th><td data-label="看哪個欄位">Data Units Written</td><td data-label="讀出什麼">單位是什麼、怎麼取整</td></tr><tr><th scope="row" data-label="圖表">Base 2.4 <a href="#figure-b213">Figure 213</a>（223 頁）</th><td data-label="看哪個欄位">Host Write Commands</td><td data-label="讀出什麼">同一段時間有幾筆寫入命令</td></tr><tr><th scope="row" data-label="圖表">NVM Command Set 1.3 <a href="io.html#figure-n71">Figure 71</a>（54 頁）</th><td data-label="看哪個欄位">NLB</td><td data-label="讀出什麼">一筆寫入有多長</td></tr><tr><th scope="row" data-label="圖表">NVM Command Set 1.3 <a href="identify.html#figure-n125">Figure 125</a>（94 頁）</th><td data-label="看哪個欄位">LBADS</td><td data-label="讀出什麼">一個 LBA 有多大</td></tr></tbody></table></div></section>
+<section><h3>照著圖表讀</h3><p>監控程式每分鐘讀一次 SMART，用差值畫出寫入速度。流量小的時候，圖形不是 0 就是突然跳一格：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 240" role="img" aria-labelledby="logs-02-d-f1-t"><title id="logs-02-d-f1-t">上面是實際寫入量，平滑增加。下面是 Data Units Written，像樓梯一樣，累積到一個單位才跳一格。兩次讀取的差值，可能比實際多一格或少一格。</title><defs><marker id="logs-02-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="logs-02-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="logs-02-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><text x="10" y="60" text-anchor="start" class="qv-text qv-strong"><tspan x="10" dy="0">① 實際寫入</tspan></text><path d="M140 96 L740 30" class="qv-line qv-l-accent"/><text x="10" y="160" text-anchor="start" class="qv-text qv-strong"><tspan x="10" dy="0">② 欄位的值</tspan></text><path d="M140 190 L290 190" class="qv-line qv-l-ink"/><path d="M290 190 L290 166" class="qv-line qv-l-ink"/><path d="M290 166 L440 166" class="qv-line qv-l-ink"/><path d="M440 166 L440 142" class="qv-line qv-l-ink"/><path d="M440 142 L590 142" class="qv-line qv-l-ink"/><path d="M590 142 L590 118" class="qv-line qv-l-ink"/><path d="M590 118 L740 118" class="qv-line qv-l-ink"/><path d="M260 20 L260 206" class="qv-line qv-l-muted qv-dashed"/><path d="M610 20 L610 206" class="qv-line qv-l-muted qv-dashed"/><text x="260" y="226" text-anchor="middle" class="qv-text qv-muted"><tspan x="260" dy="0">第一次讀</tspan></text><text x="610" y="226" text-anchor="middle" class="qv-text qv-muted"><tspan x="610" dy="0">第二次讀</tspan></text></svg></div><figcaption>依 Base 2.4 Figure 213 的 Data Units Written 說明繪製，比例只是示意。</figcaption></figure>
+<p>① 是慢慢增加的，② 卻是一格一格跳。兩次讀取剛好落在跳動的前後，差值就會多算或少算一格。讀取的間隔拉長，誤差占的比例就變小。</p>
+<p>拿差值除以 Host Write Commands 的差值，可以得到平均大小，但這也只是估計，看不出每一筆有多大。</p>
+<p>要精確的數字，就看命令本身：NLB 乘上 LBA 的大小。寫入 NAND 的量還包含 controller 自己搬動的資料，不在這兩個欄位裡。怎麼用 SMART 看忙不忙，見 <a href="../nvme-question-bank/health.html#q-198">題庫 Q198</a>。</p></section>
+<section><h3>容易讀錯</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">單位是 byte 或 LBA</th><td data-label="其實">是更大的單位，看欄位的說明</td></tr><tr><th scope="row" data-label="容易以為">差值就是精確的寫入量</th><td data-label="其實">兩次讀取都經過取整</td></tr><tr><th scope="row" data-label="容易以為">它等於 NAND 的寫入量</th><td data-label="其實">只算 Host 寫的</td></tr></tbody></table></div></section>
+</article>
+<article class="qv-question" id="exercise-logs-03" data-situation="logs-03"><span class="qv-anchor" id="figure-b225"></span><h2><span class="qv-number">情境 3</span>讀 SMART 時填了 NSID，就會得到那個 namespace 的資料嗎？</h2>
+<section><h3>答案</h3><div class="qv-answer"><p>不會。這一版規格的 SMART 沒有任何 namespace 專屬的內容。controller 就算接受 NSID，讀到的也和整個 controller 的一樣。</p>
+<p>能不能填 NSID，看 Figure 338 的 LPA；讀到的是誰的資料，看 §5.2.13.1.3 表格前面的說明。</p></div></section>
+<section><h3>要看哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表</th><th scope="col">看哪個欄位</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表">Base 2.4 <a href="identify.html#figure-b338">Figure 338</a>（355–356 頁）</th><td data-label="看哪個欄位">LPA 的 SMARTS</td><td data-label="讀出什麼">可不可以填某個 namespace 的 NSID</td></tr><tr><th scope="row" data-label="圖表">Base 2.4 §5.2.13.1.3（220 頁）</th><td data-label="看哪個欄位">表格前面的說明</td><td data-label="讀出什麼">不支援時填了會怎樣；支援時內容為什麼還是一樣</td></tr><tr><th scope="row" data-label="圖表">Base 2.4 Figure 225（238–239 頁）</th><td data-label="看哪個欄位">整張表</td><td data-label="讀出什麼">想要分得比較細，可以看 Endurance Group 的統計</td></tr></tbody></table></div></section>
+<section><h3>照著圖表讀</h3><p>報表上四個 namespace 的寫入量一模一樣，加起來是實際的四倍。程式每次都填了不同的 NSID，也都成功：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 260" role="img" aria-labelledby="logs-03-d-f1-t"><title id="logs-03-d-f1-t">填了 namespace 的 NSID 之後的兩種結果。LPA 的 SMARTS 為 0，命令被拒絕。為 1，命令成功，但內容和整個 controller 的一樣。想要分得細，改讀 Endurance Group 的 log。</title><defs><marker id="logs-03-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="logs-03-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="logs-03-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><rect x="10" y="80" width="180" height="80" rx="4" class="qv-box qv-accent"/><text x="100" y="115" text-anchor="middle" class="qv-text"><tspan x="100" dy="0">① LPA 的 SMARTS</tspan><tspan x="100" dy="20">接受 NSID 嗎？</tspan></text><path d="M190 100 L256 58" class="qv-line qv-l-ink" marker-end="url(#logs-03-d-f1-ink)"/><path d="M190 140 L256 182" class="qv-line qv-l-ink" marker-end="url(#logs-03-d-f1-ink)"/><rect x="260" y="26" width="220" height="64" rx="4" class="qv-box "/><text x="370" y="53" text-anchor="middle" class="qv-text"><tspan x="370" dy="0">不接受：命令失敗</tspan><tspan x="370" dy="20">Invalid Field in Command</tspan></text><rect x="260" y="150" width="220" height="64" rx="4" class="qv-box qv-soft"/><text x="370" y="187" text-anchor="middle" class="qv-text"><tspan x="370" dy="0">② 接受：命令成功</tspan></text><path d="M480 182 L526 182" class="qv-line qv-l-ink" marker-end="url(#logs-03-d-f1-ink)"/><rect x="530" y="150" width="220" height="64" rx="4" class="qv-box qv-accent"/><text x="640" y="177" text-anchor="middle" class="qv-text"><tspan x="640" dy="0">③ 內容和整個</tspan><tspan x="640" dy="20">controller 一樣</tspan></text><text x="640" y="46" text-anchor="middle" class="qv-text qv-muted"><tspan x="640" dy="0">想分得細一點：</tspan></text><text x="640" y="68" text-anchor="middle" class="qv-text qv-muted"><tspan x="640" dy="0">改讀 Endurance Group</tspan></text></svg></div><figcaption>依 Base 2.4 §5.2.13.1.3 和 Figure 338 整理。</figcaption></figure>
+<p>程式走的是 ②，每次都成功，所以沒有人懷疑。問題在 ③：規格在表格前面用一句話說明，這一版沒有定義 namespace 專屬的資訊。<strong>只看 Figure 213 的表格，不會看到這句話。</strong></p>
+<p>這是讀圖表的一個習慣：表格前面的幾段，常常寫著「什麼時候適用」和「說的是誰」，不要直接跳到表格。</p>
+<p>想要比整體更細，可以讀 Endurance Group 的統計。它是一整組的數字，裡面可能有好幾個 namespace，一樣不能當成單一 namespace 的。怎麼指定對象，見 <a href="../nvme-question-bank/logs.html#q-074">題庫 Q74</a>；兩份資料的差別，見 <a href="../nvme-question-bank/capacity.html#q-260">題庫 Q260</a>。</p></section>
+<section><h3>容易讀錯</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">命令成功，就是那個 namespace 的資料</th><td data-label="其實">內容和整個 controller 的一樣</td></tr><tr><th scope="row" data-label="容易以為">LPA 說支援，就有各自的統計</th><td data-label="其實">只表示可以填 NSID</td></tr><tr><th scope="row" data-label="容易以為">Endurance Group 的數字就是 namespace 的</th><td data-label="其實">一組裡可能有好幾個</td></tr></tbody></table></div></section>
+</article>
+<article class="qv-question" id="exercise-logs-04" data-situation="logs-04"><span class="qv-anchor" id="figure-b205"></span><h2><span class="qv-number">情境 4</span>兩個 namespace 都發出警告，是兩個問題還是同一個？</h2>
+<section><h3>答案</h3><div class="qv-answer"><p>看它們是不是在同一個 Endurance Group。在同一組，警告就只有一個來源。</p>
+<p>先從 Identify 讀每個 namespace 的 ENDGID，再用這個編號去讀 Endurance Group 的 log。編號填在 LSI，不是 NSID。</p></div></section>
+<section><h3>要看哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表</th><th scope="col">看哪個欄位</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表">NVM Command Set 1.3 <a href="identify.html#figure-n123">Figure 123</a>（92 頁）</th><td data-label="看哪個欄位">ENDGID</td><td data-label="讀出什麼">這個 namespace 在哪一組</td></tr><tr><th scope="row" data-label="圖表">Base 2.4 Figure 205（214 頁）</th><td data-label="看哪個欄位">LSI</td><td data-label="讀出什麼">讀 log 時，用它指定哪一組</td></tr><tr><th scope="row" data-label="圖表">Base 2.4 <a href="#figure-b225">Figure 225</a>（238 頁）</th><td data-label="看哪個欄位">Critical Warning、Percentage Used</td><td data-label="讀出什麼">那一組的狀況</td></tr></tbody></table></div></section>
+<section><h3>照著圖表讀</h3><p>系統在半夜送出兩封警告信，分別說兩個 namespace 的壽命快到了。要準備換兩顆，還是一顆？</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 250" role="img" aria-labelledby="logs-04-d-f1-t"><title id="logs-04-d-f1-t">兩個 namespace 的 ENDGID 相同，指到同一個 Endurance Group，所以警告只有一個來源。讀 log 時，把 ENDGID 填到 LSI。</title><defs><marker id="logs-04-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="logs-04-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="logs-04-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><rect x="10" y="30" width="200" height="60" rx="4" class="qv-box qv-soft"/><text x="110" y="55" text-anchor="middle" class="qv-text"><tspan x="110" dy="0">① namespace 2</tspan><tspan x="110" dy="20">ENDGID 是 3</tspan></text><rect x="10" y="130" width="200" height="60" rx="4" class="qv-box qv-soft"/><text x="110" y="155" text-anchor="middle" class="qv-text"><tspan x="110" dy="0">① namespace 9</tspan><tspan x="110" dy="20">ENDGID 是 3</tspan></text><path d="M210 60 L296 100" class="qv-line qv-l-ink" marker-end="url(#logs-04-d-f1-ink)"/><path d="M210 160 L296 120" class="qv-line qv-l-ink" marker-end="url(#logs-04-d-f1-ink)"/><rect x="300" y="76" width="200" height="70" rx="4" class="qv-box "/><text x="400" y="106" text-anchor="middle" class="qv-text"><tspan x="400" dy="0">② LSI 填 3，</tspan><tspan x="400" dy="20">讀一次 log</tspan></text><path d="M500 111 L546 111" class="qv-line qv-l-ink" marker-end="url(#logs-04-d-f1-ink)"/><rect x="550" y="76" width="200" height="70" rx="4" class="qv-box qv-accent"/><text x="650" y="106" text-anchor="middle" class="qv-text"><tspan x="650" dy="0">③ 第 3 組的警告</tspan><tspan x="650" dy="20">只有一個來源</tspan></text><text x="400" y="214" text-anchor="middle" class="qv-text qv-accent"><tspan x="400" dy="0">兩封信說的是同一件事</tspan></text></svg></div><figcaption>編號是舉例，依 Figure 123、Figure 205 和 Figure 225 整理。</figcaption></figure>
+<p>① 的 ENDGID 相同，就知道背後是同一組媒體。報告應該寫「第 3 組有警告，影響兩個 namespace」，不是兩個故障。</p>
+<p>② 最容易填錯。LSI 在不同的 log 有不同的用途，在這份 log 是組的編號。填成 NSID，命令可能成功，讀到的卻是別組。</p>
+<p>③ 的結果也不能推到其他組。想知道別組好不好，要各自去讀。分組的觀念見 <a href="../nvme-question-bank/capacity.html#q-256">題庫 Q256</a>，收到通知的方式見 <a href="../nvme-question-bank/capacity.html#q-261">題庫 Q261</a>。</p></section>
+<section><h3>容易讀錯</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">兩個警告就是兩個故障</th><td data-label="其實">先看是不是同一組</td></tr><tr><th scope="row" data-label="容易以為">LSI 要填 NSID</th><td data-label="其實">在這份 log 要填 Endurance Group 的編號</td></tr><tr><th scope="row" data-label="容易以為">一組有警告，整顆都有問題</th><td data-label="其實">每一組分開看</td></tr></tbody></table></div></section>
+</article>
+<article class="qv-question" id="exercise-logs-05" data-situation="logs-05"><h2><span class="qv-number">情境 5</span>自我測試沒有在跑，畫面為什麼還有進度和故障位置？</h2>
+<section><h3>答案</h3><div class="qv-answer"><p>因為那些欄位現在沒有意義，畫面不該顯示它們。有沒有在跑、結果有沒有效，要先看控制它們的欄位。</p>
+<p>進度要先看 Figure 218 的目前動作；故障位置要先看 Figure 219 的有效位元，還有結果代碼。</p></div></section>
+<section><h3>要看哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表</th><th scope="col">看哪個欄位</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表">Base 2.4 <a href="maintenance.html#figure-b218">Figure 218</a>（230 頁）</th><td data-label="看哪個欄位">目前的動作、完成的百分比</td><td data-label="讀出什麼">沒有在跑的時候，百分比沒有意義</td></tr><tr><th scope="row" data-label="圖表">Base 2.4 <a href="maintenance.html#figure-b219">Figure 219</a>（231 頁）</th><td data-label="看哪個欄位">DSTR</td><td data-label="讀出什麼">最近一次的結果：通過、失敗，還是被中止</td></tr><tr><th scope="row" data-label="圖表">Base 2.4 <a href="maintenance.html#figure-b219">Figure 219</a>（231 頁）</th><td data-label="看哪個欄位">VDINFO</td><td data-label="讀出什麼">後面哪些欄位有效</td></tr><tr><th scope="row" data-label="圖表">Base 2.4 <a href="maintenance.html#figure-b219">Figure 219</a>（232 頁）</th><td data-label="看哪個欄位">FLBA</td><td data-label="讀出什麼">失敗的位置，要有效才能看</td></tr></tbody></table></div></section>
+<section><h3>照著圖表讀</h3><p>工具同時顯示「測試卡在 45%」和「LBA 0 故障」，客戶要求換貨。打開原始資料，兩句都是錯的：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 260" role="img" aria-labelledby="logs-05-d-f1-t"><title id="logs-05-d-f1-t">兩組先後關係。左邊，先看目前動作，有在跑才看進度。右邊，先看結果代碼，再看有效位元，有效才看故障位置。</title><defs><marker id="logs-05-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="logs-05-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="logs-05-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><text x="10" y="28" text-anchor="start" class="qv-text qv-strong"><tspan x="10" dy="0">進度</tspan></text><rect x="10" y="40" width="160" height="70" rx="4" class="qv-box qv-accent"/><text x="90" y="70" text-anchor="middle" class="qv-text"><tspan x="90" dy="0">① 目前的動作</tspan><tspan x="90" dy="20">有在跑嗎？</tspan></text><path d="M170 75 L206 75" class="qv-line qv-l-ink" marker-end="url(#logs-05-d-f1-ink)"/><rect x="210" y="40" width="150" height="70" rx="4" class="qv-box qv-soft"/><text x="285" y="80" text-anchor="middle" class="qv-text"><tspan x="285" dy="0">完成百分比</tspan></text><text x="92" y="138" text-anchor="middle" class="qv-text qv-muted"><tspan x="92" dy="0">沒有在跑：不要看</tspan></text><text x="400" y="28" text-anchor="start" class="qv-text qv-strong"><tspan x="400" dy="0">結果</tspan></text><rect x="400" y="40" width="160" height="70" rx="4" class="qv-box qv-accent"/><text x="480" y="70" text-anchor="middle" class="qv-text"><tspan x="480" dy="0">② DSTR</tspan><tspan x="480" dy="20">是失敗嗎？</tspan></text><path d="M480 110 L480 146" class="qv-line qv-l-ink" marker-end="url(#logs-05-d-f1-ink)"/><rect x="400" y="150" width="160" height="70" rx="4" class="qv-box qv-accent"/><text x="480" y="180" text-anchor="middle" class="qv-text"><tspan x="480" dy="0">③ VDINFO</tspan><tspan x="480" dy="20">位置有效嗎？</tspan></text><path d="M560 185 L596 185" class="qv-line qv-l-ink" marker-end="url(#logs-05-d-f1-ink)"/><rect x="600" y="150" width="150" height="70" rx="4" class="qv-box qv-soft"/><text x="675" y="190" text-anchor="middle" class="qv-text"><tspan x="675" dy="0">FLBA</tspan></text><text x="576" y="72" text-anchor="start" class="qv-text qv-muted"><tspan x="576" dy="0">被中止：不是失敗</tspan></text><text x="480" y="246" text-anchor="middle" class="qv-text qv-muted"><tspan x="480" dy="0">無效：不要看</tspan></text></svg></div><figcaption>依 Base 2.4 Figure 218 和 Figure 219 整理。</figcaption></figure>
+<p>① 說沒有在跑，百分比就是上一次留下來的，不是卡住。</p>
+<p>② 的結果代碼有好幾種。被重設或被 Host 中止，都不是 0，但也不是測試失敗。把「不是 0」全部當成失敗，就會多出一堆假的故障。</p>
+<p>③ 說 FLBA 無效，裡面的 0 就只是空的。NSID 和 Status 也各有自己的有效位元，要一個一個看。<strong>讀這種圖，永遠先找「這個欄位什麼時候有效」。</strong> 觀念見 <a href="../nvme-question-bank/self-test.html#q-152">題庫 Q152</a>、<a href="../nvme-question-bank/self-test.html#q-153">題庫 Q153</a> 和 <a href="../nvme-question-bank/self-test.html#q-155">題庫 Q155</a>。</p></section>
+<section><h3>容易讀錯</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">百分比停住，就是測試卡住了</th><td data-label="其實">先看有沒有在跑</td></tr><tr><th scope="row" data-label="容易以為">結果不是 0，就是失敗</th><td data-label="其實">可能是被中止</td></tr><tr><th scope="row" data-label="容易以為">FLBA 是 0，表示 LBA 0 壞了</th><td data-label="其實">要先看有效位元</td></tr></tbody></table></div></section>
+</article>
+<article class="qv-question" id="exercise-logs-06" data-situation="logs-06"><span class="qv-anchor" id="figure-b223"></span><span class="qv-anchor" id="figure-b204"></span><h2><span class="qv-number">情境 6</span>Telemetry 分段讀完，怎麼知道是同一次的資料？</h2>
+<section><h3>答案</h3><div class="qv-answer"><p>比對開頭的世代編號。讀之前記下來，讀完再看一次，一樣才能當成同一份。</p>
+<p>編號和各區的範圍都在 Figure 223 的開頭。分段讀的時候，還要注意 RAE，不要在中途讓 controller 以為你已經讀完。</p></div></section>
+<section><h3>要看哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表</th><th scope="col">看哪個欄位</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表">Base 2.4 Figure 223（237 頁）</th><td data-label="看哪個欄位">Data Generation Number</td><td data-label="讀出什麼">這份資料是第幾次產生的</td></tr><tr><th scope="row" data-label="圖表">Base 2.4 Figure 223（237 頁）</th><td data-label="看哪個欄位">Data Available</td><td data-label="讀出什麼">有沒有資料可以讀</td></tr><tr><th scope="row" data-label="圖表">Base 2.4 Figure 223（236–237 頁）</th><td data-label="看哪個欄位">各個 Data Area 的最後一塊</td><td data-label="讀出什麼">每一區到哪裡為止</td></tr><tr><th scope="row" data-label="圖表">Base 2.4 Figure 204（213 頁）</th><td data-label="看哪個欄位">RAE</td><td data-label="讀出什麼">讀完之後，要不要保留這個事件</td></tr></tbody></table></div></section>
+<section><h3>照著圖表讀</h3><p>收集工具分十段讀完，交給廠商分析，廠商回覆「內容前後對不上」。每一段都讀取成功，問題在哪裡？</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 250" role="img" aria-labelledby="logs-06-d-f1-t"><title id="logs-06-d-f1-t">讀取的過程。先讀開頭，記下世代編號；再分段讀資料；最後重讀開頭，比較編號。相同才是同一份，不同就要從頭再讀。</title><defs><marker id="logs-06-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="logs-06-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="logs-06-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><rect x="10" y="50" width="160" height="80" rx="4" class="qv-box qv-accent"/><text x="90" y="85" text-anchor="middle" class="qv-text"><tspan x="90" dy="0">① 讀開頭</tspan><tspan x="90" dy="20">記下世代編號</tspan></text><path d="M170 90 L196 90" class="qv-line qv-l-ink" marker-end="url(#logs-06-d-f1-ink)"/><rect x="200" y="50" width="220" height="80" rx="4" class="qv-box qv-soft"/><text x="310" y="85" text-anchor="middle" class="qv-text"><tspan x="310" dy="0">② 分段讀資料</tspan><tspan x="310" dy="20">保留事件（RAE）</tspan></text><path d="M420 90 L446 90" class="qv-line qv-l-ink" marker-end="url(#logs-06-d-f1-ink)"/><rect x="450" y="50" width="140" height="80" rx="4" class="qv-box qv-accent"/><text x="520" y="85" text-anchor="middle" class="qv-text"><tspan x="520" dy="0">③ 再讀開頭</tspan><tspan x="520" dy="20">編號一樣嗎？</tspan></text><path d="M590 90 L616 90" class="qv-line qv-l-ink" marker-end="url(#logs-06-d-f1-ink)"/><rect x="620" y="50" width="130" height="80" rx="4" class="qv-box qv-soft"/><text x="685" y="85" text-anchor="middle" class="qv-text"><tspan x="685" dy="0">一樣：</tspan><tspan x="685" dy="20">是同一份</tspan></text><path d="M520 130 L520 180" class="qv-line qv-l-ink"/><path d="M520 180 L90 180" class="qv-line qv-l-ink"/><path d="M90 180 L90 134" class="qv-line qv-l-ink" marker-end="url(#logs-06-d-f1-ink)"/><text x="305" y="204" text-anchor="middle" class="qv-text qv-accent"><tspan x="305" dy="0">不一樣：中途換了新的，全部重讀</tspan></text></svg></div><figcaption>依 Base 2.4 Figure 223 整理。</figcaption></figure>
+<p>十段之間，controller 可能又產生一份新的。前幾段是舊的，後幾段是新的，每一段都成功，合起來卻是兩次的內容。</p>
+<p>② 的範圍從開頭的「最後一塊」算出來。各個區域是累積的，後面的區包含前面的區。所以要收多少，先決定收到哪一區，見 <a href="../nvme-question-bank/logs.html#q-344">題庫 Q344</a>。</p>
+<p>RAE 決定讀完一段之後，事件算不算處理過。太早算處理過，controller 就可以換成新的內容。讀到一半改變的觀念見 <a href="../nvme-question-bank/logs.html#q-077">題庫 Q77</a>。</p></section>
+<section><h3>容易讀錯</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">每一段都讀成功，合起來就是對的</th><td data-label="其實">要比對世代編號</td></tr><tr><th scope="row" data-label="容易以為">編號變了，只要重讀後面幾段</th><td data-label="其實">全部都要重讀</td></tr><tr><th scope="row" data-label="容易以為">內容可以照規格逐項解碼</th><td data-label="其實">規格只定義開頭，資料由廠商決定</td></tr></tbody></table></div></section>
+</article>
+<article class="qv-question" id="exercise-logs-07" data-situation="logs-07"><span class="qv-anchor" id="figure-b232"></span><span class="qv-anchor" id="figure-b233"></span><span class="qv-anchor" id="figure-b234"></span><h2><span class="qv-number">情境 7</span>Persistent Event Log 的第二筆，為什麼總是對不準？</h2>
+<section><h3>答案</h3><div class="qv-answer"><p>每一筆的長度不一樣，要用這一筆的開頭算出下一筆在哪裡。開頭有多長、內容有多長，分別是兩個欄位。</p>
+<p>看 Figure 234 的 EHL 和 EL。EL 已經包含廠商資料（VSIL），不要再加一次。整份的開頭和總長度看 Figure 233。</p></div></section>
+<section><h3>要看哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表</th><th scope="col">看哪個欄位</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表">Base 2.4 Figure 232（246 頁）</th><td data-label="看哪個欄位">ACT</td><td data-label="讀出什麼">建立、讀取和釋放 context 的動作</td></tr><tr><th scope="row" data-label="圖表">Base 2.4 Figure 233（247 頁）</th><td data-label="看哪個欄位">TLL、TNEV</td><td data-label="讀出什麼">整份多長、總共幾筆</td></tr><tr><th scope="row" data-label="圖表">Base 2.4 Figure 234（249 頁）</th><td data-label="看哪個欄位">EHL</td><td data-label="讀出什麼">這一筆的開頭有多長</td></tr><tr><th scope="row" data-label="圖表">Base 2.4 Figure 234（250 頁）</th><td data-label="看哪個欄位">EL、VSIL</td><td data-label="讀出什麼">內容多長；其中多少是廠商資料</td></tr></tbody></table></div></section>
+<section><h3>照著圖表讀</h3><p>解析器的第一筆都正確，從第二筆開始全是亂碼。換另一顆碟，又變成第三筆才壞：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 250" role="img" aria-labelledby="logs-07-d-f1-t"><title id="logs-07-d-f1-t">一筆事件的組成。開頭長度由 EHL 決定；後面的內容長度是 EL，裡面依序是廠商資料和事件內容。開頭加上內容，就是下一筆的起點。</title><defs><marker id="logs-07-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="logs-07-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="logs-07-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><rect x="10" y="60" width="200" height="60" rx="4" class="qv-box qv-soft"/><text x="110" y="95" text-anchor="middle" class="qv-text"><tspan x="110" dy="0">① 這一筆的開頭</tspan></text><rect x="210" y="60" width="130" height="60" rx="4" class="qv-box qv-dash"/><text x="275" y="95" text-anchor="middle" class="qv-text"><tspan x="275" dy="0">② 廠商資料</tspan></text><rect x="340" y="60" width="220" height="60" rx="4" class="qv-box qv-accent"/><text x="450" y="95" text-anchor="middle" class="qv-text"><tspan x="450" dy="0">③ 事件內容</tspan></text><rect x="580" y="60" width="170" height="60" rx="4" class="qv-box qv-soft"/><text x="665" y="95" text-anchor="middle" class="qv-text"><tspan x="665" dy="0">下一筆的開頭</tspan></text><path d="M10 146 L206 146" class="qv-line qv-l-muted" marker-end="url(#logs-07-d-f1-muted)"/><text x="110" y="170" text-anchor="middle" class="qv-text qv-muted"><tspan x="110" dy="0">由 EHL 決定</tspan></text><path d="M210 146 L556 146" class="qv-line qv-l-accent" marker-end="url(#logs-07-d-f1-accent)"/><text x="385" y="170" text-anchor="middle" class="qv-text qv-accent"><tspan x="385" dy="0">EL：包含 ② 和 ③</tspan></text><text x="275" y="46" text-anchor="middle" class="qv-text qv-muted"><tspan x="275" dy="0">長度是 VSIL</tspan></text><text x="380" y="220" text-anchor="middle" class="qv-text"><tspan x="380" dy="0">開頭 + EL = 下一筆的起點，不要再加 VSIL</tspan></text></svg></div><figcaption>依 Base 2.4 Figure 234 整理。</figcaption></figure>
+<p>換了碟就壞在不同的地方，是因為 ② 有的有、有的沒有。把 ② 多加一次，只有遇到有廠商資料的那一筆才會錯位。</p>
+<p>EHL 記的不是整個開頭的長度，它沒有算最前面的幾個 byte，要照 Figure 234 的說明加回去。</p>
+<p>走訪的時候，每一筆都要檢查有沒有超過 TLL。<strong>錯位之後讀到的種類和長度，看起來也可能像正常的數字</strong>，所以要靠總長度和筆數確認。怎麼確定讀完整，見 <a href="../nvme-question-bank/persistent-events.html#q-213">題庫 Q213</a>；Command Sequence Error 見 <a href="../nvme-question-bank/persistent-events.html#q-206">題庫 Q206</a>。</p></section>
+<section><h3>容易讀錯</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">每一筆一樣長</th><td data-label="其實">要用這一筆的開頭算</td></tr><tr><th scope="row" data-label="容易以為">EL 再加上 VSIL，才是全部</th><td data-label="其實">EL 已經包含 VSIL</td></tr><tr><th scope="row" data-label="容易以為">EHL 就是整個開頭的長度</th><td data-label="其實">沒有包含最前面幾個 byte</td></tr><tr><th scope="row" data-label="容易以為">只要能讀到，就不用管 context</th><td data-label="其實">要先建立，讀完要釋放</td></tr></tbody></table></div></section>
+</article>
+<section class="qv-question" id="figure-index"><h2>本冊其他圖表</h2><p>上面的情境沒有打開這幾張，但查詢時常會翻到。</p><ul class="qv-figures"><li id="figure-b221"><span class="qv-number">Base 2.4 Figure 221</span> Host-Initiated Telemetry 的開頭<br>Host 要求產生的 Telemetry 的開頭：各區到哪裡為止、是第幾次產生。和 controller 自己產生的那一份對照著看。 （234–235 頁）</li><li id="figure-b236"><span class="qv-number">Base 2.4 Figure 236</span> Persistent Event 的種類<br>事件種類的對照表，每一種指到自己的內容格式。 （251 頁）</li><li id="figure-p75"><span class="qv-number">PCIe Transport 1.4 Figure 75</span> 眼圖量測的開頭<br>眼圖量測的開頭：有沒有量完、總共幾筆。 （42–43 頁）</li><li id="figure-p76"><span class="qv-number">PCIe Transport 1.4 Figure 76</span> 一個 lane 的眼圖結果<br>一個 lane 的眼圖結果：有沒有成功、眼睛的四個邊在哪裡。 （43–45 頁）</li><li id="figure-b208"><span class="qv-number">Base 2.4 Figure 208</span> Get Log Page Dword 14：起點的單位<br>讀 log 的起點用 byte 還是用第幾筆，以及屬於哪個 command set。分段讀的方法見 <a href="command.html#exercise-command-05">「命令格式、資料指標與完成狀態」情境 5</a>。 （214–215 頁）</li><li id="figure-b211"><span class="qv-number">Base 2.4 Figure 211</span> Supported Log Pages：一份 log 有沒有支援<br>每一份 log 有沒有支援、起點能不能用第幾筆。用法見 <a href="identify.html#exercise-identify-07">「Identify、Namespace 與資料格式」情境 7</a>。 （217–218 頁）</li><li id="figure-b212"><span class="qv-number">Base 2.4 Figure 212</span> Error Information 的一筆<br>一筆錯誤紀錄：哪一個命令、錯在哪個 byte 和 bit。用法見 <a href="command.html#exercise-command-02">「命令格式、資料指標與完成狀態」情境 2</a>。 （218–220 頁）</li><li id="figure-b217"><span class="qv-number">Base 2.4 Figure 217</span> Commands Supported and Effects<br>每個命令有沒有支援、執行後可能影響什麼。用法見 <a href="command.html#exercise-command-06">「命令格式、資料指標與完成狀態」情境 6</a>。 （228–229 頁）</li></ul></section>
 </main></div>
+<script>
+(function(){
+ const id=location.hash.slice(1),old=/^(q-\d{3})-a-\d{2}$/.exec(id);
+ if(old&&!document.getElementById(id))location.replace('#'+old[1]);
+ const toggle=document.querySelector('[data-theme-toggle]'),root=document.documentElement;
+ if(toggle)toggle.addEventListener('click',()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';});
+ const input=document.getElementById('qa-search');if(!input)return;
+ const list=document.getElementById('qa-results'),browse=document.getElementById('qa-browse'),count=document.getElementById('qa-count');
+ const items=[...list.children].map(el=>[el,el.textContent.toLowerCase()]);
+ input.closest('.qa-controls').hidden=false;
+ function search(){
+  const words=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let found=0;
+  items.forEach(([el,text])=>{const hit=words.every(word=>text.includes(word));el.hidden=!hit;found+=hit;});
+  list.hidden=!words.length;browse.hidden=!!words.length;count.textContent=words.length?found+' / '+items.length:'';
+ }
+ input.addEventListener('input',search);search();
+})();
+</script>
 </body></html>

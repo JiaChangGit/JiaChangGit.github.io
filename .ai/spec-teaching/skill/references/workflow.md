@@ -6,7 +6,7 @@ Repository 的 `.ai/spec-teaching/scope.json` 限定可處理的文章，任何�
 
 - PCIe：`.ai/pcie-course/curriculum.json`、各章 authored HTML、claim、`walks/` 與來源登記。Chapter 0 post 檔名沒有 chapter0 前綴。以 `build_pcie_course.py` 產生三版；`pcie_teaching.py` 更新逐步圖的 authored 區塊。
 - NVMe 自問自答：`scripts/nvme_qa_*.py` 保存題目、教學、案例、呈現與來源，`build_nvme_question_bank.py` 整合三版。保留 Q1–Q328，不恢復固定 17 項回答模板。
-- NVMe 圖表情境：`nvme_quickref_*.py`、`nvme_scenarios*.py`、`nvme_scenario_render.py`，由 `build_nvme_quickref.py` 整合。117 張圖及 45 個情境維持原本固定位置。
+- NVMe 圖表情境：內容在 `.ai/nvme-quickref/volumes/`，由 `build_nvme_quickref.py` 產生頁面，`nvme_quickref_sources.py` 核對出處。117 張圖及 45 個情境維持原本固定位置。
 - 兩篇 NVMe 專篇：由 `.ai/nvme-report/output-contract.json` 中的 `pcie-transport-1.4`、`nvm-command-set-1.3` 定位三版。使用 `build_nvme_reports.py --reports pcie-transport-1.4 nvm-command-set-1.3` 限定輸出，保留其他專篇、共用 claims 與 landing page；相關索引的必要文字另外維護。
 
 `spec_terms.py` 在 PCIe、NVMe 題庫與圖表系列的前兩次使用處插入可見說明；兩篇專篇沿用 `nvme_reader.py` 的上下文名詞處理。歧義縮寫、欄位全名與正文因果仍須人工校閱。必要時在 authored 來源中直接解釋，避免將多種含義硬塞進同一個字典。

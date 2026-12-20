@@ -342,10 +342,10 @@ def outline() -> dict:
     return places
 
 
-def verify(pages_of: dict[str, list[str]]) -> dict:
+def verify(pages_of: dict[str, list[str]], places: dict | None = None) -> dict:
     """Check each place against the PDF text: figure captions on the cited pages, section headings at or before them."""
     found = {}
-    for label, item in sorted(outline().items()):
+    for label, item in sorted((outline() if places is None else places).items()):
         pages = pages_of[item['doc']]
         numbers = list(range(item['pdf'][0], item['pdf'][1] + 1))
         for figure in item['figures']:
