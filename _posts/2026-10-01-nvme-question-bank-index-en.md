@@ -146,14 +146,13 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/en/#q-146">Q146 · How are boot partition support, state and active ID discovered?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/en/#q-147">Q147 · How are boot images downloaded, committed and selected?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/en/#q-148">Q148 · How do boot and controller-firmware updates differ?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/self-test/en/#q-149">Q149 · How are self-test support and coverage established?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/self-test/en/#q-150">Q150 · How do short and extended self-tests differ?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/self-test/en/#q-151">Q151 · What happens when self-test is restarted or cancelled?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/self-test/en/#q-152">Q152 · How are current operation and completion percentage interpreted?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/self-test/en/#q-153">Q153 · How are self-test outcomes and interruption effects interpreted?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/self-test/en/#q-154">Q154 · Does every self-test completion generate an AER?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/self-test/en/#q-155">Q155 · When are segment, diagnostic and failing-LBA fields valid?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/self-test/en/#q-156">Q156 · How are the 20 self-test results ordered and replaced?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/self-test/en/#q-149">Q149 · What does a self-test cover?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/self-test/en/#q-150">Q150 · A short test or an extended one?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/self-test/en/#q-151">Q151 · What happens if another self-test is sent while one is running?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/self-test/en/#q-152">Q152 · How do you see how far the test has come?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/self-test/en/#q-153">Q153 · A test has ended. How do you tell passed, failed and aborted apart?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/self-test/en/#q-155">Q155 · The test failed. How do you find where?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/self-test/en/#q-156">Q156 · Q307 · The test is over, but its result is not in the list. Why?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/en/#q-157">Q157 · How are namespace management and attachment supported?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/en/#q-158">Q158 · How are size, capacity, format and thin provisioning selected?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/en/#q-159">Q159 · How are namespace-creation resource and parameter errors reported?</a></li>
@@ -228,26 +227,22 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/virtualization/en/#q-253">Q253 · How does a secondary transition Online or Offline?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/virtualization/en/#q-254">Q254 · How are virtualization resources assigned and released?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/virtualization/en/#q-255">Q255 · How are virtualization resources restored after reset and power cycle?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/capacity/en/#q-256">Q256 · How are NVM sets, endurance groups and namespaces related?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/capacity/en/#q-257">Q257 · How are sets and groups discovered through Identify?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/capacity/en/#q-258">Q258 · How is a namespace created in a selected set or group?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/capacity/en/#q-259">Q259 · What happens when a set or group identifier does not exist?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/capacity/en/#q-260">Q260 · What does the Endurance Group Information Log report?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/capacity/en/#q-261">Q261 · How are group health warnings and events updated?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/capacity/en/#q-262">Q262 · How are total and unallocated capacities determined?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/capacity/en/#q-263">Q263 · How do namespace creation and deletion affect free capacity?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/capacity/en/#q-264">Q264 · How does Capacity Management allocate and release groups and sets?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/capacity/en/#q-265">Q265 · What happens when capacity or identifiers are exhausted?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/capacity/en/#q-266">Q266 · Which views change after capacity reconfiguration?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/capacity/en/#q-267">Q267 · How does storage configuration persist across reset and power cycle?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/media/en/#q-268">Q268 · Do domains, sets, groups, media units and namespaces form one hierarchy?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/media/en/#q-269">Q269 · How are domains and resource ownership discovered?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/media/en/#q-270">Q270 · What are a reclaim group, reclaim unit and reclaim-unit handle?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/media/en/#q-271">Q271 · How does a namespace select an RU through a placement handle?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/media/en/#q-272">Q272 · What does Media Unit Status report and how are descriptors traversed?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/media/en/#q-273">Q273 · Can Media Unit Status directly establish namespace unavailability?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/media/en/#q-274">Q274 · Which notices and records can accompany media changes?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/media/en/#q-275">Q275 · How are entity scopes distinguished without confusing identifiers?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/capacity/en/#q-256">Q256 · NVM Set, Endurance Group and namespace: which contains which?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/capacity/en/#q-257">Q257 · Where do you find out which Sets and Groups exist?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/capacity/en/#q-258">Q258 · Q259 · How do you choose the place of a new namespace?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/capacity/en/#q-260">Q260 · How does Endurance Group health differ from SMART?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/capacity/en/#q-261">Q261 · How do you get notified that one Group is wearing out?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/capacity/en/#q-262">Q262 · Which number shows the capacity still available?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/capacity/en/#q-263">Q263 · Q266 · Where does the capacity go when a namespace is deleted?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/capacity/en/#q-264">Q264 · Q267 · Can the host create and delete Endurance Groups and NVM Sets?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/capacity/en/#q-265">Q265 · Creation failed. Was it capacity or identifiers?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/media/en/#q-268">Q268 · Are domain, Set, Group and Media Unit nested layers?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/media/en/#q-269">Q269 · What is a domain, and when does it matter?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/media/en/#q-270">Q270 · What is a Reclaim Unit, and why should the host know about it?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/media/en/#q-271">Q271 · How does a write say which pile it belongs to?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/media/en/#q-272">Q272 · Q273 · A Media Unit is nearly worn out. Is the namespace on it lost?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/media/en/#q-274">Q274 · How does the host learn that the media is getting worse?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/media/en/#q-275">Q275 · Does the same number always mean the same thing?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/pointers/en/#q-276">Q276 · Q277 · PRP2 is sometimes data and sometimes a list. How do you tell?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/pointers/en/#q-278">Q278 · Q279 · How does a PRP List go on for large data, and which addresses must be aligned?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/pointers/en/#q-280">Q280 · Q282 · Q284 · Q285 · What error appears when the data address is wrong?</a></li>

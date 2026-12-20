@@ -252,263 +252,79 @@ html[data-theme="dark"] .spec-teaching[data-spec-series="nvme"] { --st-accent:#7
  .spec-teaching .st-step { break-inside:avoid; }
 }
 </style></head><body class="qr-standalone">
-<div class="nvme-quickref nvme-qa spec-teaching" data-spec-series="nvme">
-<nav class="qr-top" aria-label="題庫與版本"><a href="#content">跳到內容</a><a href="index.html">題庫總索引</a><a href="/nvme/question-bank/self-test/zh-tw/">Pages 中文</a><a href="/nvme/question-bank/self-test/en/">English</a></nav>
-<button class="qa-theme" type="button" data-theme-toggle>切換明／暗色</button>
-<main id="content"><p class="qr-eyebrow">NVMe · Q1–328</p>
+<div class="nvme-quickref nvme-qa spec-teaching qv" data-spec-series="nvme">
+<nav class="qv-top" aria-label="題庫與版本"><a href="index.html">題庫總索引</a><a href="/nvme/question-bank/self-test/zh-tw/">重點版</a><a href="/nvme/question-bank/self-test/en/">Key points (English)</a><button type="button" data-theme-toggle>切換明暗</button></nav>
+<main id="content">
 <div class="st-specs" aria-label="Specification editions"><span>NVM Express Base 2.4</span><span>NVM Command Set 1.3</span><span>NVMe over PCIe Transport 1.4</span></div>
-<header><p class="qa-range">Q149–Q156</p><h1>Device Self-test</h1><aside class="st-context"><p>Device Self-test 是裝置自我測試機制。STC（Self-test Code）選擇操作，DSTO（Device Self-test Options）描述相關能力；主機再由 Device Self-test Log 觀察目前工作與結果。命令被接受與測試結束各有觀察位置。</p></aside><p class="qr-intro">Self-test 將裝置內部診斷結果回報給 Host。先確認能啟動哪種測試，再分清進度、最終結果與失敗欄位有效性。</p><p>每個問題都接著完整解說，依內容帶讀欄位、比較機制或追蹤流程。先看本冊總覽，再沿問題閱讀；必要條件與正常路徑直接顯示。所有數字案例均為教學假設；Status 以 SCT/SC 表示，代碼後的 h 代表十六進位。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>SCT</dt><dd>Status Code Type，完成狀態代碼類型</dd></div></dl></header>
-<section id="overview" class="qa-overview"><h2>啟動、執行、結果是三種資訊</h2><p class="qa-takeaway">啟動 CQE 成功，不表示測試通過。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>CQE</dt><dd>Completion Queue Entry，佇列中的完成項目</dd></div></dl>
-<div class="qr-table" tabindex="0" role="region" aria-label="可橫向捲動的比較表"><table><thead><tr><th scope="col">觀察</th><th scope="col">欄位／介面</th><th scope="col">用途</th></tr></thead><tbody><tr><td>可否執行</td><td>OACS、DSTO</td><td>確認支援與並行條件</td></tr><tr><td>目前執行</td><td>Current Operation、Completion Percentage</td><td>了解還在做什麼</td></tr><tr><td>本次結果</td><td>最新 Result 的 DSTC、DSTR</td><td>辨識通過、失敗或中止</td></tr><tr><td>失敗細節</td><td>VDINFO、SEGN、FLBA</td><td>只有有效欄位才可推論</td></tr></tbody></table></div>
-<p><strong>舉例看懂：</strong>Short 在 CLR 下需要中止；Extended 有跨 CLR 持續與失電恢復的規則。不能只看測試名稱都有 Self-test，就要求相同 reset 結果。</p>
-<p class="qa-citations">來源：<a href="#ref-selftest">Base 2.4 §5.2.6, 8.1.8</a> · <a href="#ref-dstlog">Base 2.4 §5.2.13.1.7</a> · <a href="#ref-nvmselftest">NVM Command Set 1.3 §4.1.4.3</a></p>
-</section>
-<section class="qa-lesson"><h2>先把觀念接起來</h2>
-<article><h3>教學 1 · 測試範圍先於結果解釋</h3><p>NSID=0、指定 namespace 與廣播選擇有不同範圍。先保存啟動參數，才知道失敗結果對應哪個對象。若測試只涵蓋某個 namespace，不能將成功結果擴大成所有 namespace 都已測過。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>NSID</dt><dd>Namespace Identifier，邏輯儲存空間識別碼</dd></div></dl>
+<header><p class="qv-edition">NVMe 自問自答題庫 · 詳細版</p><h1>自我測試：讓裝置檢查自己</h1><p class="qv-intro">Device Self-test 讓 controller 在背景檢查自己和儲存媒體。命令只負責開始，結果要另外去 log 裡看。這一冊每題只講一件事。</p><p class="qv-note">undefined 表示規格沒有規定結果。頁碼是文件上印的頁碼，Base 2.4 的 PDF 頁碼要再加 26。</p></header>
+<nav class="qv-list" id="question-index" aria-label="本冊題目"><ol>
+<li><a href="#q-149"><span class="qv-number">Q149</span>自我測試會測到哪些東西？</a></li>
+<li><a href="#q-150"><span class="qv-number">Q150</span>短測試和完整測試，該選哪一種？</a></li>
+<li><a href="#q-151"><span class="qv-number">Q151</span>測試還在進行，又送一次會怎樣？</a></li>
+<li><a href="#q-152"><span class="qv-number">Q152</span>怎麼知道測試做到哪裡了？</a></li>
+<li><a href="#q-153"><span class="qv-number">Q153</span>測試結束了，怎麼分辨通過、失敗和中止？</a></li>
+<li><a href="#q-155"><span class="qv-number">Q155</span>測試失敗了，怎麼知道壞在哪裡？</a></li>
+<li><a href="#q-156"><span class="qv-number">Q156</span>測試做完了，清單裡卻找不到這次的結果，為什麼？</a></li>
+</ol></nav>
+<article class="qv-question" id="q-149" data-question="149" data-merged=""><h2><span class="qv-number">Q149</span>自我測試會測到哪些東西？</h2>
+<section><h3>答案</h3><p class="qv-answer">由 NSID 決定。填 0 只測 controller；填某個 namespace 就多測那一個；填廣播值，會測這個 controller 看得到的所有 namespace。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 176（199–200 頁）</th><td data-label="看哪裡">三種 NSID</td><td data-label="讀出什麼">各測到哪裡</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/identify.html#figure-b338">Figure 338</a>（353 頁）</th><td data-label="看哪裡">DSTS 位元</td><td data-label="讀出什麼">支不支援自我測試</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §8.1.8（614 頁）</th><td data-label="看哪裡">第一段</td><td data-label="讀出什麼">測試內容由廠商決定</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>自我測試可以想成健康檢查，NSID 就是勾選要檢查的項目：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 170" role="img" aria-labelledby="q-149-d-f1-t"><title id="q-149-d-f1-t">三種範圍。NSID 為 0 只測 controller；NSID 為 1 測 controller 和 namespace 1；NSID 為廣播值，測 controller 和所有附加的 namespace。</title><defs><marker id="q-149-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="q-149-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="q-149-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><text x="125" y="24" text-anchor="middle" class="qv-text"><tspan x="125" dy="0">NSID=0</tspan></text><rect x="20" y="40" width="210" height="50" rx="4" class="qv-box qv-accent"/><text x="125" y="70" text-anchor="middle" class="qv-text"><tspan x="125" dy="0">controller</tspan></text><rect x="20" y="100" width="100" height="46" rx="4" class="qv-box qv-dash"/><text x="70" y="128" text-anchor="middle" class="qv-text"><tspan x="70" dy="0">NS 1</tspan></text><rect x="130" y="100" width="100" height="46" rx="4" class="qv-box qv-dash"/><text x="180" y="128" text-anchor="middle" class="qv-text"><tspan x="180" dy="0">NS 2</tspan></text><text x="375" y="24" text-anchor="middle" class="qv-text"><tspan x="375" dy="0">NSID=1</tspan></text><rect x="270" y="40" width="210" height="50" rx="4" class="qv-box qv-accent"/><text x="375" y="70" text-anchor="middle" class="qv-text"><tspan x="375" dy="0">controller</tspan></text><rect x="270" y="100" width="100" height="46" rx="4" class="qv-box qv-accent"/><text x="320" y="128" text-anchor="middle" class="qv-text"><tspan x="320" dy="0">NS 1</tspan></text><rect x="380" y="100" width="100" height="46" rx="4" class="qv-box qv-dash"/><text x="430" y="128" text-anchor="middle" class="qv-text"><tspan x="430" dy="0">NS 2</tspan></text><text x="625" y="24" text-anchor="middle" class="qv-text"><tspan x="625" dy="0">廣播值</tspan></text><rect x="520" y="40" width="210" height="50" rx="4" class="qv-box qv-accent"/><text x="625" y="70" text-anchor="middle" class="qv-text"><tspan x="625" dy="0">controller</tspan></text><rect x="520" y="100" width="100" height="46" rx="4" class="qv-box qv-accent"/><text x="570" y="128" text-anchor="middle" class="qv-text"><tspan x="570" dy="0">NS 1</tspan></text><rect x="630" y="100" width="100" height="46" rx="4" class="qv-box qv-accent"/><text x="680" y="128" text-anchor="middle" class="qv-text"><tspan x="680" dy="0">NS 2</tspan></text></svg></div><figcaption>粗框是會測到的部分。依 Base 2.4 Figure 176 繪製。</figcaption></figure>
+<p>controller 一定在內。廣播值看的是開始那一刻已經附加的 namespace，之後才附加的不會補測。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">填 0 就是全部都測</th><td data-label="其實">0 只測 controller，廣播值才包含所有 namespace</td></tr><tr><th scope="row" data-label="容易以為">每一家的自我測試做一樣的事</th><td data-label="其實">內容由廠商決定，規格只附一份參考範例</td></tr></tbody></table></div></section>
 </article>
-<article><h3>教學 2 · 有效位元是資料可否使用的前提</h3><p>Result 結構中有很多欄位，但不代表每次都有效。FLBA 只有有效條件成立時，才是可用的失敗位置；它也不是全部壞 LBA 清單。先讀 DSTR 與 VDINFO，再看細節，才不會將保留或無效 bytes 當成真實故障位置。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>LBA</dt><dd>Logical Block Address，邏輯區塊位址</dd></div></dl>
+<article class="qv-question" id="q-150" data-question="150" data-merged=""><h2><span class="qv-number">Q150</span>短測試和完整測試，該選哪一種？</h2>
+<section><h3>答案</h3><p class="qv-answer">想很快知道有沒有明顯問題，選短測試，建議在兩分鐘內做完。想檢查得更仔細，選完整測試，時間看 EDSTT。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 §8.1.8（615–616 頁）</th><td data-label="看哪裡">兩種測試各自的說明</td><td data-label="讀出什麼">多久、遇到重設會怎樣</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/identify.html#figure-b338">Figure 338</a>（358 頁）</th><td data-label="看哪裡">EDSTT 欄位</td><td data-label="讀出什麼">完整測試一般要幾分鐘</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 700（615 頁）</th><td data-label="看哪裡">標示 Extended only 的那一段</td><td data-label="讀出什麼">完整測試可能多做哪些事</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><div class="qr-table qv-table qv-rows" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col"></th><th scope="col">短測試</th><th scope="col">完整測試</th></tr></thead><tbody><tr><th scope="row" data-label="">大約多久</th><td data-label="短測試">兩分鐘以內</td><td data-label="完整測試">看 EDSTT</td></tr><tr><th scope="row" data-label="">遇到 Controller Level Reset</th><td data-label="短測試">中止</td><td data-label="完整測試">重設後接著做</td></tr><tr><th scope="row" data-label="">遇到斷電</th><td data-label="短測試">中止</td><td data-label="完整測試">恢復供電後接著做</td></tr><tr><th scope="row" data-label="">遇到 Sanitize</th><td data-label="短測試">中止</td><td data-label="完整測試">中止</td></tr></tbody></table></div>
+<p>所以在會頻繁重設的測試環境裡，短測試常常做不完，不是裝置有問題。EDSTT 是在最耗電的 power state 下的一般時間，裝置忙碌或省電時會更久。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">超過兩分鐘還沒做完，短測試就失敗了</th><td data-label="其實">兩分鐘是建議，要看 log 裡的狀態</td></tr><tr><th scope="row" data-label="容易以為">完整測試能跨過重設，所以什麼都不會中止它</th><td data-label="其實">Sanitize、特定的 Format 和中止命令都會</td></tr></tbody></table></div></section>
 </article>
-<article><h3>教學 3 · 比較新舊結果比只看目前 idle 更可靠</h3><p>測試開始前先保存最新結果；結束後再比較最前面的新紀錄。Current Operation 回到 idle 只表示現在沒有測試進行，可能是通過、失敗或中止。再搭配時間、測試種類與結果代碼，才能說清楚這次發生了什麼。</p>
+<article class="qv-question" id="q-151" data-question="151" data-merged=""><h2><span class="qv-number">Q151</span>測試還在進行，又送一次會怎樣？</h2>
+<section><h3>答案</h3><p class="qv-answer">要開始新的測試，會被拒絕，得到 Device Self-test in Progress，原來的測試不受影響。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 179（200–201 頁）</th><td data-label="看哪裡">整張表</td><td data-label="讀出什麼">每一種要求在有測試、沒測試時的結果</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 179（200–201 頁）</th><td data-label="看哪裡">表格下面的 Note 1</td><td data-label="讀出什麼">範圍是 controller 還是整個 subsystem</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/identify.html#figure-b338">Figure 338</a>（359 頁）</th><td data-label="看哪裡">SDSO 位元</td><td data-label="讀出什麼">這個裝置屬於哪一種</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><div class="qr-table qv-table qv-rows" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col">送出的要求</th><th scope="col">已經有測試在跑</th><th scope="col">沒有測試</th></tr></thead><tbody><tr><th scope="row" data-label="送出的要求">開始短測試或完整測試</th><td data-label="已經有測試在跑">拒絕新的要求</td><td data-label="沒有測試">開始測試</td></tr><tr><th scope="row" data-label="送出的要求">中止</th><td data-label="已經有測試在跑">停掉它，並在 log 記一筆</td><td data-label="沒有測試">成功，但什麼都不做</td></tr></tbody></table></div>
+<p>被拒絕、自己卻沒有開始過測試，可以想想是不是別的 controller 開始的。這時看 SDSO 就知道合不合理。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">新的測試會取代舊的</th><td data-label="其實">會拒絕新的，舊的繼續</td></tr><tr><th scope="row" data-label="容易以為">沒有測試時送中止，會得到錯誤</th><td data-label="其實">會成功完成，log 也不會改變</td></tr></tbody></table></div></section>
 </article>
-</section>
-<details class="qa-glossary st-glossary"><summary>需要時回顧本篇名詞</summary><dl><dt>Controller / namespace</dt><dd>controller 接收命令並管理存取；namespace 是命令可指定的一份邏輯儲存空間。NVM subsystem 則包含 controller 與非揮發儲存資源，同一 subsystem 可以有多個 controller。</dd><dt>SQ / CQ / SQE / CQE</dt><dd>Submission Queue（SQ）是提交佇列，Completion Queue（CQ）是完成佇列；SQE 與 CQE 分別是其中的一筆命令及完成項目。QID 識別 queue，CID 區分同一 SQ 中尚未完成的命令，NSID 則識別 namespace。</dd><dt>Register / Identify / Feature / Log</dt><dd>Register 提供可存取的控制或狀態資訊；Identify 查詢物件的能力與屬性；Feature 用來讀取或變更工作設定；Log Page 回報特定種類的狀態或紀錄。FID、LID、CNS、CSI 則分別用來選擇 Feature、Log Page、Identify 資料結構及命令集。</dd><dt>index / offset / zero-based</dt><dd>index 指出清單中的第幾筆，通常從 0 起算；offset 表示與起點相隔多遠，解讀時必須確認單位。若數量欄位採 zero-based 編碼，實際數量等於欄位值加 1；但不是所有欄位看到 0 都要加 1。Dword 是 4 bytes，1 byte 是 8 bits。</dd><dt>Scope / reset / retention</dt><dd>scope 表示操作影響哪些物件；retention 表示狀態是否保留。清除 CC.EN 所觸發的 Controller Reset，是 Controller Level Reset（CLR）的一種。同屬 CLR 的不同觸發方式，仍可能採用不同的 Register 保留規則。</dd></dl></details>
-<div class="qa-controls" hidden><label>搜尋本頁 <input type="search" id="qa-search" placeholder="題號、欄位或關鍵字"></label><button type="button" data-expand="true">展開全部解答</button><button type="button" data-expand="false">收合全部解答</button><output id="qa-count" aria-live="polite"></output></div>
-<section id="question-index"><h2>本冊題目</h2><ol class="qa-index">
-<li><a href="#q-149">Q149 · 如何確認 Device Self-test 支援與可測範圍？</a></li>
-<li><a href="#q-150">Q150 · Short 與 Extended Self-test 有何差別？</a></li>
-<li><a href="#q-151">Q151 · Self-test 進行中再次啟動或要求中止會怎樣？</a></li>
-<li><a href="#q-152">Q152 · Current Operation 與 Completion Percentage 如何解讀？</a></li>
-<li><a href="#q-153">Q153 · 成功、失敗、中止、Reset 與斷電後的 Self-test 結果怎麼看？</a></li>
-<li><a href="#q-154">Q154 · Self-test 完成一定有 Asynchronous Event 嗎？</a></li>
-<li><a href="#q-155">Q155 · Segment、Diagnostic Information 與 Failing LBA 何時有效？</a></li>
-<li><a href="#q-156">Q156 · Self-test 結果如何排列，超過 20 次後怎麼辦？</a></li>
-</ol></section>
-<article class="qa-question" id="q-149" data-question="149" data-answer-kind="lookup"><h2><a class="qa-qid" href="#q-149">Q149</a> 如何確認 Device Self-test 支援與可測範圍？</h2>
-
-<details open class="qa-answer" id="q-149-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-149-a-01">Self-test 提供裝置內部的診斷流程，可檢查 controller 與指定媒體，但它不能取代 Host 對資料內容的完整驗證。</p><div class="qa-sections">
-<section class="qa-section" id="q-149-s-01" data-answer-section="1"><h3><span>1.</span> 要查哪個對象、哪份資料</h3>
-<span class="qa-anchor" id="q-149-a-02"></span><p>NSID=0 只測 controller；特定 active NSID 加入該 namespace；FFFFFFFFh 包含開始時此 controller 可存取的全部 attached namespaces。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>NSID</dt><dd>Namespace Identifier，邏輯儲存空間識別碼</dd></div></dl>
-<span class="qa-anchor" id="q-149-a-03"></span><p>Identify.OACS 確認支援，DSTO.SDSO 決定單一測試限制的範圍，EDSTT 提供延伸測試時間。</p>
-<span class="qa-anchor" id="q-149-a-04"></span><p>Device Self-test 使用 STC 選操作；Get Log Page LID06h 查目前測試與最近 20 次結果。</p>
-</section>
-<section class="qa-section" id="q-149-s-02" data-answer-section="2"><h3><span>2.</span> 查詢順序與回覆判讀</h3>
-<span class="qa-anchor" id="q-149-a-05"></span><p>先確認能力與 namespace 狀態，保存舊 Log，再啟動選定測試並追蹤新狀態。</p>
-<span class="qa-anchor" id="q-149-a-06"></span><p>啟動成功表示背景測試已開始；真正通過要看新 Result 的 DSTR=0，而非只看啟動 CQE。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>CQE</dt><dd>Completion Queue Entry，佇列中的完成項目</dd></div></dl>
-</section>
-<section class="qa-section" id="q-149-s-03" data-answer-section="3"><h3><span>3.</span> 證據不足或不一致時怎麼判斷</h3>
-<span class="qa-anchor" id="q-149-a-07"></span><p>不存在的 NSID 回 Invalid Namespace or Format；已配置但 inactive 的 NSID 回 Invalid Field in Command，這兩種情況不能混寫。</p>
-<span class="qa-anchor" id="q-149-a-16"></span><p>核對 OACS、實際 STC、NSID 與 Log 的測試代碼，確認啟動的是預期測試。</p>
-<span class="qa-anchor" id="q-149-a-17"></span><p>先確認「不存在」與「存在但未 active」的差別。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-selftest">Base 2.4 §5.2.6, 8.1.8</a> · <a href="#ref-dstlog">Base 2.4 §5.2.13.1.7</a> · <a href="#ref-nvmselftest">NVM Command Set 1.3 §4.1.4.3</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-aerfull">Base 2.4 §5.2.2 (PCIe-applicable events)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-149-a-08"></span><span class="qa-anchor" id="q-149-a-09"></span><span class="qa-anchor" id="q-149-a-10"></span><span class="qa-anchor" id="q-149-a-11"></span><span class="qa-anchor" id="q-149-a-12"></span><span class="qa-anchor" id="q-149-a-13"></span><span class="qa-anchor" id="q-149-a-14"></span><span class="qa-anchor" id="q-149-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-selftest">Base 2.4 §5.2.6, 8.1.8</a> · <a href="#ref-dstlog">Base 2.4 §5.2.13.1.7</a> · <a href="#ref-nvmselftest">NVM Command Set 1.3 §4.1.4.3</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-aerfull">Base 2.4 §5.2.2 (PCIe-applicable events)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-150" data-question="150" data-answer-kind="compare"><h2><a class="qa-qid" href="#q-150">Q150</a> Short 與 Extended Self-test 有何差別？</h2>
-
-<details open class="qa-answer" id="q-150-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-150-a-01">兩者提供不同深度與時間的診斷；實際 segments 與測試內容由廠商設計，規格中的 RAM／媒體檢查圖只是教學示例。</p><div class="qa-sections">
-<section class="qa-section" id="q-150-s-01" data-answer-section="1"><h3><span>1.</span> 差別在哪裡</h3>
-<span class="qa-anchor" id="q-150-a-02"></span><p>兩者都依 NSID 選範圍，且可能因共享資源影響其他工作的效能。</p>
-<span class="qa-anchor" id="q-150-a-04"></span><p>STC=1 啟動 Short，2 啟動 Extended；Log 的 DSTOS 表示正在執行哪種操作，DSTCS 表示完成百分比。</p>
-</section>
-<section class="qa-section" id="q-150-s-02" data-answer-section="2"><h3><span>2.</span> 如何選擇與確認</h3>
-<span class="qa-anchor" id="q-150-a-03"></span><p>EDSTT 是延伸測試時間資訊；短程測試建議在 2 分鐘內完成。這些 should 不應提升為所有情況的硬性 shall。</p>
-<span class="qa-anchor" id="q-150-a-05"></span><p>依所需診斷與可接受影響選測試，保存開始時間並查進度；若命令需要暫停測試，controller 先暫停、完成該命令，再恢復測試。</p>
-<span class="qa-anchor" id="q-150-a-06"></span><p>測試結束後由 Result 判定成功或哪個 segment 失敗；短程通過不保證延伸測試也必然通過。</p>
-</section>
-<section class="qa-section" id="q-150-s-03" data-answer-section="3"><h3><span>3.</span> 比較時要保留的條件</h3>
-<span class="qa-anchor" id="q-150-a-07"></span><p>關鍵差異是 Reset：Short 必須被影響它的 CLR 中止；Extended 必須跨 CLR 與恢復供電後繼續。</p>
-<span class="qa-anchor" id="q-150-a-16"></span><p>驗證時間時保留其他工作與暫停因素；驗證 Reset 時分別套用兩種測試規則。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-selftest">Base 2.4 §5.2.6, 8.1.8</a> · <a href="#ref-dstlog">Base 2.4 §5.2.13.1.7</a> · <a href="#ref-nvmselftest">NVM Command Set 1.3 §4.1.4.3</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-aerfull">Base 2.4 §5.2.2 (PCIe-applicable events)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-150-a-17"></span><span class="qa-anchor" id="q-150-a-08"></span><span class="qa-anchor" id="q-150-a-09"></span><span class="qa-anchor" id="q-150-a-10"></span><span class="qa-anchor" id="q-150-a-11"></span><span class="qa-anchor" id="q-150-a-12"></span><span class="qa-anchor" id="q-150-a-13"></span><span class="qa-anchor" id="q-150-a-14"></span><span class="qa-anchor" id="q-150-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-selftest">Base 2.4 §5.2.6, 8.1.8</a> · <a href="#ref-dstlog">Base 2.4 §5.2.13.1.7</a> · <a href="#ref-nvmselftest">NVM Command Set 1.3 §4.1.4.3</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-aerfull">Base 2.4 §5.2.2 (PCIe-applicable events)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-151" data-question="151" data-answer-kind="error"><h2><a class="qa-qid" href="#q-151">Q151</a> Self-test 進行中再次啟動或要求中止會怎樣？</h2>
-
-<details open class="qa-answer" id="q-151-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-151-a-01">避免同一限制範圍同時跑多個測試，並提供明確的背景操作中止方法。中止 Self-test 操作應使用 STC=Fh。</p><div class="qa-sections">
-<section class="qa-section" id="q-151-s-01" data-answer-section="1"><h3><span>1.</span> 先區分是哪一種失敗</h3>
-<span class="qa-anchor" id="q-151-a-02"></span><p>DSTO.SDSO=0 以 controller 判斷是否已有測試；SDSO=1 則以 subsystem 判斷。</p>
-<span class="qa-anchor" id="q-151-a-04"></span><p>STC1／2／3 為新操作；Fh 中止；Eh 是廠商特定，互動規則也可能不同。</p>
-<span class="qa-anchor" id="q-151-a-07"></span><p>已有測試時再送 1／2／3，回 Device Self-test In Progress（1/1Dh）；不能要求它默默重啟原測試。</p>
-</section>
-<section class="qa-section" id="q-151-s-02" data-answer-section="2"><h3><span>2.</span> 用哪些資料確認原因</h3>
-<span class="qa-anchor" id="q-151-a-03"></span><p>先讀 DSTO 與 LID06h；只看目前 controller 的 Host outstanding 清單不足以知道另一端是否已開始測試。</p>
-<span class="qa-anchor" id="q-151-a-05"></span><p>已有測試時送 Fh，controller 先中止、建立最新結果，再將目前操作設為 idle，最後完成命令。</p>
-</section>
-<section class="qa-section" id="q-151-s-03" data-answer-section="3"><h3><span>3.</span> 結果與後續驗證</h3>
-<span class="qa-anchor" id="q-151-a-06"></span><p>沒有測試時送 Fh 仍成功，且不修改 Self-test Log；不能為這次空中止捏造新結果。</p>
-<span class="qa-anchor" id="q-151-a-16"></span><p>核對中止 CQE 前 Log 更新順序，以及新結果 DSTR=1，避免把 idle 當成唯一證據。</p>
-<span class="qa-anchor" id="q-151-a-17"></span><p>先查使用的是 STC=Fh，還是誤用 Abort 去中止早已完成的啟動命令。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-selftest">Base 2.4 §5.2.6, 8.1.8</a> · <a href="#ref-dstlog">Base 2.4 §5.2.13.1.7</a> · <a href="#ref-nvmselftest">NVM Command Set 1.3 §4.1.4.3</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-aerfull">Base 2.4 §5.2.2 (PCIe-applicable events)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-151-a-08"></span><span class="qa-anchor" id="q-151-a-09"></span><span class="qa-anchor" id="q-151-a-10"></span><span class="qa-anchor" id="q-151-a-11"></span><span class="qa-anchor" id="q-151-a-12"></span><span class="qa-anchor" id="q-151-a-13"></span><span class="qa-anchor" id="q-151-a-14"></span><span class="qa-anchor" id="q-151-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-selftest">Base 2.4 §5.2.6, 8.1.8</a> · <a href="#ref-dstlog">Base 2.4 §5.2.13.1.7</a> · <a href="#ref-nvmselftest">NVM Command Set 1.3 §4.1.4.3</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-aerfull">Base 2.4 §5.2.2 (PCIe-applicable events)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-152" data-question="152" data-answer-kind="fields"><h2><a class="qa-qid" href="#q-152">Q152</a> Current Operation 與 Completion Percentage 如何解讀？</h2>
-
-<details open class="qa-answer" id="q-152-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-152-a-01">Log 開頭描述正在執行的工作，後面的 Result List 描述已結束的測試。兩者可能同時存在，不應用舊結果取代當前進度。</p><div class="qa-sections">
-<section class="qa-section" id="q-152-s-01" data-answer-section="1"><h3><span>1.</span> 先確認資料的來源與範圍</h3>
-<span class="qa-anchor" id="q-152-a-02"></span><p>依測試的 controller／共享範圍讀正確 Log，並保存取樣時間。</p>
-<span class="qa-anchor" id="q-152-a-03"></span><p>先確認支援，再使用 LID06h 的 CDSTO、CDSTC 與 RDS1。</p>
-</section>
-<section class="qa-section" id="q-152-s-02" data-answer-section="2"><h3><span>2.</span> 欄位、單位與判讀例子</h3>
-<span class="qa-anchor" id="q-152-a-04"></span><p>DSTOS=0 為無操作，1 為 Short，2 為 Extended，3 為 Host-Initiated Refresh；DSTCS 的值 25 代表 25%，不是零起算 26%。</p>
-<span class="qa-anchor" id="q-152-a-05"></span><p>先讀 DSTOS，只有有操作時才解讀 DSTCS；idle 時應忽略百分比，再查看最新 Result。</p>
-<span class="qa-anchor" id="q-152-a-06"></span><p>Short／Extended 結束時，必須先建立結果才清 DSTOS。讀到 idle 並搭配新 Result，才知道操作如何結束。</p>
-</section>
-<section class="qa-section" id="q-152-s-03" data-answer-section="3"><h3><span>3.</span> 判讀時要保留的條件</h3>
-<span class="qa-anchor" id="q-152-a-07"></span><p>百分比不動不一定失敗，可能測試在某個 segment 或被其他命令暫停；也不能把 100%欄位當成全部結果。</p>
-<span class="qa-anchor" id="q-152-a-16"></span><p>比較連續快照的 operation、進度與最新結果，避免只用一個百分比斷言韌體卡住。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-selftest">Base 2.4 §5.2.6, 8.1.8</a> · <a href="#ref-dstlog">Base 2.4 §5.2.13.1.7</a> · <a href="#ref-nvmselftest">NVM Command Set 1.3 §4.1.4.3</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-aerfull">Base 2.4 §5.2.2 (PCIe-applicable events)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-152-a-17"></span><span class="qa-anchor" id="q-152-a-08"></span><span class="qa-anchor" id="q-152-a-09"></span><span class="qa-anchor" id="q-152-a-10"></span><span class="qa-anchor" id="q-152-a-11"></span><span class="qa-anchor" id="q-152-a-12"></span><span class="qa-anchor" id="q-152-a-13"></span><span class="qa-anchor" id="q-152-a-14"></span><span class="qa-anchor" id="q-152-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-selftest">Base 2.4 §5.2.6, 8.1.8</a> · <a href="#ref-dstlog">Base 2.4 §5.2.13.1.7</a> · <a href="#ref-nvmselftest">NVM Command Set 1.3 §4.1.4.3</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-aerfull">Base 2.4 §5.2.2 (PCIe-applicable events)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-153" data-question="153" data-answer-kind="lifecycle"><h2><a class="qa-qid" href="#q-153">Q153</a> 成功、失敗、中止、Reset 與斷電後的 Self-test 結果怎麼看？</h2>
-
-<details open class="qa-answer" id="q-153-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-153-a-01">測試結果需要保留原因，才能區分裝置診斷失敗與 Host 主動中止。Extended 因 Reset 暫停後恢復，不應被錯記成測試已失敗。</p><div class="qa-sections">
-<section class="qa-section" id="q-153-s-01" data-answer-section="1"><h3><span>1.</span> 先界定觸發方式與影響對象</h3>
-<span class="qa-anchor" id="q-153-a-02"></span><p>結果屬於一次測試，包含當時測試代碼與時間；不是啟動命令的 CQE Status。</p>
-<span class="qa-anchor" id="q-153-a-03"></span><p>用 LID06h 的 DSTR、DSTC、POH 及 valid diagnostic fields。</p>
-</section>
-<section class="qa-section" id="q-153-s-02" data-answer-section="2"><h3><span>2.</span> 哪些狀態改變，恢復後怎麼處理</h3>
-<span class="qa-anchor" id="q-153-a-04"></span><p>DSTR0=成功，1=Self-test 命令中止，2=CLR 中止，3=namespace 移除，4=Format，5=致命或未知測試錯誤，6／7=segment 失敗，8=未知中止，9=Sanitize 中止。</p>
-<span class="qa-anchor" id="q-153-a-05"></span><p>先判斷 Short 或 Extended，再對照中止事件。Short 遇 CLR 結束；Extended 跨 Reset／恢復供電繼續，之後才產生最終結果。</p>
-<span class="qa-anchor" id="q-153-a-06"></span><p>成功用 DSTR0；已知 segment 失敗用 7 並提供 SEGN；沒有新結果可能是 Extended 仍在恢復執行，不可直接判定 Log 遺漏。</p>
-</section>
-<section class="qa-section" id="q-153-s-03" data-answer-section="3"><h3><span>3.</span> 重設或斷電時，要確認什麼</h3>
-<span class="qa-anchor" id="q-153-a-12"></span>
-<span class="qa-anchor" id="q-153-a-13"></span>
-<span class="qa-anchor" id="q-153-a-14"></span>
-<div class="qr-table" tabindex="0" role="region" aria-label="可橫向捲動的比較表"><table><thead><tr><th scope="col">觸發方式</th><th scope="col">這項操作或狀態會如何變化</th></tr></thead><tbody><tr><td>Controller Reset 後是否保留或繼續？</td><td>影響執行 controller 的 Controller Level Reset 必須中止短程測試；延伸測試則必須跨 CLR 保留，並在重設完成後恢復。恢復的 segment 由廠商決定，規範建議只需重做被中斷的最後 segment。</td></tr><tr><td>NVM Subsystem Reset 後是否保留或繼續？</td><td>Subsystem Reset 會對其範圍內的 controller 造成 CLR：短程測試被中止，延伸測試必須恢復。不能把重新建立 Admin Queue 與重新開始整個延伸測試當成同一件事。</td></tr><tr><td>Power Cycle 後是否保留或繼續？</td><td>延伸測試必須在電源恢復後繼續；短程測試則不具有這項延續要求。恢復後先讀 DSTOS、進度與最新結果，不能只因 power cycle 就期待兩者都新增 Reset-aborted 結果。</td></tr></tbody></table></div>
-</section>
-<section class="qa-section" id="q-153-s-04" data-answer-section="4"><h3><span>4.</span> 如何驗證保留或恢復結果</h3>
-<span class="qa-anchor" id="q-153-a-07"></span><p>規格沒有 Power Loss 專屬 DSTR 值；不能自創代碼。Format 是否中止測試還需依 Figure701 的 scope 組合。</p>
-<span class="qa-anchor" id="q-153-a-16"></span><p>比對外部 Reset／Format／Sanitize 時間、測試類型及 Log，確認結果原因能互相解釋。</p>
-<span class="qa-anchor" id="q-153-a-17"></span><p>先確認 Extended 是否本來就應該繼續，避免把沒有 Reset-aborted Result 視為錯誤。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-selftest">Base 2.4 §5.2.6, 8.1.8</a> · <a href="#ref-dstlog">Base 2.4 §5.2.13.1.7</a> · <a href="#ref-nvmselftest">NVM Command Set 1.3 §4.1.4.3</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-aerfull">Base 2.4 §5.2.2 (PCIe-applicable events)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-153-a-08"></span><span class="qa-anchor" id="q-153-a-09"></span><span class="qa-anchor" id="q-153-a-10"></span><span class="qa-anchor" id="q-153-a-11"></span><span class="qa-anchor" id="q-153-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-selftest">Base 2.4 §5.2.6, 8.1.8</a> · <a href="#ref-dstlog">Base 2.4 §5.2.13.1.7</a> · <a href="#ref-nvmselftest">NVM Command Set 1.3 §4.1.4.3</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-aerfull">Base 2.4 §5.2.2 (PCIe-applicable events)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-154" data-question="154" data-answer-kind="events"><h2><a class="qa-qid" href="#q-154">Q154</a> Self-test 完成一定有 Asynchronous Event 嗎？</h2>
-
-<details open class="qa-answer" id="q-154-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-154-a-01">正常 Self-test 完成要從 Device Self-test Log 判斷；規範沒有定義通用的 Self-test Completed 通知，因此不能把等到 AER 當成完成條件。</p><div class="qa-sections">
-<section class="qa-section" id="q-154-s-01" data-answer-section="1"><h3><span>1.</span> 正常測試完成，要看哪裡</h3>
-<span class="qa-anchor" id="q-154-a-02"></span><p>啟動命令先完成，背景測試稍後結束；兩者不同，也不會自動轉成 AER。</p>
-<span class="qa-anchor" id="q-154-a-05"></span><p>啟動後定期讀 DSTOS 與新 Result；收到診斷錯誤事件時再查補充 Error Information，並與測試結果關聯。</p>
-<span class="qa-anchor" id="q-154-a-06"></span><p>正常完成且沒有 AER 可以符合規範；有診斷失敗事件也仍須讀具體結果，不能只用事件當完整診斷。</p>
-</section>
-<section class="qa-section" id="q-154-s-02" data-answer-section="2"><h3><span>2.</span> Diagnostic Failure 是另一種通知</h3>
-<span class="qa-anchor" id="q-154-a-03"></span><p>查 Self-test 能力與 LID06h；診斷失敗另看 Error 類型的 Diagnostic Failure 定義。</p>
-<span class="qa-anchor" id="q-154-a-04"></span><p>Diagnostic Failure 的 AET=0、AEI=02h，與 Device Self-test Log 的 DSTR 不同；不是把 DSTR 全部放進 AER。</p>
-<span class="qa-anchor" id="q-154-a-16"></span><p>以實際定義的事件與 Log 驗證，避免把 Sanitize Completed 的機制套到 Self-test。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-selftest">Base 2.4 §5.2.6, 8.1.8</a> · <a href="#ref-dstlog">Base 2.4 §5.2.13.1.7</a> · <a href="#ref-nvmselftest">NVM Command Set 1.3 §4.1.4.3</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-aerfull">Base 2.4 §5.2.2 (PCIe-applicable events)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-154-a-07"></span><span class="qa-anchor" id="q-154-a-17"></span><span class="qa-anchor" id="q-154-a-08"></span><span class="qa-anchor" id="q-154-a-09"></span><span class="qa-anchor" id="q-154-a-10"></span><span class="qa-anchor" id="q-154-a-11"></span><span class="qa-anchor" id="q-154-a-12"></span><span class="qa-anchor" id="q-154-a-13"></span><span class="qa-anchor" id="q-154-a-14"></span><span class="qa-anchor" id="q-154-a-15"></span>
-<p class="qa-related">相關機制：<a href="format-sanitize.html#q-133">Q133</a></p>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-selftest">Base 2.4 §5.2.6, 8.1.8</a> · <a href="#ref-dstlog">Base 2.4 §5.2.13.1.7</a> · <a href="#ref-nvmselftest">NVM Command Set 1.3 §4.1.4.3</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-aerfull">Base 2.4 §5.2.2 (PCIe-applicable events)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-155" data-question="155" data-answer-kind="fields"><h2><a class="qa-qid" href="#q-155">Q155</a> Segment、Diagnostic Information 與 Failing LBA 何時有效？</h2><dl class="st-terms" aria-label="本段名詞"><div><dt>LBA</dt><dd>Logical Block Address，邏輯區塊位址</dd></div></dl>
-
-<details open class="qa-answer" id="q-155-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-155-a-01">欄位有值不代表有效。有效位元讓 Host 避免把保留或未知資料當成精確故障位置。</p><div class="qa-sections">
-<section class="qa-section" id="q-155-s-01" data-answer-section="1"><h3><span>1.</span> 先確認資料的來源與範圍</h3>
-<span class="qa-anchor" id="q-155-a-02"></span><p>SEGN 指內部測試 segment；FLBA 指 namespace 的 logical block，兩者沒有固定換算關係。</p>
-<span class="qa-anchor" id="q-155-a-03"></span><p>先看 DSTR，再看 VDINFO 的 NSIDVLD、FVLD、SCTVLD、SCVLD。</p>
-</section>
-<section class="qa-section" id="q-155-s-02" data-answer-section="2"><h3><span>2.</span> 欄位、單位與判讀例子</h3>
-<span class="qa-anchor" id="q-155-a-04"></span><p>只有 DSTR=7 時 SEGN 表示第一個已知失敗 segment；FLBA 只有 FVLD=1 才有效，NVM 定義它是造成失敗的某一個 LBA。</p>
-<span class="qa-anchor" id="q-155-a-05"></span><p>先確認結果非空，再確認各 valid bit，最後用有效 NSID 與 FLBA 對回 namespace；沒有有效 NSID 時，不能自行猜測其歸屬。</p>
-<span class="qa-anchor" id="q-155-a-06"></span><p>多個 LBA 失敗時，只回其中一個是合法，不保證列出全部，也不保證是最低 LBA。</p>
-</section>
-<section class="qa-section" id="q-155-s-03" data-answer-section="3"><h3><span>3.</span> 判讀時要保留的條件</h3>
-<span class="qa-anchor" id="q-155-a-07"></span><p>無效欄位應忽略，不要因其值超範圍就判違規；同時，也不能忽略已宣告有效但明顯錯誤的內容。</p>
-<span class="qa-anchor" id="q-155-a-16"></span><p>以有效位元、測試結果與格式共同驗證，區分「未知位置」與「已知位置不合理」。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-selftest">Base 2.4 §5.2.6, 8.1.8</a> · <a href="#ref-dstlog">Base 2.4 §5.2.13.1.7</a> · <a href="#ref-nvmselftest">NVM Command Set 1.3 §4.1.4.3</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-aerfull">Base 2.4 §5.2.2 (PCIe-applicable events)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-155-a-17"></span><span class="qa-anchor" id="q-155-a-08"></span><span class="qa-anchor" id="q-155-a-09"></span><span class="qa-anchor" id="q-155-a-10"></span><span class="qa-anchor" id="q-155-a-11"></span><span class="qa-anchor" id="q-155-a-12"></span><span class="qa-anchor" id="q-155-a-13"></span><span class="qa-anchor" id="q-155-a-14"></span><span class="qa-anchor" id="q-155-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-selftest">Base 2.4 §5.2.6, 8.1.8</a> · <a href="#ref-dstlog">Base 2.4 §5.2.13.1.7</a> · <a href="#ref-nvmselftest">NVM Command Set 1.3 §4.1.4.3</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-aerfull">Base 2.4 §5.2.2 (PCIe-applicable events)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-156" data-question="156" data-answer-kind="concept"><h2><a class="qa-qid" href="#q-156">Q156</a> Self-test 結果如何排列，超過 20 次後怎麼辦？</h2>
-
-<details open class="qa-answer" id="q-156-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-156-a-01">固定大小歷史讓 Host 查最近測試，但不能當成裝置出廠以來所有診斷的永久清單。</p><div class="qa-sections">
-<section class="qa-section" id="q-156-s-01" data-answer-section="1"><h3><span>1.</span> 機制與適用範圍</h3>
-<span class="qa-anchor" id="q-156-a-02"></span><p>LID06h 保存 20 個結果，每個 28 bytes，前 4 bytes 是目前狀態。</p>
-<span class="qa-anchor" id="q-156-a-04"></span><p>RDS1 最新，RDS2 次新，依序到 RDS20。未使用 entry 的 DSTR=Fh、DSTC=0，其他欄位應忽略。</p>
-</section>
-<section class="qa-section" id="q-156-s-02" data-answer-section="2"><h3><span>2.</span> 用操作與結果理解</h3>
-<span class="qa-anchor" id="q-156-a-03"></span><p>使用 Log 固定結構與 DSTC／DSTR 空 entry 規則，不要用全零判斷是否有效。</p>
-<span class="qa-anchor" id="q-156-a-05"></span><p>測試前保存 RDS1，完成後確認新結果移到第一筆，舊結果向後排列；超過容量後最舊結果不再列入最近 20 次。</p>
-<span class="qa-anchor" id="q-156-a-06"></span><p>第 21 次結束後仍只顯示最近 20 次，不需要新增第 21 個結構，也不算遺失必要欄位。</p>
-</section>
-<section class="qa-section" id="q-156-s-03" data-answer-section="3"><h3><span>3.</span> 容易誤判的地方</h3>
-<span class="qa-anchor" id="q-156-a-07"></span><p>沒有進行中的測試而送 STC=Fh 不修改 Log，不能要求插入「中止成功」的新測試結果。</p>
-<span class="qa-anchor" id="q-156-a-16"></span><p>用 DSTC、DSTR、POH 與診斷內容比較前後快照，避免只用可能重複的時間值辨識唯一測試。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-selftest">Base 2.4 §5.2.6, 8.1.8</a> · <a href="#ref-dstlog">Base 2.4 §5.2.13.1.7</a> · <a href="#ref-nvmselftest">NVM Command Set 1.3 §4.1.4.3</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-aerfull">Base 2.4 §5.2.2 (PCIe-applicable events)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-156-a-17"></span><span class="qa-anchor" id="q-156-a-08"></span><span class="qa-anchor" id="q-156-a-09"></span><span class="qa-anchor" id="q-156-a-10"></span><span class="qa-anchor" id="q-156-a-11"></span><span class="qa-anchor" id="q-156-a-12"></span><span class="qa-anchor" id="q-156-a-13"></span><span class="qa-anchor" id="q-156-a-14"></span><span class="qa-anchor" id="q-156-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-selftest">Base 2.4 §5.2.6, 8.1.8</a> · <a href="#ref-dstlog">Base 2.4 §5.2.13.1.7</a> · <a href="#ref-nvmselftest">NVM Command Set 1.3 §4.1.4.3</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-aerfull">Base 2.4 §5.2.2 (PCIe-applicable events)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-
-<section id="source-index"><h2>原文定位與既有圖表判讀</h2><p>Base 的文件頁碼等於 PDF 頁碼減 26；NVM 與 PCIe 兩份規格的文件頁碼則與 PDF 頁碼相同。以下依提供的 PDF 本文列出章節、頁碼及 Figure 編號。若同一頁包含其他主題，只引用本題需要的定義，不納入 Fabrics 或 PCIe Link、封包內容。</p><ul class="qa-references">
-<li id="ref-reset"><strong>Base 2.4 · §3.7.1–3.7.4</strong><br>文件頁 120–124 · PDF 146–150</li>
-<li id="ref-status"><strong>Base 2.4 · §4.2.3</strong><br>文件頁 145–155 · PDF 171–181 · Figure 101–105</li>
-<li id="ref-aer"><strong>Base 2.4 · §5.2.2</strong><br>文件頁 183–190 · PDF 209–216 · Figure 150–156</li>
-<li id="ref-aerfull"><strong>Base 2.4 · §5.2.2 (PCIe-applicable events)</strong><br>文件頁 183–191 · PDF 209–217 · Figure 150–160</li>
-<li id="ref-selftest"><strong>Base 2.4 · §5.2.6, 8.1.8</strong><br>文件頁 199–201, 614–616 · PDF 225–227, 640–642 · Figure 176–180, 700–701</li>
-<li id="ref-error"><strong>Base 2.4 · §5.2.13.1.2</strong><br>文件頁 218–220 · PDF 244–246 · Figure 212</li>
-<li id="ref-dstlog"><strong>Base 2.4 · §5.2.13.1.7</strong><br>文件頁 229–232 · PDF 255–258 · Figure 218–219</li>
-<li id="ref-pel"><strong>Base 2.4 · §5.2.13.1.14 (header, reset, hardware, Set Feature events)</strong><br>文件頁 244–256, 258, 262–264 · PDF 270–282, 284, 288–290 · Figure 232–244, 246, 252–253</li>
-<li id="ref-idctrl"><strong>Base 2.4 · §5.2.14.2.1</strong><br>文件頁 340–387 · PDF 366–413 · Figure 338–341</li>
-<li id="ref-nvmselftest"><strong>NVM Command Set 1.3 · §4.1.4.3</strong><br>文件頁 75–76 · PDF 75–76 · Figure 111</li>
-</ul><h3>需要看欄位圖時</h3><p>以下連結可開啟對應的圖表教學，查閱欄位及判讀方式。每張圖保留固定的教學位置，方便之後反覆查詢。</p><ul>
-<li><a href="../nvme-quick-reference/command.html#figure-b101">Base 2.4 Figure 101 · Completion Queue Entry: Status Field</a></li>
-<li><a href="../nvme-quick-reference/command.html#figure-b104">Base 2.4 Figure 104 · Status Code – Command Specific Status Values</a></li>
-<li><a href="../nvme-quick-reference/identify.html#figure-b338">Base 2.4 Figure 338 · Identify – Identify Controller Data Structure, I/O Command Set Independent</a></li>
-</ul><details><summary>使用的原始文件</summary><ul class="qr-sources">
-<li>NVM Express Base Specification · Revision 2.4 · 2026-07-31<br><code>NVM-Express-Base-Specification-Revision-2.4-Ratified-2026.07.31.pdf</code></li>
-<li>NVM Express NVM Command Set Specification · Revision 1.3 · 2026-07-31<br><code>NVM-Express-NVM-Command-Set-Specification-Revision-1.3-Ratified-2026.07.31.pdf</code></li>
-<li>NVM Express NVMe over PCIe Transport Specification · Revision 1.4 · 2026-07-31<br><code>NVM-Express-NVMe-over-PCIe-Transport-Specification-Revision-1.4-Ratified-2026.07.31.pdf</code></li>
-</ul></details></section>
-</main>
-<nav class="qr-top" aria-label="題庫與版本"><a href="#content">跳到內容</a><a href="index.html">題庫總索引</a><a href="/nvme/question-bank/self-test/zh-tw/">Pages 中文</a><a href="/nvme/question-bank/self-test/en/">English</a></nav>
-</div>
+<article class="qv-question" id="q-152" data-question="152" data-merged=""><h2><span class="qv-number">Q152</span>怎麼知道測試做到哪裡了？</h2>
+<section><h3>答案</h3><p class="qv-answer">讀 Device Self-test log 的開頭。DSTOS 說明正在做哪一種測試，DSTCS 說明做了百分之幾。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/maintenance.html#figure-b218">Figure 218</a>（230 頁）</th><td data-label="看哪裡">DSTOS 和 DSTCS 欄位</td><td data-label="讀出什麼">在做什麼、做到哪裡，什麼時候百分比沒有意義</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 179（200–201 頁）</th><td data-label="看哪裡">沒有測試在進行時的四個步驟</td><td data-label="讀出什麼">CQE 在測試開始後就回覆</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>這一題只要記住順序。先問「有沒有在做」，再問「做到多少」。</p>
+<p>如果百分比停在某個數字很久，先別當成卡住。controller 會為了處理別的命令暫停測試，處理完再繼續，百分比在暫停期間不會前進。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">CQE 成功，表示測試通過</th><td data-label="其實">只表示測試開始了</td></tr><tr><th scope="row" data-label="容易以為">讀到 100% 就是完成</th><td data-label="其實">完成要看 DSTOS 回到 0，結果另外在清單裡</td></tr></tbody></table></div></section>
+</article>
+<article class="qv-question" id="q-153" data-question="153" data-merged=""><h2><span class="qv-number">Q153</span>測試結束了，怎麼分辨通過、失敗和中止？</h2>
+<section><h3>答案</h3><p class="qv-answer">看結果清單第一筆的 DSTR。0 表示做完而且沒有錯誤。6 和 7 表示做完了，但有段落失敗。其他大多是沒做完，也就是中止。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/maintenance.html#figure-b219">Figure 219</a>（231 頁）</th><td data-label="看哪裡">DSTR 欄位的每一個值</td><td data-label="讀出什麼">通過、失敗，還是因為什麼中止</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §5.2.13.1.7（229 頁）</th><td data-label="看哪裡">第一段後面的說明</td><td data-label="讀出什麼">最新的結果永遠排在第一筆</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>先把所有結果分成三堆，再決定要做什麼：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 150" role="img" aria-labelledby="q-153-d-f1-t"><title id="q-153-d-f1-t">三類結果。通過，不用處理。失敗，代碼 6、7，以及途中嚴重錯誤的 5，要查原因。中止，其他代碼，排除原因後重做。</title><defs><marker id="q-153-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="q-153-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="q-153-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><rect x="20" y="30" width="220" height="90" rx="4" class="qv-box qv-soft"/><text x="130" y="70" text-anchor="middle" class="qv-text"><tspan x="130" dy="0">通過</tspan><tspan x="130" dy="20">做完，沒有錯誤</tspan></text><rect x="270" y="30" width="220" height="90" rx="4" class="qv-box qv-accent"/><text x="380" y="60" text-anchor="middle" class="qv-text"><tspan x="380" dy="0">有問題</tspan><tspan x="380" dy="20">段落失敗，或途中</tspan><tspan x="380" dy="20">發生嚴重錯誤</tspan></text><rect x="520" y="30" width="220" height="90" rx="4" class="qv-box qv-dash"/><text x="630" y="60" text-anchor="middle" class="qv-text"><tspan x="630" dy="0">中止</tspan><tspan x="630" dy="20">重設、Format、Sanitize</tspan><tspan x="630" dy="20">或有人要求停止</tspan></text></svg></div><figcaption>依 Base 2.4 Figure 219 的 DSTR 整理。</figcaption></figure>
+<p>只有中間那一堆要懷疑裝置。右邊那一堆，排除原因之後再測一次就好。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">結果不是 0 就是裝置壞了</th><td data-label="其實">大部分代碼只說明為什麼沒做完</td></tr><tr><th scope="row" data-label="容易以為">中止的測試不會留下紀錄</th><td data-label="其實">會留下一筆，說明中止的原因</td></tr></tbody></table></div></section>
+</article>
+<article class="qv-question" id="q-155" data-question="155" data-merged=""><h2><span class="qv-number">Q155</span>測試失敗了，怎麼知道壞在哪裡？</h2>
+<section><h3>答案</h3><p class="qv-answer">先看 VDINFO。它用四個位元說明哪些診斷欄位可以相信，包括 namespace、出錯的 LBA 和錯誤代碼。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/maintenance.html#figure-b219">Figure 219</a>（231 頁）</th><td data-label="看哪裡">VDINFO 和 SEGN 欄位</td><td data-label="讀出什麼">哪些欄位有效，第幾段失敗</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/maintenance.html#figure-b219">Figure 219</a>（232 頁）</th><td data-label="看哪裡">NSID、FLBA、STCT、STC 欄位</td><td data-label="讀出什麼">出錯的位置和錯誤的種類</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 700（615 頁）</th><td data-label="看哪裡">整張範例表</td><td data-label="讀出什麼">一段可能在測什麼</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>失敗的紀錄裡，沒有標示有效的欄位也可能有數字。看到出錯的 LBA 是 0，不代表第 0 個 LBA 壞了，先看 VDINFO 有沒有說它有效。</p>
+<p>段落的編號也一樣，每一段測什麼由廠商決定。規格附的表只是範例，要知道第幾段代表什麼，得問廠商。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">FLBA 有值，就是那個 LBA 壞了</th><td data-label="其實">VDINFO 標示有效才算</td></tr><tr><th scope="row" data-label="容易以為">SEGN 是 3，每家裝置都代表同一項測試</th><td data-label="其實">段落的內容由廠商決定</td></tr></tbody></table></div></section>
+</article>
+<article class="qv-question" id="q-156" data-question="156" data-merged="307"><h2><span class="qv-number">Q156 · Q307</span>測試做完了，清單裡卻找不到這次的結果，為什麼？</h2>
+<section><h3>答案</h3><p class="qv-answer">先確認它真的開始過。規格要求 controller 先寫好結果，才能把 DSTOS 改回 0，所以真的做過就一定有紀錄，而且排在第一筆。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/maintenance.html#figure-b218">Figure 218</a>（230 頁）</th><td data-label="看哪裡">DSTOS 說明的括號，和結果清單</td><td data-label="讀出什麼">先建立結果才能回到 0，最多 20 筆</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §5.2.13.1.7（229 頁）</th><td data-label="看哪裡">第一段後面的說明</td><td data-label="讀出什麼">排列的順序，沒用到的格子長什麼樣子</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/maintenance.html#figure-b219">Figure 219</a>（232 頁）</th><td data-label="看哪裡">POH 欄位</td><td data-label="讀出什麼">這筆結果是什麼時候留下的</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>要分辨第一筆是不是這次的，看 POH。它記著測試結束時裝置總共通電幾小時，和現在的 SMART 比一比，就知道是剛剛還是很久以前。</p>
+<p>沒有開始的原因通常很單純，例如命令被拒絕、另一個測試正在進行，或者送到了另一個 controller。測試由收到命令的 controller 執行，要讀同一個 controller 的 log。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">清單第一筆一定是這次的測試</th><td data-label="其實">它是最近一次結束的，這次如果沒開始，就是上一次的</td></tr><tr><th scope="row" data-label="容易以為">還沒做滿 20 次時，空的格子表示測試失敗</th><td data-label="其實">那些格子標示為空的，不用理會</td></tr></tbody></table></div></section>
+</article>
+<section class="qv-moved"><h2>併到其他冊的題目</h2><ul><li id="q-154">Q154 → <a href="asynchronous-events.html#q-089">Q89</a></li></ul></section>
+</main></div>
 <script>
 (function(){
- const root=document.querySelector('.nvme-qa'); if(!root)return;
- root.querySelectorAll('.qa-controls').forEach(x=>x.hidden=false);
- root.querySelectorAll('[data-expand]').forEach(b=>b.addEventListener('click',()=>root.querySelectorAll('.qa-answer').forEach(d=>d.open=b.dataset.expand==='true')));
- const input=root.querySelector('#qa-search'),items=[...root.querySelectorAll('.qa-question,.qa-search-item')],output=root.querySelector('#qa-count');
- if(input)input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();let n=0;items.forEach(el=>{el.hidden=!el.textContent.toLowerCase().includes(q);if(!el.hidden)n++;});output.textContent=n+' / '+items.length;});
- function reveal(){let el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el){for(let p=el;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}el.hidden=false;}}
- addEventListener('hashchange',reveal);reveal();
- let printState=[];addEventListener('beforeprint',()=>{printState=[...root.querySelectorAll('details')].map(d=>[d,d.open]);printState.forEach(([d])=>d.open=true);});addEventListener('afterprint',()=>printState.forEach(([d,open])=>d.open=open));
- const toggle=root.querySelector('[data-theme-toggle]');if(toggle)toggle.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=dark?'light':'dark';});
+ const id=location.hash.slice(1),old=/^(q-\d{3})-a-\d{2}$/.exec(id);
+ if(old&&!document.getElementById(id))location.replace('#'+old[1]);
+ const toggle=document.querySelector('[data-theme-toggle]'),root=document.documentElement;
+ if(toggle)toggle.addEventListener('click',()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';});
 })();
 </script>
 </body></html>

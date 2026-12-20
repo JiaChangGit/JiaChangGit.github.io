@@ -146,14 +146,13 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/zh-tw/#q-146">Q146 · Boot Partition 支援、狀態與 Active ID 如何確認？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/zh-tw/#q-147">Q147 · Boot Partition 如何下載、提交與切換 Active？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/zh-tw/#q-148">Q148 · Boot Partition 更新與 Controller Firmware 更新有何不同？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/self-test/zh-tw/#q-149">Q149 · 如何確認 Device Self-test 支援與可測範圍？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/self-test/zh-tw/#q-150">Q150 · Short 與 Extended Self-test 有何差別？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/self-test/zh-tw/#q-151">Q151 · Self-test 進行中再次啟動或要求中止會怎樣？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/self-test/zh-tw/#q-152">Q152 · Current Operation 與 Completion Percentage 如何解讀？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/self-test/zh-tw/#q-153">Q153 · 成功、失敗、中止、Reset 與斷電後的 Self-test 結果怎麼看？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/self-test/zh-tw/#q-154">Q154 · Self-test 完成一定有 Asynchronous Event 嗎？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/self-test/zh-tw/#q-155">Q155 · Segment、Diagnostic Information 與 Failing LBA 何時有效？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/self-test/zh-tw/#q-156">Q156 · Self-test 結果如何排列，超過 20 次後怎麼辦？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/self-test/zh-tw/#q-149">Q149 · 自我測試會測到哪些東西？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/self-test/zh-tw/#q-150">Q150 · 短測試和完整測試，該選哪一種？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/self-test/zh-tw/#q-151">Q151 · 測試還在進行，又送一次會怎樣？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/self-test/zh-tw/#q-152">Q152 · 怎麼知道測試做到哪裡了？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/self-test/zh-tw/#q-153">Q153 · 測試結束了，怎麼分辨通過、失敗和中止？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/self-test/zh-tw/#q-155">Q155 · 測試失敗了，怎麼知道壞在哪裡？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/self-test/zh-tw/#q-156">Q156 · Q307 · 測試做完了，清單裡卻找不到這次的結果，為什麼？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-157">Q157 · 如何確認 Namespace Management 與 Attachment 支援？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-158">Q158 · 建立 Namespace 時 NSZE、NCAP、Format 與 Thin Provisioning 如何設定？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-159">Q159 · Create Namespace 容量不足或參數不合法如何回應？</a></li>
@@ -228,26 +227,22 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/virtualization/zh-tw/#q-253">Q253 · Secondary Controller 如何 Online 或 Offline？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/virtualization/zh-tw/#q-254">Q254 · Virtualization Management 如何分配與釋放資源？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/virtualization/zh-tw/#q-255">Q255 · Reset 與 Power Cycle 後 Virtualization 資源如何恢復？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/capacity/zh-tw/#q-256">Q256 · NVM Set、Endurance Group 與 Namespace 是什麼關係？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/capacity/zh-tw/#q-257">Q257 · 如何從 Identify 探索 NVM Set 與 Endurance Group？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/capacity/zh-tw/#q-258">Q258 · Namespace 如何建立於指定 Set 或 Group？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/capacity/zh-tw/#q-259">Q259 · 指定不存在的 NVM Set 或 Endurance Group 時會怎樣？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/capacity/zh-tw/#q-260">Q260 · Endurance Group Information Log 提供哪些健康與容量資訊？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/capacity/zh-tw/#q-261">Q261 · Endurance Group 的警告、Spare 與壽命事件如何更新？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/capacity/zh-tw/#q-262">Q262 · 如何確認總容量與未配置容量？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/capacity/zh-tw/#q-263">Q263 · Namespace 建立與刪除如何改變未配置容量？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/capacity/zh-tw/#q-264">Q264 · Capacity Management 如何配置或釋放 Group 與 Set？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/capacity/zh-tw/#q-265">Q265 · 要求容量或物件數超過可用資源時應回什麼？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/capacity/zh-tw/#q-266">Q266 · 容量配置完成後，哪些 Identify 與 Log 應更新？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/capacity/zh-tw/#q-267">Q267 · Reset 與 Power Cycle 後 Group、Set 與容量配置如何保留？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/media/zh-tw/#q-268">Q268 · Domain、Set、Group、Media Unit 與 Namespace 是單一層級嗎？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/media/zh-tw/#q-269">Q269 · 如何取得 Domain 與資源歸屬？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/media/zh-tw/#q-270">Q270 · Reclaim Group、Reclaim Unit 與 RU Handle 各代表什麼？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/media/zh-tw/#q-271">Q271 · Namespace 如何透過 Placement Handle 選擇 RU？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/media/zh-tw/#q-272">Q272 · Media Unit Status Log 提供哪些資訊，如何走訪描述資料？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/media/zh-tw/#q-273">Q273 · 能從 Media Unit Status 直接判斷 Namespace 不可用嗎？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/media/zh-tw/#q-274">Q274 · 媒體狀態變化會產生哪些通知與紀錄？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/media/zh-tw/#q-275">Q275 · 如何辨識管理實體的 Scope，避免混用 ID？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/capacity/zh-tw/#q-256">Q256 · NVM Set、Endurance Group 和 namespace，誰包含誰？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/capacity/zh-tw/#q-257">Q257 · 想知道有哪些 Set 和 Group，要去哪裡查？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/capacity/zh-tw/#q-258">Q258 · Q259 · 建立 namespace 時，怎麼指定要放在哪裡？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/capacity/zh-tw/#q-260">Q260 · Endurance Group 的健康資料，和 SMART 有什麼不同？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/capacity/zh-tw/#q-261">Q261 · 某一組快用完了，怎麼收到通知？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/capacity/zh-tw/#q-262">Q262 · 還剩多少容量可以用，該看哪個數字？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/capacity/zh-tw/#q-263">Q263 · Q266 · 刪除 namespace 之後，容量回到哪裡？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/capacity/zh-tw/#q-264">Q264 · Q267 · Endurance Group 和 NVM Set 可以自己建立或刪除嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/capacity/zh-tw/#q-265">Q265 · 建立失敗，是容量不夠還是編號用完了？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/media/zh-tw/#q-268">Q268 · Domain、Set、Group、Media Unit，是一層包一層嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/media/zh-tw/#q-269">Q269 · Domain 是什麼？什麼時候要在意它？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/media/zh-tw/#q-270">Q270 · Reclaim Unit 是什麼？為什麼要讓 Host 知道它？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/media/zh-tw/#q-271">Q271 · 寫入時，怎麼說「這筆放那一堆」？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/media/zh-tw/#q-272">Q272 · Q273 · 某個 Media Unit 快用完了，上面的 namespace 就不能用了嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/media/zh-tw/#q-274">Q274 · 媒體狀況變差時，會從哪裡知道？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/media/zh-tw/#q-275">Q275 · 編號一樣，指的就是同一個東西嗎？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/pointers/zh-tw/#q-276">Q276 · Q277 · PRP2 有時候是資料，有時候是清單，怎麼分？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/pointers/zh-tw/#q-278">Q278 · Q279 · 資料很大時，PRP List 怎麼接下去？哪些位址要對齊？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/pointers/zh-tw/#q-280">Q280 · Q282 · Q284 · Q285 · 資料的位址填錯了，會看到什麼錯誤？</a></li>
