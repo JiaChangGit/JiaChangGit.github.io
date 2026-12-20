@@ -40,7 +40,7 @@ last_modified_at: 2026-12-20
 </article>
 <article class="qv-question" id="q-253" data-question="253" data-merged=""><h2><span class="qv-number">Q253</span>Secondary controller 什麼時候能用？Online 和 Offline 差在哪？</h2>
 <h3>答案</h3><p>Online 時，Host 可以使用 secondary，也可以啟用它。Offline 時不能使用，CSTS.CFS 必須是 1，除了 CSTS 之外，其他 controller 屬性都沒有定義。用 Virtualization Management 切換。</p>
-<h3>原因</h3><p>可以這樣理解，資源只能在 Offline 時分配，所以流程是 Offline、分配、重設、Online。</p>
+<h3>原因</h3><p>資源只能在 Offline 時分配，所以流程是 Offline、分配、重設、Online。</p>
 <h3>容易搞混</h3><p>Primary 被停用、重設或關機時，secondary 會自動變成 Offline。</p>
 <p class="qv-source">答案來自：Base 2.4 §8.2.7（757 頁）、§8.2.7（757 頁）、§8.2.7（758 頁）、Figure 587（534 頁）、Figure 362（404 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/virtualization.html#q-253">看詳細版的圖表和解說</a></p>
@@ -61,7 +61,7 @@ last_modified_at: 2026-12-20
 </article>
 <article class="qv-question" id="q-252" data-question="252" data-merged=""><h2><span class="qv-number">Q252</span>有好幾條路徑時，怎麼知道該走哪一條？</h2>
 <h3>答案</h3><p>看 ANA。每個 controller 對每個 ANA Group 有一個狀態，Host 用 Asymmetric Namespace Access log 讀。Optimized 最好；Non-Optimized 可以用，可能比較慢；Inaccessible 和 Persistent Loss 不能存取資料。</p>
-<h3>原因</h3><p>可以這樣理解，同一個 namespace 從不同 controller 看，條件可能不一樣，所以規格建議 Host 選路徑時要考慮。</p>
+<h3>原因</h3><p>同一個 namespace 從不同 controller 看，條件可能不一樣，所以規格建議 Host 選路徑時要考慮。</p>
 <h3>容易搞混</h3><p>Change 是轉換中。Persistent Loss 不會再轉到別的狀態。</p>
 <p class="qv-source">答案來自：Base 2.4 §8.1.1（578 頁）、§8.1.1（581 頁）、§8.1.1（582 頁）、§8.1.1（582–583 頁）、Figure 230–231（242–244 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（363 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（341 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/virtualization.html#q-252">看詳細版的圖表和解說</a></p>

@@ -10,7 +10,7 @@ en: Before managing namespaces, how do you confirm support?
 --- zh
 看 Identify Controller 的 OACS，NMS 是 1 就支援 Namespace Management。有支援的 controller 必須同時支援 Namespace Attachment。還原預設配置是選配，看 RDNCS。
 
-可以這樣理解，Management 負責建立和刪除，Attachment 負責接上和移除，兩個一起才完整。
+Management 負責建立和刪除，Attachment 負責接上和移除，兩個一起才完整。
 
 NMS 是 0 不代表不能附加或分離。只有 Attachment 的 controller 也是允許的。
 --- en

@@ -10,7 +10,7 @@ en: Before updating, how do you learn the slot count, which slot is writable and
 --- zh
 slot 的數量和 slot 1 能不能寫，看 Identify Controller 的 FRMW。現在用哪個 slot、下次重設要用哪個，看 Firmware Slot Information log 的 CAFS 和 NAFS。
 
-可以這樣理解，能力是 controller 的固定資訊，所以放在 Identify；用到哪裡是會變的狀態，所以放在 log。
+能力是 controller 的固定資訊，所以放在 Identify；用到哪裡是會變的狀態，所以放在 log。
 
 FR 只說正在執行的版本，不說每個 slot 放了什麼。
 --- en
@@ -63,7 +63,7 @@ en: If a download comes in several pieces, what happens when one is missing or t
 --- zh
 每一段用 OFST 和 NUMD 說明自己在 image 的哪個範圍。各段可以不照順序送，但從頭開始的那一段，offset 必須是 0。Host 應該避免範圍重疊，也應該符合 FWUG。
 
-可以這樣理解，Download 只負責把片段放進去，整份完不完整，要到 Commit 才驗證。缺口、重疊、不從 0 開始，都會讓 image 被視為無效。
+Download 只負責把片段放進去，整份完不完整，要到 Commit 才驗證。缺口、重疊、不從 0 開始，都會讓 image 被視為無效。
 
 下載被中止是「可以」，不是一定：重疊時可以回 Overlapping Range，不符合 FWUG 時可以回 Invalid Field in Command。
 --- en
@@ -297,7 +297,7 @@ en: When firmware activates without a reset, what does the host see and what mus
 --- zh
 Commit 會一直進行到啟用結束。controller 開始啟用時，如果有開啟 Firmware Activation Notices，受影響的 controller 會送 Firmware Activation Starting。這段時間 controller 暫停處理命令，CSTS.PP 是 1。
 
-可以這樣理解，暫停的時間有上限，MTFA 就是這個上限，超過的啟用不會做。
+暫停的時間有上限，MTFA 就是這個上限，超過的啟用不會做。
 
 事件說的是「開始」，不是成功。
 --- en
@@ -416,7 +416,7 @@ en: How do you avoid ending up unable to boot when updating a Boot Partition?
 --- zh
 用兩個 Boot Partition 輪流：寫其中一個，讀回驗證，確認沒問題，再用 Commit 標記成 active。建議驗證之後才標記。
 
-原因在於中途出錯，內容可能是舊的、新的，或兩者混合。可以這樣理解，active 那一個不動，開機就還有一份可用。
+原因在於中途出錯，內容可能是舊的、新的，或兩者混合。active 那一個不動，開機就還有一份可用。
 
 寫入有保護：要先解鎖才能寫，寫完要再鎖回去。
 --- en

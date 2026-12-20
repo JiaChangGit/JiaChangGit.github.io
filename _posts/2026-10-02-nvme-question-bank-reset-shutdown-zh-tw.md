@@ -30,7 +30,7 @@ last_modified_at: 2026-12-20
 </ol></nav>
 <article class="qv-question" id="q-182" data-question="182" data-merged="185"><span class="qv-anchor" id="q-185"></span><h2><span class="qv-number">Q182 · Q185</span>準備關機了，還有命令沒有完成，該怎麼辦？</h2>
 <h3>答案</h3><p>先停止送新的 I/O，等送出去的做完，刪除 I/O queue，再用 CC.SHN 通知正常關機，最後等 CSTS.SHST 回報完成。</p>
-<h3>原因</h3><p>可以這樣理解，controller 收尾的時候，最好沒有新的工作一直進來。所以先清空 I/O，再通知它。</p>
+<h3>原因</h3><p>controller 收尾的時候，最好沒有新的工作一直進來。所以先清空 I/O，再通知它。</p>
 <h3>容易搞混</h3><p>不用等所有命令都消失。等待事件的 AER 本來就不會自己結束，關機完成時還留著是正常的。</p>
 <p class="qv-source">答案來自：Base 2.4 §3.6.1（114 頁）、<a href="/nvme/figure-reference/init/zh-tw/#figure-b41">Figure 41</a>（61 頁）、<a href="/nvme/figure-reference/init/zh-tw/#figure-b42">Figure 42</a>（64–65 頁）、§3.6.1（115 頁）、<a href="/nvme/figure-reference/command/zh-tw/#figure-b103">Figure 103</a>（147 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/reset-shutdown.html#q-182">看詳細版的圖表和解說</a></p>

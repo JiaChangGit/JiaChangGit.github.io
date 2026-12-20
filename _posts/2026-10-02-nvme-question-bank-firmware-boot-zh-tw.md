@@ -28,14 +28,14 @@ last_modified_at: 2026-12-20
 </ol></nav>
 <article class="qv-question" id="q-136" data-question="136" data-merged=""><h2><span class="qv-number">Q136</span>更新之前，怎麼知道有幾個 slot、哪個可以寫、現在用哪一個？</h2>
 <h3>答案</h3><p>slot 的數量和 slot 1 能不能寫，看 Identify Controller 的 FRMW。現在用哪個 slot、下次重設要用哪個，看 Firmware Slot Information log 的 CAFS 和 NAFS。</p>
-<h3>原因</h3><p>可以這樣理解，能力是 controller 的固定資訊，所以放在 Identify；用到哪裡是會變的狀態，所以放在 log。</p>
+<h3>原因</h3><p>能力是 controller 的固定資訊，所以放在 Identify；用到哪裡是會變的狀態，所以放在 log。</p>
 <h3>容易搞混</h3><p>FR 只說正在執行的版本，不說每個 slot 放了什麼。</p>
 <p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（354 頁）、<a href="/nvme/figure-reference/maintenance/zh-tw/#figure-b215">Figure 215</a>（226 頁）、<a href="/nvme/figure-reference/maintenance/zh-tw/#figure-b215">Figure 215</a>（226 頁）、<a href="/nvme/figure-reference/maintenance/zh-tw/#figure-b187">Figure 187</a>（203 頁）、Figure 189（204 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/firmware-boot.html#q-136">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-137" data-question="137" data-merged="138"><span class="qv-anchor" id="q-138"></span><h2><span class="qv-number">Q137 · Q138</span>下載分成好幾段，漏了一段或重疊會怎樣？</h2>
 <h3>答案</h3><p>每一段用 OFST 和 NUMD 說明自己在 image 的哪個範圍。各段可以不照順序送，但從頭開始的那一段，offset 必須是 0。Host 應該避免範圍重疊，也應該符合 FWUG。</p>
-<h3>原因</h3><p>可以這樣理解，Download 只負責把片段放進去，整份完不完整，要到 Commit 才驗證。缺口、重疊、不從 0 開始，都會讓 image 被視為無效。</p>
+<h3>原因</h3><p>Download 只負責把片段放進去，整份完不完整，要到 Commit 才驗證。缺口、重疊、不從 0 開始，都會讓 image 被視為無效。</p>
 <h3>容易搞混</h3><p>下載被中止是「可以」，不是一定：重疊時可以回 Overlapping Range，不符合 FWUG 時可以回 Invalid Field in Command。</p>
 <p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/maintenance/zh-tw/#figure-b191">Figure 191</a>（205–206 頁）、Figure 193（205–206 頁）、§3.11（135 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（359 頁）、Figure 189（204 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/firmware-boot.html#q-137">看詳細版的圖表和解說</a></p>
@@ -63,7 +63,7 @@ last_modified_at: 2026-12-20
 </article>
 <article class="qv-question" id="q-141" data-question="141" data-merged="145"><span class="qv-anchor" id="q-145"></span><h2><span class="qv-number">Q141 · Q145</span>不重設就啟用時，Host 會看到什麼？之後要重新查什麼？</h2>
 <h3>答案</h3><p>Commit 會一直進行到啟用結束。controller 開始啟用時，如果有開啟 Firmware Activation Notices，受影響的 controller 會送 Firmware Activation Starting。這段時間 controller 暫停處理命令，CSTS.PP 是 1。</p>
-<h3>原因</h3><p>可以這樣理解，暫停的時間有上限，MTFA 就是這個上限，超過的啟用不會做。</p>
+<h3>原因</h3><p>暫停的時間有上限，MTFA 就是這個上限，超過的啟用不會做。</p>
 <h3>容易搞混</h3><p>事件說的是「開始」，不是成功。</p>
 <p class="qv-source">答案來自：Base 2.4 §3.11（136 頁）、Figure 155（186 頁）、<a href="/nvme/figure-reference/init/zh-tw/#figure-b42">Figure 42</a>（64 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（357 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（364 頁）、Figure 474（468 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/firmware-boot.html#q-141">看詳細版的圖表和解說</a></p>
@@ -77,7 +77,7 @@ last_modified_at: 2026-12-20
 </article>
 <article class="qv-question" id="q-147" data-question="147" data-merged=""><h2><span class="qv-number">Q147</span>更新 Boot Partition 時，怎麼避免開不了機？</h2>
 <h3>答案</h3><p>用兩個 Boot Partition 輪流：寫其中一個，讀回驗證，確認沒問題，再用 Commit 標記成 active。建議驗證之後才標記。</p>
-<h3>原因</h3><p>原因在於中途出錯，內容可能是舊的、新的，或兩者混合。可以這樣理解，active 那一個不動，開機就還有一份可用。</p>
+<h3>原因</h3><p>原因在於中途出錯，內容可能是舊的、新的，或兩者混合。active 那一個不動，開機就還有一份可用。</p>
 <h3>容易搞混</h3><p>寫入有保護：要先解鎖才能寫，寫完要再鎖回去。</p>
 <p class="qv-source">答案來自：Base 2.4 §8.1.3（587–588 頁）、§8.1.3（588 頁）、<a href="/nvme/figure-reference/maintenance/zh-tw/#figure-b187">Figure 187</a>（203 頁）、Figure 681（590 頁）、Figure 189（205 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（348 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/firmware-boot.html#q-147">看詳細版的圖表和解說</a></p>

@@ -30,7 +30,7 @@ last_modified_at: 2026-12-20
 </ol></nav>
 <article class="qv-question" id="q-157" data-question="157" data-merged=""><h2><span class="qv-number">Q157</span>要做 namespace 管理之前，怎麼確認支援？</h2>
 <h3>答案</h3><p>看 Identify Controller 的 OACS，NMS 是 1 就支援 Namespace Management。有支援的 controller 必須同時支援 Namespace Attachment。還原預設配置是選配，看 RDNCS。</p>
-<h3>原因</h3><p>可以這樣理解，Management 負責建立和刪除，Attachment 負責接上和移除，兩個一起才完整。</p>
+<h3>原因</h3><p>Management 負責建立和刪除，Attachment 負責接上和移除，兩個一起才完整。</p>
 <h3>容易搞混</h3><p>NMS 是 0 不代表不能附加或分離。只有 Attachment 的 controller 也是允許的。</p>
 <p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（353 頁）、§8.1.17（660 頁）、§8.1.17（660 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（365 頁）、§8.1.17（663 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/namespace-management.html#q-157">看詳細版的圖表和解說</a></p>

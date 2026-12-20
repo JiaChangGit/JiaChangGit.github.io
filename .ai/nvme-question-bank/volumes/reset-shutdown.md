@@ -10,7 +10,7 @@ en: Shutdown is coming and commands are still unfinished. What should the host d
 --- zh
 先停止送新的 I/O，等送出去的做完，刪除 I/O queue，再用 CC.SHN 通知正常關機，最後等 CSTS.SHST 回報完成。
 
-可以這樣理解，controller 收尾的時候，最好沒有新的工作一直進來。所以先清空 I/O，再通知它。
+controller 收尾的時候，最好沒有新的工作一直進來。所以先清空 I/O，再通知它。
 
 不用等所有命令都消失。等待事件的 AER 本來就不會自己結束，關機完成時還留著是正常的。
 --- en
