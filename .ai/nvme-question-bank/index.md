@@ -5,11 +5,11 @@
 ## 容量：從整個裝置分到每個 namespace | Capacity: from the whole device down to a namespace
 256 257 258 260 261 262 263 264 265
 ## 命令、CQE 與執行順序 | Commands, completions and ordering
-31 34 35 32 33 38 41
+31 34 35 32 338 33 38 337 41
 ## 讀寫資料：成功到底保證了什麼 | Reading and writing data: what success guarantees
 321 322 323 324 325 326 327 328
 ## Doorbell、Phase Tag 與 CQ 滿載 | Doorbells, the Phase Tag and a full CQ
-22 24 26 28 23
+22 24 26 28 23 336
 ## 錯誤：看懂命令為什麼失敗 | Errors: understanding why a command failed
 94 96 97 104 99 100 106
 ## Feature：讀取和修改 controller 的設定 | Features: reading and changing controller settings
@@ -21,7 +21,7 @@
 ## 省電、溫度與 SMART 健康狀態 | Power states, temperature and SMART health
 188 190 191 193 200 196 197 198
 ## Identify：認識 controller 和 namespace | Identify: getting to know controllers and namespaces
-44 49 45 50 51 52
+44 49 339 45 340 50 51 52
 ## Controller 初始化與停用 | Controller initialization and disable
 1 2 3 4 5 6 8 9 334
 ## 中斷：controller 怎麼提醒 Host 來看結果 | Interrupts: how the controller calls the host to look
@@ -41,7 +41,7 @@
 ## PRP 與 SGL：告訴 controller 資料在哪裡 | PRP and SGL: telling the controller where the data is
 276 278 281 283 280
 ## I/O Queue 的建立與刪除 | Creating and deleting I/O queues
-12 16 11 13 15 17 19
+12 16 11 13 15 17 19 335
 ## 恢復：命令沒有回應時怎麼辦 | Recovery: what to do when a command does not answer
 117 116 107 110 112 113 115
 ## 關機、斷電與重設之後 | Shutdown, power loss and after a reset

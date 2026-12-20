@@ -19,7 +19,9 @@ last_modified_at: 2026-12-20
 <nav class="qv-list" id="question-index" aria-label="本冊題目"><ol>
 <li><a href="#q-044"><span class="qv-number">Q44</span>一個 Identify 命令，怎麼查到這麼多種資料？</a></li>
 <li><a href="#q-049"><span class="qv-number">Q49</span>Identify Controller 的識別資訊和能力欄位怎麼看？</a></li>
+<li><a href="#q-339"><span class="qv-number">Q339</span>怎麼知道 namespace 支援哪些 LBA 格式、現在用哪一種？</a></li>
 <li><a href="#q-045"><span class="qv-number">Q45</span>Active 和 Allocated 的 namespace 清單差在哪裡？</a></li>
+<li><a href="#q-340"><span class="qv-number">Q340</span>UUID、NGUID、EUI64 和 NSID，認碟要用哪一個？</a></li>
 <li><a href="#q-050"><span class="qv-number">Q50</span>Identify 說支援，實際卻失敗，是誰錯了？</a></li>
 <li><a href="#q-051"><span class="qv-number">Q51</span>namespace 變動之後，要重新查哪些資料？</a></li>
 <li><a href="#q-052"><span class="qv-number">Q52</span>更新韌體或重設之後，哪些 Identify 資料會改變？</a></li>
@@ -38,12 +40,26 @@ last_modified_at: 2026-12-20
 <p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（340 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（342 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（352–353 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（370–371 頁）、§4.7.1（174 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/identify.html#q-049">看詳細版的圖表和解說</a></p>
 </article>
+<article class="qv-question" id="q-339" data-question="339" data-merged=""><h2><span class="qv-number">Q339</span>怎麼知道 namespace 支援哪些 LBA 格式、現在用哪一種？</h2>
+<h3>答案</h3><p>查 Identify Namespace。裡面有一張格式清單，每一項寫著 LBA 有多大、附帶多少 metadata、效能相對如何；FLBAS 指出目前用的是哪一項。</p>
+<h3>原因</h3><p>清單只說可以選什麼。要換成別的格式，得執行 Format，原來的資料也會跟著消失。</p>
+<h3>容易搞混</h3><p>清單裡 LBA 大小填 0 的項目，表示支援但目前不能用。</p>
+<p class="qv-source">答案來自：NVM Command Set 1.3 <a href="/nvme/figure-reference/identify/zh-tw/#figure-n123">Figure 123</a>（86 頁）、Figure 124（94 頁）、Figure 192（161 頁）、Figure 193（162 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/identify.html#q-339">看詳細版的圖表和解說</a></p>
+</article>
 <article class="qv-question" id="q-045" data-question="45" data-merged=""><h2><span class="qv-number">Q45</span>Active 和 Allocated 的 namespace 清單差在哪裡？</h2>
 <h3>答案</h3><p>Active 清單列出接到這個 controller、可以直接使用的 namespace。Allocated 清單列出整個 NVM subsystem 裡存在的 namespace，包括沒有接到這裡的。</p>
 <h3>原因</h3><p>namespace 的存在和連接是兩件事：先建立，再接到 controller。管理空間時要看全部，讀寫資料時只看接上的。</p>
 <h3>容易搞混</h3><p>NSID 是編號，不是身分。要確認是不是同一個 namespace，要看它的識別碼（EUI64、NGUID 或 UUID）。</p>
 <p class="qv-source">答案來自：Base 2.4 §5.2.14.2.2（387 頁）、§5.2.14.2.9（395 頁）、Figure 65–66（79 頁）、§5.2.14.2.3（387 頁）、§4.7.1（174–175 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/identify.html#q-045">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-340" data-question="340" data-merged=""><h2><span class="qv-number">Q340</span>UUID、NGUID、EUI64 和 NSID，認碟要用哪一個？</h2>
+<h3>答案</h3><p>用 UUID、NGUID 或 EUI64，不要用 NSID。前三種在全世界都不重複，而且在 namespace 存在期間不會改變。</p>
+<h3>原因</h3><p>NSID 只是編號。namespace 刪除之後，同一個編號可以給新的 namespace 使用，裡面已經是不同的資料。</p>
+<h3>容易搞混</h3><p>controller 至少要提供三種裡的一種，但不一定三種都有，所以要先看它回報了哪些。</p>
+<p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/identify/zh-tw/#figure-b342">Figure 342</a>（387–388 頁）、§5.2.14.2.3（387 頁）、§4.7.1（174–175 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/identify.html#q-340">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-050" data-question="50" data-merged="53 297 298"><span class="qv-anchor" id="q-053"></span><h2><span class="qv-number">Q50 · Q53 · Q297 · Q298</span>Identify 說支援，實際卻失敗，是誰錯了？</h2>
 <h3>答案</h3><p>不一定有誰錯。「支援」只表示 controller 認得並能處理這個命令，這一次能不能成功，還要看欄位、namespace 的狀態和其他條件。</p>

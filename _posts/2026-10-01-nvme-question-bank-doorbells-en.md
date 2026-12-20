@@ -22,6 +22,7 @@ last_modified_at: 2026-12-20
 <li><a href="#q-026"><span class="qv-number">Q26</span>After a queue wraps, how does the host tell new results from old?</a></li>
 <li><a href="#q-028"><span class="qv-number">Q28</span>What happens when a CQ is full, and how does it recover?</a></li>
 <li><a href="#q-023"><span class="qv-number">Q23</span>What happens when a doorbell gets a wrong value or the wrong queue?</a></li>
+<li><a href="#q-336"><span class="qv-number">Q336</span>Doorbells are slow in a virtual machine. How does a shadow doorbell help?</a></li>
 </ol></nav>
 <article class="qv-question" id="q-022" data-question="22" data-merged=""><h2><span class="qv-number">Q22</span>When does the host write the SQ doorbell and the CQ doorbell?</h2>
 <h3>Answer</h3><p>After placing new commands, the host writes the SQ Tail Doorbell. After handling results, it writes the CQ Head Doorbell.</p>
@@ -57,6 +58,13 @@ last_modified_at: 2026-12-20
 <h3>Easily confused</h3><p>Receiving no event does not prove the write was right. The PCIe specification calls writing a doorbell that does not exist undefined.</p>
 <p class="qv-source">Read from: Base 2.4 Figure 153 (p. 185), §3.3.1 (p. 89); PCIe Transport 1.4 §3.1.2 (p. 10)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/doorbells.html#q-023">Detailed explanation with figures (Chinese)</a></p>
+</article>
+<article class="qv-question" id="q-336" data-question="336" data-merged=""><h2><span class="qv-number">Q336</span>Doorbells are slow in a virtual machine. How does a shadow doorbell help?</h2>
+<h3>Answer</h3><p>The host writes the new position to ordinary memory and the controller looks there by itself, so most writes to the real doorbell are no longer needed.</p>
+<h3>Why</h3><p>In a virtual machine a doorbell write often has to stop and be handled by software outside, while a write to memory does not. A second piece of memory lets the controller say when it still needs a notice.</p>
+<h3>Easily confused</h3><p>It is meant for controllers emulated in software. A physical SSD usually does not support it.</p>
+<p class="qv-source">Read from: Base 2.4 §5.3.5 (p. 532–533), Figure 584 (p. 532), §B.5.1 (p. 838)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/doorbells.html#q-336">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <section class="qv-moved"><h2>Questions merged into other volumes</h2><ul><li id="q-030">Q30 → <a href="/nvme/question-bank/queues/en/#q-013">Q13</a></li></ul></section>
 </main></div>

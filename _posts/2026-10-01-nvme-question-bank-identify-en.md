@@ -19,7 +19,9 @@ last_modified_at: 2026-12-20
 <nav class="qv-list" id="question-index" aria-label="Questions in this volume"><ol>
 <li><a href="#q-044"><span class="qv-number">Q44</span>How does one Identify command return so many kinds of data?</a></li>
 <li><a href="#q-049"><span class="qv-number">Q49</span>How are the identity and capability fields of Identify Controller read?</a></li>
+<li><a href="#q-339"><span class="qv-number">Q339</span>Which LBA formats does a namespace support, and which one is in use?</a></li>
 <li><a href="#q-045"><span class="qv-number">Q45</span>How do the active and allocated namespace lists differ?</a></li>
+<li><a href="#q-340"><span class="qv-number">Q340</span>UUID, NGUID, EUI64 or NSID: which one identifies a disk?</a></li>
 <li><a href="#q-050"><span class="qv-number">Q50</span>Identify declares support but the command fails. What went wrong?</a></li>
 <li><a href="#q-051"><span class="qv-number">Q51</span>Which data must be read again after namespaces change?</a></li>
 <li><a href="#q-052"><span class="qv-number">Q52</span>Which Identify data changes after a firmware update or a reset?</a></li>
@@ -38,12 +40,26 @@ last_modified_at: 2026-12-20
 <p class="qv-source">Read from: Base 2.4 <a href="/nvme/figure-reference/identify/en/#figure-b338">Figure 338</a> (p. 340), <a href="/nvme/figure-reference/identify/en/#figure-b338">Figure 338</a> (p. 342), <a href="/nvme/figure-reference/identify/en/#figure-b338">Figure 338</a> (p. 352–353), <a href="/nvme/figure-reference/identify/en/#figure-b338">Figure 338</a> (p. 370–371), §4.7.1 (p. 174)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/identify.html#q-049">Detailed explanation with figures (Chinese)</a></p>
 </article>
+<article class="qv-question" id="q-339" data-question="339" data-merged=""><h2><span class="qv-number">Q339</span>Which LBA formats does a namespace support, and which one is in use?</h2>
+<h3>Answer</h3><p>Read Identify Namespace. It holds a list of formats, each with the size of an LBA, the metadata that comes with it and its relative performance. FLBAS points to the one in use.</p>
+<h3>Why</h3><p>The list only says what can be chosen. Changing to another format takes a Format command, and the existing data is lost.</p>
+<h3>Easily confused</h3><p>An entry whose LBA size is 0 is supported but not available at the moment.</p>
+<p class="qv-source">Read from: NVM Command Set 1.3 <a href="/nvme/figure-reference/identify/en/#figure-n123">Figure 123</a> (p. 86), Figure 124 (p. 94), Figure 192 (p. 161), Figure 193 (p. 162)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/identify.html#q-339">Detailed explanation with figures (Chinese)</a></p>
+</article>
 <article class="qv-question" id="q-045" data-question="45" data-merged=""><h2><span class="qv-number">Q45</span>How do the active and allocated namespace lists differ?</h2>
 <h3>Answer</h3><p>The active list holds the namespaces attached to this controller and ready to use. The allocated list holds every namespace that exists in the NVM subsystem, including those not attached here.</p>
 <h3>Why</h3><p>Existing and being attached are separate: a namespace is created first and attached to a controller afterwards. Managing space needs the full list, while reading and writing needs only the attached ones.</p>
 <h3>Easily confused</h3><p>An NSID is a number, not an identity. To confirm that two are the same namespace, compare its identifier (EUI64, NGUID or UUID).</p>
 <p class="qv-source">Read from: Base 2.4 §5.2.14.2.2 (p. 387), §5.2.14.2.9 (p. 395), Figure 65–66 (p. 79), §5.2.14.2.3 (p. 387), §4.7.1 (p. 174–175)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/identify.html#q-045">Detailed explanation with figures (Chinese)</a></p>
+</article>
+<article class="qv-question" id="q-340" data-question="340" data-merged=""><h2><span class="qv-number">Q340</span>UUID, NGUID, EUI64 or NSID: which one identifies a disk?</h2>
+<h3>Answer</h3><p>Use the UUID, the NGUID or the EUI64, not the NSID. The first three are globally unique and stay fixed for as long as the namespace exists.</p>
+<h3>Why</h3><p>An NSID is only a number. After a namespace is deleted, the same number may go to a new one that holds different data.</p>
+<h3>Easily confused</h3><p>A controller has to offer at least one of the three but not necessarily all, so check which ones it reports.</p>
+<p class="qv-source">Read from: Base 2.4 <a href="/nvme/figure-reference/identify/en/#figure-b342">Figure 342</a> (p. 387–388), §5.2.14.2.3 (p. 387), §4.7.1 (p. 174–175)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/identify.html#q-340">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-050" data-question="50" data-merged="53 297 298"><span class="qv-anchor" id="q-053"></span><h2><span class="qv-number">Q50 · Q53 · Q297 · Q298</span>Identify declares support but the command fails. What went wrong?</h2>
 <h3>Answer</h3><p>Perhaps nothing. Support means only that the controller knows the command and can process it. Whether this attempt succeeds also depends on its fields, the state of the namespace and other conditions.</p>

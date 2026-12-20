@@ -22,6 +22,7 @@ last_modified_at: 2026-12-20
 <li><a href="#q-026"><span class="qv-number">Q26</span>queue 繞回開頭之後，Host 怎麼分辨新舊結果？</a></li>
 <li><a href="#q-028"><span class="qv-number">Q28</span>CQ 滿了會怎樣？之後怎麼恢復？</a></li>
 <li><a href="#q-023"><span class="qv-number">Q23</span>Doorbell 寫錯值或寫錯 queue，會怎樣？</a></li>
+<li><a href="#q-336"><span class="qv-number">Q336</span>虛擬機裡的 Doorbell 很慢，shadow doorbell 怎麼幫忙？</a></li>
 </ol></nav>
 <article class="qv-question" id="q-022" data-question="22" data-merged=""><h2><span class="qv-number">Q22</span>SQ 和 CQ 的 Doorbell 各在什麼時候寫？</h2>
 <h3>答案</h3><p>放好新命令之後，寫 SQ Tail Doorbell；處理完結果之後，寫 CQ Head Doorbell。</p>
@@ -57,6 +58,13 @@ last_modified_at: 2026-12-20
 <h3>容易搞混</h3><p>沒收到事件，不代表寫對了。PCIe 規格說，寫不存在的 Doorbell，結果是 undefined。</p>
 <p class="qv-source">答案來自：Base 2.4 Figure 153（185 頁）、§3.3.1（89 頁）；PCIe Transport 1.4 §3.1.2（10 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/doorbells.html#q-023">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-336" data-question="336" data-merged=""><h2><span class="qv-number">Q336</span>虛擬機裡的 Doorbell 很慢，shadow doorbell 怎麼幫忙？</h2>
+<h3>答案</h3><p>Host 改把新位置寫在一塊普通的記憶體裡，controller 自己來看，大部分時候就不必寫原本的 Doorbell。</p>
+<h3>原因</h3><p>在虛擬機裡寫 Doorbell，常常要先停下來交給外面的軟體處理，寫記憶體則沒有這個代價。controller 用另一塊記憶體告訴 Host，什麼時候還是需要通知。</p>
+<h3>容易搞混</h3><p>這是給軟體模擬的 controller 用的，實體的 SSD 通常不支援。</p>
+<p class="qv-source">答案來自：Base 2.4 §5.3.5（532–533 頁）、Figure 584（532 頁）、§B.5.1（838 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/doorbells.html#q-336">看詳細版的圖表和解說</a></p>
 </article>
 <section class="qv-moved"><h2>併到其他冊的題目</h2><ul><li id="q-030">Q30 → <a href="/nvme/question-bank/queues/zh-tw/#q-013">Q13</a></li></ul></section>
 </main></div>

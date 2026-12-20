@@ -24,6 +24,7 @@ last_modified_at: 2026-12-20
 <li><a href="#q-015"><span class="qv-number">Q15</span>What does the status say when creating a queue fails?</a></li>
 <li><a href="#q-017"><span class="qv-number">Q17</span>Why must SQs be deleted before their CQ?</a></li>
 <li><a href="#q-019"><span class="qv-number">Q19</span>What happens to unfinished commands when an SQ is deleted?</a></li>
+<li><a href="#q-335"><span class="qv-number">Q335</span>Can an SQ be tied to one NVM Set, and what is gained?</a></li>
 </ol></nav>
 <article class="qv-question" id="q-012" data-question="12" data-merged=""><h2><span class="qv-number">Q12</span>How are I/O queues created, and why does the CQ come before the SQ?</h2>
 <h3>Answer</h3><p>The host sends create commands through the Admin Queue, the CQ first and then the SQ.</p>
@@ -73,6 +74,13 @@ last_modified_at: 2026-12-20
 <h3>Easily confused</h3><p>Aborted does not mean nothing happened. After an aborted write, the data cannot be assumed unchanged.</p>
 <p class="qv-source">Read from: Base 2.4 §5.3.4 (p. 531–532), <a href="/nvme/figure-reference/command/en/#figure-b103">Figure 103</a> (p. 147), §3.7.3 (p. 124), §3.3.1 (p. 90), §5.2.1 (p. 182)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/queues.html#q-019">Detailed explanation with figures (Chinese)</a></p>
+</article>
+<article class="qv-question" id="q-335" data-question="335" data-merged=""><h2><span class="qv-number">Q335</span>Can an SQ be tied to one NVM Set, and what is gained?</h2>
+<h3>Answer</h3><p>Yes, when the controller supports SQ Associations. Putting an NVM Set&#x27;s identifier in NVMSETID when the SQ is created associates the two.</p>
+<h3>Why</h3><p>It is a hint. The controller knows in advance which queue&#x27;s commands use which set, and can keep latency steadier while Predictable Latency Mode is enabled.</p>
+<h3>Easily confused</h3><p>It is not access control. A command sent to the wrong queue is not refused for that reason; it may only disturb the steady latency.</p>
+<p class="qv-source">Read from: Base 2.4 §8.1.28 (p. 732–733), Figure 578 (p. 530), <a href="/nvme/figure-reference/identify/en/#figure-b338">Figure 338</a> (p. 346)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/queues.html#q-335">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <section class="qv-moved"><h2>Questions merged into other volumes</h2><ul><li id="q-010">Q10 → <a href="/nvme/question-bank/initialization/en/#q-002">Q2</a></li><li id="q-021">Q21 → <a href="/nvme/question-bank/initialization/en/#q-009">Q9</a></li></ul></section>
 </main></div>

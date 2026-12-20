@@ -21,8 +21,10 @@ last_modified_at: 2026-12-20
 <li><a href="#q-034"><span class="qv-number">Q34</span>What does a CQE tell the host?</a></li>
 <li><a href="#q-035"><span class="qv-number">Q35</span>How is the status read, and may a failed command simply be sent again?</a></li>
 <li><a href="#q-032"><span class="qv-number">Q32</span>What status follows when a command is filled in wrongly?</a></li>
+<li><a href="#q-338"><span class="qv-number">Q338</span>What happens when two commands use the same CID?</a></li>
 <li><a href="#q-033"><span class="qv-number">Q33</span>Why does a wrong NSID give two different statuses?</a></li>
 <li><a href="#q-038"><span class="qv-number">Q38</span>Do commands finish in the order they were sent?</a></li>
+<li><a href="#q-337"><span class="qv-number">Q337</span>How does Compare and Write keep others out between the check and the write?</a></li>
 <li><a href="#q-041"><span class="qv-number">Q41</span>When several SQs hold commands, which does the controller serve first?</a></li>
 </ol></nav>
 <article class="qv-question" id="q-031" data-question="31" data-merged=""><h2><span class="qv-number">Q31</span>What does one command contain?</h2>
@@ -53,6 +55,13 @@ last_modified_at: 2026-12-20
 <p class="qv-source">Read from: Base 2.4 <a href="/nvme/figure-reference/command/en/#figure-b103">Figure 103</a> (p. 147), §1.4.1 (p. 3), <a href="/nvme/figure-reference/command/en/#figure-b92">Figure 92</a> (p. 139–140)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/commands.html#q-032">Detailed explanation with figures (Chinese)</a></p>
 </article>
+<article class="qv-question" id="q-338" data-question="338" data-merged=""><h2><span class="qv-number">Q338</span>What happens when two commands use the same CID?</h2>
+<h3>Answer</h3><p>Within one SQ, while the earlier command is unfinished, the controller may report Command ID Conflict or may not notice.</p>
+<h3>Why</h3><p>A CID together with the SQ&#x27;s identifier identifies a command. With a duplicate, a CQE no longer tells the host which command ended, and it may free memory still in use.</p>
+<h3>Easily confused</h3><p>Different SQs may use the same CID, and a CID may be used again in one SQ once the earlier command has completed.</p>
+<p class="qv-source">Read from: Base 2.4 <a href="/nvme/figure-reference/command/en/#figure-b92">Figure 92</a> (p. 139), <a href="/nvme/figure-reference/command/en/#figure-b103">Figure 103</a> (p. 147), <a href="/nvme/figure-reference/command/en/#figure-b99">Figure 99</a> (p. 145)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/commands.html#q-338">Detailed explanation with figures (Chinese)</a></p>
+</article>
 <article class="qv-question" id="q-033" data-question="33" data-merged=""><h2><span class="qv-number">Q33</span>Why does a wrong NSID give two different statuses?</h2>
 <h3>Answer</h3><p>An identifier outside the range gives Invalid Namespace or Format. One inside the range but not attached to this controller gives Invalid Field in Command.</p>
 <h3>Why</h3><p>The specification calls these invalid and inactive. In the first case the number itself cannot be used; in the second it can, but nothing is attached under it here.</p>
@@ -66,6 +75,13 @@ last_modified_at: 2026-12-20
 <h3>Easily confused</h3><p>When order matters, the host provides it by waiting for the first CQE before sending the next command.</p>
 <p class="qv-source">Read from: Base 2.4 §3.4.1 (p. 101), §3.4.4 (p. 102–103), §3.4.2 (p. 102)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/commands.html#q-038">Detailed explanation with figures (Chinese)</a></p>
+</article>
+<article class="qv-question" id="q-337" data-question="337" data-merged=""><h2><span class="qv-number">Q337</span>How does Compare and Write keep others out between the check and the write?</h2>
+<h3>Answer</h3><p>The Compare and the Write are marked as one pair (fused). The controller executes them in sequence with nothing in between.</p>
+<h3>Why</h3><p>The write happens only when the comparison matches. Otherwise the Write is aborted and the data stays as it was, which tells the host that someone changed it first.</p>
+<h3>Easily confused</h3><p>To keep out other hosts as well, the size may not exceed ACWU and the range may not cross an atomic boundary.</p>
+<p class="qv-source">Read from: Base 2.4 §3.4.2 (p. 102), <a href="/nvme/figure-reference/command/en/#figure-b92">Figure 92</a> (p. 139–140), <a href="/nvme/figure-reference/command/en/#figure-b103">Figure 103</a> (p. 147); NVM Command Set 1.3 §2.1.3.1 (p. 14–15)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/commands.html#q-337">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-041" data-question="41" data-merged="42 43"><span class="qv-anchor" id="q-042"></span><span class="qv-anchor" id="q-043"></span><h2><span class="qv-number">Q41 · Q42 · Q43</span>When several SQs hold commands, which does the controller serve first?</h2>
 <h3>Answer</h3><p>It depends on the arbitration chosen in CC.AMS. Round Robin gives every SQ an equal turn. The weighted scheme serves Admin first, then Urgent, and then shares the rest among High, Medium and Low by weight.</p>

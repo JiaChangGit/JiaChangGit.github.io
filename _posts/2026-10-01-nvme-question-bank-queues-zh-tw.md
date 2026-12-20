@@ -24,6 +24,7 @@ last_modified_at: 2026-12-20
 <li><a href="#q-015"><span class="qv-number">Q15</span>建立 queue 失敗時，Status 說明了什麼？</a></li>
 <li><a href="#q-017"><span class="qv-number">Q17</span>為什麼要先刪 SQ，才能刪 CQ？</a></li>
 <li><a href="#q-019"><span class="qv-number">Q19</span>刪除 SQ 時，還沒完成的命令會怎樣？</a></li>
+<li><a href="#q-335"><span class="qv-number">Q335</span>SQ 可以綁定某個 NVM Set 嗎？有什麼好處？</a></li>
 </ol></nav>
 <article class="qv-question" id="q-012" data-question="12" data-merged=""><h2><span class="qv-number">Q12</span>I/O queue 怎麼建立？為什麼 CQ 要比 SQ 先建？</h2>
 <h3>答案</h3><p>Host 從 Admin Queue 送出建立命令，先建 CQ，再建 SQ。</p>
@@ -73,6 +74,13 @@ last_modified_at: 2026-12-20
 <h3>容易搞混</h3><p>中止不代表什麼都沒發生。寫入命令被中止時，不能假設資料一定沒變。</p>
 <p class="qv-source">答案來自：Base 2.4 §5.3.4（531–532 頁）、<a href="/nvme/figure-reference/command/zh-tw/#figure-b103">Figure 103</a>（147 頁）、§3.7.3（124 頁）、§3.3.1（90 頁）、§5.2.1（182 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/queues.html#q-019">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-335" data-question="335" data-merged=""><h2><span class="qv-number">Q335</span>SQ 可以綁定某個 NVM Set 嗎？有什麼好處？</h2>
+<h3>答案</h3><p>支援 SQ Associations 的 controller 可以。建立 SQ 時在 NVMSETID 填入 NVM Set 的編號，就和那個 Set 建立關聯。</p>
+<h3>原因</h3><p>這是給 controller 的提示：它事先知道哪個 queue 的命令會用到哪個 Set，啟用 Predictable Latency Mode 時，可以讓延遲更穩定。</p>
+<h3>容易搞混</h3><p>它不是權限控制。命令送錯 queue 不會因此被拒絕，只是可能影響延遲的穩定。</p>
+<p class="qv-source">答案來自：Base 2.4 §8.1.28（732–733 頁）、Figure 578（530 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（346 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/queues.html#q-335">看詳細版的圖表和解說</a></p>
 </article>
 <section class="qv-moved"><h2>併到其他冊的題目</h2><ul><li id="q-010">Q10 → <a href="/nvme/question-bank/initialization/zh-tw/#q-002">Q2</a></li><li id="q-021">Q21 → <a href="/nvme/question-bank/initialization/zh-tw/#q-009">Q9</a></li></ul></section>
 </main></div>

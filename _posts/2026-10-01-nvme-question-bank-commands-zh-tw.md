@@ -21,8 +21,10 @@ last_modified_at: 2026-12-20
 <li><a href="#q-034"><span class="qv-number">Q34</span>CQE 告訴 Host 哪些事？</a></li>
 <li><a href="#q-035"><span class="qv-number">Q35</span>Status 怎麼讀？失敗後可以直接重送嗎？</a></li>
 <li><a href="#q-032"><span class="qv-number">Q32</span>命令的內容填錯時，會得到什麼 Status？</a></li>
+<li><a href="#q-338"><span class="qv-number">Q338</span>兩筆命令用了同一個 CID，會怎樣？</a></li>
 <li><a href="#q-033"><span class="qv-number">Q33</span>NSID 填錯時，為什麼有兩種 Status？</a></li>
 <li><a href="#q-038"><span class="qv-number">Q38</span>命令會照送出的順序完成嗎？</a></li>
+<li><a href="#q-337"><span class="qv-number">Q337</span>Compare and Write 怎麼做到「先比再寫」中間不被插隊？</a></li>
 <li><a href="#q-041"><span class="qv-number">Q41</span>很多個 SQ 都有命令時，controller 先處理哪一個？</a></li>
 </ol></nav>
 <article class="qv-question" id="q-031" data-question="31" data-merged=""><h2><span class="qv-number">Q31</span>一筆命令裡寫了哪些事？</h2>
@@ -53,6 +55,13 @@ last_modified_at: 2026-12-20
 <p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/command/zh-tw/#figure-b103">Figure 103</a>（147 頁）、§1.4.1（3 頁）、<a href="/nvme/figure-reference/command/zh-tw/#figure-b92">Figure 92</a>（139–140 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/commands.html#q-032">看詳細版的圖表和解說</a></p>
 </article>
+<article class="qv-question" id="q-338" data-question="338" data-merged=""><h2><span class="qv-number">Q338</span>兩筆命令用了同一個 CID，會怎樣？</h2>
+<h3>答案</h3><p>同一個 SQ 裡，如果前一筆還沒完成，controller 可能回報 Command ID Conflict，也可能沒有發現。</p>
+<h3>原因</h3><p>CID 加上 SQ 的編號，才認得出一筆命令。重複之後，Host 收到 CQE 也分不出是哪一筆，可能放掉還在使用的記憶體。</p>
+<h3>容易搞混</h3><p>不同 SQ 可以用相同的 CID；同一個 SQ 裡，前一筆完成之後也可以再用。</p>
+<p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/command/zh-tw/#figure-b92">Figure 92</a>（139 頁）、<a href="/nvme/figure-reference/command/zh-tw/#figure-b103">Figure 103</a>（147 頁）、<a href="/nvme/figure-reference/command/zh-tw/#figure-b99">Figure 99</a>（145 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/commands.html#q-338">看詳細版的圖表和解說</a></p>
+</article>
 <article class="qv-question" id="q-033" data-question="33" data-merged=""><h2><span class="qv-number">Q33</span>NSID 填錯時，為什麼有兩種 Status？</h2>
 <h3>答案</h3><p>編號超出範圍，是 Invalid Namespace or Format。編號在範圍內，但沒有接到這個 controller，是 Invalid Field in Command。</p>
 <h3>原因</h3><p>規格把它們分別叫做 invalid 和 inactive。前者是編號本身不能用，後者是編號可以用，只是在這裡沒有對應的 namespace。</p>
@@ -66,6 +75,13 @@ last_modified_at: 2026-12-20
 <h3>容易搞混</h3><p>需要先後順序時，由 Host 負責：等前一筆的 CQE 回來，再送下一筆。</p>
 <p class="qv-source">答案來自：Base 2.4 §3.4.1（101 頁）、§3.4.4（102–103 頁）、§3.4.2（102 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/commands.html#q-038">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-337" data-question="337" data-merged=""><h2><span class="qv-number">Q337</span>Compare and Write 怎麼做到「先比再寫」中間不被插隊？</h2>
+<h3>答案</h3><p>把 Compare 和 Write 兩筆命令標成一組（fused），controller 會依序執行，中間不會夾進其他命令。</p>
+<h3>原因</h3><p>比對相同才寫入。不同時 Write 會被中止，資料保持原樣，Host 就知道有人先改過了。</p>
+<h3>容易搞混</h3><p>要防的如果是別台 Host，大小還不能超過 ACWU，也不能跨過原子邊界。</p>
+<p class="qv-source">答案來自：Base 2.4 §3.4.2（102 頁）、<a href="/nvme/figure-reference/command/zh-tw/#figure-b92">Figure 92</a>（139–140 頁）、<a href="/nvme/figure-reference/command/zh-tw/#figure-b103">Figure 103</a>（147 頁）；NVM Command Set 1.3 §2.1.3.1（14–15 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/commands.html#q-337">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-041" data-question="41" data-merged="42 43"><span class="qv-anchor" id="q-042"></span><span class="qv-anchor" id="q-043"></span><h2><span class="qv-number">Q41 · Q42 · Q43</span>很多個 SQ 都有命令時，controller 先處理哪一個？</h2>
 <h3>答案</h3><p>看 CC.AMS 選了哪一種仲裁。Round Robin 讓所有 SQ 平等輪流；加權的方式先處理 Admin，再處理 Urgent，最後由 High、Medium、Low 依權重分配。</p>
