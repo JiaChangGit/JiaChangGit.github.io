@@ -187,8 +187,8 @@ B §5.2.30.1.5 F473 466 | NCQA 和 NSQA | 實際配置的數量可能和要求�
 
 還有一種情況是「讀回來正確，行為卻不像」。這時要想兩件事：
 
-- **命令送出的時間**：設定改變時，已經送出的命令可能用舊的，也可能用新的。只有在 Set 成功之後才送出的命令，保證使用新設定。
-- **規格給了多少彈性**：有些設定只是建議。例如中斷合併的時間和數量，controller 可以不照做（[[Q59]]），讀回來的值正確，也看不到效果。
+- 命令送出的時間：設定改變時，已經送出的命令可能用舊的，也可能用新的。只有在 Set 成功之後才送出的命令，保證使用新設定。
+- 規格給了多少彈性：有些設定只是建議。例如中斷合併的時間和數量，controller 可以不照做（[[Q59]]），讀回來的值正確，也看不到效果。
 --- confuse
 讀回來不同，就是 controller 沒有照做 | 取整、重新配置和隨時間改變，都是規格允許的
 Set 成功之後，所有命令都用新設定 | 之前送出、還沒完成的命令不一定
@@ -243,9 +243,9 @@ box f 570 240 180 60 "維持原來的值" soft
 caption 依 Base 2.4 §4.4、Figure 126 和 Figure 466 整理，個別 Feature 的例外不在圖中。
 ```
 
-**注意那張表的適用範圍**：Figure 466 的「會不會保留」只對不能保存的 Feature 有意義。能保存的，要看有沒有存過，和那一欄無關。
+注意那張表的適用範圍：Figure 466 的「會不會保留」只對不能保存的 Feature 有意義。能保存的，要看有沒有存過，和那一欄無關。
 
-**共用的設定要多想一步**。如果 subsystem 有好幾個 controller，其中一個重設，屬於整個 subsystem 或 namespace 的設定不會跟著變，因為其他 controller 還在用。只有屬於這個 controller 的設定才會回到 Saved 或 Default。
+共用的設定要多想一步。如果 subsystem 有好幾個 controller，其中一個重設，屬於整個 subsystem 或 namespace 的設定不會跟著變，因為其他 controller 還在用。只有屬於這個 controller 的設定才會回到 Saved 或 Default。
 
 幾個有自己規則的例子：
 
@@ -300,11 +300,11 @@ text 528 136 "Number of Queues" middle muted
 caption 依 Base 2.4 §3.5.1 整理，只列出和這三個 Feature 有關的步驟。Arbitration 可以在開始讀寫之前設定。
 ```
 
-**I/O Command Set Profile** 排在前面，因為命令集決定了哪些 namespace 可以用。它只在 Host 啟用 controller 時選了「使用所有支援的命令集」才有作用；選了別的，Set 會成功，但什麼都不會改變。如果已經接上的 namespace 需要某個命令集，而選的組合裡沒有，controller 會拒絕，Status 是 I/O Command Set Combination Rejected。
+I/O Command Set Profile 排在前面，因為命令集決定了哪些 namespace 可以用。它只在 Host 啟用 controller 時選了「使用所有支援的命令集」才有作用；選了別的，Set 會成功，但什麼都不會改變。如果已經接上的 namespace 需要某個命令集，而選的組合裡沒有，controller 會拒絕，Status 是 I/O Command Set Combination Rejected。
 
-**Number of Queues** 是 Host 和 controller 商量數量。CQE 回報的是實際配置的數量，可能和要求的不同（[[Q12]]）。重設之後第一次成功的設定就定案了，之後到下次重設前都不會再變。
+Number of Queues 是 Host 和 controller 商量數量。CQE 回報的是實際配置的數量，可能和要求的不同（[[Q12]]）。重設之後第一次成功的設定就定案了，之後到下次重設前都不會再變。
 
-**Arbitration** 調整 controller 從各個 SQ 取命令的方式。AB 是一次最多從同一個 SQ 取幾筆；三個權重只在啟用時選了加權輪流的方式才有意義（[[Q41]]）。
+Arbitration 調整 controller 從各個 SQ 取命令的方式。AB 是一次最多從同一個 SQ 取幾筆；三個權重只在啟用時選了加權輪流的方式才有意義（[[Q41]]）。
 --- confuse
 Number of Queues 成功，queue 就建立好了 | 只是決定了數量，還要一個一個建立
 設定 I/O Command Set Profile 成功，命令集就換了 | 如果啟用 controller 時選的不是「所有支援的命令集」，這個設定沒有作用
@@ -365,7 +365,7 @@ caption 示意圖。CQE 寫入的時間沒有改變，改變的只有中斷。
 - Admin Queue 不參加合併。規格也建議，以錯誤結束的命令不要合併。
 - 設定某個 vector 之前，要先有 I/O CQ 使用它，否則 controller 應該回報 Invalid Field in Command。
 
-**為什麼說是建議？** 規格刻意不規定合併的演算法，交給廠商決定。PCIe Transport 明白寫了，controller 可以在達到數字之前或之後發中斷，也可以完全不做。所以設定成功、也讀得回來，卻看不到效果，仍然合規。
+為什麼說是建議？規格刻意不規定合併的演算法，交給廠商決定。PCIe Transport 明白寫了，controller 可以在達到數字之前或之後發中斷，也可以完全不做。所以設定成功、也讀得回來，卻看不到效果，仍然合規。
 --- confuse
 CD 設為 1 就是關閉這個中斷 | 只是不合併。要擋住中斷，用的是遮蔽，見 [[Q290]]
 TIME 是中斷最晚一定會到的時間 | 它是建議值，不是保證
@@ -402,11 +402,11 @@ N §2.1.4.2 F5 17 | 合法和不合法的結果 | 兩筆寫入重疊時，什麼
 | 看哪個位元 | WCE | DN |
 | 關係到誰 | 一筆命令和儲存媒體 | 同時進行的好幾筆命令 |
 
-**快取**讓 controller 先把資料放在比較快的暫存空間，就回報完成，之後再寫進媒體。這樣比較快，但還沒寫進去就斷電，資料會不見。把 WCE 關掉之後，controller 回報完成時，資料必須已經不怕斷電。想保留快取，又要某些資料確定寫入，可以用 Flush 或 FUA（[[Q322]]）。
+快取讓 controller 先把資料放在比較快的暫存空間，就回報完成，之後再寫進媒體。這樣比較快，但還沒寫進去就斷電，資料會不見。把 WCE 關掉之後，controller 回報完成時，資料必須已經不怕斷電。想保留快取，又要某些資料確定寫入，可以用 Flush 或 FUA（[[Q322]]）。
 
 如果 controller 有備用電力，保證斷電時能把快取寫完，規格就不把它當成揮發性的快取，這個 Feature 也不適用。controller 沒有這種快取時，讀或寫這個 Feature 都會得到 Invalid Field in Command。
 
-**原子性**看的是重疊的寫入。假設 A 和 B 同時寫到一段重疊的位置：
+原子性看的是重疊的寫入。假設 A 和 B 同時寫到一段重疊的位置：
 
 ```draw 760 210 | 命令 A 寫第 0 到 3 格，命令 B 寫第 1 到 4 格。合法的結果是 A 的四格完整或 B 的四格完整；不合法的結果是重疊的部分一半 A、一半 B。
 text 10 46 "合法：B 蓋過 A" start
@@ -482,9 +482,9 @@ box d 460 80 290 80 "controller 目前的\npower state 和速度" soft
 caption 依 Base 2.4 §8.1.19 整理。
 ```
 
-**APST 的規則**：閒置的意思是所有 I/O SQ 都沒有未完成的命令。每個狀態可以各設一組「閒置多久、換到哪裡」，所以可以一層一層往更省電的狀態走。目的地必須是不處理 I/O 的狀態。有 I/O 命令進來時，controller 會自己回到最近一個能處理 I/O 的狀態，這一點不管有沒有開啟 APST 都一樣。
+APST 的規則：閒置的意思是所有 I/O SQ 都沒有未完成的命令。每個狀態可以各設一組「閒置多久、換到哪裡」，所以可以一層一層往更省電的狀態走。目的地必須是不處理 I/O 的狀態。有 I/O 命令進來時，controller 會自己回到最近一個能處理 I/O 的狀態，這一點不管有沒有開啟 APST 都一樣。
 
-**HCTM 的兩個門檻**：超過 TMT1 時，盡量在不影響效能的前提下降溫；超過 TMT2 時，不管效能，先降溫再說。所以 TMT1 必須比 TMT2 低。設成 0 表示不使用那一個門檻。
+HCTM 的兩個門檻：超過 TMT1 時，盡量在不影響效能的前提下降溫；超過 TMT2 時，不管效能，先降溫再說。所以 TMT1 必須比 TMT2 低。設成 0 表示不使用那一個門檻。
 
 多個 controller 在同一個 domain 裡時，它們共用電力。各自設定不同的 power state，規格沒有規定整體會變成什麼狀態。
 --- confuse
@@ -521,11 +521,11 @@ B §5.2.30.1.15 F491 475-476 | ACRE 欄位，加上前面的說明文字 | Host 
 | 資料有另一份備份 | 早點放棄，讓 Host 去讀備份 | 時間上限設短，或選最不花力氣的 Fast Fail |
 | 只有這一份資料 | 盡力救回來 | 不設時間上限，選比較努力的等級 |
 
-兩個 Feature 的範圍不同。**Error Recovery** 屬於 namespace，而且只對支援 Limited Retry 的命令有效。**Read Recovery Level** 屬於 NVM Set，同一個 Set 裡的 namespace 用相同的等級；沒有 NVM Set 的裝置，就是整個 subsystem 共用。
+兩個 Feature 的範圍不同。Error Recovery 屬於 namespace，而且只對支援 Limited Retry 的命令有效。Read Recovery Level 屬於 NVM Set，同一個 Set 裡的 namespace 用相同的等級；沒有 NVM Set 的裝置，就是整個 subsystem 共用。
 
 Error Recovery 裡還有一個開關 DULBE，管的是另一件事：讀到沒有寫過、或已經解除配置的區塊時，要回傳資料，還是回報錯誤。
 
-**Host Behavior Support** 的方向剛好相反，它是 Host 介紹自己。規格後來新增了一些回應，例如 Command Interrupted，意思是「這次先中斷，請你再送一次」。舊的 Host 看不懂，可能當成一般錯誤處理。所以 controller 必須等 Host 打開 ACRE，表示會重送，才可以這樣回應。
+Host Behavior Support 的方向剛好相反，它是 Host 介紹自己。規格後來新增了一些回應，例如 Command Interrupted，意思是「這次先中斷，請你再送一次」。舊的 Host 看不懂，可能當成一般錯誤處理。所以 controller 必須等 Host 打開 ACRE，表示會重送，才可以這樣回應。
 
 這個 Feature 不能保存，預設是全部關閉，因此每次重設之後，Host 都要重新說一次。
 --- confuse
@@ -569,7 +569,7 @@ B §5.2.14.2.1 F338 375 | NWPC 的三個位元 | controller 支援哪幾種
 
 後兩種一旦設定就不能反悔，所以規格多加了一道關卡：要先在 RPMB 裡允許，Host 才能進入這兩種狀態。沒有允許，或想離開這兩種狀態，都會得到 Feature Not Changeable。
 
-**保護期間會發生什麼事？**
+保護期間會發生什麼事？
 
 | 命令 | 結果 |
 |---|---|

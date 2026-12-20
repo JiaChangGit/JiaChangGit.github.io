@@ -202,10 +202,10 @@ caption 依 Base 2.4 §1.4.1 對 reserved 的定義整理。
 
 其他幾種 Status 的差別：
 
-- **Invalid Command Opcode**：controller 不認得這個命令，或不支援它。
-- **Invalid Field in Command**：命令認得，但某個欄位的值沒有定義或不支援。問題也可能在命令指向的資料結構裡，不一定在命令本身。
-- **Command ID Conflict**：CID 還有別的命令在用。規格沒有要求 controller 查遍所有命令，所以重複了也不一定會被發現。
-- **Command Sequence Error**：單看這一筆沒有錯，但順序不對，例如已經建立 I/O queue 才去設定 queue 的數量（[[Q16]]）。
+- Invalid Command Opcode：controller 不認得這個命令，或不支援它。
+- Invalid Field in Command：命令認得，但某個欄位的值沒有定義或不支援。問題也可能在命令指向的資料結構裡，不一定在命令本身。
+- Command ID Conflict：CID 還有別的命令在用。規格沒有要求 controller 查遍所有命令，所以重複了也不一定會被發現。
+- Command Sequence Error：單看這一筆沒有錯，但順序不對，例如已經建立 I/O queue 才去設定 queue 的數量（[[Q16]]）。
 --- confuse
 沒有收到錯誤，表示欄位都填對了 | 保留欄位可以不檢查，CID 重複也不一定查得到
 Invalid Field 指的是命令裡的欄位 | 也可能是命令指向的資料結構裡的欄位

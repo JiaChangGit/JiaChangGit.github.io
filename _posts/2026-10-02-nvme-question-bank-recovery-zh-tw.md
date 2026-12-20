@@ -67,7 +67,7 @@ last_modified_at: 2026-12-19
 <p class="qv-source">答案來自：Base 2.4 §9.1（825 頁）、§3.3.1.3（90 頁）、§3.7.3（124 頁）、§9.5（826 頁）、§3.7.2（122 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/recovery.html#q-113">看詳細版的圖表和解說</a></p>
 </article>
-<article class="qv-question" id="q-115" data-question="115" data-merged=""><h2><span class="qv-number">Q115</span>重設之後，還沒完成的命令怎麼辦？可以直接重送嗎？</h2>
+<article class="qv-question" id="q-115" data-question="115" data-merged="179"><h2><span class="qv-number">Q115 · Q179</span>重設之後，還沒完成的命令怎麼辦？可以直接重送嗎？</h2>
 <h3>答案</h3><p>CSTS.RDY 變成 0 之後，舊的命令不會再處理，也不用再等它們的 CQE。但 Host 不知道它們做了多少，重設也不會把做過的部分還原。</p>
 <h3>原因</h3><p>能不能重送看命令的性質。讀取可以。寫入要先確定舊的那筆不會再有作用。建立 namespace 這類命令，重送可能多做一次，要先查清楚。</p>
 <h3>容易搞混</h3><p>背景的清除不受影響，要另外查進度。</p>

@@ -41,7 +41,7 @@ last_modified_at: 2026-12-19
 <p class="qv-source">Read from: Base 2.4 Figure 209 (p. 215–216), <a href="/nvme/figure-reference/maintenance/en/#figure-b215">Figure 215</a> (p. 226), <a href="/nvme/figure-reference/maintenance/en/#figure-b218">Figure 218</a> (p. 230), <a href="/nvme/figure-reference/maintenance/en/#figure-b312">Figure 312</a> (p. 314–316), §5.2.13.1.5 (p. 226)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/logs.html#q-071">Detailed explanation with figures (Chinese)</a></p>
 </article>
-<article class="qv-question" id="q-070" data-question="70" data-merged=""><h2><span class="qv-number">Q70</span>How do Error Information and SMART differ?</h2>
+<article class="qv-question" id="q-070" data-question="70" data-merged="203"><h2><span class="qv-number">Q70 · Q203</span>How do Error Information and SMART differ?</h2>
 <h3>Answer</h3><p>Error Information explains a single error, naming the command, the field and the status. SMART / Health describes the whole device, with any present warnings and how much it has been used.</p>
 <h3>Why</h3><p>One serves to trace a cause and the other to judge health. A badly filled command leaves an error record on a healthy device, and a worn device may still complete every command.</p>
 <h3>Easily confused</h3><p>SMART warnings show the state at the moment of reading, not what happened before.</p>

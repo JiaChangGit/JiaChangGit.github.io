@@ -67,7 +67,7 @@ last_modified_at: 2026-12-19
 <p class="qv-source">Read from: Base 2.4 <a href="/nvme/figure-reference/logs/en/#figure-b212">Figure 212</a> (p. 218), <a href="/nvme/figure-reference/logs/en/#figure-b212">Figure 212</a> (p. 219), <a href="/nvme/figure-reference/logs/en/#figure-b212">Figure 212</a> (p. 219), <a href="/nvme/figure-reference/command/en/#figure-b92">Figure 92</a> (p. 139)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/errors.html#q-100">Detailed explanation with figures (Chinese)</a></p>
 </article>
-<article class="qv-question" id="q-106" data-question="106" data-merged="302 320"><h2><span class="qv-number">Q106 · Q302 · Q320</span>When different records disagree, how do you judge whether the firmware is wrong?</h2>
+<article class="qv-question" id="q-106" data-question="106" data-merged="204 302 320"><h2><span class="qv-number">Q106 · Q204 · Q302 · Q320</span>When different records disagree, how do you judge whether the firmware is wrong?</h2>
 <h3>Answer</h3><p>First make sure they describe the same thing. A CQE is the result of one command, Error Information adds to some errors, and the Persistent Event Log keeps major events of the whole subsystem. They were never meant to match one to one.</p>
 <h3>Why</h3><p>A real contradiction is when both should hold a record and the records say different things.</p>
 <h3>Easily confused</h3><p>The wording of the specification matters too. Only a missed shall fails the specification, while should is a recommendation.</p>

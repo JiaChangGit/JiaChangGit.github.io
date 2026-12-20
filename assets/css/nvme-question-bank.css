@@ -77,8 +77,8 @@
 html .qv .qv-table,html .qv .qv-table table {background:transparent;border-radius:0;}
 html .qv .qv-table table,html .qv .qv-table :is(tr,th,td) {border-left:0;border-right:0;border-top:0;}
 html .qv .qv-table :is(th,td) {background:transparent;padding:.6rem .8rem .6rem 0;min-width:7.5em;border-bottom:1px solid var(--st-line);font-size:.95em;line-height:1.7;}
-.qv .qv-table thead th {position:static;color:var(--st-muted);font-weight:600;font-size:.88em;}
-.qv .qv-table tbody th {font-weight:600;}
+.qv .qv-table thead th {position:static;color:var(--st-muted);font-weight:400;font-size:.88em;}
+.qv .qv-table tbody th {font-weight:400;}
 html .qv .qv-table :is(th,td) {overflow-wrap:normal;}
 .qv .qv-table table {min-width:33em;}
 html .qv .st-specs {font-size:.8em;}
@@ -89,9 +89,9 @@ html .qv .qv-table tbody tr:last-child :is(th,td) {border-bottom:0;}
 .qv .qv-figure figcaption {margin-top:.5rem;font-size:.88em;line-height:1.7;color:var(--st-muted);}
 .qv .qv-text {fill:var(--st-ink);font-size:14px;}
 .qv .qv-text.qv-small {font-size:12px;}
-.qv .qv-text.qv-strong {font-weight:700;}
+.qv .qv-text.qv-strong {font-size:15px;}
 .qv .qv-text.qv-muted {fill:var(--st-muted);}
-.qv .qv-text.qv-accent {fill:var(--st-accent);font-weight:700;}
+.qv .qv-text.qv-accent {fill:var(--st-accent);}
 .qv .qv-text.qv-mono {font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;}
 .qv .qv-box {fill:var(--st-surface);stroke:var(--st-muted);stroke-width:1;}
 .qv .qv-box.qv-soft {fill:var(--st-soft);stroke:var(--st-accent);}
@@ -107,7 +107,8 @@ html .qv .qv-table tbody tr:last-child :is(th,td) {border-bottom:0;}
 .qv .qv-more {margin:.4rem 0 0;}
 @media print {.qv .qv-top{display:none}.qv .qv-figure{break-inside:avoid}.qv .qv-figure svg{min-width:0}}
 .qv .qv-question h3 {margin:1.6em 0 .4em;color:var(--st-accent);font-size:1em;font-weight:700;}
-.qv .qv-answer {font-size:1.08em;font-weight:600;}
+/* Bold is kept for headings and one sentence per question (2026-12-20), so the answer stands out by size alone. */
+.qv .qv-answer {font-size:1.12em;}
 /* The abbreviation boxes of the older volumes: keep a term on the same line as its definition. */
 .nvme-qa .st-terms dt {margin:0;}
 .nvme-qa .st-terms > div {align-items:baseline;}

@@ -43,7 +43,7 @@ text 682 80 "再送一筆 AER" end
 caption 依 Base 2.4 §5.2.2 整理。
 ```
 
-**為什麼可以送好幾筆？** 一筆 AER 只能回報一個事件。用掉之後，要等 Host 補上新的，controller 才有辦法再通知。同時多放幾筆，連續發生事件時就不用等。規格建議 controller 至少支援 4 筆。
+為什麼可以送好幾筆？一筆 AER 只能回報一個事件。用掉之後，要等 Host 補上新的，controller 才有辦法再通知。同時多放幾筆，連續發生事件時就不用等。規格建議 controller 至少支援 4 筆。
 
 上限算的是「同時在等的」，不是累計送過幾筆。有一筆完成了，就空出一個位置。
 
@@ -103,7 +103,7 @@ caption 依 Base 2.4 Figure 151 整理，例子來自 Figure 155。
 
 有些事件只看 Dword 0 還不夠。例如 Sanitize 完成，要再看 Dword 1，才知道清除的是整個 subsystem 還是某個 namespace。也有些事件沒有對應的 Log，這時不用理會 LID。
 
-讀事件的名字也要小心。Firmware Activation **Starting** 是「開始啟用」，這時還不知道有沒有成功。
+讀事件的名字也要小心。Firmware Activation Starting 是「開始啟用」，這時還不知道有沒有成功。
 --- confuse
 AER 的 Status 是成功，表示裝置沒問題 | 它只表示通知送到了，內容可能是壞消息
 只看 AEI 就知道是什麼事件 | 要先看 AET，再到那一類的表裡找
@@ -140,7 +140,7 @@ B §5.2.2 184 | 講 status change 的那一段 | 狀況還沒解決時，怎麼�
 
 兩種情況在 Host 看來都一樣，就是「之後再也沒有通知」。
 
-**為什麼要擋住同一類的事件？** 如果溫度一直在門檻附近，每次變動都通知，AER 很快就用完了。先擋住，等 Host 看過再說。
+為什麼要擋住同一類的事件？如果溫度一直在門檻附近，每次變動都通知，AER 很快就用完了。先擋住，等 Host 看過再說。
 
 規格建議的完整順序是：
 
@@ -164,7 +164,7 @@ caption 依 Base 2.4 附錄 B.4 整理。
 
 為什麼要看狀況還在不在？清除事件不等於解決問題。溫度還是很高的話，清除之後會馬上再收到一次，一直重複。
 
-**RAE 什麼時候設 1？** 需要分很多次讀的時候，例如遙測。中間先保留，最後確認資料完整，再用 0 讀一次，告訴 controller 已經讀完（[[Q77]]）。
+RAE 什麼時候設 1？需要分很多次讀的時候，例如遙測。中間先保留，最後確認資料完整，再用 0 讀一次，告訴 controller 已經讀完（[[Q77]]）。
 
 Immediate 和 One-Shot 不適用這套流程。Immediate 不會擋住後面的事件；One-Shot 在回報的同時就已經清除。
 --- confuse
@@ -214,7 +214,7 @@ text 380 206 "四個都是「是」，才會收到通知" middle accent
 caption 依 Base 2.4 §5.2.2 和 Figure 474 整理。
 ```
 
-前兩關要分清楚。**OAES** 是 controller 說「我有能力通知這種事」，**Asynchronous Event Configuration** 是 Host 說「我要收這種通知」。想開啟不支援的事件，Set Features 會失敗，Status 是 Invalid Field in Command。
+前兩關要分清楚。OAES 是 controller 說「我有能力通知這種事」，Asynchronous Event Configuration 是 Host 說「我要收這種通知」。想開啟不支援的事件，Set Features 會失敗，Status 是 Invalid Field in Command。
 
 開啟通知的時候，如果狀況早就存在，controller 也會通知。例如先過熱，後來才開啟溫度警告，仍然收得到。
 
@@ -260,13 +260,13 @@ B §5.2.13.1.7 F218 230 | DSTOS 和 DSTCS | 自我測試要自己查進度
 | Persistent Event 多了一筆 | 沒有 | Host 定期讀取 |
 | 把 namespace 接上、移除，或改變它的屬性 | 有，但有例外（[[Q51]]） | 讀 Changed Attached Namespace List |
 
-可以看出一個規律：**Host 自己發起、又有別的方法查進度的**，多半沒有完成事件；**Host 可能不知道的變動**，才需要 controller 通知。
+可以看出一個規律：Host 自己發起、又有別的方法查進度的，多半沒有完成事件；Host 可能不知道的變動，才需要 controller 通知。
 
 Sanitize 有三種事件，容易看錯：
 
-- **Operation Completed**：做完了。有沒有成功，要看 Log。
-- **Completed With Unexpected Deallocation**：做完了，但 Host 要求保留配置，實際上沒有保留。
-- **Entered Media Verification State**：清除的處理成功了，停在可以檢查媒體的階段，整個操作還沒有結束。
+- Operation Completed：做完了。有沒有成功，要看 Log。
+- Completed With Unexpected Deallocation：做完了，但 Host 要求保留配置，實際上沒有保留。
+- Entered Media Verification State：清除的處理成功了，停在可以檢查媒體的階段，整個操作還沒有結束。
 
 所以「應該要有事件卻沒收到」要先確認規格真的有這種事件，再去檢查設定（[[Q88]]）。
 --- confuse
@@ -314,7 +314,7 @@ caption 依 Base 2.4 §5.2.2 整理。
 
 「先讀了 Log 就不再通知」很合理：通知的目的是請 Host 去看，既然已經看過，就不用再說一次。
 
-**同時發生好幾件事**時，規格依內容分成兩種：
+同時發生好幾件事時，規格依內容分成兩種：
 
 | 情況 | controller 怎麼做 |
 |---|---|
@@ -360,7 +360,7 @@ B §5.2.1 F148 182 | IANP 位元 | Abort 命令當下有沒有中止成功
 
 所以只是想停止接收事件時，用 Abort；本來就要重設時，不需要先一筆一筆中止。
 
-**Abort 有可能來不及。** 送出 Abort 的同時，事件可能剛好發生，controller 就用那筆 AER 回報了。這時收到的是一般的事件通知，不是 Command Abort Requested。所以 Host 還是要看 AER 自己的 CQE，不能因為送了 Abort，就把它丟掉，否則會漏掉一個事件。
+Abort 有可能來不及。送出 Abort 的同時，事件可能剛好發生，controller 就用那筆 AER 回報了。這時收到的是一般的事件通知，不是 Command Abort Requested。所以 Host 還是要看 AER 自己的 CQE，不能因為送了 Abort，就把它丟掉，否則會漏掉一個事件。
 
 Abort 自己也會有一筆 CQE。IANP 為 1，表示回覆 Abort 的時候還沒有中止目標，可能找不到，也可能稍後才中止。這不算錯誤，最後的結果仍然要看 AER 那一筆。Abort 的其他規則在 [[Q107]] 之後說明。
 

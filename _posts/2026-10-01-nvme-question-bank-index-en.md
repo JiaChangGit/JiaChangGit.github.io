@@ -91,7 +91,7 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-065">Q65 · Q171 · Q172 · Q173 · What kinds of namespace write protection exist, and do they survive a reset?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/features/en/#q-066">Q66 · Q63 · Q68 · Q299 · Set Features succeeded, so why might the value read back differ?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/logs/en/#q-069">Q69 · Q80 · Which logs does the controller have, and does a failed read mean no support?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/logs/en/#q-070">Q70 · How do Error Information and SMART differ?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/logs/en/#q-070">Q70 · Q203 · How do Error Information and SMART differ?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/logs/en/#q-071">Q71 · Q72 · Q73 · Which log answers a given question?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/logs/en/#q-074">Q74 · Q76 · How does the host say whose data it wants from a log?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/logs/en/#q-075">Q75 · How is a large log read in pieces?</a></li>
@@ -113,12 +113,12 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-099">Q99 · Q103 · Q301 · Does every failed command add an entry to the Error Information log?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-100">Q100 · Q101 · Q102 · How is an error entry traced back to the command and the field?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-104">Q104 · Does one failed command affect the others?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-106">Q106 · Q302 · Q320 · When different records disagree, how do you judge whether the firmware is wrong?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/errors/en/#q-106">Q106 · Q204 · Q302 · Q320 · When different records disagree, how do you judge whether the firmware is wrong?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/recovery/en/#q-107">Q107 · Q109 · How does Abort name its target, and how many may be sent at once?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/recovery/en/#q-110">Q110 · Q108 · Q111 · Once Abort completes successfully, has the target really stopped?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/recovery/en/#q-112">Q112 · Q312 · How many CQEs follow an Abort, and in what order?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/recovery/en/#q-113">Q113 · Q114 · After a timeout, what can be done to recover, and is there a fixed order?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/recovery/en/#q-115">Q115 · After a reset, what becomes of unfinished commands, and may they be sent again?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/recovery/en/#q-115">Q115 · Q179 · After a reset, what becomes of unfinished commands, and may they be sent again?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/recovery/en/#q-116">Q116 · How long is too long? Does the specification say?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/recovery/en/#q-117">Q117 · A command does not finish. How do you see where it is stuck?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/en/#q-118">Q118 · Q126 · How do you find out which erase methods a device supports?</a></li>
@@ -171,37 +171,21 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/en/#q-171">Q171 · How do write-protection modes and entry controls differ?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/en/#q-172">Q172 · How does write protection persist across reset and power?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/en/#q-173">Q173 · How does protection affect format, sanitize and namespace management?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/en/#q-174">Q174 · How do controller, subsystem and queue resets differ?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/en/#q-175">Q175 · How do PCIe reset types affect NVMe?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/en/#q-176">Q176 · How do reset outcomes depend on ongoing activity?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/en/#q-177">Q177 · How does RDY behave during reset?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/en/#q-178">Q178 · What needs rebuilding after reset?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/en/#q-179">Q179 · How are old outstanding commands handled after reset?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/en/#q-180">Q180 · How is state revalidated after reset?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/en/#q-181">Q181 · What if reset times out or CFS remains?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/en/#q-182">Q182 · How is normal shutdown requested?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/en/#q-183">Q183 · When is power removal appropriate?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/en/#q-184">Q184 · How do normal, abrupt and unannounced loss differ?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/en/#q-185">Q185 · What may remain outstanding during shutdown?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/en/#q-186">Q186 · How do shutdown modes affect the former Unsafe Shutdowns counter?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/en/#q-187">Q187 · Why inspect health, errors and persistent events after loss?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/en/#q-188">Q188 · What does a Power State Descriptor tell the host?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/en/#q-189">Q189 · How do operational and non-operational power states differ?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/en/#q-190">Q190 · How do entry and exit latency affect command waits?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/en/#q-191">Q191 · How is APST configured, triggered and disabled?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/en/#q-192">Q192 · How should an apparent EXLAT violation be evaluated?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/en/#q-193">Q193 · How should HCTM TMT1 and TMT2 be configured?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/en/#q-194">Q194 · When does thermal management start and stop?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/en/#q-195">Q195 · How are power and thermal settings restored?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/en/#q-196">Q196 · What do SMART Critical Warning bits mean?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/en/#q-197">Q197 · How are spare capacity and percentage used interpreted?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/en/#q-198">Q198 · How do SMART workload and uptime counters accumulate?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/en/#q-199">Q199 · How do unexpected power-loss and error counters accumulate?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/en/#q-200">Q200 · How are warning and critical temperature times counted?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/en/#q-201">Q201 · How do sensor temperatures relate to Composite Temperature?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/en/#q-202">Q202 · Which health changes generate asynchronous events?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/en/#q-203">Q203 · How is SMART data scope determined?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/en/#q-204">Q204 · How are SMART, operations, errors and PEL cross-checked?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/en/#q-175">Q175 · The firmware version stayed the same after a reset. Does the kind of reset matter?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/en/#q-176">Q176 · Q180 · A reset came halfway through some work. How do you tell what is still there?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/en/#q-182">Q182 · Q185 · Shutdown is coming and commands are still unfinished. What should the host do?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/en/#q-183">Q183 · After a shutdown is requested, when may power really be removed?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/en/#q-184">Q184 · How do a normal shutdown, an abrupt shutdown and a sudden power loss differ?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/en/#q-186">Q186 · Q308 · The host shut down normally, so why did Unexpected Power Losses go up?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/en/#q-187">Q187 · After a sudden power loss, which records come first?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/health/en/#q-188">Q188 · Q189 · How do you find out which power states a device offers?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/health/en/#q-190">Q190 · Q192 · Q317 · The first read after an idle period is slow. Is that normal?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/health/en/#q-191">Q191 · Q195 · Autonomous transitions are on, so why does the device never enter a low-power state?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/health/en/#q-193">Q193 · Q194 · Performance suddenly dropped. How do you tell whether it is cooling itself?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/health/en/#q-196">Q196 · Q202 · SMART shows a Critical Warning. What has happened?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/health/en/#q-197">Q197 · How long will this drive last, and which number tells?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/health/en/#q-198">Q198 · Q199 · Which SMART numbers show how busy a device is?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/health/en/#q-200">Q200 · Q201 · The sensors and the SMART temperature disagree. Which one counts?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/en/#q-205">Q205 · How is PEL and individual event support established?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/en/#q-206">Q206 · How is a PEL context established, read and released?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/en/#q-207">Q207 · What happens for absent or duplicate PEL contexts?</a></li>
@@ -214,12 +198,10 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/en/#q-214">Q214 · How is Timestamp set and verified?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/en/#q-215">Q215 · How do Timestamp counting, wrap-around, Origin and SYNC work?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/en/#q-216">Q216 · How are Timestamp changes and reset outcomes interpreted?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/en/#q-217">Q217 · How does a PCIe host discover Keep Alive support?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/en/#q-218">Q218 · How is the timer configured, adjusted and disabled?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/en/#q-219">Q219 · How does the host maintain liveness before expiry?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/en/#q-220">Q220 · What cleanup is required after Keep Alive Timeout?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/en/#q-221">Q221 · Must Keep Alive be reconfigured after reset?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/en/#q-222">Q222 · How do command-based and traffic-based Keep Alive differ?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/en/#q-217">Q217 · Does a device attached through PCIe need Keep Alive?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/en/#q-218">Q218 · Q221 · Why does the Keep Alive time read back differently, and does it survive a reset?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/en/#q-219">Q219 · Q222 · I/O never stopped, so why did Keep Alive time out?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/en/#q-220">Q220 · What does the host see after a Keep Alive timeout?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/memory/en/#q-223">Q223 · What problems do HMB, CMB and PMR solve?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/memory/en/#q-224">Q224 · How are HMB size and descriptor lists configured?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/memory/en/#q-225">Q225 · How are malformed HMB allocations handled?</a></li>

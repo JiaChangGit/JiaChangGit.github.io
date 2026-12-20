@@ -91,7 +91,7 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/features/zh-tw/#q-065">Q65 · Q171 · Q172 · Q173 · Namespace 的寫入保護有哪幾種？重設後還在嗎？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/features/zh-tw/#q-066">Q66 · Q63 · Q68 · Q299 · Set Features 成功了，讀回來的值為什麼可能不一樣？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/logs/zh-tw/#q-069">Q69 · Q80 · 怎麼知道 controller 有哪些 Log？讀不到代表不支援嗎？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/logs/zh-tw/#q-070">Q70 · Error Information 和 SMART 差在哪裡？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/logs/zh-tw/#q-070">Q70 · Q203 · Error Information 和 SMART 差在哪裡？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/logs/zh-tw/#q-071">Q71 · Q72 · Q73 · 想查一件事，該看哪一份 Log？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/logs/zh-tw/#q-074">Q74 · Q76 · 讀 Log 時，怎麼指定要看誰的資料？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/logs/zh-tw/#q-075">Q75 · 很大的 Log 怎麼分段讀？</a></li>
@@ -113,12 +113,12 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/errors/zh-tw/#q-099">Q99 · Q103 · Q301 · 命令失敗了，Error Information log 一定會多一筆紀錄嗎？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/errors/zh-tw/#q-100">Q100 · Q101 · Q102 · 怎麼把一筆錯誤紀錄，對回出錯的命令和欄位？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/errors/zh-tw/#q-104">Q104 · 一筆命令失敗，會不會影響其他命令？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/errors/zh-tw/#q-106">Q106 · Q302 · Q320 · 幾種紀錄對不起來時，怎麼判斷是不是韌體有問題？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/errors/zh-tw/#q-106">Q106 · Q204 · Q302 · Q320 · 幾種紀錄對不起來時，怎麼判斷是不是韌體有問題？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/recovery/zh-tw/#q-107">Q107 · Q109 · Abort 怎麼指定要中止的命令？一次可以送幾筆？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/recovery/zh-tw/#q-110">Q110 · Q108 · Q111 · Abort 成功完成，目標命令就一定停了嗎？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/recovery/zh-tw/#q-112">Q112 · Q312 · 送出 Abort 之後，會收到幾筆 CQE？順序是什麼？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/recovery/zh-tw/#q-113">Q113 · Q114 · 命令逾時之後，有哪些恢復方法？要照順序做嗎？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/recovery/zh-tw/#q-115">Q115 · 重設之後，還沒完成的命令怎麼辦？可以直接重送嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/recovery/zh-tw/#q-115">Q115 · Q179 · 重設之後，還沒完成的命令怎麼辦？可以直接重送嗎？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/recovery/zh-tw/#q-116">Q116 · 該等多久才算逾時？規格有沒有規定？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/recovery/zh-tw/#q-117">Q117 · 命令一直沒有完成，怎麼看出卡在哪一段？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-118">Q118 · Q126 · 怎麼知道裝置支援哪些清除方法？</a></li>
@@ -171,37 +171,21 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-171">Q171 · 三種 Write Protection 模式與進入條件有何不同？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-172">Q172 · Write Protection 在 Reset 與 Power Cycle 後如何保留？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-173">Q173 · Write Protection 如何影響 Format、Sanitize 與 Namespace Management？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/zh-tw/#q-174">Q174 · Controller、Subsystem 與 Queue Level Reset 範圍有何不同？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/zh-tw/#q-175">Q175 · Conventional、FLR、Hot 與 Fundamental Reset 如何對應 NVMe？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/zh-tw/#q-176">Q176 · Reset 發生在 Idle、命令或背景操作中，如何判斷結果？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/zh-tw/#q-177">Q177 · Reset 期間 CSTS.RDY 應如何變化？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/zh-tw/#q-178">Q178 · Reset 後哪些 Register、Feature 與 Queue 要重建？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/zh-tw/#q-179">Q179 · Reset 後舊 Outstanding 與 Completion 應如何處理？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/zh-tw/#q-180">Q180 · Reset 後如何確認 Feature、Log、Namespace 與 Firmware？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/zh-tw/#q-181">Q181 · Reset 超時或 CFS 未清除時怎麼辦？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/zh-tw/#q-182">Q182 · Host 如何用 CC.SHN 做 Normal Shutdown？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/zh-tw/#q-183">Q183 · 何時算 Shutdown Complete，可以移除電源？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/zh-tw/#q-184">Q184 · Normal、Abrupt Shutdown 與直接斷電有何不同？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/zh-tw/#q-185">Q185 · Shutdown 期間能否繼續新命令或保留 Outstanding？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/zh-tw/#q-186">Q186 · Normal／Abrupt 如何影響 Unsafe Shutdowns？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/zh-tw/#q-187">Q187 · 非正常失電後為何查 SMART、Error 與 PEL？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/zh-tw/#q-188">Q188 · Power State Descriptor 能告訴 Host 哪些事情？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/zh-tw/#q-189">Q189 · Operational 與 Non-Operational Power State 差在哪裡？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/zh-tw/#q-190">Q190 · Entry 與 Exit Latency 如何影響命令等待時間？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/zh-tw/#q-191">Q191 · APST 如何設定、觸發與停用？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/zh-tw/#q-192">Q192 · 量到恢復延遲超過 EXLAT，如何判斷是否違規？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/zh-tw/#q-193">Q193 · HCTM 的 TMT1 與 TMT2 應如何設定？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/zh-tw/#q-194">Q194 · Controller 何時開始或停止 Thermal Management？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/zh-tw/#q-195">Q195 · Reset 與 Power Cycle 後，Power／Thermal 設定如何恢復？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/zh-tw/#q-196">Q196 · SMART Critical Warning 的各 bit 代表什麼？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/zh-tw/#q-197">Q197 · Available Spare、Threshold 與 Percentage Used 如何解讀？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/zh-tw/#q-198">Q198 · 資料量、命令數、Busy Time、Power Cycles 與 Power On Hours 如何累計？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/zh-tw/#q-199">Q199 · Unexpected Power Losses、媒體錯誤與 Error Log Entries 如何累計？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/zh-tw/#q-200">Q200 · Warning 與 Critical Composite Temperature Time 如何累計？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/zh-tw/#q-201">Q201 · 多個 Temperature Sensor 與 Composite Temperature 如何比較？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/zh-tw/#q-202">Q202 · 哪些 Health 變化會產生 AER？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/zh-tw/#q-203">Q203 · SMART 資料的 Scope 如何判斷？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/health/zh-tw/#q-204">Q204 · SMART、實際操作、Error Log 與 PEL 如何交叉驗證？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/zh-tw/#q-175">Q175 · 更新韌體後重設了，版本卻沒變。重設的種類有關係嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/zh-tw/#q-176">Q176 · Q180 · 工作做到一半被重設，回來之後怎麼知道還在不在？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/zh-tw/#q-182">Q182 · Q185 · 準備關機了，還有命令沒有完成，該怎麼辦？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/zh-tw/#q-183">Q183 · 通知關機之後，什麼時候才可以真的斷電？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/zh-tw/#q-184">Q184 · 正常關機、緊急關機和直接斷電，差在哪裡？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/zh-tw/#q-186">Q186 · Q308 · 明明有正常關機，非預期斷電次數為什麼還是增加？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/zh-tw/#q-187">Q187 · 突然斷電之後，先看哪幾份紀錄？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/health/zh-tw/#q-188">Q188 · Q189 · 想讓裝置省電，怎麼知道有哪些 power state 可以選？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/health/zh-tw/#q-190">Q190 · Q192 · Q317 · 閒置一陣子之後，第一筆讀取特別慢，正常嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/health/zh-tw/#q-191">Q191 · Q195 · 開了自動省電，裝置為什麼一直沒有進入省電狀態？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/health/zh-tw/#q-193">Q193 · Q194 · 效能忽然掉下來，怎麼看是不是在降溫？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/health/zh-tw/#q-196">Q196 · Q202 · SMART 出現 Critical Warning，代表發生了什麼事？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/health/zh-tw/#q-197">Q197 · 這顆碟還能用多久？要看哪個數字？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/health/zh-tw/#q-198">Q198 · Q199 · 想用 SMART 看裝置有多忙，哪些數字可以用？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/health/zh-tw/#q-200">Q200 · Q201 · 感測器的溫度和 SMART 的溫度不一樣，該看哪一個？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/zh-tw/#q-205">Q205 · 如何確認 Persistent Event Log 及個別事件的支援能力？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/zh-tw/#q-206">Q206 · PEL Context 如何建立、分段讀取與釋放？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/zh-tw/#q-207">Q207 · Context 不存在或重複建立時，應如何回應？</a></li>
@@ -214,12 +198,10 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/zh-tw/#q-214">Q214 · Timestamp 如何設定並以 Get Features 驗證？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/zh-tw/#q-215">Q215 · Timestamp 如何增加、Wrap-around，Origin 與 SYNC 怎麼看？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/zh-tw/#q-216">Q216 · Timestamp 變更如何記錄，Reset 與 Power Cycle 後怎麼判讀？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/zh-tw/#q-217">Q217 · PCIe Host 如何確認 Keep Alive 支援？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/zh-tw/#q-218">Q218 · Keep Alive Timer 如何設定、調整與停用？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/zh-tw/#q-219">Q219 · Host 如何在 Timer 到期前維持 Keep Alive？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/zh-tw/#q-220">Q220 · Keep Alive Timeout 後，Controller 必須做哪些清理？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/zh-tw/#q-221">Q221 · Controller Reset 後，是否要重新設定 Keep Alive？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/zh-tw/#q-222">Q222 · Command Based 與 Traffic Based Keep Alive 有何不同？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/zh-tw/#q-217">Q217 · 用 PCIe 接的裝置，也需要 Keep Alive 嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/zh-tw/#q-218">Q218 · Q221 · 設定的 Keep Alive 時間，讀回來為什麼不一樣？重設後還在嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/zh-tw/#q-219">Q219 · Q222 · 一直都有讀寫，為什麼還是 Keep Alive 逾時？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/zh-tw/#q-220">Q220 · Keep Alive 逾時之後，Host 會看到什麼？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/memory/zh-tw/#q-223">Q223 · HMB、CMB 與 PMR 分別解決什麼問題？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/memory/zh-tw/#q-224">Q224 · HMB 大小與 Descriptor List 如何配置？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/memory/zh-tw/#q-225">Q225 · HMB 位址、大小或 Descriptor 數量不合法時如何判斷？</a></li>

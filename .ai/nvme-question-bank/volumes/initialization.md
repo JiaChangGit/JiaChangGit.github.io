@@ -43,9 +43,9 @@ caption 依 Base 2.4 §3.1.4 整理。VS、CAP、CSTS 由 controller 提供，CC
 
 CAP 的欄位很多，可以先分成三類來記：
 
-- **大小和範圍**：I/O queue 最長多長（MQES）、page size 的上下限（MPSMIN、MPSMAX）、相鄰 Doorbell 隔多遠（DSTRD）。
-- **支援哪些選項**：命令集（CSS）、仲裁方式（AMS）、就緒模式（CRMS）、能不能做 NVM Subsystem Reset（NSSRS）。
-- **時間**：狀態切換最久要等多久（TO）。
+- 大小和範圍：I/O queue 最長多長（MQES）、page size 的上下限（MPSMIN、MPSMAX）、相鄰 Doorbell 隔多遠（DSTRD）。
+- 支援哪些選項：命令集（CSS）、仲裁方式（AMS）、就緒模式（CRMS）、能不能做 NVM Subsystem Reset（NSSRS）。
+- 時間：狀態切換最久要等多久（TO）。
 
 讀到這些值之後，Host 才去填 CC。例如 page size 要落在 MPSMIN 和 MPSMAX 之間；仲裁方式只能選 CAP.AMS 宣告過的，或每個 controller 都支援的 Round Robin。
 

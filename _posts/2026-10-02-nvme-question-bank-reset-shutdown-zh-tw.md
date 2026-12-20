@@ -8,415 +8,79 @@ lang: zh-TW
 nvme_quickref: true
 nvme_qa: true
 spec_teaching: true
-last_modified_at: 2026-10-23
+last_modified_at: 2026-12-19
 ---
 
-<div class="nvme-quickref nvme-qa spec-teaching" data-spec-series="nvme">
-<nav class="qr-top" aria-label="題庫與版本"><a href="#content">跳到內容</a><a href="/nvme/question-bank/zh-tw/">題庫總索引</a><a href="/nvme/question-bank/reset-shutdown/en/">English</a><a href="/DOCS/nvme-question-bank/reset-shutdown.html">繁中教學 HTML</a></nav>
-<main id="content"><p class="qr-eyebrow">NVMe · Q1–328</p>
+<div class="nvme-quickref nvme-qa spec-teaching qv" data-spec-series="nvme">
+<nav class="qv-top" aria-label="題庫與版本"><a href="/nvme/question-bank/zh-tw/">題庫總索引</a><a href="/DOCS/nvme-question-bank/reset-shutdown.html">詳細版（圖表和解說）</a><a href="/nvme/question-bank/reset-shutdown/en/">English</a></nav>
+<main id="content">
 <div class="st-specs" aria-label="Specification editions"><span>NVM Express Base 2.4</span><span>NVM Command Set 1.3</span><span>NVMe over PCIe Transport 1.4</span></div>
-<header><p class="qa-range">Q174–Q187</p><h1>Reset 與 Shutdown</h1><aside class="st-context"><p>Shutdown 是有管理的停止流程，Reset 則依觸發方式影響對應狀態。CC（Controller Configuration）是主機的配置入口，CSTS（Controller Status）是觀察控制器狀態的入口；先分清本次事件，再讀設定、命令與資料的保留規則。</p></aside><p class="qr-intro">Reset 結束操作環境，Shutdown 準備安全停止；兩者的目的和完成證據不同。先看影響範圍，再分辨哪些狀態需要重建，哪些操作仍持續。</p><p>每個問題都接著完整解說，依內容帶讀欄位、比較機制或追蹤流程。先看本冊總覽，再沿問題閱讀；必要條件與正常路徑直接顯示。所有數字案例均為教學假設；Status 以 SCT/SC 表示，代碼後的 h 代表十六進位。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>SCT</dt><dd>Status Code Type，完成狀態代碼類型</dd></div></dl></header>
-<section id="overview" class="qa-overview"><h2>停止的要求與停止的完成</h2><p class="qa-takeaway">Host 寫入要求不等於 controller 已完成；等待條件必須看回報狀態。</p>
-<div class="qr-table" tabindex="0" role="region" aria-label="可橫向捲動的比較表"><table><thead><tr><th scope="col">動作</th><th scope="col">要求</th><th scope="col">完成後的主要處理</th></tr></thead><tbody><tr><td>Controller Reset</td><td>CC.EN→0</td><td>等 RDY=0，重建 queues</td></tr><tr><td>Subsystem Reset</td><td>適用的 reset 介面</td><td>確認全部受影響 controller</td></tr><tr><td>Normal Shutdown</td><td>CC.SHN=01b</td><td>等 SHST=10b，核對斷電範圍</td></tr><tr><td>Abrupt Shutdown</td><td>CC.SHN=10b</td><td>仍觀察完成狀態</td></tr></tbody></table></div>
-<p><strong>舉例看懂：</strong>Normal 要求送出後若 SHST 還未完成就掉電，仍可能增加 UPL；Abrupt 已完成後才掉電則不必然增加。關鍵是掉電當時狀態。</p>
-<p class="qa-citations">來源：<a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a></p>
-</section>
-<details class="qa-glossary st-glossary"><summary>需要時回顧本篇名詞</summary><dl><dt>Controller / namespace</dt><dd>controller 接收命令並管理存取；namespace 是命令可指定的一份邏輯儲存空間。NVM subsystem 則包含 controller 與非揮發儲存資源，同一 subsystem 可以有多個 controller。</dd><dt>SQ / CQ / SQE / CQE</dt><dd>Submission Queue（SQ）是提交佇列，Completion Queue（CQ）是完成佇列；SQE 與 CQE 分別是其中的一筆命令及完成項目。QID 識別 queue，CID 區分同一 SQ 中尚未完成的命令，NSID 則識別 namespace。</dd><dt>Register / Identify / Feature / Log</dt><dd>Register 提供可存取的控制或狀態資訊；Identify 查詢物件的能力與屬性；Feature 用來讀取或變更工作設定；Log Page 回報特定種類的狀態或紀錄。FID、LID、CNS、CSI 則分別用來選擇 Feature、Log Page、Identify 資料結構及命令集。</dd><dt>index / offset / zero-based</dt><dd>index 指出清單中的第幾筆，通常從 0 起算；offset 表示與起點相隔多遠，解讀時必須確認單位。若數量欄位採 zero-based 編碼，實際數量等於欄位值加 1；但不是所有欄位看到 0 都要加 1。Dword 是 4 bytes，1 byte 是 8 bits。</dd><dt>Scope / reset / retention</dt><dd>scope 表示操作影響哪些物件；retention 表示狀態是否保留。清除 CC.EN 所觸發的 Controller Reset，是 Controller Level Reset（CLR）的一種。同屬 CLR 的不同觸發方式，仍可能採用不同的 Register 保留規則。</dd></dl></details>
-<div class="qa-controls" hidden><label>搜尋本頁 <input type="search" id="qa-search" placeholder="題號、欄位或關鍵字"></label><button type="button" data-expand="true">展開全部解答</button><button type="button" data-expand="false">收合全部解答</button><output id="qa-count" aria-live="polite"></output></div>
-<section id="question-index"><h2>本冊題目</h2><ol class="qa-index">
-<li><a href="#q-174">Q174 · Controller、Subsystem 與 Queue Level Reset 範圍有何不同？</a></li>
-<li><a href="#q-175">Q175 · Conventional、FLR、Hot 與 Fundamental Reset 如何對應 NVMe？</a></li>
-<li><a href="#q-176">Q176 · Reset 發生在 Idle、命令或背景操作中，如何判斷結果？</a></li>
-<li><a href="#q-177">Q177 · Reset 期間 CSTS.RDY 應如何變化？</a></li>
-<li><a href="#q-178">Q178 · Reset 後哪些 Register、Feature 與 Queue 要重建？</a></li>
-<li><a href="#q-179">Q179 · Reset 後舊 Outstanding 與 Completion 應如何處理？</a></li>
-<li><a href="#q-180">Q180 · Reset 後如何確認 Feature、Log、Namespace 與 Firmware？</a></li>
-<li><a href="#q-181">Q181 · Reset 超時或 CFS 未清除時怎麼辦？</a></li>
-<li><a href="#q-182">Q182 · Host 如何用 CC.SHN 做 Normal Shutdown？</a></li>
-<li><a href="#q-183">Q183 · 何時算 Shutdown Complete，可以移除電源？</a></li>
-<li><a href="#q-184">Q184 · Normal、Abrupt Shutdown 與直接斷電有何不同？</a></li>
-<li><a href="#q-185">Q185 · Shutdown 期間能否繼續新命令或保留 Outstanding？</a></li>
-<li><a href="#q-186">Q186 · Normal／Abrupt 如何影響 Unsafe Shutdowns？</a></li>
-<li><a href="#q-187">Q187 · 非正常失電後為何查 SMART、Error 與 PEL？</a></li>
-</ol></section>
-<article class="qa-question" id="q-174" data-question="174" data-answer-kind="compare"><h2><a class="qa-qid" href="#q-174">Q174</a> Controller、Subsystem 與 Queue Level Reset 範圍有何不同？</h2>
-
-<details open class="qa-answer" id="q-174-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-174-a-01">選擇合適的範圍，才能恢復故障並掌握哪些工作會被中止。</p><div class="qa-sections">
-<section class="qa-section" id="q-174-s-01" data-answer-section="1"><h3><span>1.</span> 差別在哪裡</h3>
-<span class="qa-anchor" id="q-174-a-02"></span><p>Queue Reset 刪除重建指定 I/O queue；CLR 重設一個 controller 的命令環境；Subsystem Reset 涵蓋一個或全部 domains。</p>
-<span class="qa-anchor" id="q-174-a-04"></span><p>Queue Reset 用 Delete／Create；Controller Reset 清 CC.EN；NSSR.NSSRC 寫 4E564D65h 請求支援的 Subsystem Reset。</p>
-</section>
-<section class="qa-section" id="q-174-s-02" data-answer-section="2"><h3><span>2.</span> 如何選擇與確認</h3>
-<span class="qa-anchor" id="q-174-a-03"></span><p>查 CAP.NSSRS、controller／domain 拓樸與 queue 相依關係。</p>
-<span class="qa-anchor" id="q-174-a-05"></span><p>停止受影響提交，選擇範圍，完成等待與重建，再恢復命令。重建 CQ 前先處理依賴它的 SQ。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>CQ</dt><dd>Completion Queue，完成佇列</dd></div><div><dt>SQ</dt><dd>Submission Queue，提交佇列</dd></div></dl>
-<span class="qa-anchor" id="q-174-a-06"></span><p>新 queue 或 controller 恢復可用，原使用期間的追蹤不再沿用。</p>
-</section>
-<section class="qa-section" id="q-174-s-03" data-answer-section="3"><h3><span>3.</span> 比較時要保留的條件</h3>
-<span class="qa-anchor" id="q-174-a-07"></span><p>Register 觸發 Reset 沒有 CQE；Delete／Create 才有其命令完成。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>CQE</dt><dd>Completion Queue Entry，佇列中的完成項目</dd></div></dl>
-<span class="qa-anchor" id="q-174-a-16"></span><p>用實際被刪除的 queues 與受影響 controllers 驗證範圍，不能只看 Host 函式名稱。</p>
-</section>
-<section class="qa-section" id="q-174-s-04" data-answer-section="4"><h3><span>4.</span> CQE、DNR 與 More 在這裡是否適用</h3><dl class="st-terms" aria-label="本段名詞"><div><dt>CQE</dt><dd>Completion Queue Entry，佇列中的完成項目</dd></div><div><dt>DNR</dt><dd>Do Not Retry，命令重試的狀態提示</dd></div></dl>
-<span class="qa-anchor" id="q-174-a-08"></span><p>Queue Level Reset 若透過 Delete／Create 命令處理，要解讀各命令的 CQE；CC.EN 與 NSSR 等 Register 操作沒有 NVMe CQE，因此沒有 DNR／More。不能將這幾種機制的回報方式混用。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>DNR</dt><dd>Do Not Retry，命令重試的狀態提示</dd></div></dl>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cc">Base 2.4 §3.1.4 (CC, CSTS, NSSR)</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-174-a-17"></span><span class="qa-anchor" id="q-174-a-09"></span><span class="qa-anchor" id="q-174-a-10"></span><span class="qa-anchor" id="q-174-a-11"></span><span class="qa-anchor" id="q-174-a-12"></span><span class="qa-anchor" id="q-174-a-13"></span><span class="qa-anchor" id="q-174-a-14"></span><span class="qa-anchor" id="q-174-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cc">Base 2.4 §3.1.4 (CC, CSTS, NSSR)</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-175" data-question="175" data-answer-kind="compare"><h2><a class="qa-qid" href="#q-175">Q175</a> Conventional、FLR、Hot 與 Fundamental Reset 如何對應 NVMe？</h2><dl class="st-terms" aria-label="本段名詞"><div><dt>FLR</dt><dd>Function Level Reset，以功能為範圍的重設</dd></div></dl>
-
-<details open class="qa-answer" id="q-175-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-175-a-01">本題只教 NVMe 可觀察的重設效果，不展開 Link 或封包。不同來源會影響 Register 保留與韌體啟用。</p><div class="qa-sections">
-<section class="qa-section" id="q-175-s-01" data-answer-section="1"><h3><span>1.</span> 差別在哪裡</h3>
-<span class="qa-anchor" id="q-175-a-02"></span><p>FLR 針對 function；Conventional Reset 包含適用的 Hot／Fundamental 形式，實際影響須依裝置拓樸確認。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>FLR</dt><dd>Function Level Reset，以功能為範圍的重設</dd></div></dl>
-<span class="qa-anchor" id="q-175-a-04"></span><p>PCIe Transport3.3 將 Conventional 與 FLR 列為 CLR 來源；CC.EN 的 Controller Reset 不重設 PCI configuration space。</p>
-</section>
-<section class="qa-section" id="q-175-s-02" data-answer-section="2"><h3><span>2.</span> 如何選擇與確認</h3>
-<span class="qa-anchor" id="q-175-a-03"></span><p>確認 PCIe reset 支援、CAP 與待啟用 Firmware Commit 要求。</p>
-<span class="qa-anchor" id="q-175-a-05"></span><p>記錄實際來源，恢復適用 PCI 配置，再執行 NVMe 初始化。</p>
-<span class="qa-anchor" id="q-175-a-06"></span><p>受影響 NVMe queues 依 CLR 重建；不能期待 FLR 保留 I/O queues。</p>
-</section>
-<section class="qa-section" id="q-175-s-03" data-answer-section="3"><h3><span>3.</span> 比較時要保留的條件</h3>
-<span class="qa-anchor" id="q-175-a-07"></span><p>要求 Conventional Reset 才能啟用的映像，不會因 FLR 或 CC.EN Reset 提前啟用。</p>
-<span class="qa-anchor" id="q-175-a-16"></span><p>CMBMSC 對 FLR 另有保留例外，不能概括成所有 Register 皆歸零。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cc">Base 2.4 §3.1.4 (CC, CSTS, NSSR)</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-175-a-17"></span><span class="qa-anchor" id="q-175-a-08"></span><span class="qa-anchor" id="q-175-a-09"></span><span class="qa-anchor" id="q-175-a-10"></span><span class="qa-anchor" id="q-175-a-11"></span><span class="qa-anchor" id="q-175-a-12"></span><span class="qa-anchor" id="q-175-a-13"></span><span class="qa-anchor" id="q-175-a-14"></span><span class="qa-anchor" id="q-175-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cc">Base 2.4 §3.1.4 (CC, CSTS, NSSR)</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-176" data-question="176" data-answer-kind="lifecycle"><h2><a class="qa-qid" href="#q-176">Q176</a> Reset 發生在 Idle、命令或背景操作中，如何判斷結果？</h2>
-
-<details open class="qa-answer" id="q-176-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-176-a-01">Reset 對命令通道與背景操作可能有不同效果，不能只用「全部中止」概括。</p><div class="qa-sections">
-<section class="qa-section" id="q-176-s-01" data-answer-section="1"><h3><span>1.</span> 先界定觸發方式與影響對象</h3>
-<span class="qa-anchor" id="q-176-a-02"></span><p>受影響 queues 結束，但資料與持久管理狀態各依自己的規則。</p>
-<span class="qa-anchor" id="q-176-a-03"></span><p>保存 outstanding 清單、操作 Log 與 Reset 來源。</p>
-</section>
-<section class="qa-section" id="q-176-s-02" data-answer-section="2"><h3><span>2.</span> 哪些狀態改變，恢復後怎麼處理</h3>
-<span class="qa-anchor" id="q-176-a-04"></span><p>Sanitize 持續；Short Self-test 中止；Extended Self-test 恢復；未 Commit 的 firmware 下載丟棄。</p>
-<span class="qa-anchor" id="q-176-a-05"></span><p>Reset 前記錄階段，恢復後讀對應 Log 與 Identify，不憑舊 CQE bytes 猜結果。</p>
-<span class="qa-anchor" id="q-176-a-06"></span><p>逐項判定完成、中止、持續或仍未知，再決定後續。</p>
-</section>
-<section class="qa-section" id="q-176-s-03" data-answer-section="3"><h3><span>3.</span> 如何驗證保留或恢復結果</h3>
-<span class="qa-anchor" id="q-176-a-07"></span><p>沒有 CQE 不等於沒執行；Reset 不保證 Write 回復成舊資料。</p>
-<span class="qa-anchor" id="q-176-a-16"></span><p>按各功能的持久性驗證，不要求所有功能有同一結果。</p>
-<span class="qa-anchor" id="q-176-a-17"></span><p>先區分命令本身與它啟動的背景工作。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-sanitizecmd">Base 2.4 §5.2.26–5.2.27</a> · <a href="#ref-selftest">Base 2.4 §5.2.6, 8.1.8</a> · <a href="#ref-firmware">Base 2.4 §3.11–3.11.1, 5.2.9–5.2.10</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cc">Base 2.4 §3.1.4 (CC, CSTS, NSSR)</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-176-a-08"></span><span class="qa-anchor" id="q-176-a-09"></span><span class="qa-anchor" id="q-176-a-10"></span><span class="qa-anchor" id="q-176-a-11"></span><span class="qa-anchor" id="q-176-a-12"></span><span class="qa-anchor" id="q-176-a-13"></span><span class="qa-anchor" id="q-176-a-14"></span><span class="qa-anchor" id="q-176-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-sanitizecmd">Base 2.4 §5.2.26–5.2.27</a> · <a href="#ref-selftest">Base 2.4 §5.2.6, 8.1.8</a> · <a href="#ref-firmware">Base 2.4 §3.11–3.11.1, 5.2.9–5.2.10</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cc">Base 2.4 §3.1.4 (CC, CSTS, NSSR)</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-177" data-question="177" data-answer-kind="process"><h2><a class="qa-qid" href="#q-177">Q177</a> Reset 期間 CSTS.RDY 應如何變化？</h2>
-
-<details open class="qa-answer" id="q-177-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-177-a-01">RDY 確認停用或重新就緒，不能以 Host 寫入 EN 代替觀察。</p><div class="qa-sections">
-<section class="qa-section" id="q-177-s-01" data-answer-section="1"><h3><span>1.</span> 操作前先準備什麼</h3>
-<span class="qa-anchor" id="q-177-a-02"></span><p>RDY 是 controller 狀態，不保證每個 namespace ready。</p>
-<span class="qa-anchor" id="q-177-a-03"></span><p>讀 CAP.TO、Ready Mode 與 CRTO 能力。</p>
-<span class="qa-anchor" id="q-177-a-04"></span><p>清 EN 後等 RDY=0；重新設 EN=1 後按正確期限等 RDY=1。</p>
-</section>
-<section class="qa-section" id="q-177-s-02" data-answer-section="2"><h3><span>2.</span> 先後順序與完成條件</h3>
-<span class="qa-anchor" id="q-177-a-05"></span><p>停用完成前不重新 Enable，先完成新環境設定再啟用。</p>
-<span class="qa-anchor" id="q-177-a-06"></span><p>RDY 轉移與所選模式一致；media 尚未就緒時仍遵循模式限制。</p>
-</section>
-<section class="qa-section" id="q-177-s-03" data-answer-section="3"><h3><span>3.</span> 未符合條件時如何處理</h3>
-<span class="qa-anchor" id="q-177-a-07"></span><p>Register 讀取失敗不能當成 RDY=0 證據。</p>
-<span class="qa-anchor" id="q-177-a-16"></span><p>保存 EN、RDY、CFS 與時間，區分請求與確認。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-cap">Base 2.4 §3.1.4 (CAP, VS)</a> · <a href="#ref-crto">Base 2.4 §3.1.4 (CRTO)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cc">Base 2.4 §3.1.4 (CC, CSTS, NSSR)</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-177-a-17"></span><span class="qa-anchor" id="q-177-a-08"></span><span class="qa-anchor" id="q-177-a-09"></span><span class="qa-anchor" id="q-177-a-10"></span><span class="qa-anchor" id="q-177-a-11"></span><span class="qa-anchor" id="q-177-a-12"></span><span class="qa-anchor" id="q-177-a-13"></span><span class="qa-anchor" id="q-177-a-14"></span><span class="qa-anchor" id="q-177-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-cap">Base 2.4 §3.1.4 (CAP, VS)</a> · <a href="#ref-crto">Base 2.4 §3.1.4 (CRTO)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cc">Base 2.4 §3.1.4 (CC, CSTS, NSSR)</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-178" data-question="178" data-answer-kind="process"><h2><a class="qa-qid" href="#q-178">Q178</a> Reset 後哪些 Register、Feature 與 Queue 要重建？</h2>
-
-<details open class="qa-answer" id="q-178-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-178-a-01">重建依 Reset 來源與 Feature 規則，不能照抄舊記憶體。</p><div class="qa-sections">
-<section class="qa-section" id="q-178-s-01" data-answer-section="1"><h3><span>1.</span> 操作前先準備什麼</h3>
-<span class="qa-anchor" id="q-178-a-02"></span><p>I/O queues 失效、Admin 指標重設；持久 namespace 與 Saved 設定是另一層。</p>
-<span class="qa-anchor" id="q-178-a-03"></span><p>查 Register 例外、Feature 能力／Current 與 queue 配額。</p>
-<span class="qa-anchor" id="q-178-a-04"></span><p>CC.EN Reset 保留 AQA／ASQ／ACQ、指定 PMR registers 與 CMBMSC，但不保留 queue 指標。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>PMR</dt><dd>Persistent Memory Region，持久性記憶體區域</dd></div></dl>
-</section>
-<section class="qa-section" id="q-178-s-02" data-answer-section="2"><h3><span>2.</span> 先後順序與完成條件</h3>
-<span class="qa-anchor" id="q-178-a-05"></span><p>恢復必要 PCI／Register 設定，初始化 Admin Phase，Enable 等 RDY，配置功能，再建 CQ／SQ。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>CQ</dt><dd>Completion Queue，完成佇列</dd></div><div><dt>SQ</dt><dd>Submission Queue，提交佇列</dd></div></dl>
-<span class="qa-anchor" id="q-178-a-06"></span><p>新 queue 正常完成命令，Current Feature 符合恢復規則。</p>
-</section>
-<section class="qa-section" id="q-178-s-03" data-answer-section="3"><h3><span>3.</span> 未符合條件時如何處理</h3>
-<span class="qa-anchor" id="q-178-a-07"></span><p>保留位址不代表舊 CQE 有效；不可保存 Feature 也不一定回零。</p>
-<span class="qa-anchor" id="q-178-a-16"></span><p>比較 Saved、Current 與例外，不用「全部歸零」的固定斷言。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-feature">Base 2.4 §4.4</a> · <a href="#ref-adminreg">Base 2.4 §3.1.4 (AQA, ASQ, ACQ, CMBLOC)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cc">Base 2.4 §3.1.4 (CC, CSTS, NSSR)</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-178-a-17"></span><span class="qa-anchor" id="q-178-a-08"></span><span class="qa-anchor" id="q-178-a-09"></span><span class="qa-anchor" id="q-178-a-10"></span><span class="qa-anchor" id="q-178-a-11"></span><span class="qa-anchor" id="q-178-a-12"></span><span class="qa-anchor" id="q-178-a-13"></span><span class="qa-anchor" id="q-178-a-14"></span><span class="qa-anchor" id="q-178-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-feature">Base 2.4 §4.4</a> · <a href="#ref-adminreg">Base 2.4 §3.1.4 (AQA, ASQ, ACQ, CMBLOC)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cc">Base 2.4 §3.1.4 (CC, CSTS, NSSR)</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-179" data-question="179" data-answer-kind="lifecycle"><h2><a class="qa-qid" href="#q-179">Q179</a> Reset 後舊 Outstanding 與 Completion 應如何處理？</h2>
-
-<details open class="qa-answer" id="q-179-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-179-a-01">避免舊完成誤配新 CID，以及舊命令晚到的存取干擾新工作。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>CID</dt><dd>Command Identifier，同一提交佇列內的命令識別碼</dd></div></dl><div class="qa-sections">
-<section class="qa-section" id="q-179-s-01" data-answer-section="1"><h3><span>1.</span> 先界定觸發方式與影響對象</h3>
-<span class="qa-anchor" id="q-179-a-02"></span><p>追蹤按 queue 使用期間隔離，共享資料的其他 controller 也可能參與復原。</p>
-<span class="qa-anchor" id="q-179-a-03"></span><p>保存 Reset 完成證據與舊 SQID／CID 清單。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>SQID</dt><dd>Submission Queue Identifier，提交佇列識別碼</dd></div><div><dt>CID</dt><dd>Command Identifier，同一提交佇列內的命令識別碼</dd></div></dl>
-</section>
-<section class="qa-section" id="q-179-s-02" data-answer-section="2"><h3><span>2.</span> 哪些狀態改變，恢復後怎麼處理</h3>
-<span class="qa-anchor" id="q-179-a-04"></span><p>重新初始化 Phase 與指標，不把 Reset 前 CQE 當新完成。</p>
-<span class="qa-anchor" id="q-179-a-05"></span><p>確認舊處理已停止，再回收資源或由其他 controller 重試改寫命令。</p>
-<span class="qa-anchor" id="q-179-a-06"></span><p>每筆新命令只收到新使用期間的結果；舊命令資料效果另行確認。</p>
-</section>
-<section class="qa-section" id="q-179-s-03" data-answer-section="3"><h3><span>3.</span> 如何驗證保留或恢復結果</h3>
-<span class="qa-anchor" id="q-179-a-07"></span><p>失去通訊時不能要求全部舊命令回固定 Abort Status。</p>
-<span class="qa-anchor" id="q-179-a-16"></span><p>區分 controller 新寫入與記憶體殘留的 CQE。</p>
-<span class="qa-anchor" id="q-179-a-17"></span><p>先查 Phase 初始化與 CID 重用紀錄。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-commrecovery">Base 2.4 §9.1–9.6.2.1 (PCIe-applicable rules; stop before 9.6.2.2)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cc">Base 2.4 §3.1.4 (CC, CSTS, NSSR)</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-179-a-08"></span><span class="qa-anchor" id="q-179-a-09"></span><span class="qa-anchor" id="q-179-a-10"></span><span class="qa-anchor" id="q-179-a-11"></span><span class="qa-anchor" id="q-179-a-12"></span><span class="qa-anchor" id="q-179-a-13"></span><span class="qa-anchor" id="q-179-a-14"></span><span class="qa-anchor" id="q-179-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-commrecovery">Base 2.4 §9.1–9.6.2.1 (PCIe-applicable rules; stop before 9.6.2.2)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cc">Base 2.4 §3.1.4 (CC, CSTS, NSSR)</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-180" data-question="180" data-answer-kind="process"><h2><a class="qa-qid" href="#q-180">Q180</a> Reset 後如何確認 Feature、Log、Namespace 與 Firmware？</h2>
-
-<details open class="qa-answer" id="q-180-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-180-a-01">RDY=1 之外，還要知道哪些設定恢復、哪些背景操作持續。</p><div class="qa-sections">
-<section class="qa-section" id="q-180-s-01" data-answer-section="1"><h3><span>1.</span> 操作前先準備什麼</h3>
-<span class="qa-anchor" id="q-180-a-02"></span><p>依 controller、namespace、subsystem 的各自範圍查詢。</p>
-<span class="qa-anchor" id="q-180-a-03"></span><p>使用受支援的 Identify、Get Features 與 Logs。</p>
-<span class="qa-anchor" id="q-180-a-04"></span><p>Feature 查 Current／Saved；namespace 查身分與清單；firmware 查 FR／slots；背景操作查對應 Log。</p>
-</section>
-<section class="qa-section" id="q-180-s-02" data-answer-section="2"><h3><span>2.</span> 先後順序與完成條件</h3>
-<span class="qa-anchor" id="q-180-a-05"></span><p>恢復 Admin 通道後查狀態，再建立與新格式／能力一致的 I/O 環境。</p>
-<span class="qa-anchor" id="q-180-a-06"></span><p>變化應能解釋，例如 Sanitize 進度延續，但舊 AER 已失效。</p>
-</section>
-<section class="qa-section" id="q-180-s-03" data-answer-section="3"><h3><span>3.</span> 未符合條件時如何處理</h3>
-<span class="qa-anchor" id="q-180-a-07"></span><p>Error entries 清除而計數保留可以同時符合規範。</p>
-<span class="qa-anchor" id="q-180-a-16"></span><p>按持久、恢復及即時欄位分類比對。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-feature">Base 2.4 §4.4</a> · <a href="#ref-firmware">Base 2.4 §3.11–3.11.1, 5.2.9–5.2.10</a> · <a href="#ref-sanitizelog">Base 2.4 §5.2.13.1.38</a> · <a href="#ref-dstlog">Base 2.4 §5.2.13.1.7</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cc">Base 2.4 §3.1.4 (CC, CSTS, NSSR)</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-180-a-17"></span><span class="qa-anchor" id="q-180-a-08"></span><span class="qa-anchor" id="q-180-a-09"></span><span class="qa-anchor" id="q-180-a-10"></span><span class="qa-anchor" id="q-180-a-11"></span><span class="qa-anchor" id="q-180-a-12"></span><span class="qa-anchor" id="q-180-a-13"></span><span class="qa-anchor" id="q-180-a-14"></span><span class="qa-anchor" id="q-180-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-feature">Base 2.4 §4.4</a> · <a href="#ref-firmware">Base 2.4 §3.11–3.11.1, 5.2.9–5.2.10</a> · <a href="#ref-sanitizelog">Base 2.4 §5.2.13.1.38</a> · <a href="#ref-dstlog">Base 2.4 §5.2.13.1.7</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cc">Base 2.4 §3.1.4 (CC, CSTS, NSSR)</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-181" data-question="181" data-answer-kind="diagnose"><h2><a class="qa-qid" href="#q-181">Q181</a> Reset 超時或 CFS 未清除時怎麼辦？</h2>
-
-<details open class="qa-answer" id="q-181-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-181-a-01">先區分期限用錯與持續故障，不無限重送。</p><div class="qa-sections">
-<section class="qa-section" id="q-181-s-01" data-answer-section="1"><h3><span>1.</span> 先保留哪些證據</h3>
-<span class="qa-anchor" id="q-181-a-02"></span><p>先處理該 controller，擴大範圍前確認平台支援及其他使用者。</p>
-<span class="qa-anchor" id="q-181-a-03"></span><p>保存 CAP／CRTO、EN／RDY／CFS、來源與時間。</p>
-<span class="qa-anchor" id="q-181-a-04"></span><p>停用用 CAP.TO，啟用依 Ready Mode；fatal recovery 依 Base9.5。</p>
-</section>
-<section class="qa-section" id="q-181-s-02" data-answer-section="2"><h3><span>2.</span> 依什麼順序排除原因</h3>
-<span class="qa-anchor" id="q-181-a-17"></span><p>先核對期限與 controller 角色。</p>
-<span class="qa-anchor" id="q-181-a-05"></span><p>確認讀值有效，先 Controller Reset；CFS 仍未清除才評估適用的 Subsystem Reset。</p>
-</section>
-<section class="qa-section" id="q-181-s-03" data-answer-section="3"><h3><span>3.</span> 把觀察結果接回規格條件</h3>
-<span class="qa-anchor" id="q-181-a-06"></span><p>恢復後狀態與命令通道都可用，不只是一個 CFS 位元清零。</p>
-<span class="qa-anchor" id="q-181-a-07"></span><p>不能以任意更短的 Host timeout 判違規，也不盲目要求不適合平台的 Subsystem Reset。</p>
-<span class="qa-anchor" id="q-181-a-16"></span><p>先排除 Secondary Offline 預期造成的 CFS。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-fatal">Base 2.4 §9.1–9.6.1</a> · <a href="#ref-cap">Base 2.4 §3.1.4 (CAP, VS)</a> · <a href="#ref-crto">Base 2.4 §3.1.4 (CRTO)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cc">Base 2.4 §3.1.4 (CC, CSTS, NSSR)</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-181-a-08"></span><span class="qa-anchor" id="q-181-a-09"></span><span class="qa-anchor" id="q-181-a-10"></span><span class="qa-anchor" id="q-181-a-11"></span><span class="qa-anchor" id="q-181-a-12"></span><span class="qa-anchor" id="q-181-a-13"></span><span class="qa-anchor" id="q-181-a-14"></span><span class="qa-anchor" id="q-181-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-fatal">Base 2.4 §9.1–9.6.1</a> · <a href="#ref-cap">Base 2.4 §3.1.4 (CAP, VS)</a> · <a href="#ref-crto">Base 2.4 §3.1.4 (CRTO)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cc">Base 2.4 §3.1.4 (CC, CSTS, NSSR)</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-182" data-question="182" data-answer-kind="process"><h2><a class="qa-qid" href="#q-182">Q182</a> Host 如何用 CC.SHN 做 Normal Shutdown？</h2>
-
-<details open class="qa-answer" id="q-182-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-182-a-01">Normal Shutdown 準備保存與媒體關機，不等於停用 controller。</p><div class="qa-sections">
-<section class="qa-section" id="q-182-s-01" data-answer-section="1"><h3><span>1.</span> 操作前先準備什麼</h3>
-<span class="qa-anchor" id="q-182-a-02"></span><p>可斷電範圍須依 CAP.CPS 協調相關 controllers。</p>
-<span class="qa-anchor" id="q-182-a-03"></span><p>讀 CPS、RTD3E、SHST 與 ST。</p>
-<span class="qa-anchor" id="q-182-a-04"></span><p>SHN=01b 要求 Normal；SHST=10b、ST=0 表示 controller shutdown 完成。</p>
-</section>
-<section class="qa-section" id="q-182-s-02" data-answer-section="2"><h3><span>2.</span> 先後順序與完成條件</h3>
-<span class="qa-anchor" id="q-182-a-05"></span><p>停止新 I/O 並等既有命令，建議刪 SQ 再刪 CQ，最後設 SHN 並等待。</p>
-<span class="qa-anchor" id="q-182-a-06"></span><p>完成後可斷電狀態持續到規定的狀態改變事件。</p>
-</section>
-<section class="qa-section" id="q-182-s-03" data-answer-section="3"><h3><span>3.</span> 未符合條件時如何處理</h3>
-<span class="qa-anchor" id="q-182-a-07"></span><p>寫 SHN 沒有 CQE；處理中命令可被 Power Loss Notification Status 中止。</p>
-<span class="qa-anchor" id="q-182-a-16"></span><p>確認實際 SHST，不能只看送出 SHN。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cc">Base 2.4 §3.1.4 (CC, CSTS, NSSR)</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-182-a-17"></span><span class="qa-anchor" id="q-182-a-08"></span><span class="qa-anchor" id="q-182-a-09"></span><span class="qa-anchor" id="q-182-a-10"></span><span class="qa-anchor" id="q-182-a-11"></span><span class="qa-anchor" id="q-182-a-12"></span><span class="qa-anchor" id="q-182-a-13"></span><span class="qa-anchor" id="q-182-a-14"></span><span class="qa-anchor" id="q-182-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cc">Base 2.4 §3.1.4 (CC, CSTS, NSSR)</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-183" data-question="183" data-answer-kind="process"><h2><a class="qa-qid" href="#q-183">Q183</a> 何時算 Shutdown Complete，可以移除電源？</h2>
-
-<details open class="qa-answer" id="q-183-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-183-a-01">發出通知不等於完成保存，需等實際完成狀態。</p><div class="qa-sections">
-<section class="qa-section" id="q-183-s-01" data-answer-section="1"><h3><span>1.</span> 操作前先準備什麼</h3>
-<span class="qa-anchor" id="q-183-a-02"></span><p>domain／subsystem scope 須全部相關 controllers ready。</p>
-<span class="qa-anchor" id="q-183-a-03"></span><p>查 SHST、ST、CPS 與 RTD3E。</p>
-<span class="qa-anchor" id="q-183-a-04"></span><p>SHST01b=處理中，10b=完成；一般 controller shutdown 用 ST0。</p>
-</section>
-<section class="qa-section" id="q-183-s-02" data-answer-section="2"><h3><span>2.</span> 先後順序與完成條件</h3>
-<span class="qa-anchor" id="q-183-a-05"></span><p>輪詢完成；RTD3E=0 時建議至少等待 1 秒供處理，不是到 1 秒就無條件拔電。</p>
-<span class="qa-anchor" id="q-183-a-06"></span><p>所需範圍皆 ready-to-power-off 才符合建議。</p>
-</section>
-<section class="qa-section" id="q-183-s-03" data-answer-section="3"><h3><span>3.</span> 未符合條件時如何處理</h3>
-<span class="qa-anchor" id="q-183-a-07"></span><p>之後 Reset 或允許的媒體存取可能使先前 readiness 失效。</p>
-<span class="qa-anchor" id="q-183-a-16"></span><p>用最後狀態與實際失電時點比對，不忽略中間操作。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-cap">Base 2.4 §3.1.4 (CAP, VS)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cc">Base 2.4 §3.1.4 (CC, CSTS, NSSR)</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-183-a-17"></span><span class="qa-anchor" id="q-183-a-08"></span><span class="qa-anchor" id="q-183-a-09"></span><span class="qa-anchor" id="q-183-a-10"></span><span class="qa-anchor" id="q-183-a-11"></span><span class="qa-anchor" id="q-183-a-12"></span><span class="qa-anchor" id="q-183-a-13"></span><span class="qa-anchor" id="q-183-a-14"></span><span class="qa-anchor" id="q-183-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-cap">Base 2.4 §3.1.4 (CAP, VS)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cc">Base 2.4 §3.1.4 (CC, CSTS, NSSR)</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-184" data-question="184" data-answer-kind="compare"><h2><a class="qa-qid" href="#q-184">Q184</a> Normal、Abrupt Shutdown 與直接斷電有何不同？</h2>
-
-<details open class="qa-answer" id="q-184-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-184-a-01">Normal 與 Abrupt 都有通知；直接失電可能沒有準備時間。</p><div class="qa-sections">
-<section class="qa-section" id="q-184-s-01" data-answer-section="1"><h3><span>1.</span> 差別在哪裡</h3>
-<span class="qa-anchor" id="q-184-a-02"></span><p>流程不同會影響未完成工作與持久性，但仍需確認 power scope。</p>
-<span class="qa-anchor" id="q-184-a-04"></span><p>SHN01b／10b 分別選 Normal／Abrupt，兩者都用 SHST10b 回報完成。</p>
-</section>
-<section class="qa-section" id="q-184-s-02" data-answer-section="2"><h3><span>2.</span> 如何選擇與確認</h3>
-<span class="qa-anchor" id="q-184-a-03"></span><p>保存 SHN、SHST、power 事件及 SMART.UPL。</p>
-<span class="qa-anchor" id="q-184-a-05"></span><p>Normal 建議排空與刪 queue；Abrupt 停止新 I/O 再通知；直接斷電無法等待。</p>
-<span class="qa-anchor" id="q-184-a-06"></span><p>Abrupt 若完成且失電時仍 ready，不必只因名稱就增加 UPL。</p>
-</section>
-<section class="qa-section" id="q-184-s-03" data-answer-section="3"><h3><span>3.</span> 比較時要保留的條件</h3>
-<span class="qa-anchor" id="q-184-a-07"></span><p>未完成 volatile writes 的持久性不能只靠 Shutdown 名稱保證。</p>
-<span class="qa-anchor" id="q-184-a-16"></span><p>分別觀察要求、完成與失電三個時點。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cc">Base 2.4 §3.1.4 (CC, CSTS, NSSR)</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-184-a-17"></span><span class="qa-anchor" id="q-184-a-08"></span><span class="qa-anchor" id="q-184-a-09"></span><span class="qa-anchor" id="q-184-a-10"></span><span class="qa-anchor" id="q-184-a-11"></span><span class="qa-anchor" id="q-184-a-12"></span><span class="qa-anchor" id="q-184-a-13"></span><span class="qa-anchor" id="q-184-a-14"></span><span class="qa-anchor" id="q-184-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cc">Base 2.4 §3.1.4 (CC, CSTS, NSSR)</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-185" data-question="185" data-answer-kind="concept"><h2><a class="qa-qid" href="#q-185">Q185</a> Shutdown 期間能否繼續新命令或保留 Outstanding？</h2>
-
-<details open class="qa-answer" id="q-185-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-185-a-01">持續提交新 I/O 會妨礙有序關機，因此先停止新工作。</p><div class="qa-sections">
-<section class="qa-section" id="q-185-s-01" data-answer-section="1"><h3><span>1.</span> 機制與適用範圍</h3>
-<span class="qa-anchor" id="q-185-a-02"></span><p>I/O 與 Admin 不同，AER outstanding 不等於資料尚未寫完。</p>
-<span class="qa-anchor" id="q-185-a-04"></span><p>正常流程排空 I/O；Admin 是否先 Abort 由 Host 選擇，完成時建議只剩 AER。</p>
-</section>
-<section class="qa-section" id="q-185-s-02" data-answer-section="2"><h3><span>2.</span> 用操作與結果理解</h3>
-<span class="qa-anchor" id="q-185-a-03"></span><p>觀察 outstanding 清單與 SHST。</p>
-<span class="qa-anchor" id="q-185-a-05"></span><p>停止新工作並處理既有結果，送 SHN 後不任意清 EN 影響關機時間。</p>
-<span class="qa-anchor" id="q-185-a-06"></span><p>SHST 完成可與 pending AER 並存。</p>
-</section>
-<section class="qa-section" id="q-185-s-03" data-answer-section="3"><h3><span>3.</span> 容易誤判的地方</h3>
-<span class="qa-anchor" id="q-185-a-07"></span><p>處理中命令可因 Power Loss Notification 被中止，不保證晚到命令成功。</p>
-<span class="qa-anchor" id="q-185-a-16"></span><p>確認 Host 沒把 AER 計入資料排空條件。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cc">Base 2.4 §3.1.4 (CC, CSTS, NSSR)</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-185-a-17"></span><span class="qa-anchor" id="q-185-a-08"></span><span class="qa-anchor" id="q-185-a-09"></span><span class="qa-anchor" id="q-185-a-10"></span><span class="qa-anchor" id="q-185-a-11"></span><span class="qa-anchor" id="q-185-a-12"></span><span class="qa-anchor" id="q-185-a-13"></span><span class="qa-anchor" id="q-185-a-14"></span><span class="qa-anchor" id="q-185-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cc">Base 2.4 §3.1.4 (CC, CSTS, NSSR)</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-186" data-question="186" data-answer-kind="concept"><h2><a class="qa-qid" href="#q-186">Q186</a> Normal／Abrupt 如何影響 Unsafe Shutdowns？</h2>
-
-<details open class="qa-answer" id="q-186-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-186-a-01">Base2.4 改稱 Unexpected Power Losses（UPL），依真正失去 main power 時的狀態計數。</p><div class="qa-sections">
-<section class="qa-section" id="q-186-s-01" data-answer-section="1"><h3><span>1.</span> 機制與適用範圍</h3>
-<span class="qa-anchor" id="q-186-a-02"></span><p>UPL 是 SMART 生命週期資訊，不是每筆 Shutdown 的結果。</p>
-<span class="qa-anchor" id="q-186-a-04"></span><p>main power 失去且 SHST≠10b 時必須增加；另有 out-of-band Ignore Shutdown 導致媒體不在 shutdown state 的條件。</p>
-</section>
-<section class="qa-section" id="q-186-s-02" data-answer-section="2"><h3><span>2.</span> 用操作與結果理解</h3>
-<span class="qa-anchor" id="q-186-a-03"></span><p>讀 LID02h bytes144～159，保存失電前狀態。</p>
-<span class="qa-anchor" id="q-186-a-05"></span><p>先取基準，發通知並等完成，再移電與查增量；記錄中途媒體重新啟用。</p>
-<span class="qa-anchor" id="q-186-a-06"></span><p>完成且保持 ready 的 Normal 或 Abrupt，不因名稱增加 UPL；未完成便失電則增加。</p>
-</section>
-<section class="qa-section" id="q-186-s-03" data-answer-section="3"><h3><span>3.</span> 容易誤判的地方</h3>
-<span class="qa-anchor" id="q-186-a-07"></span><p>沒有真正 power loss 的 Reset 不必增加 UPL。</p>
-<span class="qa-anchor" id="q-186-a-16"></span><p>依 if-and-only-if 條件驗證，排除額外失電及錯誤取樣。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cc">Base 2.4 §3.1.4 (CC, CSTS, NSSR)</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-186-a-17"></span><span class="qa-anchor" id="q-186-a-08"></span><span class="qa-anchor" id="q-186-a-09"></span><span class="qa-anchor" id="q-186-a-10"></span><span class="qa-anchor" id="q-186-a-11"></span><span class="qa-anchor" id="q-186-a-12"></span><span class="qa-anchor" id="q-186-a-13"></span><span class="qa-anchor" id="q-186-a-14"></span><span class="qa-anchor" id="q-186-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cc">Base 2.4 §3.1.4 (CC, CSTS, NSSR)</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-187" data-question="187" data-answer-kind="diagnose"><h2><a class="qa-qid" href="#q-187">Q187</a> 非正常失電後為何查 SMART、Error 與 PEL？</h2>
-
-<details open class="qa-answer" id="q-187-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-187-a-01">各資料補充計數、目前錯誤與持久事件，填補失電時沒有 CQE 的觀察空白。</p><div class="qa-sections">
-<section class="qa-section" id="q-187-s-01" data-answer-section="1"><h3><span>1.</span> 先保留哪些證據</h3>
-<span class="qa-anchor" id="q-187-a-02"></span><p>使用相同身分，分清累計與即時狀態。</p>
-<span class="qa-anchor" id="q-187-a-03"></span><p>確認 PEL 支援與事件，使用正確 LID。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>LID</dt><dd>Log Page Identifier，紀錄頁識別碼</dd></div></dl>
-<span class="qa-anchor" id="q-187-a-04"></span><p>SMART 看 UPL／Power Cycles／MDIE，Error 看 ECNT，PEL 看 Reset 與相關操作。</p>
-</section>
-<section class="qa-section" id="q-187-s-02" data-answer-section="2"><h3><span>2.</span> 依什麼順序排除原因</h3>
-<span class="qa-anchor" id="q-187-a-17"></span><p>先保存恢復後第一份快照。</p>
-<span class="qa-anchor" id="q-187-a-05"></span><p>恢復 Admin 後先保存 Log，再做可能覆寫歷史的測試。</p>
-</section>
-<section class="qa-section" id="q-187-s-03" data-answer-section="3"><h3><span>3.</span> 把觀察結果接回規格條件</h3>
-<span class="qa-anchor" id="q-187-a-06"></span><p>可知道失電與未確認操作；無 Error entry 不代表資料全部安全。</p>
-<span class="qa-anchor" id="q-187-a-07"></span><p>Error entries 建議於 power cycle 清除，空 Log 不必然違規，持久 counters 另看。</p>
-<span class="qa-anchor" id="q-187-a-16"></span><p>比較計數、事件及電源時間線，不要求紀錄一對一。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cc">Base 2.4 §3.1.4 (CC, CSTS, NSSR)</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a></p>
-<span class="qa-anchor" id="q-187-a-08"></span><span class="qa-anchor" id="q-187-a-09"></span><span class="qa-anchor" id="q-187-a-10"></span><span class="qa-anchor" id="q-187-a-11"></span><span class="qa-anchor" id="q-187-a-12"></span><span class="qa-anchor" id="q-187-a-13"></span><span class="qa-anchor" id="q-187-a-14"></span><span class="qa-anchor" id="q-187-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-cc">Base 2.4 §3.1.4 (CC, CSTS, NSSR)</a> · <a href="#ref-shutdownfull">Base 2.4 §3.6–3.6.1 (memory-based scope and shutdown)</a> · <a href="#ref-pciereset">PCIe Transport 1.4 §3.3</a> · <a href="#ref-smart">Base 2.4 §5.2.13.1.3</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-
-<section id="source-index"><h2>原文定位與既有圖表判讀</h2><p>Base 的文件頁碼等於 PDF 頁碼減 26；NVM 與 PCIe 兩份規格的文件頁碼則與 PDF 頁碼相同。以下依提供的 PDF 本文列出章節、頁碼及 Figure 編號。若同一頁包含其他主題，只引用本題需要的定義，不納入 Fabrics 或 PCIe Link、封包內容。</p><ul class="qa-references">
-<li id="ref-cap"><strong>Base 2.4 · §3.1.4 (CAP, VS)</strong><br>文件頁 54–59 · PDF 80–85 · Figure 36–37</li>
-<li id="ref-cc"><strong>Base 2.4 · §3.1.4 (CC, CSTS, NSSR)</strong><br>文件頁 60–66 · PDF 86–92 · Figure 41–43</li>
-<li id="ref-adminreg"><strong>Base 2.4 · §3.1.4 (AQA, ASQ, ACQ, CMBLOC)</strong><br>文件頁 66–68 · PDF 92–94 · Figure 44–47</li>
-<li id="ref-crto"><strong>Base 2.4 · §3.1.4 (CRTO)</strong><br>文件頁 72–73 · PDF 98–99 · Figure 57</li>
-<li id="ref-shutdownfull"><strong>Base 2.4 · §3.6–3.6.1 (memory-based scope and shutdown)</strong><br>文件頁 113–115 · PDF 139–141 · Figure 85</li>
-<li id="ref-reset"><strong>Base 2.4 · §3.7.1–3.7.4</strong><br>文件頁 120–124 · PDF 146–150</li>
-<li id="ref-firmware"><strong>Base 2.4 · §3.11–3.11.1, 5.2.9–5.2.10</strong><br>文件頁 135–138, 202–206 · PDF 161–164, 228–232 · Figure 187–193</li>
-<li id="ref-status"><strong>Base 2.4 · §4.2.3</strong><br>文件頁 145–155 · PDF 171–181 · Figure 101–105</li>
-<li id="ref-feature"><strong>Base 2.4 · §4.4</strong><br>文件頁 166–169 · PDF 192–195 · Figure 126–127</li>
-<li id="ref-aer"><strong>Base 2.4 · §5.2.2</strong><br>文件頁 183–190 · PDF 209–216 · Figure 150–156</li>
-<li id="ref-selftest"><strong>Base 2.4 · §5.2.6, 8.1.8</strong><br>文件頁 199–201, 614–616 · PDF 225–227, 640–642 · Figure 176–180, 700–701</li>
-<li id="ref-error"><strong>Base 2.4 · §5.2.13.1.2</strong><br>文件頁 218–220 · PDF 244–246 · Figure 212</li>
-<li id="ref-smart"><strong>Base 2.4 · §5.2.13.1.3</strong><br>文件頁 220–225 · PDF 246–251 · Figure 213–214</li>
-<li id="ref-dstlog"><strong>Base 2.4 · §5.2.13.1.7</strong><br>文件頁 229–232 · PDF 255–258 · Figure 218–219</li>
-<li id="ref-pel"><strong>Base 2.4 · §5.2.13.1.14 (header, reset, hardware, Set Feature events)</strong><br>文件頁 244–256, 258, 262–264 · PDF 270–282, 284, 288–290 · Figure 232–244, 246, 252–253</li>
-<li id="ref-sanitizelog"><strong>Base 2.4 · §5.2.13.1.38</strong><br>文件頁 313–320 · PDF 339–346 · Figure 312</li>
-<li id="ref-sanitizecmd"><strong>Base 2.4 · §5.2.26–5.2.27</strong><br>文件頁 448–454 · PDF 474–480 · Figure 451–455</li>
-<li id="ref-commrecovery"><strong>Base 2.4 · §9.1–9.6.2.1 (PCIe-applicable rules; stop before 9.6.2.2)</strong><br>文件頁 825–828 · PDF 851–854</li>
-<li id="ref-fatal"><strong>Base 2.4 · §9.1–9.6.1</strong><br>文件頁 825–826 · PDF 851–852</li>
-<li id="ref-pciereset"><strong>PCIe Transport 1.4 · §3.3</strong><br>文件頁 11–12 · PDF 11–12</li>
-</ul><h3>需要看欄位圖時</h3><p>以下連結可開啟對應的圖表教學，查閱欄位及判讀方式。每張圖保留固定的教學位置，方便之後反覆查詢。</p><ul>
-<li><a href="/nvme/figure-reference/command/zh-tw/#figure-b101">Base 2.4 Figure 101 · Completion Queue Entry: Status Field</a></li>
-<li><a href="/nvme/figure-reference/command/zh-tw/#figure-b104">Base 2.4 Figure 104 · Status Code – Command Specific Status Values</a></li>
-<li><a href="/nvme/figure-reference/init/zh-tw/#figure-b36">Base 2.4 Figure 36 · Offset 0h: CAP – Controller Capabilities</a></li>
-<li><a href="/nvme/figure-reference/init/zh-tw/#figure-b41">Base 2.4 Figure 41 · Offset 14h: CC – Controller Configuration</a></li>
-<li><a href="/nvme/figure-reference/init/zh-tw/#figure-b42">Base 2.4 Figure 42 · Offset 1Ch: CSTS – Controller Status</a></li>
-<li><a href="/nvme/figure-reference/init/zh-tw/#figure-b44">Base 2.4 Figure 44 · Offset 24h: AQA – Admin Queue Attributes</a></li>
-<li><a href="/nvme/figure-reference/init/zh-tw/#figure-b45">Base 2.4 Figure 45 · Offset 28h: ASQ – Admin Submission Queue Base Address</a></li>
-<li><a href="/nvme/figure-reference/init/zh-tw/#figure-b46">Base 2.4 Figure 46 · Offset 30h: ACQ – Admin Completion Queue Base Address</a></li>
-</ul><details><summary>使用的原始文件</summary><ul class="qr-sources">
-<li>NVM Express Base Specification · Revision 2.4 · 2026-07-31<br><code>NVM-Express-Base-Specification-Revision-2.4-Ratified-2026.07.31.pdf</code></li>
-<li>NVM Express NVM Command Set Specification · Revision 1.3 · 2026-07-31<br><code>NVM-Express-NVM-Command-Set-Specification-Revision-1.3-Ratified-2026.07.31.pdf</code></li>
-<li>NVM Express NVMe over PCIe Transport Specification · Revision 1.4 · 2026-07-31<br><code>NVM-Express-NVMe-over-PCIe-Transport-Specification-Revision-1.4-Ratified-2026.07.31.pdf</code></li>
-</ul></details></section>
-</main>
-<nav class="qr-top" aria-label="題庫與版本"><a href="#content">跳到內容</a><a href="/nvme/question-bank/zh-tw/">題庫總索引</a><a href="/nvme/question-bank/reset-shutdown/en/">English</a><a href="/DOCS/nvme-question-bank/reset-shutdown.html">繁中教學 HTML</a></nav>
-</div>
+<header><p class="qv-edition">NVMe 自問自答題庫 · 重點版</p><p class="qv-intro">重設和關機有什麼不同，「Controller 初始化與停用」的第 8 題已經說明。這一冊從工作上會遇到的狀況開始，說明準備斷電時要等什麼、突然斷電之後要看什麼，以及重設之後，做到一半的工作還在不在。</p><p class="qv-note">undefined 表示規格沒有規定結果。頁碼是文件上印的頁碼，Base 2.4 的 PDF 頁碼要再加 26。</p></header>
+<nav class="qv-list" id="question-index" aria-label="本冊題目"><ol>
+<li><a href="#q-182"><span class="qv-number">Q182</span>準備關機了，還有命令沒有完成，該怎麼辦？</a></li>
+<li><a href="#q-183"><span class="qv-number">Q183</span>通知關機之後，什麼時候才可以真的斷電？</a></li>
+<li><a href="#q-184"><span class="qv-number">Q184</span>正常關機、緊急關機和直接斷電，差在哪裡？</a></li>
+<li><a href="#q-186"><span class="qv-number">Q186</span>明明有正常關機，非預期斷電次數為什麼還是增加？</a></li>
+<li><a href="#q-187"><span class="qv-number">Q187</span>突然斷電之後，先看哪幾份紀錄？</a></li>
+<li><a href="#q-175"><span class="qv-number">Q175</span>更新韌體後重設了，版本卻沒變。重設的種類有關係嗎？</a></li>
+<li><a href="#q-176"><span class="qv-number">Q176</span>工作做到一半被重設，回來之後怎麼知道還在不在？</a></li>
+</ol></nav>
+<article class="qv-question" id="q-182" data-question="182" data-merged="185"><span class="qv-anchor" id="q-185"></span><h2><span class="qv-number">Q182 · Q185</span>準備關機了，還有命令沒有完成，該怎麼辦？</h2>
+<h3>答案</h3><p>先停止送新的 I/O，等送出去的做完，刪除 I/O queue，再用 CC.SHN 通知正常關機，最後等 CSTS.SHST 回報完成。</p>
+<h3>原因</h3><p>可以這樣理解，controller 收尾的時候，最好沒有新的工作一直進來。所以先清空 I/O，再通知它。</p>
+<h3>容易搞混</h3><p>不用等所有命令都消失。等待事件的 AER 本來就不會自己結束，關機完成時還留著是正常的。</p>
+<p class="qv-source">答案來自：Base 2.4 §3.6.1（114 頁）、<a href="/nvme/figure-reference/init/zh-tw/#figure-b41">Figure 41</a>（61 頁）、<a href="/nvme/figure-reference/init/zh-tw/#figure-b42">Figure 42</a>（64–65 頁）、§3.6.1（115 頁）、<a href="/nvme/figure-reference/command/zh-tw/#figure-b103">Figure 103</a>（147 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/reset-shutdown.html#q-182">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-183" data-question="183" data-merged=""><h2><span class="qv-number">Q183</span>通知關機之後，什麼時候才可以真的斷電？</h2>
+<h3>答案</h3><p>等 CSTS.SHST 顯示完成。如果 CAP.CPS 說電源範圍包含好幾個 controller，就要等全部都準備好。</p>
+<h3>原因</h3><p>RTD3E 只是一般需要的時間，不是保證。時間到了，工作不一定做完，所以要看狀態，不能只算時間。</p>
+<h3>容易搞混</h3><p>準備好了，也可能再變回沒準備好。例如關機完成後又重新啟用或重設，就要重新關機一次。</p>
+<p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/init/zh-tw/#figure-b42">Figure 42</a>（64 頁）、Figure 85（113 頁）、<a href="/nvme/figure-reference/init/zh-tw/#figure-b36">Figure 36</a>（56 頁）、§3.6.1（115 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（342 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/reset-shutdown.html#q-183">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-184" data-question="184" data-merged=""><h2><span class="qv-number">Q184</span>正常關機、緊急關機和直接斷電，差在哪裡？</h2>
+<h3>答案</h3><p>正常關機先把 I/O 做完再通知；緊急關機只停止送新的 I/O，就馬上通知；直接斷電沒有通知。</p>
+<h3>原因</h3><p>差別在 controller 有多少準備時間。正常關機時，Host 會等它處理完；緊急關機時，Host 可能等，也可能不等。</p>
+<h3>容易搞混</h3><p>緊急關機不等於失敗。只要等到 CSTS.SHST 顯示完成才斷電，controller 一樣是準備好的。</p>
+<p class="qv-source">答案來自：Base 2.4 §3.6.1（114 頁）、<a href="/nvme/figure-reference/init/zh-tw/#figure-b41">Figure 41</a>（61 頁）、<a href="/nvme/figure-reference/logs/zh-tw/#figure-b213">Figure 213</a>（223 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/reset-shutdown.html#q-184">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-186" data-question="186" data-merged="308"><h2><span class="qv-number">Q186 · Q308</span>明明有正常關機，非預期斷電次數為什麼還是增加？</h2>
+<h3>答案</h3><p>因為它看的是斷電那一刻。當時 CSTS.SHST 如果不是「完成」，UPL 就會加 1，不管之前送過哪一種關機通知。</p>
+<h3>原因</h3><p>常見的原因是還在處理就斷電，或完成之後又重設、重新啟用，然後才斷電。</p>
+<h3>容易搞混</h3><p>只有重設、沒有斷電，UPL 不會增加。這個欄位以前叫 Unsafe Shutdowns，舊文件可能還用舊名稱。</p>
+<p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/logs/zh-tw/#figure-b213">Figure 213</a>（223 頁）、<a href="/nvme/figure-reference/init/zh-tw/#figure-b42">Figure 42</a>（65 頁）、Figure 244（256 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/reset-shutdown.html#q-186">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-187" data-question="187" data-merged=""><h2><span class="qv-number">Q187</span>突然斷電之後，先看哪幾份紀錄？</h2>
+<h3>答案</h3><p>先讀 SMART 和 Persistent Event，再做其他測試。UPL 說明這次算不算非預期斷電，Persistent Event 說明斷電前後發生過什麼。</p>
+<h3>原因</h3><p>斷電時，沒有完成的命令不會有 CQE，所以要從留下來的紀錄去推。新的測試會產生新的紀錄，因此要先存下來。</p>
+<h3>容易搞混</h3><p>Error Information 是空的，不代表沒有出錯。規格建議斷電後清空它。</p>
+<p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/logs/zh-tw/#figure-b213">Figure 213</a>（223 頁）、Figure 241（253–254 頁）、Figure 243（255 頁）、§5.2.13.1.2（218 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/reset-shutdown.html#q-187">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-175" data-question="175" data-merged=""><h2><span class="qv-number">Q175</span>更新韌體後重設了，版本卻沒變。重設的種類有關係嗎？</h2>
+<h3>答案</h3><p>有關係。有些韌體要等 Conventional Reset 才會啟用，這時做 Controller Reset 或 FLR 都不會換版本。</p>
+<h3>原因</h3><p>這三種都會停止命令、刪除 I/O queue，差別在影響多深。Controller Reset 只由 CC.EN 觸發，PCI 暫存器不會重設；另外兩種由 PCIe 定義，連 PCI 暫存器也會重設。</p>
+<h3>容易搞混</h3><p>重設後 queue 都不見了，不代表做的是最徹底的那一種。</p>
+<p class="qv-source">答案來自：Base 2.4 §3.11（136 頁）、§3.7.2（122–123 頁）、§3.7.2（123 頁）；PCIe Transport 1.4 §3.3（11 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/reset-shutdown.html#q-175">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-176" data-question="176" data-merged="180"><span class="qv-anchor" id="q-180"></span><h2><span class="qv-number">Q176 · Q180</span>工作做到一半被重設，回來之後怎麼知道還在不在？</h2>
+<h3>答案</h3><p>看是哪一種工作。一般命令和 queue 都結束了；Sanitize 和完整的自我測試會繼續；短的自我測試會中止；下載到一半的韌體會丟掉。</p>
+<h3>原因</h3><p>命令只屬於重設前的那一次使用，所以跟著消失。Sanitize 這類背景工作，規格要求跨過重設繼續做。</p>
+<h3>容易搞混</h3><p>CSTS.RDY 變成 1 只代表可以處理命令，不代表背景工作做完了。</p>
+<p class="qv-source">答案來自：Base 2.4 §3.7.2（122 頁）、§8.1.27（712 頁）、§8.1.8（615 頁）、§8.1.8（616 頁）、§5.2.10（205 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/reset-shutdown.html#q-176">看詳細版的圖表和解說</a></p>
+</article>
+<section class="qv-moved"><h2>併到其他冊的題目</h2><ul><li id="q-174">Q174 → <a href="/nvme/question-bank/initialization/zh-tw/#q-008">Q8</a></li><li id="q-177">Q177 → <a href="/nvme/question-bank/initialization/zh-tw/#q-004">Q4</a></li><li id="q-178">Q178 → <a href="/nvme/question-bank/initialization/zh-tw/#q-009">Q9</a></li><li id="q-179">Q179 → <a href="/nvme/question-bank/recovery/zh-tw/#q-115">Q115</a></li><li id="q-181">Q181 → <a href="/nvme/question-bank/initialization/zh-tw/#q-006">Q6</a></li></ul></section>
+</main></div>
 <script>
 (function(){
- const root=document.querySelector('.nvme-qa'); if(!root)return;
- root.querySelectorAll('.qa-controls').forEach(x=>x.hidden=false);
- root.querySelectorAll('[data-expand]').forEach(b=>b.addEventListener('click',()=>root.querySelectorAll('.qa-answer').forEach(d=>d.open=b.dataset.expand==='true')));
- const input=root.querySelector('#qa-search'),items=[...root.querySelectorAll('.qa-question,.qa-search-item')],output=root.querySelector('#qa-count');
- if(input)input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();let n=0;items.forEach(el=>{el.hidden=!el.textContent.toLowerCase().includes(q);if(!el.hidden)n++;});output.textContent=n+' / '+items.length;});
- function reveal(){let el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el){for(let p=el;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}el.hidden=false;}}
- addEventListener('hashchange',reveal);reveal();
- let printState=[];addEventListener('beforeprint',()=>{printState=[...root.querySelectorAll('details')].map(d=>[d,d.open]);printState.forEach(([d])=>d.open=true);});addEventListener('afterprint',()=>printState.forEach(([d,open])=>d.open=open));
- const toggle=root.querySelector('[data-theme-toggle]');if(toggle)toggle.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=dark?'light':'dark';});
+ const id=location.hash.slice(1),old=/^(q-\d{3})-a-\d{2}$/.exec(id);
+ if(old&&!document.getElementById(id))location.replace('#'+old[1]);
+ const toggle=document.querySelector('[data-theme-toggle]'),root=document.documentElement;
+ if(toggle)toggle.addEventListener('click',()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';});
 })();
 </script>

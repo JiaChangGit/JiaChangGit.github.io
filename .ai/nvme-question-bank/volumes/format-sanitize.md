@@ -35,9 +35,9 @@ B §8.1.27 712 | 表格後第三段的後半 | 開始後不能中止，重設和
 | CQE 的意思 | 做完了 | 做完了 | 開始了 |
 | 中途重設 | 可能沒有做完 | 可能沒有做完 | 會繼續做 |
 
-**沒有選 Secure Erase，舊資料還讀得到嗎？** 讀不到。規格要求 Format 成功之後，controller 不可以再回傳原本的使用者資料。差別在於資料有沒有真的被抹掉：沒有要求清除時，舊資料可能還留在晶片裡，只是從介面讀不到。
+沒有選 Secure Erase，舊資料還讀得到嗎？讀不到。規格要求 Format 成功之後，controller 不可以再回傳原本的使用者資料。差別在於資料有沒有真的被抹掉：沒有要求清除時，舊資料可能還留在晶片裡，只是從介面讀不到。
 
-**Sanitize 為什麼更徹底？** 一顆 SSD 的資料不只在看得到的 LBA 裡：
+Sanitize 為什麼更徹底？一顆 SSD 的資料不只在看得到的 LBA 裡：
 
 ```draw 760 250 | 使用者資料可能在四個地方：目前使用中的空間、已經釋放但還沒抹掉的空間、快取和內部緩衝、壞掉或不能寫的區塊。Sanitize 四個地方都要處理。
 box o 10 20 740 130 ""
@@ -53,7 +53,7 @@ caption 依 Base 2.4 Figure 770 簡化。
 
 Secure Erase 也規定要清除所有使用者資料，不管放在哪裡。Sanitize 多出來的，是更完整的流程：有明確的狀態、失敗時的限制，以及可以要求達到更高的標準。
 
-這個標準分成兩級。**Clear** 是從介面讀不出來，**Purge** 是用先進的實驗室方法也救不回來。Host 可以要求一定要達到 purge，做不到就算失敗，前提是裝置支援這個選項。
+這個標準分成兩級。Clear 是從介面讀不出來，Purge 是用先進的實驗室方法也救不回來。Host 可以要求一定要達到 purge，做不到就算失敗，前提是裝置支援這個選項。
 
 選擇的方式很簡單：要換 LBA 大小或保護資訊，用 Format；裝置要報廢、轉手，或規定必須清除，用 Sanitize。
 --- confuse
@@ -114,7 +114,7 @@ SANICAP 裡三個方法的意思：
 
 另外兩個能力也在 SANICAP 裡。VERS 和 NVERS 說明清除之後能不能進入驗證階段，讓 Host 讀取儲存媒體來檢查，前者用在整個 subsystem，後者用在單一 namespace。SPRRS 說明能不能要求並回報 purge。
 
-**FNA 要一起看範圍。** 有的裝置一次只能全部 Format，指定一個 namespace 也會影響其他的。FNA 用兩個位元分開說明：一般 Format 的範圍，以及 Secure Erase 的範圍。兩者可以不一樣，所以加了 Secure Erase 之後，受影響的 namespace 可能不同。
+FNA 要一起看範圍。有的裝置一次只能全部 Format，指定一個 namespace 也會影響其他的。FNA 用兩個位元分開說明：一般 Format 的範圍，以及 Secure Erase 的範圍。兩者可以不一樣，所以加了 Secure Erase 之後，受影響的 namespace 可能不同。
 --- confuse
 SANICAP 不是 0，所有的方法都能用 | 只表示支援 Sanitize，方法要看 CES、BES、OWS
 有支援 Sanitize，就能清除單一 namespace | 那是另一個命令，要另外查
@@ -154,7 +154,7 @@ N §5.6 F123 85-87 | NSZE、NCAP、FLBAS、DPS | 做完之後要重新讀的欄�
 
 metadata 要有足夠的空間，才能放保護資訊。選了保護資訊，格式裡的 metadata 卻不夠大，命令會被拒絕。
 
-**為什麼 NSZE 可能變？** 它是邏輯區塊的「數量」，不是容量。區塊變大，同樣的容量能放的數量就變少：
+為什麼 NSZE 可能變？它是邏輯區塊的「數量」，不是容量。區塊變大，同樣的容量能放的數量就變少：
 
 ```draw 760 200 | 同樣的容量，用小的邏輯區塊可以切成八塊，用大的邏輯區塊只能切成一塊。容量沒有變，數量變了。
 text 10 48 "小的區塊" start strong
@@ -214,11 +214,11 @@ N §4.1.2 63 | 開頭兩段 | 沒有啟用延伸格式時的 Status
 | Invalid Field in Command | 裝置不支援一次指定全部 namespace | 改成指定一個 |
 | Sanitize In Progress | 整個 subsystem 正在清除 | 等清除結束 |
 
-**兩個名稱很像的 Status。** Invalid Format 是「這個格式不行」。Invalid Namespace or Format 在這裡的意思是「這個格式需要 Host 先同意」。有些較新的格式用了更長的保護資訊，舊的 Host 看不懂，所以要 Host 先在 Host Behavior Support 裡表示自己看得懂，controller 才會開放。
+兩個名稱很像的 Status。Invalid Format 是「這個格式不行」。Invalid Namespace or Format 在這裡的意思是「這個格式需要 Host 先同意」。有些較新的格式用了更長的保護資訊，舊的 Host 看不懂，所以要 Host 先在 Host Behavior Support 裡表示自己看得懂，controller 才會開放。
 
-**寫入保護看的是範圍。** 如果裝置的 Format 一次影響全部 namespace，只要其中一個有保護，整個命令就會被拒絕，就算指定的那一個沒有保護。
+寫入保護看的是範圍。如果裝置的 Format 一次影響全部 namespace，只要其中一個有保護，整個命令就會被拒絕，就算指定的那一個沒有保護。
 
-**「可以」拒絕，不是「一定」拒絕。** 還有讀寫命令時，規格說 controller 可以中止 Format，並規定中止的話要用哪個 Status。所以有的裝置會拒絕，有的會等命令做完再開始，兩種都合規格。反過來也一樣：Format 進行中送來的讀寫命令可能被中止，這時的 Status 是 Format In Progress。
+「可以」拒絕，不是「一定」拒絕。還有讀寫命令時，規格說 controller 可以中止 Format，並規定中止的話要用哪個 Status。所以有的裝置會拒絕，有的會等命令做完再開始，兩種都合規格。反過來也一樣：Format 進行中送來的讀寫命令可能被中止，這時的 Status 是 Format In Progress。
 --- confuse
 Command Sequence Error 表示 Host 順序寫錯了 | 在這裡多半是還有命令沒做完，等一下再送
 有命令在處理時，Format 一定會被拒絕 | 規格只說可以拒絕
@@ -261,13 +261,13 @@ B §7.2 567 | 最後的 a 和 b | 為什麼 Flush 是例外
 
 幾個常用的命令，清除整個 subsystem 時的情況：
 
-- **可以用**：Identify、Keep Alive、建立和刪除 I/O queue、Abort。
-- **可以用，但有條件**：Get Log Page 只能讀清單上的 Log。Error Information 可以讀，但裡面的 LBA 會填成 0，免得透露使用者資料的位置。Set Features 不能改寫入保護。
-- **不能用**：自我檢測、Persistent Event Log、啟用新的韌體、再開始一次清除。
+- 可以用：Identify、Keep Alive、建立和刪除 I/O queue、Abort。
+- 可以用，但有條件：Get Log Page 只能讀清單上的 Log。Error Information 可以讀，但裡面的 LBA 會填成 0，免得透露使用者資料的位置。Set Features 不能改寫入保護。
+- 不能用：自我檢測、Persistent Event Log、啟用新的韌體、再開始一次清除。
 
-**Flush 是例外。** 其他 I/O 命令都要中止，規格卻把 Flush 排除在外。可以這樣理解：它不傳送使用者資料，所以不會讀出或寫入什麼。沒有揮發性快取的裝置，這時可以讓它直接成功。
+Flush 是例外。其他 I/O 命令都要中止，規格卻把 Flush 排除在外。可以這樣理解：它不傳送使用者資料，所以不會讀出或寫入什麼。沒有揮發性快取的裝置，這時可以讓它直接成功。
 
-**失敗之後也有限制。** 清除失敗，不會馬上恢復正常。讀寫命令仍然會被擋，只是 Status 從 Sanitize In Progress 變成 Sanitize Failed，直到恢復為止（[[Q131]]）。不在清單上的 Admin 命令，規格兩處寫的不一樣：§8.1.27.3 說是 Sanitize Failed，§8.1.27.5 說是 Sanitize In Progress。驗證韌體時，這裡不能只認其中一個。
+失敗之後也有限制。清除失敗，不會馬上恢復正常。讀寫命令仍然會被擋，只是 Status 從 Sanitize In Progress 變成 Sanitize Failed，直到恢復為止（[[Q131]]）。不在清單上的 Admin 命令，規格兩處寫的不一樣：§8.1.27.3 說是 Sanitize Failed，§8.1.27.5 說是 Sanitize In Progress。驗證韌體時，這裡不能只認其中一個。
 
 查看進度也不要太頻繁。規格建議大約幾分鐘一次，避免影響清除本身。
 --- confuse
@@ -393,9 +393,9 @@ text 362 268 "釋放空間後回到 Idle" middle muted
 caption 依 Base 2.4 Figure 772 簡化。Processing 和 Failure 各有 Restricted 和 Unrestricted 兩種。
 ```
 
-**SPROG 為什麼不能單獨看？** 只有在清除資料或最後釋放空間的階段，它才是真的進度。其他時候，也就是沒有在清除，或停在驗證階段，規格規定它固定是最大值。所以從來沒有清除過的裝置，讀到的也是滿的。另外，進入下一個階段時會重新從 0 算起，看到數字變小不是異常。
+SPROG 為什麼不能單獨看？只有在清除資料或最後釋放空間的階段，它才是真的進度。其他時候，也就是沒有在清除，或停在驗證階段，規格規定它固定是最大值。所以從來沒有清除過的裝置，讀到的也是滿的。另外，進入下一個階段時會重新從 0 算起，看到數字變小不是異常。
 
-**GDE 和 SOS 也不同。** SOS 說最近一次清除成功了，之後就算寫了新資料，它還是成功。GDE 說的是現在：清除之後有沒有再寫入。所以要確認「現在是不是乾淨的」，看 GDE。清除單一 namespace 的對應欄位是 NDE。
+GDE 和 SOS 也不同。SOS 說最近一次清除成功了，之後就算寫了新資料，它還是成功。GDE 說的是現在：清除之後有沒有再寫入。所以要確認「現在是不是乾淨的」，看 GDE。清除單一 namespace 的對應欄位是 NDE。
 
 讀取時，NSID 決定看的是誰的結果。填 0 或全部，是整個 subsystem；填某個 namespace，是那一個。兩份要分開看，查錯對象就會得到錯的結論。
 --- confuse
@@ -448,18 +448,18 @@ caption 依 NVM Command Set 1.3 §5.12 和 §3.3.3.2.1 整理。
 
 如果 Host 啟用了「讀到沒寫過的區塊就報錯」的功能，釋放之後讀取會失敗，這也是正常的。
 
-**沒有釋放時，讀取也可能出錯。** Block Erase 和 Crypto Erase 會讓裝置內部的檢查碼對不上，讀取就可能失敗。有的裝置會在清除後再多寫一次，讓每個位置都能正常讀取，NODMMAS 說明它會不會這樣做。代價是多一次寫入的損耗，而且看到的已經是後來寫的內容，不是清除留下的痕跡。
+沒有釋放時，讀取也可能出錯。Block Erase 和 Crypto Erase 會讓裝置內部的檢查碼對不上，讀取就可能失敗。有的裝置會在清除後再多寫一次，讓每個位置都能正常讀取，NODMMAS 說明它會不會這樣做。代價是多一次寫入的損耗，而且看到的已經是後來寫的內容，不是清除留下的痕跡。
 
 想檢查清除的效果，比較好的方法是要求進入驗證階段（[[Q118]] 提到的 VERS）。在這個階段，讀取會忽略檢查碼的錯誤，直接回傳儲存媒體上的內容。
 
-**不支援 NDAS 時**，裝置的反應由 Sanitize Config 這個 Feature 決定：
+不支援 NDAS 時，裝置的反應由 Sanitize Config 這個 Feature 決定：
 
 | 設定 | 反應 |
 |---|---|
 | 錯誤模式（沒有這個 Feature 時也一樣） | 拒絕命令，Status 是 Invalid Field in Command |
 | 警告模式 | 照樣清除並釋放，SOS 會顯示「成功，但有非預期的釋放」 |
 
-**Overwrite 的三個選項**是寫什麼內容、寫幾次，以及每一次要不要把內容反過來。規格提醒，這個方法不一定適合所有的儲存媒體，例如對 NAND 寫很多次，可能影響壽命。
+Overwrite 的三個選項是寫什麼內容、寫幾次，以及每一次要不要把內容反過來。規格提醒，這個方法不一定適合所有的儲存媒體，例如對 NAND 寫很多次，可能影響壽命。
 --- confuse
 清除後一定會讀到全部是 0 | 要看方法、有沒有釋放，以及裝置怎麼回報沒寫過的區塊
 Overwrite 之後一定讀得到指定的內容 | 空間釋放之後就看不到了
@@ -511,7 +511,7 @@ caption 示意圖，依 Base 2.4 §8.1.27。
 
 也不用再送一次 Sanitize。清除還在進行時，再次啟動會被拒絕，這個拒絕不表示裝置有問題。
 
-**驗證階段是例外。** 支援的裝置可以在清除之後先停一下，讓 Host 讀取儲存媒體來檢查，檢查完才釋放空間。Host 要求了這個階段，中間卻發生 PCIe 重設或 NVM Subsystem Reset，驗證就會取消，MVCNCLD 設為 1，接著直接釋放空間。單純由 Host 清除 CC.EN 的 Controller Reset，不在取消的條件裡。
+驗證階段是例外。支援的裝置可以在清除之後先停一下，讓 Host 讀取儲存媒體來檢查，檢查完才釋放空間。Host 要求了這個階段，中間卻發生 PCIe 重設或 NVM Subsystem Reset，驗證就會取消，MVCNCLD 設為 1，接著直接釋放空間。單純由 Host 清除 CC.EN 的 Controller Reset，不在取消的條件裡。
 
 看到 MVCNCLD 為 1，表示這次清除沒有經過檢查。如果流程規定一定要驗證，就要重新清除一次。
 --- confuse
@@ -565,7 +565,7 @@ text 636 244 "資料沒有清掉" start muted
 caption 依 Base 2.4 Figure 772、775、777 整理。
 ```
 
-**為什麼要有兩種模式？** 因為對資料的要求不同。很重要的資料，寧願裝置不能用，也不能讓沒清乾淨的裝置流出去，就選 Restricted。只是想重新使用裝置，清不掉也可以接受，就選 Unrestricted。
+為什麼要有兩種模式？因為對資料的要求不同。很重要的資料，寧願裝置不能用，也不能讓沒清乾淨的裝置流出去，就選 Restricted。只是想重新使用裝置，清不掉也可以接受，就選 Unrestricted。
 
 Restricted 失敗後，有兩件事不能做：用 Exit Failure Mode 離開，或改用 AUSE 為 1 再清一次。兩種都會得到 Sanitize Failed。等於失敗之後不能再降低標準。
 
@@ -625,9 +625,9 @@ caption 整理自 Base 2.4 §8.1.27.1 和 §5.2.13.1.14。
 
 收到事件後，除了看類別，還要看 CQE 的 Dword 1。它在這裡用來說明清除的對象：0 是整個 subsystem，其他數字是那個 namespace 的編號。讀 log 時要用同一個 NSID，才不會查錯對象。
 
-**為什麼失敗也叫 Completed？** 這個事件的意思是「背景工作不再進行」，成功和失敗都算。所以收到之後一定要讀 SOS，不能直接告訴使用者清除成功。
+為什麼失敗也叫 Completed？這個事件的意思是「背景工作不再進行」，成功和失敗都算。所以收到之後一定要讀 SOS，不能直接告訴使用者清除成功。
 
-**沒有收到通知時**，可能的原因有：
+沒有收到通知時，可能的原因有：
 
 - 沒有先送非同步事件的請求，controller 沒有辦法通知（[[Q82]]）。
 - 命令是從另一個 controller 送的，通知只會出現在那裡。
@@ -635,7 +635,7 @@ caption 整理自 Base 2.4 §8.1.27.1 和 §5.2.13.1.14。
 
 這些情況都可以直接讀 Sanitize Status log，結果不會因為沒收到通知而改變。
 
-**事後要查證時**，Persistent Event Log 會有一筆開始和一筆結束。開始的那筆記下用了哪種方法和選項，結束的那筆記下當時的狀態。不過清除整個 subsystem 時不能讀這份 log，而且清除本身可能會移除裡面的一些舊事件，以免洩漏使用者資料。
+事後要查證時，Persistent Event Log 會有一筆開始和一筆結束。開始的那筆記下用了哪種方法和選項，結束的那筆記下當時的狀態。不過清除整個 subsystem 時不能讀這份 log，而且清除本身可能會移除裡面的一些舊事件，以免洩漏使用者資料。
 --- confuse
 收到 Sanitize Operation Completed，就是清除成功 | 失敗也用同一個事件，要看 SOS
 所有 controller 都會收到通知 | 只有收到命令的那一個

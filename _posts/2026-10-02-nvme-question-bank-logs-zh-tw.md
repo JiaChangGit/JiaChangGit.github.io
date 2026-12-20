@@ -41,7 +41,7 @@ last_modified_at: 2026-12-19
 <p class="qv-source">答案來自：Base 2.4 Figure 209（215–216 頁）、<a href="/nvme/figure-reference/maintenance/zh-tw/#figure-b215">Figure 215</a>（226 頁）、<a href="/nvme/figure-reference/maintenance/zh-tw/#figure-b218">Figure 218</a>（230 頁）、<a href="/nvme/figure-reference/maintenance/zh-tw/#figure-b312">Figure 312</a>（314–316 頁）、§5.2.13.1.5（226 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/logs.html#q-071">看詳細版的圖表和解說</a></p>
 </article>
-<article class="qv-question" id="q-070" data-question="70" data-merged=""><h2><span class="qv-number">Q70</span>Error Information 和 SMART 差在哪裡？</h2>
+<article class="qv-question" id="q-070" data-question="70" data-merged="203"><h2><span class="qv-number">Q70 · Q203</span>Error Information 和 SMART 差在哪裡？</h2>
 <h3>答案</h3><p>Error Information 說明某一次錯誤：哪筆命令、哪個欄位、什麼 Status。SMART / Health 說明整個裝置：現在有沒有警告，到目前為止用了多少。</p>
 <h3>原因</h3><p>一個用來追查原因，一個用來判斷健康。命令填錯會留下錯誤記錄，裝置卻很健康；裝置快用完壽命，命令也可能全部成功。</p>
 <h3>容易搞混</h3><p>SMART 的警告是讀取當時的狀態，不是曾經發生過的記錄。</p>

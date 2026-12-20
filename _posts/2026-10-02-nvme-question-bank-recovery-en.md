@@ -67,7 +67,7 @@ last_modified_at: 2026-12-19
 <p class="qv-source">Read from: Base 2.4 §9.1 (p. 825), §3.3.1.3 (p. 90), §3.7.3 (p. 124), §9.5 (p. 826), §3.7.2 (p. 122)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/recovery.html#q-113">Detailed explanation with figures (Chinese)</a></p>
 </article>
-<article class="qv-question" id="q-115" data-question="115" data-merged=""><h2><span class="qv-number">Q115</span>After a reset, what becomes of unfinished commands, and may they be sent again?</h2>
+<article class="qv-question" id="q-115" data-question="115" data-merged="179"><h2><span class="qv-number">Q115 · Q179</span>After a reset, what becomes of unfinished commands, and may they be sent again?</h2>
 <h3>Answer</h3><p>Once CSTS.RDY is 0, old commands are no longer processed, and no CQE for them need be awaited. The host does not know how far they got, though, and a reset does not undo what was done.</p>
 <h3>Why</h3><p>Whether to resend depends on the command. A read may be repeated. A write may be repeated once the old one can have no further effect. A command such as creating a namespace may act twice, so check first.</p>
 <h3>Easily confused</h3><p>A sanitize in the background is not affected. Look up its progress separately.</p>

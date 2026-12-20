@@ -46,8 +46,8 @@ caption 依 Base 2.4 §5.2.13 和 Figure 211 整理。
 
 目錄說有、讀取卻得到 Invalid Log Page，才是真正的矛盾。即使如此，也要先確認兩次的條件相同：
 
-- **介面**：一個 subsystem 可能有好幾個入口，例如 Admin Queue 和管理用的介面，每個入口支援的 Log 可以不同。目錄只描述收到命令的那一個。
-- **命令集**：有些 Log 跟著命令集走。沒有啟用的命令集，它的 Log 會被當成不支援。
+- 介面：一個 subsystem 可能有好幾個入口，例如 Admin Queue 和管理用的介面，每個入口支援的 Log 可以不同。目錄只描述收到命令的那一個。
+- 命令集：有些 Log 跟著命令集走。沒有啟用的命令集，它的 Log 會被當成不支援。
 --- confuse
 目錄列出某種 Log，表示裡面有資料 | 只表示可以讀，內容可能是空的
 Invalid Field in Command 表示不支援這種 Log | 多半是有這種 Log，但欄位填得不對
@@ -107,7 +107,7 @@ Sanitize 命令成功，資料就清除好了 | 那只表示開始了，要看 S
 Firmware Slot Information 列出的新版本，就是正在跑的版本 | 正在跑的要看 CAFS 指到哪個 slot
 自我測試失敗，讀 Log 的命令也會失敗 | 讀取會成功，失敗寫在 Log 的內容裡
 
-=== 70
+=== 70 203
 zh: Error Information 和 SMART 差在哪裡？
 en: How do Error Information and SMART differ?
 --- zh
@@ -179,11 +179,11 @@ Get Log Page 有好幾個「指定」用的欄位，各管一件事：
 
 沒有用到的欄位是保留欄位，應該填 0。
 
-**先看 Scope，再決定填什麼。** Scope 是 controller 或 NVM subsystem 的 Log，NSID 只能是 0 或廣播值。Scope 有好幾種的，則由 NSID 或其他條件決定回傳哪一種。
+先看 Scope，再決定填什麼。Scope 是 controller 或 NVM subsystem 的 Log，NSID 只能是 0 或廣播值。Scope 有好幾種的，則由 NSID 或其他條件決定回傳哪一種。
 
 NSID 填的編號在範圍裡，不代表資料就是那個 namespace 專用的。SMART 就是例子：就算可以指定 namespace，內容也和整個 controller 的一樣（[[Q70]]）。
 
-**UUID Index 解決的是撞號的問題。** 規格留了一段編號讓廠商自己定義 Log。裝置廠和客戶可能都用了同一個編號，內容卻完全不同。controller 把各家的 UUID 排成一份清單，Host 用「清單裡的第幾個」說明要哪一家的。填 0 表示沒有指定。清單的內容可能隨韌體改變，所以更新之後要重新查（[[Q52]]）。
+UUID Index 解決的是撞號的問題。規格留了一段編號讓廠商自己定義 Log。裝置廠和客戶可能都用了同一個編號，內容卻完全不同。controller 把各家的 UUID 排成一份清單，Host 用「清單裡的第幾個」說明要哪一家的。填 0 表示沒有指定。清單的內容可能隨韌體改變，所以更新之後要重新查（[[Q52]]）。
 
 還有一個欄位 RAE 看起來也像選項，但它和「讀誰的資料」無關，決定的是讀完之後要不要清除事件，見 [[Q84]]。
 --- confuse
@@ -232,9 +232,9 @@ caption 示意圖。
 
 所以 Host 要自己記下每一段的起點和長度，最後檢查有沒有漏掉。
 
-**先知道全長**：有些 Log 大小固定，有些會變。會變的通常把大小寫在開頭，例如遙測和 Persistent Event，所以先讀開頭，再算要分幾段。
+先知道全長：有些 Log 大小固定，有些會變。會變的通常把大小寫在開頭，例如遙測和 Persistent Event，所以先讀開頭，再算要分幾段。
 
-**位置有兩種算法**，由 OT 位元選擇：
+位置有兩種算法，由 OT 位元選擇：
 
 | OT | 位置的單位 | 什麼時候可以用 |
 |---|---|---|
@@ -243,7 +243,7 @@ caption 示意圖。
 
 兩種單位不能混用，同一個數字代表的位置差很多。
 
-**起始位置超過 Log 的結尾**，會得到 Invalid Field in Command。**起點在範圍內，但長度超過結尾**，命令會成功，後面多出來的部分沒有定義。
+起始位置超過 Log 的結尾，會得到 Invalid Field in Command。**起點在範圍內，但長度超過結尾**，命令會成功，後面多出來的部分沒有定義。
 
 個別的 Log 還可能有自己的限制，例如遙測的起點和長度都必須是固定區塊的整數倍。
 --- confuse
@@ -296,9 +296,9 @@ caption 依 Base 2.4 §8.1.30 和 §5.2.13.1.14 整理。
 
 兩份常用的 Log 都有版本編號，但保護的方式不同。
 
-**遙測**（Telemetry）：controller 只有一組自己發起的資料。新的蓋掉舊的，編號就加 1。分段讀取時，規格建議用 RAE 保留事件，讀完、確認沒有換過之後，才告訴 controller「我讀完了」。
+遙測（Telemetry）：controller 只有一組自己發起的資料。新的蓋掉舊的，編號就加 1。分段讀取時，規格建議用 RAE 保留事件，讀完、確認沒有換過之後，才告訴 controller「我讀完了」。
 
-**Persistent Event** 多了一層做法。Host 先請 controller 建立一份讀取用的內容（reporting context），決定這次要報告哪些事件。建立之後新發生的事件還是會記錄下來，但不會出現在這一份裡。讀完再請 controller 釋放它。已經有一份的時候又要求建立，會得到 Command Sequence Error。有一種要求例外，它只讀這份 log 的開頭：沒有就建立一份，已經有了就直接回傳開頭，不算錯誤。
+Persistent Event 多了一層做法。Host 先請 controller 建立一份讀取用的內容（reporting context），決定這次要報告哪些事件。建立之後新發生的事件還是會記錄下來，但不會出現在這一份裡。讀完再請 controller 釋放它。已經有一份的時候又要求建立，會得到 Command Sequence Error。有一種要求例外，它只讀這份 log 的開頭：沒有就建立一份，已經有了就直接回傳開頭，不算錯誤。
 
 既然內容已經固定，為什麼還要看編號？因為這一份可能在中途消失，例如發生重設，或隔得太久，controller 已經釋放。編號不同，就表示讀到的內容可能無效。
 --- confuse
@@ -418,7 +418,7 @@ B §5.2.13.1.6 227 | Figure 216 後面的說明文字 | 建議的四個步驟
 --- explain
 每一筆資料回答三個問題。
 
-**會改變什麼？** 四個位元各管一種改變，也告訴 Host 做完之後要重查哪裡：
+會改變什麼？四個位元各管一種改變，也告訴 Host 做完之後要重查哪裡：
 
 | 位元 | 可能改變 | 例子 | 之後要重查 |
 |---|---|---|---|
@@ -427,9 +427,9 @@ B §5.2.13.1.6 227 | Figure 216 後面的說明文字 | 建議的四個步驟
 | NIC | namespace 的數量，或好幾個 namespace | 建立、刪除 | namespace 的清單 |
 | CCC | controller 的能力 | 更新韌體 | CAP 和 Identify Controller |
 
-**影響到哪裡？** CSP 說明範圍，例如單一 namespace、某個 Endurance Group，或整個 subsystem。一個命令可以同時標示好幾種，因為參數不同，影響的對象也不同。CSP 是 0 表示沒有說明，不是沒有影響。
+影響到哪裡？CSP 說明範圍，例如單一 namespace、某個 Endurance Group，或整個 subsystem。一個命令可以同時標示好幾種，因為參數不同，影響的對象也不同。CSP 是 0 表示沒有說明，不是沒有影響。
 
-**能不能和別的命令一起跑？** CSE 給出建議，例如「同一個 namespace 沒有其他命令時才送」。CSER 是後來加的欄位，條件比較寬鬆。它有填、而且 Host 支援那個值，就照 CSER；否則照 CSE。
+能不能和別的命令一起跑？CSE 給出建議，例如「同一個 namespace 沒有其他命令時才送」。CSER 是後來加的欄位，條件比較寬鬆。它有填、而且 Host 支援那個值，就照 CSER；否則照 CSE。
 
 命令可能改變 namespace 的能力時，規格建議這樣做：
 

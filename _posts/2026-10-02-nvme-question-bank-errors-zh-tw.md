@@ -67,7 +67,7 @@ last_modified_at: 2026-12-19
 <p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/logs/zh-tw/#figure-b212">Figure 212</a>（218 頁）、<a href="/nvme/figure-reference/logs/zh-tw/#figure-b212">Figure 212</a>（219 頁）、<a href="/nvme/figure-reference/logs/zh-tw/#figure-b212">Figure 212</a>（219 頁）、<a href="/nvme/figure-reference/command/zh-tw/#figure-b92">Figure 92</a>（139 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/errors.html#q-100">看詳細版的圖表和解說</a></p>
 </article>
-<article class="qv-question" id="q-106" data-question="106" data-merged="302 320"><h2><span class="qv-number">Q106 · Q302 · Q320</span>幾種紀錄對不起來時，怎麼判斷是不是韌體有問題？</h2>
+<article class="qv-question" id="q-106" data-question="106" data-merged="204 302 320"><h2><span class="qv-number">Q106 · Q204 · Q302 · Q320</span>幾種紀錄對不起來時，怎麼判斷是不是韌體有問題？</h2>
 <h3>答案</h3><p>先確認它們說的是同一件事。CQE 是一筆命令的結果，Error Information 補充某些錯誤，Persistent Event Log 記的是整個 subsystem 的重大事件，本來就不會一一對應。</p>
 <h3>原因</h3><p>真正的矛盾，是兩邊都應該有紀錄，卻說得不一樣。</p>
 <h3>容易搞混</h3><p>規格的用字也要看：shall 沒做到才是不符合規格，should 只是建議。</p>

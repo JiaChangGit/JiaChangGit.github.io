@@ -109,11 +109,11 @@ text 660 152 "現在還不能存取" middle muted
 caption 以讀取為例，箭頭是資料的方向。依 Base 2.4 Figure 103 整理。
 ```
 
-**Data Transfer Error** 常見的原因在 Host 這一邊，例如命令裡的記憶體位址根本不存在。規格把這類記憶體存取錯誤列為嚴重錯誤，沒有 Host 介入就無法恢復。所以要檢查的是 Host 給的位址，而不是儲存媒體。
+Data Transfer Error 常見的原因在 Host 這一邊，例如命令裡的記憶體位址根本不存在。規格把這類記憶體存取錯誤列為嚴重錯誤，沒有 Host 介入就無法恢復。所以要檢查的是 Host 給的位址，而不是儲存媒體。
 
-**Internal Error** 是 controller 處理這筆命令時內部故障，例如它自己的記憶體出錯。規格提醒，這時就算有資料傳過來，也只能用來回報或診斷錯誤，不能當成正確的資料。詳細內容應該另外用非同步事件通知，Host 可以選擇重送，或把錯誤往上回報。
+Internal Error 是 controller 處理這筆命令時內部故障，例如它自己的記憶體出錯。規格提醒，這時就算有資料傳過來，也只能用來回報或診斷錯誤，不能當成正確的資料。詳細內容應該另外用非同步事件通知，Host 可以選擇重送，或把錯誤往上回報。
 
-**Namespace Not Ready** 最常出現在剛啟用的時候。如果 Host 選了不等儲存媒體的 ready 模式，controller 會先說自己準備好，namespace 隨後才好。這段期間收到這個 Status、而且 DNR 是 0，是規格允許的。過了 CRTO 裡宣告的等待時間，就不能再用這個理由要 Host 等。如果 Host 選的是另一種「等媒體」的模式，RDY 變成 1 之後就不允許這樣回。
+Namespace Not Ready 最常出現在剛啟用的時候。如果 Host 選了不等儲存媒體的 ready 模式，controller 會先說自己準備好，namespace 隨後才好。這段期間收到這個 Status、而且 DNR 是 0，是規格允許的。過了 CRTO 裡宣告的等待時間，就不能再用這個理由要 Host 等。如果 Host 選的是另一種「等媒體」的模式，RDY 變成 1 之後就不允許這樣回。
 
 還有一個很像的 Status，Admin Command Media Not Ready。它只用在 Admin 命令：命令需要讀寫儲存媒體，但媒體還沒準備好。只有上面那種「不等媒體」的模式才會出現。
 --- confuse
@@ -173,7 +173,7 @@ text 550 150 "兩筆要放在相鄰的位置" start muted
 caption 依 Base 2.4 §3.4.2 整理。
 ```
 
-**沒有 CQE 的情況**也要算進去。controller 要有辦法寫 CQE，才能告訴 Host 原因。突然斷電或 PCIe 重設時，controller 會立刻失去和 Host 的聯繫，還沒完成的命令就沒有任何回覆。刪除 SQ 時，規格也說被中止的命令「可能有，也可能沒有」CQE。所以 Host 不能用「等到 CQE」當成命令結束的唯一依據，重設之後的處理方式見 [[Q115]]。
+沒有 CQE 的情況也要算進去。controller 要有辦法寫 CQE，才能告訴 Host 原因。突然斷電或 PCIe 重設時，controller 會立刻失去和 Host 的聯繫，還沒完成的命令就沒有任何回覆。刪除 SQ 時，規格也說被中止的命令「可能有，也可能沒有」CQE。所以 Host 不能用「等到 CQE」當成命令結束的唯一依據，重設之後的處理方式見 [[Q115]]。
 
 看到 Commands Aborted due to Power Loss Notification，表示 controller 事先收到通知，還來得及回報。真正突然斷電時，看不到這個 Status。
 --- confuse
@@ -220,11 +220,11 @@ text 306 238 "例如 Admin 命令嚴重錯誤，或刪除 queue 沒有回覆" st
 caption 依 Base 2.4 §9.1 整理。
 ```
 
-**為什麼多數錯誤可以不管其他命令？** controller 把每筆命令當成獨立的工作，一筆的欄位填錯，不會讓別筆變成錯的。CQE 能正常送到，也證明 queue 還在運作。因為一筆錯誤就重設，反而會讓其他正常的命令全部中斷。
+為什麼多數錯誤可以不管其他命令？controller 把每筆命令當成獨立的工作，一筆的欄位填錯，不會讓別筆變成錯的。CQE 能正常送到，也證明 queue 還在運作。因為一筆錯誤就重設，反而會讓其他正常的命令全部中斷。
 
-**什麼時候 queue 也不能用？** 當雙方對 queue 的狀況已經認知不同時。規格舉的例子是命令指定了無效的 CQ，相關的 queue 可能就不能正常運作。另一個例子是 Doorbell 寫了不合理的位置，controller 不會再從這個 SQ 取命令。這時繼續送也沒有用，要把 queue 刪除再建立。刪除 SQ 會中止裡面所有的命令，所以同一個 SQ 的其他命令也會受影響。
+什麼時候 queue 也不能用？當雙方對 queue 的狀況已經認知不同時。規格舉的例子是命令指定了無效的 CQ，相關的 queue 可能就不能正常運作。另一個例子是 Doorbell 寫了不合理的位置，controller 不會再從這個 SQ 取命令。這時繼續送也沒有用，要把 queue 刪除再建立。刪除 SQ 會中止裡面所有的命令，所以同一個 SQ 的其他命令也會受影響。
 
-**為什麼刪除 queue 沒有回覆就要重設？** 刪除和建立 queue 都要靠 Admin Queue。Admin Queue 已經不回應，就沒有更小範圍的工具可以用了。
+為什麼刪除 queue 沒有回覆就要重設？刪除和建立 queue 都要靠 Admin Queue。Admin Queue 已經不回應，就沒有更小範圍的工具可以用了。
 --- confuse
 命令失敗，就要重設 controller | 多數錯誤只要處理那一筆
 後面的命令成功了，前面的錯誤就不重要 | 每一筆是獨立的，失敗的那一筆仍然沒有做成
@@ -264,9 +264,9 @@ CQE 只有一點點空間，能說的只有「哪一類、哪一種錯誤」。�
 
 More 是 1 卻沒有紀錄，常見的原因有三個：
 
-- **清空了**：規格建議在斷電和 controller 重設時清空這份 log。先重設再讀，自然看不到。
-- **擠掉了**：能保留的筆數有上限，滿了之後會丟掉最舊的（[[Q78]]）。
-- **問錯對象**：每個 controller 有自己的一份。命令送給哪個 controller，就要向哪個 controller 讀。
+- 清空了：規格建議在斷電和 controller 重設時清空這份 log。先重設再讀，自然看不到。
+- 擠掉了：能保留的筆數有上限，滿了之後會丟掉最舊的（[[Q78]]）。
+- 問錯對象：每個 controller 有自己的一份。命令送給哪個 controller，就要向哪個 controller 讀。
 
 這份 log 還會記另一種內容：和特定命令無關的錯誤。這種錯誤沒有 CQE 可以帶消息，controller 會用 Error 類的非同步事件通知 Host。所以 log 裡也可能出現找不到對應命令的紀錄，這並不奇怪。
 
@@ -319,21 +319,21 @@ line 475 76 566 66 arrow accent
 caption 依 Base 2.4 Figure 212 整理。
 ```
 
-1. **先確認是新的。** 把 Error Count 和上次讀到的比較，比較大的才是之後發生的。編號在斷電之後仍然往上加，0 表示這一格沒有內容。
-2. **找到命令。** SQID 加 CID 才能指到一筆命令。只看 CID 不夠，不同的 SQ 可以用同樣的 CID。紀錄裡也有 Opcode 和 NSID，可以再確認一次。
-3. **找到欄位。** Parameter Error Location 說出錯的是命令的第幾個 byte、第幾個 bit。如果出錯的欄位跨了好幾個 byte 或 bit，它指的是其中最低的 byte 和 bit，也就是欄位開始的地方。所以要對照命令格式，看從那裡開始的是哪個欄位。
-4. **對照原來的內容。** controller 不會把整筆命令還給 Host，要用 Host 自己留的內容，才能知道當時填了什麼。
+1. 先確認是新的。把 Error Count 和上次讀到的比較，比較大的才是之後發生的。編號在斷電之後仍然往上加，0 表示這一格沒有內容。
+2. 找到命令。SQID 加 CID 才能指到一筆命令。只看 CID 不夠，不同的 SQ 可以用同樣的 CID。紀錄裡也有 Opcode 和 NSID，可以再確認一次。
+3. 找到欄位。Parameter Error Location 說出錯的是命令的第幾個 byte、第幾個 bit。如果出錯的欄位跨了好幾個 byte 或 bit，它指的是其中最低的 byte 和 bit，也就是欄位開始的地方。所以要對照命令格式，看從那裡開始的是哪個欄位。
+4. 對照原來的內容。controller 不會把整筆命令還給 Host，要用 Host 自己留的內容，才能知道當時填了什麼。
 
-**STS 和 CQE 的 Status 要一樣嗎？** Status 的部分應該一樣，因為它就是從那筆 CQE 來的。Phase Tag 例外：規格只說「可以」放，所以比對時不要算進去。
+STS 和 CQE 的 Status 要一樣嗎？Status 的部分應該一樣，因為它就是從那筆 CQE 來的。Phase Tag 例外：規格只說「可以」放，所以比對時不要算進去。
 
-**不屬於任何命令的錯誤**，SQID、CID 和 Parameter Error Location 都會填最大值。規格建議 Host 不要用最大值當 CID，就是為了不和這個記號混淆。這種紀錄的 Status 是 controller 挑一個最接近的，不是某筆 CQE 的內容。
+不屬於任何命令的錯誤，SQID、CID 和 Parameter Error Location 都會填最大值。規格建議 Host 不要用最大值當 CID，就是為了不和這個記號混淆。這種紀錄的 Status 是 controller 挑一個最接近的，不是某筆 CQE 的內容。
 --- confuse
 CID 一樣，就是同一筆命令 | 還要 SQID 一樣，而且 CID 之後會重複使用
 Error Count 是累計錯了幾次，數字大表示裝置有問題 | 它是紀錄的編號，用來分辨先後和有沒有漏掉
 STS 和 CQE 要每個 bit 都一樣 | Phase Tag 不一定一樣
 指到的那一個 bit 就是唯一的錯誤 | 它是整個欄位的最低位置
 
-=== 106 302 320
+=== 106 204 302 320
 zh: 幾種紀錄對不起來時，怎麼判斷是不是韌體有問題？
 en: When different records disagree, how do you judge whether the firmware is wrong?
 --- zh
@@ -395,7 +395,7 @@ caption 整理自 Base 2.4 §5.2.13.1.2、§5.2.13.1.14 和 §1.4.1。
 | 兩個事件的前後順序，和記錄的時間不一致 | 不能直接下結論。順序怎麼決定，由廠商自己選 |
 | 影響兩個 controller 的重設，只有一筆事件 | 合理。規格建議只由其中一個記錄 |
 
-**要驗證一整項功能時**，也可以把這些介面串起來看，四個部分缺一不可：
+要驗證一整項功能時，也可以把這些介面串起來看，四個部分缺一不可：
 
 1. 支援：Identify 和 Log 宣告了哪些能力。
 2. 結果：命令的 CQE 怎麼說。

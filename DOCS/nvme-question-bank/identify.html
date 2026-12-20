@@ -145,8 +145,8 @@ html[data-theme="light"] .nvme-quickref { --qr-paper:#f0f4f7; --qr-surface:#fff;
 html .qv .qv-table,html .qv .qv-table table {background:transparent;border-radius:0;}
 html .qv .qv-table table,html .qv .qv-table :is(tr,th,td) {border-left:0;border-right:0;border-top:0;}
 html .qv .qv-table :is(th,td) {background:transparent;padding:.6rem .8rem .6rem 0;min-width:7.5em;border-bottom:1px solid var(--st-line);font-size:.95em;line-height:1.7;}
-.qv .qv-table thead th {position:static;color:var(--st-muted);font-weight:600;font-size:.88em;}
-.qv .qv-table tbody th {font-weight:600;}
+.qv .qv-table thead th {position:static;color:var(--st-muted);font-weight:400;font-size:.88em;}
+.qv .qv-table tbody th {font-weight:400;}
 html .qv .qv-table :is(th,td) {overflow-wrap:normal;}
 .qv .qv-table table {min-width:33em;}
 html .qv .st-specs {font-size:.8em;}
@@ -157,9 +157,9 @@ html .qv .qv-table tbody tr:last-child :is(th,td) {border-bottom:0;}
 .qv .qv-figure figcaption {margin-top:.5rem;font-size:.88em;line-height:1.7;color:var(--st-muted);}
 .qv .qv-text {fill:var(--st-ink);font-size:14px;}
 .qv .qv-text.qv-small {font-size:12px;}
-.qv .qv-text.qv-strong {font-weight:700;}
+.qv .qv-text.qv-strong {font-size:15px;}
 .qv .qv-text.qv-muted {fill:var(--st-muted);}
-.qv .qv-text.qv-accent {fill:var(--st-accent);font-weight:700;}
+.qv .qv-text.qv-accent {fill:var(--st-accent);}
 .qv .qv-text.qv-mono {font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;}
 .qv .qv-box {fill:var(--st-surface);stroke:var(--st-muted);stroke-width:1;}
 .qv .qv-box.qv-soft {fill:var(--st-soft);stroke:var(--st-accent);}
@@ -175,7 +175,8 @@ html .qv .qv-table tbody tr:last-child :is(th,td) {border-bottom:0;}
 .qv .qv-more {margin:.4rem 0 0;}
 @media print {.qv .qv-top{display:none}.qv .qv-figure{break-inside:avoid}.qv .qv-figure svg{min-width:0}}
 .qv .qv-question h3 {margin:1.6em 0 .4em;color:var(--st-accent);font-size:1em;font-weight:700;}
-.qv .qv-answer {font-size:1.08em;font-weight:600;}
+/* Bold is kept for headings and one sentence per question (2026-12-20), so the answer stands out by size alone. */
+.qv .qv-answer {font-size:1.12em;}
 /* The abbreviation boxes of the older volumes: keep a term on the same line as its definition. */
 .nvme-qa .st-terms dt {margin:0;}
 .nvme-qa .st-terms > div {align-items:baseline;}
@@ -279,9 +280,9 @@ html[data-theme="dark"] .spec-teaching[data-spec-series="nvme"] { --st-accent:#7
 <section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/identify.html#figure-b338">Figure 338</a>（340 頁）</th><td data-label="看哪裡">SN、MN、FR</td><td data-label="讀出什麼">裝置的身分和目前的韌體</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/identify.html#figure-b338">Figure 338</a>（342 頁）</th><td data-label="看哪裡">MDTS、CNTLID、VER</td><td data-label="讀出什麼">單筆命令的資料上限、controller 的編號和規格版本</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/identify.html#figure-b338">Figure 338</a>（352–353 頁）</th><td data-label="看哪裡">OACS 的各個位元</td><td data-label="讀出什麼">支援哪些選配的 Admin 命令</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/identify.html#figure-b338">Figure 338</a>（370–371 頁）</th><td data-label="看哪裡">ONCS 的各個位元</td><td data-label="讀出什麼">支援哪些選配的 I/O 命令</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §4.7.1（174 頁）</th><td data-label="看哪裡">三種識別碼的說明</td><td data-label="讀出什麼">應該用什麼來辨認裝置</td></tr></tbody></table></div></section>
 <section><h3>解說</h3><p>這份資料有上百個欄位，不需要從頭背到尾。先分清楚一個欄位屬於哪一種，就知道該怎麼用：</p>
 <div class="qr-table qv-table qv-rows" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col">種類</th><th scope="col">例子</th><th scope="col">用途</th></tr></thead><tbody><tr><th scope="row" data-label="種類">身分</th><td data-label="例子">SN、MN、CNTLID</td><td data-label="用途">認出是哪一個裝置、哪一個 controller</td></tr><tr><th scope="row" data-label="種類">目前狀態</th><td data-label="例子">FR</td><td data-label="用途">現在執行的是哪一版韌體</td></tr><tr><th scope="row" data-label="種類">支不支援</th><td data-label="例子">OACS、ONCS</td><td data-label="用途">某個選配命令能不能用</td></tr><tr><th scope="row" data-label="種類">數量和大小的上限</th><td data-label="例子">MDTS、ACL、NN</td><td data-label="用途">一次最多多少</td></tr></tbody></table></div>
-<p><strong>身分欄位</strong>有一個容易用錯的地方。要辨認一個 NVM subsystem，規格建議用 NQN，不是只看序號。用 PCI Vendor ID、SN、MN 組合起來，是給還沒有 NQN 的舊裝置用的方法。CNTLID 只在同一個 subsystem 裡不重複，單獨拿來比較沒有意義。</p>
-<p><strong>支不支援</strong>用一個位元代表一種能力。OACS 管 Admin 命令，例如韌體更新、Format、自我測試；ONCS 管 I/O 命令。controller 支援好幾種命令集時，ONCS 回報的是合起來的結果，要知道個別命令集的情況，得查 <a href="#q-050">Q50</a> 提到的 log。</p>
-<p><strong>MDTS</strong> 用 2 的次方表示，單位是 controller 支援的最小 page。命令要求的資料超過這個上限，會得到 Invalid Field in Command，所以比較大的讀寫要由 Host 拆成好幾筆。</p></section>
+<p>身分欄位有一個容易用錯的地方。要辨認一個 NVM subsystem，規格建議用 NQN，不是只看序號。用 PCI Vendor ID、SN、MN 組合起來，是給還沒有 NQN 的舊裝置用的方法。CNTLID 只在同一個 subsystem 裡不重複，單獨拿來比較沒有意義。</p>
+<p>支不支援用一個位元代表一種能力。OACS 管 Admin 命令，例如韌體更新、Format、自我測試；ONCS 管 I/O 命令。controller 支援好幾種命令集時，ONCS 回報的是合起來的結果，要知道個別命令集的情況，得查 <a href="#q-050">Q50</a> 提到的 log。</p>
+<p>MDTS 用 2 的次方表示，單位是 controller 支援的最小 page。命令要求的資料超過這個上限，會得到 Invalid Field in Command，所以比較大的讀寫要由 Host 拆成好幾筆。</p></section>
 <section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">FR 是韌體檔案裡最新的版本</th><td data-label="其實">FR 是目前正在執行的版本。已經下載但還沒啟用的，要看 Firmware Slot Information log</td></tr><tr><th scope="row" data-label="容易以為">序號相同，就是同一個 controller</th><td data-label="其實">同一個 subsystem 的所有 controller 序號都一樣，要用 CNTLID 區分</td></tr><tr><th scope="row" data-label="容易以為">MDTS 是效能最好的傳輸大小</th><td data-label="其實">它只是上限，和效能無關</td></tr><tr><th scope="row" data-label="容易以為">ONCS 的某個位元是 1，每個命令集都能用那個命令</th><td data-label="其實">支援好幾種命令集時，那是合起來的結果</td></tr></tbody></table></div></section>
 </article>
 <article class="qv-question" id="q-045" data-question="45" data-merged=""><h2><span class="qv-number">Q45</span>Active 和 Allocated 的 namespace 清單差在哪裡？</h2>

@@ -79,11 +79,11 @@ B §4.7.1 174 | 三種識別碼的說明 | 應該用什麼來辨認裝置
 | 支不支援 | OACS、ONCS | 某個選配命令能不能用 |
 | 數量和大小的上限 | MDTS、ACL、NN | 一次最多多少 |
 
-**身分欄位**有一個容易用錯的地方。要辨認一個 NVM subsystem，規格建議用 NQN，不是只看序號。用 PCI Vendor ID、SN、MN 組合起來，是給還沒有 NQN 的舊裝置用的方法。CNTLID 只在同一個 subsystem 裡不重複，單獨拿來比較沒有意義。
+身分欄位有一個容易用錯的地方。要辨認一個 NVM subsystem，規格建議用 NQN，不是只看序號。用 PCI Vendor ID、SN、MN 組合起來，是給還沒有 NQN 的舊裝置用的方法。CNTLID 只在同一個 subsystem 裡不重複，單獨拿來比較沒有意義。
 
-**支不支援**用一個位元代表一種能力。OACS 管 Admin 命令，例如韌體更新、Format、自我測試；ONCS 管 I/O 命令。controller 支援好幾種命令集時，ONCS 回報的是合起來的結果，要知道個別命令集的情況，得查 [[Q50]] 提到的 log。
+支不支援用一個位元代表一種能力。OACS 管 Admin 命令，例如韌體更新、Format、自我測試；ONCS 管 I/O 命令。controller 支援好幾種命令集時，ONCS 回報的是合起來的結果，要知道個別命令集的情況，得查 [[Q50]] 提到的 log。
 
-**MDTS** 用 2 的次方表示，單位是 controller 支援的最小 page。命令要求的資料超過這個上限，會得到 Invalid Field in Command，所以比較大的讀寫要由 Host 拆成好幾筆。
+MDTS 用 2 的次方表示，單位是 controller 支援的最小 page。命令要求的資料超過這個上限，會得到 Invalid Field in Command，所以比較大的讀寫要由 Host 拆成好幾筆。
 --- confuse
 FR 是韌體檔案裡最新的版本 | FR 是目前正在執行的版本。已經下載但還沒啟用的，要看 Firmware Slot Information log
 序號相同，就是同一個 controller | 同一個 subsystem 的所有 controller 序號都一樣，要用 CNTLID 區分

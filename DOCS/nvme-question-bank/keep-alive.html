@@ -145,8 +145,8 @@ html[data-theme="light"] .nvme-quickref { --qr-paper:#f0f4f7; --qr-surface:#fff;
 html .qv .qv-table,html .qv .qv-table table {background:transparent;border-radius:0;}
 html .qv .qv-table table,html .qv .qv-table :is(tr,th,td) {border-left:0;border-right:0;border-top:0;}
 html .qv .qv-table :is(th,td) {background:transparent;padding:.6rem .8rem .6rem 0;min-width:7.5em;border-bottom:1px solid var(--st-line);font-size:.95em;line-height:1.7;}
-.qv .qv-table thead th {position:static;color:var(--st-muted);font-weight:600;font-size:.88em;}
-.qv .qv-table tbody th {font-weight:600;}
+.qv .qv-table thead th {position:static;color:var(--st-muted);font-weight:400;font-size:.88em;}
+.qv .qv-table tbody th {font-weight:400;}
 html .qv .qv-table :is(th,td) {overflow-wrap:normal;}
 .qv .qv-table table {min-width:33em;}
 html .qv .st-specs {font-size:.8em;}
@@ -157,9 +157,9 @@ html .qv .qv-table tbody tr:last-child :is(th,td) {border-bottom:0;}
 .qv .qv-figure figcaption {margin-top:.5rem;font-size:.88em;line-height:1.7;color:var(--st-muted);}
 .qv .qv-text {fill:var(--st-ink);font-size:14px;}
 .qv .qv-text.qv-small {font-size:12px;}
-.qv .qv-text.qv-strong {font-weight:700;}
+.qv .qv-text.qv-strong {font-size:15px;}
 .qv .qv-text.qv-muted {fill:var(--st-muted);}
-.qv .qv-text.qv-accent {fill:var(--st-accent);font-weight:700;}
+.qv .qv-text.qv-accent {fill:var(--st-accent);}
 .qv .qv-text.qv-mono {font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;}
 .qv .qv-box {fill:var(--st-surface);stroke:var(--st-muted);stroke-width:1;}
 .qv .qv-box.qv-soft {fill:var(--st-soft);stroke:var(--st-accent);}
@@ -175,7 +175,8 @@ html .qv .qv-table tbody tr:last-child :is(th,td) {border-bottom:0;}
 .qv .qv-more {margin:.4rem 0 0;}
 @media print {.qv .qv-top{display:none}.qv .qv-figure{break-inside:avoid}.qv .qv-figure svg{min-width:0}}
 .qv .qv-question h3 {margin:1.6em 0 .4em;color:var(--st-accent);font-size:1em;font-weight:700;}
-.qv .qv-answer {font-size:1.08em;font-weight:600;}
+/* Bold is kept for headings and one sentence per question (2026-12-20), so the answer stands out by size alone. */
+.qv .qv-answer {font-size:1.12em;}
 /* The abbreviation boxes of the older volumes: keep a term on the same line as its definition. */
 .nvme-qa .st-terms dt {margin:0;}
 .nvme-qa .st-terms > div {align-items:baseline;}
@@ -251,211 +252,68 @@ html[data-theme="dark"] .spec-teaching[data-spec-series="nvme"] { --st-accent:#7
  .spec-teaching .st-step { break-inside:avoid; }
 }
 </style></head><body class="qr-standalone">
-<div class="nvme-quickref nvme-qa spec-teaching" data-spec-series="nvme">
-<nav class="qr-top" aria-label="題庫與版本"><a href="#content">跳到內容</a><a href="index.html">題庫總索引</a><a href="/nvme/question-bank/keep-alive/zh-tw/">Pages 中文</a><a href="/nvme/question-bank/keep-alive/en/">English</a></nav>
-<button class="qa-theme" type="button" data-theme-toggle>切換明／暗色</button>
-<main id="content"><p class="qr-eyebrow">NVMe · Q1–328</p>
+<div class="nvme-quickref nvme-qa spec-teaching qv" data-spec-series="nvme">
+<nav class="qv-top" aria-label="題庫與版本"><a href="index.html">題庫總索引</a><a href="/nvme/question-bank/keep-alive/zh-tw/">重點版</a><a href="/nvme/question-bank/keep-alive/en/">Key points (English)</a><button type="button" data-theme-toggle>切換明暗</button></nav>
+<main id="content">
 <div class="st-specs" aria-label="Specification editions"><span>NVM Express Base 2.4</span><span>NVM Command Set 1.3</span><span>NVMe over PCIe Transport 1.4</span></div>
-<header><p class="qa-range">Q217–Q222</p><h1>Keep Alive</h1><aside class="st-context"><p>Keep Alive 機制以命令與時間條件協助觀察連線生命週期。KATO（Keep Alive Timeout）提供逾時設定，KAS（Keep Alive Support）描述支援粒度。先確認本次配置是否適用，再沿計時、重設與命令處理說明行為。</p></aside><p class="qr-intro">Keep Alive 用來偵測 Host 是否仍維持連線活動，在 PCIe 上屬選配。本冊分開命令模式與流量模式，說明何時開始計時及到期後的結果。</p><p>每個問題都接著完整解說，依內容帶讀欄位、比較機制或追蹤流程。先看本冊總覽，再沿問題閱讀；必要條件與正常路徑直接顯示。所有數字案例均為教學假設；Status 以 SCT/SC 表示，代碼後的 h 代表十六進位。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>SCT</dt><dd>Status Code Type，完成狀態代碼類型</dd></div></dl></header>
-<section id="overview" class="qa-overview"><h2>兩種模式，兩種重新計時依據</h2><p class="qa-takeaway">一筆命令長期 outstanding，不等於每個流量區間都有新活動。</p>
-<div class="qr-table" tabindex="0" role="region" aria-label="可橫向捲動的比較表"><table><thead><tr><th scope="col">條件</th><th scope="col">查詢或動作</th><th scope="col">判讀</th></tr></thead><tbody><tr><td>支援與粒度</td><td>KAS、TBKAS</td><td>KAS 單位 100 ms；模式另確認</td></tr><tr><td>逾時設定</td><td>FID0Fh.KATO</td><td>要求值可能向上調整</td></tr><tr><td>命令模式</td><td>成功 Keep Alive／KATO Set</td><td>依成功操作重新計時</td></tr><tr><td>流量模式</td><td>區間內取得命令</td><td>不能只看仍有 outstanding</td></tr></tbody></table></div>
-<p><strong>舉例看懂：</strong>KAS=2 表示 200ms 粒度；KATO 要求 250ms 時需向上配合粒度。Host 應讀回實際值，用它安排後續活動，而不是堅持回值必須等於 250。</p>
-<p class="qa-citations">來源：<a href="#ref-keepalive">Base 2.4 §3.9 (common and PCIe rules), 5.2.30.1.9</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-feature">Base 2.4 §4.4</a></p>
-</section>
-<section class="qa-lesson"><h2>先把觀念接起來</h2>
-<article><h3>教學 1 · 支援不代表已經啟動</h3><p>先看 KAS 判斷能力，再看 KATO 是否非零，以及 controller 是否處於 EN=1、RDY=1 且沒有 shutdown 的適用狀態。少了這些前提，就不能只因過了某個時間要求出現 Keep Alive Timeout。這是能力、設定與運作狀態共同決定的計時器。</p>
+<header><p class="qv-edition">NVMe 自問自答題庫 · 詳細版</p><h1>Keep Alive：確認對方還在</h1><p class="qv-intro">Keep Alive 是一個倒數的計時器。只要 Host 還有消息，時間就重新開始算；太久沒有消息，controller 就認定失去聯繫並停下來。這一冊從設定它、以及莫名其妙逾時的狀況開始。</p><p class="qv-note">undefined 表示規格沒有規定結果。頁碼是文件上印的頁碼，Base 2.4 的 PDF 頁碼要再加 26。</p></header>
+<nav class="qv-list" id="question-index" aria-label="本冊題目"><ol>
+<li><a href="#q-217"><span class="qv-number">Q217</span>用 PCIe 接的裝置，也需要 Keep Alive 嗎？</a></li>
+<li><a href="#q-218"><span class="qv-number">Q218</span>設定的 Keep Alive 時間，讀回來為什麼不一樣？重設後還在嗎？</a></li>
+<li><a href="#q-219"><span class="qv-number">Q219</span>一直都有讀寫，為什麼還是 Keep Alive 逾時？</a></li>
+<li><a href="#q-220"><span class="qv-number">Q220</span>Keep Alive 逾時之後，Host 會看到什麼？</a></li>
+</ol></nav>
+<article class="qv-question" id="q-217" data-question="217" data-merged=""><h2><span class="qv-number">Q217</span>用 PCIe 接的裝置，也需要 Keep Alive 嗎？</h2>
+<section><h3>答案</h3><p class="qv-answer">可以不用。PCIe 的規格沒有要求一定要開，預設也是關閉的。要不要用，先看 Identify 的 KAS，0 表示這個 controller 不支援。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 §3.9（129 頁）</th><td data-label="看哪裡">第一段和最後一段</td><td data-label="讀出什麼">它偵測哪些狀況，哪些傳輸方式一定要開</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/identify.html#figure-b338">Figure 338</a>（359 頁）</th><td data-label="看哪裡">KAS 欄位</td><td data-label="讀出什麼">0 表示不支援，其他值是設定時間的刻度</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 481（471 頁）</th><td data-label="看哪裡">KATO 欄位的預設值</td><td data-label="讀出什麼">PCIe 預設是關閉，需要它的傳輸方式預設是開啟</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>有人把網路儲存的 Host 程式改來用在 PCIe 裝置上，第一步就卡在設定 Keep Alive。命令失敗，是裝置有缺陷嗎？</p>
+<p>先想它為什麼存在。Host 和 controller 隔著網路時，另一端當機了，這一端可能只看到一片安靜。分不出是沒事做，還是已經不在了。Keep Alive 的辦法是約好時間，到了還沒消息，就當作失去聯繫。</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 190" role="img" aria-labelledby="q-217-d-f1-t"><title id="q-217-d-f1-t">兩種情況。上面是透過網路連接，斷線時可能只看到沒有消息，所以需要計時器。下面是 PCIe，Host 可以直接讀 Register，Keep Alive 是選配。</title><defs><marker id="q-217-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="q-217-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="q-217-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><rect x="20" y="24" width="150" height="54" rx="4" class="qv-box "/><text x="95" y="56" text-anchor="middle" class="qv-text"><tspan x="95" dy="0">Host</tspan></text><rect x="590" y="24" width="150" height="54" rx="4" class="qv-box "/><text x="665" y="56" text-anchor="middle" class="qv-text"><tspan x="665" dy="0">controller</tspan></text><path d="M170 51 L586 51" class="qv-line qv-l-ink qv-dashed"/><text x="380" y="40" text-anchor="middle" class="qv-text"><tspan x="380" dy="0">網路，斷線時可能只是沒有消息</tspan></text><text x="380" y="74" text-anchor="middle" class="qv-text qv-accent"><tspan x="380" dy="0">要求用 Keep Alive</tspan></text><rect x="20" y="114" width="150" height="54" rx="4" class="qv-box "/><text x="95" y="146" text-anchor="middle" class="qv-text"><tspan x="95" dy="0">Host</tspan></text><rect x="590" y="114" width="150" height="54" rx="4" class="qv-box "/><text x="665" y="146" text-anchor="middle" class="qv-text"><tspan x="665" dy="0">controller</tspan></text><path d="M170 141 L586 141" class="qv-line qv-l-ink"/><text x="380" y="130" text-anchor="middle" class="qv-text"><tspan x="380" dy="0">PCIe，Host 可以直接讀 Register</tspan></text><text x="380" y="164" text-anchor="middle" class="qv-text qv-muted"><tspan x="380" dy="0">選配，預設關閉</tspan></text></svg></div><figcaption>示意圖。需要開啟的條件依 Base 2.4 §3.9，PCIe 的預設值依 Figure 481。</figcaption></figure>
+<p>在 PCIe 上，Host 懷疑 controller 出問題時，可以直接讀 CSTS（<a href="initialization.html#q-006">Q6</a>），所以沒有 Keep Alive 也有別的方法可用。這不表示它沒有用處：controller 支援的話，它仍然能讓 controller 發現 Host 已經當掉，不再繼續處理命令。</p>
+<p>回到那個失敗的命令。先讀 KAS，如果是 0，controller 沒有這個功能，拒絕是對的，該改的是 Host 程式。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">Keep Alive 只有網路儲存能用</th><td data-label="其實">PCIe 也可以用，只是選配，預設關閉</td></tr><tr><th scope="row" data-label="容易以為">PCIe 裝置不支援 Keep Alive，就是不符合規格</th><td data-label="其實">PCIe 沒有要求支援</td></tr><tr><th scope="row" data-label="容易以為">KAS 是逾時的時間</th><td data-label="其實">它是刻度，時間要用 KATO 設定</td></tr></tbody></table></div></section>
 </article>
-<article><h3>教學 2 · 流量模式觀察的是每個區間</h3><p>假設一筆長命令在第一個區間被取得，之後一直執行。這只能證明第一個區間有活動，不能替所有後續區間提供新活動證據。Host 需依模式的活動觀察與 Keep Alive 策略維持需求，不能把一筆尚未完成的命令當作永久保活。</p>
+<article class="qv-question" id="q-218" data-question="218" data-merged="221"><span class="qv-anchor" id="q-221"></span><h2><span class="qv-number">Q218 · Q221</span>設定的 Keep Alive 時間，讀回來為什麼不一樣？重設後還在嗎？</h2>
+<section><h3>答案</h3><p class="qv-answer">controller 會把 KATO 往上調整到它的刻度，太短的也會改成它能支援的最小值。所以設定之後，要用 Get Features 讀回真正使用的時間。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 §3.9.1（130 頁）</th><td data-label="看哪裡">第二段和第三段</td><td data-label="讀出什麼">太短會怎麼調，往上對齊刻度，怎麼讀回來</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 481（471 頁）</th><td data-label="看哪裡">KATO 欄位</td><td data-label="讀出什麼">單位、0 的意思、預設值</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §3.9.2（130 頁）</th><td data-label="看哪裡">列出的五個條件</td><td data-label="讀出什麼">什麼時候計時器才會真的動</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/features.html#figure-b466">Figure 466</a>（458 頁）</th><td data-label="看哪裡">Keep Alive Timer 那一列</td><td data-label="讀出什麼">沒有保存時，重設後不會保留</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>驗證報告寫著「設定 2 秒多一點，讀回 3 秒，資料不一致」。這個不一致是規格允許的，而且方向固定，只會變長。</p>
+<p>要調整的原因有兩個。每個 controller 的計時器有自己的刻度，KAS 說明一格是多少，設定值不在刻度上，就往上靠到下一格。另外，傳輸方式或 controller 可能有最短的限制，低於它就改用那個最小值。</p>
+<p>這樣處理對 Host 比較安全。如果往下調，Host 以為還有時間，controller 卻已經宣告逾時。</p>
+<p>設定成功，也不等於計時器馬上開始走。五個條件都成立，它才是啟用的：</p>
+<div class="qr-table qv-table qv-rows" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col">條件</th><th scope="col">白話的意思</th></tr></thead><tbody><tr><th scope="row" data-label="條件">CC.EN 是 1</th><td data-label="白話的意思">controller 已經啟用</td></tr><tr><th scope="row" data-label="條件">CSTS.RDY 是 1</th><td data-label="白話的意思">已經就緒</td></tr><tr><th scope="row" data-label="條件">CC.SHN 沒有要求關機</th><td data-label="白話的意思">Host 沒有要它關機</td></tr><tr><th scope="row" data-label="條件">CSTS.SHST 是一般運作</th><td data-label="白話的意思">沒有在關機</td></tr><tr><th scope="row" data-label="條件">KATO 不是 0</th><td data-label="白話的意思">有設定時間</td></tr></tbody></table></div>
+<p>少了任何一個，規格就要求 controller 不可以宣告逾時。所以關機或重設的過程中，不用擔心 Keep Alive 突然插進來。</p>
+<p>重設之後，重新初始化會讓前四個條件成立，剩下的是 KATO。這個 Feature 在 Figure 466 標示為不會保留，沒有保存過就回到預設值。PCIe 上就是關閉，Host 要自己再設定一次。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">讀回的時間比較長，是韌體的錯</th><td data-label="其實">規格要求往上調整，短的也會改成最小值</td></tr><tr><th scope="row" data-label="容易以為">關機等太久，會發生 Keep Alive 逾時</th><td data-label="其實">關機期間計時器不啟用</td></tr><tr><th scope="row" data-label="容易以為">KATO 設成 0，表示馬上逾時</th><td data-label="其實">0 表示關閉</td></tr><tr><th scope="row" data-label="容易以為">重設後計時器會接著用原來的時間</th><td data-label="其實">沒有保存就回到預設值，PCIe 上是關閉</td></tr></tbody></table></div></section>
 </article>
-<article><h3>教學 3 · 到期是controller狀態變化</h3><p>PCIe Keep Alive 到期會有指定錯誤記錄、停止處理及 CFS 等要求。這不是一般命令多等一下即可的延遲；Host 應保存時序與狀態，再按恢復流程重建通道。也不要套用本題範圍以外的傳輸資源清理規則。</p>
+<article class="qv-question" id="q-219" data-question="219" data-merged="222"><span class="qv-anchor" id="q-222"></span><h2><span class="qv-number">Q219 · Q222</span>一直都有讀寫，為什麼還是 Keep Alive 逾時？</h2>
+<section><h3>答案</h3><p class="qv-answer">因為這個 controller 只認 Keep Alive 命令。看 Identify 的 TBKAS，0 表示一般讀寫不算數，Host 仍然要定期送 Keep Alive。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/identify.html#figure-b338">Figure 338</a>（346 頁）</th><td data-label="看哪裡">TBKAS 位元</td><td data-label="讀出什麼">controller 用哪一種方式判斷</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §3.9.3.1（131 頁）</th><td data-label="看哪裡">重新計時的兩個條件</td><td data-label="讀出什麼">只有 Keep Alive 命令和重新設定才算數</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §3.9.4.1（132 頁）</th><td data-label="看哪裡">宣告逾時的三個條件</td><td data-label="讀出什麼">有流量時，怎麼判斷沒有逾時</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 90（133 頁）</th><td data-label="看哪裡">整張圖</td><td data-label="讀出什麼">用流量判斷時，最久要兩倍時間才會發現</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §3.9.3.2（131 頁）</th><td data-label="看哪裡">第二段</td><td data-label="讀出什麼">Host 應該多久送一次</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>壓力測試跑得正順，I/O 從來沒有停過，controller 卻忽然停止工作，Error Information 裡出現 Keep Alive Timeout Expired。直覺會說「明明一直有消息」，可是 controller 可能根本沒有把讀寫當成消息。</p>
+<p>規格有兩種判斷方式，差別就在什麼算數：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 270" role="img" aria-labelledby="q-219-d-f1-t"><title id="q-219-d-f1-t">同樣的流量，兩種判斷方式。只認命令時，讀寫不算，要收到 Keep Alive 命令才重新計時，所以逾時。看流量時，期間取得過任何命令就不算逾時。</title><defs><marker id="q-219-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="q-219-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="q-219-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><text x="10" y="40" text-anchor="start" class="qv-text"><tspan x="10" dy="0">送來的命令</tspan></text><rect x="170" y="20" width="70" height="32" rx="4" class="qv-box "/><text x="205" y="41" text-anchor="middle" class="qv-text"><tspan x="205" dy="0">讀</tspan></text><rect x="260" y="20" width="70" height="32" rx="4" class="qv-box "/><text x="295" y="41" text-anchor="middle" class="qv-text"><tspan x="295" dy="0">寫</tspan></text><rect x="350" y="20" width="70" height="32" rx="4" class="qv-box "/><text x="385" y="41" text-anchor="middle" class="qv-text"><tspan x="385" dy="0">讀</tspan></text><rect x="440" y="20" width="70" height="32" rx="4" class="qv-box "/><text x="475" y="41" text-anchor="middle" class="qv-text"><tspan x="475" dy="0">寫</tspan></text><rect x="530" y="20" width="70" height="32" rx="4" class="qv-box "/><text x="565" y="41" text-anchor="middle" class="qv-text"><tspan x="565" dy="0">讀</tspan></text><text x="10" y="124" text-anchor="start" class="qv-text"><tspan x="10" dy="0">只認命令</tspan></text><text x="10" y="144" text-anchor="start" class="qv-text qv-muted"><tspan x="10" dy="0">TBKAS=0</tspan></text><path d="M170 120 L600 120" class="qv-line qv-l-ink" marker-end="url(#q-219-d-f1-ink)"/><text x="385" y="108" text-anchor="middle" class="qv-text"><tspan x="385" dy="0">倒數沒有重新開始</tspan></text><text x="612" y="124" text-anchor="start" class="qv-text qv-accent"><tspan x="612" dy="0">逾時</tspan></text><text x="10" y="214" text-anchor="start" class="qv-text"><tspan x="10" dy="0">看流量</tspan></text><text x="10" y="234" text-anchor="start" class="qv-text qv-muted"><tspan x="10" dy="0">TBKAS=1</tspan></text><path d="M170 210 L380 210" class="qv-line qv-l-ink" marker-end="url(#q-219-d-f1-ink)"/><path d="M384 210 L594 210" class="qv-line qv-l-ink" marker-end="url(#q-219-d-f1-ink)"/><text x="277" y="198" text-anchor="middle" class="qv-text"><tspan x="277" dy="0">有命令，重新開始</tspan></text><text x="490" y="198" text-anchor="middle" class="qv-text"><tspan x="490" dy="0">有命令，重新開始</tspan></text><text x="612" y="214" text-anchor="start" class="qv-text"><tspan x="612" dy="0">沒有逾時</tspan></text></svg></div><figcaption>示意圖，依 Base 2.4 §3.9.3.1 和 §3.9.4.1 繪製。</figcaption></figure>
+<p>最保險的做法，是不管哪一種 controller，Host 都定期送 Keep Alive 命令。反過來就不行：controller 只認命令時，Host 不應該靠一般流量。</p>
+<p>送的時機要留餘地。controller 開始倒數和 Host 開始計時不是同一刻，命令在路上也要時間。只用命令時，規格建議每隔逾時時間的一半就送。Keep Alive 走 Admin Queue，所以也要記得留位置給它，Admin Queue 塞滿時會送不出去。</p>
+<p>看流量的方式還有一個特點，就是發現得比較慢。controller 每隔一段逾時時間才檢查一次，Host 剛好在檢查後不久消失，就要等到再下一次才會發現，最久接近兩倍的時間。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">有 I/O 就不會逾時</th><td data-label="其實">要看 TBKAS，0 的時候只有 Keep Alive 命令算數</td></tr><tr><th scope="row" data-label="容易以為">設成 10 秒，失聯 10 秒就一定會發現</th><td data-label="其實">看流量時，最久可能接近 20 秒</td></tr><tr><th scope="row" data-label="容易以為">快要逾時才送 Keep Alive 就好</th><td data-label="其實">規格建議用一半的時間當間隔，替延遲留餘地</td></tr><tr><th scope="row" data-label="容易以為">支援 TBKAS 就不能再送 Keep Alive 命令</th><td data-label="其實">可以送，兩種都算數</td></tr></tbody></table></div></section>
 </article>
-</section>
-<details class="qa-glossary st-glossary"><summary>需要時回顧本篇名詞</summary><dl><dt>Controller / namespace</dt><dd>controller 接收命令並管理存取；namespace 是命令可指定的一份邏輯儲存空間。NVM subsystem 則包含 controller 與非揮發儲存資源，同一 subsystem 可以有多個 controller。</dd><dt>SQ / CQ / SQE / CQE</dt><dd>Submission Queue（SQ）是提交佇列，Completion Queue（CQ）是完成佇列；SQE 與 CQE 分別是其中的一筆命令及完成項目。QID 識別 queue，CID 區分同一 SQ 中尚未完成的命令，NSID 則識別 namespace。</dd><dt>Register / Identify / Feature / Log</dt><dd>Register 提供可存取的控制或狀態資訊；Identify 查詢物件的能力與屬性；Feature 用來讀取或變更工作設定；Log Page 回報特定種類的狀態或紀錄。FID、LID、CNS、CSI 則分別用來選擇 Feature、Log Page、Identify 資料結構及命令集。</dd><dt>index / offset / zero-based</dt><dd>index 指出清單中的第幾筆，通常從 0 起算；offset 表示與起點相隔多遠，解讀時必須確認單位。若數量欄位採 zero-based 編碼，實際數量等於欄位值加 1；但不是所有欄位看到 0 都要加 1。Dword 是 4 bytes，1 byte 是 8 bits。</dd><dt>Scope / reset / retention</dt><dd>scope 表示操作影響哪些物件；retention 表示狀態是否保留。清除 CC.EN 所觸發的 Controller Reset，是 Controller Level Reset（CLR）的一種。同屬 CLR 的不同觸發方式，仍可能採用不同的 Register 保留規則。</dd></dl></details>
-<div class="qa-controls" hidden><label>搜尋本頁 <input type="search" id="qa-search" placeholder="題號、欄位或關鍵字"></label><button type="button" data-expand="true">展開全部解答</button><button type="button" data-expand="false">收合全部解答</button><output id="qa-count" aria-live="polite"></output></div>
-<section id="question-index"><h2>本冊題目</h2><ol class="qa-index">
-<li><a href="#q-217">Q217 · PCIe Host 如何確認 Keep Alive 支援？</a></li>
-<li><a href="#q-218">Q218 · Keep Alive Timer 如何設定、調整與停用？</a></li>
-<li><a href="#q-219">Q219 · Host 如何在 Timer 到期前維持 Keep Alive？</a></li>
-<li><a href="#q-220">Q220 · Keep Alive Timeout 後，Controller 必須做哪些清理？</a></li>
-<li><a href="#q-221">Q221 · Controller Reset 後，是否要重新設定 Keep Alive？</a></li>
-<li><a href="#q-222">Q222 · Command Based 與 Traffic Based Keep Alive 有何不同？</a></li>
-</ol></section>
-<article class="qa-question" id="q-217" data-question="217" data-answer-kind="lookup"><h2><a class="qa-qid" href="#q-217">Q217</a> PCIe Host 如何確認 Keep Alive 支援？</h2>
-
-<details open class="qa-answer" id="q-217-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-217-a-01">Keep Alive 是通訊存活監測，不是每筆 I/O 的執行期限。PCIe 不要求所有 SSD 都啟用它。</p><div class="qa-sections">
-<section class="qa-section" id="q-217-s-01" data-answer-section="1"><h3><span>1.</span> 要查哪個對象、哪份資料</h3>
-<span class="qa-anchor" id="q-217-a-02"></span><p>每個 controller 各自有 Timer，不能以另一個 controller 的活動替代。</p>
-<span class="qa-anchor" id="q-217-a-03"></span><p>Identify.KAS 非零表示支援，並給出以 100 ms 為單位的設定粒度；CTRATT.TBKAS 表示 Traffic Based 模式。</p>
-<span class="qa-anchor" id="q-217-a-04"></span><p>支援 Timer 就必須支援 Keep Alive 命令；設定透過 FID0Fh.KATO，單位為毫秒。</p>
-</section>
-<section class="qa-section" id="q-217-s-02" data-answer-section="2"><h3><span>2.</span> 查詢順序與回覆判讀</h3>
-<span class="qa-anchor" id="q-217-a-05"></span><p>先讀 KAS，再判斷模式及需要的 KATO，最後 Get 確認實際採用值。</p>
-<span class="qa-anchor" id="q-217-a-06"></span><p>PCIe 的預設 KATO=0，即停用；支援能力非零與目前有啟用，是不同資訊。</p>
-</section>
-<section class="qa-section" id="q-217-s-03" data-answer-section="3"><h3><span>3.</span> 證據不足或不一致時怎麼判斷</h3>
-<span class="qa-anchor" id="q-217-a-07"></span><p>KAS=0 時不能要求它接受 Keep Alive 或 Timer 設定；依實際不支援的 Opcode／Feature 回應判讀。</p>
-<span class="qa-anchor" id="q-217-a-16"></span><p>KAS、TBKAS、Commands Supported and Effects 與實際 FID 行為需一致。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>FID</dt><dd>Feature Identifier，功能識別碼</dd></div></dl>
-<span class="qa-anchor" id="q-217-a-17"></span><p>先檢查是否誤把 PCIe 的選配能力當成所有裝置的必要功能。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-keepalive">Base 2.4 §3.9 (common and PCIe rules), 5.2.30.1.9</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-feature">Base 2.4 §4.4</a> · <a href="#ref-setfeat">Base 2.4 §5.2.30.1 (common fields, scope and persistence)</a> · <a href="#ref-commrecovery">Base 2.4 §9.1–9.6.2.1 (PCIe-applicable rules; stop before 9.6.2.2)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-217-a-08"></span><span class="qa-anchor" id="q-217-a-09"></span><span class="qa-anchor" id="q-217-a-10"></span><span class="qa-anchor" id="q-217-a-11"></span><span class="qa-anchor" id="q-217-a-12"></span><span class="qa-anchor" id="q-217-a-13"></span><span class="qa-anchor" id="q-217-a-14"></span><span class="qa-anchor" id="q-217-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-keepalive">Base 2.4 §3.9 (common and PCIe rules), 5.2.30.1.9</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-feature">Base 2.4 §4.4</a> · <a href="#ref-setfeat">Base 2.4 §5.2.30.1 (common fields, scope and persistence)</a> · <a href="#ref-commrecovery">Base 2.4 §9.1–9.6.2.1 (PCIe-applicable rules; stop before 9.6.2.2)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-218" data-question="218" data-answer-kind="process"><h2><a class="qa-qid" href="#q-218">Q218</a> Keep Alive Timer 如何設定、調整與停用？</h2>
-
-<details open class="qa-answer" id="q-218-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-218-a-01">Host 設定可容忍的通訊空窗；controller 依支援粒度採用可實作的值。</p><div class="qa-sections">
-<section class="qa-section" id="q-218-s-01" data-answer-section="1"><h3><span>1.</span> 操作前先準備什麼</h3>
-<span class="qa-anchor" id="q-218-a-02"></span><p>設定作用於此 controller，不是整個 subsystem 的共同 I/O timeout。</p>
-<span class="qa-anchor" id="q-218-a-03"></span><p>先讀 KAS 與目前 FID0Fh.KATO，並確認 Feature 的保存能力。</p>
-<span class="qa-anchor" id="q-218-a-04"></span><p>Set Features CDW11.KATO 指定毫秒；controller 必須向上取到 KAS 的粒度。非零值低於實作最小值時，採最小值。</p>
-</section>
-<section class="qa-section" id="q-218-s-02" data-answer-section="2"><h3><span>2.</span> 先後順序與完成條件</h3>
-<span class="qa-anchor" id="q-218-a-05"></span><p>Set 成功後 Get 讀實際值，再更新 Host 的發送排程；PCIe 可設 KATO=0 停用。</p>
-<span class="qa-anchor" id="q-218-a-06"></span><p>例如 KAS=10 表示 1000 ms 粒度，要求 1500 ms 會向上成 2000 ms，前提是沒有更大的最小值。</p>
-</section>
-<section class="qa-section" id="q-218-s-03" data-answer-section="3"><h3><span>3.</span> 未符合條件時如何處理</h3>
-<span class="qa-anchor" id="q-218-a-07"></span><p>若要求超過適用傳輸允許的最大值，回 Keep Alive Timeout Invalid 且保留原設定；不能自行替 PCIe 編造固定最大限制。</p>
-<span class="qa-anchor" id="q-218-a-16"></span><p>Get 的回值可合法大於要求值；只有確認粒度與最小值後，才能判定調整是否不合理。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-keepalive">Base 2.4 §3.9 (common and PCIe rules), 5.2.30.1.9</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-feature">Base 2.4 §4.4</a> · <a href="#ref-setfeat">Base 2.4 §5.2.30.1 (common fields, scope and persistence)</a> · <a href="#ref-commrecovery">Base 2.4 §9.1–9.6.2.1 (PCIe-applicable rules; stop before 9.6.2.2)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-218-a-17"></span><span class="qa-anchor" id="q-218-a-08"></span><span class="qa-anchor" id="q-218-a-09"></span><span class="qa-anchor" id="q-218-a-10"></span><span class="qa-anchor" id="q-218-a-11"></span><span class="qa-anchor" id="q-218-a-12"></span><span class="qa-anchor" id="q-218-a-13"></span><span class="qa-anchor" id="q-218-a-14"></span><span class="qa-anchor" id="q-218-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-keepalive">Base 2.4 §3.9 (common and PCIe rules), 5.2.30.1.9</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-feature">Base 2.4 §4.4</a> · <a href="#ref-setfeat">Base 2.4 §5.2.30.1 (common fields, scope and persistence)</a> · <a href="#ref-commrecovery">Base 2.4 §9.1–9.6.2.1 (PCIe-applicable rules; stop before 9.6.2.2)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-219" data-question="219" data-answer-kind="process"><h2><a class="qa-qid" href="#q-219">Q219</a> Host 如何在 Timer 到期前維持 Keep Alive？</h2>
-
-<details open class="qa-answer" id="q-219-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-219-a-01">預留時間餘裕，才能容納排程、命令處理與傳輸延遲；在最後一刻送出不代表 controller 已及時處理。</p><div class="qa-sections">
-<section class="qa-section" id="q-219-s-01" data-answer-section="1"><h3><span>1.</span> 操作前先準備什麼</h3>
-<span class="qa-anchor" id="q-219-a-02"></span><p>只有 EN=1、RDY=1、SHN=00b、SHST=00b 且 KATO 非零時 Timer 才 active。</p>
-<span class="qa-anchor" id="q-219-a-03"></span><p>讀實際 KATO，並確認 Command Based 或 Traffic Based 模式。</p>
-<span class="qa-anchor" id="q-219-a-04"></span><p>Command Based 的 controller 在 Keep Alive 成功完成，或成功設定非零 KATO 時重新計時；普通 Read 不會替代它。</p>
-</section>
-<section class="qa-section" id="q-219-s-02" data-answer-section="2"><h3><span>2.</span> 先後順序與完成條件</h3>
-<span class="qa-anchor" id="q-219-a-05"></span><p>Host 建議每 KATT/2 送 Keep Alive，並在 Admin SQ 保留可提交空間；調整 KATO 成功後也更新排程。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>SQ</dt><dd>Submission Queue，提交佇列</dd></div></dl>
-<span class="qa-anchor" id="q-219-a-06"></span><p>持續收到成功 Completion 能證明這條通訊路徑仍能往返；不是證明每筆媒體操作都已完成。</p>
-</section>
-<section class="qa-section" id="q-219-s-03" data-answer-section="3"><h3><span>3.</span> 未符合條件時如何處理</h3>
-<span class="qa-anchor" id="q-219-a-07"></span><p>Keep Alive 自己長時間沒有 Completion 時，Host 依其送出後 KATT 的判斷與恢復規則處理，不能無限補送來掩蓋失聯。</p>
-<span class="qa-anchor" id="q-219-a-16"></span><p>把 Host 送出、controller 完成與 Host 收到的時間分開，才能解釋兩端觀察差異。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-keepalive">Base 2.4 §3.9 (common and PCIe rules), 5.2.30.1.9</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-feature">Base 2.4 §4.4</a> · <a href="#ref-setfeat">Base 2.4 §5.2.30.1 (common fields, scope and persistence)</a> · <a href="#ref-commrecovery">Base 2.4 §9.1–9.6.2.1 (PCIe-applicable rules; stop before 9.6.2.2)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-219-a-17"></span><span class="qa-anchor" id="q-219-a-08"></span><span class="qa-anchor" id="q-219-a-09"></span><span class="qa-anchor" id="q-219-a-10"></span><span class="qa-anchor" id="q-219-a-11"></span><span class="qa-anchor" id="q-219-a-12"></span><span class="qa-anchor" id="q-219-a-13"></span><span class="qa-anchor" id="q-219-a-14"></span><span class="qa-anchor" id="q-219-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-keepalive">Base 2.4 §3.9 (common and PCIe rules), 5.2.30.1.9</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-feature">Base 2.4 §4.4</a> · <a href="#ref-setfeat">Base 2.4 §5.2.30.1 (common fields, scope and persistence)</a> · <a href="#ref-commrecovery">Base 2.4 §9.1–9.6.2.1 (PCIe-applicable rules; stop before 9.6.2.2)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-220" data-question="220" data-answer-kind="lifecycle"><h2><a class="qa-qid" href="#q-220">Q220</a> Keep Alive Timeout 後，Controller 必須做哪些清理？</h2>
-
-<details open class="qa-answer" id="q-220-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-220-a-01">Timeout 清理讓失去可靠通訊的 controller 停止繼續處理命令，降低 Host 轉移工作後仍有舊操作進行的風險。</p><div class="qa-sections">
-<section class="qa-section" id="q-220-s-01" data-answer-section="1"><h3><span>1.</span> 先界定觸發方式與影響對象</h3>
-<span class="qa-anchor" id="q-220-a-02"></span><p>本題只列 PCIe 適用動作；它不刪 namespace、不執行 Sanitize，也不承諾回復已寫入資料。</p>
-<span class="qa-anchor" id="q-220-a-03"></span><p>查 Identify.CQT、CSTS.CFS 與 Error Information，並保留 outstanding 清單。</p>
-</section>
-<section class="qa-section" id="q-220-s-02" data-answer-section="2"><h3><span>2.</span> 哪些狀態改變，恢復後怎麼處理</h3>
-<span class="qa-anchor" id="q-220-a-04"></span><p>規範要求在 CQT 內記錄 Keep Alive Timeout Expired、停止命令處理，並設 CSTS.CFS=1。</p>
-<span class="qa-anchor" id="q-220-a-05"></span><p>Host 停止提交到該路徑，保存可取得的狀態，再依通訊恢復與 Reset 流程重建。</p>
-<span class="qa-anchor" id="q-220-a-06"></span><p>完成清理表示停止處理；不代表每筆 outstanding 都會取得成功或錯誤 CQE。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>CQE</dt><dd>Completion Queue Entry，佇列中的完成項目</dd></div></dl>
-</section>
-<section class="qa-section" id="q-220-s-03" data-answer-section="3"><h3><span>3.</span> 如何驗證保留或恢復結果</h3>
-<span class="qa-anchor" id="q-220-a-07"></span><p>不能以 Keep Alive Timeout 直接指定舊 Write「沒有執行」，也不能假設所有舊命令可以安全原樣重送。</p>
-<span class="qa-anchor" id="q-220-a-16"></span><p>CFS、Error entry 與清理時間應一致，資料操作則另查實際效果與重試相依性。</p>
-<span class="qa-anchor" id="q-220-a-17"></span><p>先確認逾時是 Host 自己判斷，還是 controller 已偵測並完成清理。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-keepalive">Base 2.4 §3.9 (common and PCIe rules), 5.2.30.1.9</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-feature">Base 2.4 §4.4</a> · <a href="#ref-setfeat">Base 2.4 §5.2.30.1 (common fields, scope and persistence)</a> · <a href="#ref-commrecovery">Base 2.4 §9.1–9.6.2.1 (PCIe-applicable rules; stop before 9.6.2.2)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-220-a-08"></span><span class="qa-anchor" id="q-220-a-09"></span><span class="qa-anchor" id="q-220-a-10"></span><span class="qa-anchor" id="q-220-a-11"></span><span class="qa-anchor" id="q-220-a-12"></span><span class="qa-anchor" id="q-220-a-13"></span><span class="qa-anchor" id="q-220-a-14"></span><span class="qa-anchor" id="q-220-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-keepalive">Base 2.4 §3.9 (common and PCIe rules), 5.2.30.1.9</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-feature">Base 2.4 §4.4</a> · <a href="#ref-setfeat">Base 2.4 §5.2.30.1 (common fields, scope and persistence)</a> · <a href="#ref-commrecovery">Base 2.4 §9.1–9.6.2.1 (PCIe-applicable rules; stop before 9.6.2.2)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-221" data-question="221" data-answer-kind="lifecycle"><h2><a class="qa-qid" href="#q-221">Q221</a> Controller Reset 後，是否要重新設定 Keep Alive？</h2>
-
-<details open class="qa-answer" id="q-221-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-221-a-01">Reset 結束舊命令環境，但 Timer 的恢復還取決於 Feature 保存與持續性，不能只因記得舊 KATO 就直接沿用排程。</p><div class="qa-sections">
-<section class="qa-section" id="q-221-s-01" data-answer-section="1"><h3><span>1.</span> 先界定觸發方式與影響對象</h3>
-<span class="qa-anchor" id="q-221-a-02"></span><p>針對被重設的 controller，重新確認設定與 Timer active 條件。</p>
-<span class="qa-anchor" id="q-221-a-03"></span><p>查恢復後 Current KATO、支援能力及適用的 Saved／Default 規則。</p>
-</section>
-<section class="qa-section" id="q-221-s-02" data-answer-section="2"><h3><span>2.</span> 哪些狀態改變，恢復後怎麼處理</h3>
-<span class="qa-anchor" id="q-221-a-04"></span><p>Timer 在 EN／RDY／SHN／SHST 任一條件不符時 inactive；再次由 inactive 轉 active 時初始化為有效 KATO。</p>
-<span class="qa-anchor" id="q-221-a-05"></span><p>完成初始化，Get 確認 KATO；若為 0 而 Host 需要啟用，再 Set 非零值並讀回，然後重啟 Host 維護排程。</p>
-<span class="qa-anchor" id="q-221-a-06"></span><p>Host 排程與 controller 的實際值、模式及新使用期間一致。</p>
-</section>
-<section class="qa-section" id="q-221-s-03" data-answer-section="3"><h3><span>3.</span> 如何驗證保留或恢復結果</h3>
-<span class="qa-anchor" id="q-221-a-07"></span><p>Reset 前尚未完成的 Keep Alive 不能拿舊 CQE bytes 當成 Reset 後成功的存活證據。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>CQE</dt><dd>Completion Queue Entry，佇列中的完成項目</dd></div></dl>
-<span class="qa-anchor" id="q-221-a-16"></span><p>重設前後比較的是設定恢復規則，不是要求倒數值接續到最後一毫秒。</p>
-<span class="qa-anchor" id="q-221-a-17"></span><p>先讀 Current KATO，再決定是否需要重設值，避免把「必須重查」誤寫成所有裝置都「必須重設同一值」。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-keepalive">Base 2.4 §3.9 (common and PCIe rules), 5.2.30.1.9</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-feature">Base 2.4 §4.4</a> · <a href="#ref-setfeat">Base 2.4 §5.2.30.1 (common fields, scope and persistence)</a> · <a href="#ref-commrecovery">Base 2.4 §9.1–9.6.2.1 (PCIe-applicable rules; stop before 9.6.2.2)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-221-a-08"></span><span class="qa-anchor" id="q-221-a-09"></span><span class="qa-anchor" id="q-221-a-10"></span><span class="qa-anchor" id="q-221-a-11"></span><span class="qa-anchor" id="q-221-a-12"></span><span class="qa-anchor" id="q-221-a-13"></span><span class="qa-anchor" id="q-221-a-14"></span><span class="qa-anchor" id="q-221-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-keepalive">Base 2.4 §3.9 (common and PCIe rules), 5.2.30.1.9</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-feature">Base 2.4 §4.4</a> · <a href="#ref-setfeat">Base 2.4 §5.2.30.1 (common fields, scope and persistence)</a> · <a href="#ref-commrecovery">Base 2.4 §9.1–9.6.2.1 (PCIe-applicable rules; stop before 9.6.2.2)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-222" data-question="222" data-answer-kind="compare"><h2><a class="qa-qid" href="#q-222">Q222</a> Command Based 與 Traffic Based Keep Alive 有何不同？</h2>
-
-<details open class="qa-answer" id="q-222-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-222-a-01">兩種方式判斷存活的證據不同：前者靠專用命令，後者可利用一般命令流量。</p><div class="qa-sections">
-<section class="qa-section" id="q-222-s-01" data-answer-section="1"><h3><span>1.</span> 差別在哪裡</h3>
-<span class="qa-anchor" id="q-222-a-02"></span><p>模式由支援 Keep Alive 的 controller.TBKAS 決定，不是 Host 任意忽略專用命令就算啟用 Traffic Based。</p>
-<span class="qa-anchor" id="q-222-a-04"></span><p>Traffic Based 的 controller 看每個 KATT 區間是否曾 fetched Admin 或 I/O command；Host 則用已提交且已處理 Completion 的活動作為省略 Keep Alive 的證據。</p>
-</section>
-<section class="qa-section" id="q-222-s-02" data-answer-section="2"><h3><span>2.</span> 如何選擇與確認</h3>
-<span class="qa-anchor" id="q-222-a-03"></span><p>確認 KAS 非零與 CTRATT.TBKAS；TBKAS=0 使用 Command Based。</p>
-<span class="qa-anchor" id="q-222-a-05"></span><p>Host 在 Traffic Based 模式建議每 KATT/4 檢查是否需送專用命令；沒有足夠活動時仍送 Keep Alive。</p>
-<span class="qa-anchor" id="q-222-a-06"></span><p>一個區間有取得命令，controller 可開始下一區間，因此最後一次 fetched 後到偵測 Timeout 可能接近 2×KATT。</p>
-</section>
-<section class="qa-section" id="q-222-s-03" data-answer-section="3"><h3><span>3.</span> 比較時要保留的條件</h3>
-<span class="qa-anchor" id="q-222-a-07"></span><p>不能要求 Traffic Based 在最後一筆命令後剛好 KATT 就一定 Timeout，也不能只因一筆長命令仍 outstanding 就認為每個後續區間都有新流量。</p>
-<span class="qa-anchor" id="q-222-a-16"></span><p>依 fetched、completed 與區間邊界核對，不把「Host 已寫 SQE」當成 controller 已取得。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>SQE</dt><dd>Submission Queue Entry，佇列中的命令項目</dd></div></dl>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-keepalive">Base 2.4 §3.9 (common and PCIe rules), 5.2.30.1.9</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-feature">Base 2.4 §4.4</a> · <a href="#ref-setfeat">Base 2.4 §5.2.30.1 (common fields, scope and persistence)</a> · <a href="#ref-commrecovery">Base 2.4 §9.1–9.6.2.1 (PCIe-applicable rules; stop before 9.6.2.2)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-222-a-17"></span><span class="qa-anchor" id="q-222-a-08"></span><span class="qa-anchor" id="q-222-a-09"></span><span class="qa-anchor" id="q-222-a-10"></span><span class="qa-anchor" id="q-222-a-11"></span><span class="qa-anchor" id="q-222-a-12"></span><span class="qa-anchor" id="q-222-a-13"></span><span class="qa-anchor" id="q-222-a-14"></span><span class="qa-anchor" id="q-222-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-keepalive">Base 2.4 §3.9 (common and PCIe rules), 5.2.30.1.9</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-feature">Base 2.4 §4.4</a> · <a href="#ref-setfeat">Base 2.4 §5.2.30.1 (common fields, scope and persistence)</a> · <a href="#ref-commrecovery">Base 2.4 §9.1–9.6.2.1 (PCIe-applicable rules; stop before 9.6.2.2)</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-
-<section id="source-index"><h2>原文定位與既有圖表判讀</h2><p>Base 的文件頁碼等於 PDF 頁碼減 26；NVM 與 PCIe 兩份規格的文件頁碼則與 PDF 頁碼相同。以下依提供的 PDF 本文列出章節、頁碼及 Figure 編號。若同一頁包含其他主題，只引用本題需要的定義，不納入 Fabrics 或 PCIe Link、封包內容。</p><ul class="qa-references">
-<li id="ref-reset"><strong>Base 2.4 · §3.7.1–3.7.4</strong><br>文件頁 120–124 · PDF 146–150</li>
-<li id="ref-keepalive"><strong>Base 2.4 · §3.9 (common and PCIe rules), 5.2.30.1.9</strong><br>文件頁 129–135, 471 · PDF 155–161, 497 · Figure 481</li>
-<li id="ref-status"><strong>Base 2.4 · §4.2.3</strong><br>文件頁 145–155 · PDF 171–181 · Figure 101–105</li>
-<li id="ref-feature"><strong>Base 2.4 · §4.4</strong><br>文件頁 166–169 · PDF 192–195 · Figure 126–127</li>
-<li id="ref-aer"><strong>Base 2.4 · §5.2.2</strong><br>文件頁 183–190 · PDF 209–216 · Figure 150–156</li>
-<li id="ref-error"><strong>Base 2.4 · §5.2.13.1.2</strong><br>文件頁 218–220 · PDF 244–246 · Figure 212</li>
-<li id="ref-pel"><strong>Base 2.4 · §5.2.13.1.14 (header, reset, hardware, Set Feature events)</strong><br>文件頁 244–256, 258, 262–264 · PDF 270–282, 284, 288–290 · Figure 232–244, 246, 252–253</li>
-<li id="ref-idctrl"><strong>Base 2.4 · §5.2.14.2.1</strong><br>文件頁 340–387 · PDF 366–413 · Figure 338–341</li>
-<li id="ref-setfeat"><strong>Base 2.4 · §5.2.30.1 (common fields, scope and persistence)</strong><br>文件頁 456–460 · PDF 482–486 · Figure 463–466</li>
-<li id="ref-commrecovery"><strong>Base 2.4 · §9.1–9.6.2.1 (PCIe-applicable rules; stop before 9.6.2.2)</strong><br>文件頁 825–828 · PDF 851–854</li>
-</ul><h3>需要看欄位圖時</h3><p>以下連結可開啟對應的圖表教學，查閱欄位及判讀方式。每張圖保留固定的教學位置，方便之後反覆查詢。</p><ul>
-<li><a href="../nvme-quick-reference/command.html#figure-b101">Base 2.4 Figure 101 · Completion Queue Entry: Status Field</a></li>
-<li><a href="../nvme-quick-reference/command.html#figure-b104">Base 2.4 Figure 104 · Status Code – Command Specific Status Values</a></li>
-<li><a href="../nvme-quick-reference/identify.html#figure-b338">Base 2.4 Figure 338 · Identify – Identify Controller Data Structure, I/O Command Set Independent</a></li>
-</ul><details><summary>使用的原始文件</summary><ul class="qr-sources">
-<li>NVM Express Base Specification · Revision 2.4 · 2026-07-31<br><code>NVM-Express-Base-Specification-Revision-2.4-Ratified-2026.07.31.pdf</code></li>
-<li>NVM Express NVM Command Set Specification · Revision 1.3 · 2026-07-31<br><code>NVM-Express-NVM-Command-Set-Specification-Revision-1.3-Ratified-2026.07.31.pdf</code></li>
-<li>NVM Express NVMe over PCIe Transport Specification · Revision 1.4 · 2026-07-31<br><code>NVM-Express-NVMe-over-PCIe-Transport-Specification-Revision-1.4-Ratified-2026.07.31.pdf</code></li>
-</ul></details></section>
-</main>
-<nav class="qr-top" aria-label="題庫與版本"><a href="#content">跳到內容</a><a href="index.html">題庫總索引</a><a href="/nvme/question-bank/keep-alive/zh-tw/">Pages 中文</a><a href="/nvme/question-bank/keep-alive/en/">English</a></nav>
-</div>
+<article class="qv-question" id="q-220" data-question="220" data-merged=""><h2><span class="qv-number">Q220</span>Keep Alive 逾時之後，Host 會看到什麼？</h2>
+<section><h3>答案</h3><p class="qv-answer">controller 會停止處理命令、設定 CSTS.CFS，並在 Error Information 記下 Keep Alive Timeout Expired。Host 看到的是命令都沒有回應。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 §3.9.5（134–135 頁）</th><td data-label="看哪裡">列出的動作</td><td data-label="讀出什麼">controller 逾時後一定要做哪幾件事</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/identify.html#figure-b338">Figure 338</a>（366 頁）</th><td data-label="看哪裡">CQT 欄位</td><td data-label="讀出什麼">停下所有命令預期最久要多久</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §9.5（825–826 頁）</th><td data-label="看哪裡">整節</td><td data-label="讀出什麼">CFS 為 1 時怎麼恢復</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §9.6.1（826–827 頁）</th><td data-label="看哪裡">第一段的清單</td><td data-label="讀出什麼">Host 自己怎麼判斷失去聯繫</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>除錯會議上，韌體的人說「是 Host 沒送 Keep Alive」，驅動程式的人說「是 controller 先不回應」。要分出先後，就看 controller 留下的痕跡。</p>
+<p>逾時之後，controller 必須做的事有固定的內容：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 150" role="img" aria-labelledby="q-220-d-f1-t"><title id="q-220-d-f1-t">逾時後的動作：記一筆 Error Information，停止處理命令，設定 CSTS.CFS。三件事要在 CQT 的時間內完成。之後由 Host 重設並重新初始化。</title><defs><marker id="q-220-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="q-220-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="q-220-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><rect x="10" y="40" width="110" height="60" rx="4" class="qv-box "/><text x="65" y="75" text-anchor="middle" class="qv-text"><tspan x="65" dy="0">逾時</tspan></text><path d="M120 70 L146 70" class="qv-line qv-l-accent" marker-end="url(#q-220-d-f1-accent)"/><rect x="150" y="24" width="330" height="92" rx="4" class="qv-box qv-soft"/><text x="315" y="55" text-anchor="middle" class="qv-text"><tspan x="315" dy="0">記下 Keep Alive Timeout Expired</tspan><tspan x="315" dy="20">停止處理命令</tspan><tspan x="315" dy="20">CSTS.CFS 設為 1</tspan></text><path d="M480 70 L506 70" class="qv-line qv-l-accent" marker-end="url(#q-220-d-f1-accent)"/><rect x="510" y="40" width="240" height="60" rx="4" class="qv-box "/><text x="630" y="75" text-anchor="middle" class="qv-text"><tspan x="630" dy="0">Host 重設，重新初始化</tspan></text><text x="315" y="138" text-anchor="middle" class="qv-text qv-muted"><tspan x="315" dy="0">要在 CQT 的時間內做完</tspan></text></svg></div><figcaption>依 Base 2.4 §3.9.5 和 §9.5 整理。方框內三件事沒有表示先後。</figcaption></figure>
+<p>所以線索很清楚。Error Information 裡有 Keep Alive Timeout Expired，表示 controller 是因為太久沒收到消息才停下來，接著要查 Host 為什麼沒送，例如程式卡住，或者誤以為一般讀寫就夠了（<a href="#q-219">Q219</a>）。沒有這一筆，CFS 卻是 1，才往 controller 內部的錯誤去查。</p>
+<p>看紀錄要趕快。重設之後，Error Information 的內容建議清空，所以先讀再重設。</p>
+<p>還沒完成的命令也要小心。controller 說它停止了，不代表那些命令都沒做。Host 想改由另一個 controller 重送寫入時，要先確定舊的不會再生效，理由和例子在 <a href="recovery.html#q-115">Q115</a>。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">逾時後 controller 會自己恢復</th><td data-label="其實">它會停下來，等 Host 重設</td></tr><tr><th scope="row" data-label="容易以為">CFS 是 1，就是 controller 故障</th><td data-label="其實">Keep Alive 逾時也必須設定 CFS</td></tr><tr><th scope="row" data-label="容易以為">逾時之後，舊命令都會收到失敗的 CQE</th><td data-label="其實">controller 停止處理命令，不保證會回覆</td></tr><tr><th scope="row" data-label="容易以為">逾時的那一刻，所有命令就立刻停止</th><td data-label="其實">規格給 CQT 這段時間讓它停下來</td></tr></tbody></table></div></section>
+</article>
+</main></div>
 <script>
 (function(){
- const root=document.querySelector('.nvme-qa'); if(!root)return;
- root.querySelectorAll('.qa-controls').forEach(x=>x.hidden=false);
- root.querySelectorAll('[data-expand]').forEach(b=>b.addEventListener('click',()=>root.querySelectorAll('.qa-answer').forEach(d=>d.open=b.dataset.expand==='true')));
- const input=root.querySelector('#qa-search'),items=[...root.querySelectorAll('.qa-question,.qa-search-item')],output=root.querySelector('#qa-count');
- if(input)input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();let n=0;items.forEach(el=>{el.hidden=!el.textContent.toLowerCase().includes(q);if(!el.hidden)n++;});output.textContent=n+' / '+items.length;});
- function reveal(){let el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el){for(let p=el;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}el.hidden=false;}}
- addEventListener('hashchange',reveal);reveal();
- let printState=[];addEventListener('beforeprint',()=>{printState=[...root.querySelectorAll('details')].map(d=>[d,d.open]);printState.forEach(([d])=>d.open=true);});addEventListener('afterprint',()=>printState.forEach(([d,open])=>d.open=open));
- const toggle=root.querySelector('[data-theme-toggle]');if(toggle)toggle.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=dark?'light':'dark';});
+ const id=location.hash.slice(1),old=/^(q-\d{3})-a-\d{2}$/.exec(id);
+ if(old&&!document.getElementById(id))location.replace('#'+old[1]);
+ const toggle=document.querySelector('[data-theme-toggle]'),root=document.documentElement;
+ if(toggle)toggle.addEventListener('click',()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';});
 })();
 </script>
 </body></html>

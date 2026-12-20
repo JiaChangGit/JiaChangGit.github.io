@@ -145,8 +145,8 @@ html[data-theme="light"] .nvme-quickref { --qr-paper:#f0f4f7; --qr-surface:#fff;
 html .qv .qv-table,html .qv .qv-table table {background:transparent;border-radius:0;}
 html .qv .qv-table table,html .qv .qv-table :is(tr,th,td) {border-left:0;border-right:0;border-top:0;}
 html .qv .qv-table :is(th,td) {background:transparent;padding:.6rem .8rem .6rem 0;min-width:7.5em;border-bottom:1px solid var(--st-line);font-size:.95em;line-height:1.7;}
-.qv .qv-table thead th {position:static;color:var(--st-muted);font-weight:600;font-size:.88em;}
-.qv .qv-table tbody th {font-weight:600;}
+.qv .qv-table thead th {position:static;color:var(--st-muted);font-weight:400;font-size:.88em;}
+.qv .qv-table tbody th {font-weight:400;}
 html .qv .qv-table :is(th,td) {overflow-wrap:normal;}
 .qv .qv-table table {min-width:33em;}
 html .qv .st-specs {font-size:.8em;}
@@ -157,9 +157,9 @@ html .qv .qv-table tbody tr:last-child :is(th,td) {border-bottom:0;}
 .qv .qv-figure figcaption {margin-top:.5rem;font-size:.88em;line-height:1.7;color:var(--st-muted);}
 .qv .qv-text {fill:var(--st-ink);font-size:14px;}
 .qv .qv-text.qv-small {font-size:12px;}
-.qv .qv-text.qv-strong {font-weight:700;}
+.qv .qv-text.qv-strong {font-size:15px;}
 .qv .qv-text.qv-muted {fill:var(--st-muted);}
-.qv .qv-text.qv-accent {fill:var(--st-accent);font-weight:700;}
+.qv .qv-text.qv-accent {fill:var(--st-accent);}
 .qv .qv-text.qv-mono {font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;}
 .qv .qv-box {fill:var(--st-surface);stroke:var(--st-muted);stroke-width:1;}
 .qv .qv-box.qv-soft {fill:var(--st-soft);stroke:var(--st-accent);}
@@ -175,7 +175,8 @@ html .qv .qv-table tbody tr:last-child :is(th,td) {border-bottom:0;}
 .qv .qv-more {margin:.4rem 0 0;}
 @media print {.qv .qv-top{display:none}.qv .qv-figure{break-inside:avoid}.qv .qv-figure svg{min-width:0}}
 .qv .qv-question h3 {margin:1.6em 0 .4em;color:var(--st-accent);font-size:1em;font-weight:700;}
-.qv .qv-answer {font-size:1.08em;font-weight:600;}
+/* Bold is kept for headings and one sentence per question (2026-12-20), so the answer stands out by size alone. */
+.qv .qv-answer {font-size:1.12em;}
 /* The abbreviation boxes of the older volumes: keep a term on the same line as its definition. */
 .nvme-qa .st-terms dt {margin:0;}
 .nvme-qa .st-terms > div {align-items:baseline;}
@@ -272,7 +273,7 @@ html[data-theme="dark"] .spec-teaching[data-spec-series="nvme"] { --st-accent:#7
 <section><h3>解說</h3><p>Host 和 controller 第一次見面時，彼此都不了解對方。NVMe 的做法是讓 controller 先自我介紹，再由 Host 決定怎麼合作。四個暫存器剛好分擔這件事：</p>
 <figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 250" role="img" aria-labelledby="q-001-d-f1-t"><title id="q-001-d-f1-t">controller 用 VS 和 CAP 說明自己，Host 看過之後把選擇寫進 CC，controller 再用 CSTS 回報目前的狀態。</title><defs><marker id="q-001-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="q-001-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="q-001-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><rect x="10" y="20" width="170" height="210" rx="4" class="qv-box qv-soft"/><text x="95" y="130" text-anchor="middle" class="qv-text qv-strong"><tspan x="95" dy="0">Host</tspan></text><rect x="580" y="20" width="170" height="210" rx="4" class="qv-box qv-soft"/><text x="665" y="130" text-anchor="middle" class="qv-text qv-strong"><tspan x="665" dy="0">controller</tspan></text><path d="M576 60 L184 60" class="qv-line qv-l-accent" marker-end="url(#q-001-d-f1-accent)"/><text x="380" y="50" text-anchor="middle" class="qv-text"><tspan x="380" dy="0">VS、CAP：我照哪一版做、支援什麼</tspan></text><path d="M184 130 L576 130" class="qv-line qv-l-accent" marker-end="url(#q-001-d-f1-accent)"/><text x="380" y="120" text-anchor="middle" class="qv-text"><tspan x="380" dy="0">CC：我選這些設定，請啟用</tspan></text><path d="M576 200 L184 200" class="qv-line qv-l-accent" marker-end="url(#q-001-d-f1-accent)"/><text x="380" y="190" text-anchor="middle" class="qv-text"><tspan x="380" dy="0">CSTS：我現在的狀態</tspan></text></svg></div><figcaption>依 Base 2.4 §3.1.4 整理。VS、CAP、CSTS 由 controller 提供，CC 由 Host 寫入。</figcaption></figure>
 <p>CAP 的欄位很多，可以先分成三類來記：</p>
-<ul><li><strong>大小和範圍</strong>：I/O queue 最長多長（MQES）、page size 的上下限（MPSMIN、MPSMAX）、相鄰 Doorbell 隔多遠（DSTRD）。</li><li><strong>支援哪些選項</strong>：命令集（CSS）、仲裁方式（AMS）、就緒模式（CRMS）、能不能做 NVM Subsystem Reset（NSSRS）。</li><li><strong>時間</strong>：狀態切換最久要等多久（TO）。</li></ul>
+<ul><li>大小和範圍：I/O queue 最長多長（MQES）、page size 的上下限（MPSMIN、MPSMAX）、相鄰 Doorbell 隔多遠（DSTRD）。</li><li>支援哪些選項：命令集（CSS）、仲裁方式（AMS）、就緒模式（CRMS）、能不能做 NVM Subsystem Reset（NSSRS）。</li><li>時間：狀態切換最久要等多久（TO）。</li></ul>
 <p>讀到這些值之後，Host 才去填 CC。例如 page size 要落在 MPSMIN 和 MPSMAX 之間；仲裁方式只能選 CAP.AMS 宣告過的，或每個 controller 都支援的 Round Robin。</p>
 <p>VS 回答的是另一個問題。版本決定了規則寫在哪一本規格裡，卻不能代替逐項查詢，因為許多功能在同一版規格裡也是選配的。</p></section>
 <section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">版本新，功能就一定齊全</th><td data-label="其實">選配功能要看 CAP 和 Identify。版本相同的兩台 controller，支援的功能可以不同</td></tr><tr><th scope="row" data-label="容易以為">CAP.CSS 的值可以直接填進 CC.CSS</th><td data-label="其實">CAP.CSS 用一個位元代表一種能力，CC.CSS 是選項代碼。§3.5.1 有對照方法</td></tr><tr><th scope="row" data-label="容易以為">MQES 就是 queue 的長度上限</th><td data-label="其實">MQES 填的是數量減 1。而且它管的是 I/O queue，Admin Queue 的上限寫在 AQA</td></tr><tr><th scope="row" data-label="容易以為">從 VS 可以分出 2.3 和 2.4</th><td data-label="其實">Figure 38 把這兩版印成相同的值，所以照這張表分不出來</td></tr></tbody></table></div></section>

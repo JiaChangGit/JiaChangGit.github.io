@@ -145,8 +145,8 @@ html[data-theme="light"] .nvme-quickref { --qr-paper:#f0f4f7; --qr-surface:#fff;
 html .qv .qv-table,html .qv .qv-table table {background:transparent;border-radius:0;}
 html .qv .qv-table table,html .qv .qv-table :is(tr,th,td) {border-left:0;border-right:0;border-top:0;}
 html .qv .qv-table :is(th,td) {background:transparent;padding:.6rem .8rem .6rem 0;min-width:7.5em;border-bottom:1px solid var(--st-line);font-size:.95em;line-height:1.7;}
-.qv .qv-table thead th {position:static;color:var(--st-muted);font-weight:600;font-size:.88em;}
-.qv .qv-table tbody th {font-weight:600;}
+.qv .qv-table thead th {position:static;color:var(--st-muted);font-weight:400;font-size:.88em;}
+.qv .qv-table tbody th {font-weight:400;}
 html .qv .qv-table :is(th,td) {overflow-wrap:normal;}
 .qv .qv-table table {min-width:33em;}
 html .qv .st-specs {font-size:.8em;}
@@ -157,9 +157,9 @@ html .qv .qv-table tbody tr:last-child :is(th,td) {border-bottom:0;}
 .qv .qv-figure figcaption {margin-top:.5rem;font-size:.88em;line-height:1.7;color:var(--st-muted);}
 .qv .qv-text {fill:var(--st-ink);font-size:14px;}
 .qv .qv-text.qv-small {font-size:12px;}
-.qv .qv-text.qv-strong {font-weight:700;}
+.qv .qv-text.qv-strong {font-size:15px;}
 .qv .qv-text.qv-muted {fill:var(--st-muted);}
-.qv .qv-text.qv-accent {fill:var(--st-accent);font-weight:700;}
+.qv .qv-text.qv-accent {fill:var(--st-accent);}
 .qv .qv-text.qv-mono {font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;}
 .qv .qv-box {fill:var(--st-surface);stroke:var(--st-muted);stroke-width:1;}
 .qv .qv-box.qv-soft {fill:var(--st-soft);stroke:var(--st-accent);}
@@ -175,7 +175,8 @@ html .qv .qv-table tbody tr:last-child :is(th,td) {border-bottom:0;}
 .qv .qv-more {margin:.4rem 0 0;}
 @media print {.qv .qv-top{display:none}.qv .qv-figure{break-inside:avoid}.qv .qv-figure svg{min-width:0}}
 .qv .qv-question h3 {margin:1.6em 0 .4em;color:var(--st-accent);font-size:1em;font-weight:700;}
-.qv .qv-answer {font-size:1.08em;font-weight:600;}
+/* Bold is kept for headings and one sentence per question (2026-12-20), so the answer stands out by size alone. */
+.qv .qv-answer {font-size:1.12em;}
 /* The abbreviation boxes of the older volumes: keep a term on the same line as its definition. */
 .nvme-qa .st-terms dt {margin:0;}
 .nvme-qa .st-terms > div {align-items:baseline;}
@@ -305,7 +306,7 @@ html[data-theme="dark"] .spec-teaching[data-spec-series="nvme"] { --st-accent:#7
 <figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 220" role="img" aria-labelledby="q-032-d-f1-t"><title id="q-032-d-f1-t">保留的欄位：整個欄位沒有定義用途，Host 應填 0，controller 可以不檢查。保留的值：欄位有用途，但填了沒有定義的值，controller 必須回報錯誤。</title><defs><marker id="q-032-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="q-032-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="q-032-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><rect x="10" y="20" width="360" height="76" rx="4" class="qv-box qv-dash"/><text x="190" y="53" text-anchor="middle" class="qv-text"><tspan x="190" dy="0">保留的欄位</tspan><tspan x="190" dy="20">整個欄位還沒有用途</tspan></text><path d="M190 96 L190 136" class="qv-line qv-l-accent" marker-end="url(#q-032-d-f1-accent)"/><rect x="10" y="140" width="360" height="60" rx="4" class="qv-box "/><text x="190" y="165" text-anchor="middle" class="qv-text"><tspan x="190" dy="0">Host 要填 0</tspan><tspan x="190" dy="20">controller 可以不檢查</tspan></text><rect x="390" y="20" width="360" height="76" rx="4" class="qv-box qv-soft"/><text x="570" y="53" text-anchor="middle" class="qv-text"><tspan x="570" dy="0">保留的值</tspan><tspan x="570" dy="20">欄位有用途，但這個值沒有定義</tspan></text><path d="M570 96 L570 136" class="qv-line qv-l-accent" marker-end="url(#q-032-d-f1-accent)"/><rect x="390" y="140" width="360" height="60" rx="4" class="qv-box qv-accent"/><text x="570" y="175" text-anchor="middle" class="qv-text"><tspan x="570" dy="0">controller 必須回報錯誤</tspan></text></svg></div><figcaption>依 Base 2.4 §1.4.1 對 reserved 的定義整理。</figcaption></figure>
 <p>保留欄位是留給以後的規格用的，所以 Host 要填 0，免得將來有了意義時被誤解。controller 沒有義務檢查，因此填錯了也可能毫無反應。</p>
 <p>其他幾種 Status 的差別：</p>
-<ul><li><strong>Invalid Command Opcode</strong>：controller 不認得這個命令，或不支援它。</li><li><strong>Invalid Field in Command</strong>：命令認得，但某個欄位的值沒有定義或不支援。問題也可能在命令指向的資料結構裡，不一定在命令本身。</li><li><strong>Command ID Conflict</strong>：CID 還有別的命令在用。規格沒有要求 controller 查遍所有命令，所以重複了也不一定會被發現。</li><li><strong>Command Sequence Error</strong>：單看這一筆沒有錯，但順序不對，例如已經建立 I/O queue 才去設定 queue 的數量（<a href="queues.html#q-016">Q16</a>）。</li></ul></section>
+<ul><li>Invalid Command Opcode：controller 不認得這個命令，或不支援它。</li><li>Invalid Field in Command：命令認得，但某個欄位的值沒有定義或不支援。問題也可能在命令指向的資料結構裡，不一定在命令本身。</li><li>Command ID Conflict：CID 還有別的命令在用。規格沒有要求 controller 查遍所有命令，所以重複了也不一定會被發現。</li><li>Command Sequence Error：單看這一筆沒有錯，但順序不對，例如已經建立 I/O queue 才去設定 queue 的數量（<a href="queues.html#q-016">Q16</a>）。</li></ul></section>
 <section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">沒有收到錯誤，表示欄位都填對了</th><td data-label="其實">保留欄位可以不檢查，CID 重複也不一定查得到</td></tr><tr><th scope="row" data-label="容易以為">Invalid Field 指的是命令裡的欄位</th><td data-label="其實">也可能是命令指向的資料結構裡的欄位</td></tr><tr><th scope="row" data-label="容易以為">不支援某個選項，會回 Invalid Command Opcode</th><td data-label="其實">Opcode 認得就不會。選項不支援，通常是 Invalid Field in Command</td></tr><tr><th scope="row" data-label="容易以為">CID 只要和上一筆不同就好</th><td data-label="其實">要和同一個 SQ 裡所有未完成的命令都不同</td></tr></tbody></table></div></section>
 </article>
 <article class="qv-question" id="q-033" data-question="33" data-merged=""><h2><span class="qv-number">Q33</span>NSID 填錯時，為什麼有兩種 Status？</h2>

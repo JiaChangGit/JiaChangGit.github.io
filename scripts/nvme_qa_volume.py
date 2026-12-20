@@ -75,6 +75,8 @@ def load(slug: str) -> dict:
         key = {lang: body[lang].split('\n\n') for lang in ('zh', 'en')}
         if any(len(parts) != 3 for parts in key.values()):
             raise ValueError(f'{slug} Q{first}: a key answer is three paragraphs: answer, why, easily confused')
+        if rest.count('**') > 2 or re.search(r'^(?:- |\d+\. )?\*\*', rest, re.M):
+            raise ValueError(f'{slug} Q{first}: one bold sentence per question at most, never as the opening of a paragraph or item')
         figures = [[cell.strip() for cell in line.split(' | ')] for line in body['figures'].split('\n')]
         confuse = [[cell.strip() for cell in line.split(' | ')] for line in body['confuse'].split('\n')]
         if any(len(row) != 3 for row in figures) or any(len(row) != 2 for row in confuse):
