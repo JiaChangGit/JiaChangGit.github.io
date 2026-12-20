@@ -1,8 +1,9 @@
 """Question-bank volumes written as one content file each (from 2026-12-19).
 
-`.ai/nvme-question-bank/volumes/<slug>.md` holds every question in five blocks, always in this order:
+`.ai/nvme-question-bank/volumes/<slug>.md` holds every question in these blocks, always in this order:
 
     --- zh, --- en    the key edition (Pages posts): three paragraphs each, answer / why / easily confused
+    --- answer        optional: a fuller Chinese answer for the detailed edition (otherwise its first zh paragraph)
     --- figures       one line per place the answer is read from: SOURCE | where to look | what it tells you
     --- explain       the Chinese explanation in the detailed edition (standalone HTML)
     --- confuse       one line per mix-up: what people assume | what is true
@@ -67,10 +68,10 @@ def load(slug: str) -> dict:
     questions = []
     for block in blocks:
         first, rest = block.split('\n', 1)
-        fields, *parts = re.split(r'^--- (zh|en|figures|explain|confuse)\n', rest, flags=re.M)
+        fields, *parts = re.split(r'^--- (zh|en|answer|figures|explain|confuse)\n', rest, flags=re.M)
         info = dict(line.split(': ', 1) for line in fields.strip().split('\n'))
         body = dict(zip(parts[::2], (part.strip('\n') for part in parts[1::2])))
-        if set(body) != {'zh', 'en', 'figures', 'explain', 'confuse'}:
+        if set(body) - {'answer'} != {'zh', 'en', 'figures', 'explain', 'confuse'}:
             raise ValueError(f'{slug} Q{first}: needs zh, en, figures, explain and confuse')
         key = {lang: body[lang].split('\n\n') for lang in ('zh', 'en')}
         if any(len(parts) != 3 for parts in key.values()):
@@ -82,7 +83,8 @@ def load(slug: str) -> dict:
         if any(len(row) != 3 for row in figures) or any(len(row) != 2 for row in confuse):
             raise ValueError(f'{slug} Q{first}: figures take three cells and confuse two')
         numbers = [int(value) for value in first.split()]
-        questions.append(dict(id=numbers[0], merged=numbers[1:], title=(info['zh'], info['en']), key=key, explain=body['explain'],
+        questions.append(dict(id=numbers[0], merged=numbers[1:], title=(info['zh'], info['en']), key=key,
+                              answer=body.get('answer', key['zh'][0]), explain=body['explain'],
                               sources=[parse_source(row[0]) for row in figures], figures=[row[1:] for row in figures], confuse=confuse))
     return dict(slug=slug, title=(meta['zh'], meta['en']), intro=(meta['intro-zh'], meta['intro-en']), questions=questions)
 
@@ -276,7 +278,7 @@ def badge(question: dict) -> str:
     return ' · '.join(f'Q{number}' for number in numbers)
 
 
-def question_html(question: dict, lang: str, detailed: bool, link, figure_link, detail_url: str, local: range) -> str:
+def question_html(question: dict, lang: str, detailed: bool, link, figure_link, detail_url: str, local: set) -> str:
     """local: the numbers that belong to this volume. Merged numbers from another volume keep their anchor over there."""
     qid = f'q-{question["id"]:03d}'
     writer = Writer(lang, link, f'{qid}-{"d" if detailed else lang}')
@@ -285,7 +287,7 @@ def question_html(question: dict, lang: str, detailed: bool, link, figure_link, 
            f'<h2><span class="qv-number">{badge(question)}</span>{E(space(question["title"][lang == "en"]) if lang == "zh" else question["title"][1])}</h2>',
            ]
     if detailed:
-        sections = (f'<p class="qv-answer">{writer.inline(question["key"]["zh"][0])}</p>',
+        sections = (f'<div class="qv-answer">{writer.blocks(question["answer"])}</div>',
                     _table(('圖表或章節', '看哪裡', '讀出什麼'), [[place(item, 'zh', figure_link, True), *map(writer.inline, row)]
                                                      for item, row in zip(question['sources'], question['figures'])]),
                     writer.blocks(question['explain']),
@@ -298,7 +300,7 @@ def question_html(question: dict, lang: str, detailed: bool, link, figure_link, 
     return '\n'.join(out + ['</article>'])
 
 
-def volume_html(volume: dict, lang: str, detailed: bool, link, figure_link, detail_url: str, local: range, moved: dict) -> str:
+def volume_html(volume: dict, lang: str, detailed: bool, link, figure_link, detail_url: str, local: set, moved: dict) -> str:
     """moved: this volume's numbers that were merged into a question of another volume, as {number: new number}."""
     zh = lang == 'zh'
     edition = ('詳細版' if detailed else '重點版') if zh else 'Key points'

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>NVMe 自問自答題庫：總索引 · Q1–328</title><style>/* Independently scoped quick-reference layout. All text follows explicit theme colors. */
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>NVMe 自問自答題庫</title><style>/* Independently scoped quick-reference layout. All text follows explicit theme colors. */
 .nvme-quickref { --qr-paper:#f0f4f7; --qr-surface:#fff; --qr-ink:#172b3b; --qr-muted:#4b6070; --qr-line:#cbd7df; --qr-accent:#096e68; --qr-soft:#e1f2ee; color:var(--qr-ink); background:var(--qr-paper); font:17px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif; -webkit-text-size-adjust:100%; padding:clamp(16px,3vw,36px); border-radius:12px; }
 .nvme-quickref * { box-sizing:border-box; }
 @media(prefers-color-scheme:dark) { .nvme-quickref { --qr-paper:#111923; --qr-surface:#172330; --qr-ink:#e4eef5; --qr-muted:#b2c3d0; --qr-line:#3a5060; --qr-accent:#66d8c5; --qr-soft:#173b39; } }
@@ -66,60 +66,30 @@ html[data-theme="light"] .nvme-quickref { --qr-paper:#f0f4f7; --qr-surface:#fff;
 @media(forced-colors:active) { .nvme-quickref,.nvme-quickref .qr-card { background:Canvas; color:CanvasText; } .nvme-quickref a { color:LinkText; } }
 @media print { .nvme-quickref { --qr-paper:#fff!important; --qr-surface:#fff!important; --qr-ink:#000!important; --qr-muted:#333!important; --qr-line:#999!important; --qr-accent:#000!important; --qr-soft:#fff!important; font-size:11pt; padding:0; } .nvme-quickref .qr-top,.nvme-quickref .qr-toc { display:none; } .nvme-quickref .qr-card { border:0; border-top:1px solid #999; border-radius:0; } .nvme-quickref h2,.nvme-quickref h3 { break-after:avoid; } .nvme-quickref p { orphans:3; widows:3; } .nvme-quickref .qr-table { overflow:visible; } }
 
-/* All rules are scoped; the shared reference theme provides explicit light/dark tokens. */
-.nvme-qa { --qr-fg:var(--qr-ink); --qr-bg:var(--qr-paper); --qr-border:var(--qr-line); }
-.nvme-qa .qa-glossary {padding:1.2rem 1.5rem;border-left:4px solid var(--qr-accent);background:var(--qr-soft);margin:2rem 0;}
-.nvme-qa dl {margin:0;}
-.nvme-qa dt {font-weight:700;color:var(--qr-fg);margin-top:1rem;}
-.nvme-qa dd {margin:.3rem 0 0;color:var(--qr-muted);}
-.nvme-qa .qa-overview {padding:1.2rem 0;border-bottom:1px solid var(--qr-border);}
-.nvme-qa .qa-takeaway {font-size:1.15em;font-weight:600;color:var(--qr-accent);}
-.nvme-qa .qa-lesson article {margin:1.5rem 0;padding-left:1.2rem;border-left:2px solid var(--qr-border);}
-.nvme-qa .qa-state {display:flex;flex-direction:column;align-items:center;justify-content:center;flex-wrap:wrap;gap:.8rem;margin:2rem 0;}
-.nvme-qa .qa-state span:not(.qa-arrow) {padding:.8rem 1.2rem;border:1px solid var(--qr-accent);border-radius:12px;background:var(--qr-soft);text-align:center;}
-.nvme-qa .qa-arrow {font-size:.85rem;color:var(--qr-muted);text-align:center;}
-.nvme-qa .qa-index {list-style:none;padding:0;display:grid;gap:.5rem;}
-.nvme-qa .qa-index li {border-bottom:1px solid var(--qr-border);padding:.5rem 0;}
-.nvme-qa .qa-index a {display:block;text-decoration:none;}
-.nvme-qa .qa-question {border:1px solid var(--qr-border);border-radius:14px;padding:1.5rem;margin:2rem 0;background:var(--qr-surface);scroll-margin-top:2rem;}
-.nvme-qa .qa-question h2 {font-size:1.28em;margin-top:0;line-height:1.6;}
-.nvme-qa .qa-qid {font-family:ui-monospace,monospace;font-size:.85em;font-weight:700;display:inline-block;margin-right:.5rem;}
-.nvme-qa .qa-prompt,.nvme-qa .qa-back {font-size:.88em;color:var(--qr-muted);}
-.nvme-qa .qa-answer {border:0;padding:0;background:transparent;}
-.nvme-qa summary {cursor:pointer;color:var(--qr-accent);font-weight:650;line-height:1.7;}
-.nvme-qa .qa-answer>summary {padding:.8rem 0;}
-.nvme-qa .qa-answer-lead {font-size:1.06em;line-height:1.85;margin:.6rem 0 1.4rem;}
-.nvme-qa .qa-section {padding:1.2rem 0;border-top:1px solid var(--qr-border);scroll-margin-top:2rem;}
-.nvme-qa .qa-section h3 {font-size:1.05em;line-height:1.65;margin:0 0 .8rem;}
-.nvme-qa .qa-section h3>span {color:var(--qr-accent);font-family:ui-monospace,monospace;margin-right:.5rem;}
-.nvme-qa .qa-section>p {margin:.7rem 0 1.1rem;}
-.nvme-qa .qa-anchor {scroll-margin-top:2rem;}
-.nvme-qa .qa-flow {margin:1.3rem 0;padding:1.2rem;border:1px solid var(--qr-border);border-radius:12px;background:var(--qr-soft);}
-.nvme-qa .qa-flow figcaption {font-weight:700;font-size:1.03em;color:var(--qr-fg);line-height:1.6;}
-.nvme-qa .qa-flow>p {font-size:.94em;line-height:1.8;}
-.nvme-qa .qa-flow-steps {list-style:none;padding:0;margin:1.4rem 0;display:grid;gap:1.4rem;}
-.nvme-qa .qa-flow-steps>li {position:relative;margin:0;padding:1rem;border:1px solid var(--qr-border);border-left:4px solid var(--qr-accent);border-radius:8px;background:var(--qr-surface);}
-.nvme-qa .qa-flow-steps>li.qa-flow-branch {border-left-style:double;border-left-width:6px;margin-left:1rem;}
-.nvme-qa .qa-flow-steps strong {display:block;color:var(--qr-fg);line-height:1.6;}
-.nvme-qa .qa-flow-steps p {margin:.5rem 0 0;font-size:.92em;line-height:1.8;}
-.nvme-qa .qa-flow-arrow {position:absolute;top:-1.5rem;left:50%;font-size:1.1rem;line-height:1.4rem;color:var(--qr-accent);}
-.nvme-qa .qa-flow-conclusion {border-top:1px solid var(--qr-border);padding-top:1rem;margin-bottom:0;}
-.nvme-qa .qa-rule-link {white-space:normal;font-size:.9em;}
-.nvme-qa .qa-common article {padding:1rem 0;border-top:1px solid var(--qr-border);scroll-margin-top:2rem;}
-.nvme-qa .qa-common h3 {font-size:1em;}
-.nvme-qa .qa-citations {font-size:.8em;line-height:1.7;overflow-wrap:anywhere;color:var(--qr-muted);}
-.nvme-qa .qa-references {padding-left:1.2rem;font-size:.87em;}
-.nvme-qa .qa-references li {margin:1rem 0;scroll-margin-top:2rem;}
-.nvme-qa .qa-controls {padding:1rem;background:var(--qr-soft);border-radius:12px;display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin:2rem 0;}
-.nvme-qa .qa-controls[hidden],.nvme-qa [hidden] {display:none!important;}
-.nvme-qa input {display:block;font:inherit;color:var(--qr-fg);background:var(--qr-bg);border:1px solid var(--qr-border);border-radius:5px;padding:.4rem .6rem;max-width:100%;width:18rem;box-sizing:border-box;}
-.nvme-qa button {font:inherit;font-size:.88em;background:var(--qr-surface);color:var(--qr-fg);border:1px solid var(--qr-border);border-radius:7px;padding:.5rem .8rem;cursor:pointer;}
-.nvme-qa .qa-theme {margin:0 1rem;}
-.nvme-qa output {font-size:.85em;color:var(--qr-muted);}
-.nvme-qa :focus-visible {outline:3px solid var(--qr-accent);outline-offset:3px;}
-@media(max-width:600px){.nvme-qa .qa-question{padding:1rem}.nvme-qa .qa-glossary{padding:1rem}.nvme-qa .qa-state{flex-direction:column}.nvme-qa .qa-flow{padding:.8rem}.nvme-qa .qa-flow-steps>li.qa-flow-branch{margin-left:.3rem}}
-@media print{.nvme-qa .qa-controls,.nvme-qa .qa-theme,.nvme-qa .qa-back{display:none}.nvme-qa details::details-content{display:block}.nvme-qa details>*{display:block!important}.nvme-qa .qa-question{break-inside:auto}.nvme-qa .qa-flow-steps>li{break-inside:avoid}}
-/* Volumes rewritten from 2026-12-19: plain reading column, rules instead of boxes, figures drawn in theme colours. */
+/* Question bank: search, buttons and focus. */
+.nvme-qa [hidden] {display:none!important;}
+.nvme-qa input {font:inherit;color:var(--st-ink);background:var(--st-surface);border:1px solid var(--st-line);border-radius:5px;padding:.45rem .7rem;width:100%;max-width:26rem;box-sizing:border-box;}
+.nvme-qa button {font:inherit;font-size:.88em;background:var(--st-surface);color:var(--st-ink);border:1px solid var(--st-line);border-radius:5px;padding:.4rem .8rem;cursor:pointer;}
+.nvme-qa :focus-visible {outline:3px solid var(--st-accent);outline-offset:3px;}
+.nvme-qa .qa-controls {margin:1.6rem 0;}
+.nvme-qa .qa-controls label {display:block;margin-bottom:.4rem;}
+.nvme-qa .qa-controls output {display:block;margin-top:.3rem;font-size:.88em;color:var(--st-muted);min-height:1.6em;}
+/* The index: plain lists under headings, so a question is found by scanning, not by opening boxes. */
+.qv .qv-jump ul {list-style:none;display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;padding:.8rem 0;margin:0;border-top:1px solid var(--st-line);border-bottom:1px solid var(--st-line);}
+.qv .qv-situation {margin:2.6rem 0 0;}
+.qv .qv-situation h3 {margin:1.8rem 0 .3rem;font-size:1em;color:var(--st-accent);}
+.qv .qv-situation h3 + ul,.qv .qv-results {list-style:none;padding:0;margin:0;}
+.qv .qv-situation h3 + ul li,.qv .qv-results li {border-bottom:1px solid var(--st-line);}
+.qv .qv-situation h3 + ul a,.qv .qv-results a {display:flex;gap:.9rem;padding:.5rem 0;text-decoration:none;color:var(--st-ink);line-height:1.6;}
+.qv .qv-situation h3 + ul a:hover,.qv .qv-results a:hover {color:var(--st-accent);}
+.qv .qv-situation h3 + ul .qv-number {flex:0 0 3.2rem;}
+.qv .qv-results .qv-number {flex:0 0 auto;min-width:3.2rem;}
+.qv .qv-results p {margin:0 0 .8rem;font-size:.92em;line-height:1.75;color:var(--st-muted);}
+.qv .qv-results p a {display:inline;padding:0;}
+.qv .qv-situation dt {margin-top:1.1rem;}
+.qv .qv-situation dd {margin:.2rem 0 0;font-size:.92em;line-height:1.75;color:var(--st-muted);}
+@media print {.nvme-qa .qa-controls {display:none;}}
+/* The volumes: plain reading column, rules instead of boxes, figures drawn in theme colours. */
 .qv main {max-width:820px;}
 .qv .qv-top {display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;align-items:center;font-size:.9em;margin-bottom:1rem;}
 .qv .qv-top button {margin-left:auto;}
@@ -177,9 +147,6 @@ html .qv .qv-table tbody tr:last-child :is(th,td) {border-bottom:0;}
 .qv .qv-question h3 {margin:1.6em 0 .4em;color:var(--st-accent);font-size:1em;font-weight:700;}
 /* Bold is kept for headings and one sentence per question (2026-12-20), so the answer stands out by size alone. */
 .qv .qv-answer {font-size:1.12em;}
-/* The abbreviation boxes of the older volumes: keep a term on the same line as its definition. */
-.nvme-qa .st-terms dt {margin:0;}
-.nvme-qa .st-terms > div {align-items:baseline;}
 /* On a phone every table becomes a labelled list, so no column is cut off. The fixed tables keep their labels in a
    column of their own; tables in an explanation have longer headings, so the label leads the line instead. */
 @media (max-width:640px) {
@@ -252,247 +219,280 @@ html[data-theme="dark"] .spec-teaching[data-spec-series="nvme"] { --st-accent:#7
  .spec-teaching .st-step { break-inside:avoid; }
 }
 </style></head><body class="qr-standalone">
-<div class="nvme-quickref nvme-qa spec-teaching" data-spec-series="nvme">
-<nav class="qr-top" aria-label="題庫與版本"><a href="#content">跳到內容</a><a href="index.html">題庫總索引</a><a href="/nvme/question-bank/zh-tw/">Pages 中文</a><a href="/nvme/question-bank/en/">English</a></nav>
-<button class="qa-theme" type="button" data-theme-toggle>切換明／暗色</button>
-<main id="content"><p class="qr-eyebrow">NVMe · Q1–328</p>
+<div class="nvme-quickref nvme-qa spec-teaching qv" data-spec-series="nvme">
+<nav class="qv-top" aria-label="題庫與版本"><a href="/nvme/question-bank/zh-tw/">重點版</a><a href="/nvme/question-bank/en/">Key points (English)</a><button type="button" data-theme-toggle>切換明暗</button></nav>
+<main id="content">
 <div class="st-specs" aria-label="Specification editions"><span>NVM Express Base 2.4</span><span>NVM Command Set 1.3</span><span>NVMe over PCIe Transport 1.4</span></div>
-<h1>NVMe Base 2.4 自問自答題庫</h1><p class="qr-intro">原本的 328 題整理成 191 題，依主題分成 26 冊。每題先給答案，再說明答案寫在規格的哪幾張圖表、為什麼是這樣，最後列出容易搞混的地方。合併過的舊題號仍然可以連到新的題目。</p><div class="qr-series">
-<article><h2><a href="initialization.html">Controller 初始化與停用</a></h2><p class="qr-tags">Q1–Q9</p><p>controller 剛上電時還不能處理命令。Host 要先了解它的能力、告訴它管理用的 queue 放在哪裡，再請它啟用，等它回報就緒。這一冊從這裡講起，接著說明怎麼停用、出了嚴重錯誤怎麼辦，最後比較幾種重設。</p></article>
-<article><h2><a href="queues.html">I/O Queue 的建立與刪除</a></h2><p class="qr-tags">Q10–Q21</p><p>controller 就緒之後，手上只有一組 Admin Queue。讀寫資料用的 I/O queue 要由 Host 自己建立：先談好數量，再決定長度和記憶體，最後把 SQ 和 CQ 配在一起。這一冊照這個順序講，後半談建立失敗時怎麼看原因，以及刪除 queue 時，裡面的命令會怎樣。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>SQ</dt><dd>Submission Queue，提交佇列</dd></div><div><dt>CQ</dt><dd>Completion Queue，完成佇列</dd></div></dl></article>
-<article><h2><a href="doorbells.html">Doorbell、Phase Tag 與 CQ 滿載</a></h2><dl class="st-terms" aria-label="本段名詞"><div><dt>CQ</dt><dd>Completion Queue，完成佇列</dd></div></dl><p class="qr-tags">Q22–Q30</p><p>queue 放在 Host 的記憶體裡，Host 和 controller 各自往前走，誰也看不到對方走到哪裡。這一冊講雙方怎麼互相通知：Host 用 Doorbell，controller 用 CQE 裡的欄位。接著看 queue 繞回開頭時怎麼分辨新舊，CQ 滿了會怎樣，以及寫錯 Doorbell 的後果。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>CQE</dt><dd>Completion Queue Entry，佇列中的完成項目</dd></div></dl></article>
-<article><h2><a href="commands.html">命令、CQE 與執行順序</a></h2><dl class="st-terms" aria-label="本段名詞"><div><dt>CQE</dt><dd>Completion Queue Entry，佇列中的完成項目</dd></div></dl><p class="qr-tags">Q31–Q43</p><p>Admin 命令和 I/O 命令都用同一種格式送出，也用同一種格式回報。這一冊先看一筆命令和一筆 CQE 各寫了什麼，再看 Status 怎麼讀、欄位填錯時會怎樣。最後兩題談很多命令同時存在的情況：誰先開始、誰先完成。</p></article>
-<article><h2><a href="identify.html">Identify：認識 controller 和 namespace</a></h2><p class="qr-tags">Q44–Q53</p><p>暫存器只能說明最基本的能力，其他資料要靠 Identify 命令查詢。這一冊先講怎麼選對要查的資料、怎麼看懂常用欄位，再講 namespace 的清單為什麼有好幾種。後半談三個實際會遇到的問題：宣告支援和實際行為不同怎麼看、namespace 變動後要重查什麼、更新韌體後哪些資料會變。</p></article>
-<article><h2><a href="features.html">Feature：讀取和修改 controller 的設定</a></h2><p class="qr-tags">Q54–Q68</p><p>Feature 是 controller 可以調整的設定，用 Get Features 讀、用 Set Features 改。前半冊講所有 Feature 共通的規則：一個設定有哪幾種值、作用在誰身上、什麼時候改不了、重設之後會變成什麼。後半冊挑幾個容易混在一起的 Feature 來比較。</p></article>
-<article><h2><a href="logs.html">Log Page：查詢狀態、記錄和支援能力</a></h2><p class="qr-tags">Q69–Q81</p><p>Log Page 是 controller 整理好的資料，用 Get Log Page 命令讀取。這一冊先講怎麼知道有哪些 Log、一件事該查哪一份，再講怎麼指定對象、怎麼把很大的 Log 分段讀完整。最後談記錄滿了或重設之後，還剩下什麼。</p></article>
-<article><h2><a href="asynchronous-events.html">非同步事件：controller 怎麼主動通知 Host</a></h2><p class="qr-tags">Q82–Q92</p><p>controller 平常只能回答 Host 送來的命令，不能自己開口。非同步事件的做法是：Host 先送一筆命令放在那裡等，有事情發生時，controller 再用它回答。這一冊從這個方法講起，接著看怎麼讀懂事件、收到後要做什麼，最後談收不到事件或對不上資料的情況。</p></article>
-<article><h2><a href="errors.html">錯誤：看懂命令為什麼失敗</a></h2><p class="qr-tags">Q93–Q106</p><p>命令失敗時，controller 會在 CQE 的 Status 裡說明原因，有時還會在 Log 裡留下更多資料。這一冊先講幾組容易看錯的 Status，再講一筆錯誤會影響多大的範圍，最後是怎麼用 Log 找出原因，以及幾種紀錄對不起來時該怎麼判斷。Status 各個欄位的讀法，在「命令」那一冊。</p></article>
-<article><h2><a href="recovery.html">恢復：命令沒有回應時怎麼辦</a></h2><p class="qr-tags">Q107–Q117</p><p>命令遲遲沒有完成，有可能只是比較慢，也可能是哪裡壞了。這一冊先教怎麼看出卡在哪一段、該等多久，再講 Abort 命令能做到什麼、不能保證什麼，最後是恢復的方法有哪些，以及重設之後哪些命令可以重送。</p></article>
-<article><h2><a href="format-sanitize.html">Format 與 Sanitize：改格式和清除資料</a></h2><p class="qr-tags">Q118–Q135</p><p>兩個命令都會讓原來的資料不見，目的卻不同：Format 用來改變資料的格式，Sanitize 用來把資料徹底清掉。這一冊先比較兩者，再分別說明它們能做什麼、會被什麼擋住、進行中不能做什麼，以及怎麼確認結果。最後幾題處理失敗、重設和只清除一個 namespace 的情況。</p></article>
-<article><h2><a href="firmware-boot.html">韌體更新與 Boot Partition</a></h2><p class="qr-tags">Q136–Q148</p><p>更新韌體的流程是：下載、Commit、啟用，三步都可能在現場出狀況。這一冊從回報的現象開始，說明要看 slot 的哪些資訊、下載的片段有哪些規則、Commit 的動作怎麼選，以及斷電或載入失敗之後裝置會怎樣。最後兩題談 Boot Partition，它和 controller 的韌體用同一組命令更新，但用途不同。</p></article>
-<article><h2><a href="self-test.html">自我測試：讓裝置檢查自己</a></h2><p class="qr-tags">Q149–Q156</p><p>Device Self-test 讓 controller 在背景檢查自己和儲存媒體。命令只負責開始，結果要另外去 log 裡看。這一冊每題只講一件事。</p></article>
-<article><h2><a href="namespace-management.html">Namespace：建立、附加、刪除</a></h2><p class="qr-tags">Q157–Q173</p><p>namespace 的一生分成幾步：建立、附加到 controller、分離、刪除。每一步由不同的命令負責，Host 看到的結果也不同，所以最常見的問題都是「做了，卻看不到」。這一冊從現場會遇到的狀況開始，說明怎麼確認支援、建立時怎麼填大小、失敗時怎麼讀 Status，以及附加、分離、刪除之後，Host 和其他 controller 會看到什麼。最後談重設之後還在不在，和私有、共享 namespace 的差別。</p></article>
-<article><h2><a href="reset-shutdown.html">關機、斷電與重設之後</a></h2><p class="qr-tags">Q174–Q187</p><p>重設和關機有什麼不同，「Controller 初始化與停用」的第 8 題已經說明。這一冊從工作上會遇到的狀況開始，說明準備斷電時要等什麼、突然斷電之後要看什麼，以及重設之後，做到一半的工作還在不在。</p></article>
-<article><h2><a href="health.html">省電、溫度與 SMART 健康狀態</a></h2><p class="qr-tags">Q188–Q204</p><p>裝置變慢、變熱、快要用完壽命時，controller 都會留下線索。這一冊從這些狀況開始，說明線索在哪裡，以及哪些數字容易看錯。</p></article>
-<article><h2><a href="persistent-events.html">Persistent Event Log：事後還原發生過什麼</a></h2><p class="qr-tags">Q205–Q216</p><p>裝置送回來分析時，最想知道的是它經歷過什麼。Persistent Event Log 把重大事件留在裝置裡，斷電和重設都不會消失。這一冊說明它記了哪些事、怎麼完整讀出來，以及時間看起來不對時該怎麼想。</p></article>
-<article><h2><a href="keep-alive.html">Keep Alive：確認對方還在</a></h2><p class="qr-tags">Q217–Q222</p><p>Keep Alive 是一個倒數的計時器。只要 Host 還有消息，時間就重新開始算；太久沒有消息，controller 就認定失去聯繫並停下來。這一冊從設定它、以及莫名其妙逾時的狀況開始。</p></article>
-<article><h2><a href="memory.html">HMB、CMB 與 PMR：記憶體借來借去</a></h2><dl class="st-terms" aria-label="本段名詞"><div><dt>HMB</dt><dd>Host Memory Buffer，主機記憶體緩衝</dd></div><div><dt>CMB</dt><dd>Controller Memory Buffer，控制器記憶體緩衝</dd></div><div><dt>PMR</dt><dd>Persistent Memory Region，持久性記憶體區域</dd></div></dl><p class="qr-tags">Q223–Q236</p><p>命令、資料和 queue 通常放在 Host 的記憶體。NVMe 另外有三種選配的安排，有的讓 controller 借用 Host 的記憶體，有的讓 Host 使用 controller 的記憶體。這一冊每題用一張主圖說明，文字照著圖上的編號走。</p></article>
-<article><h2><a href="security.html">安全：上鎖、解鎖與禁止命令</a></h2><p class="qr-tags">Q237–Q245</p><p>NVMe 有兩套不同的限制。一套保護資料，由 TCG 這類安全協定負責，NVMe 只幫忙傳遞；另一套禁止某些命令，叫做 Lockdown，由 NVMe 自己定義。先分清楚是哪一套，才知道要去哪裡解除。</p></article>
-<article><h2><a href="virtualization.html">多個 controller 與虛擬化</a></h2><p class="qr-tags">Q246–Q255</p><p>一個 NVM subsystem 裡可以有好幾個 controller，用途有兩種：給 Host 多條路徑，或是分給多台虛擬機各自使用。這一冊先說明 primary 和 secondary controller 的關係、資源怎麼分、secondary 什麼時候能用、重設之後資源還在不在。後半談多條路徑：一個 controller 重設時，其他路徑會不會受影響，以及有好幾條路徑時，怎麼用 ANA 判斷該走哪一條。</p></article>
-<article><h2><a href="capacity.html">容量：從整個裝置分到每個 namespace</a></h2><p class="qr-tags">Q256–Q267</p><p>容量可以先分成幾大塊，再從裡面切出 namespace。這一冊每題只講一件事，先認識各層，再看怎麼查、怎麼分、分完會改變什麼。</p></article>
-<article><h2><a href="media.html">媒體與資源歸屬：資料放在哪一塊</a></h2><p class="qr-tags">Q268–Q275</p><p>同一顆裝置可以從好幾個角度切開，有的依故障範圍，有的依磨損，有的依寫入位置。這一冊每題只講一件事，把這些名稱分清楚。</p></article>
-<article><h2><a href="pointers.html">PRP 與 SGL：告訴 controller 資料在哪裡</a></h2><dl class="st-terms" aria-label="本段名詞"><div><dt>PRP</dt><dd>Physical Region Page，描述資料頁位置的指標</dd></div><div><dt>SGL</dt><dd>Scatter Gather List，描述分散資料區段的清單</dd></div></dl><p class="qr-tags">Q276–Q285</p><p>命令裡放不下資料，只能寫資料在記憶體的哪裡。寫法有兩種，PRP 以 memory page 為單位，SGL 以任意長度的區塊為單位。這一冊用圖說明兩種寫法怎麼指到資料，以及寫錯時會發生什麼事。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>PRP</dt><dd>Physical Region Page，描述資料頁位置的指標</dd></div><div><dt>SGL</dt><dd>Scatter Gather List，描述分散資料區段的清單</dd></div></dl></article>
-<article><h2><a href="interrupts.html">中斷：controller 怎麼提醒 Host 來看結果</a></h2><p class="qr-tags">Q286–Q296</p><p>controller 寫好 CQE 之後，用中斷提醒 Host 來看。中斷只是提醒，結果永遠在 CQ 裡。這一冊每題用一張圖，說明提醒怎麼送、怎麼擋住，以及提醒和結果對不起來時要看哪裡。</p></article>
-<article><h2><a href="data-io.html">讀寫資料：成功到底保證了什麼</a></h2><p class="qr-tags">Q321–Q328</p><p>一筆讀寫成功，代表的事比想像中少。資料可能還在快取、可能和別人的寫入混在一起，也可能根本沒有檢查過內容。這一冊從實際碰到的疑問出發，說明每一種命令保證了什麼、沒有保證什麼。</p></article>
-</div><section><h2>怎麼使用這份題庫</h2><ol><li>工作時查閱，先用下面的搜尋找 Status 名稱、欄位縮寫或關鍵字，再看那一題的答案。</li><li>要引用規格時，打開詳細版，照「答案在哪幾張圖表」列的頁碼去看原文。</li><li>判斷韌體是否符合規格前，先確認條件成立，再看用詞。shall 是必須，should 是建議，may 是可以。undefined 表示規格沒有規定結果，不能自己指定一個。</li></ol><p>範圍是 PCIe SSD 用到的三份規格，不含 NVMe over Fabrics、PCIe Link 與封包細節。</p></section>
-<div class="qa-controls" hidden><label>搜尋本頁 <input type="search" id="qa-search" placeholder="題號、欄位或關鍵字"></label><output id="qa-count" aria-live="polite"></output></div>
-<section id="question-index"><h2>全部題目</h2><ol class="qa-index">
-<li class="qa-search-item"><a href="initialization.html#q-001">Q1 · 從 CAP 和 VS 可以知道 controller 的哪些能力？</a></li>
-<li class="qa-search-item"><a href="initialization.html#q-002">Q2 · Q10 · Admin Queue 為什麼用暫存器設定？設定順序有什麼道理？</a></li>
-<li class="qa-search-item"><a href="initialization.html#q-003">Q3 · Q7 · EN 設為 1 之後要等多久才算就緒？兩種 ready mode 差在哪？</a></li>
-<li class="qa-search-item"><a href="initialization.html#q-004">Q4 · Q177 · 清除 CC.EN 之後，什麼時候才能重新啟用？</a></li>
-<li class="qa-search-item"><a href="initialization.html#q-005">Q5 · RDY=0 時，可以送命令或寫 Doorbell 嗎？</a></li>
-<li class="qa-search-item"><a href="initialization.html#q-006">Q6 · Q105 · Q181 · Q311 · CSTS.CFS=1 表示什麼？Host 要怎麼恢復？</a></li>
-<li class="qa-search-item"><a href="initialization.html#q-008">Q8 · Q174 · Q250 · Q318 · 停用、各種重設和關機，差在哪裡？</a></li>
-<li class="qa-search-item"><a href="initialization.html#q-009">Q9 · Q21 · Q178 · Q314 · Controller Reset 之後，什麼還在、什麼不見了？</a></li>
-<li class="qa-search-item"><a href="queues.html#q-011">Q11 · Q14 · queue 的長度和記憶體有什麼限制？</a></li>
-<li class="qa-search-item"><a href="queues.html#q-012">Q12 · I/O queue 怎麼建立？為什麼 CQ 要比 SQ 先建？</a></li>
-<li class="qa-search-item"><a href="queues.html#q-013">Q13 · Q30 · 幾個 SQ 可以共用一個 CQ 嗎？怎麼知道結果是誰的？</a></li>
-<li class="qa-search-item"><a href="queues.html#q-015">Q15 · 建立 queue 失敗時，Status 說明了什麼？</a></li>
-<li class="qa-search-item"><a href="queues.html#q-016">Q16 · Number of Queues 回報的數量代表什麼？</a></li>
-<li class="qa-search-item"><a href="queues.html#q-017">Q17 · Q18 · 為什麼要先刪 SQ，才能刪 CQ？</a></li>
-<li class="qa-search-item"><a href="queues.html#q-019">Q19 · Q20 · Q313 · 刪除 SQ 時，還沒完成的命令會怎樣？</a></li>
-<li class="qa-search-item"><a href="doorbells.html#q-022">Q22 · SQ 和 CQ 的 Doorbell 各在什麼時候寫？</a></li>
-<li class="qa-search-item"><a href="doorbells.html#q-023">Q23 · Q25 · Doorbell 寫錯值或寫錯 queue，會怎樣？</a></li>
-<li class="qa-search-item"><a href="doorbells.html#q-024">Q24 · 每個 queue 的 Doorbell 放在哪裡？</a></li>
-<li class="qa-search-item"><a href="doorbells.html#q-026">Q26 · Q27 · queue 繞回開頭之後，Host 怎麼分辨新舊結果？</a></li>
-<li class="qa-search-item"><a href="doorbells.html#q-028">Q28 · Q29 · Q40 · CQ 滿了會怎樣？之後怎麼恢復？</a></li>
-<li class="qa-search-item"><a href="commands.html#q-031">Q31 · 一筆命令裡寫了哪些事？</a></li>
-<li class="qa-search-item"><a href="commands.html#q-032">Q32 · Q93 · 命令的內容填錯時，會得到什麼 Status？</a></li>
-<li class="qa-search-item"><a href="commands.html#q-033">Q33 · NSID 填錯時，為什麼有兩種 Status？</a></li>
-<li class="qa-search-item"><a href="commands.html#q-034">Q34 · Q37 · CQE 告訴 Host 哪些事？</a></li>
-<li class="qa-search-item"><a href="commands.html#q-035">Q35 · Q36 · Q98 · Status 怎麼讀？失敗後可以直接重送嗎？</a></li>
-<li class="qa-search-item"><a href="commands.html#q-038">Q38 · Q39 · 命令會照送出的順序完成嗎？</a></li>
-<li class="qa-search-item"><a href="commands.html#q-041">Q41 · Q42 · Q43 · 很多個 SQ 都有命令時，controller 先處理哪一個？</a></li>
-<li class="qa-search-item"><a href="identify.html#q-044">Q44 · Q46 · Q47 · Q48 · 一個 Identify 命令，怎麼查到這麼多種資料？</a></li>
-<li class="qa-search-item"><a href="identify.html#q-045">Q45 · Active 和 Allocated 的 namespace 清單差在哪裡？</a></li>
-<li class="qa-search-item"><a href="identify.html#q-049">Q49 · Identify Controller 的識別資訊和能力欄位怎麼看？</a></li>
-<li class="qa-search-item"><a href="identify.html#q-050">Q50 · Q53 · Q297 · Q298 · Identify 說支援，實際卻失敗，是誰錯了？</a></li>
-<li class="qa-search-item"><a href="identify.html#q-051">Q51 · Q304 · namespace 變動之後，要重新查哪些資料？</a></li>
-<li class="qa-search-item"><a href="identify.html#q-052">Q52 · 更新韌體或重設之後，哪些 Identify 資料會改變？</a></li>
-<li class="qa-search-item"><a href="features.html#q-054">Q54 · 同一個 Feature，為什麼可以讀出四種不同的內容？</a></li>
-<li class="qa-search-item"><a href="features.html#q-055">Q55 · Q67 · Q303 · 重設或斷電之後，Feature 會變成什麼值？</a></li>
-<li class="qa-search-item"><a href="features.html#q-056">Q56 · Set Features 被拒絕，可能是哪幾種原因？</a></li>
-<li class="qa-search-item"><a href="features.html#q-057">Q57 · 設定 Feature 時，什麼時候要填 NSID？</a></li>
-<li class="qa-search-item"><a href="features.html#q-058">Q58 · 為什麼有些 Feature 要在初始化時就設定好？</a></li>
-<li class="qa-search-item"><a href="features.html#q-059">Q59 · Q288 · Q289 · 中斷合併是什麼？設定了就一定會照做嗎？</a></li>
-<li class="qa-search-item"><a href="features.html#q-060">Q60 · 關掉寫入快取，和寫入的原子性有什麼關係？</a></li>
-<li class="qa-search-item"><a href="features.html#q-062">Q62 · 三種省電和控溫的 Feature，差別在哪裡？</a></li>
-<li class="qa-search-item"><a href="features.html#q-064">Q64 · 遇到讀寫錯誤時，Host 可以先交代 controller 怎麼做嗎？</a></li>
-<li class="qa-search-item"><a href="features.html#q-065">Q65 · Q171 · Q172 · Q173 · Namespace 的寫入保護有哪幾種？重設後還在嗎？</a></li>
-<li class="qa-search-item"><a href="features.html#q-066">Q66 · Q63 · Q68 · Q299 · Set Features 成功了，讀回來的值為什麼可能不一樣？</a></li>
-<li class="qa-search-item"><a href="logs.html#q-069">Q69 · Q80 · 怎麼知道 controller 有哪些 Log？讀不到代表不支援嗎？</a></li>
-<li class="qa-search-item"><a href="logs.html#q-070">Q70 · Q203 · Error Information 和 SMART 差在哪裡？</a></li>
-<li class="qa-search-item"><a href="logs.html#q-071">Q71 · Q72 · Q73 · 想查一件事，該看哪一份 Log？</a></li>
-<li class="qa-search-item"><a href="logs.html#q-074">Q74 · Q76 · 讀 Log 時，怎麼指定要看誰的資料？</a></li>
-<li class="qa-search-item"><a href="logs.html#q-075">Q75 · 很大的 Log 怎麼分段讀？</a></li>
-<li class="qa-search-item"><a href="logs.html#q-077">Q77 · 讀到一半，Log 的內容變了怎麼辦？</a></li>
-<li class="qa-search-item"><a href="logs.html#q-078">Q78 · Q210 · 記錄滿了，舊的會不會不見？</a></li>
-<li class="qa-search-item"><a href="logs.html#q-079">Q79 · 重設或斷電之後，哪些 Log 還在？</a></li>
-<li class="qa-search-item"><a href="logs.html#q-081">Q81 · Q319 · 執行命令之前，怎麼知道它會影響什麼？</a></li>
-<li class="qa-search-item"><a href="asynchronous-events.html#q-082">Q82 · Q85 · 為什麼要先送一筆命令，等事件發生？可以送幾筆？</a></li>
-<li class="qa-search-item"><a href="asynchronous-events.html#q-083">Q83 · 收到事件之後，怎麼知道發生了什麼？</a></li>
-<li class="qa-search-item"><a href="asynchronous-events.html#q-084">Q84 · Q90 · 收到事件之後，Host 要做哪兩件事？</a></li>
-<li class="qa-search-item"><a href="asynchronous-events.html#q-086">Q86 · Q87 · 沒有 AER 在等時發生事件，會不會漏掉？</a></li>
-<li class="qa-search-item"><a href="asynchronous-events.html#q-088">Q88 · Q61 · Q309 · 狀況改變了，卻沒有收到事件，先看什麼？</a></li>
-<li class="qa-search-item"><a href="asynchronous-events.html#q-089">Q89 · Q154 · Q211 · 每一種操作完成時，都會有事件通知嗎？</a></li>
-<li class="qa-search-item"><a href="asynchronous-events.html#q-091">Q91 · 不想再等事件時，AER 怎麼收回？</a></li>
-<li class="qa-search-item"><a href="asynchronous-events.html#q-092">Q92 · Q300 · 收到事件，但 Log 裡看不到對應的內容，是怎麼回事？</a></li>
-<li class="qa-search-item"><a href="errors.html#q-094">Q94 · Q95 · Status 的名稱很像時，怎麼知道該改哪裡？</a></li>
-<li class="qa-search-item"><a href="errors.html#q-096">Q96 · Data Transfer Error、Internal Error、Namespace Not Ready，問題各在哪裡？</a></li>
-<li class="qa-search-item"><a href="errors.html#q-097">Q97 · 命令被中止時，怎麼從 Status 看出是誰造成的？</a></li>
-<li class="qa-search-item"><a href="errors.html#q-099">Q99 · Q103 · Q301 · 命令失敗了，Error Information log 一定會多一筆紀錄嗎？</a></li>
-<li class="qa-search-item"><a href="errors.html#q-100">Q100 · Q101 · Q102 · 怎麼把一筆錯誤紀錄，對回出錯的命令和欄位？</a></li>
-<li class="qa-search-item"><a href="errors.html#q-104">Q104 · 一筆命令失敗，會不會影響其他命令？</a></li>
-<li class="qa-search-item"><a href="errors.html#q-106">Q106 · Q204 · Q302 · Q320 · 幾種紀錄對不起來時，怎麼判斷是不是韌體有問題？</a></li>
-<li class="qa-search-item"><a href="recovery.html#q-107">Q107 · Q109 · Abort 怎麼指定要中止的命令？一次可以送幾筆？</a></li>
-<li class="qa-search-item"><a href="recovery.html#q-110">Q110 · Q108 · Q111 · Abort 成功完成，目標命令就一定停了嗎？</a></li>
-<li class="qa-search-item"><a href="recovery.html#q-112">Q112 · Q312 · 送出 Abort 之後，會收到幾筆 CQE？順序是什麼？</a></li>
-<li class="qa-search-item"><a href="recovery.html#q-113">Q113 · Q114 · 命令逾時之後，有哪些恢復方法？要照順序做嗎？</a></li>
-<li class="qa-search-item"><a href="recovery.html#q-115">Q115 · Q179 · 重設之後，還沒完成的命令怎麼辦？可以直接重送嗎？</a></li>
-<li class="qa-search-item"><a href="recovery.html#q-116">Q116 · 該等多久才算逾時？規格有沒有規定？</a></li>
-<li class="qa-search-item"><a href="recovery.html#q-117">Q117 · 命令一直沒有完成，怎麼看出卡在哪一段？</a></li>
-<li class="qa-search-item"><a href="format-sanitize.html#q-118">Q118 · Q126 · 怎麼知道裝置支援哪些清除方法？</a></li>
-<li class="qa-search-item"><a href="format-sanitize.html#q-119">Q119 · Format、Secure Erase 和 Sanitize 差在哪裡？</a></li>
-<li class="qa-search-item"><a href="format-sanitize.html#q-120">Q120 · Q124 · Format 會改變什麼？做完之後要重新讀哪些資料？</a></li>
-<li class="qa-search-item"><a href="format-sanitize.html#q-121">Q121 · Format 被拒絕，通常是什麼原因？</a></li>
-<li class="qa-search-item"><a href="format-sanitize.html#q-122">Q122 · Q129 · Format 或清除進行中，還能送哪些命令？</a></li>
-<li class="qa-search-item"><a href="format-sanitize.html#q-123">Q123 · Q125 · Format 中途斷電或重設，怎麼知道有沒有做完？</a></li>
-<li class="qa-search-item"><a href="format-sanitize.html#q-127">Q127 · 清除之後，讀出來會是什麼？NDAS 有什麼用？</a></li>
-<li class="qa-search-item"><a href="format-sanitize.html#q-128">Q128 · Q306 · Sanitize 的命令已經成功，為什麼還在進行中？怎麼看進度？</a></li>
-<li class="qa-search-item"><a href="format-sanitize.html#q-130">Q130 · 清除到一半重設或斷電，會停下來嗎？</a></li>
-<li class="qa-search-item"><a href="format-sanitize.html#q-131">Q131 · Q132 · 清除失敗之後，要怎麼恢復？</a></li>
-<li class="qa-search-item"><a href="format-sanitize.html#q-133">Q133 · 清除結束時，Host 會怎麼知道？</a></li>
-<li class="qa-search-item"><a href="format-sanitize.html#q-134">Q134 · Q135 · 怎麼只清除一個 namespace？會影響其他的嗎？</a></li>
-<li class="qa-search-item"><a href="firmware-boot.html#q-136">Q136 · 更新之前，怎麼知道有幾個 slot、哪個可以寫、現在用哪一個？</a></li>
-<li class="qa-search-item"><a href="firmware-boot.html#q-137">Q137 · Q138 · 下載分成好幾段，漏了一段或重疊會怎樣？</a></li>
-<li class="qa-search-item"><a href="firmware-boot.html#q-139">Q139 · Q140 · Firmware Commit 的動作怎麼選？馬上啟用和等重設差在哪？</a></li>
-<li class="qa-search-item"><a href="firmware-boot.html#q-141">Q141 · Q145 · 不重設就啟用時，Host 會看到什麼？之後要重新查什麼？</a></li>
-<li class="qa-search-item"><a href="firmware-boot.html#q-142">Q142 · Q143 · 更新到一半斷電，或新韌體載入失敗，裝置會怎樣？</a></li>
-<li class="qa-search-item"><a href="firmware-boot.html#q-144">Q144 · Q305 · Firmware Commit 已經回報成功，版本為什麼還是舊的？</a></li>
-<li class="qa-search-item"><a href="firmware-boot.html#q-146">Q146 · Q148 · Boot Partition 是什麼？和韌體更新有什麼不同？</a></li>
-<li class="qa-search-item"><a href="firmware-boot.html#q-147">Q147 · 更新 Boot Partition 時，怎麼避免開不了機？</a></li>
-<li class="qa-search-item"><a href="self-test.html#q-149">Q149 · 自我測試會測到哪些東西？</a></li>
-<li class="qa-search-item"><a href="self-test.html#q-150">Q150 · 短測試和完整測試，該選哪一種？</a></li>
-<li class="qa-search-item"><a href="self-test.html#q-151">Q151 · 測試還在進行，又送一次會怎樣？</a></li>
-<li class="qa-search-item"><a href="self-test.html#q-152">Q152 · 怎麼知道測試做到哪裡了？</a></li>
-<li class="qa-search-item"><a href="self-test.html#q-153">Q153 · 測試結束了，怎麼分辨通過、失敗和中止？</a></li>
-<li class="qa-search-item"><a href="self-test.html#q-155">Q155 · 測試失敗了，怎麼知道壞在哪裡？</a></li>
-<li class="qa-search-item"><a href="self-test.html#q-156">Q156 · Q307 · 測試做完了，清單裡卻找不到這次的結果，為什麼？</a></li>
-<li class="qa-search-item"><a href="namespace-management.html#q-157">Q157 · 要做 namespace 管理之前，怎麼確認支援？</a></li>
-<li class="qa-search-item"><a href="namespace-management.html#q-158">Q158 · 建立 namespace 時，大小和容量為什麼要分開填？</a></li>
-<li class="qa-search-item"><a href="namespace-management.html#q-159">Q159 · 建立失敗，怎麼從 Status 看出原因？</a></li>
-<li class="qa-search-item"><a href="namespace-management.html#q-160">Q160 · Q162 · Q248 · 建立成功了，Host 為什麼看不到它？</a></li>
-<li class="qa-search-item"><a href="namespace-management.html#q-161">Q161 · Q163 · 附加和分離時，怎麼指定 controller？重複附加會怎樣？</a></li>
-<li class="qa-search-item"><a href="namespace-management.html#q-164">Q164 · Q165 · Q315 · 分離之後，為什麼還有命令成功？</a></li>
-<li class="qa-search-item"><a href="namespace-management.html#q-166">Q166 · 刪除 namespace，要先分離嗎？</a></li>
-<li class="qa-search-item"><a href="namespace-management.html#q-167">Q167 · Q168 · Q251 · namespace 變了，其他 controller 上的 Host 怎麼知道？清單放不下怎麼辦？</a></li>
-<li class="qa-search-item"><a href="namespace-management.html#q-169">Q169 · 重設或斷電之後，namespace 和附加關係還在嗎？</a></li>
-<li class="qa-search-item"><a href="namespace-management.html#q-170">Q170 · Q247 · 私有和共享的 namespace 差在哪裡？</a></li>
-<li class="qa-search-item"><a href="reset-shutdown.html#q-175">Q175 · 更新韌體後重設了，版本卻沒變。重設的種類有關係嗎？</a></li>
-<li class="qa-search-item"><a href="reset-shutdown.html#q-176">Q176 · Q180 · 工作做到一半被重設，回來之後怎麼知道還在不在？</a></li>
-<li class="qa-search-item"><a href="reset-shutdown.html#q-182">Q182 · Q185 · 準備關機了，還有命令沒有完成，該怎麼辦？</a></li>
-<li class="qa-search-item"><a href="reset-shutdown.html#q-183">Q183 · 通知關機之後，什麼時候才可以真的斷電？</a></li>
-<li class="qa-search-item"><a href="reset-shutdown.html#q-184">Q184 · 正常關機、緊急關機和直接斷電，差在哪裡？</a></li>
-<li class="qa-search-item"><a href="reset-shutdown.html#q-186">Q186 · Q308 · 明明有正常關機，非預期斷電次數為什麼還是增加？</a></li>
-<li class="qa-search-item"><a href="reset-shutdown.html#q-187">Q187 · 突然斷電之後，先看哪幾份紀錄？</a></li>
-<li class="qa-search-item"><a href="health.html#q-188">Q188 · Q189 · 想讓裝置省電，怎麼知道有哪些 power state 可以選？</a></li>
-<li class="qa-search-item"><a href="health.html#q-190">Q190 · Q192 · Q317 · 閒置一陣子之後，第一筆讀取特別慢，正常嗎？</a></li>
-<li class="qa-search-item"><a href="health.html#q-191">Q191 · Q195 · 開了自動省電，裝置為什麼一直沒有進入省電狀態？</a></li>
-<li class="qa-search-item"><a href="health.html#q-193">Q193 · Q194 · 效能忽然掉下來，怎麼看是不是在降溫？</a></li>
-<li class="qa-search-item"><a href="health.html#q-196">Q196 · Q202 · SMART 出現 Critical Warning，代表發生了什麼事？</a></li>
-<li class="qa-search-item"><a href="health.html#q-197">Q197 · 這顆碟還能用多久？要看哪個數字？</a></li>
-<li class="qa-search-item"><a href="health.html#q-198">Q198 · Q199 · 想用 SMART 看裝置有多忙，哪些數字可以用？</a></li>
-<li class="qa-search-item"><a href="health.html#q-200">Q200 · Q201 · 感測器的溫度和 SMART 的溫度不一樣，該看哪一個？</a></li>
-<li class="qa-search-item"><a href="persistent-events.html#q-205">Q205 · 這顆碟有記錄溫度過高，那顆沒有，是壞了嗎？</a></li>
-<li class="qa-search-item"><a href="persistent-events.html#q-206">Q206 · Q207 · Q212 · 讀到一半出現 Command Sequence Error，做錯了什麼？</a></li>
-<li class="qa-search-item"><a href="persistent-events.html#q-208">Q208 · Q209 · 想查一件過去的事，該找哪一種事件？</a></li>
-<li class="qa-search-item"><a href="persistent-events.html#q-213">Q213 · 怎麼確定這份 log 有完整讀完？</a></li>
-<li class="qa-search-item"><a href="persistent-events.html#q-214">Q214 · Q215 · 設定了時間，過一陣子讀回來卻慢了，為什麼？</a></li>
-<li class="qa-search-item"><a href="persistent-events.html#q-216">Q216 · Q310 · 兩筆事件的時間前後顛倒，是紀錄錯了嗎？</a></li>
-<li class="qa-search-item"><a href="keep-alive.html#q-217">Q217 · 用 PCIe 接的裝置，也需要 Keep Alive 嗎？</a></li>
-<li class="qa-search-item"><a href="keep-alive.html#q-218">Q218 · Q221 · 設定的 Keep Alive 時間，讀回來為什麼不一樣？重設後還在嗎？</a></li>
-<li class="qa-search-item"><a href="keep-alive.html#q-219">Q219 · Q222 · 一直都有讀寫，為什麼還是 Keep Alive 逾時？</a></li>
-<li class="qa-search-item"><a href="keep-alive.html#q-220">Q220 · Keep Alive 逾時之後，Host 會看到什麼？</a></li>
-<li class="qa-search-item"><a href="memory.html#q-223">Q223 · Q236 · HMB、CMB 和 PMR，到底是誰的記憶體、給誰用？</a></li>
-<li class="qa-search-item"><a href="memory.html#q-224">Q224 · Q225 · Host 要怎麼把記憶體借給 controller？給得不合要求會怎樣？</a></li>
-<li class="qa-search-item"><a href="memory.html#q-226">Q226 · Q227 · 借出去的 HMB，什麼時候才能拿回來？重設之後呢？</a></li>
-<li class="qa-search-item"><a href="memory.html#q-228">Q228 · Q229 · Q230 · 把 queue 或資料放進 CMB 有什麼好處？放錯會怎樣？</a></li>
-<li class="qa-search-item"><a href="memory.html#q-231">Q231 · 重設之後，CMB 的設定和內容還在嗎？</a></li>
-<li class="qa-search-item"><a href="memory.html#q-232">Q232 · Q233 · Q234 · PMR 什麼時候才能讀寫？太早寫進去會怎樣？</a></li>
-<li class="qa-search-item"><a href="memory.html#q-235">Q235 · 斷電之後，怎麼知道 PMR 的資料真的還在？</a></li>
-<li class="qa-search-item"><a href="security.html#q-237">Q237 · 想用 TCG 上鎖，NVMe 的命令負責哪一部分？</a></li>
-<li class="qa-search-item"><a href="security.html#q-238">Q238 · Q239 · 命令顯示成功，為什麼還是沒有解鎖？</a></li>
-<li class="qa-search-item"><a href="security.html#q-240">Q240 · Q241 · 裝置被鎖住時，會看到什麼錯誤？重新開機會解開嗎？</a></li>
-<li class="qa-search-item"><a href="security.html#q-242">Q242 · Lockdown 可以禁止哪些事？不能禁止哪些？</a></li>
-<li class="qa-search-item"><a href="security.html#q-243">Q243 · Q316 · 已經 Lockdown 了，為什麼命令還能執行？</a></li>
-<li class="qa-search-item"><a href="security.html#q-244">Q244 · 怎麼查現在禁止了哪些命令？</a></li>
-<li class="qa-search-item"><a href="security.html#q-245">Q245 · 斷電之後，Lockdown 還有效嗎？</a></li>
-<li class="qa-search-item"><a href="virtualization.html#q-246">Q246 · Primary 和 secondary controller 是什麼關係？</a></li>
-<li class="qa-search-item"><a href="virtualization.html#q-249">Q249 · 一個 controller 重設了，其他路徑還能存取同一個 namespace 嗎？</a></li>
-<li class="qa-search-item"><a href="virtualization.html#q-252">Q252 · 有好幾條路徑時，怎麼知道該走哪一條？</a></li>
-<li class="qa-search-item"><a href="virtualization.html#q-253">Q253 · Secondary controller 什麼時候能用？Online 和 Offline 差在哪？</a></li>
-<li class="qa-search-item"><a href="virtualization.html#q-254">Q254 · 要把 queue 和中斷分給 secondary controller，資源怎麼分？</a></li>
-<li class="qa-search-item"><a href="virtualization.html#q-255">Q255 · 重設或斷電之後，分配好的資源還在嗎？</a></li>
-<li class="qa-search-item"><a href="capacity.html#q-256">Q256 · NVM Set、Endurance Group 和 namespace，誰包含誰？</a></li>
-<li class="qa-search-item"><a href="capacity.html#q-257">Q257 · 想知道有哪些 Set 和 Group，要去哪裡查？</a></li>
-<li class="qa-search-item"><a href="capacity.html#q-258">Q258 · Q259 · 建立 namespace 時，怎麼指定要放在哪裡？</a></li>
-<li class="qa-search-item"><a href="capacity.html#q-260">Q260 · Endurance Group 的健康資料，和 SMART 有什麼不同？</a></li>
-<li class="qa-search-item"><a href="capacity.html#q-261">Q261 · 某一組快用完了，怎麼收到通知？</a></li>
-<li class="qa-search-item"><a href="capacity.html#q-262">Q262 · 還剩多少容量可以用，該看哪個數字？</a></li>
-<li class="qa-search-item"><a href="capacity.html#q-263">Q263 · Q266 · 刪除 namespace 之後，容量回到哪裡？</a></li>
-<li class="qa-search-item"><a href="capacity.html#q-264">Q264 · Q267 · Endurance Group 和 NVM Set 可以自己建立或刪除嗎？</a></li>
-<li class="qa-search-item"><a href="capacity.html#q-265">Q265 · 建立失敗，是容量不夠還是編號用完了？</a></li>
-<li class="qa-search-item"><a href="media.html#q-268">Q268 · Domain、Set、Group、Media Unit，是一層包一層嗎？</a></li>
-<li class="qa-search-item"><a href="media.html#q-269">Q269 · Domain 是什麼？什麼時候要在意它？</a></li>
-<li class="qa-search-item"><a href="media.html#q-270">Q270 · Reclaim Unit 是什麼？為什麼要讓 Host 知道它？</a></li>
-<li class="qa-search-item"><a href="media.html#q-271">Q271 · 寫入時，怎麼說「這筆放那一堆」？</a></li>
-<li class="qa-search-item"><a href="media.html#q-272">Q272 · Q273 · 某個 Media Unit 快用完了，上面的 namespace 就不能用了嗎？</a></li>
-<li class="qa-search-item"><a href="media.html#q-274">Q274 · 媒體狀況變差時，會從哪裡知道？</a></li>
-<li class="qa-search-item"><a href="media.html#q-275">Q275 · 編號一樣，指的就是同一個東西嗎？</a></li>
-<li class="qa-search-item"><a href="pointers.html#q-276">Q276 · Q277 · PRP2 有時候是資料，有時候是清單，怎麼分？</a></li>
-<li class="qa-search-item"><a href="pointers.html#q-278">Q278 · Q279 · 資料很大時，PRP List 怎麼接下去？哪些位址要對齊？</a></li>
-<li class="qa-search-item"><a href="pointers.html#q-280">Q280 · Q282 · Q284 · Q285 · 資料的位址填錯了，會看到什麼錯誤？</a></li>
-<li class="qa-search-item"><a href="pointers.html#q-281">Q281 · SGL 怎麼把散在各處的資料串起來？</a></li>
-<li class="qa-search-item"><a href="pointers.html#q-283">Q283 · 什麼時候用 PRP，什麼時候可以用 SGL？</a></li>
-<li class="qa-search-item"><a href="interrupts.html#q-286">Q286 · Q287 · 每個 CQ 一定要有自己的中斷嗎？可以共用嗎？</a></li>
-<li class="qa-search-item"><a href="interrupts.html#q-290">Q290 · Interrupt Vector Configuration 可以用來關掉中斷嗎？</a></li>
-<li class="qa-search-item"><a href="interrupts.html#q-291">Q291 · Q292 · 把中斷遮起來的時候，有新結果會漏掉嗎？</a></li>
-<li class="qa-search-item"><a href="interrupts.html#q-293">Q293 · Q294 · Q295 · 想換 vector、刪除 CQ，或重設之後，中斷要怎麼處理？</a></li>
-<li class="qa-search-item"><a href="interrupts.html#q-296">Q296 · 有結果卻沒有中斷，或有中斷卻沒有結果，問題在哪裡？</a></li>
-<li class="qa-search-item"><a href="data-io.html#q-321">Q321 · 讀寫長度要符合哪些限制？超過會怎樣？</a></li>
-<li class="qa-search-item"><a href="data-io.html#q-322">Q322 · 寫入已經成功，斷電後資料一定還在嗎？</a></li>
-<li class="qa-search-item"><a href="data-io.html#q-323">Q323 · 兩個程式同時寫同一個地方，會不會各留一半？</a></li>
-<li class="qa-search-item"><a href="data-io.html#q-324">Q324 · Read、Compare、Verify 都成功了，各能證明什麼？</a></li>
-<li class="qa-search-item"><a href="data-io.html#q-325">Q325 · 刪除過的資料，讀出來一定是 0 嗎？</a></li>
-<li class="qa-search-item"><a href="data-io.html#q-326">Q326 · 資料已經壞了，PI 檢查為什麼沒有發現？</a></li>
-<li class="qa-search-item"><a href="data-io.html#q-327">Q327 · Copy 做到一半失敗，怎麼知道哪些已經複製了？</a></li>
-<li class="qa-search-item"><a href="data-io.html#q-328">Q328 · 讀取出現 Unrecovered Read Error，一定是媒體壞了嗎？</a></li>
-</ol></section>
-</main>
-<nav class="qr-top" aria-label="題庫與版本"><a href="#content">跳到內容</a><a href="index.html">題庫總索引</a><a href="/nvme/question-bank/zh-tw/">Pages 中文</a><a href="/nvme/question-bank/en/">English</a></nav>
-</div>
+<h1>NVMe 自問自答題庫</h1>
+<p class="qv-intro">191 題，依主題分成 26 冊。每題先給答案，再說明答案寫在規格的哪幾張圖表、為什麼是這樣，最後列出容易搞混的地方。</p>
+<div class="qa-controls" hidden><label for="qa-search">搜尋全部題目</label><input type="search" id="qa-search" placeholder="Status 名稱、欄位或關鍵字"><output id="qa-count" aria-live="polite"></output></div>
+<ol class="qv-results" id="qa-results" hidden>
+<li class="qa-search-item"><a href="initialization.html#q-001"><span class="qv-number">Q1</span>從 CAP 和 VS 可以知道 controller 的哪些能力？</a><p>VS 說明 controller 照哪一版規格做，CAP 說明它的介面支援什麼，例如 queue 最長多長、可以用哪些 page size、有哪些命令集。</p></li>
+<li class="qa-search-item"><a href="initialization.html#q-002"><span class="qv-number">Q2 · Q10</span>Admin Queue 為什麼用暫存器設定？設定順序有什麼道理？</a><p>建立一般的 queue 要送命令，可是第一個 queue 出現之前沒有地方送命令，所以 Admin Queue 的位置和長度改用 AQA、ASQ、ACQ 三個暫存器告訴 controller。</p></li>
+<li class="qa-search-item"><a href="initialization.html#q-003"><span class="qv-number">Q3 · Q7</span>EN 設為 1 之後要等多久才算就緒？兩種 ready mode 差在哪？</a><p>從 EN 變成 1 開始計時，等 CSTS.RDY 變成 1。最久等多久，要看選的是哪一種 ready mode。</p></li>
+<li class="qa-search-item"><a href="initialization.html#q-004"><span class="qv-number">Q4 · Q177</span>清除 CC.EN 之後，什麼時候才能重新啟用？</a><p>等 CSTS.RDY 從 1 變成 0，才能再把 EN 設為 1。最久等多久，看 CAP.TO。</p></li>
+<li class="qa-search-item"><a href="initialization.html#q-005"><span class="qv-number">Q5</span>RDY=0 時，可以送命令或寫 Doorbell 嗎？</a><p>不應該。規格建議等 RDY=1 才提交命令，提早送的結果是 undefined。</p></li>
+<li class="qa-search-item"><a href="initialization.html#q-006"><span class="qv-number">Q6 · Q105 · Q181 · Q311</span>CSTS.CFS=1 表示什麼？Host 要怎麼恢復？</a><p>CFS=1 表示 controller 發生嚴重錯誤，而且無法用一般的完成結果告訴 Host。Host 應該先做 Controller Reset；如果 CFS 還是 1，再考慮 NVM Subsystem Reset。</p></li>
+<li class="qa-search-item"><a href="initialization.html#q-008"><span class="qv-number">Q8 · Q174 · Q250 · Q318</span>停用、各種重設和關機，差在哪裡？</a><p>停用就是 Controller Reset，只影響一個 controller。NVM Subsystem Reset 影響整個 subsystem 或一個 domain，Queue Level Reset 只影響一個 queue。關機（Shutdown）不屬於重設，它是斷電前的準備。</p></li>
+<li class="qa-search-item"><a href="initialization.html#q-009"><span class="qv-number">Q9 · Q21 · Q178 · Q314</span>Controller Reset 之後，什麼還在、什麼不見了？</a><p>Admin Queue 的位置和長度設定還在，但裡面的內容作廢；I/O queue 全部刪除，CC 的設定也會重設，要重新來過。</p></li>
+<li class="qa-search-item"><a href="queues.html#q-011"><span class="qv-number">Q11 · Q14</span>queue 的長度和記憶體有什麼限制？</a><p>每個 queue 最少兩格，I/O queue 的上限看 CAP.MQES，Admin Queue 最多 4,096 格。記憶體要對齊 page；可不可以拆成不連續的幾塊，看 CAP.CQR。</p></li>
+<li class="qa-search-item"><a href="queues.html#q-012"><span class="qv-number">Q12</span>I/O queue 怎麼建立？為什麼 CQ 要比 SQ 先建？</a><p>Host 從 Admin Queue 送出建立命令，先建 CQ，再建 SQ。</p></li>
+<li class="qa-search-item"><a href="queues.html#q-013"><span class="qv-number">Q13 · Q30</span>幾個 SQ 可以共用一個 CQ 嗎？怎麼知道結果是誰的？</a><p>可以共用。每個 CQE 都寫著 SQID 和 CID，合起來就知道是哪個 SQ 的哪一筆命令。</p></li>
+<li class="qa-search-item"><a href="queues.html#q-015"><span class="qv-number">Q15</span>建立 queue 失敗時，Status 說明了什麼？</a><p>Status 會指出哪一類欄位有問題。編號錯是 Invalid Queue Identifier，長度錯是 Invalid Queue Size，CQ 還沒建立是 Completion Queue Invalid，中斷號碼錯是 Invalid Interrupt Vector。</p></li>
+<li class="qa-search-item"><a href="queues.html#q-016"><span class="qv-number">Q16</span>Number of Queues 回報的數量代表什麼？</a><p>它回報 controller 分配了幾個 I/O SQ、幾個 I/O CQ 可以使用。這時 queue 還沒有建立。</p></li>
+<li class="qa-search-item"><a href="queues.html#q-017"><span class="qv-number">Q17 · Q18</span>為什麼要先刪 SQ，才能刪 CQ？</a><p>因為 SQ 的結果要放進 CQ。還有 SQ 指向某個 CQ 時，controller 會拒絕刪除它，回報 Invalid Queue Deletion。</p></li>
+<li class="qa-search-item"><a href="queues.html#q-019"><span class="qv-number">Q19 · Q20 · Q313</span>刪除 SQ 時，還沒完成的命令會怎樣？</a><p>刪除成功時，每一筆命令都算有了結論。有些在那之前 controller 已經寫好 CQE；沒有寫 CQE 的，之後也不會再有，一律視為 Command Aborted due to SQ Deletion。</p></li>
+<li class="qa-search-item"><a href="doorbells.html#q-022"><span class="qv-number">Q22</span>SQ 和 CQ 的 Doorbell 各在什麼時候寫？</a><p>放好新命令之後，寫 SQ Tail Doorbell；處理完結果之後，寫 CQ Head Doorbell。</p></li>
+<li class="qa-search-item"><a href="doorbells.html#q-023"><span class="qv-number">Q23 · Q25</span>Doorbell 寫錯值或寫錯 queue，會怎樣？</a><p>規格分成兩種：queue 存在但值不合理，是 Invalid Doorbell Write Value；寫到沒有建立的 queue，是 Write to Invalid Doorbell Register。</p></li>
+<li class="qa-search-item"><a href="doorbells.html#q-024"><span class="qv-number">Q24</span>每個 queue 的 Doorbell 放在哪裡？</a><p>Doorbell 從固定的起點開始排列，同一個編號的 SQ 在前、CQ 在後，再接下一個編號。相鄰兩個的間隔由 CAP.DSTRD 決定。</p></li>
+<li class="qa-search-item"><a href="doorbells.html#q-026"><span class="qv-number">Q26 · Q27</span>queue 繞回開頭之後，Host 怎麼分辨新舊結果？</a><p>看 CQE 的 Phase Tag。controller 每繞一圈就把它反過來，第一圈放 1、第二圈放 0，Host 只要知道這一圈該看到哪個值。</p></li>
+<li class="qa-search-item"><a href="doorbells.html#q-028"><span class="qv-number">Q28 · Q29 · Q40</span>CQ 滿了會怎樣？之後怎麼恢復？</a><p>controller 不能再放結果，也可以暫停處理用到這個 CQ 的 SQ。Host 處理掉一些結果並寫 CQ Head Doorbell 之後，它就能繼續。</p></li>
+<li class="qa-search-item"><a href="commands.html#q-031"><span class="qv-number">Q31</span>一筆命令裡寫了哪些事？</a><p>要做什麼（Opcode）、對哪個 namespace 做（NSID）、資料在記憶體的哪裡（Data Pointer）、這次的細節（Command Dword 10～15），還有這一筆的編號（CID）。</p></li>
+<li class="qa-search-item"><a href="commands.html#q-032"><span class="qv-number">Q32 · Q93</span>命令的內容填錯時，會得到什麼 Status？</a><p>Opcode 不認得，是 Invalid Command Opcode。其他欄位的值不合法，通常是 Invalid Field in Command。CID 和未完成的命令重複，是 Command ID Conflict。</p></li>
+<li class="qa-search-item"><a href="commands.html#q-033"><span class="qv-number">Q33</span>NSID 填錯時，為什麼有兩種 Status？</a><p>編號超出範圍，是 Invalid Namespace or Format。編號在範圍內，但沒有接到這個 controller，是 Invalid Field in Command。</p></li>
+<li class="qa-search-item"><a href="commands.html#q-034"><span class="qv-number">Q34 · Q37</span>CQE 告訴 Host 哪些事？</a><p>哪一筆命令結束了（SQID 加 CID）、結果如何（Status）、SQ 被取走到哪裡（SQHD），以及這筆結果是不是新的（Phase Tag）。</p></li>
+<li class="qa-search-item"><a href="commands.html#q-035"><span class="qv-number">Q35 · Q36 · Q98</span>Status 怎麼讀？失敗後可以直接重送嗎？</a><p>先看 SCT 是哪一類，再看 SC 是哪一種，兩個都是 0 才是成功。能不能重送先看 DNR：1 表示同樣的命令再送仍會失敗，0 只表示有可能成功。</p></li>
+<li class="qa-search-item"><a href="commands.html#q-038"><span class="qv-number">Q38 · Q39</span>命令會照送出的順序完成嗎？</a><p>不一定。一般命令彼此獨立，controller 可以用任何順序處理，也可以用任何順序完成，同一個 SQ 裡也一樣。</p></li>
+<li class="qa-search-item"><a href="commands.html#q-041"><span class="qv-number">Q41 · Q42 · Q43</span>很多個 SQ 都有命令時，controller 先處理哪一個？</a><p>看 CC.AMS 選了哪一種仲裁。Round Robin 讓所有 SQ 平等輪流；加權的方式先處理 Admin，再處理 Urgent，最後由 High、Medium、Low 依權重分配。</p></li>
+<li class="qa-search-item"><a href="identify.html#q-044"><span class="qv-number">Q44 · Q46 · Q47 · Q48</span>一個 Identify 命令，怎麼查到這麼多種資料？</a><p>靠 CNS 欄位選擇。不同的 CNS 值回傳不同的資料，例如 controller 的能力、某個 namespace 的屬性，或 namespace 的清單。</p></li>
+<li class="qa-search-item"><a href="identify.html#q-045"><span class="qv-number">Q45</span>Active 和 Allocated 的 namespace 清單差在哪裡？</a><p>Active 清單列出接到這個 controller、可以直接使用的 namespace。Allocated 清單列出整個 NVM subsystem 裡存在的 namespace，包括沒有接到這裡的。</p></li>
+<li class="qa-search-item"><a href="identify.html#q-049"><span class="qv-number">Q49</span>Identify Controller 的識別資訊和能力欄位怎麼看？</a><p>識別資訊回答「這是誰」：SN 是序號，MN 是型號，FR 是目前執行中的韌體版本。能力欄位回答「能做什麼」：OACS 和 ONCS 列出選配的命令，MDTS 限制一筆命令最多傳多少資料。</p></li>
+<li class="qa-search-item"><a href="identify.html#q-050"><span class="qv-number">Q50 · Q53 · Q297 · Q298</span>Identify 說支援，實際卻失敗，是誰錯了？</a><p>不一定有誰錯。「支援」只表示 controller 認得並能處理這個命令，這一次能不能成功，還要看欄位、namespace 的狀態和其他條件。</p></li>
+<li class="qa-search-item"><a href="identify.html#q-051"><span class="qv-number">Q51 · Q304</span>namespace 變動之後，要重新查哪些資料？</a><p>看改變的是什麼。接上或移除，影響 Active 清單；建立或刪除，影響 Allocated 清單；重新格式化，改變那個 namespace 自己的屬性。</p></li>
+<li class="qa-search-item"><a href="identify.html#q-052"><span class="qv-number">Q52</span>更新韌體或重設之後，哪些 Identify 資料會改變？</a><p>新韌體成功啟用之後，FR 會變成新的版本，支援的功能和上限也可能跟著改變。單純重設或重新上電，這些能力通常不會變。</p></li>
+<li class="qa-search-item"><a href="features.html#q-054"><span class="qv-number">Q54</span>同一個 Feature，為什麼可以讀出四種不同的內容？</a><p>Get Features 的 SEL 欄位決定要讀哪一種：Current 是正在使用的值，Default 是出廠的預設值，Saved 是存起來的值，Supported Capabilities 則說明這個 Feature 能不能改、能不能存。</p></li>
+<li class="qa-search-item"><a href="features.html#q-055"><span class="qv-number">Q55 · Q67 · Q303</span>重設或斷電之後，Feature 會變成什麼值？</a><p>可以保存的 Feature 回到 Saved，沒存過就回到 Default。不能保存的，要看 Figure 466 的 Persists 欄：標示會保留的維持原值，其他回到 Default。</p></li>
+<li class="qa-search-item"><a href="features.html#q-056"><span class="qv-number">Q56</span>Set Features 被拒絕，可能是哪幾種原因？</a><p>常見的有五種：不支援這個 Feature、值不合法、不能保存、目前不能改、NSID 用錯。另外，有些 Feature 只能在特定時機設定，太晚送也會失敗。</p></li>
+<li class="qa-search-item"><a href="features.html#q-057"><span class="qv-number">Q57</span>設定 Feature 時，什麼時候要填 NSID？</a><p>看 Feature 作用在誰身上。屬於 namespace 的，要用 NSID 指定是哪一個；屬於 controller 的，NSID 填 0 就好。屬於 NVM Set 或 Endurance Group 的，NSID 也填 0，另外用那個 Feature 自己的欄位指定。</p></li>
+<li class="qa-search-item"><a href="features.html#q-058"><span class="qv-number">Q58</span>為什麼有些 Feature 要在初始化時就設定好？</a><p>因為後面的步驟要靠它們決定。Number of Queues 決定能建立幾個 queue；I/O Command Set Profile 決定能用哪幾種命令集。</p></li>
+<li class="qa-search-item"><a href="features.html#q-059"><span class="qv-number">Q59 · Q288 · Q289</span>中斷合併是什麼？設定了就一定會照做嗎？</a><p>多筆命令完成後，controller 可以累積幾筆再發一次中斷，減少 Host 被打斷的次數。代價是 Host 可能晚一點才知道。</p></li>
+<li class="qa-search-item"><a href="features.html#q-060"><span class="qv-number">Q60</span>關掉寫入快取，和寫入的原子性有什麼關係？</a><p>沒有關係，它們回答兩個不同的問題。Volatile Write Cache 管的是「回報完成時，資料斷電後還在不在」。Write Atomicity Normal 管的是「兩筆寫入重疊時，會不會混在一起」。</p></li>
+<li class="qa-search-item"><a href="features.html#q-062"><span class="qv-number">Q62</span>三種省電和控溫的 Feature，差別在哪裡？</a><p>差在誰決定、看什麼決定。Power Management 由 Host 直接指定 power state。Autonomous Power State Transition（APST）由 controller 依閒置時間，自己換到更省電的狀態。Host Controlled Thermal Management（HCTM）在溫度超過 Host 設定的門檻時，讓 controller 採取降溫的措施。</p></li>
+<li class="qa-search-item"><a href="features.html#q-064"><span class="qv-number">Q64</span>遇到讀寫錯誤時，Host 可以先交代 controller 怎麼做嗎？</a><p>可以，用三個 Feature。Error Recovery 設定重試最多花多久。Read Recovery Level 決定要多努力把資料救回來。Host Behavior Support 告訴 controller，Host 看得懂哪些比較新的回應。</p></li>
+<li class="qa-search-item"><a href="features.html#q-065"><span class="qv-number">Q65 · Q171 · Q172 · Q173</span>Namespace 的寫入保護有哪幾種？重設後還在嗎？</a><p>有三種保護：可以解除的、到斷電為止的，以及永久的。重設 controller 都不會解除；斷電只會解除「到斷電為止」那一種。</p></li>
+<li class="qa-search-item"><a href="features.html#q-066"><span class="qv-number">Q66 · Q63 · Q68 · Q299</span>Set Features 成功了，讀回來的值為什麼可能不一樣？</a><p>有三種正常的原因：controller 把值調整成它能做到的，例如 Keep Alive 的時間會進位；值自己會變，例如 Timestamp 一直往前走；實際給的和要求的不同，例如 queue 的數量。</p></li>
+<li class="qa-search-item"><a href="logs.html#q-069"><span class="qv-number">Q69 · Q80</span>怎麼知道 controller 有哪些 Log？讀不到代表不支援嗎？</a><p>讀 Supported Log Pages。它逐一列出每種 Log，LSUPP 位元說明支不支援。</p></li>
+<li class="qa-search-item"><a href="logs.html#q-070"><span class="qv-number">Q70 · Q203</span>Error Information 和 SMART 差在哪裡？</a><p>Error Information 說明某一次錯誤：哪筆命令、哪個欄位、什麼 Status。SMART / Health 說明整個裝置：現在有沒有警告，到目前為止用了多少。</p></li>
+<li class="qa-search-item"><a href="logs.html#q-071"><span class="qv-number">Q71 · Q72 · Q73</span>想查一件事，該看哪一份 Log？</a><p>先想清楚要查的是哪一種事：現在的狀態、過去的記錄、最近的變動，還是支援的能力。不同的 Log 各回答其中一種。</p></li>
+<li class="qa-search-item"><a href="logs.html#q-074"><span class="qv-number">Q74 · Q76</span>讀 Log 時，怎麼指定要看誰的資料？</a><p>看 Log 描述的是誰。描述 controller 或整個 subsystem 的，NSID 填 0 或廣播值；描述 Endurance Group 這類資源的，用 LSI 欄位指定編號。</p></li>
+<li class="qa-search-item"><a href="logs.html#q-075"><span class="qv-number">Q75</span>很大的 Log 怎麼分段讀？</a><p>每次指定「從哪裡開始」和「讀多長」，下一段從上一段的結尾接著讀，直到讀完整份。</p></li>
+<li class="qa-search-item"><a href="logs.html#q-077"><span class="qv-number">Q77</span>讀到一半，Log 的內容變了怎麼辦？</a><p>有些 Log 附了一個版本編號。讀之前記下來，讀完再看一次，兩次相同才表示內容是同一份；不同就要重讀。</p></li>
+<li class="qa-search-item"><a href="logs.html#q-078"><span class="qv-number">Q78 · Q210</span>記錄滿了，舊的會不會不見？</a><p>會，但每種 Log 丟掉的方式不同。Error Information 建議丟掉最舊的一筆。Persistent Event 由廠商決定，重要的事件可能留下來，反而丟掉比較新的。</p></li>
+<li class="qa-search-item"><a href="logs.html#q-079"><span class="qv-number">Q79</span>重設或斷電之後，哪些 Log 還在？</a><p>壽命和歷史類的會保留：SMART 的累計值、Persistent Event。Error Information 的內容則建議在重設和斷電時清空，但錯誤的編號會接著往上加。</p></li>
+<li class="qa-search-item"><a href="logs.html#q-081"><span class="qv-number">Q81 · Q319</span>執行命令之前，怎麼知道它會影響什麼？</a><p>查 Commands Supported and Effects。每個 Opcode 有一筆，說明支不支援、會不會改變資料、會不會改變 namespace 或 controller 的能力，以及影響的範圍。</p></li>
+<li class="qa-search-item"><a href="asynchronous-events.html#q-082"><span class="qv-number">Q82 · Q85</span>為什麼要先送一筆命令，等事件發生？可以送幾筆？</a><p>因為 controller 只能用 CQE 回答命令，不能主動傳訊息。Host 先送 Asynchronous Event Request（AER）放著，有事件時，controller 才能用它的 CQE 通知。</p></li>
+<li class="qa-search-item"><a href="asynchronous-events.html#q-083"><span class="qv-number">Q83</span>收到事件之後，怎麼知道發生了什麼？</a><p>看 CQE 的 Dword 0，裡面有三個欄位：AET 是哪一類，AEI 是那一類裡的哪一種，LID 是接著要讀哪一份 Log。</p></li>
+<li class="qa-search-item"><a href="asynchronous-events.html#q-084"><span class="qv-number">Q84 · Q90</span>收到事件之後，Host 要做哪兩件事？</a><p>讀對應的 Log，再補送一筆 AER。讀 Log 是為了了解並清除這個事件，補送 AER 是為了能收到下一個。</p></li>
+<li class="qa-search-item"><a href="asynchronous-events.html#q-086"><span class="qv-number">Q86 · Q87</span>沒有 AER 在等時發生事件，會不會漏掉？</a><p>多半不會。有啟用的一般事件，controller 應該先記下來，等下一筆 AER 再回報。但 Immediate 類的事件只在當下通知，沒有人等就不會補報。</p></li>
+<li class="qa-search-item"><a href="asynchronous-events.html#q-088"><span class="qv-number">Q88 · Q61 · Q309</span>狀況改變了，卻沒有收到事件，先看什麼？</a><p>先看這種事件有沒有開啟。Asynchronous Event Configuration 用一個位元控制一種通知，SMART 的每一種警告也各有一個位元。</p></li>
+<li class="qa-search-item"><a href="asynchronous-events.html#q-089"><span class="qv-number">Q89 · Q154 · Q211</span>每一種操作完成時，都會有事件通知嗎？</a><p>不會。只有規格定義的情況才有事件。Sanitize 完成有；自我測試完成、Persistent Event 多了一筆記錄，都沒有專用的事件。</p></li>
+<li class="qa-search-item"><a href="asynchronous-events.html#q-091"><span class="qv-number">Q91</span>不想再等事件時，AER 怎麼收回？</a><p>用 Abort 命令，或重設 controller。</p></li>
+<li class="qa-search-item"><a href="asynchronous-events.html#q-092"><span class="qv-number">Q92 · Q300</span>收到事件，但 Log 裡看不到對應的內容，是怎麼回事？</a><p>最常見的原因是狀況已經過去了。事件說的是當時發生的事，SMART 的警告則是讀取那一刻的狀態，溫度降下來就看不到了。</p></li>
+<li class="qa-search-item"><a href="errors.html#q-094"><span class="qv-number">Q94 · Q95</span>Status 的名稱很像時，怎麼知道該改哪裡？</a><p>看兩件事：它說的是哪個東西，以及是哪個命令回的。同樣是「容量不夠」，不同命令指的是不同層的容量。</p></li>
+<li class="qa-search-item"><a href="errors.html#q-096"><span class="qv-number">Q96</span>Data Transfer Error、Internal Error、Namespace Not Ready，問題各在哪裡？</a><p>Data Transfer Error 是資料在 Host 和 controller 之間沒有傳好。Internal Error 是 controller 自己內部出錯。Namespace Not Ready 是 namespace 現在還不能存取。</p></li>
+<li class="qa-search-item"><a href="errors.html#q-097"><span class="qv-number">Q97</span>命令被中止時，怎麼從 Status 看出是誰造成的？</a><p>被中止的命令，Status 會直接說明原因：Host 要求中止、SQ 被刪除、同組的另一筆命令失敗，或即將斷電。</p></li>
+<li class="qa-search-item"><a href="errors.html#q-099"><span class="qv-number">Q99 · Q103 · Q301</span>命令失敗了，Error Information log 一定會多一筆紀錄嗎？</a><p>不一定，要看 CQE 的 More。1 表示這筆命令還有更多說明，可以到 Error Information log 找；0 表示沒有額外的說明，找不到紀錄是正常的。</p></li>
+<li class="qa-search-item"><a href="errors.html#q-100"><span class="qv-number">Q100 · Q101 · Q102</span>怎麼把一筆錯誤紀錄，對回出錯的命令和欄位？</a><p>用 SQID 和 CID 找到是哪一筆命令，用 Parameter Error Location 找到是命令裡的哪個位置。Error Count 是每筆錯誤自己的編號，用來分辨新舊。</p></li>
+<li class="qa-search-item"><a href="errors.html#q-104"><span class="qv-number">Q104</span>一筆命令失敗，會不會影響其他命令？</a><p>通常不會。多數錯誤只和那一筆命令有關，queue 還是好的，其他命令應該繼續處理。</p></li>
+<li class="qa-search-item"><a href="errors.html#q-106"><span class="qv-number">Q106 · Q204 · Q302 · Q320</span>幾種紀錄對不起來時，怎麼判斷是不是韌體有問題？</a><p>先確認它們說的是同一件事。CQE 是一筆命令的結果，Error Information 補充某些錯誤，Persistent Event Log 記的是整個 subsystem 的重大事件，本來就不會一一對應。</p></li>
+<li class="qa-search-item"><a href="recovery.html#q-107"><span class="qv-number">Q107 · Q109</span>Abort 怎麼指定要中止的命令？一次可以送幾筆？</a><p>用目標命令的 SQID 加 CID 指定。同時等待的 Abort 數量有上限，寫在 Identify 的 ACL 欄位，超過的可能得到 Abort Command Limit Exceeded。</p></li>
+<li class="qa-search-item"><a href="recovery.html#q-110"><span class="qv-number">Q110 · Q108 · Q111</span>Abort 成功完成，目標命令就一定停了嗎？</a><p>不一定，要看 Abort 的 CQE 裡的 IANP。0 表示目標已經停下，之後不會再有任何作用。1 表示當下沒有中止，可能稍後才中止，也可能正常做完，甚至根本找不到。</p></li>
+<li class="qa-search-item"><a href="recovery.html#q-112"><span class="qv-number">Q112 · Q312</span>送出 Abort 之後，會收到幾筆 CQE？順序是什麼？</a><p>正常是兩筆：Abort 一筆，目標一筆。SQID 加 CID 的組合不同，所以不是重複。</p></li>
+<li class="qa-search-item"><a href="recovery.html#q-113"><span class="qv-number">Q113 · Q114</span>命令逾時之後，有哪些恢復方法？要照順序做嗎？</a><p>由小到大有：Abort 一筆命令、刪除並重建 queue、Controller Reset、NVM Subsystem Reset。規格沒有規定一定要從第一個做起。</p></li>
+<li class="qa-search-item"><a href="recovery.html#q-115"><span class="qv-number">Q115 · Q179</span>重設之後，還沒完成的命令怎麼辦？可以直接重送嗎？</a><p>CSTS.RDY 變成 0 之後，舊的命令不會再處理，也不用再等它們的 CQE。但 Host 不知道它們做了多少，重設也不會把做過的部分還原。</p></li>
+<li class="qa-search-item"><a href="recovery.html#q-116"><span class="qv-number">Q116</span>該等多久才算逾時？規格有沒有規定？</a><p>規格沒有替一般命令訂統一的期限，要等多久由 Host 決定。</p></li>
+<li class="qa-search-item"><a href="recovery.html#q-117"><span class="qv-number">Q117</span>命令一直沒有完成，怎麼看出卡在哪一段？</a><p>沿著命令走的路，一段一段找證據：Doorbell 寫了沒有、SQHD 有沒有越過它、CQ 裡有沒有它的新 CQE、Host 有沒有去處理。</p></li>
+<li class="qa-search-item"><a href="format-sanitize.html#q-118"><span class="qv-number">Q118 · Q126</span>怎麼知道裝置支援哪些清除方法？</a><p>Format 看 OACS 和 FNA。Sanitize 看 SANICAP，不是 0 就有支援，CES、BES、OWS 說明有哪些方法。Sanitize Namespace 查 Commands Supported and Effects log。</p></li>
+<li class="qa-search-item"><a href="format-sanitize.html#q-119"><span class="qv-number">Q119</span>Format、Secure Erase 和 Sanitize 差在哪裡？</a><p>Format 用來改變 namespace 的資料格式，例如 LBA 大小。Secure Erase 是 Format 的一個選項，改格式時順便清除資料。Sanitize 是另一個命令，專門用來清除。</p></li>
+<li class="qa-search-item"><a href="format-sanitize.html#q-120"><span class="qv-number">Q120 · Q124</span>Format 會改變什麼？做完之後要重新讀哪些資料？</a><p>它改變 LBA 資料的大小、metadata 的大小和傳送方式，以及要不要用保護資訊。原來的資料也會不見。</p></li>
+<li class="qa-search-item"><a href="format-sanitize.html#q-121"><span class="qv-number">Q121</span>Format 被拒絕，通常是什麼原因？</a><p>三類原因：選的格式不行、namespace 現在不能改，或時機不對。從 Status 可以分辨。</p></li>
+<li class="qa-search-item"><a href="format-sanitize.html#q-122"><span class="qv-number">Q122 · Q129</span>Format 或清除進行中，還能送哪些命令？</a><p>查詢、通知和管理 queue 的命令大多可以，例如 Identify、Get Features、Abort、非同步事件，以及指定的幾種 Log。會讀寫使用者資料的不行。</p></li>
+<li class="qa-search-item"><a href="format-sanitize.html#q-123"><span class="qv-number">Q123 · Q125</span>Format 中途斷電或重設，怎麼知道有沒有做完？</a><p>不能靠 CQE，因為可能根本沒有收到。要從現在的狀態和紀錄判斷：FPI 說明還剩多少，FLBAS 說明現在是哪種格式，Persistent Event Log 的完成事件說明結果。</p></li>
+<li class="qa-search-item"><a href="format-sanitize.html#q-127"><span class="qv-number">Q127</span>清除之後，讀出來會是什麼？NDAS 有什麼用？</a><p>看清除的方法，以及空間有沒有釋放。一般清除後會把空間釋放，讀到的就是「沒有寫過的區塊」的內容，看不出清除的效果。</p></li>
+<li class="qa-search-item"><a href="format-sanitize.html#q-128"><span class="qv-number">Q128 · Q306</span>Sanitize 的命令已經成功，為什麼還在進行中？怎麼看進度？</a><p>命令成功只表示清除已經開始，真正的清除在背景進行。要看 Sanitize Status log：SOS 說明結果，SPROG 說明進度，SANS 說明走到哪個階段。</p></li>
+<li class="qa-search-item"><a href="format-sanitize.html#q-130"><span class="qv-number">Q130</span>清除到一半重設或斷電，會停下來嗎？</a><p>不會取消。規格要求清除在重設和斷電之後繼續進行，恢復之後用 Sanitize Status log 查進度。</p></li>
+<li class="qa-search-item"><a href="format-sanitize.html#q-131"><span class="qv-number">Q131 · Q132</span>清除失敗之後，要怎麼恢復？</a><p>再清除一次，成功就恢復。另一個方法是 Exit Failure Mode，它只解除限制，不會把資料清掉，而且只有在當初允許時才能用。</p></li>
+<li class="qa-search-item"><a href="format-sanitize.html#q-133"><span class="qv-number">Q133</span>清除結束時，Host 會怎麼知道？</a><p>controller 會用非同步事件通知，Host 再去讀 Sanitize Status log。事件有三種：清除結束、結束但有非預期的釋放、進入驗證階段。</p></li>
+<li class="qa-search-item"><a href="format-sanitize.html#q-134"><span class="qv-number">Q134 · Q135</span>怎麼只清除一個 namespace？會影響其他的嗎？</a><p>用 Sanitize Namespace 命令，指定一個使用中的 NSID。它只有 Crypto Erase 一種方法，其他 namespace 可以照常讀寫。</p></li>
+<li class="qa-search-item"><a href="firmware-boot.html#q-136"><span class="qv-number">Q136</span>更新之前，怎麼知道有幾個 slot、哪個可以寫、現在用哪一個？</a><p>slot 的數量和 slot 1 能不能寫，看 Identify Controller 的 FRMW。現在用哪個 slot、下次重設要用哪個，看 Firmware Slot Information log 的 CAFS 和 NAFS。</p></li>
+<li class="qa-search-item"><a href="firmware-boot.html#q-137"><span class="qv-number">Q137 · Q138</span>下載分成好幾段，漏了一段或重疊會怎樣？</a><p>每一段用 OFST 和 NUMD 說明自己在 image 的哪個範圍。各段可以不照順序送，但從頭開始的那一段，offset 必須是 0。Host 應該避免範圍重疊，也應該符合 FWUG。</p></li>
+<li class="qa-search-item"><a href="firmware-boot.html#q-139"><span class="qv-number">Q139 · Q140</span>Firmware Commit 的動作怎麼選？馬上啟用和等重設差在哪？</a><p>Firmware 有四種動作：只存進 slot；存好，下次重設啟用；啟用 slot 裡原有的 image，也是下次重設；存好並馬上啟用。</p></li>
+<li class="qa-search-item"><a href="firmware-boot.html#q-141"><span class="qv-number">Q141 · Q145</span>不重設就啟用時，Host 會看到什麼？之後要重新查什麼？</a><p>Commit 會一直進行到啟用結束。controller 開始啟用時，如果有開啟 Firmware Activation Notices，受影響的 controller 會送 Firmware Activation Starting。這段時間 controller 暫停處理命令，CSTS.PP 是 1。</p></li>
+<li class="qa-search-item"><a href="firmware-boot.html#q-142"><span class="qv-number">Q142 · Q143</span>更新到一半斷電，或新韌體載入失敗，裝置會怎樣？</a><p>下載到一半、Commit 還沒完成就發生重設，下載的片段會全部丟棄，要重新下載。載入失敗時，controller 必須退回最近啟用的 slot，或唯讀的基準韌體（如果有），並用 Firmware Image Load Error 回報。</p></li>
+<li class="qa-search-item"><a href="firmware-boot.html#q-144"><span class="qv-number">Q144 · Q305</span>Firmware Commit 已經回報成功，版本為什麼還是舊的？</a><p>先查 Commit 用的動作，只存不啟用的，版本一定不會變。再讀 Firmware Slot Information log 的 NAFS，非 0 表示有 slot 在等下一次重設。</p></li>
+<li class="qa-search-item"><a href="firmware-boot.html#q-146"><span class="qv-number">Q146 · Q148</span>Boot Partition 是什麼？和韌體更新有什麼不同？</a><p>Boot Partition 是一塊選配的儲存區，Host 不用建立 queue、也不用啟用 controller，就能讀出來，用來放開機最早期要載入的程式。有支援的 controller 有兩個大小相同的 Boot Partition。</p></li>
+<li class="qa-search-item"><a href="firmware-boot.html#q-147"><span class="qv-number">Q147</span>更新 Boot Partition 時，怎麼避免開不了機？</a><p>用兩個 Boot Partition 輪流：寫其中一個，讀回驗證，確認沒問題，再用 Commit 標記成 active。建議驗證之後才標記。</p></li>
+<li class="qa-search-item"><a href="self-test.html#q-149"><span class="qv-number">Q149</span>自我測試會測到哪些東西？</a><p>由 NSID 決定。填 0 只測 controller；填某個 namespace 就多測那一個；填廣播值，會測這個 controller 看得到的所有 namespace。</p></li>
+<li class="qa-search-item"><a href="self-test.html#q-150"><span class="qv-number">Q150</span>短測試和完整測試，該選哪一種？</a><p>想很快知道有沒有明顯問題，選短測試，建議在兩分鐘內做完。想檢查得更仔細，選完整測試，時間看 EDSTT。</p></li>
+<li class="qa-search-item"><a href="self-test.html#q-151"><span class="qv-number">Q151</span>測試還在進行，又送一次會怎樣？</a><p>要開始新的測試，會被拒絕，得到 Device Self-test in Progress，原來的測試不受影響。</p></li>
+<li class="qa-search-item"><a href="self-test.html#q-152"><span class="qv-number">Q152</span>怎麼知道測試做到哪裡了？</a><p>讀 Device Self-test log 的開頭。DSTOS 說明正在做哪一種測試，DSTCS 說明做了百分之幾。</p></li>
+<li class="qa-search-item"><a href="self-test.html#q-153"><span class="qv-number">Q153</span>測試結束了，怎麼分辨通過、失敗和中止？</a><p>看結果清單第一筆的 DSTR。0 表示做完而且沒有錯誤。6 和 7 表示做完了，但有段落失敗。其他大多是沒做完，也就是中止。</p></li>
+<li class="qa-search-item"><a href="self-test.html#q-155"><span class="qv-number">Q155</span>測試失敗了，怎麼知道壞在哪裡？</a><p>先看 VDINFO。它用四個位元說明哪些診斷欄位可以相信，包括 namespace、出錯的 LBA 和錯誤代碼。</p></li>
+<li class="qa-search-item"><a href="self-test.html#q-156"><span class="qv-number">Q156 · Q307</span>測試做完了，清單裡卻找不到這次的結果，為什麼？</a><p>先確認它真的開始過。規格要求 controller 先寫好結果，才能把 DSTOS 改回 0，所以真的做過就一定有紀錄，而且排在第一筆。</p></li>
+<li class="qa-search-item"><a href="namespace-management.html#q-157"><span class="qv-number">Q157</span>要做 namespace 管理之前，怎麼確認支援？</a><p>看 Identify Controller 的 OACS，NMS 是 1 就支援 Namespace Management。有支援的 controller 必須同時支援 Namespace Attachment。還原預設配置是選配，看 RDNCS。</p></li>
+<li class="qa-search-item"><a href="namespace-management.html#q-158"><span class="qv-number">Q158</span>建立 namespace 時，大小和容量為什麼要分開填？</a><p>NSZE 是 namespace 一共有幾個 logical block，NCAP 是同一時間最多可以配置幾個。NSZE 不會小於 NCAP，NCAP 不會小於 NUSE。</p></li>
+<li class="qa-search-item"><a href="namespace-management.html#q-159"><span class="qv-number">Q159</span>建立失敗，怎麼從 Status 看出原因？</a><p>先看 Status。Insufficient Capacity 是空間不夠；Identifier Unavailable 是 namespace 的數量到了上限；Invalid Format 是指定的格式不能用；Thin Provisioning Not Supported 是不支援 thin provisioning。</p></li>
+<li class="qa-search-item"><a href="namespace-management.html#q-160"><span class="qv-number">Q160 · Q162 · Q248</span>建立成功了，Host 為什麼看不到它？</a><p>因為 Create 只是建立，不會附加到任何 controller。這時它出現在 Allocated 清單，不在任何 controller 的 Active 清單。</p></li>
+<li class="qa-search-item"><a href="namespace-management.html#q-161"><span class="qv-number">Q161 · Q163</span>附加和分離時，怎麼指定 controller？重複附加會怎樣？</a><p>用一個 Controller List 指定，裡面放 controller 的識別碼。SEL 選 Attach 或 Detach。</p></li>
+<li class="qa-search-item"><a href="namespace-management.html#q-164"><span class="qv-number">Q164 · Q165 · Q315</span>分離之後，為什麼還有命令成功？</a><p>分離之後，那個 NSID 對這個 controller 變成 inactive。之前送出還沒完成的，和之後才送的命令，都照 inactive NSID 的規則處理。</p></li>
+<li class="qa-search-item"><a href="namespace-management.html#q-166"><span class="qv-number">Q166</span>刪除 namespace，要先分離嗎？</a><p>規格建議先分離，不是必須。刪除本身會讓 namespace 從所有 controller 上消失，沒有先分離，仍然會刪成功，只是接著的 controller 會收到事件。</p></li>
+<li class="qa-search-item"><a href="namespace-management.html#q-167"><span class="qv-number">Q167 · Q168 · Q251</span>namespace 變了，其他 controller 上的 Host 怎麼知道？清單放不下怎麼辦？</a><p>controller 用非同步事件通知。接上、分離、屬性改變會有 Attached Namespace Attribute Changed。這幾種再加上建立、刪除，也會有 Allocated Namespace Attribute Changed。事件只說有變，哪幾個要讀對應的 log。</p></li>
+<li class="qa-search-item"><a href="namespace-management.html#q-169"><span class="qv-number">Q169</span>重設或斷電之後，namespace 和附加關係還在嗎？</a><p>附加和分離的結果，規格寫明在所有重設事件之後都會保留，Virtualization Management 把 secondary controller 設成 offline 時也一樣。</p></li>
+<li class="qa-search-item"><a href="namespace-management.html#q-170"><span class="qv-number">Q170 · Q247</span>私有和共享的 namespace 差在哪裡？</a><p>私有 namespace 一次只能接到一個 controller。共享 namespace 可以同時接到兩個以上。建立時由 NMIC 決定，SHRNS 是 1 就是共享。</p></li>
+<li class="qa-search-item"><a href="reset-shutdown.html#q-175"><span class="qv-number">Q175</span>更新韌體後重設了，版本卻沒變。重設的種類有關係嗎？</a><p>有關係。有些韌體要等 Conventional Reset 才會啟用，這時做 Controller Reset 或 FLR 都不會換版本。</p></li>
+<li class="qa-search-item"><a href="reset-shutdown.html#q-176"><span class="qv-number">Q176 · Q180</span>工作做到一半被重設，回來之後怎麼知道還在不在？</a><p>看是哪一種工作。一般命令和 queue 都結束了；Sanitize 和完整的自我測試會繼續；短的自我測試會中止；下載到一半的韌體會丟掉。</p></li>
+<li class="qa-search-item"><a href="reset-shutdown.html#q-182"><span class="qv-number">Q182 · Q185</span>準備關機了，還有命令沒有完成，該怎麼辦？</a><p>先停止送新的 I/O，等送出去的做完，刪除 I/O queue，再用 CC.SHN 通知正常關機，最後等 CSTS.SHST 回報完成。</p></li>
+<li class="qa-search-item"><a href="reset-shutdown.html#q-183"><span class="qv-number">Q183</span>通知關機之後，什麼時候才可以真的斷電？</a><p>等 CSTS.SHST 顯示完成。如果 CAP.CPS 說電源範圍包含好幾個 controller，就要等全部都準備好。</p></li>
+<li class="qa-search-item"><a href="reset-shutdown.html#q-184"><span class="qv-number">Q184</span>正常關機、緊急關機和直接斷電，差在哪裡？</a><p>正常關機先把 I/O 做完再通知；緊急關機只停止送新的 I/O，就馬上通知；直接斷電沒有通知。</p></li>
+<li class="qa-search-item"><a href="reset-shutdown.html#q-186"><span class="qv-number">Q186 · Q308</span>明明有正常關機，非預期斷電次數為什麼還是增加？</a><p>因為它看的是斷電那一刻。當時 CSTS.SHST 如果不是「完成」，UPL 就會加 1，不管之前送過哪一種關機通知。</p></li>
+<li class="qa-search-item"><a href="reset-shutdown.html#q-187"><span class="qv-number">Q187</span>突然斷電之後，先看哪幾份紀錄？</a><p>先讀 SMART 和 Persistent Event，再做其他測試。UPL 說明這次算不算非預期斷電，Persistent Event 說明斷電前後發生過什麼。</p></li>
+<li class="qa-search-item"><a href="health.html#q-188"><span class="qv-number">Q188 · Q189</span>想讓裝置省電，怎麼知道有哪些 power state 可以選？</a><p>看 Identify Controller。NPSS 說明有幾個 power state，每個狀態各有一份說明，寫著最大耗電、切換時間和相對快慢。</p></li>
+<li class="qa-search-item"><a href="health.html#q-190"><span class="qv-number">Q190 · Q192 · Q317</span>閒置一陣子之後，第一筆讀取特別慢，正常嗎？</a><p>很可能正常。controller 如果在不處理 I/O 的狀態，收到 I/O 會先回到工作狀態，再處理命令，所以第一筆會多等一段時間。</p></li>
+<li class="qa-search-item"><a href="health.html#q-191"><span class="qv-number">Q191 · Q195</span>開了自動省電，裝置為什麼一直沒有進入省電狀態？</a><p>先看三件事。APSTE 有沒有開；目前這個狀態的 ITPT 是不是 0，0 等於沒設定；I/O 是不是真的全部停了，而且停得夠久。</p></li>
+<li class="qa-search-item"><a href="health.html#q-193"><span class="qv-number">Q193 · Q194</span>效能忽然掉下來，怎麼看是不是在降溫？</a><p>看 SMART 的 TMT1TC 和 TMT2TC 有沒有增加。它們記錄 HCTM 讓 controller 開始降溫的次數，另外兩個欄位記錄持續了幾秒。</p></li>
+<li class="qa-search-item"><a href="health.html#q-196"><span class="qv-number">Q196 · Q202</span>SMART 出現 Critical Warning，代表發生了什麼事？</a><p>看 CW 裡是哪一個位元。備用空間不足、溫度超過門檻、可靠度下降、媒體變成唯讀，是四種不同的問題，可以同時出現。</p></li>
+<li class="qa-search-item"><a href="health.html#q-197"><span class="qv-number">Q197</span>這顆碟還能用多久？要看哪個數字？</a><p>看兩個數字。PUSED 估計壽命用了百分之幾，AVSP 說明備用空間還剩百分之幾，低於 AVSPT 就會警告。</p></li>
+<li class="qa-search-item"><a href="health.html#q-198"><span class="qv-number">Q198 · Q199</span>想用 SMART 看裝置有多忙，哪些數字可以用？</a><p>看 DUR、DUW 的資料量，HRC、HWC 的命令數，以及 CBT 的忙碌時間。取兩次讀數的差，就能算出這段時間的平均效能。</p></li>
+<li class="qa-search-item"><a href="health.html#q-200"><span class="qv-number">Q200 · Q201</span>感測器的溫度和 SMART 的溫度不一樣，該看哪一個？</a><p>判斷過熱看 CTEMP，也就是 Composite Temperature。警告和嚴重兩個溫度門檻 WCTEMP、CCTEMP 都是用它來比。</p></li>
+<li class="qa-search-item"><a href="persistent-events.html#q-205"><span class="qv-number">Q205</span>這顆碟有記錄溫度過高，那顆沒有，是壞了嗎？</a><p>不一定，先看它支援記哪些事。Identify 的 PES 說明有沒有這份 log，log 開頭的 SEB 再逐項說明支援哪些事件。</p></li>
+<li class="qa-search-item"><a href="persistent-events.html#q-206"><span class="qv-number">Q206 · Q207 · Q212</span>讀到一半出現 Command Sequence Error，做錯了什麼？</a><p>順序不對。要先請 controller 建立一份讀取用的內容，也就是 reporting context，才能分段讀。沒有建立就讀，或已經有了又建立，都會得到這個錯誤。</p></li>
+<li class="qa-search-item"><a href="persistent-events.html#q-208"><span class="qv-number">Q208 · Q209</span>想查一件過去的事，該找哪一種事件？</a><p>先想那件事是誰引起的。Host 下過的命令，找 Firmware Commit、Change Namespace、Format 和 Sanitize 這幾種。裝置自己遇到的狀況，找上電、硬體錯誤和溫度。</p></li>
+<li class="qa-search-item"><a href="persistent-events.html#q-213"><span class="qv-number">Q213</span>怎麼確定這份 log 有完整讀完？</a><p>比對兩件事。讀到的總長度要等於 TLL，事件的筆數要等於 TNEV。</p></li>
+<li class="qa-search-item"><a href="persistent-events.html#q-214"><span class="qv-number">Q214 · Q215</span>設定了時間，過一陣子讀回來卻慢了，為什麼？</a><p>controller 可能在省電時停止計時。SYNC 說明有沒有這種可能，0 表示一直連續在算，1 表示可能停過。</p></li>
+<li class="qa-search-item"><a href="persistent-events.html#q-216"><span class="qv-number">Q216 · Q310</span>兩筆事件的時間前後顛倒，是紀錄錯了嗎？</a><p>不一定。事件上的時間來自當時的 Timestamp，中間只要有人改過時間，或重設後回到舊的值，後發生的事件就可能寫著較早的時間。</p></li>
+<li class="qa-search-item"><a href="keep-alive.html#q-217"><span class="qv-number">Q217</span>用 PCIe 接的裝置，也需要 Keep Alive 嗎？</a><p>可以不用。PCIe 的規格沒有要求一定要開，預設也是關閉的。要不要用，先看 Identify 的 KAS，0 表示這個 controller 不支援。</p></li>
+<li class="qa-search-item"><a href="keep-alive.html#q-218"><span class="qv-number">Q218 · Q221</span>設定的 Keep Alive 時間，讀回來為什麼不一樣？重設後還在嗎？</a><p>controller 會把 KATO 往上調整到它的刻度，太短的也會改成它能支援的最小值。所以設定之後，要用 Get Features 讀回真正使用的時間。</p></li>
+<li class="qa-search-item"><a href="keep-alive.html#q-219"><span class="qv-number">Q219 · Q222</span>一直都有讀寫，為什麼還是 Keep Alive 逾時？</a><p>因為這個 controller 只認 Keep Alive 命令。看 Identify 的 TBKAS，0 表示一般讀寫不算數，Host 仍然要定期送 Keep Alive。</p></li>
+<li class="qa-search-item"><a href="keep-alive.html#q-220"><span class="qv-number">Q220</span>Keep Alive 逾時之後，Host 會看到什麼？</a><p>controller 會停止處理命令、設定 CSTS.CFS，並在 Error Information 記下 Keep Alive Timeout Expired。Host 看到的是命令都沒有回應。</p></li>
+<li class="qa-search-item"><a href="memory.html#q-223"><span class="qv-number">Q223 · Q236</span>HMB、CMB 和 PMR，到底是誰的記憶體、給誰用？</a><p>HMB 是 Host 的記憶體，借給 controller 獨用。CMB 和 PMR 都在 controller 這一邊，開放給 Host 和命令使用，差別是 PMR 斷電後內容還在。</p></li>
+<li class="qa-search-item"><a href="memory.html#q-224"><span class="qv-number">Q224 · Q225</span>Host 要怎麼把記憶體借給 controller？給得不合要求會怎樣？</a><p>Host 把零散的記憶體寫成一張清單，每一列是一個位址和長度，再用 Set Features 把清單的位置交給 controller。</p></li>
+<li class="qa-search-item"><a href="memory.html#q-226"><span class="qv-number">Q226 · Q227</span>借出去的 HMB，什麼時候才能拿回來？重設之後呢？</a><p>送出停用 HMB 的 Set Features，等它的 CQE 回來，才能動那塊記憶體。在那之前，controller 可能還在裡面讀寫。</p></li>
+<li class="qa-search-item"><a href="memory.html#q-228"><span class="qv-number">Q228 · Q229 · Q230</span>把 queue 或資料放進 CMB 有什麼好處？放錯會怎樣？</a><p>好處是少跨一次 PCIe。SQ 放在 CMB 時，Host 直接把命令寫到 controller 身邊，它不用再來 Host 的記憶體讀。</p></li>
+<li class="qa-search-item"><a href="memory.html#q-231"><span class="qv-number">Q231</span>重設之後，CMB 的設定和內容還在嗎？</a><p>設定和內容要分開看。Controller Reset 和 FLR 之後，CMBMSC 的設定會保留，CMB 裡的內容卻是 undefined。</p></li>
+<li class="qa-search-item"><a href="memory.html#q-232"><span class="qv-number">Q232 · Q233 · Q234</span>PMR 什麼時候才能讀寫？太早寫進去會怎樣？</a><p>先把 PMRCTL 的 EN 設成 1，等 PMRSTS 的 NRDY 變成 0，才可以讀寫。停用時反過來，清除 EN 之後等 NRDY 變成 1。</p></li>
+<li class="qa-search-item"><a href="memory.html#q-235"><span class="qv-number">Q235</span>斷電之後，怎麼知道 PMR 的資料真的還在？</a><p>重新啟用 PMR，等它就緒，再看 PMRSTS 的 HSTS。它會說明正常、還原可能有問題、變成唯讀，或已經不可靠。</p></li>
+<li class="qa-search-item"><a href="security.html#q-237"><span class="qv-number">Q237</span>想用 TCG 上鎖，NVMe 的命令負責哪一部分？</a><p>只負責傳送。Security Send 把安全協定的內容送給 controller，Security Receive 把結果拿回來。內容是什麼意思，由那個協定自己規定。</p></li>
+<li class="qa-search-item"><a href="security.html#q-238"><span class="qv-number">Q238 · Q239</span>命令顯示成功，為什麼還是沒有解鎖？</a><p>因為有兩層結果。CQE 的 Status 只說明信有沒有送到，解鎖成不成功寫在 Security Receive 拿回來的內容裡。</p></li>
+<li class="qa-search-item"><a href="security.html#q-240"><span class="qv-number">Q240 · Q241</span>裝置被鎖住時，會看到什麼錯誤？重新開機會解開嗎？</a><p>讀寫資料會得到 Access Denied。其他命令因為權限不足被拒絕，會得到 Operation Denied。看到這兩種，就往安全設定去查。</p></li>
+<li class="qa-search-item"><a href="security.html#q-242"><span class="qv-number">Q242</span>Lockdown 可以禁止哪些事？不能禁止哪些？</a><p>它禁止的是管理動作，包括某個 Admin 命令，或修改某一個 Feature。讀取和寫入這類 I/O 命令不在範圍內。</p></li>
+<li class="qa-search-item"><a href="security.html#q-243"><span class="qv-number">Q243 · Q316</span>已經 Lockdown 了，為什麼命令還能執行？</a><p>先看禁止的是哪個入口、哪個 controller。只禁止 Admin Queue 時，管理介面仍然可以用；只禁止一個 controller 時，其他的不受影響。</p></li>
+<li class="qa-search-item"><a href="security.html#q-244"><span class="qv-number">Q244</span>怎麼查現在禁止了哪些命令？</a><p>讀 Command and Feature Lockdown log，並且在命令裡說清楚要問什麼。同一份 log 可以回答三種問題：可以禁止哪些、Admin Queue 現在禁止哪些、管理介面現在禁止哪些。</p></li>
+<li class="qa-search-item"><a href="security.html#q-245"><span class="qv-number">Q245</span>斷電之後，Lockdown 還有效嗎？</a><p>預設不會。禁令持續到 subsystem 斷電，或有另一個 Lockdown 命令解除它。單純的 Controller Reset 不在解除的條件裡。</p></li>
+<li class="qa-search-item"><a href="virtualization.html#q-246"><span class="qv-number">Q246</span>Primary 和 secondary controller 是什麼關係？</a><p>Primary controller 是支援 Virtualization Management 命令的 controller，一個 subsystem 可以有好幾個。Secondary controller 要靠 primary 分配資源。Host 對 primary 讀 Secondary Controller List，就看得到它底下有哪些 secondary。</p></li>
+<li class="qa-search-item"><a href="virtualization.html#q-249"><span class="qv-number">Q249</span>一個 controller 重設了，其他路徑還能存取同一個 namespace 嗎？</a><p>要看是哪一種重設。規格的範例是兩個 controller 各有獨立的 PCIe port，一個 port 重設，只影響那個 controller，另一個 controller 和共享 namespace 都不受影響。</p></li>
+<li class="qa-search-item"><a href="virtualization.html#q-252"><span class="qv-number">Q252</span>有好幾條路徑時，怎麼知道該走哪一條？</a><p>看 ANA。每個 controller 對每個 ANA Group 有一個狀態，Host 用 Asymmetric Namespace Access log 讀。Optimized 最好；Non-Optimized 可以用，可能比較慢；Inaccessible 和 Persistent Loss 不能存取資料。</p></li>
+<li class="qa-search-item"><a href="virtualization.html#q-253"><span class="qv-number">Q253</span>Secondary controller 什麼時候能用？Online 和 Offline 差在哪？</a><p>Online 時，Host 可以使用 secondary，也可以啟用它。Offline 時不能使用，CSTS.CFS 必須是 1，除了 CSTS 之外，其他 controller 屬性都沒有定義。用 Virtualization Management 切換。</p></li>
+<li class="qa-search-item"><a href="virtualization.html#q-254"><span class="qv-number">Q254</span>要把 queue 和中斷分給 secondary controller，資源怎麼分？</a><p>資源分兩種類型：VQ 是一組 SQ 和 CQ，VI 是一個中斷 vector。可以分的叫 Flexible，由 primary 用 Virtualization Management 分給 secondary。固定屬於某個 controller 的叫 Private，不能調。</p></li>
+<li class="qa-search-item"><a href="virtualization.html#q-255"><span class="qv-number">Q255</span>重設或斷電之後，分配好的資源還在嗎？</a><p>Primary 自己的 Flexible 資源，規格寫明跨過斷電和重設都會保留。但新的分配要等下一次 Controller Level Reset 才生效，而且 Controller Reset（清除 CC.EN）不算。</p></li>
+<li class="qa-search-item"><a href="capacity.html#q-256"><span class="qv-number">Q256</span>NVM Set、Endurance Group 和 namespace，誰包含誰？</a><p>Endurance Group 裡有 NVM Set，NVM Set 裡有 namespace。一個 namespace 完整地放在一個 Set 裡，一個 Set 只屬於一個 Group。</p></li>
+<li class="qa-search-item"><a href="capacity.html#q-257"><span class="qv-number">Q257</span>想知道有哪些 Set 和 Group，要去哪裡查？</a><p>用 Identify 讀兩份清單。NVM Set List 直接附上每個 Set 的容量。Endurance Group List 只有編號，容量和健康要再讀 Endurance Group Information log。</p></li>
+<li class="qa-search-item"><a href="capacity.html#q-258"><span class="qv-number">Q258 · Q259</span>建立 namespace 時，怎麼指定要放在哪裡？</a><p>在建立的資料裡填 ENDGID 和 NVMSETID。兩個都填，就放在那個 Group 裡的那個 Set；只填 Group，由 controller 選 Set。</p></li>
+<li class="qa-search-item"><a href="capacity.html#q-260"><span class="qv-number">Q260</span>Endurance Group 的健康資料，和 SMART 有什麼不同？</a><p>範圍不同。SMART 看整個 controller，Endurance Group Information 只看一個 Group。某一組快用完時，SMART 可能還看不出來。</p></li>
+<li class="qa-search-item"><a href="capacity.html#q-261"><span class="qv-number">Q261</span>某一組快用完了，怎麼收到通知？</a><p>要設定兩個地方。先指定這一組的哪些警告要通知，再開啟 Asynchronous Event Configuration 裡的 Endurance Group 那一項。</p></li>
+<li class="qa-search-item"><a href="capacity.html#q-262"><span class="qv-number">Q262</span>還剩多少容量可以用，該看哪個數字？</a><p>看你要建立的東西放在哪一層。要在 NVM Set 裡建 namespace，看那個 Set 的剩餘容量；只有 Endurance Group 時，看 UEGCAP；兩者都沒有，看 UNVMCAP。</p></li>
+<li class="qa-search-item"><a href="capacity.html#q-263"><span class="qv-number">Q263 · Q266</span>刪除 namespace 之後，容量回到哪裡？</a><p>回到它原本所在的那一層。從 NVM Set 切出來的，就回到那個 Set 的剩餘容量，不會直接回到整個裝置。</p></li>
+<li class="qa-search-item"><a href="capacity.html#q-264"><span class="qv-number">Q264 · Q267</span>Endurance Group 和 NVM Set 可以自己建立或刪除嗎？</a><p>支援 Capacity Management 才可以，而且有兩種形式。一種是從廠商準備好的配置裡選一種，另一種是自己指定容量，一個一個建立。</p></li>
+<li class="qa-search-item"><a href="capacity.html#q-265"><span class="qv-number">Q265</span>建立失敗，是容量不夠還是編號用完了？</a><p>看 Status。Insufficient Capacity 是空間不夠；Identifier Unavailable 是數量到了上限，空間可能還很多。</p></li>
+<li class="qa-search-item"><a href="media.html#q-268"><span class="qv-number">Q268</span>Domain、Set、Group、Media Unit，是一層包一層嗎？</a><p>前三個是。Domain 包含 Endurance Group，Group 包含 NVM Set，namespace 在最裡面。</p></li>
+<li class="qa-search-item"><a href="media.html#q-269"><span class="qv-number">Q269</span>Domain 是什麼？什麼時候要在意它？</a><p>Domain 是會一起故障的最小單位，裡面的 controller 和容量共用電源等狀態。一般的單顆碟只有一個 domain，不用在意。</p></li>
+<li class="qa-search-item"><a href="media.html#q-270"><span class="qv-number">Q270</span>Reclaim Unit 是什麼？為什麼要讓 Host 知道它？</a><p>Reclaim Unit 是 controller 回收空間時一次處理的一塊。Host 把壽命相近的資料寫進同一塊，整塊一起作廢，就不用先搬走還有用的資料。</p></li>
+<li class="qa-search-item"><a href="media.html#q-271"><span class="qv-number">Q271</span>寫入時，怎麼說「這筆放那一堆」？</a><p>在寫入命令附上 Placement Identifier，裡面是 Reclaim Group 和 Placement Handle。沒有附的話，就用 Placement Handle 0，Reclaim Group 由 controller 選。</p></li>
+<li class="qa-search-item"><a href="media.html#q-272"><span class="qv-number">Q272 · Q273</span>某個 Media Unit 快用完了，上面的 namespace 就不能用了嗎？</a><p>不能這樣判斷。Media Unit Status 說明每個零件的歸屬和磨損，沒有說哪個 namespace 受影響。</p></li>
+<li class="qa-search-item"><a href="media.html#q-274"><span class="qv-number">Q274</span>媒體狀況變差時，會從哪裡知道？</a><p>從範圍大的開始看。整個 controller 的問題看 SMART 的 Critical Warning，某一組的問題看 Endurance Group 的警告，兩者都可以觸發事件。</p></li>
+<li class="qa-search-item"><a href="media.html#q-275"><span class="qv-number">Q275</span>編號一樣，指的就是同一個東西嗎？</a><p>先看編號屬於哪個範圍。NVMSETID 和 ENDGID 在整個 subsystem 裡唯一，Media Unit 和 Channel 的編號只在一個 domain 裡唯一。</p></li>
+<li class="qa-search-item"><a href="pointers.html#q-276"><span class="qv-number">Q276 · Q277</span>PRP2 有時候是資料，有時候是清單，怎麼分？</a><p>看資料跨過幾次 memory page 的邊界。沒有跨過，只用 PRP1；跨過一次，PRP2 是第二頁；跨過兩次以上，PRP2 是 PRP List 的位置。</p></li>
+<li class="qa-search-item"><a href="pointers.html#q-278"><span class="qv-number">Q278 · Q279</span>資料很大時，PRP List 怎麼接下去？哪些位址要對齊？</a><p>清單用完一個 memory page 還不夠時，最後一列不寫資料，改成寫下一頁清單的位置，一頁一頁接下去。</p></li>
+<li class="qa-search-item"><a href="pointers.html#q-280"><span class="qv-number">Q280 · Q282 · Q284 · Q285</span>資料的位址填錯了，會看到什麼錯誤？</a><p>要看錯在哪裡。格式不對，會得到 PRP Offset Invalid 或 SGL 的幾種 Status。位址根本存取不到，會得到 Data Transfer Error。</p></li>
+<li class="qa-search-item"><a href="pointers.html#q-281"><span class="qv-number">Q281</span>SGL 怎麼把散在各處的資料串起來？</a><p>SGL 由一個個 descriptor 組成，每個寫著位址和長度。一段寫不完，就用這一段的最後一個 descriptor 指到下一段。</p></li>
+<li class="qa-search-item"><a href="pointers.html#q-283"><span class="qv-number">Q283</span>什麼時候用 PRP，什麼時候可以用 SGL？</a><p>在 PCIe 上，Admin 命令一定用 PRP。I/O 命令可以選，但 controller 要先在 SGLS 說明支援 SGL，每筆命令再用 PSDT 標明用哪一種。</p></li>
+<li class="qa-search-item"><a href="interrupts.html#q-286"><span class="qv-number">Q286 · Q287</span>每個 CQ 一定要有自己的中斷嗎？可以共用嗎？</a><p>可以共用。建立 CQ 時用 IV 指定它用哪一個 vector，好幾個 CQ 可以指定同一個。使用 MSI-X 時，規格建議每個 CQ 各用一個。</p></li>
+<li class="qa-search-item"><a href="interrupts.html#q-290"><span class="qv-number">Q290</span>Interrupt Vector Configuration 可以用來關掉中斷嗎？</a><p>不行。它的 CD 位元只決定這個 vector 要不要參加合併。設成 1 之後，中斷反而可能來得更多、更快。</p></li>
+<li class="qa-search-item"><a href="interrupts.html#q-291"><span class="qv-number">Q291 · Q292</span>把中斷遮起來的時候，有新結果會漏掉嗎？</a><p>不會。遮蔽只擋住提醒，controller 照樣把 CQE 寫進 CQ。MSI-X 會把欠著的提醒記在 Pending 位元，解除遮蔽後再送出。</p></li>
+<li class="qa-search-item"><a href="interrupts.html#q-293"><span class="qv-number">Q293 · Q294 · Q295</span>想換 vector、刪除 CQ，或重設之後，中斷要怎麼處理？</a><p>CQ 用哪個 vector，建立之後就不能改，要換就得刪掉重建。沒有其他 CQ 使用這個 vector 了，才可以收回它。</p></li>
+<li class="qa-search-item"><a href="interrupts.html#q-296"><span class="qv-number">Q296</span>有結果卻沒有中斷，或有中斷卻沒有結果，問題在哪裡？</a><p>兩種都可能是正常的。有結果沒中斷，先查 IEN、遮蔽和合併。有中斷沒結果，多半是 Host 在前一次已經順手讀完了。</p></li>
+<li class="qa-search-item"><a href="data-io.html#q-321"><span class="qv-number">Q321</span>讀寫長度要符合哪些限制？超過會怎樣？</a><p>要同時符合兩種限制。一筆命令傳輸的資料不能超過 MDTS，讀寫的範圍也不能超出 namespace 的結尾。</p></li>
+<li class="qa-search-item"><a href="data-io.html#q-322"><span class="qv-number">Q322</span>寫入已經成功，斷電後資料一定還在嗎？</a><p>不一定。controller 如果開著會因斷電消失的快取，資料可能還在裡面就回報成功了。</p></li>
+<li class="qa-search-item"><a href="data-io.html#q-323"><span class="qv-number">Q323</span>兩個程式同時寫同一個地方，會不會各留一半？</a><p>看寫入的大小。不超過 AWUN 或 NAWUN，而且沒有跨過原子邊界，結果一定是其中一筆完整的內容。超過了，就不保證整筆完整。</p></li>
+<li class="qa-search-item"><a href="data-io.html#q-324"><span class="qv-number">Q324</span>Read、Compare、Verify 都成功了，各能證明什麼？</a><p>Read 證明資料讀得出來，內容對不對要 Host 自己看。Verify 證明 controller 讀得到，也通過它的檢查，但資料沒有傳給 Host。Compare 證明內容和 Host 提供的完全一樣。</p></li>
+<li class="qa-search-item"><a href="data-io.html#q-325"><span class="qv-number">Q325</span>刪除過的資料，讀出來一定是 0 嗎？</a><p>看用哪一個命令。Write Zeroes 成功後讀成功，一定是 0。Deallocate 只是建議 controller 收回空間，可以不做，所以沒有這種保證。</p></li>
+<li class="qa-search-item"><a href="data-io.html#q-326"><span class="qv-number">Q326</span>資料已經壞了，PI 檢查為什麼沒有發現？</a><p>先看有沒有真的檢查。PRCHK 用三個位元決定要比哪幾項，沒有打開的就不比。另外，儲存的 Application Tag 如果是全 1，Type 1 和 Type 2 的檢查會整個關閉。</p></li>
+<li class="qa-search-item"><a href="data-io.html#q-327"><span class="qv-number">Q327</span>Copy 做到一半失敗，怎麼知道哪些已經複製了？</a><p>看 CQE 的 Dword 0，它是編號最小、沒有成功的那一段。在它前面的都成功了，從它開始，後面的都不能確定。</p></li>
+<li class="qa-search-item"><a href="data-io.html#q-328"><span class="qv-number">Q328</span>讀取出現 Unrecovered Read Error，一定是媒體壞了嗎？</a><p>不一定。有人對那個位置用過 Write Uncorrectable，之後讀取就會得到同樣的錯誤，這是故意標記的。</p></li>
+</ol><div id="qa-browse">
+<nav class="qv-jump" aria-label="本頁內容"><ul><li><a href="#situation-1">全部題目</a></li><li><a href="#volumes">照主題找</a></li></ul></nav>
+<section class="qv-situation" id="situation-1"><h2>全部題目</h2><p>暫用</p>
+<h3>非同步事件：controller 怎麼主動通知 Host</h3><ul><li><a href="asynchronous-events.html#q-082"><span class="qv-number">Q82</span>為什麼要先送一筆命令，等事件發生？可以送幾筆？</a></li><li><a href="asynchronous-events.html#q-083"><span class="qv-number">Q83</span>收到事件之後，怎麼知道發生了什麼？</a></li><li><a href="asynchronous-events.html#q-084"><span class="qv-number">Q84</span>收到事件之後，Host 要做哪兩件事？</a></li><li><a href="asynchronous-events.html#q-088"><span class="qv-number">Q88</span>狀況改變了，卻沒有收到事件，先看什麼？</a></li><li><a href="asynchronous-events.html#q-089"><span class="qv-number">Q89</span>每一種操作完成時，都會有事件通知嗎？</a></li><li><a href="asynchronous-events.html#q-086"><span class="qv-number">Q86</span>沒有 AER 在等時發生事件，會不會漏掉？</a></li><li><a href="asynchronous-events.html#q-091"><span class="qv-number">Q91</span>不想再等事件時，AER 怎麼收回？</a></li><li><a href="asynchronous-events.html#q-092"><span class="qv-number">Q92</span>收到事件，但 Log 裡看不到對應的內容，是怎麼回事？</a></li></ul>
+<h3>容量：從整個裝置分到每個 namespace</h3><ul><li><a href="capacity.html#q-256"><span class="qv-number">Q256</span>NVM Set、Endurance Group 和 namespace，誰包含誰？</a></li><li><a href="capacity.html#q-257"><span class="qv-number">Q257</span>想知道有哪些 Set 和 Group，要去哪裡查？</a></li><li><a href="capacity.html#q-258"><span class="qv-number">Q258</span>建立 namespace 時，怎麼指定要放在哪裡？</a></li><li><a href="capacity.html#q-260"><span class="qv-number">Q260</span>Endurance Group 的健康資料，和 SMART 有什麼不同？</a></li><li><a href="capacity.html#q-261"><span class="qv-number">Q261</span>某一組快用完了，怎麼收到通知？</a></li><li><a href="capacity.html#q-262"><span class="qv-number">Q262</span>還剩多少容量可以用，該看哪個數字？</a></li><li><a href="capacity.html#q-263"><span class="qv-number">Q263</span>刪除 namespace 之後，容量回到哪裡？</a></li><li><a href="capacity.html#q-264"><span class="qv-number">Q264</span>Endurance Group 和 NVM Set 可以自己建立或刪除嗎？</a></li><li><a href="capacity.html#q-265"><span class="qv-number">Q265</span>建立失敗，是容量不夠還是編號用完了？</a></li></ul>
+<h3>命令、CQE 與執行順序</h3><ul><li><a href="commands.html#q-031"><span class="qv-number">Q31</span>一筆命令裡寫了哪些事？</a></li><li><a href="commands.html#q-034"><span class="qv-number">Q34</span>CQE 告訴 Host 哪些事？</a></li><li><a href="commands.html#q-035"><span class="qv-number">Q35</span>Status 怎麼讀？失敗後可以直接重送嗎？</a></li><li><a href="commands.html#q-032"><span class="qv-number">Q32</span>命令的內容填錯時，會得到什麼 Status？</a></li><li><a href="commands.html#q-033"><span class="qv-number">Q33</span>NSID 填錯時，為什麼有兩種 Status？</a></li><li><a href="commands.html#q-038"><span class="qv-number">Q38</span>命令會照送出的順序完成嗎？</a></li><li><a href="commands.html#q-041"><span class="qv-number">Q41</span>很多個 SQ 都有命令時，controller 先處理哪一個？</a></li></ul>
+<h3>讀寫資料：成功到底保證了什麼</h3><ul><li><a href="data-io.html#q-321"><span class="qv-number">Q321</span>讀寫長度要符合哪些限制？超過會怎樣？</a></li><li><a href="data-io.html#q-322"><span class="qv-number">Q322</span>寫入已經成功，斷電後資料一定還在嗎？</a></li><li><a href="data-io.html#q-323"><span class="qv-number">Q323</span>兩個程式同時寫同一個地方，會不會各留一半？</a></li><li><a href="data-io.html#q-324"><span class="qv-number">Q324</span>Read、Compare、Verify 都成功了，各能證明什麼？</a></li><li><a href="data-io.html#q-325"><span class="qv-number">Q325</span>刪除過的資料，讀出來一定是 0 嗎？</a></li><li><a href="data-io.html#q-326"><span class="qv-number">Q326</span>資料已經壞了，PI 檢查為什麼沒有發現？</a></li><li><a href="data-io.html#q-327"><span class="qv-number">Q327</span>Copy 做到一半失敗，怎麼知道哪些已經複製了？</a></li><li><a href="data-io.html#q-328"><span class="qv-number">Q328</span>讀取出現 Unrecovered Read Error，一定是媒體壞了嗎？</a></li></ul>
+<h3>Doorbell、Phase Tag 與 CQ 滿載</h3><ul><li><a href="doorbells.html#q-022"><span class="qv-number">Q22</span>SQ 和 CQ 的 Doorbell 各在什麼時候寫？</a></li><li><a href="doorbells.html#q-024"><span class="qv-number">Q24</span>每個 queue 的 Doorbell 放在哪裡？</a></li><li><a href="doorbells.html#q-026"><span class="qv-number">Q26</span>queue 繞回開頭之後，Host 怎麼分辨新舊結果？</a></li><li><a href="doorbells.html#q-028"><span class="qv-number">Q28</span>CQ 滿了會怎樣？之後怎麼恢復？</a></li><li><a href="doorbells.html#q-023"><span class="qv-number">Q23</span>Doorbell 寫錯值或寫錯 queue，會怎樣？</a></li></ul>
+<h3>錯誤：看懂命令為什麼失敗</h3><ul><li><a href="errors.html#q-094"><span class="qv-number">Q94</span>Status 的名稱很像時，怎麼知道該改哪裡？</a></li><li><a href="errors.html#q-096"><span class="qv-number">Q96</span>Data Transfer Error、Internal Error、Namespace Not Ready，問題各在哪裡？</a></li><li><a href="errors.html#q-097"><span class="qv-number">Q97</span>命令被中止時，怎麼從 Status 看出是誰造成的？</a></li><li><a href="errors.html#q-104"><span class="qv-number">Q104</span>一筆命令失敗，會不會影響其他命令？</a></li><li><a href="errors.html#q-099"><span class="qv-number">Q99</span>命令失敗了，Error Information log 一定會多一筆紀錄嗎？</a></li><li><a href="errors.html#q-100"><span class="qv-number">Q100</span>怎麼把一筆錯誤紀錄，對回出錯的命令和欄位？</a></li><li><a href="errors.html#q-106"><span class="qv-number">Q106</span>幾種紀錄對不起來時，怎麼判斷是不是韌體有問題？</a></li></ul>
+<h3>Feature：讀取和修改 controller 的設定</h3><ul><li><a href="features.html#q-054"><span class="qv-number">Q54</span>同一個 Feature，為什麼可以讀出四種不同的內容？</a></li><li><a href="features.html#q-057"><span class="qv-number">Q57</span>設定 Feature 時，什麼時候要填 NSID？</a></li><li><a href="features.html#q-056"><span class="qv-number">Q56</span>Set Features 被拒絕，可能是哪幾種原因？</a></li><li><a href="features.html#q-066"><span class="qv-number">Q66</span>Set Features 成功了，讀回來的值為什麼可能不一樣？</a></li><li><a href="features.html#q-055"><span class="qv-number">Q55</span>重設或斷電之後，Feature 會變成什麼值？</a></li><li><a href="features.html#q-058"><span class="qv-number">Q58</span>為什麼有些 Feature 要在初始化時就設定好？</a></li><li><a href="features.html#q-059"><span class="qv-number">Q59</span>中斷合併是什麼？設定了就一定會照做嗎？</a></li><li><a href="features.html#q-060"><span class="qv-number">Q60</span>關掉寫入快取，和寫入的原子性有什麼關係？</a></li><li><a href="features.html#q-062"><span class="qv-number">Q62</span>三種省電和控溫的 Feature，差別在哪裡？</a></li><li><a href="features.html#q-064"><span class="qv-number">Q64</span>遇到讀寫錯誤時，Host 可以先交代 controller 怎麼做嗎？</a></li><li><a href="features.html#q-065"><span class="qv-number">Q65</span>Namespace 的寫入保護有哪幾種？重設後還在嗎？</a></li></ul>
+<h3>韌體更新與 Boot Partition</h3><ul><li><a href="firmware-boot.html#q-136"><span class="qv-number">Q136</span>更新之前，怎麼知道有幾個 slot、哪個可以寫、現在用哪一個？</a></li><li><a href="firmware-boot.html#q-137"><span class="qv-number">Q137</span>下載分成好幾段，漏了一段或重疊會怎樣？</a></li><li><a href="firmware-boot.html#q-139"><span class="qv-number">Q139</span>Firmware Commit 的動作怎麼選？馬上啟用和等重設差在哪？</a></li><li><a href="firmware-boot.html#q-144"><span class="qv-number">Q144</span>Firmware Commit 已經回報成功，版本為什麼還是舊的？</a></li><li><a href="firmware-boot.html#q-142"><span class="qv-number">Q142</span>更新到一半斷電，或新韌體載入失敗，裝置會怎樣？</a></li><li><a href="firmware-boot.html#q-141"><span class="qv-number">Q141</span>不重設就啟用時，Host 會看到什麼？之後要重新查什麼？</a></li><li><a href="firmware-boot.html#q-146"><span class="qv-number">Q146</span>Boot Partition 是什麼？和韌體更新有什麼不同？</a></li><li><a href="firmware-boot.html#q-147"><span class="qv-number">Q147</span>更新 Boot Partition 時，怎麼避免開不了機？</a></li></ul>
+<h3>Format 與 Sanitize：改格式和清除資料</h3><ul><li><a href="format-sanitize.html#q-119"><span class="qv-number">Q119</span>Format、Secure Erase 和 Sanitize 差在哪裡？</a></li><li><a href="format-sanitize.html#q-118"><span class="qv-number">Q118</span>怎麼知道裝置支援哪些清除方法？</a></li><li><a href="format-sanitize.html#q-120"><span class="qv-number">Q120</span>Format 會改變什麼？做完之後要重新讀哪些資料？</a></li><li><a href="format-sanitize.html#q-121"><span class="qv-number">Q121</span>Format 被拒絕，通常是什麼原因？</a></li><li><a href="format-sanitize.html#q-122"><span class="qv-number">Q122</span>Format 或清除進行中，還能送哪些命令？</a></li><li><a href="format-sanitize.html#q-123"><span class="qv-number">Q123</span>Format 中途斷電或重設，怎麼知道有沒有做完？</a></li><li><a href="format-sanitize.html#q-128"><span class="qv-number">Q128</span>Sanitize 的命令已經成功，為什麼還在進行中？怎麼看進度？</a></li><li><a href="format-sanitize.html#q-127"><span class="qv-number">Q127</span>清除之後，讀出來會是什麼？NDAS 有什麼用？</a></li><li><a href="format-sanitize.html#q-130"><span class="qv-number">Q130</span>清除到一半重設或斷電，會停下來嗎？</a></li><li><a href="format-sanitize.html#q-131"><span class="qv-number">Q131</span>清除失敗之後，要怎麼恢復？</a></li><li><a href="format-sanitize.html#q-133"><span class="qv-number">Q133</span>清除結束時，Host 會怎麼知道？</a></li><li><a href="format-sanitize.html#q-134"><span class="qv-number">Q134</span>怎麼只清除一個 namespace？會影響其他的嗎？</a></li></ul>
+<h3>省電、溫度與 SMART 健康狀態</h3><ul><li><a href="health.html#q-188"><span class="qv-number">Q188</span>想讓裝置省電，怎麼知道有哪些 power state 可以選？</a></li><li><a href="health.html#q-190"><span class="qv-number">Q190</span>閒置一陣子之後，第一筆讀取特別慢，正常嗎？</a></li><li><a href="health.html#q-191"><span class="qv-number">Q191</span>開了自動省電，裝置為什麼一直沒有進入省電狀態？</a></li><li><a href="health.html#q-193"><span class="qv-number">Q193</span>效能忽然掉下來，怎麼看是不是在降溫？</a></li><li><a href="health.html#q-200"><span class="qv-number">Q200</span>感測器的溫度和 SMART 的溫度不一樣，該看哪一個？</a></li><li><a href="health.html#q-196"><span class="qv-number">Q196</span>SMART 出現 Critical Warning，代表發生了什麼事？</a></li><li><a href="health.html#q-197"><span class="qv-number">Q197</span>這顆碟還能用多久？要看哪個數字？</a></li><li><a href="health.html#q-198"><span class="qv-number">Q198</span>想用 SMART 看裝置有多忙，哪些數字可以用？</a></li></ul>
+<h3>Identify：認識 controller 和 namespace</h3><ul><li><a href="identify.html#q-044"><span class="qv-number">Q44</span>一個 Identify 命令，怎麼查到這麼多種資料？</a></li><li><a href="identify.html#q-049"><span class="qv-number">Q49</span>Identify Controller 的識別資訊和能力欄位怎麼看？</a></li><li><a href="identify.html#q-045"><span class="qv-number">Q45</span>Active 和 Allocated 的 namespace 清單差在哪裡？</a></li><li><a href="identify.html#q-050"><span class="qv-number">Q50</span>Identify 說支援，實際卻失敗，是誰錯了？</a></li><li><a href="identify.html#q-051"><span class="qv-number">Q51</span>namespace 變動之後，要重新查哪些資料？</a></li><li><a href="identify.html#q-052"><span class="qv-number">Q52</span>更新韌體或重設之後，哪些 Identify 資料會改變？</a></li></ul>
+<h3>Controller 初始化與停用</h3><ul><li><a href="initialization.html#q-001"><span class="qv-number">Q1</span>從 CAP 和 VS 可以知道 controller 的哪些能力？</a></li><li><a href="initialization.html#q-002"><span class="qv-number">Q2</span>Admin Queue 為什麼用暫存器設定？設定順序有什麼道理？</a></li><li><a href="initialization.html#q-003"><span class="qv-number">Q3</span>EN 設為 1 之後要等多久才算就緒？兩種 ready mode 差在哪？</a></li><li><a href="initialization.html#q-004"><span class="qv-number">Q4</span>清除 CC.EN 之後，什麼時候才能重新啟用？</a></li><li><a href="initialization.html#q-005"><span class="qv-number">Q5</span>RDY=0 時，可以送命令或寫 Doorbell 嗎？</a></li><li><a href="initialization.html#q-006"><span class="qv-number">Q6</span>CSTS.CFS=1 表示什麼？Host 要怎麼恢復？</a></li><li><a href="initialization.html#q-008"><span class="qv-number">Q8</span>停用、各種重設和關機，差在哪裡？</a></li><li><a href="initialization.html#q-009"><span class="qv-number">Q9</span>Controller Reset 之後，什麼還在、什麼不見了？</a></li></ul>
+<h3>中斷：controller 怎麼提醒 Host 來看結果</h3><ul><li><a href="interrupts.html#q-286"><span class="qv-number">Q286</span>每個 CQ 一定要有自己的中斷嗎？可以共用嗎？</a></li><li><a href="interrupts.html#q-291"><span class="qv-number">Q291</span>把中斷遮起來的時候，有新結果會漏掉嗎？</a></li><li><a href="interrupts.html#q-290"><span class="qv-number">Q290</span>Interrupt Vector Configuration 可以用來關掉中斷嗎？</a></li><li><a href="interrupts.html#q-293"><span class="qv-number">Q293</span>想換 vector、刪除 CQ，或重設之後，中斷要怎麼處理？</a></li><li><a href="interrupts.html#q-296"><span class="qv-number">Q296</span>有結果卻沒有中斷，或有中斷卻沒有結果，問題在哪裡？</a></li></ul>
+<h3>Keep Alive：確認對方還在</h3><ul><li><a href="keep-alive.html#q-217"><span class="qv-number">Q217</span>用 PCIe 接的裝置，也需要 Keep Alive 嗎？</a></li><li><a href="keep-alive.html#q-218"><span class="qv-number">Q218</span>設定的 Keep Alive 時間，讀回來為什麼不一樣？重設後還在嗎？</a></li><li><a href="keep-alive.html#q-219"><span class="qv-number">Q219</span>一直都有讀寫，為什麼還是 Keep Alive 逾時？</a></li><li><a href="keep-alive.html#q-220"><span class="qv-number">Q220</span>Keep Alive 逾時之後，Host 會看到什麼？</a></li></ul>
+<h3>Log Page：查詢狀態、記錄和支援能力</h3><ul><li><a href="logs.html#q-069"><span class="qv-number">Q69</span>怎麼知道 controller 有哪些 Log？讀不到代表不支援嗎？</a></li><li><a href="logs.html#q-071"><span class="qv-number">Q71</span>想查一件事，該看哪一份 Log？</a></li><li><a href="logs.html#q-070"><span class="qv-number">Q70</span>Error Information 和 SMART 差在哪裡？</a></li><li><a href="logs.html#q-074"><span class="qv-number">Q74</span>讀 Log 時，怎麼指定要看誰的資料？</a></li><li><a href="logs.html#q-075"><span class="qv-number">Q75</span>很大的 Log 怎麼分段讀？</a></li><li><a href="logs.html#q-077"><span class="qv-number">Q77</span>讀到一半，Log 的內容變了怎麼辦？</a></li><li><a href="logs.html#q-078"><span class="qv-number">Q78</span>記錄滿了，舊的會不會不見？</a></li><li><a href="logs.html#q-079"><span class="qv-number">Q79</span>重設或斷電之後，哪些 Log 還在？</a></li><li><a href="logs.html#q-081"><span class="qv-number">Q81</span>執行命令之前，怎麼知道它會影響什麼？</a></li></ul>
+<h3>媒體與資源歸屬：資料放在哪一塊</h3><ul><li><a href="media.html#q-268"><span class="qv-number">Q268</span>Domain、Set、Group、Media Unit，是一層包一層嗎？</a></li><li><a href="media.html#q-269"><span class="qv-number">Q269</span>Domain 是什麼？什麼時候要在意它？</a></li><li><a href="media.html#q-270"><span class="qv-number">Q270</span>Reclaim Unit 是什麼？為什麼要讓 Host 知道它？</a></li><li><a href="media.html#q-271"><span class="qv-number">Q271</span>寫入時，怎麼說「這筆放那一堆」？</a></li><li><a href="media.html#q-272"><span class="qv-number">Q272</span>某個 Media Unit 快用完了，上面的 namespace 就不能用了嗎？</a></li><li><a href="media.html#q-274"><span class="qv-number">Q274</span>媒體狀況變差時，會從哪裡知道？</a></li><li><a href="media.html#q-275"><span class="qv-number">Q275</span>編號一樣，指的就是同一個東西嗎？</a></li></ul>
+<h3>HMB、CMB 與 PMR：記憶體借來借去</h3><ul><li><a href="memory.html#q-223"><span class="qv-number">Q223</span>HMB、CMB 和 PMR，到底是誰的記憶體、給誰用？</a></li><li><a href="memory.html#q-224"><span class="qv-number">Q224</span>Host 要怎麼把記憶體借給 controller？給得不合要求會怎樣？</a></li><li><a href="memory.html#q-226"><span class="qv-number">Q226</span>借出去的 HMB，什麼時候才能拿回來？重設之後呢？</a></li><li><a href="memory.html#q-228"><span class="qv-number">Q228</span>把 queue 或資料放進 CMB 有什麼好處？放錯會怎樣？</a></li><li><a href="memory.html#q-231"><span class="qv-number">Q231</span>重設之後，CMB 的設定和內容還在嗎？</a></li><li><a href="memory.html#q-232"><span class="qv-number">Q232</span>PMR 什麼時候才能讀寫？太早寫進去會怎樣？</a></li><li><a href="memory.html#q-235"><span class="qv-number">Q235</span>斷電之後，怎麼知道 PMR 的資料真的還在？</a></li></ul>
+<h3>Namespace：建立、附加、刪除</h3><ul><li><a href="namespace-management.html#q-157"><span class="qv-number">Q157</span>要做 namespace 管理之前，怎麼確認支援？</a></li><li><a href="namespace-management.html#q-158"><span class="qv-number">Q158</span>建立 namespace 時，大小和容量為什麼要分開填？</a></li><li><a href="namespace-management.html#q-159"><span class="qv-number">Q159</span>建立失敗，怎麼從 Status 看出原因？</a></li><li><a href="namespace-management.html#q-160"><span class="qv-number">Q160</span>建立成功了，Host 為什麼看不到它？</a></li><li><a href="namespace-management.html#q-161"><span class="qv-number">Q161</span>附加和分離時，怎麼指定 controller？重複附加會怎樣？</a></li><li><a href="namespace-management.html#q-164"><span class="qv-number">Q164</span>分離之後，為什麼還有命令成功？</a></li><li><a href="namespace-management.html#q-166"><span class="qv-number">Q166</span>刪除 namespace，要先分離嗎？</a></li><li><a href="namespace-management.html#q-167"><span class="qv-number">Q167</span>namespace 變了，其他 controller 上的 Host 怎麼知道？清單放不下怎麼辦？</a></li><li><a href="namespace-management.html#q-169"><span class="qv-number">Q169</span>重設或斷電之後，namespace 和附加關係還在嗎？</a></li><li><a href="namespace-management.html#q-170"><span class="qv-number">Q170</span>私有和共享的 namespace 差在哪裡？</a></li></ul>
+<h3>Persistent Event Log：事後還原發生過什麼</h3><ul><li><a href="persistent-events.html#q-205"><span class="qv-number">Q205</span>這顆碟有記錄溫度過高，那顆沒有，是壞了嗎？</a></li><li><a href="persistent-events.html#q-206"><span class="qv-number">Q206</span>讀到一半出現 Command Sequence Error，做錯了什麼？</a></li><li><a href="persistent-events.html#q-208"><span class="qv-number">Q208</span>想查一件過去的事，該找哪一種事件？</a></li><li><a href="persistent-events.html#q-213"><span class="qv-number">Q213</span>怎麼確定這份 log 有完整讀完？</a></li><li><a href="persistent-events.html#q-214"><span class="qv-number">Q214</span>設定了時間，過一陣子讀回來卻慢了，為什麼？</a></li><li><a href="persistent-events.html#q-216"><span class="qv-number">Q216</span>兩筆事件的時間前後顛倒，是紀錄錯了嗎？</a></li></ul>
+<h3>PRP 與 SGL：告訴 controller 資料在哪裡</h3><ul><li><a href="pointers.html#q-276"><span class="qv-number">Q276</span>PRP2 有時候是資料，有時候是清單，怎麼分？</a></li><li><a href="pointers.html#q-278"><span class="qv-number">Q278</span>資料很大時，PRP List 怎麼接下去？哪些位址要對齊？</a></li><li><a href="pointers.html#q-281"><span class="qv-number">Q281</span>SGL 怎麼把散在各處的資料串起來？</a></li><li><a href="pointers.html#q-283"><span class="qv-number">Q283</span>什麼時候用 PRP，什麼時候可以用 SGL？</a></li><li><a href="pointers.html#q-280"><span class="qv-number">Q280</span>資料的位址填錯了，會看到什麼錯誤？</a></li></ul>
+<h3>I/O Queue 的建立與刪除</h3><ul><li><a href="queues.html#q-012"><span class="qv-number">Q12</span>I/O queue 怎麼建立？為什麼 CQ 要比 SQ 先建？</a></li><li><a href="queues.html#q-016"><span class="qv-number">Q16</span>Number of Queues 回報的數量代表什麼？</a></li><li><a href="queues.html#q-011"><span class="qv-number">Q11</span>queue 的長度和記憶體有什麼限制？</a></li><li><a href="queues.html#q-013"><span class="qv-number">Q13</span>幾個 SQ 可以共用一個 CQ 嗎？怎麼知道結果是誰的？</a></li><li><a href="queues.html#q-015"><span class="qv-number">Q15</span>建立 queue 失敗時，Status 說明了什麼？</a></li><li><a href="queues.html#q-017"><span class="qv-number">Q17</span>為什麼要先刪 SQ，才能刪 CQ？</a></li><li><a href="queues.html#q-019"><span class="qv-number">Q19</span>刪除 SQ 時，還沒完成的命令會怎樣？</a></li></ul>
+<h3>恢復：命令沒有回應時怎麼辦</h3><ul><li><a href="recovery.html#q-117"><span class="qv-number">Q117</span>命令一直沒有完成，怎麼看出卡在哪一段？</a></li><li><a href="recovery.html#q-116"><span class="qv-number">Q116</span>該等多久才算逾時？規格有沒有規定？</a></li><li><a href="recovery.html#q-107"><span class="qv-number">Q107</span>Abort 怎麼指定要中止的命令？一次可以送幾筆？</a></li><li><a href="recovery.html#q-110"><span class="qv-number">Q110</span>Abort 成功完成，目標命令就一定停了嗎？</a></li><li><a href="recovery.html#q-112"><span class="qv-number">Q112</span>送出 Abort 之後，會收到幾筆 CQE？順序是什麼？</a></li><li><a href="recovery.html#q-113"><span class="qv-number">Q113</span>命令逾時之後，有哪些恢復方法？要照順序做嗎？</a></li><li><a href="recovery.html#q-115"><span class="qv-number">Q115</span>重設之後，還沒完成的命令怎麼辦？可以直接重送嗎？</a></li></ul>
+<h3>關機、斷電與重設之後</h3><ul><li><a href="reset-shutdown.html#q-182"><span class="qv-number">Q182</span>準備關機了，還有命令沒有完成，該怎麼辦？</a></li><li><a href="reset-shutdown.html#q-183"><span class="qv-number">Q183</span>通知關機之後，什麼時候才可以真的斷電？</a></li><li><a href="reset-shutdown.html#q-184"><span class="qv-number">Q184</span>正常關機、緊急關機和直接斷電，差在哪裡？</a></li><li><a href="reset-shutdown.html#q-186"><span class="qv-number">Q186</span>明明有正常關機，非預期斷電次數為什麼還是增加？</a></li><li><a href="reset-shutdown.html#q-187"><span class="qv-number">Q187</span>突然斷電之後，先看哪幾份紀錄？</a></li><li><a href="reset-shutdown.html#q-175"><span class="qv-number">Q175</span>更新韌體後重設了，版本卻沒變。重設的種類有關係嗎？</a></li><li><a href="reset-shutdown.html#q-176"><span class="qv-number">Q176</span>工作做到一半被重設，回來之後怎麼知道還在不在？</a></li></ul>
+<h3>安全：上鎖、解鎖與禁止命令</h3><ul><li><a href="security.html#q-237"><span class="qv-number">Q237</span>想用 TCG 上鎖，NVMe 的命令負責哪一部分？</a></li><li><a href="security.html#q-238"><span class="qv-number">Q238</span>命令顯示成功，為什麼還是沒有解鎖？</a></li><li><a href="security.html#q-240"><span class="qv-number">Q240</span>裝置被鎖住時，會看到什麼錯誤？重新開機會解開嗎？</a></li><li><a href="security.html#q-242"><span class="qv-number">Q242</span>Lockdown 可以禁止哪些事？不能禁止哪些？</a></li><li><a href="security.html#q-243"><span class="qv-number">Q243</span>已經 Lockdown 了，為什麼命令還能執行？</a></li><li><a href="security.html#q-244"><span class="qv-number">Q244</span>怎麼查現在禁止了哪些命令？</a></li><li><a href="security.html#q-245"><span class="qv-number">Q245</span>斷電之後，Lockdown 還有效嗎？</a></li></ul>
+<h3>自我測試：讓裝置檢查自己</h3><ul><li><a href="self-test.html#q-149"><span class="qv-number">Q149</span>自我測試會測到哪些東西？</a></li><li><a href="self-test.html#q-150"><span class="qv-number">Q150</span>短測試和完整測試，該選哪一種？</a></li><li><a href="self-test.html#q-151"><span class="qv-number">Q151</span>測試還在進行，又送一次會怎樣？</a></li><li><a href="self-test.html#q-152"><span class="qv-number">Q152</span>怎麼知道測試做到哪裡了？</a></li><li><a href="self-test.html#q-153"><span class="qv-number">Q153</span>測試結束了，怎麼分辨通過、失敗和中止？</a></li><li><a href="self-test.html#q-155"><span class="qv-number">Q155</span>測試失敗了，怎麼知道壞在哪裡？</a></li><li><a href="self-test.html#q-156"><span class="qv-number">Q156</span>測試做完了，清單裡卻找不到這次的結果，為什麼？</a></li></ul>
+<h3>多個 controller 與虛擬化</h3><ul><li><a href="virtualization.html#q-246"><span class="qv-number">Q246</span>Primary 和 secondary controller 是什麼關係？</a></li><li><a href="virtualization.html#q-254"><span class="qv-number">Q254</span>要把 queue 和中斷分給 secondary controller，資源怎麼分？</a></li><li><a href="virtualization.html#q-253"><span class="qv-number">Q253</span>Secondary controller 什麼時候能用？Online 和 Offline 差在哪？</a></li><li><a href="virtualization.html#q-255"><span class="qv-number">Q255</span>重設或斷電之後，分配好的資源還在嗎？</a></li><li><a href="virtualization.html#q-249"><span class="qv-number">Q249</span>一個 controller 重設了，其他路徑還能存取同一個 namespace 嗎？</a></li><li><a href="virtualization.html#q-252"><span class="qv-number">Q252</span>有好幾條路徑時，怎麼知道該走哪一條？</a></li></ul>
+</section>
+<section class="qv-situation" id="volumes"><h2>照主題找</h2><dl>
+<dt><a href="initialization.html">Controller 初始化與停用</a></dt><dd>controller 剛上電時還不能處理命令。Host 要先了解它的能力、告訴它管理用的 queue 放在哪裡，再請它啟用，等它回報就緒。這一冊從這裡講起，接著說明怎麼停用、出了嚴重錯誤怎麼辦，最後比較幾種重設。</dd>
+<dt><a href="queues.html">I/O Queue 的建立與刪除</a></dt><dd>controller 就緒之後，手上只有一組 Admin Queue。讀寫資料用的 I/O queue 要由 Host 自己建立：先談好數量，再決定長度和記憶體，最後把 SQ 和 CQ 配在一起。這一冊照這個順序講，後半談建立失敗時怎麼看原因，以及刪除 queue 時，裡面的命令會怎樣。</dd>
+<dt><a href="doorbells.html">Doorbell、Phase Tag 與 CQ 滿載</a></dt><dd>queue 放在 Host 的記憶體裡，Host 和 controller 各自往前走，誰也看不到對方走到哪裡。這一冊講雙方怎麼互相通知：Host 用 Doorbell，controller 用 CQE 裡的欄位。接著看 queue 繞回開頭時怎麼分辨新舊，CQ 滿了會怎樣，以及寫錯 Doorbell 的後果。</dd>
+<dt><a href="commands.html">命令、CQE 與執行順序</a></dt><dd>Admin 命令和 I/O 命令都用同一種格式送出，也用同一種格式回報。這一冊先看一筆命令和一筆 CQE 各寫了什麼，再看 Status 怎麼讀、欄位填錯時會怎樣。最後兩題談很多命令同時存在的情況：誰先開始、誰先完成。</dd>
+<dt><a href="identify.html">Identify：認識 controller 和 namespace</a></dt><dd>暫存器只能說明最基本的能力，其他資料要靠 Identify 命令查詢。這一冊先講怎麼選對要查的資料、怎麼看懂常用欄位，再講 namespace 的清單為什麼有好幾種。後半談三個實際會遇到的問題：宣告支援和實際行為不同怎麼看、namespace 變動後要重查什麼、更新韌體後哪些資料會變。</dd>
+<dt><a href="features.html">Feature：讀取和修改 controller 的設定</a></dt><dd>Feature 是 controller 可以調整的設定，用 Get Features 讀、用 Set Features 改。前半冊講所有 Feature 共通的規則：一個設定有哪幾種值、作用在誰身上、什麼時候改不了、重設之後會變成什麼。後半冊挑幾個容易混在一起的 Feature 來比較。</dd>
+<dt><a href="logs.html">Log Page：查詢狀態、記錄和支援能力</a></dt><dd>Log Page 是 controller 整理好的資料，用 Get Log Page 命令讀取。這一冊先講怎麼知道有哪些 Log、一件事該查哪一份，再講怎麼指定對象、怎麼把很大的 Log 分段讀完整。最後談記錄滿了或重設之後，還剩下什麼。</dd>
+<dt><a href="asynchronous-events.html">非同步事件：controller 怎麼主動通知 Host</a></dt><dd>controller 平常只能回答 Host 送來的命令，不能自己開口。非同步事件的做法是：Host 先送一筆命令放在那裡等，有事情發生時，controller 再用它回答。這一冊從這個方法講起，接著看怎麼讀懂事件、收到後要做什麼，最後談收不到事件或對不上資料的情況。</dd>
+<dt><a href="errors.html">錯誤：看懂命令為什麼失敗</a></dt><dd>命令失敗時，controller 會在 CQE 的 Status 裡說明原因，有時還會在 Log 裡留下更多資料。這一冊先講幾組容易看錯的 Status，再講一筆錯誤會影響多大的範圍，最後是怎麼用 Log 找出原因，以及幾種紀錄對不起來時該怎麼判斷。Status 各個欄位的讀法，在「命令」那一冊。</dd>
+<dt><a href="recovery.html">恢復：命令沒有回應時怎麼辦</a></dt><dd>命令遲遲沒有完成，有可能只是比較慢，也可能是哪裡壞了。這一冊先教怎麼看出卡在哪一段、該等多久，再講 Abort 命令能做到什麼、不能保證什麼，最後是恢復的方法有哪些，以及重設之後哪些命令可以重送。</dd>
+<dt><a href="format-sanitize.html">Format 與 Sanitize：改格式和清除資料</a></dt><dd>兩個命令都會讓原來的資料不見，目的卻不同：Format 用來改變資料的格式，Sanitize 用來把資料徹底清掉。這一冊先比較兩者，再分別說明它們能做什麼、會被什麼擋住、進行中不能做什麼，以及怎麼確認結果。最後幾題處理失敗、重設和只清除一個 namespace 的情況。</dd>
+<dt><a href="firmware-boot.html">韌體更新與 Boot Partition</a></dt><dd>更新韌體的流程是：下載、Commit、啟用，三步都可能在現場出狀況。這一冊從回報的現象開始，說明要看 slot 的哪些資訊、下載的片段有哪些規則、Commit 的動作怎麼選，以及斷電或載入失敗之後裝置會怎樣。最後兩題談 Boot Partition，它和 controller 的韌體用同一組命令更新，但用途不同。</dd>
+<dt><a href="self-test.html">自我測試：讓裝置檢查自己</a></dt><dd>Device Self-test 讓 controller 在背景檢查自己和儲存媒體。命令只負責開始，結果要另外去 log 裡看。這一冊每題只講一件事。</dd>
+<dt><a href="namespace-management.html">Namespace：建立、附加、刪除</a></dt><dd>namespace 的一生分成幾步：建立、附加到 controller、分離、刪除。每一步由不同的命令負責，Host 看到的結果也不同，所以最常見的問題都是「做了，卻看不到」。這一冊從現場會遇到的狀況開始，說明怎麼確認支援、建立時怎麼填大小、失敗時怎麼讀 Status，以及附加、分離、刪除之後，Host 和其他 controller 會看到什麼。最後談重設之後還在不在，和私有、共享 namespace 的差別。</dd>
+<dt><a href="reset-shutdown.html">關機、斷電與重設之後</a></dt><dd>重設和關機有什麼不同，「Controller 初始化與停用」的第 8 題已經說明。這一冊從工作上會遇到的狀況開始，說明準備斷電時要等什麼、突然斷電之後要看什麼，以及重設之後，做到一半的工作還在不在。</dd>
+<dt><a href="health.html">省電、溫度與 SMART 健康狀態</a></dt><dd>裝置變慢、變熱、快要用完壽命時，controller 都會留下線索。這一冊從這些狀況開始，說明線索在哪裡，以及哪些數字容易看錯。</dd>
+<dt><a href="persistent-events.html">Persistent Event Log：事後還原發生過什麼</a></dt><dd>裝置送回來分析時，最想知道的是它經歷過什麼。Persistent Event Log 把重大事件留在裝置裡，斷電和重設都不會消失。這一冊說明它記了哪些事、怎麼完整讀出來，以及時間看起來不對時該怎麼想。</dd>
+<dt><a href="keep-alive.html">Keep Alive：確認對方還在</a></dt><dd>Keep Alive 是一個倒數的計時器。只要 Host 還有消息，時間就重新開始算；太久沒有消息，controller 就認定失去聯繫並停下來。這一冊從設定它、以及莫名其妙逾時的狀況開始。</dd>
+<dt><a href="memory.html">HMB、CMB 與 PMR：記憶體借來借去</a></dt><dd>命令、資料和 queue 通常放在 Host 的記憶體。NVMe 另外有三種選配的安排，有的讓 controller 借用 Host 的記憶體，有的讓 Host 使用 controller 的記憶體。這一冊每題用一張主圖說明，文字照著圖上的編號走。</dd>
+<dt><a href="security.html">安全：上鎖、解鎖與禁止命令</a></dt><dd>NVMe 有兩套不同的限制。一套保護資料，由 TCG 這類安全協定負責，NVMe 只幫忙傳遞；另一套禁止某些命令，叫做 Lockdown，由 NVMe 自己定義。先分清楚是哪一套，才知道要去哪裡解除。</dd>
+<dt><a href="virtualization.html">多個 controller 與虛擬化</a></dt><dd>一個 NVM subsystem 裡可以有好幾個 controller，用途有兩種：給 Host 多條路徑，或是分給多台虛擬機各自使用。這一冊先說明 primary 和 secondary controller 的關係、資源怎麼分、secondary 什麼時候能用、重設之後資源還在不在。後半談多條路徑：一個 controller 重設時，其他路徑會不會受影響，以及有好幾條路徑時，怎麼用 ANA 判斷該走哪一條。</dd>
+<dt><a href="capacity.html">容量：從整個裝置分到每個 namespace</a></dt><dd>容量可以先分成幾大塊，再從裡面切出 namespace。這一冊每題只講一件事，先認識各層，再看怎麼查、怎麼分、分完會改變什麼。</dd>
+<dt><a href="media.html">媒體與資源歸屬：資料放在哪一塊</a></dt><dd>同一顆裝置可以從好幾個角度切開，有的依故障範圍，有的依磨損，有的依寫入位置。這一冊每題只講一件事，把這些名稱分清楚。</dd>
+<dt><a href="pointers.html">PRP 與 SGL：告訴 controller 資料在哪裡</a></dt><dd>命令裡放不下資料，只能寫資料在記憶體的哪裡。寫法有兩種，PRP 以 memory page 為單位，SGL 以任意長度的區塊為單位。這一冊用圖說明兩種寫法怎麼指到資料，以及寫錯時會發生什麼事。</dd>
+<dt><a href="interrupts.html">中斷：controller 怎麼提醒 Host 來看結果</a></dt><dd>controller 寫好 CQE 之後，用中斷提醒 Host 來看。中斷只是提醒，結果永遠在 CQ 裡。這一冊每題用一張圖，說明提醒怎麼送、怎麼擋住，以及提醒和結果對不起來時要看哪裡。</dd>
+<dt><a href="data-io.html">讀寫資料：成功到底保證了什麼</a></dt><dd>一筆讀寫成功，代表的事比想像中少。資料可能還在快取、可能和別人的寫入混在一起，也可能根本沒有檢查過內容。這一冊從實際碰到的疑問出發，說明每一種命令保證了什麼、沒有保證什麼。</dd>
+</dl></section></div><section class="qv-situation"><h2>讀的時候要注意</h2><ul><li>shall 是必須，should 是建議，may 是可以。undefined 表示規格沒有規定結果，不能自己指定一個。</li><li>要引用規格時，打開詳細版，照「答案在哪幾張圖表」列的頁碼去看原文。</li><li>舊題號仍然有效。內容相近的題目已經合併，舊連結會帶到合併後的題目。</li><li>範圍是 PCIe SSD 用到的三份規格，不含 NVMe over Fabrics、PCIe Link 與封包細節。</li></ul></section>
+</main></div>
 <script>
 (function(){
- const root=document.querySelector('.nvme-qa'); if(!root)return;
- root.querySelectorAll('.qa-controls').forEach(x=>x.hidden=false);
- root.querySelectorAll('[data-expand]').forEach(b=>b.addEventListener('click',()=>root.querySelectorAll('.qa-answer').forEach(d=>d.open=b.dataset.expand==='true')));
- const input=root.querySelector('#qa-search'),items=[...root.querySelectorAll('.qa-question,.qa-search-item')],output=root.querySelector('#qa-count');
- if(input)input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();let n=0;items.forEach(el=>{el.hidden=!el.textContent.toLowerCase().includes(q);if(!el.hidden)n++;});output.textContent=n+' / '+items.length;});
- function reveal(){let el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el){for(let p=el;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}el.hidden=false;}}
- addEventListener('hashchange',reveal);reveal();
- let printState=[];addEventListener('beforeprint',()=>{printState=[...root.querySelectorAll('details')].map(d=>[d,d.open]);printState.forEach(([d])=>d.open=true);});addEventListener('afterprint',()=>printState.forEach(([d,open])=>d.open=open));
- const toggle=root.querySelector('[data-theme-toggle]');if(toggle)toggle.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=dark?'light':'dark';});
+ const id=location.hash.slice(1),old=/^(q-\d{3})-a-\d{2}$/.exec(id);
+ if(old&&!document.getElementById(id))location.replace('#'+old[1]);
+ const toggle=document.querySelector('[data-theme-toggle]'),root=document.documentElement;
+ if(toggle)toggle.addEventListener('click',()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';});
+ const input=document.getElementById('qa-search');if(!input)return;
+ const list=document.getElementById('qa-results'),browse=document.getElementById('qa-browse'),count=document.getElementById('qa-count');
+ const items=[...list.children].map(el=>[el,el.textContent.toLowerCase()]);
+ input.closest('.qa-controls').hidden=false;
+ function search(){
+  const words=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let found=0;
+  items.forEach(([el,text])=>{const hit=words.every(word=>text.includes(word));el.hidden=!hit;found+=hit;});
+  list.hidden=!words.length;browse.hidden=!!words.length;count.textContent=words.length?found+' / '+items.length:'';
+ }
+ input.addEventListener('input',search);search();
 })();
 </script>
 </body></html>

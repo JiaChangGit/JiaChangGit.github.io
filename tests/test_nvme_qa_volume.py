@@ -1,11 +1,10 @@
-"""Volumes written as one content file each: coverage, length of the key edition, links, figures and worked numbers."""
+"""The question bank: coverage of the original numbers, length of the key edition, links, figures and the index."""
 from html.parser import HTMLParser
 import re
 import unittest
 
 from scripts import nvme_qa_volume as volumes
-from scripts.build_nvme_question_bank import DISSOLVED, MERGED, REWRITTEN, ROOT, VOLUMES, artifacts, volume_of
-from scripts.nvme_qa_teaching import VOLUMES
+from scripts.build_nvme_question_bank import DISSOLVED, HOME, MERGED, ORIGINAL, QUESTIONS, ROOT, VOLUMES, artifacts, local_numbers, situations
 
 
 class Page(HTMLParser):
@@ -33,24 +32,22 @@ class VolumeTests(unittest.TestCase):
     def setUpClass(cls):
         cls.pages = {}
         for path, text in artifacts().items():
-            for slug in REWRITTEN:
+            for slug in VOLUMES:
                 if path.stem == slug:
                     cls.pages[slug, 'detail'] = text
                 for lang in ('zh-tw', 'en'):
                     if path.name.endswith(f'question-bank-{slug}-{lang}.md'):
                         cls.pages[slug, lang] = text
 
-    def test_every_original_number_has_one_home(self):
-        ranges = {row[0]: range(row[1], row[2] + 1) for row in VOLUMES}
-        seen = [number for volume in REWRITTEN.values() for q in volume['questions'] for number in (q['id'], *q['merged'])]
+    def test_every_number_has_one_home(self):
+        self.assertEqual(sorted(VOLUMES), volumes.slugs())
+        seen = [number for volume in VOLUMES.values() for q in volume['questions'] for number in (q['id'], *q['merged'])]
         self.assertEqual(len(seen), len(set(seen)), 'a number is answered or merged twice')
-        for slug, volume in REWRITTEN.items():
-            here = {number for q in volume['questions'] for number in (q['id'], *q['merged'])}
-            lost = [n for n in ranges[slug] if n not in here and n not in MERGED]
-            self.assertEqual(lost, [], slug)
+        self.assertEqual(sorted(seen), list(range(1, max(seen) + 1)), 'a number has no answer')
+        for slug in VOLUMES:
             for edition in ('detail', 'zh-tw', 'en'):
                 ids = Page(self.pages[slug, edition]).ids
-                self.assertEqual([n for n in ranges[slug] if ids.count(f'q-{n:03d}') != 1], [], (slug, edition))
+                self.assertEqual([n for n in local_numbers(slug) if ids.count(f'q-{n:03d}') != 1], [], (slug, edition))
 
     def test_anchors_are_unique_and_links_resolve(self):
         for (slug, edition), text in self.pages.items():
@@ -68,15 +65,22 @@ class VolumeTests(unittest.TestCase):
 
     def test_a_dissolved_volume_leads_every_old_number_to_its_new_question(self):
         pages = artifacts()
-        for slug, first, last, *_ in VOLUMES:
-            if slug not in DISSOLVED:
-                continue
+        for slug in DISSOLVED:
             page = pages[ROOT / 'DOCS/nvme-question-bank' / f'{slug}.html']
-            for number in range(first, last + 1):
+            for number in range(ORIGINAL[slug][0], ORIGINAL[slug][1] + 1):
                 target = MERGED[number]
                 self.assertIn(f'<li id="q-{number:03d}">', page)
-                self.assertIn(f'href="{volume_of(target)}.html#q-{target:03d}"', page)
-                self.assertIn(f'id="q-{target:03d}"', pages[ROOT / 'DOCS/nvme-question-bank' / f'{volume_of(target)}.html'])
+                self.assertIn(f'href="{HOME[target]}.html#q-{target:03d}"', page)
+                self.assertIn(f'id="q-{target:03d}"', pages[ROOT / 'DOCS/nvme-question-bank' / f'{HOME[target]}.html'])
+
+    def test_the_index_leads_to_every_question(self):
+        situations()  # raises when a question is unknown or left out
+        for path, text in artifacts().items():
+            if path.stem == 'index' or '-question-bank-index-' in path.name:
+                page = Page(text)
+                found = {int(link[-3:]) for link in page.links if re.search(r'#q-\d{3}$', link)}
+                self.assertEqual(found, set(QUESTIONS), path.name)
+                self.assertEqual([link for link in page.links if link.startswith('#') and link[1:] not in page.ids], [], path.name)
 
     def test_every_question_has_the_same_parts_in_order(self):
         for (slug, edition), text in self.pages.items():
@@ -85,7 +89,7 @@ class VolumeTests(unittest.TestCase):
                 self.assertEqual(tuple(re.findall(r'<h3>(.*?)</h3>', article)), wanted, (slug, edition))
 
     def test_the_key_edition_stays_short(self):
-        for slug, volume in REWRITTEN.items():
+        for slug, volume in VOLUMES.items():
             for q in volume['questions']:
                 zh = ''.join(q['key']['zh'])
                 words = len(re.findall('[\u4e00-\u9fff]', zh)) + len(re.findall(r'[A-Za-z0-9][\w.+=]*', re.sub('[\u4e00-\u9fff]', ' ', zh)))
@@ -94,7 +98,7 @@ class VolumeTests(unittest.TestCase):
 
     def test_both_key_editions_name_the_same_fields(self):
         names = lambda text: set(re.findall(r'\b(?:CAP|CC|CSTS|CRTO|CRWMT|CRIMT|AQA|ASQ|ACQ|CFS|CQE|EN|RDY|VS)\b', re.sub('[\u4e00-\u9fff]', ' ', text)))
-        for slug, volume in REWRITTEN.items():
+        for slug, volume in VOLUMES.items():
             for q in volume['questions']:
                 self.assertEqual(names(''.join(q['key']['zh'])), names(''.join(q['key']['en'])), (slug, q['id']))
 

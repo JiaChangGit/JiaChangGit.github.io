@@ -1,57 +1,27 @@
-/* All rules are scoped; the shared reference theme provides explicit light/dark tokens. */
-.nvme-qa { --qr-fg:var(--qr-ink); --qr-bg:var(--qr-paper); --qr-border:var(--qr-line); }
-.nvme-qa .qa-glossary {padding:1.2rem 1.5rem;border-left:4px solid var(--qr-accent);background:var(--qr-soft);margin:2rem 0;}
-.nvme-qa dl {margin:0;}
-.nvme-qa dt {font-weight:700;color:var(--qr-fg);margin-top:1rem;}
-.nvme-qa dd {margin:.3rem 0 0;color:var(--qr-muted);}
-.nvme-qa .qa-overview {padding:1.2rem 0;border-bottom:1px solid var(--qr-border);}
-.nvme-qa .qa-takeaway {font-size:1.15em;font-weight:600;color:var(--qr-accent);}
-.nvme-qa .qa-lesson article {margin:1.5rem 0;padding-left:1.2rem;border-left:2px solid var(--qr-border);}
-.nvme-qa .qa-state {display:flex;flex-direction:column;align-items:center;justify-content:center;flex-wrap:wrap;gap:.8rem;margin:2rem 0;}
-.nvme-qa .qa-state span:not(.qa-arrow) {padding:.8rem 1.2rem;border:1px solid var(--qr-accent);border-radius:12px;background:var(--qr-soft);text-align:center;}
-.nvme-qa .qa-arrow {font-size:.85rem;color:var(--qr-muted);text-align:center;}
-.nvme-qa .qa-index {list-style:none;padding:0;display:grid;gap:.5rem;}
-.nvme-qa .qa-index li {border-bottom:1px solid var(--qr-border);padding:.5rem 0;}
-.nvme-qa .qa-index a {display:block;text-decoration:none;}
-.nvme-qa .qa-question {border:1px solid var(--qr-border);border-radius:14px;padding:1.5rem;margin:2rem 0;background:var(--qr-surface);scroll-margin-top:2rem;}
-.nvme-qa .qa-question h2 {font-size:1.28em;margin-top:0;line-height:1.6;}
-.nvme-qa .qa-qid {font-family:ui-monospace,monospace;font-size:.85em;font-weight:700;display:inline-block;margin-right:.5rem;}
-.nvme-qa .qa-prompt,.nvme-qa .qa-back {font-size:.88em;color:var(--qr-muted);}
-.nvme-qa .qa-answer {border:0;padding:0;background:transparent;}
-.nvme-qa summary {cursor:pointer;color:var(--qr-accent);font-weight:650;line-height:1.7;}
-.nvme-qa .qa-answer>summary {padding:.8rem 0;}
-.nvme-qa .qa-answer-lead {font-size:1.06em;line-height:1.85;margin:.6rem 0 1.4rem;}
-.nvme-qa .qa-section {padding:1.2rem 0;border-top:1px solid var(--qr-border);scroll-margin-top:2rem;}
-.nvme-qa .qa-section h3 {font-size:1.05em;line-height:1.65;margin:0 0 .8rem;}
-.nvme-qa .qa-section h3>span {color:var(--qr-accent);font-family:ui-monospace,monospace;margin-right:.5rem;}
-.nvme-qa .qa-section>p {margin:.7rem 0 1.1rem;}
-.nvme-qa .qa-anchor {scroll-margin-top:2rem;}
-.nvme-qa .qa-flow {margin:1.3rem 0;padding:1.2rem;border:1px solid var(--qr-border);border-radius:12px;background:var(--qr-soft);}
-.nvme-qa .qa-flow figcaption {font-weight:700;font-size:1.03em;color:var(--qr-fg);line-height:1.6;}
-.nvme-qa .qa-flow>p {font-size:.94em;line-height:1.8;}
-.nvme-qa .qa-flow-steps {list-style:none;padding:0;margin:1.4rem 0;display:grid;gap:1.4rem;}
-.nvme-qa .qa-flow-steps>li {position:relative;margin:0;padding:1rem;border:1px solid var(--qr-border);border-left:4px solid var(--qr-accent);border-radius:8px;background:var(--qr-surface);}
-.nvme-qa .qa-flow-steps>li.qa-flow-branch {border-left-style:double;border-left-width:6px;margin-left:1rem;}
-.nvme-qa .qa-flow-steps strong {display:block;color:var(--qr-fg);line-height:1.6;}
-.nvme-qa .qa-flow-steps p {margin:.5rem 0 0;font-size:.92em;line-height:1.8;}
-.nvme-qa .qa-flow-arrow {position:absolute;top:-1.5rem;left:50%;font-size:1.1rem;line-height:1.4rem;color:var(--qr-accent);}
-.nvme-qa .qa-flow-conclusion {border-top:1px solid var(--qr-border);padding-top:1rem;margin-bottom:0;}
-.nvme-qa .qa-rule-link {white-space:normal;font-size:.9em;}
-.nvme-qa .qa-common article {padding:1rem 0;border-top:1px solid var(--qr-border);scroll-margin-top:2rem;}
-.nvme-qa .qa-common h3 {font-size:1em;}
-.nvme-qa .qa-citations {font-size:.8em;line-height:1.7;overflow-wrap:anywhere;color:var(--qr-muted);}
-.nvme-qa .qa-references {padding-left:1.2rem;font-size:.87em;}
-.nvme-qa .qa-references li {margin:1rem 0;scroll-margin-top:2rem;}
-.nvme-qa .qa-controls {padding:1rem;background:var(--qr-soft);border-radius:12px;display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin:2rem 0;}
-.nvme-qa .qa-controls[hidden],.nvme-qa [hidden] {display:none!important;}
-.nvme-qa input {display:block;font:inherit;color:var(--qr-fg);background:var(--qr-bg);border:1px solid var(--qr-border);border-radius:5px;padding:.4rem .6rem;max-width:100%;width:18rem;box-sizing:border-box;}
-.nvme-qa button {font:inherit;font-size:.88em;background:var(--qr-surface);color:var(--qr-fg);border:1px solid var(--qr-border);border-radius:7px;padding:.5rem .8rem;cursor:pointer;}
-.nvme-qa .qa-theme {margin:0 1rem;}
-.nvme-qa output {font-size:.85em;color:var(--qr-muted);}
-.nvme-qa :focus-visible {outline:3px solid var(--qr-accent);outline-offset:3px;}
-@media(max-width:600px){.nvme-qa .qa-question{padding:1rem}.nvme-qa .qa-glossary{padding:1rem}.nvme-qa .qa-state{flex-direction:column}.nvme-qa .qa-flow{padding:.8rem}.nvme-qa .qa-flow-steps>li.qa-flow-branch{margin-left:.3rem}}
-@media print{.nvme-qa .qa-controls,.nvme-qa .qa-theme,.nvme-qa .qa-back{display:none}.nvme-qa details::details-content{display:block}.nvme-qa details>*{display:block!important}.nvme-qa .qa-question{break-inside:auto}.nvme-qa .qa-flow-steps>li{break-inside:avoid}}
-/* Volumes rewritten from 2026-12-19: plain reading column, rules instead of boxes, figures drawn in theme colours. */
+/* Question bank: search, buttons and focus. */
+.nvme-qa [hidden] {display:none!important;}
+.nvme-qa input {font:inherit;color:var(--st-ink);background:var(--st-surface);border:1px solid var(--st-line);border-radius:5px;padding:.45rem .7rem;width:100%;max-width:26rem;box-sizing:border-box;}
+.nvme-qa button {font:inherit;font-size:.88em;background:var(--st-surface);color:var(--st-ink);border:1px solid var(--st-line);border-radius:5px;padding:.4rem .8rem;cursor:pointer;}
+.nvme-qa :focus-visible {outline:3px solid var(--st-accent);outline-offset:3px;}
+.nvme-qa .qa-controls {margin:1.6rem 0;}
+.nvme-qa .qa-controls label {display:block;margin-bottom:.4rem;}
+.nvme-qa .qa-controls output {display:block;margin-top:.3rem;font-size:.88em;color:var(--st-muted);min-height:1.6em;}
+/* The index: plain lists under headings, so a question is found by scanning, not by opening boxes. */
+.qv .qv-jump ul {list-style:none;display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;padding:.8rem 0;margin:0;border-top:1px solid var(--st-line);border-bottom:1px solid var(--st-line);}
+.qv .qv-situation {margin:2.6rem 0 0;}
+.qv .qv-situation h3 {margin:1.8rem 0 .3rem;font-size:1em;color:var(--st-accent);}
+.qv .qv-situation h3 + ul,.qv .qv-results {list-style:none;padding:0;margin:0;}
+.qv .qv-situation h3 + ul li,.qv .qv-results li {border-bottom:1px solid var(--st-line);}
+.qv .qv-situation h3 + ul a,.qv .qv-results a {display:flex;gap:.9rem;padding:.5rem 0;text-decoration:none;color:var(--st-ink);line-height:1.6;}
+.qv .qv-situation h3 + ul a:hover,.qv .qv-results a:hover {color:var(--st-accent);}
+.qv .qv-situation h3 + ul .qv-number {flex:0 0 3.2rem;}
+.qv .qv-results .qv-number {flex:0 0 auto;min-width:3.2rem;}
+.qv .qv-results p {margin:0 0 .8rem;font-size:.92em;line-height:1.75;color:var(--st-muted);}
+.qv .qv-results p a {display:inline;padding:0;}
+.qv .qv-situation dt {margin-top:1.1rem;}
+.qv .qv-situation dd {margin:.2rem 0 0;font-size:.92em;line-height:1.75;color:var(--st-muted);}
+@media print {.nvme-qa .qa-controls {display:none;}}
+/* The volumes: plain reading column, rules instead of boxes, figures drawn in theme colours. */
 .qv main {max-width:820px;}
 .qv .qv-top {display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;align-items:center;font-size:.9em;margin-bottom:1rem;}
 .qv .qv-top button {margin-left:auto;}
@@ -109,9 +79,6 @@ html .qv .qv-table tbody tr:last-child :is(th,td) {border-bottom:0;}
 .qv .qv-question h3 {margin:1.6em 0 .4em;color:var(--st-accent);font-size:1em;font-weight:700;}
 /* Bold is kept for headings and one sentence per question (2026-12-20), so the answer stands out by size alone. */
 .qv .qv-answer {font-size:1.12em;}
-/* The abbreviation boxes of the older volumes: keep a term on the same line as its definition. */
-.nvme-qa .st-terms dt {margin:0;}
-.nvme-qa .st-terms > div {align-items:baseline;}
 /* On a phone every table becomes a labelled list, so no column is cut off. The fixed tables keep their labels in a
    column of their own; tables in an explanation have longer headings, so the label leads the line instead. */
 @media (max-width:640px) {
