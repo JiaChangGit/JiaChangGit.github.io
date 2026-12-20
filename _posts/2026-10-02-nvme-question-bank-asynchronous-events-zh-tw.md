@@ -20,6 +20,7 @@ last_modified_at: 2026-12-20
 <li><a href="#q-082"><span class="qv-number">Q82</span>為什麼要先送一筆命令，等事件發生？可以送幾筆？</a></li>
 <li><a href="#q-083"><span class="qv-number">Q83</span>收到事件之後，怎麼知道發生了什麼？</a></li>
 <li><a href="#q-084"><span class="qv-number">Q84</span>收到事件之後，Host 要做哪兩件事？</a></li>
+<li><a href="#q-345"><span class="qv-number">Q345</span>同一種事件一直發生，會一直收到通知嗎？</a></li>
 <li><a href="#q-088"><span class="qv-number">Q88</span>狀況改變了，卻沒有收到事件，先看什麼？</a></li>
 <li><a href="#q-089"><span class="qv-number">Q89</span>每一種操作完成時，都會有事件通知嗎？</a></li>
 <li><a href="#q-086"><span class="qv-number">Q86</span>沒有 AER 在等時發生事件，會不會漏掉？</a></li>
@@ -46,6 +47,13 @@ last_modified_at: 2026-12-20
 <h3>容易搞混</h3><p>讀 Log 時，RAE 設為 0 才會清除，設為 1 則先保留。讀取失敗的話，事件一律保留。</p>
 <p class="qv-source">答案來自：Base 2.4 §5.2.2（183 頁）、<a href="/nvme/figure-reference/logs/zh-tw/#figure-b204">Figure 204</a>（213 頁）、§B.4（837 頁）、§5.2.2（184 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/asynchronous-events.html#q-084">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-345" data-question="345" data-merged=""><h2><span class="qv-number">Q345</span>同一種事件一直發生，會一直收到通知嗎？</h2>
+<h3>答案</h3><p>不會。回報一次之後，controller 會擋住同一類的事件，直到 Host 讀了對應的 Log 並清除它。</p>
+<h3>原因</h3><p>這樣可以避免狀況不穩定時，通知一個接一個，把所有的 AER 用完。</p>
+<h3>容易搞混</h3><p>擋住的是整個類別。例如過熱的事件還沒清除，備用空間不足的通知也會一起被擋住。</p>
+<p class="qv-source">答案來自：Base 2.4 §5.2.2（183 頁）、§5.2.2（184 頁）、Figure 154（185 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/asynchronous-events.html#q-345">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-088" data-question="88" data-merged="61 309"><h2><span class="qv-number">Q88 · Q61 · Q309</span>狀況改變了，卻沒有收到事件，先看什麼？</h2>
 <h3>答案</h3><p>先看這種事件有沒有開啟。Asynchronous Event Configuration 用一個位元控制一種通知，SMART 的每一種警告也各有一個位元。</p>

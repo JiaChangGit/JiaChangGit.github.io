@@ -23,6 +23,8 @@ last_modified_at: 2026-12-20
 <li><a href="#q-074"><span class="qv-number">Q74</span>讀 Log 時，怎麼指定要看誰的資料？</a></li>
 <li><a href="#q-075"><span class="qv-number">Q75</span>很大的 Log 怎麼分段讀？</a></li>
 <li><a href="#q-077"><span class="qv-number">Q77</span>讀到一半，Log 的內容變了怎麼辦？</a></li>
+<li><a href="#q-343"><span class="qv-number">Q343</span>要交給廠商分析時，兩種 Telemetry 差在哪裡？</a></li>
+<li><a href="#q-344"><span class="qv-number">Q344</span>Telemetry 分成好幾個資料區，要收哪一個？</a></li>
 <li><a href="#q-078"><span class="qv-number">Q78</span>記錄滿了，舊的會不會不見？</a></li>
 <li><a href="#q-079"><span class="qv-number">Q79</span>重設或斷電之後，哪些 Log 還在？</a></li>
 <li><a href="#q-081"><span class="qv-number">Q81</span>執行命令之前，怎麼知道它會影響什麼？</a></li>
@@ -68,6 +70,20 @@ last_modified_at: 2026-12-20
 <h3>容易搞混</h3><p>內容改變時，命令不會失敗，所以看 Status 看不出來。沒有版本編號的 Log，不能假設各段屬於同一刻。</p>
 <p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/logs/zh-tw/#figure-b223">Figure 223</a>（237 頁）、§8.1.30（734 頁）、§5.2.13.1.14（245 頁）、<a href="/nvme/figure-reference/logs/zh-tw/#figure-b233">Figure 233</a>（247 頁）、<a href="/nvme/figure-reference/logs/zh-tw/#figure-b232">Figure 232</a>（246 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/logs.html#q-077">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-343" data-question="343" data-merged=""><h2><span class="qv-number">Q343</span>要交給廠商分析時，兩種 Telemetry 差在哪裡？</h2>
+<h3>答案</h3><p>差在由誰決定擷取。Host-Initiated 是 Host 覺得有問題，請 controller 當下拍一張快照；Controller-Initiated 是 controller 自己發現異常，先拍下來，再通知 Host。</p>
+<h3>原因</h3><p>內容都是 controller 的內部狀態，格式由廠商決定，Host 只負責完整收下來交給廠商。</p>
+<h3>容易搞混</h3><p>Controller-Initiated 只有一組，新的會蓋掉舊的，所以收到通知後要盡快讀走。</p>
+<p class="qv-source">答案來自：Base 2.4 §8.1.30（733–735 頁）、Figure 220（232–233 頁）、<a href="/nvme/figure-reference/logs/zh-tw/#figure-b223">Figure 223</a>（235–237 頁）、Figure 155（186 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/logs.html#q-343">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-344" data-question="344" data-merged=""><h2><span class="qv-number">Q344</span>Telemetry 分成好幾個資料區，要收哪一個？</h2>
+<h3>答案</h3><p>盡量收到最大的那一區。每一區都從同一個起點開始，大的包含小的，內容也比較完整。</p>
+<h3>原因</h3><p>分區是為了先用小的判斷是不是同一種問題，需要深入時再看大的，不必每次都傳一大份。</p>
+<h3>容易搞混</h3><p>第四區最大，但 Host 要先用 Host Behavior Support 表示看得懂，controller 才會準備。</p>
+<p class="qv-source">答案來自：Base 2.4 §8.1.30（733–734 頁）、Figure 220（232 頁）、Figure 491（475 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/logs.html#q-344">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-078" data-question="78" data-merged="210"><h2><span class="qv-number">Q78 · Q210</span>記錄滿了，舊的會不會不見？</h2>
 <h3>答案</h3><p>會，但每種 Log 丟掉的方式不同。Error Information 建議丟掉最舊的一筆。Persistent Event 由廠商決定，重要的事件可能留下來，反而丟掉比較新的。</p>

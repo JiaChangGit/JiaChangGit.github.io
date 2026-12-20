@@ -20,6 +20,7 @@ last_modified_at: 2026-12-20
 <li><a href="#q-082"><span class="qv-number">Q82</span>Why send a command in advance to wait for events, and how many are allowed?</a></li>
 <li><a href="#q-083"><span class="qv-number">Q83</span>How does the host tell what happened from an event?</a></li>
 <li><a href="#q-084"><span class="qv-number">Q84</span>What two things must the host do after receiving an event?</a></li>
+<li><a href="#q-345"><span class="qv-number">Q345</span>If the same kind of event keeps happening, does the host keep being told?</a></li>
 <li><a href="#q-088"><span class="qv-number">Q88</span>Something changed but no event arrived. What should be checked first?</a></li>
 <li><a href="#q-089"><span class="qv-number">Q89</span>Does every operation send an event when it finishes?</a></li>
 <li><a href="#q-086"><span class="qv-number">Q86</span>Is an event lost if no AER is waiting when it happens?</a></li>
@@ -46,6 +47,13 @@ last_modified_at: 2026-12-20
 <h3>Easily confused</h3><p>When reading, RAE of 0 clears the event and RAE of 1 keeps it for now. If the read fails, the event is always kept.</p>
 <p class="qv-source">Read from: Base 2.4 §5.2.2 (p. 183), <a href="/nvme/figure-reference/logs/en/#figure-b204">Figure 204</a> (p. 213), §B.4 (p. 837), §5.2.2 (p. 184)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/asynchronous-events.html#q-084">Detailed explanation with figures (Chinese)</a></p>
+</article>
+<article class="qv-question" id="q-345" data-question="345" data-merged=""><h2><span class="qv-number">Q345</span>If the same kind of event keeps happening, does the host keep being told?</h2>
+<h3>Answer</h3><p>No. After reporting one, the controller holds back further events of that type until the host clears it by reading the matching log page.</p>
+<h3>Why</h3><p>This keeps an unstable condition from using up every waiting AER with one notice after another.</p>
+<h3>Easily confused</h3><p>The whole type is held back. While a temperature event is not cleared, a notice about low spare capacity is blocked as well.</p>
+<p class="qv-source">Read from: Base 2.4 §5.2.2 (p. 183), §5.2.2 (p. 184), Figure 154 (p. 185)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/asynchronous-events.html#q-345">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-088" data-question="88" data-merged="61 309"><h2><span class="qv-number">Q88 · Q61 · Q309</span>Something changed but no event arrived. What should be checked first?</h2>
 <h3>Answer</h3><p>First, whether this kind of event is enabled. Asynchronous Event Configuration has a bit for each notice, including one for each SMART warning.</p>

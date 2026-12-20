@@ -26,7 +26,9 @@ last_modified_at: 2026-12-20
 <li><a href="#q-059"><span class="qv-number">Q59</span>中斷合併是什麼？設定了就一定會照做嗎？</a></li>
 <li><a href="#q-060"><span class="qv-number">Q60</span>關掉寫入快取，和寫入的原子性有什麼關係？</a></li>
 <li><a href="#q-062"><span class="qv-number">Q62</span>三種省電和控溫的 Feature，差別在哪裡？</a></li>
+<li><a href="#q-342"><span class="qv-number">Q342</span>怎麼在指定的溫度收到通知？hysteresis 有什麼用？</a></li>
 <li><a href="#q-064"><span class="qv-number">Q64</span>遇到讀寫錯誤時，Host 可以先交代 controller 怎麼做嗎？</a></li>
+<li><a href="#q-341"><span class="qv-number">Q341</span>Host Behavior Support 是做什麼的？不設定會怎樣？</a></li>
 <li><a href="#q-065"><span class="qv-number">Q65</span>Namespace 的寫入保護有哪幾種？重設後還在嗎？</a></li>
 </ol></nav>
 <article class="qv-question" id="q-054" data-question="54" data-merged=""><h2><span class="qv-number">Q54</span>同一個 Feature，為什麼可以讀出四種不同的內容？</h2>
@@ -92,12 +94,26 @@ last_modified_at: 2026-12-20
 <p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/features/zh-tw/#figure-b468">Figure 468</a>（460–461 頁）、<a href="/nvme/figure-reference/features/zh-tw/#figure-b475">Figure 475–477</a>（468–469 頁）、<a href="/nvme/figure-reference/features/zh-tw/#figure-b482">Figure 482</a>（472 頁）、Figure 741（670–671 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/features.html#q-062">看詳細版的圖表和解說</a></p>
 </article>
+<article class="qv-question" id="q-342" data-question="342" data-merged=""><h2><span class="qv-number">Q342</span>怎麼在指定的溫度收到通知？hysteresis 有什麼用？</h2>
+<h3>答案</h3><p>用 Temperature Threshold 設定門檻，可以設過熱，也可以設過冷。溫度碰到門檻，SMART 的警告就會亮起，也可能送出非同步事件。</p>
+<h3>原因</h3><p>溫度在門檻附近上下跳動時，警告會一直亮了又滅。hysteresis 讓溫度多降幾度才算結束，警告就不會反覆。</p>
+<h3>容易搞混</h3><p>它只負責通知，不會讓 controller 降溫。要自動降溫，用的是 HCTM。</p>
+<p class="qv-source">答案來自：Base 2.4 §5.2.30.1.3（462–463 頁）、Figure 470（463–464 頁）、<a href="/nvme/figure-reference/logs/zh-tw/#figure-b213">Figure 213</a>（221 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/features.html#q-342">看詳細版的圖表和解說</a></p>
+</article>
 <article class="qv-question" id="q-064" data-question="64" data-merged=""><h2><span class="qv-number">Q64</span>遇到讀寫錯誤時，Host 可以先交代 controller 怎麼做嗎？</h2>
 <h3>答案</h3><p>可以，用三個 Feature。Error Recovery 設定重試最多花多久。Read Recovery Level 決定要多努力把資料救回來。Host Behavior Support 告訴 controller，Host 看得懂哪些比較新的回應。</p>
 <h3>原因</h3><p>有備份的系統，通常寧可早點收到失敗，改讀另一份；只有一份資料時，則希望 controller 盡力救。</p>
 <h3>容易搞混</h3><p>時間限制從開始救資料時算起，不是從送出命令算起。</p>
 <p class="qv-source">答案來自：NVM Command Set 1.3 Figure 97（66 頁）；Base 2.4 Figure 755（689–690 頁）、Figure 484–485（473 頁）、Figure 491（475–476 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/features.html#q-064">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-341" data-question="341" data-merged=""><h2><span class="qv-number">Q341</span>Host Behavior Support 是做什麼的？不設定會怎樣？</h2>
+<h3>答案</h3><p>Host 用它告訴 controller：「這些比較新的做法，我看得懂。」controller 要收到這個訊息，才可以使用。</p>
+<h3>原因</h3><p>有些新功能需要 Host 配合。舊的 Host 看不懂新的回應，可能當成一般錯誤處理，所以預設全部關閉。</p>
+<h3>容易搞混</h3><p>不設定，裝置仍然能用，只是用不到這些功能。它不能保存，每次重設之後都要再設一次。</p>
+<p class="qv-source">答案來自：Base 2.4 §5.2.30.1.15（475 頁）、Figure 491（475–477 頁）；NVM Command Set 1.3 §4.1.3.7（68–69 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/features.html#q-341">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-065" data-question="65" data-merged="171 172 173"><h2><span class="qv-number">Q65 · Q171 · Q172 · Q173</span>Namespace 的寫入保護有哪幾種？重設後還在嗎？</h2>
 <h3>答案</h3><p>有三種保護：可以解除的、到斷電為止的，以及永久的。重設 controller 都不會解除；斷電只會解除「到斷電為止」那一種。</p>

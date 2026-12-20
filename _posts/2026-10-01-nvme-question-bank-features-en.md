@@ -26,7 +26,9 @@ last_modified_at: 2026-12-20
 <li><a href="#q-059"><span class="qv-number">Q59</span>What is interrupt coalescing, and is the setting always followed?</a></li>
 <li><a href="#q-060"><span class="qv-number">Q60</span>Is turning off the write cache related to write atomicity?</a></li>
 <li><a href="#q-062"><span class="qv-number">Q62</span>How do the three power and thermal Features differ?</a></li>
+<li><a href="#q-342"><span class="qv-number">Q342</span>How is a notice requested at a given temperature, and what is hysteresis for?</a></li>
 <li><a href="#q-064"><span class="qv-number">Q64</span>Can the host tell the controller in advance how to handle errors?</a></li>
+<li><a href="#q-341"><span class="qv-number">Q341</span>What is Host Behavior Support for, and what if it is never set?</a></li>
 <li><a href="#q-065"><span class="qv-number">Q65</span>What kinds of namespace write protection exist, and do they survive a reset?</a></li>
 </ol></nav>
 <article class="qv-question" id="q-054" data-question="54" data-merged=""><h2><span class="qv-number">Q54</span>Why can one Feature return four different things?</h2>
@@ -92,12 +94,26 @@ last_modified_at: 2026-12-20
 <p class="qv-source">Read from: Base 2.4 <a href="/nvme/figure-reference/features/en/#figure-b468">Figure 468</a> (p. 460–461), <a href="/nvme/figure-reference/features/en/#figure-b475">Figure 475–477</a> (p. 468–469), <a href="/nvme/figure-reference/features/en/#figure-b482">Figure 482</a> (p. 472), Figure 741 (p. 670–671)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/features.html#q-062">Detailed explanation with figures (Chinese)</a></p>
 </article>
+<article class="qv-question" id="q-342" data-question="342" data-merged=""><h2><span class="qv-number">Q342</span>How is a notice requested at a given temperature, and what is hysteresis for?</h2>
+<h3>Answer</h3><p>Set a limit with Temperature Threshold, for too hot or for too cold. When a temperature reaches it, the warning in SMART is set and an asynchronous event may follow.</p>
+<h3>Why</h3><p>A temperature hovering around the limit would switch the warning on and off. Hysteresis requires a few more degrees of change before the event counts as over.</p>
+<h3>Easily confused</h3><p>It only notifies and does not cool anything. HCTM is the feature that makes the controller act.</p>
+<p class="qv-source">Read from: Base 2.4 §5.2.30.1.3 (p. 462–463), Figure 470 (p. 463–464), <a href="/nvme/figure-reference/logs/en/#figure-b213">Figure 213</a> (p. 221)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/features.html#q-342">Detailed explanation with figures (Chinese)</a></p>
+</article>
 <article class="qv-question" id="q-064" data-question="64" data-merged=""><h2><span class="qv-number">Q64</span>Can the host tell the controller in advance how to handle errors?</h2>
 <h3>Answer</h3><p>Yes, with three Features. Error Recovery limits the time spent on retries. Read Recovery Level sets how hard to try to recover the data. Host Behavior Support tells the controller which newer responses the host understands.</p>
 <h3>Why</h3><p>A system with another copy usually prefers an early failure so that it can read the copy. With only one copy, it wants every effort made.</p>
 <h3>Easily confused</h3><p>The time limit starts when recovery begins, not when the command is submitted.</p>
 <p class="qv-source">Read from: NVM Command Set 1.3 Figure 97 (p. 66); Base 2.4 Figure 755 (p. 689–690), Figure 484–485 (p. 473), Figure 491 (p. 475–476)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/features.html#q-064">Detailed explanation with figures (Chinese)</a></p>
+</article>
+<article class="qv-question" id="q-341" data-question="341" data-merged=""><h2><span class="qv-number">Q341</span>What is Host Behavior Support for, and what if it is never set?</h2>
+<h3>Answer</h3><p>With it the host says: these newer behaviours I understand. The controller may use them only after being told.</p>
+<h3>Why</h3><p>Some newer functions need the host to play along. An older host would not understand the new responses and might treat them as ordinary errors, so everything is off by default.</p>
+<h3>Easily confused</h3><p>Without it the device still works and simply leaves those functions unused. It cannot be saved, so the host sets it again after every reset.</p>
+<p class="qv-source">Read from: Base 2.4 §5.2.30.1.15 (p. 475), Figure 491 (p. 475–477); NVM Command Set 1.3 §4.1.3.7 (p. 68–69)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/features.html#q-341">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-065" data-question="65" data-merged="171 172 173"><h2><span class="qv-number">Q65 · Q171 · Q172 · Q173</span>What kinds of namespace write protection exist, and do they survive a reset?</h2>
 <h3>Answer</h3><p>There are three kinds, one that can be lifted, one that lasts until a power cycle, and one that is permanent. A controller reset lifts none of them, and a power cycle lifts only the second.</p>

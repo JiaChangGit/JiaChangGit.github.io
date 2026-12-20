@@ -164,7 +164,7 @@ caption 依 NVM Command Set 1.3 Figure 123、Figure 124 和 §5.6 舉例，數�
 
 相對效能只有四個等級，說的是同一個裝置裡各種格式的比較，不能拿來和別的 SSD 比。
 
-如果 Host 沒有宣告看得懂比較長的清單，controller 最多只能回報 16 種格式。這個設定在 Host Behavior Support，見 〔Q341〕。
+如果 Host 沒有宣告看得懂比較長的清單，controller 最多只能回報 16 種格式。這個設定在 Host Behavior Support，見 [[Q341]]。
 --- confuse
 清單列出的格式，現在都能用 | LBA 大小填 0 的項目目前不能用
 LBA 越大，效能一定越好 | 要看每一項的相對效能欄位

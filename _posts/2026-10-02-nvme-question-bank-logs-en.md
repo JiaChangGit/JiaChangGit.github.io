@@ -23,6 +23,8 @@ last_modified_at: 2026-12-20
 <li><a href="#q-074"><span class="qv-number">Q74</span>How does the host say whose data it wants from a log?</a></li>
 <li><a href="#q-075"><span class="qv-number">Q75</span>How is a large log read in pieces?</a></li>
 <li><a href="#q-077"><span class="qv-number">Q77</span>What if a log changes while it is being read?</a></li>
+<li><a href="#q-343"><span class="qv-number">Q343</span>How do the two kinds of telemetry differ?</a></li>
+<li><a href="#q-344"><span class="qv-number">Q344</span>Telemetry has several data areas. Which one should be collected?</a></li>
 <li><a href="#q-078"><span class="qv-number">Q78</span>Do old entries disappear when a log is full?</a></li>
 <li><a href="#q-079"><span class="qv-number">Q79</span>Which logs remain after a reset or power loss?</a></li>
 <li><a href="#q-081"><span class="qv-number">Q81</span>How can the host tell what a command will affect before sending it?</a></li>
@@ -68,6 +70,20 @@ last_modified_at: 2026-12-20
 <h3>Easily confused</h3><p>The commands still succeed when this happens, so the status does not show it. For a log without a version number, do not assume that the pieces share one moment.</p>
 <p class="qv-source">Read from: Base 2.4 <a href="/nvme/figure-reference/logs/en/#figure-b223">Figure 223</a> (p. 237), §8.1.30 (p. 734), §5.2.13.1.14 (p. 245), <a href="/nvme/figure-reference/logs/en/#figure-b233">Figure 233</a> (p. 247), <a href="/nvme/figure-reference/logs/en/#figure-b232">Figure 232</a> (p. 246)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/logs.html#q-077">Detailed explanation with figures (Chinese)</a></p>
+</article>
+<article class="qv-question" id="q-343" data-question="343" data-merged=""><h2><span class="qv-number">Q343</span>How do the two kinds of telemetry differ?</h2>
+<h3>Answer</h3><p>They differ in who decides to capture. Host-initiated telemetry is a snapshot the host asks for when it sees a problem. Controller-initiated telemetry is taken by the controller when it notices something itself, and it then tells the host.</p>
+<h3>Why</h3><p>Both hold the controller&#x27;s internal state in a vendor format. The host only collects it completely and passes it on.</p>
+<h3>Easily confused</h3><p>There is only one set of controller-initiated data and a newer one replaces it, so read it soon after the notice.</p>
+<p class="qv-source">Read from: Base 2.4 §8.1.30 (p. 733–735), Figure 220 (p. 232–233), <a href="/nvme/figure-reference/logs/en/#figure-b223">Figure 223</a> (p. 235–237), Figure 155 (p. 186)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/logs.html#q-343">Detailed explanation with figures (Chinese)</a></p>
+</article>
+<article class="qv-question" id="q-344" data-question="344" data-merged=""><h2><span class="qv-number">Q344</span>Telemetry has several data areas. Which one should be collected?</h2>
+<h3>Answer</h3><p>Collect up to the largest one where possible. Every area starts at the same point, so a larger one contains the smaller ones and tells more.</p>
+<h3>Why</h3><p>The split lets someone first judge from a small one whether the problem is already known, and look at a large one only when needed.</p>
+<h3>Easily confused</h3><p>The fourth area is the largest, but the controller prepares it only after the host declares support through Host Behavior Support.</p>
+<p class="qv-source">Read from: Base 2.4 §8.1.30 (p. 733–734), Figure 220 (p. 232), Figure 491 (p. 475)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/logs.html#q-344">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-078" data-question="78" data-merged="210"><h2><span class="qv-number">Q78 · Q210</span>Do old entries disappear when a log is full?</h2>
 <h3>Answer</h3><p>Yes, though each log discards in its own way. For Error Information the recommendation is to drop the oldest entry. For Persistent Event the vendor decides, and an important event may stay while a newer one goes.</p>

@@ -1,7 +1,7 @@
 # 全部題目 | All questions
 > 暫用 | Temporary
 ## 非同步事件：controller 怎麼主動通知 Host | Asynchronous events: how the controller notifies the host
-82 83 84 88 89 86 91 92
+82 83 84 345 88 89 86 91 92
 ## 容量：從整個裝置分到每個 namespace | Capacity: from the whole device down to a namespace
 256 257 258 260 261 262 263 264 265
 ## 命令、CQE 與執行順序 | Commands, completions and ordering
@@ -13,7 +13,7 @@
 ## 錯誤：看懂命令為什麼失敗 | Errors: understanding why a command failed
 94 96 97 104 99 100 106
 ## Feature：讀取和修改 controller 的設定 | Features: reading and changing controller settings
-54 57 56 66 55 58 59 60 62 64 65
+54 57 56 66 55 58 59 60 62 342 64 341 65
 ## 韌體更新與 Boot Partition | Firmware update and Boot Partitions
 136 137 139 144 142 141 146 147
 ## Format 與 Sanitize：改格式和清除資料 | Format and Sanitize: changing the format and erasing data
@@ -29,7 +29,7 @@
 ## Keep Alive：確認對方還在 | Keep Alive: checking that the other side is still there
 217 218 219 220
 ## Log Page：查詢狀態、記錄和支援能力 | Log pages: status, history and support
-69 71 70 74 75 77 78 79 81
+69 71 70 74 75 77 343 344 78 79 81
 ## 媒體與資源歸屬：資料放在哪一塊 | Media and ownership: which part holds the data
 268 269 270 271 272 274 275
 ## HMB、CMB 與 PMR：記憶體借來借去 | HMB, CMB and PMR: memory lent in both directions

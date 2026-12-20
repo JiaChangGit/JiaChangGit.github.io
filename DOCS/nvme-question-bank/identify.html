@@ -267,7 +267,7 @@ html[data-theme="dark"] .spec-teaching[data-spec-series="nvme"] { --st-accent:#7
 <p>① FLBAS 是目前的狀態，清單是可以選的範圍，兩個要分開看。② 想換格式，就從清單裡挑一項，用 Format NVM 重新格式化。資料會跟著消失，所以先備份，見 <a href="format-sanitize.html#q-118">Q118</a>。</p>
 <p>③ 這種項目表示裝置認得這個格式，只是目前不提供。</p>
 <p>相對效能只有四個等級，說的是同一個裝置裡各種格式的比較，不能拿來和別的 SSD 比。</p>
-<p>如果 Host 沒有宣告看得懂比較長的清單，controller 最多只能回報 16 種格式。這個設定在 Host Behavior Support，見 〔Q341〕。</p></section>
+<p>如果 Host 沒有宣告看得懂比較長的清單，controller 最多只能回報 16 種格式。這個設定在 Host Behavior Support，見 <a href="features.html#q-341">Q341</a>。</p></section>
 <section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">清單列出的格式，現在都能用</th><td data-label="其實">LBA 大小填 0 的項目目前不能用</td></tr><tr><th scope="row" data-label="容易以為">LBA 越大，效能一定越好</th><td data-label="其實">要看每一項的相對效能欄位</td></tr><tr><th scope="row" data-label="容易以為">改 FLBAS 就能換格式</th><td data-label="其實">FLBAS 只是回報。要執行 Format NVM 才會改變</td></tr><tr><th scope="row" data-label="容易以為">NLBAF 就是格式的數量</th><td data-label="其實">它填的是數量減 1，而且不包含 NULBAF 說的那些格式</td></tr></tbody></table></div></section>
 </article>
 <article class="qv-question" id="q-045" data-question="45" data-merged=""><h2><span class="qv-number">Q45</span>Active 和 Allocated 的 namespace 清單差在哪裡？</h2>
