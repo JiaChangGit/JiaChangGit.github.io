@@ -54,7 +54,7 @@ last_modified_at: 2026-12-20
 </article>
 <article class="qv-question" id="q-249" data-question="249" data-merged=""><h2><span class="qv-number">Q249</span>When one controller is reset, can other paths still reach the same namespace?</h2>
 <h3>Answer</h3><p>It depends on the kind of reset. The specification&#x27;s example has two controllers on independent PCIe ports. Resetting one port affects only that controller, and neither the other controller nor the shared namespace is affected.</p>
-<h3>Why</h3><p>An NVM Subsystem Reset is different: it starts a Controller Level Reset on every controller.</p>
+<h3>Why</h3><p>An NVM Subsystem Reset is different: it starts a Controller Level Reset on every controller in its scope. With several domains, the scope may be one domain or all of them.</p>
 <h3>Easily confused</h3><p>A Cross-Controller Reset command can also reset another controller, so it cannot be said that a reset always affects only itself.</p>
 <p class="qv-source">Read from: Base 2.4 Figure 21 (p. 36), §3.7.1 (p. 120–121), §3.7.2 (p. 122), §5.4.1 (p. 535), §2.4.1 (p. 36), §8.2.7 (p. 757–758)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/virtualization.html#q-249">Detailed explanation with figures (Chinese)</a></p>

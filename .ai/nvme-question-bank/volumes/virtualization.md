@@ -214,13 +214,13 @@ en: When one controller is reset, can other paths still reach the same namespace
 --- zh
 要看是哪一種重設。規格的範例是兩個 controller 各有獨立的 PCIe port，一個 port 重設，只影響那個 controller，另一個 controller 和共享 namespace 都不受影響。
 
-NVM Subsystem Reset 不同，它會讓所有 controller 都做 Controller Level Reset。
+NVM Subsystem Reset 不同，範圍內的所有 controller 都會做 Controller Level Reset。有多個 domain 時，範圍可能是一個 domain，也可能是全部。
 
 Cross-Controller Reset 命令也可以讓別的 controller 重設，所以不能一律說只影響自己。
 --- en
 It depends on the kind of reset. The specification's example has two controllers on independent PCIe ports. Resetting one port affects only that controller, and neither the other controller nor the shared namespace is affected.
 
-An NVM Subsystem Reset is different: it starts a Controller Level Reset on every controller.
+An NVM Subsystem Reset is different: it starts a Controller Level Reset on every controller in its scope. With several domains, the scope may be one domain or all of them.
 
 A Cross-Controller Reset command can also reset another controller, so it cannot be said that a reset always affects only itself.
 --- figures
@@ -241,7 +241,7 @@ Figure 21 的範例可以回答一部分。它有兩個 controller，各自接�
 |---|---|
 | Controller Reset，也就是清除 CC.EN | 那個 controller 的 Controller Level Reset |
 | 範例中的獨立 port 重設 | 只有那個 port 的 controller |
-| NVM Subsystem Reset | 所有 controller 都做 Controller Level Reset |
+| NVM Subsystem Reset | 範圍內的所有 controller。有多個 domain 時，由實作決定是一個 domain 還是全部（[[Q8]]） |
 | Cross-Controller Reset 命令 | 被指定的另一個 controller |
 | 有 secondary 時，primary 被重設 | 它底下的 secondary 會變 Offline |
 
@@ -249,7 +249,7 @@ Figure 21 的範例可以回答一部分。它有兩個 controller，各自接�
 
 Host 還要自己處理順序。不同 controller 對共享 namespace 的命令，如果有先後順序的要求，Host 必須自己維持。重設前送到被重設路徑的命令，改走另一條路徑重送時，這一點尤其要注意。
 --- confuse
-重設一個 controller，其他 controller 就一定不受影響 | 要看是哪一種重設。NVM Subsystem Reset 會影響全部
+重設一個 controller，其他 controller 就一定不受影響 | 要看是哪一種重設。NVM Subsystem Reset 會影響範圍內的全部 controller
 共享 namespace 在一個 controller 重設時會消失 | 範例說，另一個 controller 和共享 namespace 不受影響
 Cross-Controller Reset 只影響送命令的那個 controller | 它讓被指定的另一個 controller 重設
 Primary 重設，secondary 照常運作 | secondary 會自動變成 Offline
@@ -289,8 +289,8 @@ ANA 的狀態是 controller 和 ANA Group 之間的關係，不是 namespace 單
 | Optimized | 一切照規格，存取特性最佳 | 優先使用 |
 | Non-Optimized | 一切照規格，但有的命令可能比較慢 | 可以使用，Optimized 優先 |
 | Inaccessible | 除了規格另外列出的命令，其他命令被中止，Status 是 Asymmetric Access Inaccessible | 建議改用 Optimized 或 Non-Optimized 的 controller；都沒有的話，建議在原 controller 重試至少 ANATT 秒 |
-| Persistent Loss | 命令被中止，Status 是 Asymmetric Access Persistent Loss | 這個關係不會再轉到別的狀態，建議改用別的 controller |
-| Change | 命令被中止，Status 是 Asymmetric Access Transition | 建議稍等後在原 controller 重試至少 ANATT 秒，或改用別的 controller |
+| Persistent Loss | 同樣除了另外列出的命令，其他被中止，Status 是 Asymmetric Access Persistent Loss | 這個關係不會再轉到別的狀態，建議改用別的 controller |
+| Change | 同樣除了另外列出的命令，其他被中止，Status 是 Asymmetric Access Transition | 建議稍等後在原 controller 重試至少 ANATT 秒，或改用別的 controller |
 
 狀態是會變的。啟用 Asymmetric Namespace Access Change Notices 之後，狀態轉換失敗，或進入前四種狀態，controller 會通知 Host，但因為附加 namespace 而進入這些狀態時不通知。如果 Host 分幾次讀 log，建議再讀一次開頭，確認 Change Count 沒有變，不然讀到的是不一致的資料，要重讀。
 --- confuse
