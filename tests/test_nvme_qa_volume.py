@@ -4,7 +4,7 @@ import re
 import unittest
 
 from scripts import nvme_qa_volume as volumes
-from scripts.build_nvme_question_bank import MERGED, REWRITTEN, ROOT, artifacts
+from scripts.build_nvme_question_bank import DISSOLVED, MERGED, REWRITTEN, ROOT, VOLUMES, artifacts, volume_of
 from scripts.nvme_qa_teaching import VOLUMES
 
 
@@ -65,6 +65,18 @@ class VolumeTests(unittest.TestCase):
                     self.assertTrue(path.is_file(), link)
                     if anchor:
                         self.assertIn(f'id="{anchor}"', path.read_text(encoding='utf-8'), link)
+
+    def test_a_dissolved_volume_leads_every_old_number_to_its_new_question(self):
+        pages = artifacts()
+        for slug, first, last, *_ in VOLUMES:
+            if slug not in DISSOLVED:
+                continue
+            page = pages[ROOT / 'DOCS/nvme-question-bank' / f'{slug}.html']
+            for number in range(first, last + 1):
+                target = MERGED[number]
+                self.assertIn(f'<li id="q-{number:03d}">', page)
+                self.assertIn(f'href="{volume_of(target)}.html#q-{target:03d}"', page)
+                self.assertIn(f'id="q-{target:03d}"', pages[ROOT / 'DOCS/nvme-question-bank' / f'{volume_of(target)}.html'])
 
     def test_every_question_has_the_same_parts_in_order(self):
         for (slug, edition), text in self.pages.items():

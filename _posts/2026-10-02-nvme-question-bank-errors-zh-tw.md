@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "NVMe 自問自答題庫：錯誤 Status 與 Error Information"
+title: "NVMe 自問自答題庫 · 錯誤：看懂命令為什麼失敗"
 date: 2026-10-02 00:00:00 +0800
 categories: [nvme]
 permalink: /nvme/question-bank/errors/zh-tw/
@@ -8,7 +8,7 @@ lang: zh-TW
 nvme_quickref: true
 nvme_qa: true
 spec_teaching: true
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-20
 ---
 
 <div class="nvme-quickref nvme-qa spec-teaching qv" data-spec-series="nvme">

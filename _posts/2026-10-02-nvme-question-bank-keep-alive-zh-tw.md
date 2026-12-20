@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "NVMe 自問自答題庫：Keep Alive"
+title: "NVMe 自問自答題庫 · Keep Alive：確認對方還在"
 date: 2026-10-02 00:00:00 +0800
 categories: [nvme]
 permalink: /nvme/question-bank/keep-alive/zh-tw/
@@ -8,7 +8,7 @@ lang: zh-TW
 nvme_quickref: true
 nvme_qa: true
 spec_teaching: true
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-20
 ---
 
 <div class="nvme-quickref nvme-qa spec-teaching qv" data-spec-series="nvme">

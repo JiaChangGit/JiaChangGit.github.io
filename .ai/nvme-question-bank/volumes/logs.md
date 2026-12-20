@@ -395,7 +395,7 @@ Persistent Event 會保留，所以讀到一半可以接著讀 | 事件會保留
 SMART 的所有欄位都不會變 | 累計值保留，警告和溫度是當時的狀態
 Error Information 一定會清空 | 規格用的是「應該」，不是強制
 
-=== 81
+=== 81 319
 zh: 執行命令之前，怎麼知道它會影響什麼？
 en: How can the host tell what a command will affect before sending it?
 --- zh

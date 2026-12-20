@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "NVMe 自問自答題庫：Controller 初始化與停用"
+title: "NVMe 自問自答題庫 · Controller 初始化與停用"
 date: 2026-10-01 00:00:00 +0800
 categories: [nvme]
 permalink: /nvme/question-bank/initialization/zh-tw/
@@ -8,7 +8,7 @@ lang: zh-TW
 nvme_quickref: true
 nvme_qa: true
 spec_teaching: true
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-20
 ---
 
 <div class="nvme-quickref nvme-qa spec-teaching qv" data-spec-series="nvme">
@@ -68,7 +68,7 @@ last_modified_at: 2026-12-19
 <p class="qv-source">答案來自：Base 2.4 §9.5（825–826 頁）、<a href="/nvme/figure-reference/init/zh-tw/#figure-b42">Figure 42</a>（65 頁）、§3.9.5（134 頁）、Figure 153（185 頁）、§8.2.7（757 頁）、Figure 243（255–256 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/initialization.html#q-006">看詳細版的圖表和解說</a></p>
 </article>
-<article class="qv-question" id="q-008" data-question="8" data-merged="174 318"><h2><span class="qv-number">Q8 · Q174 · Q318</span>停用、各種重設和關機，差在哪裡？</h2>
+<article class="qv-question" id="q-008" data-question="8" data-merged="174 250 318"><h2><span class="qv-number">Q8 · Q174 · Q250 · Q318</span>停用、各種重設和關機，差在哪裡？</h2>
 <h3>答案</h3><p>停用就是 Controller Reset，只影響一個 controller。NVM Subsystem Reset 影響整個 subsystem 或一個 domain，Queue Level Reset 只影響一個 queue。關機（Shutdown）不屬於重設，它是斷電前的準備。</p>
 <h3>原因</h3><p>重設的目的是清掉目前的狀態重新開始，關機的目的是讓資料安全地停下來。目的不同，所以不能互相代替。</p>
 <h3>容易搞混</h3><p>關機完成後，controller 不會自己回到可用狀態，要經過重設和重新啟用。</p>

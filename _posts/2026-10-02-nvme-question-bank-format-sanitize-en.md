@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "NVMe Self-Study Bank: Format and sanitize"
+title: "NVMe Self-Study Bank · Format and Sanitize: changing the format and erasing data"
 date: 2026-10-02 00:00:00 +0800
 categories: [nvme]
 permalink: /nvme/question-bank/format-sanitize/en/
@@ -8,7 +8,7 @@ lang: en
 nvme_quickref: true
 nvme_qa: true
 spec_teaching: true
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-20
 ---
 
 <div class="nvme-quickref nvme-qa spec-teaching qv" data-spec-series="nvme">

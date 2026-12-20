@@ -26,6 +26,13 @@ DATE='2026-10-01'
 # Volumes rewritten as one content file each (see nvme_qa_volume.py); the others still use the older modules.
 REWRITTEN={slug:volume_files.load(slug) for slug in volume_files.slugs()}
 MERGED={old:q['id'] for v in REWRITTEN.values() for q in v['questions'] for old in q['merged']}
+# A rewritten volume names itself: posts, the index and the detailed page share its title.
+VOLUMES=[(slug,first,last,*(REWRITTEN[slug]['title'] if slug in REWRITTEN else (zh,en))) for slug,first,last,zh,en in VOLUMES]
+# The integration volume is dissolved once every question in it has moved into another volume.
+DISSOLVED={slug for slug,first,last,_,_ in VOLUMES if slug not in REWRITTEN and all(n in MERGED for n in range(first,last+1))}
+
+QUESTION_COUNT=sum(len(v['questions']) for v in REWRITTEN.values())
+VOLUME_COUNT=len(VOLUMES)-len(DISSOLVED)
 
 def post_date(slug):
     return DATE if slug in ['index']+[v[0] for v in VOLUMES[:6]] else ('2026-10-03' if slug=='data-io' else '2026-10-02')
@@ -210,12 +217,14 @@ def sources(keys,lang,standalone):
     return '\n'.join(out+['</ul></details></section>'])
 
 def index_body(lang,standalone):
-    out=['<h1>'+tr('NVMe Base 2.4 自問自答題庫','NVMe Base 2.4 Self-Study Question Bank',lang)+'</h1><p class="qr-intro">'+tr('本題庫收錄第 1～328 題，依主題分成 27 冊。先理解 controller 啟用、queue 及 command 的運作，再學習如何查詢能力與設定功能。每題除了說明機制，也練習將實際觀察結果與規範要求互相比對。','Questions 1–328 in 27 volumes: from controller enable, queues and commands to capability discovery and configuration. Learn both the mechanisms and how to judge observations against the specification.',lang)+'</p><div class="qr-series">']
+    out=['<h1>'+tr('NVMe Base 2.4 自問自答題庫','NVMe Base 2.4 Self-Study Question Bank',lang)+'</h1><p class="qr-intro">'+tr(f'原本的 328 題整理成 {QUESTION_COUNT} 題，依主題分成 {VOLUME_COUNT} 冊。每題先給答案，再說明答案寫在規格的哪幾張圖表、為什麼是這樣，最後列出容易搞混的地方。合併過的舊題號仍然可以連到新的題目。',f'The original 328 questions have become {QUESTION_COUNT}, in {VOLUME_COUNT} volumes by topic. Each one gives the answer, the reason and what is easily confused. Old numbers that were merged still lead to the new question.',lang)+'</p><div class="qr-series">']
     for slug,a,b,zh,en in VOLUMES:
-        out+=['<article><h2><a href="'+url(slug,lang,standalone)+'">'+tr(zh,en,lang)+'</a></h2><p class="qr-tags">Q'+str(a)+'–Q'+str(b)+'</p><p>'+txt(INTRO[slug],lang)+'</p></article>']
-    out+=['</div><section><h2>'+tr('怎麼使用這份題庫','How to use this bank',lang)+'</h2><ol><li>'+tr('先說出功能的目的、影響對象與正常順序，再選查詢欄位。','Explain purpose, affected objects and sequence before selecting query fields.',lang)+'</li><li>'+tr('每題依問題安排解答：查詢題跟著欄位找證據，操作題看先後順序，比較題先分清對象。事件、錯誤與重設只在和問題有關時說明；流程圖中的分支條件與等待點也是答案的一部分。','Answers follow the question: trace evidence for lookups, dependencies for operations and distinctions for comparisons. Events, errors and resets appear when relevant. Conditions and wait points in the flows are part of the explanation.',lang)+'</li><li>'+tr('判斷韌體是否符合規範前，先確認要求適用的前提。shall 表示強制要求，should 表示建議，may 表示允許。若規範將行為列為 undefined，就沒有固定結果可供驗收，不能自行指定必須回報的 Status。','Establish preconditions before judging firmware. Shall is a requirement, should a recommendation, may permission. Undefined behavior does not supply a fixed expected status.',lang)+'</li></ol><p>'+tr('所有算例皆為教學假設，不是實體裝置量測。範圍是 PCIe SSD 使用的三份規格；不含 NVMe over Fabrics、PCIe Link 與封包細節。必要的 PCIe 設定、中斷、Register 及 Doorbell 仍包含在內。','All numerical examples are hypothetical, not hardware measurements. The scope is the three specifications as used by PCIe SSDs, excluding NVMe over Fabrics and PCIe link/packet details while retaining necessary PCIe configuration, interrupts, registers and doorbells.',lang)+'</p></section>',controls(lang,True),'<section id="question-index"><h2>'+tr('全部題目','All questions',lang)+'</h2><ol class="qa-index">']
+        if slug in DISSOLVED:continue
+        out+=['<article><h2><a href="'+url(slug,lang,standalone)+'">'+tr(zh,en,lang)+'</a></h2><p class="qr-tags">Q'+str(a)+'–Q'+str(b)+'</p><p>'+(volume_files.writer_inline(REWRITTEN[slug]['intro'][lang!='zh'],lang) if slug in REWRITTEN else txt(INTRO[slug],lang))+'</p></article>']
+    out+=['</div><section><h2>'+tr('怎麼使用這份題庫','How to use this bank',lang)+'</h2><ol><li>'+tr('工作時查閱，先用下面的搜尋找 Status 名稱、欄位縮寫或關鍵字，再看那一題的答案。','To look something up, search below for a status name, a field or a keyword, then read the answer to that question.',lang)+'</li><li>'+tr('要引用規格時，打開詳細版，照「答案在哪幾張圖表」列的頁碼去看原文。','To cite the specification, open the detailed Chinese edition and follow the figures and pages it lists.',lang)+'</li><li>'+tr('判斷韌體是否符合規格前，先確認條件成立，再看用詞。shall 是必須，should 是建議，may 是可以。undefined 表示規格沒有規定結果，不能自己指定一個。','Before judging firmware, check that the conditions apply, then look at the wording. Shall is a requirement, should a recommendation and may a permission. Undefined means that the specification sets no result.',lang)+'</li></ol><p>'+tr('範圍是 PCIe SSD 用到的三份規格，不含 NVMe over Fabrics、PCIe Link 與封包細節。','The scope is the three specifications as used by PCIe SSDs, without NVMe over Fabrics or PCIe link and packet details.',lang)+'</p></section>',controls(lang,True),'<section id="question-index"><h2>'+tr('全部題目','All questions',lang)+'</h2><ol class="qa-index">']
     for q in QUESTIONS:
         slug=volume_of(q['id'])
+        if slug in DISSOLVED:continue
         if slug in REWRITTEN:
             new=next((n for n in REWRITTEN[slug]['questions'] if n['id']==q['id']),None)
             if new:
@@ -271,8 +280,18 @@ SCRIPT='''<script>
 })();
 </script>'''
 
+def dissolved_body(slug,lang,standalone):
+    """A volume without questions of its own: where each of them went, so that old links still arrive somewhere."""
+    _,first,last,zh,en=next(v for v in VOLUMES if v[0]==slug)
+    titles={q['id']:q['title'] for v in REWRITTEN.values() for q in v['questions']}
+    rows=''.join(f'<li id="q-{n:03d}">Q{n} → <a href="{url(volume_of(MERGED[n]),lang,standalone)}#q-{MERGED[n]:03d}">Q{MERGED[n]} {txt(titles[MERGED[n]],lang)}</a></li>' for n in range(first,last+1))
+    out=['<div class="nvme-quickref nvme-qa spec-teaching qv" data-spec-series="nvme">','<nav class="qv-top"><a href="'+url('index',lang,standalone)+'">'+tr('題庫總索引','Question index',lang)+'</a></nav>','<main id="content">']
+    if standalone:out+=['<h1>'+tr(zh,en,lang)+'</h1>']
+    return '\n'.join(out+['<p class="qv-intro">'+tr('這一冊的題目已經併入其他主題，下面列出每一題的新位置。','The questions of this volume now belong to other topics. Their new places are listed here.',lang)+'</p>','<section class="qv-moved"><ul>'+rows+'</ul></section></main></div>',REWRITTEN_SCRIPT])
+
 def body(slug,lang,standalone):
     if slug in REWRITTEN:return rewritten_body(slug,lang,standalone)
+    if slug in DISSOLVED:return dissolved_body(slug,lang,standalone)
     out=['<div class="nvme-quickref nvme-qa spec-teaching" data-spec-series="nvme">',nav(slug,lang,standalone)]
     if standalone:out+=['<button class="qa-theme" type="button" data-theme-toggle>切換明／暗色</button>']
     out+=['<main id="content"><p class="qr-eyebrow">NVMe · Q1–328</p>',specification_badges()]
@@ -296,10 +315,10 @@ def artifacts():
     css=(ROOT/'assets/css/nvme-quickref.css').read_text()+'\n'+(ROOT/'assets/css/nvme-question-bank.css').read_text()+'\n'+(ROOT/'assets/css/spec-teaching.css').read_text()
     for slug in ['index']+[v[0] for v in VOLUMES]:
         for lang in ['zh','en']:
-            title=tr('NVMe 自問自答題庫：','NVMe Self-Study Bank: ',lang)+(tr('總索引 · Q1–328','Index · Q1–328',lang) if slug=='index' else next(v[3 if lang=='zh' else 4] for v in VOLUMES if v[0]==slug))
-            front='---\nlayout: post\ntitle: '+json.dumps(title,ensure_ascii=False)+'\ndate: '+post_date(slug)+' 00:00:00 +0800\ncategories: [nvme]\npermalink: '+url(slug,lang)+'\nlang: '+tr('zh-TW','en',lang)+'\nnvme_quickref: true\nnvme_qa: true\nspec_teaching: true\nlast_modified_at: '+('2026-12-19' if slug in REWRITTEN else '2026-10-23')+'\n---\n\n'
+            title=(tr('NVMe 自問自答題庫：','NVMe Self-Study Bank: ',lang) if slug=='index' else tr('NVMe 自問自答題庫 · ','NVMe Self-Study Bank · ',lang))+(tr('總索引 · Q1–328','Index · Q1–328',lang) if slug=='index' else next(v[3 if lang=='zh' else 4] for v in VOLUMES if v[0]==slug))
+            front='---\nlayout: post\ntitle: '+json.dumps(title,ensure_ascii=False)+'\ndate: '+post_date(slug)+' 00:00:00 +0800\ncategories: [nvme]\npermalink: '+url(slug,lang)+'\nlang: '+tr('zh-TW','en',lang)+'\nnvme_quickref: true\nnvme_qa: true\nspec_teaching: true\nlast_modified_at: '+('2026-12-20' if slug in REWRITTEN or slug in DISSOLVED or slug=='index' else '2026-10-23')+'\n---\n\n'
             result[ROOT/'_posts'/f'{post_date(slug)}-nvme-question-bank-{slug}-{tr("zh-tw","en",lang)}.md']=front+body(slug,lang,False)+'\n'
-        title='NVMe 自問自答題庫：'+('總索引 · Q1–328' if slug=='index' else next(v[3] for v in VOLUMES if v[0]==slug))
+        title='NVMe 自問自答題庫'+('：總索引 · Q1–328' if slug=='index' else ' · '+next(v[3] for v in VOLUMES if v[0]==slug))
         result[ROOT/'DOCS/nvme-question-bank'/f'{slug}.html']='<!doctype html>\n<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>'+E(title)+'</title><style>'+css+'</style></head><body class="qr-standalone">\n'+body(slug,'zh',True)+'\n</body></html>\n'
     return result
 

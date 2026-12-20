@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "NVMe Self-Study Bank: Controller initialization and disable"
+title: "NVMe Self-Study Bank · Controller initialization and disable"
 date: 2026-10-01 00:00:00 +0800
 categories: [nvme]
 permalink: /nvme/question-bank/initialization/en/
@@ -8,7 +8,7 @@ lang: en
 nvme_quickref: true
 nvme_qa: true
 spec_teaching: true
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-20
 ---
 
 <div class="nvme-quickref nvme-qa spec-teaching qv" data-spec-series="nvme">
@@ -68,7 +68,7 @@ last_modified_at: 2026-12-19
 <p class="qv-source">Read from: Base 2.4 §9.5 (p. 825–826), <a href="/nvme/figure-reference/init/en/#figure-b42">Figure 42</a> (p. 65), §3.9.5 (p. 134), Figure 153 (p. 185), §8.2.7 (p. 757), Figure 243 (p. 255–256)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/initialization.html#q-006">Detailed explanation with figures (Chinese)</a></p>
 </article>
-<article class="qv-question" id="q-008" data-question="8" data-merged="174 318"><h2><span class="qv-number">Q8 · Q174 · Q318</span>How do disable, the resets and shutdown differ?</h2>
+<article class="qv-question" id="q-008" data-question="8" data-merged="174 250 318"><h2><span class="qv-number">Q8 · Q174 · Q250 · Q318</span>How do disable, the resets and shutdown differ?</h2>
 <h3>Answer</h3><p>Disabling is a Controller Reset and affects one controller. An NVM Subsystem Reset affects the whole subsystem or a domain, and a Queue Level Reset affects a single queue. Shutdown is not a reset; it prepares for power removal.</p>
 <h3>Why</h3><p>A reset clears the current state to start again, while a shutdown brings data safely to rest. The purposes differ, so one cannot replace the other.</p>
 <h3>Easily confused</h3><p>After a shutdown the controller does not become usable by itself. It takes a reset and a new enable.</p>

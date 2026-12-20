@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "NVMe Self-Study Bank: NVM sets, endurance groups and capacity"
+title: "NVMe Self-Study Bank · Capacity: from the whole device down to a namespace"
 date: 2026-10-02 00:00:00 +0800
 categories: [nvme]
 permalink: /nvme/question-bank/capacity/en/
@@ -8,7 +8,7 @@ lang: en
 nvme_quickref: true
 nvme_qa: true
 spec_teaching: true
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-20
 ---
 
 <div class="nvme-quickref nvme-qa spec-teaching qv" data-spec-series="nvme">
@@ -78,15 +78,15 @@ last_modified_at: 2026-12-19
 </article>
 <article class="qv-question" id="q-264" data-question="264" data-merged="267"><span class="qv-anchor" id="q-267"></span><h2><span class="qv-number">Q264 · Q267</span>Can the host create and delete Endurance Groups and NVM Sets?</h2>
 <h3>Answer</h3><p>Only with Capacity Management, which comes in two forms. One picks a configuration prepared by the vendor. The other creates Groups and Sets one at a time with a capacity you choose.</p>
-<h3>Why</h3><p>Build from the outside in and take apart from the inside out.</p>
-<h3>Easily confused</h3><p>Deleting an outer layer deletes everything in it. Delete an Endurance Group and its NVM Sets and namespaces are gone, without any question asked.</p>
+<h3>Why</h3><p>The typical order is to build from the outside in and take apart from the inside out.</p>
+<h3>Easily confused</h3><p>Where deletion is supported, deleting an outer layer deletes everything in it. Delete an Endurance Group and its NVM Sets and namespaces are gone, without any question asked.</p>
 <p class="qv-source">Read from: Base 2.4 Figure 162 (p. 191–192), §8.1.4.2 (p. 596), §8.1.4.3 (p. 596–597)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/capacity.html#q-264">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-265" data-question="265" data-merged=""><h2><span class="qv-number">Q265</span>Creation failed. Was it capacity or identifiers?</h2>
 <h3>Answer</h3><p>Look at the status. Insufficient Capacity means too little space. Identifier Unavailable means that the number of objects is at its limit, though plenty of space may remain.</p>
 <h3>Why</h3><p>They call for different actions. For space, ask for less or delete something. For identifiers, the only way is to delete an existing one.</p>
-<h3>Easily confused</h3><p>When space is short, Error Information records the largest size that could be created, so there is no need to keep trying.</p>
+<h3>Easily confused</h3><p>When space is short, a device that supports Error Information records there the largest size that could be created, so there is no need to keep trying.</p>
 <p class="qv-source">Read from: Base 2.4 Figure 165 (p. 195), §5.2.3.2 (p. 193–194), §5.2.3.3 (p. 194)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/capacity.html#q-265">Detailed explanation with figures (Chinese)</a></p>
 </article>

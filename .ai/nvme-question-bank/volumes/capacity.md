@@ -104,6 +104,7 @@ B §3.2.2 80 | 第一段 | namespace 固定在一個 Set 裡
 |---|---|---|
 | 填了 | 填了，而且在這個 Group 裡 | 放在指定的 Set |
 | 填了 | 0 | controller 在這個 Group 裡選一個 Set |
+| 0 | 0 | 兩個都由 controller 選 |
 | 0 | 填了 | Invalid Field in Command |
 | 填了 | 填了，但不在這個 Group 裡 | Invalid Field in Command |
 
@@ -207,7 +208,7 @@ box c 520 40 220 70 "NVM Set\n還有剩餘，可以建立" accent
 caption 示意圖，依 Base 2.4 §3.8 和 Figure 89 整理。
 ```
 
-要看哪一層，由裝置支援什麼決定，Figure 89 整理成一張表。
+要看哪一層，由裝置支援什麼決定，Figure 89 整理成一張表。兩種分組都不支援、但有多個 domain 時，看的是那個 domain 自己的剩餘容量，不是 UNVMCAP。
 --- confuse
 UNVMCAP 是 0，裝置就滿了 | 剩餘可能在某個 Group 或 Set 裡
 UEGCAP 是 0，這一組就沒有空間 | 0 也可能表示沒有回報
@@ -251,15 +252,15 @@ en: Can the host create and delete Endurance Groups and NVM Sets?
 --- zh
 支援 Capacity Management 才可以，而且有兩種形式。一種是從廠商準備好的配置裡選一種，另一種是自己指定容量，一個一個建立。
 
-順序要由外往內建立，由內往外刪除。
+規格列出的典型順序是由外往內建立，由內往外刪除。
 
-刪除外層會連裡面的一起刪掉。刪一個 Endurance Group，裡面的 NVM Set 和 namespace 全部消失，不會先問你。
+支援刪除的裝置，刪除外層會連裡面的一起刪掉。刪一個 Endurance Group，裡面的 NVM Set 和 namespace 全部消失，不會先問你。
 --- en
 Only with Capacity Management, which comes in two forms. One picks a configuration prepared by the vendor. The other creates Groups and Sets one at a time with a capacity you choose.
 
-Build from the outside in and take apart from the inside out.
+The typical order is to build from the outside in and take apart from the inside out.
 
-Deleting an outer layer deletes everything in it. Delete an Endurance Group and its NVM Sets and namespaces are gone, without any question asked.
+Where deletion is supported, deleting an outer layer deletes everything in it. Delete an Endurance Group and its NVM Sets and namespaces are gone, without any question asked.
 --- figures
 B §5.2.3 F162 191-192 | 每一種操作 | 能做什麼，刪除時會連帶刪掉什麼
 B §8.1.4.2 596 | 整節 | 從固定配置裡選
@@ -269,7 +270,7 @@ B §8.1.4.3 596-597 | 兩組典型的順序 | 建立和刪除的先後
 
 選擇固定配置時也一樣要小心。想換成另一種配置，要先清除目前的配置，而清除會刪掉這個 domain 裡所有的 namespace、Set 和 Group。
 
-重設之後這些配置還在不在？規格沒有專門用一段說明。它們和 namespace 一樣屬於整個 subsystem，不是某個 controller 的暫時狀態，所以應該理解成會保留。要確認的話，重設後再讀一次清單。
+重設之後這些配置還在不在？規格沒有專門用一段說明。它們和 namespace 一樣屬於整個 subsystem，不是某個 controller 的暫時狀態，由此推測會保留，但這不是規格的條文。要確認的話，重設後再讀一次清單。
 --- confuse
 Group 裡還有 namespace 時，刪除會被拒絕 | 會直接一起刪除
 換另一種固定配置，可以直接選新的 | 要先清除現在的配置，否則會被拒絕
@@ -282,13 +283,13 @@ en: Creation failed. Was it capacity or identifiers?
 
 兩種情況的處理方式不同。空間不夠就減少容量或刪除別的，編號用完只能刪掉既有的。
 
-空間不夠時，Error Information 會記下最大可以建立多少，不用自己一直試。
+空間不夠時，支援 Error Information 的裝置會記下最大可以建立多少，不用自己一直試。
 --- en
 Look at the status. Insufficient Capacity means too little space. Identifier Unavailable means that the number of objects is at its limit, though plenty of space may remain.
 
 They call for different actions. For space, ask for less or delete something. For identifiers, the only way is to delete an existing one.
 
-When space is short, Error Information records the largest size that could be created, so there is no need to keep trying.
+When space is short, a device that supports Error Information records there the largest size that could be created, so there is no need to keep trying.
 --- figures
 B §5.2.3 F165 195 | 兩種 Status | 各代表缺少什麼
 B §5.2.3.2 193-194 | Endurance Group 的條件和處理 | 和哪幾個數字比較
@@ -296,7 +297,7 @@ B §5.2.3.3 194 | NVM Set 的條件和處理 | 和 UEGCAP 比較
 --- explain
 同樣是容量不夠，還有一個容易漏掉的條件。建立 Endurance Group 時，除了剩餘容量，也要看 MEGCAP，它是單一 Group 的上限。所以可能出現「剩下 10 TB，要 6 TB 卻失敗」，因為一組最多只能 4 TB。
 
-這裡說的是 Endurance Group 和 NVM Set。建立 namespace 時用的是另外的 Status，見 [[Q164]]。
+這裡說的是 Endurance Group 和 NVM Set。建立 namespace 時用的是另外的 Status，見 [[Q159]]。
 --- confuse
 Insufficient Capacity 表示裝置滿了 | 也可能是超過單一 Group 的上限
 Identifier Unavailable 表示編號填錯 | 編號由 controller 分配，這裡說的是用完了

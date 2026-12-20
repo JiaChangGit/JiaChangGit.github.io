@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "NVMe 自問自答題庫：Device Self-test"
+title: "NVMe 自問自答題庫 · 自我測試：讓裝置檢查自己"
 date: 2026-10-02 00:00:00 +0800
 categories: [nvme]
 permalink: /nvme/question-bank/self-test/zh-tw/
@@ -8,7 +8,7 @@ lang: zh-TW
 nvme_quickref: true
 nvme_qa: true
 spec_teaching: true
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-20
 ---
 
 <div class="nvme-quickref nvme-qa spec-teaching qv" data-spec-series="nvme">

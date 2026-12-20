@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "NVMe 自問自答題庫：NVM Set、Endurance Group 與容量"
+title: "NVMe 自問自答題庫 · 容量：從整個裝置分到每個 namespace"
 date: 2026-10-02 00:00:00 +0800
 categories: [nvme]
 permalink: /nvme/question-bank/capacity/zh-tw/
@@ -8,7 +8,7 @@ lang: zh-TW
 nvme_quickref: true
 nvme_qa: true
 spec_teaching: true
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-20
 ---
 
 <div class="nvme-quickref nvme-qa spec-teaching qv" data-spec-series="nvme">
@@ -78,15 +78,15 @@ last_modified_at: 2026-12-19
 </article>
 <article class="qv-question" id="q-264" data-question="264" data-merged="267"><span class="qv-anchor" id="q-267"></span><h2><span class="qv-number">Q264 · Q267</span>Endurance Group 和 NVM Set 可以自己建立或刪除嗎？</h2>
 <h3>答案</h3><p>支援 Capacity Management 才可以，而且有兩種形式。一種是從廠商準備好的配置裡選一種，另一種是自己指定容量，一個一個建立。</p>
-<h3>原因</h3><p>順序要由外往內建立，由內往外刪除。</p>
-<h3>容易搞混</h3><p>刪除外層會連裡面的一起刪掉。刪一個 Endurance Group，裡面的 NVM Set 和 namespace 全部消失，不會先問你。</p>
+<h3>原因</h3><p>規格列出的典型順序是由外往內建立，由內往外刪除。</p>
+<h3>容易搞混</h3><p>支援刪除的裝置，刪除外層會連裡面的一起刪掉。刪一個 Endurance Group，裡面的 NVM Set 和 namespace 全部消失，不會先問你。</p>
 <p class="qv-source">答案來自：Base 2.4 Figure 162（191–192 頁）、§8.1.4.2（596 頁）、§8.1.4.3（596–597 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/capacity.html#q-264">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-265" data-question="265" data-merged=""><h2><span class="qv-number">Q265</span>建立失敗，是容量不夠還是編號用完了？</h2>
 <h3>答案</h3><p>看 Status。Insufficient Capacity 是空間不夠；Identifier Unavailable 是數量到了上限，空間可能還很多。</p>
 <h3>原因</h3><p>兩種情況的處理方式不同。空間不夠就減少容量或刪除別的，編號用完只能刪掉既有的。</p>
-<h3>容易搞混</h3><p>空間不夠時，Error Information 會記下最大可以建立多少，不用自己一直試。</p>
+<h3>容易搞混</h3><p>空間不夠時，支援 Error Information 的裝置會記下最大可以建立多少，不用自己一直試。</p>
 <p class="qv-source">答案來自：Base 2.4 Figure 165（195 頁）、§5.2.3.2（193–194 頁）、§5.2.3.3（194 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/capacity.html#q-265">看詳細版的圖表和解說</a></p>
 </article>

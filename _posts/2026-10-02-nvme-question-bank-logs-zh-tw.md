@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "NVMe 自問自答題庫：Get Log Page 與資料一致性"
+title: "NVMe 自問自答題庫 · Log Page：查詢狀態、記錄和支援能力"
 date: 2026-10-02 00:00:00 +0800
 categories: [nvme]
 permalink: /nvme/question-bank/logs/zh-tw/
@@ -8,7 +8,7 @@ lang: zh-TW
 nvme_quickref: true
 nvme_qa: true
 spec_teaching: true
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-20
 ---
 
 <div class="nvme-quickref nvme-qa spec-teaching qv" data-spec-series="nvme">
@@ -83,7 +83,7 @@ last_modified_at: 2026-12-19
 <p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/logs/zh-tw/#figure-b212">Figure 212</a>（218 頁）、§5.2.13.1.3（220 頁）、§5.2.13.1.14（244–245 頁）、<a href="/nvme/figure-reference/logs/zh-tw/#figure-b223">Figure 223</a>（235–237 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/logs.html#q-079">看詳細版的圖表和解說</a></p>
 </article>
-<article class="qv-question" id="q-081" data-question="81" data-merged=""><h2><span class="qv-number">Q81</span>執行命令之前，怎麼知道它會影響什麼？</h2>
+<article class="qv-question" id="q-081" data-question="81" data-merged="319"><h2><span class="qv-number">Q81 · Q319</span>執行命令之前，怎麼知道它會影響什麼？</h2>
 <h3>答案</h3><p>查 Commands Supported and Effects。每個 Opcode 有一筆，說明支不支援、會不會改變資料、會不會改變 namespace 或 controller 的能力，以及影響的範圍。</p>
 <h3>原因</h3><p>Host 可以先停下會受影響的工作，執行完再重新查詢改變的部分。</p>
 <h3>容易搞混</h3><p>它描述的是「可能」的影響，包含所有選項在內，不代表每次執行都會發生。</p>

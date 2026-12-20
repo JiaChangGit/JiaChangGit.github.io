@@ -237,5 +237,5 @@ B §3.2.1.6 79 | NSID and Namespace Usage | NSID 什麼時候才保證唯一
 
 最容易出錯的是 0。有些編號的 0 表示「沒有」，有些就是「第一個」，寫程式或看記錄時要分開處理。
 --- confuse
-兩個 controller 的 NSID 1 一定是同一個 namespace | 支援 Namespace Management、ANA 或 NVM Set 時才有這個保證
+兩個 controller 的 NSID 1 一定是同一個 namespace | 支援 Namespace Management、ANA、NVM Set 或 Sanitize Namespace 時才有這個保證
 編號 0 都代表沒有設定 | Media Unit 和 Placement Handle 的 0 是合法的

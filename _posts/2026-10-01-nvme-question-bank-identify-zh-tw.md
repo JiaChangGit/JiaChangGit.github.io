@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "NVMe 自問自答題庫：Identify 與能力探索"
+title: "NVMe 自問自答題庫 · Identify：認識 controller 和 namespace"
 date: 2026-10-01 00:00:00 +0800
 categories: [nvme]
 permalink: /nvme/question-bank/identify/zh-tw/
@@ -8,7 +8,7 @@ lang: zh-TW
 nvme_quickref: true
 nvme_qa: true
 spec_teaching: true
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-20
 ---
 
 <div class="nvme-quickref nvme-qa spec-teaching qv" data-spec-series="nvme">

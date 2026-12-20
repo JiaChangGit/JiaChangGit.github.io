@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "NVMe Self-Study Bank: Get Log Page and data consistency"
+title: "NVMe Self-Study Bank · Log pages: status, history and support"
 date: 2026-10-02 00:00:00 +0800
 categories: [nvme]
 permalink: /nvme/question-bank/logs/en/
@@ -8,7 +8,7 @@ lang: en
 nvme_quickref: true
 nvme_qa: true
 spec_teaching: true
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-20
 ---
 
 <div class="nvme-quickref nvme-qa spec-teaching qv" data-spec-series="nvme">
@@ -83,7 +83,7 @@ last_modified_at: 2026-12-19
 <p class="qv-source">Read from: Base 2.4 <a href="/nvme/figure-reference/logs/en/#figure-b212">Figure 212</a> (p. 218), §5.2.13.1.3 (p. 220), §5.2.13.1.14 (p. 244–245), <a href="/nvme/figure-reference/logs/en/#figure-b223">Figure 223</a> (p. 235–237)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/logs.html#q-079">Detailed explanation with figures (Chinese)</a></p>
 </article>
-<article class="qv-question" id="q-081" data-question="81" data-merged=""><h2><span class="qv-number">Q81</span>How can the host tell what a command will affect before sending it?</h2>
+<article class="qv-question" id="q-081" data-question="81" data-merged="319"><h2><span class="qv-number">Q81 · Q319</span>How can the host tell what a command will affect before sending it?</h2>
 <h3>Answer</h3><p>Read Commands Supported and Effects. Each Opcode has an entry saying whether it is supported, whether it can change data, the abilities of a namespace or of the controller, and how wide its effects are.</p>
 <h3>Why</h3><p>The host can pause the work that would be affected and afterwards query again whatever may have changed.</p>
 <h3>Easily confused</h3><p>The entry lists possible effects, covering every option of the command. It does not say that each one happens every time.</p>

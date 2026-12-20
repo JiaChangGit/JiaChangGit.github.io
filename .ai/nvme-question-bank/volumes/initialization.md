@@ -306,7 +306,7 @@ CFS=1 一定是硬體壞了 | Offline 的 secondary controller 依規定也會�
 發生嚴重錯誤時會有中斷通知 | CFS 沒有對應的中斷，Host 要主動讀 CSTS
 CFS 變回 0 就全部恢復了 | 那只表示嚴重狀態解除。queue 要重新建立，之前沒收到結果的命令也還不確定
 
-=== 8 174 318
+=== 8 174 250 318
 zh: 停用、各種重設和關機，差在哪裡？
 en: How do disable, the resets and shutdown differ?
 --- zh

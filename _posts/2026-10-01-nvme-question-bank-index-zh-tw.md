@@ -8,42 +8,41 @@ lang: zh-TW
 nvme_quickref: true
 nvme_qa: true
 spec_teaching: true
-last_modified_at: 2026-10-23
+last_modified_at: 2026-12-20
 ---
 
 <div class="nvme-quickref nvme-qa spec-teaching" data-spec-series="nvme">
 <nav class="qr-top" aria-label="題庫與版本"><a href="#content">跳到內容</a><a href="/nvme/question-bank/zh-tw/">題庫總索引</a><a href="/nvme/question-bank/en/">English</a><a href="/DOCS/nvme-question-bank/index.html">繁中教學 HTML</a></nav>
 <main id="content"><p class="qr-eyebrow">NVMe · Q1–328</p>
 <div class="st-specs" aria-label="Specification editions"><span>NVM Express Base 2.4</span><span>NVM Command Set 1.3</span><span>NVMe over PCIe Transport 1.4</span></div>
-<h1>NVMe Base 2.4 自問自答題庫</h1><p class="qr-intro">本題庫收錄第 1～328 題，依主題分成 27 冊。先理解 controller 啟用、queue 及 command 的運作，再學習如何查詢能力與設定功能。每題除了說明機制，也練習將實際觀察結果與規範要求互相比對。</p><div class="qr-series">
-<article><h2><a href="/nvme/question-bank/initialization/zh-tw/">Controller 初始化與停用</a></h2><p class="qr-tags">Q1–Q9</p><p>先理解 controller 如何從停用轉為就緒，再開始處理命令。讀到能力，不表示 controller 已啟用；Host 設定 EN，也還要等待 RDY。即使 RDY=1，仍可能需要依 Ready Mode 確認媒體是否可用。本冊將狀態、等待時間及允許執行的動作放在一起，說明每個階段應如何判斷。</p></article>
-<article><h2><a href="/nvme/question-bank/queues/zh-tw/">Admin Queue 與 I/O Queue</a></h2><p class="qr-tags">Q10–Q21</p><p>Host 準備的 queue 記憶體、controller 分配的 queue 配額，以及已成功建立的 queue，是三種不同資訊。本冊先說明 SQ 與 CQ 的依賴關係，再討論大小、識別碼、刪除及重設，讓你能判斷何時可以使用 queue，以及何時能安全回收記憶體。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>SQ</dt><dd>Submission Queue，提交佇列</dd></div><div><dt>CQ</dt><dd>Completion Queue，完成佇列</dd></div></dl></article>
-<article><h2><a href="/nvme/question-bank/doorbells/zh-tw/">Doorbell、Queue Full 與 Wrap-around</a></h2><p class="qr-tags">Q22–Q30</p><p>Doorbell 告訴 controller，Host 的指標已前進到哪個位置；Phase 則讓 Host 分辨 CQ 中的是新完成結果，還是上一圈留下的資料。本冊將位置與有效性一起說明，幫助你正確處理繞回及空間釋放，避免將正常繞回誤判成倒退，或把舊 CQE 處理兩次。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>CQ</dt><dd>Completion Queue，完成佇列</dd></div><div><dt>CQE</dt><dd>Completion Queue Entry，佇列中的完成項目</dd></div></dl></article>
-<article><h2><a href="/nvme/question-bank/commands/zh-tw/">Command、Completion 與處理順序</a></h2><p class="qr-tags">Q31–Q43</p><p>從 Host 提交命令，到 controller 取得、處理並回報完成，再到 Host 回收資源，各階段能證明的事情不同。本冊沿著這條流程解讀 Command 與 CQE，並說明順序、仲裁及中斷各自控制什麼。只有完成順序，還不足以推論 controller 內部的全部行為。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>CQE</dt><dd>Completion Queue Entry，佇列中的完成項目</dd></div></dl></article>
-<article><h2><a href="/nvme/question-bank/identify/zh-tw/">Identify 與能力探索</a></h2><p class="qr-tags">Q44–Q53</p><p>Identify 提供多種查詢結構。先確定要查哪個物件、需要哪一種資訊，再選擇 CNS、CSI、NSID 及其他欄位。本冊分別說明能力、目前配置與清單變更，讓你知道不同回覆如何互相補充，以及哪些差異才可能構成矛盾。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>CNS</dt><dd>Controller or Namespace Structure，選擇Identify回傳結構</dd></div><div><dt>CSI</dt><dd>Command Set Identifier，命令集識別碼</dd></div><div><dt>NSID</dt><dd>Namespace Identifier，邏輯儲存空間識別碼</dd></div></dl></article>
-<article><h2><a href="/nvme/question-bank/features/zh-tw/">Get Features 與 Set Features</a></h2><p class="qr-tags">Q54–Q68</p><p>設定 Feature 前，先確認它影響哪個物件、是否可變更，以及是否可保存。設定後，再分別確認命令成功、Current 讀回值、實際行為與重設後的恢復結果。本冊依這些步驟說明如何驗證設定，避免只看成功 CQE 就跳到功能一定正確的結論。</p></article>
-<article><h2><a href="/nvme/question-bank/logs/zh-tw/">Get Log Page 與資料一致性</a></h2><p class="qr-tags">Q69–Q81</p><p>Log 回答狀態、歷史或支援能力，但不是每份 Log 都保存歷史，也不是讀取後一定不變。本冊先選對資料與範圍，再處理長度、分段、事件確認與一致性。</p></article>
-<article><h2><a href="/nvme/question-bank/asynchronous-events/zh-tw/">Asynchronous Event Request</a></h2><p class="qr-tags">Q82–Q92</p><p>AER 讓 Host 先留下等待通知的請求，controller 有事件時才完成它。先理解請求、事件、Log 與確認的關係，再處理多事件、遮蔽與重新掛入。</p></article>
-<article><h2><a href="/nvme/question-bank/errors/zh-tw/">錯誤 Status 與 Error Information</a></h2><p class="qr-tags">Q93–Q106</p><p>本冊從一筆失敗命令出發，先判斷錯誤類型，再找補充記錄與恢復依據。重點是把原命令、完成狀態及歷史資料對回同一件事。</p></article>
-<article><h2><a href="/nvme/question-bank/recovery/zh-tw/">Abort、Timeout 與錯誤恢復</a></h2><p class="qr-tags">Q107–Q117</p><p>Timeout 是 Host 的觀察，未必能說明命令停在哪裡。本冊沿提交、取得、執行、完成與處理的路徑找證據，再決定 Abort 或較大範圍 reset。</p></article>
-<article><h2><a href="/nvme/question-bank/format-sanitize/zh-tw/">Format 與 Sanitize</a></h2><p class="qr-tags">Q118–Q135</p><p>Format 改變 namespace 格式；Sanitize 處理資料清除。兩者的範圍、完成點與 reset 行為不同，本冊以一次操作的前、中、後狀態逐步區分。</p></article>
-<article><h2><a href="/nvme/question-bank/firmware-boot/zh-tw/">Firmware Update 與 Boot Partition</a></h2><p class="qr-tags">Q136–Q148</p><p>先分清下載、提交與啟用，再把 Boot Partition 的讀取和切換放在旁邊比較。資料已傳入 controller，不代表新韌體或新開機映像已開始使用。</p></article>
-<article><h2><a href="/nvme/question-bank/self-test/zh-tw/">Device Self-test</a></h2><p class="qr-tags">Q149–Q156</p><p>Self-test 將裝置內部診斷結果回報給 Host。先確認能啟動哪種測試，再分清進度、最終結果與失敗欄位有效性。</p></article>
-<article><h2><a href="/nvme/question-bank/namespace-management/zh-tw/">Namespace Management、Attachment 與保護</a></h2><p class="qr-tags">Q157–Q173</p><p>建立 namespace、讓 controller 能存取它，以及限制寫入，是三組獨立狀態。本冊用同一物件從建立到刪除的流程，把三者接起來。</p></article>
-<article><h2><a href="/nvme/question-bank/reset-shutdown/zh-tw/">Reset 與 Shutdown</a></h2><p class="qr-tags">Q174–Q187</p><p>Reset 結束操作環境，Shutdown 準備安全停止；兩者的目的和完成證據不同。先看影響範圍，再分辨哪些狀態需要重建，哪些操作仍持續。</p></article>
-<article><h2><a href="/nvme/question-bank/health/zh-tw/">Power、Thermal 與 Health Monitoring</a></h2><p class="qr-tags">Q188–Q204</p><p>先看裝置目前處於哪個功耗狀態，再追蹤溫度控制的轉換與累計時間，最後接到健康警告及工作量。這個順序能把目前狀態與過去累積的統計接在一起。</p></article>
-<article><h2><a href="/nvme/question-bank/persistent-events/zh-tw/">Persistent Event Log 與 Timestamp</a></h2><p class="qr-tags">Q205–Q216</p><p>PEL 保存重要事件，Timestamp 協助解釋事件時間。本冊先教一致地取回完整 Log，再說明可變長度、事件類型與時鐘變更。</p></article>
-<article><h2><a href="/nvme/question-bank/keep-alive/zh-tw/">Keep Alive</a></h2><p class="qr-tags">Q217–Q222</p><p>Keep Alive 用來偵測 Host 是否仍維持連線活動，在 PCIe 上屬選配。本冊分開命令模式與流量模式，說明何時開始計時及到期後的結果。</p></article>
-<article><h2><a href="/nvme/question-bank/memory/zh-tw/">HMB、CMB 與 PMR</a></h2><dl class="st-terms" aria-label="本段名詞"><div><dt>HMB</dt><dd>Host Memory Buffer，主機記憶體緩衝</dd></div><div><dt>CMB</dt><dd>Controller Memory Buffer，控制器記憶體緩衝</dd></div><div><dt>PMR</dt><dd>Persistent Memory Region，持久性記憶體區域</dd></div></dl><p class="qr-tags">Q223–Q236</p><p>先看記憶體位於哪裡、由誰提供與何時可回收，再看持久性。HMB、CMB、PMR 不能因都含 Memory 就套同一組 reset 規則。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>HMB</dt><dd>Host Memory Buffer，主機記憶體緩衝</dd></div><div><dt>CMB</dt><dd>Controller Memory Buffer，控制器記憶體緩衝</dd></div><div><dt>PMR</dt><dd>Persistent Memory Region，持久性記憶體區域</dd></div></dl></article>
-<article><h2><a href="/nvme/question-bank/security/zh-tw/">Security 與 Lockdown</a></h2><p class="qr-tags">Q237–Q245</p><p>Security Send／Receive 承載協定資料；Lockdown 限制命令或 Feature。先分清資料交換結果與禁止範圍，再討論 reset 及斷電持續性。</p></article>
-<article><h2><a href="/nvme/question-bank/virtualization/zh-tw/">Multi-Controller 與 Virtualization</a></h2><p class="qr-tags">Q246–Q255</p><p>多路徑、shared namespace 與虛擬化是不同關係。本冊先畫 controller 拓樸，再加入 attachment、ANA 及可分配 queue／interrupt 資源。</p></article>
-<article><h2><a href="/nvme/question-bank/capacity/zh-tw/">NVM Set、Endurance Group 與容量</a></h2><p class="qr-tags">Q256–Q267</p><p>容量欄位分布於不同管理層級，健康計數也有自己的範圍。本冊先理解歸屬，再計算 Create／Delete 實際改變哪一層的容量。</p></article>
-<article><h2><a href="/nvme/question-bank/media/zh-tw/">Domain、Reclaim Group 與 Media Unit</a></h2><p class="qr-tags">Q268–Q275</p><p>管理歸屬與 FDP 放置關係要用不同視角閱讀。本冊先辨認各種 ID 的範圍，再追蹤一筆 Write 如何選到 RU，最後解讀媒體資訊的限制。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>FDP</dt><dd>Flexible Data Placement，彈性資料放置</dd></div></dl></article>
-<article><h2><a href="/nvme/question-bank/pointers/zh-tw/">PRP 與 SGL</a></h2><dl class="st-terms" aria-label="本段名詞"><div><dt>PRP</dt><dd>Physical Region Page，描述資料頁位置的指標</dd></div><div><dt>SGL</dt><dd>Scatter Gather List，描述分散資料區段的清單</dd></div></dl><p class="qr-tags">Q276–Q285</p><p>資料指標描述的是記憶體配置。本冊先算 PRP 跨頁，再讀 SGL 的 descriptor 關係，最後把格式錯誤與傳輸失敗分開。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>PRP</dt><dd>Physical Region Page，描述資料頁位置的指標</dd></div><div><dt>SGL</dt><dd>Scatter Gather List，描述分散資料區段的清單</dd></div></dl></article>
-<article><h2><a href="/nvme/question-bank/interrupts/zh-tw/">Interrupt 設定與完成通知</a></h2><p class="qr-tags">Q286–Q296</p><p>先確認 CQE 真的存在，再查通知如何送到 Host。本冊把 CQ 關聯、合併、mask 與 Host 處理分開，避免把沒有中斷當成沒有完成。</p></article>
-<article><h2><a href="/nvme/question-bank/integration/zh-tw/">整合驗證與證據交叉比對</a></h2><p class="qr-tags">Q297–Q320</p><p>本冊把前面機制放進具體矛盾情境：先確認比較的是同一對象與同一時點，再判斷證據是否足夠。相關機制使用固定連結，不重複整段教學。</p></article>
-<article><h2><a href="/nvme/question-bank/data-io/zh-tw/">資料 I/O：長度、持久性與完整性</a></h2><p class="qr-tags">Q321–Q328</p><p>本冊補充原題庫尚未展開的資料 I/O 判讀：命令能不能接受、完成後保證什麼、資料內容如何驗證，以及失敗後可能留下哪些結果。先把四個問題分開，再用具體欄位值推導；既有 Feature、queue 與指標規則則連回原題。</p></article>
-</div><section><h2>怎麼使用這份題庫</h2><ol><li>先說出功能的目的、影響對象與正常順序，再選查詢欄位。</li><li>每題依問題安排解答：查詢題跟著欄位找證據，操作題看先後順序，比較題先分清對象。事件、錯誤與重設只在和問題有關時說明；流程圖中的分支條件與等待點也是答案的一部分。</li><li>判斷韌體是否符合規範前，先確認要求適用的前提。shall 表示強制要求，should 表示建議，may 表示允許。若規範將行為列為 undefined，就沒有固定結果可供驗收，不能自行指定必須回報的 Status。</li></ol><p>所有算例皆為教學假設，不是實體裝置量測。範圍是 PCIe SSD 使用的三份規格；不含 NVMe over Fabrics、PCIe Link 與封包細節。必要的 PCIe 設定、中斷、Register 及 Doorbell 仍包含在內。</p></section>
+<h1>NVMe Base 2.4 自問自答題庫</h1><p class="qr-intro">原本的 328 題整理成 191 題，依主題分成 26 冊。每題先給答案，再說明答案寫在規格的哪幾張圖表、為什麼是這樣，最後列出容易搞混的地方。合併過的舊題號仍然可以連到新的題目。</p><div class="qr-series">
+<article><h2><a href="/nvme/question-bank/initialization/zh-tw/">Controller 初始化與停用</a></h2><p class="qr-tags">Q1–Q9</p><p>controller 剛上電時還不能處理命令。Host 要先了解它的能力、告訴它管理用的 queue 放在哪裡，再請它啟用，等它回報就緒。這一冊從這裡講起，接著說明怎麼停用、出了嚴重錯誤怎麼辦，最後比較幾種重設。</p></article>
+<article><h2><a href="/nvme/question-bank/queues/zh-tw/">I/O Queue 的建立與刪除</a></h2><p class="qr-tags">Q10–Q21</p><p>controller 就緒之後，手上只有一組 Admin Queue。讀寫資料用的 I/O queue 要由 Host 自己建立：先談好數量，再決定長度和記憶體，最後把 SQ 和 CQ 配在一起。這一冊照這個順序講，後半談建立失敗時怎麼看原因，以及刪除 queue 時，裡面的命令會怎樣。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>SQ</dt><dd>Submission Queue，提交佇列</dd></div><div><dt>CQ</dt><dd>Completion Queue，完成佇列</dd></div></dl></article>
+<article><h2><a href="/nvme/question-bank/doorbells/zh-tw/">Doorbell、Phase Tag 與 CQ 滿載</a></h2><dl class="st-terms" aria-label="本段名詞"><div><dt>CQ</dt><dd>Completion Queue，完成佇列</dd></div></dl><p class="qr-tags">Q22–Q30</p><p>queue 放在 Host 的記憶體裡，Host 和 controller 各自往前走，誰也看不到對方走到哪裡。這一冊講雙方怎麼互相通知：Host 用 Doorbell，controller 用 CQE 裡的欄位。接著看 queue 繞回開頭時怎麼分辨新舊，CQ 滿了會怎樣，以及寫錯 Doorbell 的後果。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>CQE</dt><dd>Completion Queue Entry，佇列中的完成項目</dd></div></dl></article>
+<article><h2><a href="/nvme/question-bank/commands/zh-tw/">命令、CQE 與執行順序</a></h2><dl class="st-terms" aria-label="本段名詞"><div><dt>CQE</dt><dd>Completion Queue Entry，佇列中的完成項目</dd></div></dl><p class="qr-tags">Q31–Q43</p><p>Admin 命令和 I/O 命令都用同一種格式送出，也用同一種格式回報。這一冊先看一筆命令和一筆 CQE 各寫了什麼，再看 Status 怎麼讀、欄位填錯時會怎樣。最後兩題談很多命令同時存在的情況：誰先開始、誰先完成。</p></article>
+<article><h2><a href="/nvme/question-bank/identify/zh-tw/">Identify：認識 controller 和 namespace</a></h2><p class="qr-tags">Q44–Q53</p><p>暫存器只能說明最基本的能力，其他資料要靠 Identify 命令查詢。這一冊先講怎麼選對要查的資料、怎麼看懂常用欄位，再講 namespace 的清單為什麼有好幾種。後半談三個實際會遇到的問題：宣告支援和實際行為不同怎麼看、namespace 變動後要重查什麼、更新韌體後哪些資料會變。</p></article>
+<article><h2><a href="/nvme/question-bank/features/zh-tw/">Feature：讀取和修改 controller 的設定</a></h2><p class="qr-tags">Q54–Q68</p><p>Feature 是 controller 可以調整的設定，用 Get Features 讀、用 Set Features 改。前半冊講所有 Feature 共通的規則：一個設定有哪幾種值、作用在誰身上、什麼時候改不了、重設之後會變成什麼。後半冊挑幾個容易混在一起的 Feature 來比較。</p></article>
+<article><h2><a href="/nvme/question-bank/logs/zh-tw/">Log Page：查詢狀態、記錄和支援能力</a></h2><p class="qr-tags">Q69–Q81</p><p>Log Page 是 controller 整理好的資料，用 Get Log Page 命令讀取。這一冊先講怎麼知道有哪些 Log、一件事該查哪一份，再講怎麼指定對象、怎麼把很大的 Log 分段讀完整。最後談記錄滿了或重設之後，還剩下什麼。</p></article>
+<article><h2><a href="/nvme/question-bank/asynchronous-events/zh-tw/">非同步事件：controller 怎麼主動通知 Host</a></h2><p class="qr-tags">Q82–Q92</p><p>controller 平常只能回答 Host 送來的命令，不能自己開口。非同步事件的做法是：Host 先送一筆命令放在那裡等，有事情發生時，controller 再用它回答。這一冊從這個方法講起，接著看怎麼讀懂事件、收到後要做什麼，最後談收不到事件或對不上資料的情況。</p></article>
+<article><h2><a href="/nvme/question-bank/errors/zh-tw/">錯誤：看懂命令為什麼失敗</a></h2><p class="qr-tags">Q93–Q106</p><p>命令失敗時，controller 會在 CQE 的 Status 裡說明原因，有時還會在 Log 裡留下更多資料。這一冊先講幾組容易看錯的 Status，再講一筆錯誤會影響多大的範圍，最後是怎麼用 Log 找出原因，以及幾種紀錄對不起來時該怎麼判斷。Status 各個欄位的讀法，在「命令」那一冊。</p></article>
+<article><h2><a href="/nvme/question-bank/recovery/zh-tw/">恢復：命令沒有回應時怎麼辦</a></h2><p class="qr-tags">Q107–Q117</p><p>命令遲遲沒有完成，有可能只是比較慢，也可能是哪裡壞了。這一冊先教怎麼看出卡在哪一段、該等多久，再講 Abort 命令能做到什麼、不能保證什麼，最後是恢復的方法有哪些，以及重設之後哪些命令可以重送。</p></article>
+<article><h2><a href="/nvme/question-bank/format-sanitize/zh-tw/">Format 與 Sanitize：改格式和清除資料</a></h2><p class="qr-tags">Q118–Q135</p><p>兩個命令都會讓原來的資料不見，目的卻不同：Format 用來改變資料的格式，Sanitize 用來把資料徹底清掉。這一冊先比較兩者，再分別說明它們能做什麼、會被什麼擋住、進行中不能做什麼，以及怎麼確認結果。最後幾題處理失敗、重設和只清除一個 namespace 的情況。</p></article>
+<article><h2><a href="/nvme/question-bank/firmware-boot/zh-tw/">韌體更新與 Boot Partition</a></h2><p class="qr-tags">Q136–Q148</p><p>更新韌體的流程是：下載、Commit、啟用，三步都可能在現場出狀況。這一冊從回報的現象開始，說明要看 slot 的哪些資訊、下載的片段有哪些規則、Commit 的動作怎麼選，以及斷電或載入失敗之後裝置會怎樣。最後兩題談 Boot Partition，它和 controller 的韌體用同一組命令更新，但用途不同。</p></article>
+<article><h2><a href="/nvme/question-bank/self-test/zh-tw/">自我測試：讓裝置檢查自己</a></h2><p class="qr-tags">Q149–Q156</p><p>Device Self-test 讓 controller 在背景檢查自己和儲存媒體。命令只負責開始，結果要另外去 log 裡看。這一冊每題只講一件事。</p></article>
+<article><h2><a href="/nvme/question-bank/namespace-management/zh-tw/">Namespace：建立、附加、刪除</a></h2><p class="qr-tags">Q157–Q173</p><p>namespace 的一生分成幾步：建立、附加到 controller、分離、刪除。每一步由不同的命令負責，Host 看到的結果也不同，所以最常見的問題都是「做了，卻看不到」。這一冊從現場會遇到的狀況開始，說明怎麼確認支援、建立時怎麼填大小、失敗時怎麼讀 Status，以及附加、分離、刪除之後，Host 和其他 controller 會看到什麼。最後談重設之後還在不在，和私有、共享 namespace 的差別。</p></article>
+<article><h2><a href="/nvme/question-bank/reset-shutdown/zh-tw/">關機、斷電與重設之後</a></h2><p class="qr-tags">Q174–Q187</p><p>重設和關機有什麼不同，「Controller 初始化與停用」的第 8 題已經說明。這一冊從工作上會遇到的狀況開始，說明準備斷電時要等什麼、突然斷電之後要看什麼，以及重設之後，做到一半的工作還在不在。</p></article>
+<article><h2><a href="/nvme/question-bank/health/zh-tw/">省電、溫度與 SMART 健康狀態</a></h2><p class="qr-tags">Q188–Q204</p><p>裝置變慢、變熱、快要用完壽命時，controller 都會留下線索。這一冊從這些狀況開始，說明線索在哪裡，以及哪些數字容易看錯。</p></article>
+<article><h2><a href="/nvme/question-bank/persistent-events/zh-tw/">Persistent Event Log：事後還原發生過什麼</a></h2><p class="qr-tags">Q205–Q216</p><p>裝置送回來分析時，最想知道的是它經歷過什麼。Persistent Event Log 把重大事件留在裝置裡，斷電和重設都不會消失。這一冊說明它記了哪些事、怎麼完整讀出來，以及時間看起來不對時該怎麼想。</p></article>
+<article><h2><a href="/nvme/question-bank/keep-alive/zh-tw/">Keep Alive：確認對方還在</a></h2><p class="qr-tags">Q217–Q222</p><p>Keep Alive 是一個倒數的計時器。只要 Host 還有消息，時間就重新開始算；太久沒有消息，controller 就認定失去聯繫並停下來。這一冊從設定它、以及莫名其妙逾時的狀況開始。</p></article>
+<article><h2><a href="/nvme/question-bank/memory/zh-tw/">HMB、CMB 與 PMR：記憶體借來借去</a></h2><dl class="st-terms" aria-label="本段名詞"><div><dt>HMB</dt><dd>Host Memory Buffer，主機記憶體緩衝</dd></div><div><dt>CMB</dt><dd>Controller Memory Buffer，控制器記憶體緩衝</dd></div><div><dt>PMR</dt><dd>Persistent Memory Region，持久性記憶體區域</dd></div></dl><p class="qr-tags">Q223–Q236</p><p>命令、資料和 queue 通常放在 Host 的記憶體。NVMe 另外有三種選配的安排，有的讓 controller 借用 Host 的記憶體，有的讓 Host 使用 controller 的記憶體。這一冊每題用一張主圖說明，文字照著圖上的編號走。</p></article>
+<article><h2><a href="/nvme/question-bank/security/zh-tw/">安全：上鎖、解鎖與禁止命令</a></h2><p class="qr-tags">Q237–Q245</p><p>NVMe 有兩套不同的限制。一套保護資料，由 TCG 這類安全協定負責，NVMe 只幫忙傳遞；另一套禁止某些命令，叫做 Lockdown，由 NVMe 自己定義。先分清楚是哪一套，才知道要去哪裡解除。</p></article>
+<article><h2><a href="/nvme/question-bank/virtualization/zh-tw/">多個 controller 與虛擬化</a></h2><p class="qr-tags">Q246–Q255</p><p>一個 NVM subsystem 裡可以有好幾個 controller，用途有兩種：給 Host 多條路徑，或是分給多台虛擬機各自使用。這一冊先說明 primary 和 secondary controller 的關係、資源怎麼分、secondary 什麼時候能用、重設之後資源還在不在。後半談多條路徑：一個 controller 重設時，其他路徑會不會受影響，以及有好幾條路徑時，怎麼用 ANA 判斷該走哪一條。</p></article>
+<article><h2><a href="/nvme/question-bank/capacity/zh-tw/">容量：從整個裝置分到每個 namespace</a></h2><p class="qr-tags">Q256–Q267</p><p>容量可以先分成幾大塊，再從裡面切出 namespace。這一冊每題只講一件事，先認識各層，再看怎麼查、怎麼分、分完會改變什麼。</p></article>
+<article><h2><a href="/nvme/question-bank/media/zh-tw/">媒體與資源歸屬：資料放在哪一塊</a></h2><p class="qr-tags">Q268–Q275</p><p>同一顆裝置可以從好幾個角度切開，有的依故障範圍，有的依磨損，有的依寫入位置。這一冊每題只講一件事，把這些名稱分清楚。</p></article>
+<article><h2><a href="/nvme/question-bank/pointers/zh-tw/">PRP 與 SGL：告訴 controller 資料在哪裡</a></h2><dl class="st-terms" aria-label="本段名詞"><div><dt>PRP</dt><dd>Physical Region Page，描述資料頁位置的指標</dd></div><div><dt>SGL</dt><dd>Scatter Gather List，描述分散資料區段的清單</dd></div></dl><p class="qr-tags">Q276–Q285</p><p>命令裡放不下資料，只能寫資料在記憶體的哪裡。寫法有兩種，PRP 以 memory page 為單位，SGL 以任意長度的區塊為單位。這一冊用圖說明兩種寫法怎麼指到資料，以及寫錯時會發生什麼事。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>PRP</dt><dd>Physical Region Page，描述資料頁位置的指標</dd></div><div><dt>SGL</dt><dd>Scatter Gather List，描述分散資料區段的清單</dd></div></dl></article>
+<article><h2><a href="/nvme/question-bank/interrupts/zh-tw/">中斷：controller 怎麼提醒 Host 來看結果</a></h2><p class="qr-tags">Q286–Q296</p><p>controller 寫好 CQE 之後，用中斷提醒 Host 來看。中斷只是提醒，結果永遠在 CQ 裡。這一冊每題用一張圖，說明提醒怎麼送、怎麼擋住，以及提醒和結果對不起來時要看哪裡。</p></article>
+<article><h2><a href="/nvme/question-bank/data-io/zh-tw/">讀寫資料：成功到底保證了什麼</a></h2><p class="qr-tags">Q321–Q328</p><p>一筆讀寫成功，代表的事比想像中少。資料可能還在快取、可能和別人的寫入混在一起，也可能根本沒有檢查過內容。這一冊從實際碰到的疑問出發，說明每一種命令保證了什麼、沒有保證什麼。</p></article>
+</div><section><h2>怎麼使用這份題庫</h2><ol><li>工作時查閱，先用下面的搜尋找 Status 名稱、欄位縮寫或關鍵字，再看那一題的答案。</li><li>要引用規格時，打開詳細版，照「答案在哪幾張圖表」列的頁碼去看原文。</li><li>判斷韌體是否符合規格前，先確認條件成立，再看用詞。shall 是必須，should 是建議，may 是可以。undefined 表示規格沒有規定結果，不能自己指定一個。</li></ol><p>範圍是 PCIe SSD 用到的三份規格，不含 NVMe over Fabrics、PCIe Link 與封包細節。</p></section>
 <div class="qa-controls" hidden><label>搜尋本頁 <input type="search" id="qa-search" placeholder="題號、欄位或關鍵字"></label><output id="qa-count" aria-live="polite"></output></div>
 <section id="question-index"><h2>全部題目</h2><ol class="qa-index">
 <li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-001">Q1 · 從 CAP 和 VS 可以知道 controller 的哪些能力？</a></li>
@@ -52,7 +51,7 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-004">Q4 · Q177 · 清除 CC.EN 之後，什麼時候才能重新啟用？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-005">Q5 · RDY=0 時，可以送命令或寫 Doorbell 嗎？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-006">Q6 · Q105 · Q181 · Q311 · CSTS.CFS=1 表示什麼？Host 要怎麼恢復？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-008">Q8 · Q174 · Q318 · 停用、各種重設和關機，差在哪裡？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-008">Q8 · Q174 · Q250 · Q318 · 停用、各種重設和關機，差在哪裡？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/initialization/zh-tw/#q-009">Q9 · Q21 · Q178 · Q314 · Controller Reset 之後，什麼還在、什麼不見了？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/queues/zh-tw/#q-011">Q11 · Q14 · queue 的長度和記憶體有什麼限制？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/queues/zh-tw/#q-012">Q12 · I/O queue 怎麼建立？為什麼 CQ 要比 SQ 先建？</a></li>
@@ -98,7 +97,7 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/logs/zh-tw/#q-077">Q77 · 讀到一半，Log 的內容變了怎麼辦？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/logs/zh-tw/#q-078">Q78 · Q210 · 記錄滿了，舊的會不會不見？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/logs/zh-tw/#q-079">Q79 · 重設或斷電之後，哪些 Log 還在？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/logs/zh-tw/#q-081">Q81 · 執行命令之前，怎麼知道它會影響什麼？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/logs/zh-tw/#q-081">Q81 · Q319 · 執行命令之前，怎麼知道它會影響什麼？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/asynchronous-events/zh-tw/#q-082">Q82 · Q85 · 為什麼要先送一筆命令，等事件發生？可以送幾筆？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/asynchronous-events/zh-tw/#q-083">Q83 · 收到事件之後，怎麼知道發生了什麼？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/asynchronous-events/zh-tw/#q-084">Q84 · Q90 · 收到事件之後，Host 要做哪兩件事？</a></li>
@@ -133,19 +132,14 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-131">Q131 · Q132 · 清除失敗之後，要怎麼恢復？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-133">Q133 · 清除結束時，Host 會怎麼知道？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/format-sanitize/zh-tw/#q-134">Q134 · Q135 · 怎麼只清除一個 namespace？會影響其他的嗎？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/zh-tw/#q-136">Q136 · Firmware Slot 的數量、唯讀限制與使用狀態從哪裡查？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/zh-tw/#q-137">Q137 · Firmware Image Download 如何使用 OFST 與 NUMD？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/zh-tw/#q-138">Q138 · 下載重疊、缺漏、順序與無效 Image 如何處理？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/zh-tw/#q-139">Q139 · Firmware Commit 的 FS 與 CA 如何選？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/zh-tw/#q-140">Q140 · 立即啟用與等待不同 Reset 啟用有何差別？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/zh-tw/#q-141">Q141 · Firmware Activation Starting 何時產生？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/zh-tw/#q-142">Q142 · Download、Commit 或 Activation 中發生 Reset／斷電如何處理？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/zh-tw/#q-143">Q143 · Firmware 載入失敗後如何回復？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/zh-tw/#q-144">Q144 · Activation 後如何確認版本、Slot 與 Command Effects？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/zh-tw/#q-145">Q145 · Activation 後哪些設定應保留，哪些需要重新探索？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/zh-tw/#q-146">Q146 · Boot Partition 支援、狀態與 Active ID 如何確認？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/zh-tw/#q-147">Q147 · Boot Partition 如何下載、提交與切換 Active？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/zh-tw/#q-148">Q148 · Boot Partition 更新與 Controller Firmware 更新有何不同？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/zh-tw/#q-136">Q136 · 更新之前，怎麼知道有幾個 slot、哪個可以寫、現在用哪一個？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/zh-tw/#q-137">Q137 · Q138 · 下載分成好幾段，漏了一段或重疊會怎樣？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/zh-tw/#q-139">Q139 · Q140 · Firmware Commit 的動作怎麼選？馬上啟用和等重設差在哪？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/zh-tw/#q-141">Q141 · Q145 · 不重設就啟用時，Host 會看到什麼？之後要重新查什麼？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/zh-tw/#q-142">Q142 · Q143 · 更新到一半斷電，或新韌體載入失敗，裝置會怎樣？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/zh-tw/#q-144">Q144 · Q305 · Firmware Commit 已經回報成功，版本為什麼還是舊的？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/zh-tw/#q-146">Q146 · Q148 · Boot Partition 是什麼？和韌體更新有什麼不同？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/firmware-boot/zh-tw/#q-147">Q147 · 更新 Boot Partition 時，怎麼避免開不了機？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/self-test/zh-tw/#q-149">Q149 · 自我測試會測到哪些東西？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/self-test/zh-tw/#q-150">Q150 · 短測試和完整測試，該選哪一種？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/self-test/zh-tw/#q-151">Q151 · 測試還在進行，又送一次會怎樣？</a></li>
@@ -153,23 +147,16 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/self-test/zh-tw/#q-153">Q153 · 測試結束了，怎麼分辨通過、失敗和中止？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/self-test/zh-tw/#q-155">Q155 · 測試失敗了，怎麼知道壞在哪裡？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/self-test/zh-tw/#q-156">Q156 · Q307 · 測試做完了，清單裡卻找不到這次的結果，為什麼？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-157">Q157 · 如何確認 Namespace Management 與 Attachment 支援？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-158">Q158 · 建立 Namespace 時 NSZE、NCAP、Format 與 Thin Provisioning 如何設定？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-159">Q159 · Create Namespace 容量不足或參數不合法如何回應？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-160">Q160 · Create 後 Allocated Namespace List 如何更新？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-161">Q161 · Attach／Detach 如何指定 Controller？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-162">Q162 · Attach／Detach 後 Active List 與 Controller List 如何互相驗證？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-163">Q163 · 重複 Attach、非法 Controller 或未 Attach 就 Detach 如何回應？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-164">Q164 · Detach 時還有 Outstanding Command，應如何處理？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-165">Q165 · Detach 後再送 Namespace Command 應得到什麼？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-166">Q166 · 刪除不存在或仍 Attached 的 Namespace 如何處理？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-167">Q167 · Namespace 變更後哪些事件與 Log 應更新？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-168">Q168 · Changed Namespace List 超過容量如何表示？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-169">Q169 · Reset 或 Power Cycle 後 Namespace 配置與 Attachment 是否保留？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-170">Q170 · Private 與 Shared Namespace 有何差別？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-171">Q171 · 三種 Write Protection 模式與進入條件有何不同？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-172">Q172 · Write Protection 在 Reset 與 Power Cycle 後如何保留？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-173">Q173 · Write Protection 如何影響 Format、Sanitize 與 Namespace Management？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-157">Q157 · 要做 namespace 管理之前，怎麼確認支援？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-158">Q158 · 建立 namespace 時，大小和容量為什麼要分開填？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-159">Q159 · 建立失敗，怎麼從 Status 看出原因？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-160">Q160 · Q162 · Q248 · 建立成功了，Host 為什麼看不到它？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-161">Q161 · Q163 · 附加和分離時，怎麼指定 controller？重複附加會怎樣？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-164">Q164 · Q165 · Q315 · 分離之後，為什麼還有命令成功？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-166">Q166 · 刪除 namespace，要先分離嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-167">Q167 · Q168 · Q251 · namespace 變了，其他 controller 上的 Host 怎麼知道？清單放不下怎麼辦？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-169">Q169 · 重設或斷電之後，namespace 和附加關係還在嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/namespace-management/zh-tw/#q-170">Q170 · Q247 · 私有和共享的 namespace 差在哪裡？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/zh-tw/#q-175">Q175 · 更新韌體後重設了，版本卻沒變。重設的種類有關係嗎？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/zh-tw/#q-176">Q176 · Q180 · 工作做到一半被重設，回來之後怎麼知道還在不在？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/reset-shutdown/zh-tw/#q-182">Q182 · Q185 · 準備關機了，還有命令沒有完成，該怎麼辦？</a></li>
@@ -185,18 +172,12 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/health/zh-tw/#q-197">Q197 · 這顆碟還能用多久？要看哪個數字？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/health/zh-tw/#q-198">Q198 · Q199 · 想用 SMART 看裝置有多忙，哪些數字可以用？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/health/zh-tw/#q-200">Q200 · Q201 · 感測器的溫度和 SMART 的溫度不一樣，該看哪一個？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/zh-tw/#q-205">Q205 · 如何確認 Persistent Event Log 及個別事件的支援能力？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/zh-tw/#q-206">Q206 · PEL Context 如何建立、分段讀取與釋放？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/zh-tw/#q-207">Q207 · Context 不存在或重複建立時，應如何回應？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/zh-tw/#q-208">Q208 · SMART、Firmware、Timestamp、Reset 與 Hardware Error 如何記錄？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/zh-tw/#q-209">Q209 · Namespace、Format 與 Sanitize 對應哪些 Persistent Events？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/zh-tw/#q-210">Q210 · PEL 達容量上限時，舊事件如何處理？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/zh-tw/#q-211">Q211 · PEL 新增事件後，是否一定發送 Asynchronous Event？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/zh-tw/#q-212">Q212 · Reset 與 Power Cycle 後，PEL 哪些東西應保留？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/zh-tw/#q-213">Q213 · PEL 的 Header、長度與事件順序如何驗證？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/zh-tw/#q-214">Q214 · Timestamp 如何設定並以 Get Features 驗證？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/zh-tw/#q-215">Q215 · Timestamp 如何增加、Wrap-around，Origin 與 SYNC 怎麼看？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/zh-tw/#q-216">Q216 · Timestamp 變更如何記錄，Reset 與 Power Cycle 後怎麼判讀？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/zh-tw/#q-205">Q205 · 這顆碟有記錄溫度過高，那顆沒有，是壞了嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/zh-tw/#q-206">Q206 · Q207 · Q212 · 讀到一半出現 Command Sequence Error，做錯了什麼？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/zh-tw/#q-208">Q208 · Q209 · 想查一件過去的事，該找哪一種事件？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/zh-tw/#q-213">Q213 · 怎麼確定這份 log 有完整讀完？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/zh-tw/#q-214">Q214 · Q215 · 設定了時間，過一陣子讀回來卻慢了，為什麼？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/persistent-events/zh-tw/#q-216">Q216 · Q310 · 兩筆事件的時間前後顛倒，是紀錄錯了嗎？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/zh-tw/#q-217">Q217 · 用 PCIe 接的裝置，也需要 Keep Alive 嗎？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/zh-tw/#q-218">Q218 · Q221 · 設定的 Keep Alive 時間，讀回來為什麼不一樣？重設後還在嗎？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/zh-tw/#q-219">Q219 · Q222 · 一直都有讀寫，為什麼還是 Keep Alive 逾時？</a></li>
@@ -208,25 +189,19 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/memory/zh-tw/#q-231">Q231 · 重設之後，CMB 的設定和內容還在嗎？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/memory/zh-tw/#q-232">Q232 · Q233 · Q234 · PMR 什麼時候才能讀寫？太早寫進去會怎樣？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/memory/zh-tw/#q-235">Q235 · 斷電之後，怎麼知道 PMR 的資料真的還在？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/security/zh-tw/#q-237">Q237 · 如何確認 Security Send／Receive 與實際協定支援？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/security/zh-tw/#q-238">Q238 · Security Protocol、欄位或資料長度不合法時如何處理？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/security/zh-tw/#q-239">Q239 · Security 資料傳輸失敗應如何區分 Status 與協定錯誤？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/security/zh-tw/#q-240">Q240 · Security 狀態如何影響其他 Admin Command？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/security/zh-tw/#q-241">Q241 · Reset 與 Power Cycle 後 Security 狀態是否保留？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/security/zh-tw/#q-242">Q242 · Lockdown 如何限制指定 Command 或 Feature？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/security/zh-tw/#q-243">Q243 · 執行被 Lockdown 禁止的命令或 Feature 應如何回應？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/security/zh-tw/#q-244">Q244 · Lockdown Log 的一般與增強格式如何解讀？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/security/zh-tw/#q-245">Q245 · Reset 與 Power Cycle 後 Lockdown 是否保留？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/virtualization/zh-tw/#q-246">Q246 · Subsystem、Primary 與 Secondary Controller 是什麼關係？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/virtualization/zh-tw/#q-247">Q247 · Private 與 Shared Namespace 如何 Attach 到 Controller？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/virtualization/zh-tw/#q-248">Q248 · 如何取得 Namespace 對應的 Controller List？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/virtualization/zh-tw/#q-249">Q249 · 一台 Controller Reset 時，其他路徑能否繼續存取 Shared Namespace？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/virtualization/zh-tw/#q-250">Q250 · NVM Subsystem Reset 會影響哪些 Controller？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/virtualization/zh-tw/#q-251">Q251 · Namespace 變更如何通知其他 Controller？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/virtualization/zh-tw/#q-252">Q252 · Asymmetric Controller Behavior 與 ANA 如何協助選路徑？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/virtualization/zh-tw/#q-253">Q253 · Secondary Controller 如何 Online 或 Offline？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/virtualization/zh-tw/#q-254">Q254 · Virtualization Management 如何分配與釋放資源？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/virtualization/zh-tw/#q-255">Q255 · Reset 與 Power Cycle 後 Virtualization 資源如何恢復？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/security/zh-tw/#q-237">Q237 · 想用 TCG 上鎖，NVMe 的命令負責哪一部分？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/security/zh-tw/#q-238">Q238 · Q239 · 命令顯示成功，為什麼還是沒有解鎖？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/security/zh-tw/#q-240">Q240 · Q241 · 裝置被鎖住時，會看到什麼錯誤？重新開機會解開嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/security/zh-tw/#q-242">Q242 · Lockdown 可以禁止哪些事？不能禁止哪些？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/security/zh-tw/#q-243">Q243 · Q316 · 已經 Lockdown 了，為什麼命令還能執行？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/security/zh-tw/#q-244">Q244 · 怎麼查現在禁止了哪些命令？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/security/zh-tw/#q-245">Q245 · 斷電之後，Lockdown 還有效嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/virtualization/zh-tw/#q-246">Q246 · Primary 和 secondary controller 是什麼關係？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/virtualization/zh-tw/#q-249">Q249 · 一個 controller 重設了，其他路徑還能存取同一個 namespace 嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/virtualization/zh-tw/#q-252">Q252 · 有好幾條路徑時，怎麼知道該走哪一條？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/virtualization/zh-tw/#q-253">Q253 · Secondary controller 什麼時候能用？Online 和 Offline 差在哪？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/virtualization/zh-tw/#q-254">Q254 · 要把 queue 和中斷分給 secondary controller，資源怎麼分？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/virtualization/zh-tw/#q-255">Q255 · 重設或斷電之後，分配好的資源還在嗎？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/capacity/zh-tw/#q-256">Q256 · NVM Set、Endurance Group 和 namespace，誰包含誰？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/capacity/zh-tw/#q-257">Q257 · 想知道有哪些 Set 和 Group，要去哪裡查？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/capacity/zh-tw/#q-258">Q258 · Q259 · 建立 namespace 時，怎麼指定要放在哪裡？</a></li>
@@ -253,38 +228,14 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/interrupts/zh-tw/#q-291">Q291 · Q292 · 把中斷遮起來的時候，有新結果會漏掉嗎？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/interrupts/zh-tw/#q-293">Q293 · Q294 · Q295 · 想換 vector、刪除 CQ，或重設之後，中斷要怎麼處理？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/interrupts/zh-tw/#q-296">Q296 · 有結果卻沒有中斷，或有中斷卻沒有結果，問題在哪裡？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/integration/zh-tw/#q-297">Q297 · 宣告支援的 Command 卻失敗，第一步怎麼查？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/integration/zh-tw/#q-298">Q298 · 未宣告支援的 Command 卻成功，是否一定合規？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/integration/zh-tw/#q-299">Q299 · Set 成功但 Get 或行為不同，如何縮小問題？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/integration/zh-tw/#q-300">Q300 · AER 已完成，但對應 Log 看不到資訊，怎麼查？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/integration/zh-tw/#q-301">Q301 · 失敗 CQE 沒新增 Error Entry，一定違規嗎？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/integration/zh-tw/#q-302">Q302 · CQE、Error Information 與 PEL 不同，何時才是矛盾？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/integration/zh-tw/#q-303">Q303 · Reset 後 Feature 保留或 Saved 遺失，如何判斷？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/integration/zh-tw/#q-304">Q304 · Namespace 變更後，Identify、Changed List 與 AER 如何對照？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/integration/zh-tw/#q-305">Q305 · Firmware Activation 後 FR 或 Slot 沒改，如何判斷？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/integration/zh-tw/#q-306">Q306 · Sanitize 命令成功後 Log 還在進行中，是錯誤嗎？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/integration/zh-tw/#q-307">Q307 · Self-test 已結束但沒有結果，如何驗證？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/integration/zh-tw/#q-308">Q308 · Shutdown 與 Unsafe Shutdowns 計數不符直覺，如何判斷？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/integration/zh-tw/#q-309">Q309 · Critical Warning 改變卻沒有 AER，先看哪些設定？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/integration/zh-tw/#q-310">Q310 · PEL 事件排列與實際時間不同，如何驗證？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/integration/zh-tw/#q-311">Q311 · CFS=1 卻缺少錯誤資訊，還能查什麼？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/integration/zh-tw/#q-312">Q312 · Abort 後看見兩次 Completion，如何判斷是否重複？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/integration/zh-tw/#q-313">Q313 · Delete 完成後仍存取 Queue Memory，有何問題？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/integration/zh-tw/#q-314">Q314 · Reset 後讀到舊 CQE，如何處理？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/integration/zh-tw/#q-315">Q315 · Detach 後 Namespace Command 仍成功，何時合理？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/integration/zh-tw/#q-316">Q316 · Lockdown 後仍可操作，如何確認是否漏鎖？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/integration/zh-tw/#q-317">Q317 · Power State 恢復太慢，如何量測才公平？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/integration/zh-tw/#q-318">Q318 · 如何比較三種 Reset 對同一功能的影響？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/integration/zh-tw/#q-319">Q319 · 如何判斷操作真正影響誰？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/integration/zh-tw/#q-320">Q320 · 如何把所有介面串成一次完整的符合性驗證？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/data-io/zh-tw/#q-321">Q321 · 一筆 Read／Write 的長度合法嗎？如何一起檢查 MDTS、NLB 與 Namespace 範圍？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/data-io/zh-tw/#q-322">Q322 · Write 已成功，資料就一定耐斷電嗎？Flush 與 FUA 各保證什麼？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/data-io/zh-tw/#q-323">Q323 · 原子單位足夠，為什麼跨邊界的 Write 仍可能不具整筆原子性？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/data-io/zh-tw/#q-324">Q324 · Read、Compare 與 Verify 成功，各能證明什麼？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/data-io/zh-tw/#q-325">Q325 · Write Zeroes 與 Deallocate 之後，Read 一定回全零嗎？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/data-io/zh-tw/#q-326">Q326 · PI 檢查為什麼沒有抓到錯誤？以 Type 1、16-bit Guard 格式逐步判讀</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/data-io/zh-tw/#q-327">Q327 · Copy 失敗後，CQE.DW0 能告訴我哪些資料已經複製？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/data-io/zh-tw/#q-328">Q328 · Write Uncorrectable 後 Read 失敗，是媒體壞掉了嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/data-io/zh-tw/#q-321">Q321 · 讀寫長度要符合哪些限制？超過會怎樣？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/data-io/zh-tw/#q-322">Q322 · 寫入已經成功，斷電後資料一定還在嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/data-io/zh-tw/#q-323">Q323 · 兩個程式同時寫同一個地方，會不會各留一半？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/data-io/zh-tw/#q-324">Q324 · Read、Compare、Verify 都成功了，各能證明什麼？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/data-io/zh-tw/#q-325">Q325 · 刪除過的資料，讀出來一定是 0 嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/data-io/zh-tw/#q-326">Q326 · 資料已經壞了，PI 檢查為什麼沒有發現？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/data-io/zh-tw/#q-327">Q327 · Copy 做到一半失敗，怎麼知道哪些已經複製了？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/data-io/zh-tw/#q-328">Q328 · 讀取出現 Unrecovered Read Error，一定是媒體壞了嗎？</a></li>
 </ol></section>
 </main>
 <nav class="qr-top" aria-label="題庫與版本"><a href="#content">跳到內容</a><a href="/nvme/question-bank/zh-tw/">題庫總索引</a><a href="/nvme/question-bank/en/">English</a><a href="/DOCS/nvme-question-bank/index.html">繁中教學 HTML</a></nav>
