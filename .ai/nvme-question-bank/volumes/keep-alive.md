@@ -19,6 +19,10 @@ It can do without. The PCIe specification does not require it, and it is off by 
 Keep Alive finds out that the other side is gone. Some transports do not notice a lost connection in time by themselves, and only for those is it mandatory.
 
 KAS says more than yes or no. When it is not 0, it also tells how finely the time can be set.
+--- answer
+可以不用。PCIe 的規格沒有要求一定要開，預設也是關閉的。要不要用，先看 Identify 的 KAS，0 表示這個 controller 不支援；不是 0 的時候，它也說明時間可以設定得多細。
+
+Keep Alive 用來發現對方不見了。有些傳輸方式自己不容易及早發現斷線，規格才要求一定要開啟。
 --- figures
 B §3.9 129 | 第一段和最後一段 | 它偵測哪些狀況，哪些傳輸方式一定要開
 B §5.2.14.2.1 F338 359 | KAS 欄位 | 0 表示不支援，其他值是設定時間的刻度
@@ -33,16 +37,18 @@ box a 20 24 150 54 "Host"
 box b 590 24 150 54 "controller"
 line 170 51 586 51 dash
 text 380 40 "網路，斷線時可能只是沒有消息" middle
-text 380 74 "要求用 Keep Alive" middle accent
+text 380 74 "① 要求用 Keep Alive" middle accent
 box c 20 114 150 54 "Host"
 box d 590 114 150 54 "controller"
 line 170 141 586 141
 text 380 130 "PCIe，Host 可以直接讀 Register" middle
-text 380 164 "選配，預設關閉" middle muted
+text 380 164 "② 選配，預設關閉" middle muted
 caption 示意圖。需要開啟的條件依 Base 2.4 §3.9，PCIe 的預設值依 Figure 481。
 ```
 
-在 PCIe 上，Host 懷疑 controller 出問題時，可以直接讀 CSTS（[[Q6]]），所以沒有 Keep Alive 也有別的方法可用。這不表示它沒有用處：controller 支援的話，它仍然能讓 controller 發現 Host 已經當掉，不再繼續處理命令。
+① 隔著網路，安靜可能有很多原因，所以需要約定一個時間。② 在 PCIe 上，Host 懷疑 controller 出問題時，可以直接讀 CSTS（[[Q6]]），不用等計時器。
+
+這不表示 ② 沒有用處。controller 支援的話，Keep Alive 仍然能讓它發現 Host 已經當掉，不再繼續處理命令。
 
 回到那個失敗的命令。先讀 KAS，如果是 0，controller 沒有這個功能，拒絕是對的，該改的是 Host 程式。
 --- confuse
@@ -65,17 +71,39 @@ The controller rounds KATO up to its granularity and raises a value that is too 
 The effect is to wait longer, never to time out earlier than the host asked.
 
 Set it again after a reset. On PCIe the default is 0, which means off, so forgetting it causes no timeout but removes the protection.
+--- answer
+controller 會把 KATO 往上調整到它的刻度，太短的也會改成它能支援的最小值，所以設定之後要用 Get Features 讀回真正使用的時間。調整只會變長，不會比 Host 要求的更早逾時。
+
+重設之後要重新設定。PCIe 上的預設值是 0，也就是關閉，忘了設定時不會逾時，只是少了這層保護。
 --- figures
 B §3.9.1 130 | 第二段和第三段 | 太短會怎麼調，往上對齊刻度，怎麼讀回來
 B §5.2.30.1.9 F481 471 | KATO 欄位 | 單位、0 的意思、預設值
 B §3.9.2 130 | 列出的五個條件 | 什麼時候計時器才會真的動
 B §5.2.30 F466 458 | Keep Alive Timer 那一列 | 沒有保存時，重設後不會保留
 --- explain
-驗證報告寫著「設定 2 秒多一點，讀回 3 秒，資料不一致」。這個不一致是規格允許的，而且方向固定，只會變長。
+驗證報告寫著「設定 2 秒多一點，讀回 3 秒，資料不一致」。這個不一致是規格允許的，而且方向固定，只會變長：
+
+```draw 760 170 | KATO 往上對齊刻度。刻度是每秒一格，設定落在 2 和 3 秒之間，controller 改用 3 秒。
+line 60 80 720 80 arrow
+line 100 70 100 90
+line 280 70 280 90
+line 460 70 460 90
+line 640 70 640 90
+text 100 114 "1 秒" middle
+text 280 114 "2 秒" middle
+text 460 114 "3 秒" middle accent
+text 640 114 "4 秒" middle
+text 330 34 "① Host 要求的" middle
+line 330 42 330 76 arrow
+line 340 66 450 66 arrow accent
+text 520 60 "② 往上靠到刻度" start accent
+text 380 154 "刻度由 KAS 決定，這裡假設一格是一秒" middle muted
+caption 依 Base 2.4 §3.9.1 舉例。
+```
+
+① 不在刻度上，② 就往上靠。往下調的話，Host 以為還有時間，controller 卻已經宣告逾時，所以規格只允許往上。
 
 要調整的原因有兩個。每個 controller 的計時器有自己的刻度，KAS 說明一格是多少，設定值不在刻度上，就往上靠到下一格。另外，傳輸方式或 controller 可能有最短的限制，低於它就改用那個最小值。
-
-這樣處理對 Host 比較安全。如果往下調，Host 以為還有時間，controller 卻已經宣告逾時。
 
 設定成功，也不等於計時器馬上開始走。五個條件都成立，它才是啟用的：
 
@@ -111,6 +139,10 @@ Because this controller accepts only the Keep Alive command. Look at TBKAS in Id
 At 1, the controller checks whether it fetched any command in the interval. If so, there is no timeout, and a busy host can send fewer.
 
 Do not wait until the last moment. The host should send at half the timeout, or, when relying on traffic, check at every quarter of it.
+--- answer
+因為這個 controller 只認 Keep Alive 命令。看 Identify 的 TBKAS，0 表示一般讀寫不算數，Host 仍然要定期送 Keep Alive。1 表示這段時間只要取得過任何命令，就不算逾時。
+
+不要等到快逾時才送。規格建議 Host 以逾時時間的一半為間隔來送，用一般流量時則每四分之一檢查一次。
 --- figures
 B §5.2.14.2.1 F338 346 | TBKAS 位元 | controller 用哪一種方式判斷
 B §3.9.3.1 131 | 重新計時的兩個條件 | 只有 Keep Alive 命令和重新設定才算數
@@ -129,12 +161,12 @@ box r2 260 20 70 32 "寫"
 box r3 350 20 70 32 "讀"
 box r4 440 20 70 32 "寫"
 box r5 530 20 70 32 "讀"
-text 10 124 "只認命令" start
+text 10 124 "① 只認命令" start
 text 10 144 "TBKAS=0" start muted
 line 170 120 600 120 arrow
 text 385 108 "倒數沒有重新開始" middle
 text 612 124 "逾時" start accent
-text 10 214 "看流量" start
+text 10 214 "② 看流量" start
 text 10 234 "TBKAS=1" start muted
 line 170 210 380 210 arrow
 line 384 210 594 210 arrow
@@ -143,6 +175,8 @@ text 490 198 "有命令，重新開始" middle
 text 612 214 "沒有逾時" start
 caption 示意圖，依 Base 2.4 §3.9.3.1 和 §3.9.4.1 繪製。
 ```
+
+① 是開頭那種情況，讀寫再多也沒有用，倒數一直在走。② 的 controller 每隔一段時間檢查一次，這段時間取得過命令就重新開始。
 
 最保險的做法，是不管哪一種 controller，Host 都定期送 Keep Alive 命令。反過來就不行：controller 只認命令時，Host 不應該靠一般流量。
 
@@ -170,6 +204,10 @@ The controller stops processing commands, sets CSTS.CFS and records Keep Alive T
 It believes that the host is gone. Going on with old commands could be dangerous, so it stops.
 
 This does not prove that the controller is broken. Recovery is the same as for any other CFS: reset it, then initialize it again.
+--- answer
+controller 會停止處理命令、設定 CSTS.CFS，並在 Error Information 記下 Keep Alive Timeout Expired。Host 看到的是命令都沒有回應。它認為 Host 已經不在了，繼續處理舊命令可能有危險，所以選擇停下來。
+
+這不一定是 controller 壞了。恢復的方法和其他 CFS 一樣，先重設，再重新初始化。重設之前，先把 Error Information 讀出來。
 --- figures
 B §3.9.5 134-135 | 列出的動作 | controller 逾時後一定要做哪幾件事
 B §5.2.14.2.1 F338 366 | CQT 欄位 | 停下所有命令預期最久要多久
@@ -181,14 +219,16 @@ B §9.6.1 826-827 | 第一段的清單 | Host 自己怎麼判斷失去聯繫
 逾時之後，controller 必須做的事有固定的內容：
 
 ```draw 760 150 | 逾時後的動作：記一筆 Error Information，停止處理命令，設定 CSTS.CFS。三件事要在 CQT 的時間內完成。之後由 Host 重設並重新初始化。
-box a 10 40 110 60 "逾時"
+box a 10 40 110 60 "① 逾時"
 line 120 70 146 70 arrow accent
-box b 150 24 330 92 "記下 Keep Alive Timeout Expired\n停止處理命令\nCSTS.CFS 設為 1" soft
+box b 150 24 330 92 "② 記下 Keep Alive Timeout Expired\n停止處理命令\nCSTS.CFS 設為 1" soft
 line 480 70 506 70 arrow accent
-box c 510 40 240 60 "Host 重設，重新初始化"
+box c 510 40 240 60 "③ Host 重設，重新初始化"
 text 315 138 "要在 CQT 的時間內做完" middle muted
 caption 依 Base 2.4 §3.9.5 和 §9.5 整理。方框內三件事沒有表示先後。
 ```
+
+① 的原因在 Host 沒有送消息。② 的三件事都做完，controller 就停在那裡，不會自己恢復。③ 要由 Host 動手。
 
 所以線索很清楚。Error Information 裡有 Keep Alive Timeout Expired，表示 controller 是因為太久沒收到消息才停下來，接著要查 Host 為什麼沒送，例如程式卡住，或者誤以為一般讀寫就夠了（[[Q219]]）。沒有這一筆，CFS 卻是 1，才往 controller 內部的錯誤去查。
 

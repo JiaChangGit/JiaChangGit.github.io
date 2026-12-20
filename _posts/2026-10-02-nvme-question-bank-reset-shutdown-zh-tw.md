@@ -20,8 +20,11 @@ last_modified_at: 2026-12-20
 <li><a href="#q-182"><span class="qv-number">Q182</span>準備關機了，還有命令沒有完成，該怎麼辦？</a></li>
 <li><a href="#q-183"><span class="qv-number">Q183</span>通知關機之後，什麼時候才可以真的斷電？</a></li>
 <li><a href="#q-184"><span class="qv-number">Q184</span>正常關機、緊急關機和直接斷電，差在哪裡？</a></li>
+<li><a href="#q-349"><span class="qv-number">Q349</span>整個 subsystem 一起關機，和單一 controller 關機差在哪裡？</a></li>
 <li><a href="#q-186"><span class="qv-number">Q186</span>明明有正常關機，非預期斷電次數為什麼還是增加？</a></li>
 <li><a href="#q-187"><span class="qv-number">Q187</span>突然斷電之後，先看哪幾份紀錄？</a></li>
+<li><a href="#q-350"><span class="qv-number">Q350</span>平台發出即將斷電的訊號，controller 會做什麼？</a></li>
+<li><a href="#q-351"><span class="qv-number">Q351</span>閒置時直接斷電（Runtime D3）划算嗎？怎麼判斷？</a></li>
 <li><a href="#q-175"><span class="qv-number">Q175</span>更新韌體後重設了，版本卻沒變。重設的種類有關係嗎？</a></li>
 <li><a href="#q-176"><span class="qv-number">Q176</span>工作做到一半被重設，回來之後怎麼知道還在不在？</a></li>
 </ol></nav>
@@ -46,6 +49,13 @@ last_modified_at: 2026-12-20
 <p class="qv-source">答案來自：Base 2.4 §3.6.1（114 頁）、<a href="/nvme/figure-reference/init/zh-tw/#figure-b41">Figure 41</a>（61 頁）、<a href="/nvme/figure-reference/logs/zh-tw/#figure-b213">Figure 213</a>（223 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/reset-shutdown.html#q-184">看詳細版的圖表和解說</a></p>
 </article>
+<article class="qv-question" id="q-349" data-question="349" data-merged=""><h2><span class="qv-number">Q349</span>整個 subsystem 一起關機，和單一 controller 關機差在哪裡？</h2>
+<h3>答案</h3><p>單一 controller 關機，每個 controller 要各自通知、各自等待。NVM Subsystem Shutdown 只要從一個 controller 發起，同一個範圍裡的 controller 就一起關機。</p>
+<h3>原因</h3><p>完成的時候，所有 controller 都會顯示完成，所以看任何一個都可以。</p>
+<h3>容易搞混</h3><p>代價是恢復比較麻煩。之後要用，得先做 NVM Subsystem Reset，只重新啟用 controller 不夠。</p>
+<p class="qv-source">答案來自：Base 2.4 §3.6.3（117 頁）、§3.6.3.1（117–118 頁）、<a href="/nvme/figure-reference/init/zh-tw/#figure-b42">Figure 42</a>（64–65 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/reset-shutdown.html#q-349">看詳細版的圖表和解說</a></p>
+</article>
 <article class="qv-question" id="q-186" data-question="186" data-merged="308"><h2><span class="qv-number">Q186 · Q308</span>明明有正常關機，非預期斷電次數為什麼還是增加？</h2>
 <h3>答案</h3><p>因為它看的是斷電那一刻。當時 CSTS.SHST 如果不是「完成」，UPL 就會加 1，不管之前送過哪一種關機通知。</p>
 <h3>原因</h3><p>常見的原因是還在處理就斷電，或完成之後又重設、重新啟用，然後才斷電。</p>
@@ -59,6 +69,20 @@ last_modified_at: 2026-12-20
 <h3>容易搞混</h3><p>Error Information 是空的，不代表沒有出錯。規格建議斷電後清空它。</p>
 <p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/logs/zh-tw/#figure-b213">Figure 213</a>（223 頁）、Figure 241（253–254 頁）、Figure 243（255 頁）、§5.2.13.1.2（218 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/reset-shutdown.html#q-187">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-350" data-question="350" data-merged=""><h2><span class="qv-number">Q350</span>平台發出即將斷電的訊號，controller 會做什麼？</h2>
+<h3>答案</h3><p>要先設定過才有用。啟用 Power Loss Signaling 之後，controller 收到訊號就停止取新的命令，開始準備斷電。</p>
+<h3>原因</h3><p>有兩種模式。Forced Quiescence 會盡量做完已經取走的命令，電源沒有真的中斷時，可以接著工作。Emergency Power Fail 直接丟掉它們，爭取最短的時間。</p>
+<h3>容易搞混</h3><p>它和關機流程不同，不需要 Host 一步一步通知。</p>
+<p class="qv-source">答案來自：Base 2.4 §8.2.6（747–748 頁）、§8.2.6.2（752–753 頁）、§8.2.6.3（753–754 頁）、Figure 498（480 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/reset-shutdown.html#q-350">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-351" data-question="351" data-merged=""><h2><span class="qv-number">Q351</span>閒置時直接斷電（Runtime D3）划算嗎？怎麼判斷？</h2>
+<h3>答案</h3><p>比較兩個數字。進入要花的時間（RTD3E）加上回來要花的時間（RTD3R），如果比預期的閒置時間短很多，才划算。</p>
+<h3>原因</h3><p>Runtime D3 是把主電源關掉，比任何 power state 都省電，但回來時要重新初始化。</p>
+<h3>容易搞混</h3><p>閒置時間短的時候，用不處理 I/O 的 power state 比較合適，醒來快得多。</p>
+<p class="qv-source">答案來自：Base 2.4 §8.1.19.4（669–670 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（342 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/reset-shutdown.html#q-351">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-175" data-question="175" data-merged=""><h2><span class="qv-number">Q175</span>更新韌體後重設了，版本卻沒變。重設的種類有關係嗎？</h2>
 <h3>答案</h3><p>有關係。有些韌體要等 Conventional Reset 才會啟用，這時做 Controller Reset 或 FLR 都不會換版本。</p>

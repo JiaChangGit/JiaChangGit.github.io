@@ -19,13 +19,13 @@
 ## Format 與 Sanitize：改格式和清除資料 | Format and Sanitize: changing the format and erasing data
 119 118 348 120 121 122 123 128 127 130 131 133 134
 ## 省電、溫度與 SMART 健康狀態 | Power states, temperature and SMART health
-188 190 191 193 200 196 197 198
+188 190 191 352 353 193 200 196 197 198
 ## Identify：認識 controller 和 namespace | Identify: getting to know controllers and namespaces
 44 49 339 45 340 50 51 52
 ## Controller 初始化與停用 | Controller initialization and disable
 1 2 3 4 5 6 8 9 334
 ## 中斷：controller 怎麼提醒 Host 來看結果 | Interrupts: how the controller calls the host to look
-286 291 290 293 296
+286 291 290 364 293 296
 ## Keep Alive：確認對方還在 | Keep Alive: checking that the other side is still there
 217 218 219 220
 ## Log Page：查詢狀態、記錄和支援能力 | Log pages: status, history and support
@@ -39,7 +39,7 @@
 ## Persistent Event Log：事後還原發生過什麼 | Persistent Event Log: reconstructing what happened
 205 206 208 213 214 216
 ## PRP 與 SGL：告訴 controller 資料在哪裡 | PRP and SGL: telling the controller where the data is
-276 278 281 283 280
+276 278 281 283 354 280
 ## I/O Queue 的建立與刪除 | Creating and deleting I/O queues
 12 16 11 13 15 17 19 335
 ## 恢復：命令沒有回應時怎麼辦 | Recovery: what to do when a command does not answer
@@ -47,7 +47,7 @@
 ## Reservation：多台 Host 共用一個 namespace | Reservations: several hosts sharing one namespace
 329 330 331 332 333
 ## 關機、斷電與重設之後 | Shutdown, power loss and after a reset
-182 183 184 186 187 175 176
+182 183 184 349 186 187 350 351 175 176
 ## 安全：上鎖、解鎖與禁止命令 | Security: locking, unlocking and prohibiting commands
 237 238 240 242 243 244 245
 ## 自我測試：讓裝置檢查自己 | Self-test: letting the device check itself

@@ -20,6 +20,7 @@ last_modified_at: 2026-12-20
 <li><a href="#q-286"><span class="qv-number">Q286</span>每個 CQ 一定要有自己的中斷嗎？可以共用嗎？</a></li>
 <li><a href="#q-291"><span class="qv-number">Q291</span>把中斷遮起來的時候，有新結果會漏掉嗎？</a></li>
 <li><a href="#q-290"><span class="qv-number">Q290</span>Interrupt Vector Configuration 可以用來關掉中斷嗎？</a></li>
+<li><a href="#q-364"><span class="qv-number">Q364</span>不用中斷、改用 polling，什麼時候比較好？</a></li>
 <li><a href="#q-293"><span class="qv-number">Q293</span>想換 vector、刪除 CQ，或重設之後，中斷要怎麼處理？</a></li>
 <li><a href="#q-296"><span class="qv-number">Q296</span>有結果卻沒有中斷，或有中斷卻沒有結果，問題在哪裡？</a></li>
 </ol></nav>
@@ -43,6 +44,13 @@ last_modified_at: 2026-12-20
 <h3>容易搞混</h3><p>名稱裡有 Vector Configuration，容易以為什麼都能設，其實只有合併這一項。</p>
 <p class="qv-source">答案來自：Base 2.4 Figure 544（515 頁）、<a href="/nvme/figure-reference/features/zh-tw/#figure-b543">Figure 543</a>（514–515 頁）、Figure 573（528 頁）；PCIe Transport 1.4 §3.5.2（15–16 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/interrupts.html#q-290">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-364" data-question="364" data-merged=""><h2><span class="qv-number">Q364</span>不用中斷、改用 polling，什麼時候比較好？</h2>
+<h3>答案</h3><p>命令很快就完成、而且一直有新命令的時候。Host 自己不停地看 CQ，省掉等待中斷和切換工作的時間。</p>
+<h3>原因</h3><p>代價是 CPU 一直在忙，就算沒有新結果也一樣。命令不多的時候，用中斷比較划算。</p>
+<h3>容易搞混</h3><p>做法是建立 CQ 時把 IEN 設成 0。controller 照常寫 CQE，只是不會提醒。</p>
+<p class="qv-source">答案來自：Base 2.4 Figure 573（528 頁）、§4.2.4（155–156 頁）；PCIe Transport 1.4 §3.5（13 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/interrupts.html#q-364">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-293" data-question="293" data-merged="294 295"><span class="qv-anchor" id="q-294"></span><span class="qv-anchor" id="q-295"></span><h2><span class="qv-number">Q293 · Q294 · Q295</span>想換 vector、刪除 CQ，或重設之後，中斷要怎麼處理？</h2>
 <h3>答案</h3><p>CQ 用哪個 vector，建立之後就不能改，要換就得刪掉重建。沒有其他 CQ 使用這個 vector 了，才可以收回它。</p>

@@ -20,6 +20,8 @@ last_modified_at: 2026-12-20
 <li><a href="#q-188"><span class="qv-number">Q188</span>How do you find out which power states a device offers?</a></li>
 <li><a href="#q-190"><span class="qv-number">Q190</span>The first read after an idle period is slow. Is that normal?</a></li>
 <li><a href="#q-191"><span class="qv-number">Q191</span>Autonomous transitions are on, so why does the device never enter a low-power state?</a></li>
+<li><a href="#q-352"><span class="qv-number">Q352</span>How can a host limit the power a device may use?</a></li>
+<li><a href="#q-353"><span class="qv-number">Q353</span>How can one see how much power the device really uses?</a></li>
 <li><a href="#q-193"><span class="qv-number">Q193</span>Performance suddenly dropped. How do you tell whether it is cooling itself?</a></li>
 <li><a href="#q-200"><span class="qv-number">Q200</span>The sensors and the SMART temperature disagree. Which one counts?</a></li>
 <li><a href="#q-196"><span class="qv-number">Q196</span>SMART shows a Critical Warning. What has happened?</a></li>
@@ -46,6 +48,20 @@ last_modified_at: 2026-12-20
 <h3>Easily confused</h3><p>Look again after a reset. If the setting was not saved, this Feature returns to its default, which is off.</p>
 <p class="qv-source">Read from: Base 2.4 <a href="/nvme/figure-reference/features/en/#figure-b475">Figure 475</a> (p. 468), <a href="/nvme/figure-reference/features/en/#figure-b477">Figure 477</a> (p. 468–469), §8.1.19.2 (p. 668–669), <a href="/nvme/figure-reference/features/en/#figure-b466">Figure 466</a> (p. 457–459)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/health.html#q-191">Detailed explanation with figures (Chinese)</a></p>
+</article>
+<article class="qv-question" id="q-352" data-question="352" data-merged=""><h2><span class="qv-number">Q352</span>How can a host limit the power a device may use?</h2>
+<h3>Answer</h3><p>Set a ceiling with Power Limit. Power states whose maximum power is above it are prohibited, and the controller uses only the rest.</p>
+<h3>Why</h3><p>Choosing a power state also saves power, but something may later move the controller to a hungrier one. With a ceiling it cannot.</p>
+<h3>Easily confused</h3><p>The remaining states are renumbered. Numbers noted earlier no longer apply, so read Identify Controller again.</p>
+<p class="qv-source">Read from: Base 2.4 §8.1.19.6 (p. 671–672), §5.2.30.1.26 (p. 495–496), <a href="/nvme/figure-reference/identify/en/#figure-b338">Figure 338</a> (p. 344), <a href="/nvme/figure-reference/features/en/#figure-b340">Figure 340</a> (p. 384)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/health.html#q-352">Detailed explanation with figures (Chinese)</a></p>
+</article>
+<article class="qv-question" id="q-353" data-question="353" data-merged=""><h2><span class="qv-number">Q353</span>How can one see how much power the device really uses?</h2>
+<h3>Answer</h3><p>A device that supports it measures by itself. IPM in SMART is the average power over a recent second, and OLEC is the energy used since the device was new.</p>
+<h3>Why</h3><p>For a longer period, start Power Measurement and read the average and the maximum from its log.</p>
+<h3>Easily confused</h3><p>A power state&#x27;s description only says how much it may use at most. That is not the actual consumption.</p>
+<p class="qv-source">Read from: Base 2.4 §8.1.20 (p. 677–679), §8.1.20.1 (p. 679–680), <a href="/nvme/figure-reference/logs/en/#figure-b213">Figure 213</a> (p. 224–225), §5.2.30.1.27 (p. 496–497)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/health.html#q-353">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-193" data-question="193" data-merged="194"><span class="qv-anchor" id="q-194"></span><h2><span class="qv-number">Q193 · Q194</span>Performance suddenly dropped. How do you tell whether it is cooling itself?</h2>
 <h3>Answer</h3><p>See whether TMT1TC and TMT2TC in SMART went up. They count how often HCTM made the controller start cooling, and two other fields tell for how many seconds.</p>

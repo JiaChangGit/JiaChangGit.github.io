@@ -21,6 +21,7 @@ last_modified_at: 2026-12-20
 <li><a href="#q-278"><span class="qv-number">Q278</span>資料很大時，PRP List 怎麼接下去？哪些位址要對齊？</a></li>
 <li><a href="#q-281"><span class="qv-number">Q281</span>SGL 怎麼把散在各處的資料串起來？</a></li>
 <li><a href="#q-283"><span class="qv-number">Q283</span>什麼時候用 PRP，什麼時候可以用 SGL？</a></li>
+<li><a href="#q-354"><span class="qv-number">Q354</span>metadata 放在哪裡？和資料放一起或分開有什麼差別？</a></li>
 <li><a href="#q-280"><span class="qv-number">Q280</span>資料的位址填錯了，會看到什麼錯誤？</a></li>
 </ol></nav>
 <article class="qv-question" id="q-276" data-question="276" data-merged="277"><span class="qv-anchor" id="q-277"></span><h2><span class="qv-number">Q276 · Q277</span>PRP2 有時候是資料，有時候是清單，怎麼分？</h2>
@@ -50,6 +51,13 @@ last_modified_at: 2026-12-20
 <h3>容易搞混</h3><p>支援 SGL 不表示每種都支援。對齊要求、Bit Bucket 這些，SGLS 還有各自的位元。</p>
 <p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/command/zh-tw/#figure-b92">Figure 92</a>（139–140 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（377–379 頁）、§4.3.2（160 頁）、§4.3.1（158 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/pointers.html#q-283">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-354" data-question="354" data-merged=""><h2><span class="qv-number">Q354</span>metadata 放在哪裡？和資料放一起或分開有什麼差別？</h2>
+<h3>答案</h3><p>看 namespace 格式化時的選擇。一種是接在每個 LBA 的資料後面，一起傳；另一種是放在另一塊記憶體，用命令裡的 MPTR 指過去。</p>
+<h3>原因</h3><p>兩種寫在媒體上的內容相同，差別在 Host 的記憶體怎麼排。放一起只要一個指標；分開放，資料的位址才會整齊。</p>
+<h3>容易搞混</h3><p>不能每筆命令自己選。要換，得重新 Format。</p>
+<p class="qv-source">答案來自：NVM Command Set 1.3 §2.1.6（22 頁）、<a href="/nvme/figure-reference/maintenance/zh-tw/#figure-n91">Figure 91</a>（63 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-n123">Figure 123</a>（86 頁）；Base 2.4 <a href="/nvme/figure-reference/command/zh-tw/#figure-b93">Figure 93</a>（140–141 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/pointers.html#q-354">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-280" data-question="280" data-merged="282 284 285"><span class="qv-anchor" id="q-282"></span><span class="qv-anchor" id="q-284"></span><span class="qv-anchor" id="q-285"></span><h2><span class="qv-number">Q280 · Q282 · Q284 · Q285</span>資料的位址填錯了，會看到什麼錯誤？</h2>
 <h3>答案</h3><p>要看錯在哪裡。格式不對，會得到 PRP Offset Invalid 或 SGL 的幾種 Status。位址根本存取不到，會得到 Data Transfer Error。</p>

@@ -19,6 +19,10 @@ Look at Identify Controller. NPSS gives the number of power states, and each sta
 NOPS splits the states into two kinds. At 0 the controller still processes I/O; at 1 it does not, which makes it a true idle state.
 
 A higher number never has a higher maximum power, but nothing says that it is always slower. Four separate relative values describe speed.
+--- answer
+看 Identify Controller。NPSS 說明有幾個 power state，每個狀態各有一份說明，寫著最大耗電、切換時間和相對快慢。NOPS 把狀態分成兩類：0 還能處理 I/O，1 不處理 I/O，也就是真正的閒置狀態。
+
+編號越大，最大耗電只會更低或一樣，速度卻沒有保證越慢，快慢要看另外四個相對值。
 --- figures
 B §5.2.14.2.1 F338 356 | NPSS 欄位 | 支援幾個 power state
 B §5.2.14.2.1 F340 384-386 | NOPS、MP、IDLP、ENLAT、EXLAT、RRT、RRL、RWT、RWL | 每個狀態的耗電、切換時間和相對快慢
@@ -38,10 +42,12 @@ box d 470 160 130 40 "state 3" dash
 box e 614 180 130 20 "" dash
 text 679 172 "state 4" middle
 line 454 20 454 226 muted dash
-text 229 226 "NOPS=0，可以處理 I/O" middle
-text 607 226 "NOPS=1，不處理 I/O" middle
+text 229 226 "① NOPS=0，可以處理 I/O" middle
+text 607 226 "② NOPS=1，不處理 I/O" middle
 caption 示意圖，高度代表最大耗電。實際有幾個狀態、各是多少，由 controller 回報。
 ```
+
+① 這一邊還能處理 I/O，適合工作時限制耗電。② 這一邊不處理 I/O，適合閒置時省電，收到 I/O 就要先醒來。
 
 選狀態時，通常要同時看三件事：
 
@@ -75,6 +81,10 @@ Most likely. A controller in a state that processes no I/O first returns to a wo
 Leaving the old state takes up to EXLAT and entering the new one up to ENLAT. The two are added together.
 
 A measured time longer than EXLAT does not prove a violation, because it also contains entering the new state and processing the command.
+--- answer
+很可能正常。controller 如果在不處理 I/O 的狀態，收到 I/O 會先回到工作狀態，再處理命令，所以第一筆會多等一段時間。
+
+離開舊狀態最多要 EXLAT，進入新狀態最多要 ENLAT，兩段要加起來看，再加上處理命令本身的時間。Host 量到的時間比 EXLAT 長，還不能說違反規格。
 --- figures
 B §5.2.14.2.1 F340 386 | ENLAT 和 EXLAT 欄位 | 進入和離開各要多久，0 代表沒有回報
 B §8.1.19 667 | The maximum amount of time to transition 開頭的那段 | 換狀態的時間怎麼相加
@@ -86,9 +96,9 @@ B §5.2.30.1.2 461-462 | Idle I/O Exit Latency Limit Attribute | 工作狀態下
 ```draw 760 180 | 時間軸。Host 送出讀取後，controller 依序離開省電狀態，最多 EXLAT；進入工作狀態，最多 ENLAT；處理讀取；寫回 CQE。Host 量到的是全部加起來的時間。
 text 10 64 "Host 送出讀取" start
 line 118 30 118 130 dash
-box a 122 40 180 44 "離開省電狀態"
-box b 306 40 160 44 "進入工作狀態"
-box c 470 40 190 44 "處理這筆讀取" soft
+box a 122 40 180 44 "① 離開省電狀態"
+box b 306 40 160 44 "② 進入工作狀態"
+box c 470 40 190 44 "③ 處理這筆讀取" soft
 line 664 30 664 130 dash
 text 676 64 "CQE" start
 text 212 108 "最多 EXLAT" middle muted
@@ -98,7 +108,9 @@ text 392 168 "Host 量到的時間" middle accent
 caption 依 Base 2.4 §8.1.19 繪製。EXLAT 屬於舊的狀態，ENLAT 屬於新的狀態。
 ```
 
-所以合理的比較方式，是拿「閒置後的第一筆」減去「平常同樣的一筆」，再和 EXLAT 加 ENLAT 的總和比。如果中途還換過別的狀態，每一次的時間都要算進去。
+① 和 ② 是多出來的時間，③ 是平常就要花的。合理的比較方式，是拿「閒置後的第一筆」減去「平常同樣的一筆」，得到的就是 ① 加 ②。
+
+算出來之後，再和 EXLAT 加 ENLAT 的總和比。如果中途還換過別的狀態，每一次的時間都要算進去。
 
 要回報問題之前，還有兩件事先確認。EXLAT 或 ENLAT 是 0 時，意思是沒有回報，不是零延遲。另外，Host 量到的時間也包含自己排程和中斷處理，這些都不屬於 controller。
 
@@ -124,6 +136,10 @@ Check three things: whether APSTE is on, whether ITPT is 0 for the present state
 APST acts only after an idle time longer than ITPT. Idle means that no I/O SQ has an unfinished command.
 
 Look again after a reset. If the setting was not saved, this Feature returns to its default, which is off.
+--- answer
+先看三件事。APSTE 有沒有開；目前這個狀態的 ITPT 是不是 0，0 等於沒設定；I/O 是不是真的全部停了，而且停得夠久。閒置的意思是所有 I/O SQ 都沒有未完成的命令，等待中的 AER 不算。
+
+重設之後也要再看一次。這個 Feature 的設定如果沒有保存，重設後會回到預設的關閉。
 --- figures
 B §5.2.30.1.7 F475 468 | APSTE 欄位 | 有沒有開啟，預設是關閉
 B §5.2.30.1.7 F477 468-469 | ITPT 和 ITPS 欄位 | 閒置多久、換到哪個狀態，0 代表什麼
@@ -139,17 +155,19 @@ box a 20 30 150 54 "state 0"
 box b 300 30 150 54 "state 3" soft
 box c 590 30 150 54 "state 4" soft
 line 170 57 296 57 arrow accent
-text 233 44 "閒置 ITPT" middle
+text 233 44 "① 閒置 ITPT" middle
 line 450 57 586 57 arrow accent
-text 518 44 "再閒置 ITPT" middle
+text 518 44 "② 再閒置 ITPT" middle
 line 375 84 375 118
 line 375 118 95 118
 line 95 118 95 88 arrow
-text 235 138 "有 I/O 命令進來，回到最近的工作狀態" middle
-box d 590 116 150 54 "state 1\nITPT=0" dash
+text 235 138 "④ 有 I/O 命令進來，回到最近的工作狀態" middle
+box d 590 116 150 54 "③ state 1\nITPT=0" dash
 text 576 148 "停在這裡不會自動換" end muted
 caption 示意圖，依 Base 2.4 §5.2.30.1.7 和 §8.1.19.2 繪製。
 ```
+
+①、② 依照各自的設定一階一階往下走。③ 這一階的 ITPT 是 0，停在這裡就不會再往下。④ 只要有 I/O 進來，計時就會重來。
 
 「閒置」的定義也容易看錯。它只看 I/O SQ，等待事件的 AER 屬於 Admin Queue，留在那裡不會妨礙省電。反過來，只要有一筆背景掃描之類的 I/O 定期出現，計時就會一再重來。
 
@@ -163,6 +181,108 @@ HCTM 剛好相反，Figure 466 標示它的設定會保留。各種 Feature 重�
 有 AER 在等，就不算閒置 | 閒置只看 I/O SQ
 ITPT 填 0 表示立刻換 | 0 表示這個狀態不使用自動轉換
 只要設定一組，所有狀態都適用 | 每個狀態有自己的一組，要分開設定
+
+=== 352
+zh: 想限制裝置最多用多少電，怎麼設定？
+en: How can a host limit the power a device may use?
+--- zh
+用 Power Limit 設定一個上限。最大耗電超過上限的 power state 會被禁用，controller 只能使用剩下的。
+
+直接指定 power state 也能省電，但 controller 或別的設定之後可能換到更耗電的狀態。設了上限，就換不過去。
+
+禁用之後，清單會重新編號。以前記下的編號不能再用，要重新讀 Identify Controller。
+--- en
+Set a ceiling with Power Limit. Power states whose maximum power is above it are prohibited, and the controller uses only the rest.
+
+Choosing a power state also saves power, but something may later move the controller to a hungrier one. With a ceiling it cannot.
+
+The remaining states are renumbered. Numbers noted earlier no longer apply, so read Identify Controller again.
+--- answer
+用 Power Limit 這個 Feature 設定上限。最大耗電（MP）超過上限的 power state 會被禁用，controller 只能使用剩下的。這是選配的功能，支不支援看 CTRATT 的 PLS。
+
+被禁用的狀態會從 Identify Controller 消失，剩下的從 0 重新編號，APST 的設定也會跟著調整。所以設定之後，NPSS 和每個狀態的說明都要重新讀。
+--- figures
+B §8.1.19.6 671-672 | 前幾段 | 上限怎麼影響可以用的 power state
+B §5.2.30.1.26 495-496 | Power Limit 的說明和 PLV | 上限怎麼填，怎麼取消
+B §5.2.14.2.1 F338 344 | CTRATT 的 PLS 位元 | 支不支援
+B §5.2.14.2.1 F340 384 | MP 欄位 | 拿來和上限比較的數字
+--- explain
+一個機箱要塞滿 24 顆 SSD，供電只夠每顆 12 瓦，可是每顆的 power state 0 都會用到 25 瓦。開機時把每顆都設成比較省電的狀態，過一陣子還是有幾顆跑回 state 0。要從根本限制：
+
+```draw 760 250 | 設定前後的 power state 清單。設定前有四個狀態，25 瓦、15 瓦、12 瓦、5 瓦。上限 12 瓦之後，前兩個被禁用，剩下的重新編號為 state 0 和 state 1。
+text 170 26 "① 設定之前" middle strong
+box a0 40 44 260 36 "state 0：25 W" dash
+box a1 40 84 260 36 "state 1：15 W" dash
+box a2 40 124 260 36 "state 2：12 W" soft
+box a3 40 164 260 36 "state 3：5 W" soft
+line 310 122 446 122 arrow accent
+text 378 108 "② 上限 12 W" middle accent
+text 580 26 "③ 設定之後" middle strong
+box b0 450 84 260 36 "state 0：12 W" soft
+box b1 450 124 260 36 "state 1：5 W" soft
+text 580 196 "重新從 0 編號" middle muted
+caption 依 Base 2.4 §8.1.19.6 舉例，瓦數是假設的。
+```
+
+① 的 state 0 和 1 超過上限。② 設定之後，這兩個狀態就不存在了，誰都換不過去。③ 剩下的重新編號，現在的 state 0 其實是原來的 state 2。
+
+編號改變是最容易出錯的地方。程式如果還記得「state 2 是 12 瓦」，這時會指到錯誤的狀態，甚至不存在。所以設定之後，要重新讀 NPSS 和每個狀態的說明。取消或調高上限，原來的狀態會回來，編號也會再變一次。
+
+上限比的是 MP，也就是每個狀態宣告的最大值，不是實際量到的耗電。想知道實際用了多少，見 [[Q353]]。
+--- confuse
+Power Limit 會讓 controller 在每個狀態都少用一點電 | 它只是禁用超過上限的狀態
+設定之後，power state 的編號不變 | 會重新從 0 編號，要重新讀 Identify Controller
+用 Power Management 指定狀態，效果一樣 | 那只是目前的選擇，之後還可能換到別的狀態
+上限是依實際耗電來判斷 | 比的是每個狀態宣告的最大值
+
+=== 353
+zh: 怎麼知道裝置實際用了多少電？
+en: How can one see how much power the device really uses?
+--- zh
+支援的裝置可以自己量。SMART 的 IPM 是最近一秒的平均功率，OLEC 是出廠以來用掉的總能量。
+
+想看一段時間的變化，用 Power Measurement 開始記錄，再從 log 讀平均值和最大值。
+
+Power state 的說明只寫最多會用多少，不是實際用量，兩者不要混在一起。
+--- en
+A device that supports it measures by itself. IPM in SMART is the average power over a recent second, and OLEC is the energy used since the device was new.
+
+For a longer period, start Power Measurement and read the average and the maximum from its log.
+
+A power state's description only says how much it may use at most. That is not the actual consumption.
+--- answer
+支援的裝置可以自己量。SMART 的 IPM 是最近一次的測量值，也就是一秒內的平均功率；OLEC 是累計用掉的能量。想觀察一段時間，用 Power Measurement 開始記錄，再從 Power Measurement log 讀平均值、最大值和分布。
+
+想在超過某個功率時收到通知，用 Power Threshold。這些都是各自獨立的選配功能，沒有支援時讀到的是 0。
+--- figures
+B §8.1.20 677-679 | 前三段和 Figure 746 | 測量的單位是一秒，有哪些地方可以讀
+B §8.1.20.1 679-680 | Power Measurement 的開始和停止 | 怎麼記錄一段時間
+B §5.2.13.1.3 F213 224-225 | OLEC 和 IPM 欄位 | 累計能量和目前功率
+B §5.2.30.1.27 496-497 | Power Threshold | 超過多少時通知
+--- explain
+機房要估算電費，規格表上寫著每顆 SSD 最大 25 瓦，24 顆就是 600 瓦。實際量整台機器，卻遠低於這個數字。最大值不是平常的用量，想知道實際情況，可以直接問裝置：
+
+```draw 760 230 | 三種看法。IPM 看現在，最近一秒的平均；Power Measurement 看一段時間，平均、最大和分布；OLEC 看一輩子，累計能量。
+box a 10 40 236 90 "① 現在\nSMART 的 IPM\n最近一秒的平均" soft
+box b 262 40 236 90 "② 一段時間\nPower Measurement log\n平均、最大、分布" accent
+box c 514 40 236 90 "③ 從出廠到現在\nSMART 的 OLEC\n累計的能量" soft
+text 128 160 "馬上就能讀" middle muted
+text 380 160 "要先開始記錄" middle muted
+text 632 160 "相減可以算平均" middle muted
+text 380 206 "規格表的 MP 是上限，不是實際用量" middle accent
+caption 依 Base 2.4 §8.1.20 整理。三種都是選配。
+```
+
+① 只代表那一秒，忙碌時讀和閒置時讀差很多，不適合拿來估算電費。② 適合做測試：開始記錄，跑一段工作，停止，再讀結果。③ 適合長期統計，每個月讀一次，兩次相減除以時間，就是這個月的平均功率。
+
+不是每一秒都會量。所有 controller 都在不處理 I/O 的狀態、正在重設或已經關機時，可以不測量，所以 ② 的資料中間可能有空檔。
+
+想主動收到通知，用 Power Threshold 設定門檻，超過時會有非同步事件。想直接禁止裝置用太多電，見 [[Q352]]。
+--- confuse
+Power state 的 MP 就是目前的耗電 | 它是那個狀態允許的最大值
+IPM 可以代表平常的耗電 | 它只是一秒的平均，要看一段時間才準
+讀到 0 表示完全沒有耗電 | 0 可能表示沒有支援或沒有測量
+Power Threshold 會限制耗電 | 它只通知。要限制用 Power Limit
 
 === 193 194
 zh: 效能忽然掉下來，怎麼看是不是在降溫？
@@ -179,6 +299,10 @@ See whether TMT1TC and TMT2TC in SMART went up. They count how often HCTM made t
 The host can set two temperature thresholds. Between TMT1 and TMT2 the controller cools while limiting the effect on performance. From TMT2 on it cools whatever the cost.
 
 A count that stays the same does not rule out cooling. The controller may also protect itself outside HCTM.
+--- answer
+看 SMART 的 TMT1TC 和 TMT2TC 有沒有增加。它們記錄 HCTM 讓 controller 開始降溫的次數，另外兩個欄位記錄持續了幾秒。在 TMT1 和 TMT2 之間，盡量不影響效能地降溫；到了 TMT2，不管效能，先降溫。
+
+次數沒有增加，不代表沒有降溫。controller 也可能使用自己的溫度保護，不經過 HCTM。
 --- figures
 B §5.2.13.1.3 F213 224 | TMT1TC、TMT2TC、TTTMT1、TTTMT2 | 因為 HCTM 降溫幾次、共多久
 B §8.1.19.5 F741 671 | 溫度曲線和兩個門檻 | 兩段降溫的差別，停止的溫度由廠商決定
@@ -204,11 +328,13 @@ line 370 90 420 66
 line 420 66 500 120
 line 500 120 600 190
 line 600 190 730 200
-text 300 182 "盡量不影響效能" middle
-text 424 46 "不管效能，先降溫" middle
-text 640 176 "恢復正常" middle
+text 300 182 "① 盡量不影響效能" middle
+text 424 46 "② 不管效能，先降溫" middle
+text 640 176 "③ 恢復正常" middle
 caption 依 Base 2.4 Figure 741 改畫。從哪個溫度開始恢復，由廠商決定。
 ```
+
+① 通常感覺不到。② 就是速度突然掉一半的那一段。③ 溫度降下來之後自己恢復，從哪裡開始恢復由廠商決定。
 
 看懂曲線，就能解讀數字。TMT1TC 增加，代表曾經輕度降溫。TMT2TC 增加，速度大幅下降就不奇怪。再看總秒數，可以知道降溫佔了測試多少時間。
 
@@ -236,6 +362,10 @@ Judge overheating by CTEMP, the Composite Temperature. The warning and critical 
 The controller computes it as a representative value. The vendor chooses the method, and it may match no physical point.
 
 The separate sensors help to find the hot spot. Where they sit and how accurate they are is not specified, so different products cannot be compared directly.
+--- answer
+判斷過熱看 CTEMP，也就是 Composite Temperature，兩個溫度門檻 WCTEMP、CCTEMP 都是用它來比。它是 controller 算出來的代表值，計算方法由廠商決定，可能不等於任何一個實際位置的溫度。
+
+各個感測器的值用來找哪裡比較熱。感測器在什麼位置、準不準，規格沒有規定，所以不同產品不能直接互比。
 --- figures
 B §5.2.13.1.3 F213 221 | CTEMP 欄位 | 代表值怎麼來，為什麼不是某一點的溫度
 B §5.2.13.1.3 F213 223 | WCTT 和 CCTT 欄位 | 過熱的累計時間怎麼算
@@ -249,9 +379,9 @@ B §5.2.14.2.1 F338 357 | WCTEMP 和 CCTEMP 欄位 | 兩個門檻各代表多嚴
 要不要擔心，就拿 CTEMP 去對照兩條線：
 
 ```draw 760 210 | 溫度由左到右升高。低於 WCTEMP 是正常；WCTEMP 到 CCTEMP 之間是過熱，時間計入 WCTT；CCTEMP 以上是嚴重過熱，時間計入 CCTT。
-box a 20 50 300 60 "正常"
-box b 320 50 220 60 "過熱，仍可工作" soft
-box c 540 50 200 60 "嚴重過熱" accent
+box a 20 50 300 60 "① 正常"
+box b 320 50 220 60 "② 過熱，仍可工作" soft
+box c 540 50 200 60 "③ 嚴重過熱" accent
 line 320 30 320 130
 line 540 30 540 130
 text 320 22 "WCTEMP" middle
@@ -263,11 +393,13 @@ text 380 204 "Composite Temperature 升高" middle muted
 caption 依 Base 2.4 Figure 213 和 Figure 338 整理。
 ```
 
+① 不用處理。② 已經過熱，但還能工作，該檢查散熱。③ 是嚴重過熱，要立刻處理。拿去比的一律是 CTEMP，不是單一感測器。
+
 兩段時間是分開算的。溫度衝過 CCTEMP 之後，累計的是 CCTT，不算進 WCTT。有設定溫度的 hysteresis，也就是要多降幾度才算恢復時，WCTT 還會把那段等待算進去。所以看到 WCTT 沒有增加，還要看 CCTT，才能說沒有過熱。
 
 溫度的單位是 Kelvin，時間的單位是分鐘，短暫的尖峰可能看不出來。門檻是 0 時，表示 controller 沒有回報這個門檻，累計時間也就一直是 0。
 
-這裡的門檻是裝置出廠時決定的。Host 想在別的溫度收到通知，用的是另一個 Feature，叫 Temperature Threshold，它也可以指定看哪一個感測器。
+這裡的門檻是裝置出廠時決定的。Host 想在別的溫度收到通知，用的是 Temperature Threshold，見 [[Q342]]。
 --- confuse
 CTEMP 是所有感測器的平均 | 怎麼算由廠商決定
 最熱的感測器超過 WCTEMP，就算過熱 | WCTEMP 比的是 CTEMP
@@ -289,15 +421,32 @@ See which bit of CW is set. Low spare space, a temperature beyond its threshold,
 Each bit shows the state at the moment of reading, not history. When the temperature returns to normal, that bit disappears.
 
 The bit for read-only media does not cover namespace write protection set by the host.
+--- answer
+看 CW 裡是哪一個位元。備用空間不足、溫度超過門檻、可靠度下降、媒體變成唯讀、備援電源失效，是不同的問題，可以同時出現。
+
+每個位元表示讀取當時的狀態，不是歷史，溫度降下來，溫度那個位元就會消失。全部媒體唯讀的位元，不包括 Host 自己設定的 namespace 寫入保護。
 --- figures
 B §5.2.13.1.3 F213 221 | CW 的每一個位元 | 各是哪一種問題，為什麼只代表現在
 B §5.2.2 F154 185 | 三種事件 | 哪些警告會歸到哪一種通知
 B §5.2.13.1.14 F243 255 | Critical Warning Condition | 事後從哪裡查曾經出現過的警告
 B §5.2.13.1.3 F213 222 | EGCWS 欄位 | 警告來自哪一類 Endurance Group 問題
 --- explain
-監控系統半夜發出警報，寫著「Critical Warning 不是 0」。早上登入去看，已經變回 0 了。是誤報嗎？不一定，先想想這個欄位的性質。
+監控系統半夜發出警報，寫著「Critical Warning 不是 0」。早上登入去看，已經變回 0 了。是誤報嗎？CW 像儀表板上的燈，問題解除，燈就熄滅，所以要看是哪一盞：
 
-CW 像儀表板上的燈，燈亮的時候才有問題，問題解除，燈就熄滅。其中幾盞燈的意思和該怎麼想：
+```draw 760 190 | Critical Warning 的五盞燈：溫度、備用空間、可靠度下降、媒體唯讀、備援電源失效。溫度會自己恢復，其他的多半要處理。
+box a 10 40 140 60 "① 溫度" soft
+box b 160 40 140 60 "② 備用空間" accent
+box c 310 40 140 60 "③ 可靠度下降" accent
+box d 460 40 140 60 "④ 媒體唯讀" accent
+box e 610 40 140 60 "⑤ 備援電源" accent
+text 80 130 "溫度恢復，\n燈就熄滅" middle muted
+text 455 130 "當成持續的問題，先備份再查" middle
+caption 依 Base 2.4 Figure 213 整理。
+```
+
+會自己恢復的，多半是 ①。②～⑤ 出現過又消失並不尋常，要從 Persistent Event Log 查當時的紀錄。
+
+各個警告的意思：
 
 | 警告 | 代表什麼 | 會自己消失嗎 |
 |---|---|---|
@@ -333,6 +482,10 @@ Two numbers. PUSED estimates how many percent of the life is used, and AVSP tell
 They describe different things. One estimates normal wear, and the other reflects how many bad areas have been replaced, so they do not add up to 100.
 
 PUSED at 100 is not a failure. It means that the endurance estimated by the vendor has been reached, and the value goes on rising.
+--- answer
+看兩個數字。PUSED 估計壽命用了百分之幾，AVSP 說明備用空間還剩百分之幾，低於 AVSPT 就會警告。一個估計正常磨損，一個反映有多少壞掉的地方已經被替換，所以不會剛好加起來等於 100。
+
+PUSED 到 100 不表示故障，只表示用到了廠商估計的耐用程度，之後還會繼續往上加。
 --- figures
 B §5.2.13.1.3 F213 221 | AVSP、AVSPT、PUSED 欄位 | 剩多少備用、什麼時候警告、壽命用了多少
 B §5.2.13.1.3 F213 221 | CW 的 ASCBT 位元 | 備用空間低於門檻時的警告
@@ -341,18 +494,20 @@ B §8.1.8 F700 615 | 第 8 項 Drive Life | 自我測試怎麼用這個數字判
 採購問：「這批碟用了兩年，要不要換？」只看使用時間沒有答案，因為寫得多和寫得少差很多。controller 提供的兩個數字，剛好從兩個方向回答：
 
 ```draw 760 220 | 兩個數字的方向相反。PUSED 從 0 往上加，到 100 還會繼續。AVSP 從 100 往下減，低於 AVSPT 時出現警告。
-text 10 62 "PUSED" start
+text 10 62 "① PUSED" start
 box a 110 40 470 34 "用掉的壽命，越來越大" soft
 line 580 57 740 57 arrow accent
 line 500 28 500 86 dash
 text 500 22 "100" middle
 text 660 42 "可以超過 100" middle
-text 10 162 "AVSP" start
+text 10 162 "② AVSP" start
 box b 110 140 630 34 "剩下的備用空間，越來越少" soft
 line 250 128 250 186 dash accent
 text 250 206 "AVSPT，低於這裡就警告" middle accent
 caption 示意圖，依 Base 2.4 Figure 213 整理。兩條線各自獨立。
 ```
+
+① 從左往右加，適合拿來安排更換時間。② 從右往左減，碰到門檻就要盡快處理。兩條線各自獨立，不要放在一起算。
 
 PUSED 是估計值，由廠商根據實際用量和預測的壽命算出來。它適合拿來安排更換時間，例如看過去半年增加多少，推測還剩多久。它每個通電小時更新一次，controller 在睡眠狀態時除外，所以短時間看不出變化很正常。
 
@@ -380,6 +535,10 @@ DUR and DUW for the amount of data, HRC and HWC for the number of commands, and 
 They add up over the life of the controller, so a single reading shows only a total, not what happened lately.
 
 DUW is what the host wrote. It leaves out the extra writes the controller makes to organise data.
+--- answer
+看 DUR、DUW 的資料量，HRC、HWC 的命令數，以及 CBT 的忙碌時間。它們都是從出廠開始累計的，取兩次讀數的差，才能算出這段時間的平均效能。
+
+DUW 是 Host 寫進來的量，不包含 controller 為了整理資料而多寫的部分。讀到 0 也可能表示裝置沒有提供這個數字。
 --- figures
 B §5.2.13.1.3 220 | 倒數第二段，從 Performance may be calculated 開始 | 規格建議用哪些數字算效能
 B §5.2.13.1.3 F213 222-223 | DUR、DUW、HRC、HWC、CBT、PWRC、POH | 每個數字的單位和不包含的東西
@@ -389,14 +548,16 @@ N §1.4.2.7 11 | 1.4.2.7、1.4.2.8 和 1.4.2.10 | 哪些命令會算進讀取量
 監控系統每小時抓一次 SMART，想畫出負載曲線。做法很簡單，用這一次減去上一次就好：
 
 ```draw 760 150 | 兩次讀取 SMART，相減得到這一小時的資料量、命令數和忙碌時間，再算出平均頻寬、每秒命令數和忙碌比例。
-box a 20 40 170 60 "上一次的讀數"
-box b 230 40 170 60 "這一次的讀數"
+box a 20 40 170 60 "① 上一次的讀數"
+box b 230 40 170 60 "② 這一次的讀數"
 line 400 70 446 70 arrow accent
 text 423 60 "相減" middle
-box c 450 40 290 60 "這段時間的資料量、\n命令數、忙碌時間" accent
+box c 450 40 290 60 "③ 這段時間的資料量、\n命令數、忙碌時間" accent
 text 210 76 "→" middle muted
 caption 依 Base 2.4 §5.2.13.1.3 的說明舉例。
 ```
+
+① 和 ② 單獨看都只是總量。③ 相減之後，資料量除以時間就是平均頻寬，命令數除以時間就是每秒幾筆，忙碌時間除以時間就是忙碌的比例。
 
 難的是知道每個數字包含什麼：
 

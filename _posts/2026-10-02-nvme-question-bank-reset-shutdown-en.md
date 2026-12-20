@@ -20,8 +20,11 @@ last_modified_at: 2026-12-20
 <li><a href="#q-182"><span class="qv-number">Q182</span>Shutdown is coming and commands are still unfinished. What should the host do?</a></li>
 <li><a href="#q-183"><span class="qv-number">Q183</span>After a shutdown is requested, when may power really be removed?</a></li>
 <li><a href="#q-184"><span class="qv-number">Q184</span>How do a normal shutdown, an abrupt shutdown and a sudden power loss differ?</a></li>
+<li><a href="#q-349"><span class="qv-number">Q349</span>How does shutting down the whole subsystem differ from shutting down one controller?</a></li>
 <li><a href="#q-186"><span class="qv-number">Q186</span>The host shut down normally, so why did Unexpected Power Losses go up?</a></li>
 <li><a href="#q-187"><span class="qv-number">Q187</span>After a sudden power loss, which records come first?</a></li>
+<li><a href="#q-350"><span class="qv-number">Q350</span>What does a controller do when the platform signals that power is about to fail?</a></li>
+<li><a href="#q-351"><span class="qv-number">Q351</span>Is it worth cutting power while idle (Runtime D3), and how can one tell?</a></li>
 <li><a href="#q-175"><span class="qv-number">Q175</span>The firmware version stayed the same after a reset. Does the kind of reset matter?</a></li>
 <li><a href="#q-176"><span class="qv-number">Q176</span>A reset came halfway through some work. How do you tell what is still there?</a></li>
 </ol></nav>
@@ -46,6 +49,13 @@ last_modified_at: 2026-12-20
 <p class="qv-source">Read from: Base 2.4 §3.6.1 (p. 114), <a href="/nvme/figure-reference/init/en/#figure-b41">Figure 41</a> (p. 61), <a href="/nvme/figure-reference/logs/en/#figure-b213">Figure 213</a> (p. 223)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/reset-shutdown.html#q-184">Detailed explanation with figures (Chinese)</a></p>
 </article>
+<article class="qv-question" id="q-349" data-question="349" data-merged=""><h2><span class="qv-number">Q349</span>How does shutting down the whole subsystem differ from shutting down one controller?</h2>
+<h3>Answer</h3><p>With an ordinary shutdown, every controller is notified and waited for separately. An NVM Subsystem Shutdown is started from one controller and takes down every controller in its scope.</p>
+<h3>Why</h3><p>When it is done, all of them report complete, so reading any one is enough.</p>
+<h3>Easily confused</h3><p>Coming back takes more. An NVM Subsystem Reset is needed first; enabling a controller again is not sufficient.</p>
+<p class="qv-source">Read from: Base 2.4 §3.6.3 (p. 117), §3.6.3.1 (p. 117–118), <a href="/nvme/figure-reference/init/en/#figure-b42">Figure 42</a> (p. 64–65)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/reset-shutdown.html#q-349">Detailed explanation with figures (Chinese)</a></p>
+</article>
 <article class="qv-question" id="q-186" data-question="186" data-merged="308"><h2><span class="qv-number">Q186 · Q308</span>The host shut down normally, so why did Unexpected Power Losses go up?</h2>
 <h3>Answer</h3><p>Because it looks at the moment power is lost. If CSTS.SHST is not &quot;complete&quot; at that point, UPL goes up by one, whichever shutdown was requested earlier.</p>
 <h3>Why</h3><p>Two causes are common: power went while the shutdown was still in progress, or the controller was reset or enabled again after completion and before the power went.</p>
@@ -59,6 +69,20 @@ last_modified_at: 2026-12-20
 <h3>Easily confused</h3><p>An empty Error Information log does not mean that nothing went wrong. The specification recommends clearing it at a power cycle.</p>
 <p class="qv-source">Read from: Base 2.4 <a href="/nvme/figure-reference/logs/en/#figure-b213">Figure 213</a> (p. 223), Figure 241 (p. 253–254), Figure 243 (p. 255), §5.2.13.1.2 (p. 218)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/reset-shutdown.html#q-187">Detailed explanation with figures (Chinese)</a></p>
+</article>
+<article class="qv-question" id="q-350" data-question="350" data-merged=""><h2><span class="qv-number">Q350</span>What does a controller do when the platform signals that power is about to fail?</h2>
+<h3>Answer</h3><p>Only if it has been set up. With Power Loss Signaling enabled, the controller stops fetching commands on the signal and prepares for the loss.</p>
+<h3>Why</h3><p>There are two modes. Forced Quiescence tries to finish the commands already fetched and can carry on if the power stays. Emergency Power Fail discards them to save time.</p>
+<h3>Easily confused</h3><p>It differs from a shutdown in that the host does not have to go through the steps.</p>
+<p class="qv-source">Read from: Base 2.4 §8.2.6 (p. 747–748), §8.2.6.2 (p. 752–753), §8.2.6.3 (p. 753–754), Figure 498 (p. 480)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/reset-shutdown.html#q-350">Detailed explanation with figures (Chinese)</a></p>
+</article>
+<article class="qv-question" id="q-351" data-question="351" data-merged=""><h2><span class="qv-number">Q351</span>Is it worth cutting power while idle (Runtime D3), and how can one tell?</h2>
+<h3>Answer</h3><p>Compare two numbers with the idle time. Entry latency (RTD3E) plus resume latency (RTD3R) should be much shorter than the expected idle period.</p>
+<h3>Why</h3><p>Runtime D3 removes main power. It saves more than any power state, but coming back means initializing again.</p>
+<h3>Easily confused</h3><p>For short idle periods a non-operational power state is the better choice, because it wakes much faster.</p>
+<p class="qv-source">Read from: Base 2.4 §8.1.19.4 (p. 669–670), <a href="/nvme/figure-reference/identify/en/#figure-b338">Figure 338</a> (p. 342)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/reset-shutdown.html#q-351">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-175" data-question="175" data-merged=""><h2><span class="qv-number">Q175</span>The firmware version stayed the same after a reset. Does the kind of reset matter?</h2>
 <h3>Answer</h3><p>Yes. Some firmware is activated only by a Conventional Reset. A Controller Reset or an FLR then leaves the version as it was.</p>

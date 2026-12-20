@@ -20,6 +20,8 @@ last_modified_at: 2026-12-20
 <li><a href="#q-188"><span class="qv-number">Q188</span>想讓裝置省電，怎麼知道有哪些 power state 可以選？</a></li>
 <li><a href="#q-190"><span class="qv-number">Q190</span>閒置一陣子之後，第一筆讀取特別慢，正常嗎？</a></li>
 <li><a href="#q-191"><span class="qv-number">Q191</span>開了自動省電，裝置為什麼一直沒有進入省電狀態？</a></li>
+<li><a href="#q-352"><span class="qv-number">Q352</span>想限制裝置最多用多少電，怎麼設定？</a></li>
+<li><a href="#q-353"><span class="qv-number">Q353</span>怎麼知道裝置實際用了多少電？</a></li>
 <li><a href="#q-193"><span class="qv-number">Q193</span>效能忽然掉下來，怎麼看是不是在降溫？</a></li>
 <li><a href="#q-200"><span class="qv-number">Q200</span>感測器的溫度和 SMART 的溫度不一樣，該看哪一個？</a></li>
 <li><a href="#q-196"><span class="qv-number">Q196</span>SMART 出現 Critical Warning，代表發生了什麼事？</a></li>
@@ -46,6 +48,20 @@ last_modified_at: 2026-12-20
 <h3>容易搞混</h3><p>重設之後也要再看一次。這個 Feature 的設定如果沒有保存，重設後會回到預設的關閉。</p>
 <p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/features/zh-tw/#figure-b475">Figure 475</a>（468 頁）、<a href="/nvme/figure-reference/features/zh-tw/#figure-b477">Figure 477</a>（468–469 頁）、§8.1.19.2（668–669 頁）、<a href="/nvme/figure-reference/features/zh-tw/#figure-b466">Figure 466</a>（457–459 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/health.html#q-191">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-352" data-question="352" data-merged=""><h2><span class="qv-number">Q352</span>想限制裝置最多用多少電，怎麼設定？</h2>
+<h3>答案</h3><p>用 Power Limit 設定一個上限。最大耗電超過上限的 power state 會被禁用，controller 只能使用剩下的。</p>
+<h3>原因</h3><p>直接指定 power state 也能省電，但 controller 或別的設定之後可能換到更耗電的狀態。設了上限，就換不過去。</p>
+<h3>容易搞混</h3><p>禁用之後，清單會重新編號。以前記下的編號不能再用，要重新讀 Identify Controller。</p>
+<p class="qv-source">答案來自：Base 2.4 §8.1.19.6（671–672 頁）、§5.2.30.1.26（495–496 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（344 頁）、<a href="/nvme/figure-reference/features/zh-tw/#figure-b340">Figure 340</a>（384 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/health.html#q-352">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-353" data-question="353" data-merged=""><h2><span class="qv-number">Q353</span>怎麼知道裝置實際用了多少電？</h2>
+<h3>答案</h3><p>支援的裝置可以自己量。SMART 的 IPM 是最近一秒的平均功率，OLEC 是出廠以來用掉的總能量。</p>
+<h3>原因</h3><p>想看一段時間的變化，用 Power Measurement 開始記錄，再從 log 讀平均值和最大值。</p>
+<h3>容易搞混</h3><p>Power state 的說明只寫最多會用多少，不是實際用量，兩者不要混在一起。</p>
+<p class="qv-source">答案來自：Base 2.4 §8.1.20（677–679 頁）、§8.1.20.1（679–680 頁）、<a href="/nvme/figure-reference/logs/zh-tw/#figure-b213">Figure 213</a>（224–225 頁）、§5.2.30.1.27（496–497 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/health.html#q-353">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-193" data-question="193" data-merged="194"><span class="qv-anchor" id="q-194"></span><h2><span class="qv-number">Q193 · Q194</span>效能忽然掉下來，怎麼看是不是在降溫？</h2>
 <h3>答案</h3><p>看 SMART 的 TMT1TC 和 TMT2TC 有沒有增加。它們記錄 HCTM 讓 controller 開始降溫的次數，另外兩個欄位記錄持續了幾秒。</p>

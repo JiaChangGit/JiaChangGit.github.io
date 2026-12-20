@@ -20,6 +20,7 @@ last_modified_at: 2026-12-20
 <li><a href="#q-286"><span class="qv-number">Q286</span>Must every CQ have its own interrupt, or can one be shared?</a></li>
 <li><a href="#q-291"><span class="qv-number">Q291</span>While an interrupt is masked, can new results be missed?</a></li>
 <li><a href="#q-290"><span class="qv-number">Q290</span>Can Interrupt Vector Configuration switch an interrupt off?</a></li>
+<li><a href="#q-364"><span class="qv-number">Q364</span>When is polling better than interrupts?</a></li>
 <li><a href="#q-293"><span class="qv-number">Q293</span>What happens to interrupts when a vector is changed, a CQ deleted or the controller reset?</a></li>
 <li><a href="#q-296"><span class="qv-number">Q296</span>A result without an interrupt, or an interrupt without a result: where is the fault?</a></li>
 </ol></nav>
@@ -43,6 +44,13 @@ last_modified_at: 2026-12-20
 <h3>Easily confused</h3><p>The name Vector Configuration suggests more than it offers. Coalescing is the only thing it sets.</p>
 <p class="qv-source">Read from: Base 2.4 Figure 544 (p. 515), <a href="/nvme/figure-reference/features/en/#figure-b543">Figure 543</a> (p. 514–515), Figure 573 (p. 528); PCIe Transport 1.4 §3.5.2 (p. 15–16)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/interrupts.html#q-290">Detailed explanation with figures (Chinese)</a></p>
+</article>
+<article class="qv-question" id="q-364" data-question="364" data-merged=""><h2><span class="qv-number">Q364</span>When is polling better than interrupts?</h2>
+<h3>Answer</h3><p>When commands finish very quickly and keep coming. The host looks at the CQ itself and saves the time of waiting for an interrupt and switching tasks.</p>
+<h3>Why</h3><p>The price is a CPU that is always busy, even when nothing is new. With few commands, interrupts are the better deal.</p>
+<h3>Easily confused</h3><p>To do it, create the CQ with IEN set to 0. The controller writes each CQE as usual but sends no reminder.</p>
+<p class="qv-source">Read from: Base 2.4 Figure 573 (p. 528), §4.2.4 (p. 155–156); PCIe Transport 1.4 §3.5 (p. 13)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/interrupts.html#q-364">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-293" data-question="293" data-merged="294 295"><span class="qv-anchor" id="q-294"></span><span class="qv-anchor" id="q-295"></span><h2><span class="qv-number">Q293 · Q294 · Q295</span>What happens to interrupts when a vector is changed, a CQ deleted or the controller reset?</h2>
 <h3>Answer</h3><p>The vector of a CQ is fixed at creation. To change it, delete the CQ and create it again. A vector may be taken back once no other CQ uses it.</p>

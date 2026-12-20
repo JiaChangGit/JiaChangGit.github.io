@@ -21,6 +21,7 @@ last_modified_at: 2026-12-20
 <li><a href="#q-278"><span class="qv-number">Q278</span>How does a PRP List go on for large data, and which addresses must be aligned?</a></li>
 <li><a href="#q-281"><span class="qv-number">Q281</span>How does an SGL string together data that is spread around?</a></li>
 <li><a href="#q-283"><span class="qv-number">Q283</span>When is PRP used, and when may SGL be used?</a></li>
+<li><a href="#q-354"><span class="qv-number">Q354</span>Where is metadata kept, and what changes when it is interleaved or separate?</a></li>
 <li><a href="#q-280"><span class="qv-number">Q280</span>What error appears when the data address is wrong?</a></li>
 </ol></nav>
 <article class="qv-question" id="q-276" data-question="276" data-merged="277"><span class="qv-anchor" id="q-277"></span><h2><span class="qv-number">Q276 · Q277</span>PRP2 is sometimes data and sometimes a list. How do you tell?</h2>
@@ -50,6 +51,13 @@ last_modified_at: 2026-12-20
 <h3>Easily confused</h3><p>Support for SGL does not mean support for every kind. Alignment, Bit Bucket and others have their own bits in SGLS.</p>
 <p class="qv-source">Read from: Base 2.4 <a href="/nvme/figure-reference/command/en/#figure-b92">Figure 92</a> (p. 139–140), <a href="/nvme/figure-reference/identify/en/#figure-b338">Figure 338</a> (p. 377–379), §4.3.2 (p. 160), §4.3.1 (p. 158)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/pointers.html#q-283">Detailed explanation with figures (Chinese)</a></p>
+</article>
+<article class="qv-question" id="q-354" data-question="354" data-merged=""><h2><span class="qv-number">Q354</span>Where is metadata kept, and what changes when it is interleaved or separate?</h2>
+<h3>Answer</h3><p>It depends on how the namespace was formatted. Metadata either follows the data of each LBA and travels with it, or sits in a separate buffer that MPTR in the command points to.</p>
+<h3>Why</h3><p>What reaches the media is the same; the difference is the layout in host memory. Together needs one pointer, while separate keeps the data neatly aligned.</p>
+<h3>Easily confused</h3><p>A command cannot choose for itself. Changing it takes a Format.</p>
+<p class="qv-source">Read from: NVM Command Set 1.3 §2.1.6 (p. 22), <a href="/nvme/figure-reference/maintenance/en/#figure-n91">Figure 91</a> (p. 63), <a href="/nvme/figure-reference/identify/en/#figure-n123">Figure 123</a> (p. 86); Base 2.4 <a href="/nvme/figure-reference/command/en/#figure-b93">Figure 93</a> (p. 140–141)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/pointers.html#q-354">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-280" data-question="280" data-merged="282 284 285"><span class="qv-anchor" id="q-282"></span><span class="qv-anchor" id="q-284"></span><span class="qv-anchor" id="q-285"></span><h2><span class="qv-number">Q280 · Q282 · Q284 · Q285</span>What error appears when the data address is wrong?</h2>
 <h3>Answer</h3><p>It depends on what is wrong. A bad format gives PRP Offset Invalid or one of the SGL status values. An address that cannot be accessed gives Data Transfer Error.</p>

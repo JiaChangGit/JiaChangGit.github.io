@@ -19,12 +19,16 @@ Count how often the data crosses a memory page boundary. With no crossing only P
 A command has room for two addresses, so short data is written directly and longer data through a list.
 
 Crossings count, not length. The same length may cross one more page when it does not start at the top of a page.
+--- answer
+看資料跨過幾次 memory page 的邊界。沒有跨過，只用 PRP1；跨過一次，PRP2 是第二頁；跨過兩次以上，PRP2 是 PRP List 的位置。命令裡沒有欄位說明是哪一種，controller 和 Host 各自用長度和起點推算。
+
+要算的是跨頁次數，不是長度。同樣的長度，起點不在頁首時，可能多跨一頁。
 --- figures
 B §4.1.1 F93 141-142 | PRP1 和 PRP2 的三個項目 | 三種情況各代表什麼
 B §4.3.1 F110-111 158 | 整張圖和 PBAO 欄位 | 一個 PRP 包含頁的位址和頁內的起點
 B §4.3.1 159 | Dependent on the command definition 開頭的那段 | 哪些 PRP 可以從頁的中間開始
 --- explain
-把記憶體想成一格一格大小相同的抽屜，每一格就是一個 memory page。資料放進去的時候，可能從第一格的中間開始：
+同樣是讀取兩頁的資料，有時候正常，有時候 controller 卻把資料寫到奇怪的地方。差別在起點：第二種從頁的中間開始，多跨了一頁。把記憶體想成一格一格大小相同的抽屉，每一格就是一個 memory page：
 
 ```draw 760 390 | 三種情況。第一列資料在同一頁，只用 PRP1。第二列跨過一次邊界，PRP1 指第一頁的起點，PRP2 指第二頁。第三列跨過三次邊界，PRP2 指向 PRP List，清單再列出後面的頁。
 text 10 34 "① 沒有跨頁" start
@@ -98,13 +102,17 @@ When one memory page of list is not enough, its last entry holds no data address
 Every entry has the same size, so the controller can jump to the one it needs without reading from the start, and may move later data first.
 
 Only the first piece of data and the first list may start inside a page. All other PRPs point to the top of a page.
+--- answer
+清單用完一個 memory page 還不夠時，最後一列不寫資料，改成寫下一頁清單的位置，一頁一頁接下去。清單每一列的大小固定，controller 可以直接跳到需要的那一列。
+
+只有第一段資料和第一張清單可以從頁的中間開始，其他的 PRP 都要對齊頁首。沒有對齊時，controller 應該回報 PRP Offset Invalid，但這是建議，不是必須。
 --- figures
 B §4.3.1 158 | Figure 111 後面的第一段 | 最後一列什麼時候改成指向下一張清單
 B §4.3.1 F112-113 159 | 兩張表的 Offset 那一欄 | 清單裡每一列的頁內起點都是 0
 B §4.3.1 159 | 最後兩段 | 各種 PRP 的對齊要求，清單要排滿
 B §4.3.1 F111 158 | PBAO 的說明和 Note | 沒有對齊時，controller 可以怎麼做
 --- explain
-很長的資料，一張清單寫不完，就像一本目錄接著下一本目錄：
+小筆讀寫都正常，一次讀很大的資料就出錯，而且每次都錯在差不多的位置。這通常是清單換頁的地方沒有接好。很長的資料，一張清單寫不完，就像一本目錄接著下一本目錄：
 
 ```draw 760 330 | PRP2 指向第一張清單，清單的前面幾列指向資料頁，最後一列指向第二張清單。第二張清單從頁首開始，繼續指向資料頁。第一張清單可以從頁的中間開始。
 box cmd 10 110 110 70 "命令\nPRP2" soft
@@ -164,13 +172,17 @@ An SGL consists of descriptors, each with an address and a length. When one segm
 Two kinds point onward. Segment means that more follow, and Last Segment means that the next segment is the final one.
 
 Last Segment speaks about the next segment, not about itself. The final segment may contain neither kind.
+--- answer
+SGL 由一個個 descriptor 組成，每個寫著位址和長度。一段寫不完，就用這一段的最後一個 descriptor 指到下一段。Segment 表示後面還有，Last Segment 表示下一段就是最後一段。
+
+Last Segment 說的是「下一段」是最後，不是自己是最後，最後一段裡不能再有這兩種 descriptor。讀取時還可以用 Bit Bucket 略過不需要的部分。
 --- figures
 B §4.3.2.1 F125 166 | 整張範例圖 | 三段 SGL 怎麼接起來，哪裡的資料被略過
 B §4.3.2 F117 161-162 | 各種類型 | 哪些描述資料，哪些描述下一段
 B §4.3.2 F121-122 163-164 | 兩張表的說明和 LEN 欄位 | 下一段在哪裡、有多長
 B §4.3.2 F120 163 | LEN 欄位 | 讀取時怎麼略過一部分資料
 --- explain
-規格附了一個讀取的例子。Host 只想要一部分資料，而且要分別放到三個地方。先看整張圖：
+應用程式一次讀取一大段，卻只需要其中三小塊，而且要分別放進三個不同的緩衝區。用 SGL 可以一筆命令做完。規格附了一個這樣的例子，先看整張圖：
 
 ```draw 760 370 | 三段 SGL。第一段有資料 A 和 Segment，指到第二段。第二段有資料 B、Bit Bucket 和 Last Segment，指到第三段。第三段只有資料 C。下方是讀出的資料，依序放到 A、B、略過、C。
 text 95 28 "第一段" middle
@@ -227,13 +239,17 @@ Over PCIe, Admin commands always use PRP. I/O commands may choose, provided that
 Each has its strength. PRP entries all have one size, which makes it easy to skip ahead. One SGL descriptor covers any length, which is shorter when the pieces are large and few.
 
 Support for SGL does not mean support for every kind. Alignment, Bit Bucket and others have their own bits in SGLS.
+--- answer
+在 PCIe 上，Admin 命令一定用 PRP。I/O 命令可以選，但 controller 要先在 SGLS 說明支援 SGL，每筆命令再用 PSDT 標明用哪一種。
+
+PRP 每一列大小固定，容易跳著讀；SGL 一個 descriptor 可以描述任意長度，資料塊大而少時比較省。支援 SGL 不表示每種都支援，對齊要求、Bit Bucket 這些，SGLS 還有各自的位元。
 --- figures
 B §4.1.1 F92 139-140 | PSDT 欄位 | 哪些命令一定用哪一種，每筆命令怎麼標示
 B §5.2.14.2.1 F338 377-379 | SGLS 的各個位元 | 有沒有支援、要不要對齊、支援哪些類型
 B §4.3.2 160 | 第三段之後 | 對齊要求、建議的 descriptor 數量
 B §4.3.1 158 | 第一段 | PRP 為什麼用固定的大小
 --- explain
-同一段資料，兩種寫法長得很不一樣。假設資料放在兩大塊連續的記憶體：
+把驅動程式從 PRP 改成 SGL，大筆傳輸變快了，小筆而零碎的卻變慢。兩種寫法各有適合的情況。假設資料放在兩大塊連續的記憶體，寫法長得很不一樣：
 
 ```draw 760 330 | 同一段資料的兩種描述。記憶體中有兩塊連續的資料，第一塊佔四頁，第二塊佔兩頁。PRP 要寫六列，每頁一列。SGL 只要兩個 descriptor，每塊一個。
 text 380 24 "記憶體裡的資料" middle
@@ -280,6 +296,65 @@ SGL 一定比 PRP 快 | 要看資料怎麼放，碎成很多塊時，descriptor 
 超過 SDT 就會失敗 | 它是建議值，超過時效能可能降低
 SGL 沒有對齊的問題 | 有的 controller 要求四個位元組對齊，要看 SGLS
 
+=== 354
+zh: metadata 放在哪裡？和資料放一起或分開有什麼差別？
+en: Where is metadata kept, and what changes when it is interleaved or separate?
+--- zh
+看 namespace 格式化時的選擇。一種是接在每個 LBA 的資料後面，一起傳；另一種是放在另一塊記憶體，用命令裡的 MPTR 指過去。
+
+兩種寫在媒體上的內容相同，差別在 Host 的記憶體怎麼排。放一起只要一個指標；分開放，資料的位址才會整齊。
+
+不能每筆命令自己選。要換，得重新 Format。
+--- en
+It depends on how the namespace was formatted. Metadata either follows the data of each LBA and travels with it, or sits in a separate buffer that MPTR in the command points to.
+
+What reaches the media is the same; the difference is the layout in host memory. Together needs one pointer, while separate keeps the data neatly aligned.
+
+A command cannot choose for itself. Changing it takes a Format.
+--- answer
+看 namespace 格式化時的選擇。接在每個 LBA 的資料後面，叫做 extended LBA，和資料用同一個指標一起傳；分開放，則由命令裡的 MPTR 指到另一塊記憶體。同一個 LBA 的 metadata 不能拆成兩邊。
+
+支援哪一種看 Identify Namespace 的 MC，目前用哪一種看 FLBAS。不能每筆命令自己選，要換得重新 Format。有保護資訊時，它就放在 metadata 裡。
+--- figures
+N §2.1.6 22 | 整節 | 兩種放法，以及不能拆開
+N §4.1.2 F91 63 | MSET 位元 | Format 時怎麼選
+B §4.1.1 F93 140-141 | MPTR 欄位 | 分開放時，從哪裡找到 metadata
+N §4.1.5.1 F123 86 | FLBAS 和 MC | 目前用哪一種，支援哪些
+--- explain
+從一台儲存系統換到另一台，同樣的讀取程式，資料卻每隔一段就錯位 8 個 bytes。兩邊的 LBA 都是 4 KiB，也都有 8 bytes 的 metadata，差在放的位置：
+
+```draw 760 250 | 兩種放法。放在一起：每個 LBA 的資料後面接著它的 metadata。分開放：資料連續排列，metadata 集中在另一塊記憶體。
+text 10 46 "① 放在一起" start strong
+box a0 130 24 150 40 "資料 0" soft
+box m0 280 24 40 40 "M0" accent
+box a1 320 24 150 40 "資料 1" soft
+box m1 470 24 40 40 "M1" accent
+box a2 510 24 150 40 "資料 2" soft
+box m2 660 24 40 40 "M2" accent
+text 415 92 "只要一個指標，但資料不會剛好對齊" middle muted
+text 10 156 "② 分開放" start strong
+box b0 130 134 150 40 "資料 0" soft
+box b1 280 134 150 40 "資料 1" soft
+box b2 430 134 150 40 "資料 2" soft
+box n0 620 134 40 40 "M0" accent
+box n1 660 134 40 40 "M1" accent
+box n2 700 134 40 40 "M2" accent
+text 355 202 "資料由 Data Pointer 指到" middle muted
+text 680 202 "MPTR 指到" middle muted
+caption 依 NVM Command Set 1.3 §2.1.6 繪製。M0 是第 0 個 LBA 的 metadata。
+```
+
+① 讀回來的資料，每個 LBA 後面都夾著 metadata，程式如果當成連續的資料來用，就會像開頭那樣錯位。② 的資料是連續的，應用程式可以直接使用，代價是要多管理一塊記憶體。
+
+兩種只是傳輸方式不同，寫入時，controller 都要把同一個 LBA 的資料和 metadata 當成一體。
+
+換到新的裝置時，先讀 FLBAS 確認是哪一種，再決定緩衝區要留多大：① 的長度要把 metadata 算進去。用保護資訊時，要不要由 Host 提供，還看命令裡的 PRACT，見 [[Q326]]。
+--- confuse
+每筆命令可以自己決定放哪裡 | 由 namespace 的格式決定，要換得重新 Format
+MPTR 每次都要填 | 只有分開放的格式才會用到
+metadata 就是保護資訊 | 保護資訊只是其中一種用途，其餘的部分可以給應用程式使用
+放在一起時，一次傳輸的長度和 LBA 大小剛好成倍數 | 還要加上每個 LBA 的 metadata
+
 === 280 282 284 285
 zh: 資料的位址填錯了，會看到什麼錯誤？
 en: What error appears when the data address is wrong?
@@ -295,6 +370,10 @@ It depends on what is wrong. A bad format gives PRP Offset Invalid or one of the
 The controller sees only whether the rules were followed and whether the address can be reached. It does not know where you meant the data to go.
 
 The dangerous case is a legal address that is not the one you wanted. The command succeeds and the data lands elsewhere.
+--- answer
+要看錯在哪裡。格式不對，會得到 PRP Offset Invalid 或 SGL 的幾種 Status；位址根本存取不到，會得到 Data Transfer Error。
+
+controller 只看得出寫法合不合規則，以及那個位址能不能存取，不知道你原本想放在哪裡。最危險的是位址合法、卻不是你要的那一個：命令會成功，資料則寫到別的地方。
 --- figures
 B §4.2.3.1 F103 147-149 | Data Transfer Error、各種 SGL 的 Status、PRP Offset Invalid | 每一種 Status 指的是哪裡錯
 B §4.3.2 F114 161 | 整張表 | SGL 哪些錯誤一定要回報、回報什麼
@@ -302,7 +381,7 @@ B §4.3.2 160 | If the requested data transfer length exceeds 開頭的那段 | 
 B §4.3.1 F111 158 | Note | PRP 沒對齊時，controller 可以不回報
 B §5.2.13.1.2 F212 219 | PEL 欄位 | 怎麼找到出錯的是哪一個欄位
 --- explain
-controller 拿到一個指標，會經過幾道關卡。錯誤停在哪一關，就得到哪一種結果：
+讀取命令成功了，應用程式卻拿到全部是 0 的資料，過一會兒另一個程式還當掉。資料其實讀出來了，只是放到了別人的記憶體。controller 拿到一個指標，會經過幾道關卡，錯誤停在哪一關，就得到哪一種結果：
 
 ```draw 760 380 | 指標依序經過三道關卡。第一關看格式，不合就是 PRP Offset Invalid 或 SGL 類 Status。第二關看長度夠不夠，SGL 太短是 Data SGL Length Invalid。第三關實際存取，失敗是 Data Transfer Error。全部通過就成功，但資料可能到了錯的地方。
 box s 10 40 150 60 "PRP 或 SGL" soft

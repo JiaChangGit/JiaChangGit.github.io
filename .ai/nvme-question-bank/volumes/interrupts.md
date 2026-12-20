@@ -19,13 +19,17 @@ It can be shared. When a CQ is created, IV names its vector, and several CQs may
 When shared, an interrupt says only that one of these CQs may have something new, so the host looks at all of them.
 
 IV says which vector, and IEN says whether to use it. With IEN at 0, new results in this CQ raise no interrupt.
+--- answer
+可以共用。建立 CQ 時用 IV 指定它用哪一個 vector，好幾個 CQ 可以指定同一個。使用 MSI-X 時，規格建議每個 CQ 各用一個。共用時，中斷只說明「這幾個 CQ 裡可能有新結果」，Host 要每個都看一遍。
+
+IV 說明用哪一個，IEN 說明要不要用。IEN 是 0 時，這個 CQ 有新結果也不會發中斷。
 --- figures
 B §5.3.1 F573 528 | IV 和 IEN 欄位 | 建立 CQ 時，怎麼指定中斷
 P §3.2 F7 11 | IV 欄位 | 可以填的範圍，不同中斷方式的限制
 P §3.5 13 | 第二段 | 四種中斷方式，建議用 MSI-X
 P §3.8.4 24 | 表格下面的 Note | 建議每個 CQ 各用一個 vector
 --- explain
-把 vector 想成門鈴。每個 CQ 是一間房間，按哪一個門鈴，在建立 CQ 的時候就決定了：
+系統有 64 個 CPU 核心、64 個 CQ，中斷卻全部落在同一個核心上，那個核心一直滿載。先看這些 CQ 指定了哪個 vector。把 vector 想成門鈴，每個 CQ 是一間房間，按哪一個門鈴，在建立 CQ 的時候就決定了：
 
 ```draw 760 296 | 左邊各用一個 vector，三個 CQ 對應三個 vector，中斷一到就知道是哪個 CQ。右邊共用，三個 CQ 都用同一個 vector，Host 收到中斷後要檢查三個 CQ。
 text 180 24 "① 各用一個" middle
@@ -83,13 +87,17 @@ No. Masking holds back only the reminder. The controller still writes each CQE t
 Masking lets the host work without being interrupted again and again.
 
 What is owed is one bit, not a count. Ten completions while masked may bring a single interrupt afterwards, so the host reads the CQ until nothing new is left.
+--- answer
+不會。遮蔽只擋住提醒，controller 照樣把 CQE 寫進 CQ。MSI-X 會把欠著的提醒記在 Pending 位元，解除遮蔽後再送出。
+
+欠著的只有一個位元，不是次數。遮蔽期間完成十筆，解除後也可能只有一次中斷，所以 Host 要把 CQ 看到沒有新結果為止。
 --- figures
 P §3.5.2 15 | When generating an MSI-X message 開頭的那段 | 發中斷前檢查哪兩個遮蔽，以及欠著時怎麼記
 P §3.5.2 16 | 第一段 | 建議處理 CQ 時先遮蔽
 P §3.8.4.2 F44 24-25 | FM 欄位 | 一次遮蔽全部和逐一遮蔽的關係
 B §4.2.4 156 | 第一段 | Host 怎麼判斷 CQE 是不是新的
 --- explain
-看一段時間裡發生的事。上面是 CQ 的內容，下面是提醒：
+程式在解除遮蔽之後，每收到一次中斷只處理一筆結果，跑久了就有命令一直等不到完成。問題不在遮蔽，而在處理的方式。看一段時間裡發生的事，上面是 CQ 的內容，下面是提醒：
 
 ```draw 760 306 | 時間由左到右。Host 遮蔽中斷後，controller 仍然寫入三筆 CQE，並把 Pending 設為 1。Host 解除遮蔽，controller 送出一次中斷，Host 讀完三筆。
 text 10 64 "CQ 的內容" start
@@ -147,13 +155,17 @@ No. Its CD bit decides only whether this vector takes part in coalescing. Settin
 There are two places to keep an interrupt away. To hold it back for a while, use the MSI-X mask. To do without it, set IEN to 0 when the CQ is created.
 
 The name Vector Configuration suggests more than it offers. Coalescing is the only thing it sets.
+--- answer
+不行。它的 CD 位元只決定這個 vector 要不要參加合併，設成 1 之後，中斷反而可能來得更多、更快。
+
+想讓中斷不要來，有兩個地方。暫時擋住用 MSI-X 的遮蔽；完全不用中斷，在建立 CQ 時把 IEN 設成 0，改成自己定期讀 CQ。
 --- figures
 B §5.2.30.2.2 F544 515 | CD 和 IV 欄位 | 這個 Feature 只有一個設定
 B §5.2.30.2.1 F543 514-515 | TIME 和 THR 欄位 | 合併的條件在另一個 Feature
 P §3.5.2 15-16 | MSI-X 的遮蔽 | 真正擋住中斷的地方
 B §5.3.1 F573 528 | IEN 欄位 | 整個 CQ 要不要使用中斷
 --- explain
-一個中斷從產生到送達，會經過三個開關，每個開關由不同的地方控制：
+想讓某個 queue 安靜一點，把它的 CD 設成 1，中斷反而變多了。CD 關掉的是合併，不是中斷。一個中斷從產生到送達，會經過三個開關，每個開關由不同的地方控制：
 
 ```draw 760 300 | CQE 寫入後依序經過三個開關。IEN 決定這個 CQ 用不用中斷；合併決定要不要等幾筆再一起發，CD 可以讓某個 vector 跳過等待；遮蔽決定現在能不能送出。全部通過才到達 Host。
 box q 10 110 90 60 "寫入\nCQE"
@@ -189,6 +201,58 @@ CD 設成 1 可以減少中斷次數 | 剛好相反，不合併通常會更多�
 中斷太多，就把 vector 遮起來不管 | 遮蔽期間要自己讀 CQ，否則結果會一直放著
 不使用中斷的 CQ 沒有用處 | 用 polling 的 Host 會刻意這樣設，換取較低的延遲
 
+=== 364
+zh: 不用中斷、改用 polling，什麼時候比較好？
+en: When is polling better than interrupts?
+--- zh
+命令很快就完成、而且一直有新命令的時候。Host 自己不停地看 CQ，省掉等待中斷和切換工作的時間。
+
+代價是 CPU 一直在忙，就算沒有新結果也一樣。命令不多的時候，用中斷比較划算。
+
+做法是建立 CQ 時把 IEN 設成 0。controller 照常寫 CQE，只是不會提醒。
+--- en
+When commands finish very quickly and keep coming. The host looks at the CQ itself and saves the time of waiting for an interrupt and switching tasks.
+
+The price is a CPU that is always busy, even when nothing is new. With few commands, interrupts are the better deal.
+
+To do it, create the CQ with IEN set to 0. The controller writes each CQE as usual but sends no reminder.
+--- answer
+命令很快就完成、而且一直有新命令的時候，polling 的延遲比較低，因為省掉了中斷送達和切換工作的時間。代價是 CPU 要一直看 CQ，沒有新結果時也在忙，所以命令不多時用中斷比較划算。
+
+做法是建立 CQ 時把 IEN 設成 0。controller 照常寫 CQE，Host 靠 Phase Tag 判斷有沒有新結果。什麼時候該用哪一種，規格沒有規定，這是實務上的選擇。
+--- figures
+B §5.3.1 F573 528 | IEN 欄位 | 建立 CQ 時決定要不要用中斷
+B §4.2.4 155-156 | Phase Tag 的規則 | 沒有中斷時，怎麼知道有新結果
+P §3.5 13 | 第二、三段 | 中斷和合併各自的取捨
+--- explain
+一張交易系統的 SSD，讀取本身只要十幾微秒，應用程式量到的延遲卻多了一倍。多出來的時間花在「被叫醒」。把兩種做法放在同一條時間軸上：
+
+```draw 760 250 | 兩條時間軸。用中斷：命令完成後，經過中斷送達、切換工作，Host 才處理。用 polling：Host 一直在看，命令完成就立刻處理。
+text 10 52 "① 用中斷" start strong
+box a1 110 30 220 40 "CPU 去做別的事" dash
+line 330 20 330 180 dash accent
+text 330 204 "寫好 CQE" middle accent
+box a2 334 30 100 40 "中斷送達"
+box a3 438 30 110 40 "切換工作"
+box a4 552 30 100 40 "處理結果" soft
+text 10 142 "② polling" start strong
+box b1 110 120 220 40 "CPU 一直看 CQ"
+box b2 334 120 100 40 "處理結果" soft
+text 450 146 "省下中間的時間，\nCPU 卻一直不能休息" start muted
+caption 示意圖，長度不代表實際時間。
+```
+
+① 的 CPU 在等待時可以做別的事，命令少的時候最省。② 沒有等待的時間，但 CPU 完全被占住，命令少的時候就是浪費。
+
+所以常見的做法是混合使用。延遲要求高的 queue 用 ②，其他的 queue 用 ①；這也是 IEN 放在每個 CQ 裡、而不是整個 controller 共用的好處。
+
+用 ② 時有兩件事要注意。Host 仍然要更新 CQ Head Doorbell，不然 CQ 會滿（[[Q28]]）。Admin Queue 的命令不多，還有等待事件的 AER，通常維持用中斷。
+--- confuse
+IEN 是 0，命令就不會完成 | CQE 照樣會寫進 CQ，只是沒有提醒
+polling 一定比較快 | 命令很少或本身就很慢時，省下的時間不明顯，CPU 卻一直在忙
+一個 controller 只能選一種 | 每個 CQ 分開設定，可以混用
+polling 就不用寫 CQ Doorbell | 還是要寫，controller 才知道哪些格子可以再用
+
 === 293 294 295
 zh: 想換 vector、刪除 CQ，或重設之後，中斷要怎麼處理？
 en: What happens to interrupts when a vector is changed, a CQ deleted or the controller reset?
@@ -204,6 +268,10 @@ The vector of a CQ is fixed at creation. To change it, delete the CQ and create 
 A Controller Reset deletes every I/O CQ, but the MSI-X table belongs to the PCI registers and stays. After an FLR or a Conventional Reset both sides have to be set up again.
 
 Do not forget coalescing. It is off by default and, unless saved, has to be set again after a reset.
+--- answer
+CQ 用哪個 vector，建立之後就不能改，要換就得刪掉重建。沒有其他 CQ 使用這個 vector 了，才可以收回它。
+
+Controller Reset 會刪除所有 I/O CQ，但 MSI-X 的表屬於 PCI 暫存器，會保留；FLR 和 Conventional Reset 則兩邊都要重新設定。合併的預設是關閉，沒有保存的話，重設後要再設一次。
 --- figures
 B §5.3.1 F573 528 | IV 和 IEN 欄位 | 中斷的設定只在建立 CQ 時指定
 P §3.3 11 | 第二段 | 哪些重設會清掉 PCI 暫存器
@@ -211,7 +279,7 @@ B §3.7.2 122-123 | 動作清單 | 所有 I/O CQ 都會刪除
 B §5.2.30.2.1 514 | 最後一段 | 換了中斷方式，合併要重新設定
 B §5.2.30.2.1 F543 515 | TIME 和 THR 的重設值 | 重設後回到不合併
 --- explain
-中斷的設定分在三個地方，發生同一件事，三個地方的結果各不相同：
+重設之後重新初始化，Admin 命令都正常，I/O 卻一個中斷都沒有。中斷的設定分在三個地方，發生同一件事，三個地方的結果各不相同：
 
 ```draw 760 296 | 三個地方的設定在不同事件後的結果。CQ 的 IV 和 IEN：刪除 CQ、Controller Reset、FLR 都會消失。MSI-X 的表：刪除 CQ 和 Controller Reset 後保留，FLR 後要重新設定。合併設定：刪除 CQ 後保留，兩種重設後都回到預設。
 text 100 40 "設定在哪裡" middle muted
@@ -261,13 +329,17 @@ Either can be normal. For a result without an interrupt, check IEN, masking and 
 Interrupts and CQEs do not pair up one to one. An interrupt says that something may be new, and the Phase Tag tells whether it is.
 
 Before calling it a controller fault, make sure that all three switches are open, that an unread CQE is in the CQ, and that no reminder came after a long enough wait.
+--- answer
+兩種都可能是正常的，因為中斷和 CQE 不是一對一。有結果沒中斷，先查 IEN、遮蔽和合併；有中斷沒結果，多半是 Host 在前一次已經順手讀完了。
+
+要說是 controller 的問題，得先確認三個開關都打開，CQ 裡有還沒讀過的 CQE，而且等夠久了仍然沒有提醒。
 --- figures
 P §3.5.1 14 | IS 位元的三個條件 | 舊式中斷和 MSI 在什麼條件下會發
 P §3.5.2 15-16 | 發送前的檢查和 Pending | MSI-X 什麼時候會先欠著
 B §5.2.30.2.1 514 | 第二段 | 合併可能讓中斷一直延後
 B §4.2.4 156-157 | Phase Tag 的規則 | 怎麼確認 CQ 裡有沒有新結果
 --- explain
-遇到兩邊對不起來，先別猜。從左上角開始，跟著圖走一遍：
+記錄顯示收到一百次中斷，卻處理了一百二十筆結果；另一次剛好相反，收到中斷卻找不到新的 CQE。遇到兩邊對不起來，先別猜，從左上角開始，跟著圖走一遍：
 
 ```draw 760 384 | 判斷流程。先看 CQ 有沒有新的 CQE。沒有，那是多餘的中斷，正常。有，依序檢查 IEN 是不是 0、vector 有沒有被遮蔽、是否在合併等待。都不是，才往 controller 或平台查。
 box s 20 30 220 60 "① CQ 裡有新的 CQE 嗎？\n看 Phase Tag" accent
