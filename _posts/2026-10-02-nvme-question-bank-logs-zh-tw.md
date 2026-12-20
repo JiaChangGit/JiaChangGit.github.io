@@ -82,7 +82,7 @@ last_modified_at: 2026-12-20
 <h3>答案</h3><p>盡量收到最大的那一區。每一區都從同一個起點開始，大的包含小的，內容也比較完整。</p>
 <h3>原因</h3><p>分區是為了先用小的判斷是不是同一種問題，需要深入時再看大的，不必每次都傳一大份。</p>
 <h3>容易搞混</h3><p>第四區最大，但 Host 要先用 Host Behavior Support 表示看得懂，controller 才會準備。</p>
-<p class="qv-source">答案來自：Base 2.4 §8.1.30（733–734 頁）、Figure 220（232 頁）、Figure 491（475 頁）</p>
+<p class="qv-source">答案來自：Base 2.4 §8.1.30（733–734 頁）、Figure 220（232 頁）、Figure 491（476 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/logs.html#q-344">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-078" data-question="78" data-merged="210"><h2><span class="qv-number">Q78 · Q210</span>記錄滿了，舊的會不會不見？</h2>

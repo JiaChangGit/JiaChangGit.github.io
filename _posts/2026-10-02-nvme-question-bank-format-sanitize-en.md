@@ -19,6 +19,7 @@ last_modified_at: 2026-12-20
 <nav class="qv-list" id="question-index" aria-label="Questions in this volume"><ol>
 <li><a href="#q-119"><span class="qv-number">Q119</span>How do Format, Secure Erase and Sanitize differ?</a></li>
 <li><a href="#q-118"><span class="qv-number">Q118</span>How do you find out which erase methods a device supports?</a></li>
+<li><a href="#q-348"><span class="qv-number">Q348</span>Which sanitize method should be used, and what does each suit?</a></li>
 <li><a href="#q-120"><span class="qv-number">Q120</span>What does Format change, and what must be read again afterwards?</a></li>
 <li><a href="#q-121"><span class="qv-number">Q121</span>Why is a Format command usually rejected?</a></li>
 <li><a href="#q-122"><span class="qv-number">Q122</span>Which commands may be sent while a Format or sanitize is running?</a></li>
@@ -43,6 +44,13 @@ last_modified_at: 2026-12-20
 <h3>Easily confused</h3><p>Support for Overwrite does not mean that one namespace can be erased with it.</p>
 <p class="qv-source">Read from: Base 2.4 <a href="/nvme/figure-reference/identify/en/#figure-b338">Figure 338</a> (p. 352–353), <a href="/nvme/figure-reference/identify/en/#figure-b338">Figure 338</a> (p. 373), <a href="/nvme/figure-reference/identify/en/#figure-b338">Figure 338</a> (p. 361–362), <a href="/nvme/figure-reference/logs/en/#figure-b217">Figure 217</a> (p. 228–229), §5.2.27 (p. 452)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/format-sanitize.html#q-118">Detailed explanation with figures (Chinese)</a></p>
+</article>
+<article class="qv-question" id="q-348" data-question="348" data-merged=""><h2><span class="qv-number">Q348</span>Which sanitize method should be used, and what does each suit?</h2>
+<h3>Answer</h3><p>First see which ones the device supports, then whether a rule names one. Crypto Erase replaces the key, so the old data can no longer be decoded. Block Erase uses the media&#x27;s own erase. Overwrite writes a given pattern over everything.</p>
+<h3>Why</h3><p>All three must make the data unreadable. They differ in how, and so in time and wear.</p>
+<h3>Easily confused</h3><p>For a single namespace there is no choice: only Crypto Erase is available.</p>
+<p class="qv-source">Read from: Base 2.4 §8.1.27.2 (p. 713–715), <a href="/nvme/figure-reference/identify/en/#figure-b338">Figure 338</a> (p. 361–362), <a href="/nvme/figure-reference/maintenance/en/#figure-b312">Figure 312</a> (p. 317)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/format-sanitize.html#q-348">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-120" data-question="120" data-merged="124"><span class="qv-anchor" id="q-124"></span><h2><span class="qv-number">Q120 · Q124</span>What does Format change, and what must be read again afterwards?</h2>
 <h3>Answer</h3><p>It changes the LBA data size, the size and transfer method of metadata, and whether protection information is used. The existing data is also gone.</p>

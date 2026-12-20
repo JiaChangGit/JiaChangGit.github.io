@@ -24,6 +24,7 @@ last_modified_at: 2026-12-20
 <li><a href="#q-112"><span class="qv-number">Q112</span>How many CQEs follow an Abort, and in what order?</a></li>
 <li><a href="#q-113"><span class="qv-number">Q113</span>After a timeout, what can be done to recover, and is there a fixed order?</a></li>
 <li><a href="#q-115"><span class="qv-number">Q115</span>After a reset, what becomes of unfinished commands, and may they be sent again?</a></li>
+<li><a href="#q-347"><span class="qv-number">Q347</span>After losing contact, how long must the host wait before resending a write on another path?</a></li>
 </ol></nav>
 <article class="qv-question" id="q-117" data-question="117" data-merged=""><h2><span class="qv-number">Q117</span>A command does not finish. How do you see where it is stuck?</h2>
 <h3>Answer</h3><p>Follow the path of the command and look for evidence at each step: was the doorbell written, has SQHD passed it, is there a new CQE for it in the CQ, and did the host process that entry?</p>
@@ -73,6 +74,13 @@ last_modified_at: 2026-12-20
 <h3>Easily confused</h3><p>A sanitize in the background is not affected. Look up its progress separately.</p>
 <p class="qv-source">Read from: Base 2.4 §3.7.2 (p. 122–123), §3.4.5 (p. 105), §9.6.3 (p. 829–831), Figure 891 (p. 838–839)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/recovery.html#q-115">Detailed explanation with figures (Chinese)</a></p>
+</article>
+<article class="qv-question" id="q-347" data-question="347" data-merged=""><h2><span class="qv-number">Q347</span>After losing contact, how long must the host wait before resending a write on another path?</h2>
+<h3>Answer</h3><p>Two waits. First until it is certain that the controller has noticed the loss too, then until it has stopped the commands it was holding.</p>
+<h3>Why</h3><p>The first depends on the Keep Alive time, twice or three times as long according to the kind in use. The second is given by the CQT field. Without it the host decides, and the specification mentions 10 seconds as an example.</p>
+<h3>Easily confused</h3><p>Reads need no wait, because repeating them changes nothing.</p>
+<p class="qv-source">Read from: Base 2.4 §9.6.2.1 (p. 827–828), §9.6.3 (p. 829–831), <a href="/nvme/figure-reference/identify/en/#figure-b338">Figure 338</a> (p. 366)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/recovery.html#q-347">Detailed explanation with figures (Chinese)</a></p>
 </article>
 </main></div>
 <script>

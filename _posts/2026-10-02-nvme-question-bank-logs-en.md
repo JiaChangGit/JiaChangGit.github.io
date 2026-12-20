@@ -82,7 +82,7 @@ last_modified_at: 2026-12-20
 <h3>Answer</h3><p>Collect up to the largest one where possible. Every area starts at the same point, so a larger one contains the smaller ones and tells more.</p>
 <h3>Why</h3><p>The split lets someone first judge from a small one whether the problem is already known, and look at a large one only when needed.</p>
 <h3>Easily confused</h3><p>The fourth area is the largest, but the controller prepares it only after the host declares support through Host Behavior Support.</p>
-<p class="qv-source">Read from: Base 2.4 §8.1.30 (p. 733–734), Figure 220 (p. 232), Figure 491 (p. 475)</p>
+<p class="qv-source">Read from: Base 2.4 §8.1.30 (p. 733–734), Figure 220 (p. 232), Figure 491 (p. 476)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/logs.html#q-344">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-078" data-question="78" data-merged="210"><h2><span class="qv-number">Q78 · Q210</span>Do old entries disappear when a log is full?</h2>

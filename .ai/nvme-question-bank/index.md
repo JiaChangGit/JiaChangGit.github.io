@@ -11,13 +11,13 @@
 ## Doorbell、Phase Tag 與 CQ 滿載 | Doorbells, the Phase Tag and a full CQ
 22 24 26 28 23 336
 ## 錯誤：看懂命令為什麼失敗 | Errors: understanding why a command failed
-94 96 97 104 99 100 106
+94 96 346 97 104 99 100 106
 ## Feature：讀取和修改 controller 的設定 | Features: reading and changing controller settings
 54 57 56 66 55 58 59 60 62 342 64 341 65
 ## 韌體更新與 Boot Partition | Firmware update and Boot Partitions
 136 137 139 144 142 141 146 147
 ## Format 與 Sanitize：改格式和清除資料 | Format and Sanitize: changing the format and erasing data
-119 118 120 121 122 123 128 127 130 131 133 134
+119 118 348 120 121 122 123 128 127 130 131 133 134
 ## 省電、溫度與 SMART 健康狀態 | Power states, temperature and SMART health
 188 190 191 193 200 196 197 198
 ## Identify：認識 controller 和 namespace | Identify: getting to know controllers and namespaces
@@ -43,7 +43,9 @@
 ## I/O Queue 的建立與刪除 | Creating and deleting I/O queues
 12 16 11 13 15 17 19 335
 ## 恢復：命令沒有回應時怎麼辦 | Recovery: what to do when a command does not answer
-117 116 107 110 112 113 115
+117 116 107 110 112 113 115 347
+## Reservation：多台 Host 共用一個 namespace | Reservations: several hosts sharing one namespace
+329 330 331 332 333
 ## 關機、斷電與重設之後 | Shutdown, power loss and after a reset
 182 183 184 186 187 175 176
 ## 安全：上鎖、解鎖與禁止命令 | Security: locking, unlocking and prohibiting commands

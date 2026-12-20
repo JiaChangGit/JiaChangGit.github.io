@@ -19,6 +19,7 @@ last_modified_at: 2026-12-20
 <nav class="qv-list" id="question-index" aria-label="本冊題目"><ol>
 <li><a href="#q-119"><span class="qv-number">Q119</span>Format、Secure Erase 和 Sanitize 差在哪裡？</a></li>
 <li><a href="#q-118"><span class="qv-number">Q118</span>怎麼知道裝置支援哪些清除方法？</a></li>
+<li><a href="#q-348"><span class="qv-number">Q348</span>Sanitize 要選哪一種方法？三種各適合什麼？</a></li>
 <li><a href="#q-120"><span class="qv-number">Q120</span>Format 會改變什麼？做完之後要重新讀哪些資料？</a></li>
 <li><a href="#q-121"><span class="qv-number">Q121</span>Format 被拒絕，通常是什麼原因？</a></li>
 <li><a href="#q-122"><span class="qv-number">Q122</span>Format 或清除進行中，還能送哪些命令？</a></li>
@@ -43,6 +44,13 @@ last_modified_at: 2026-12-20
 <h3>容易搞混</h3><p>裝置支援 Overwrite，不表示可以用它清除單一 namespace。</p>
 <p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（352–353 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（373 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（361–362 頁）、<a href="/nvme/figure-reference/logs/zh-tw/#figure-b217">Figure 217</a>（228–229 頁）、§5.2.27（452 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/format-sanitize.html#q-118">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-348" data-question="348" data-merged=""><h2><span class="qv-number">Q348</span>Sanitize 要選哪一種方法？三種各適合什麼？</h2>
+<h3>答案</h3><p>先看裝置支援哪幾種，再看規定有沒有指定。Crypto Erase 換掉金鑰，原來的資料就解不開；Block Erase 用媒體自己的抹除方式；Overwrite 用指定的內容寫過去。</p>
+<h3>原因</h3><p>三種都要讓資料讀不回來，差在怎麼做到，所以花的時間和對媒體的損耗不同。</p>
+<h3>容易搞混</h3><p>只清除單一 namespace 時沒有得選，只能用 Crypto Erase。</p>
+<p class="qv-source">答案來自：Base 2.4 §8.1.27.2（713–715 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（361–362 頁）、<a href="/nvme/figure-reference/maintenance/zh-tw/#figure-b312">Figure 312</a>（317 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/format-sanitize.html#q-348">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-120" data-question="120" data-merged="124"><span class="qv-anchor" id="q-124"></span><h2><span class="qv-number">Q120 · Q124</span>Format 會改變什麼？做完之後要重新讀哪些資料？</h2>
 <h3>答案</h3><p>它改變 LBA 資料的大小、metadata 的大小和傳送方式，以及要不要用保護資訊。原來的資料也會不見。</p>

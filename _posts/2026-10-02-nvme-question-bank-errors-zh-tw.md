@@ -19,6 +19,7 @@ last_modified_at: 2026-12-20
 <nav class="qv-list" id="question-index" aria-label="本冊題目"><ol>
 <li><a href="#q-094"><span class="qv-number">Q94</span>Status 的名稱很像時，怎麼知道該改哪裡？</a></li>
 <li><a href="#q-096"><span class="qv-number">Q96</span>Data Transfer Error、Internal Error、Namespace Not Ready，問題各在哪裡？</a></li>
+<li><a href="#q-346"><span class="qv-number">Q346</span>命令讀到有錯的資料，哪些 Status 表示資料不能用？</a></li>
 <li><a href="#q-097"><span class="qv-number">Q97</span>命令被中止時，怎麼從 Status 看出是誰造成的？</a></li>
 <li><a href="#q-104"><span class="qv-number">Q104</span>一筆命令失敗，會不會影響其他命令？</a></li>
 <li><a href="#q-099"><span class="qv-number">Q99</span>命令失敗了，Error Information log 一定會多一筆紀錄嗎？</a></li>
@@ -38,6 +39,13 @@ last_modified_at: 2026-12-20
 <h3>容易搞混</h3><p>CSTS.RDY 為 1，只表示 controller 準備好了，不保證 namespace 也好了。</p>
 <p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/command/zh-tw/#figure-b103">Figure 103</a>（147 頁）、<a href="/nvme/figure-reference/command/zh-tw/#figure-b103">Figure 103</a>（150 頁）、§9.3（825 頁）、§9.4（825 頁）、§3.5.3（110 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/errors.html#q-096">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-346" data-question="346" data-merged=""><h2><span class="qv-number">Q346</span>命令讀到有錯的資料，哪些 Status 表示資料不能用？</h2>
+<h3>答案</h3><p>看 Media and Data Integrity Errors 這一類。Unrecovered Read Error 是媒體上的資料救不回來；名稱裡有 Check Error 的，是資料讀得出來，但和保護資訊對不上。</p>
+<h3>原因</h3><p>兩種都不能使用讀到的資料。前者要從別的備份找，後者還要查資料在哪一段被改壞。</p>
+<h3>容易搞混</h3><p>同一類裡的 Compare Failure 和 Deallocated or Unwritten Logical Block 不是資料壞掉。</p>
+<p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/command/zh-tw/#figure-b107">Figure 107</a>（154–155 頁）、§9.4（825 頁）；NVM Command Set 1.3 §5.9（165 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/errors.html#q-346">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-097" data-question="97" data-merged=""><h2><span class="qv-number">Q97</span>命令被中止時，怎麼從 Status 看出是誰造成的？</h2>
 <h3>答案</h3><p>被中止的命令，Status 會直接說明原因：Host 要求中止、SQ 被刪除、同組的另一筆命令失敗，或即將斷電。</p>

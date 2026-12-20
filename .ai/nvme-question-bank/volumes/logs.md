@@ -426,7 +426,7 @@ The fourth area is the largest, but the controller prepares it only after the ho
 --- figures
 B §8.1.30 733-734 | 三個階段和資料區的說明 | 為什麼分區，各區的用途
 B §5.2.13.1.8 F220 232 | MCDA 欄位 | Host 可以限制擷取到哪一區
-B §5.2.30.1.15 F491 475 | ETDAS 欄位 | 第四區要 Host 先表示支援
+B §5.2.30.1.15 F491 476 | ETDAS 欄位 | 第四區要 Host 先表示支援
 --- explain
 收一次遙測要花好幾分鐘，現場人員問能不能只收前面一小段。先看各區的關係，再決定：
 

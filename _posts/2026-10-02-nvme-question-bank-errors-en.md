@@ -19,6 +19,7 @@ last_modified_at: 2026-12-20
 <nav class="qv-list" id="question-index" aria-label="Questions in this volume"><ol>
 <li><a href="#q-094"><span class="qv-number">Q94</span>When status names look alike, how do you know what to correct?</a></li>
 <li><a href="#q-096"><span class="qv-number">Q96</span>Where is the problem with Data Transfer Error, Internal Error and Namespace Not Ready?</a></li>
+<li><a href="#q-346"><span class="qv-number">Q346</span>Which statuses mean that the data read cannot be used?</a></li>
 <li><a href="#q-097"><span class="qv-number">Q97</span>When a command is aborted, how does the status tell who caused it?</a></li>
 <li><a href="#q-104"><span class="qv-number">Q104</span>Does one failed command affect the others?</a></li>
 <li><a href="#q-099"><span class="qv-number">Q99</span>Does every failed command add an entry to the Error Information log?</a></li>
@@ -38,6 +39,13 @@ last_modified_at: 2026-12-20
 <h3>Easily confused</h3><p>CSTS.RDY of 1 says that the controller is ready. It does not promise that the namespaces are.</p>
 <p class="qv-source">Read from: Base 2.4 <a href="/nvme/figure-reference/command/en/#figure-b103">Figure 103</a> (p. 147), <a href="/nvme/figure-reference/command/en/#figure-b103">Figure 103</a> (p. 150), §9.3 (p. 825), §9.4 (p. 825), §3.5.3 (p. 110)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/errors.html#q-096">Detailed explanation with figures (Chinese)</a></p>
+</article>
+<article class="qv-question" id="q-346" data-question="346" data-merged=""><h2><span class="qv-number">Q346</span>Which statuses mean that the data read cannot be used?</h2>
+<h3>Answer</h3><p>Look at the Media and Data Integrity Errors. Unrecovered Read Error means the data on the media could not be recovered. The ones named Check Error mean the data could be read but does not match its protection information.</p>
+<h3>Why</h3><p>Neither kind of data may be used. The first needs another copy; the second also raises the question of where the data was altered.</p>
+<h3>Easily confused</h3><p>Compare Failure and Deallocated or Unwritten Logical Block belong to the same type but do not mean damaged data.</p>
+<p class="qv-source">Read from: Base 2.4 <a href="/nvme/figure-reference/command/en/#figure-b107">Figure 107</a> (p. 154–155), §9.4 (p. 825); NVM Command Set 1.3 §5.9 (p. 165)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/errors.html#q-346">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-097" data-question="97" data-merged=""><h2><span class="qv-number">Q97</span>When a command is aborted, how does the status tell who caused it?</h2>
 <h3>Answer</h3><p>The status of an aborted command names the cause: the host asked for it, its SQ was deleted, the other command of its pair failed, or power is about to be lost.</p>

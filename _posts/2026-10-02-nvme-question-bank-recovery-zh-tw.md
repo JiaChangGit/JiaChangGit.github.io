@@ -24,6 +24,7 @@ last_modified_at: 2026-12-20
 <li><a href="#q-112"><span class="qv-number">Q112</span>送出 Abort 之後，會收到幾筆 CQE？順序是什麼？</a></li>
 <li><a href="#q-113"><span class="qv-number">Q113</span>命令逾時之後，有哪些恢復方法？要照順序做嗎？</a></li>
 <li><a href="#q-115"><span class="qv-number">Q115</span>重設之後，還沒完成的命令怎麼辦？可以直接重送嗎？</a></li>
+<li><a href="#q-347"><span class="qv-number">Q347</span>失去聯繫之後，要等多久才能從另一條路徑重送寫入？</a></li>
 </ol></nav>
 <article class="qv-question" id="q-117" data-question="117" data-merged=""><h2><span class="qv-number">Q117</span>命令一直沒有完成，怎麼看出卡在哪一段？</h2>
 <h3>答案</h3><p>沿著命令走的路，一段一段找證據：Doorbell 寫了沒有、SQHD 有沒有越過它、CQ 裡有沒有它的新 CQE、Host 有沒有去處理。</p>
@@ -73,6 +74,13 @@ last_modified_at: 2026-12-20
 <h3>容易搞混</h3><p>背景的清除不受影響，要另外查進度。</p>
 <p class="qv-source">答案來自：Base 2.4 §3.7.2（122–123 頁）、§3.4.5（105 頁）、§9.6.3（829–831 頁）、Figure 891（838–839 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/recovery.html#q-115">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-347" data-question="347" data-merged=""><h2><span class="qv-number">Q347</span>失去聯繫之後，要等多久才能從另一條路徑重送寫入？</h2>
+<h3>答案</h3><p>等兩段時間。先等到能確定 controller 也發現失聯了，再等它把手上的命令停下來。</p>
+<h3>原因</h3><p>第一段和 Keep Alive 的時間有關，依種類是兩倍或三倍。第二段看 CQT 欄位；沒有提供時，由 Host 自己決定，規格舉的例子是 10 秒。</p>
+<h3>容易搞混</h3><p>讀取不用等，因為重做不會改變任何東西。</p>
+<p class="qv-source">答案來自：Base 2.4 §9.6.2.1（827–828 頁）、§9.6.3（829–831 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（366 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/recovery.html#q-347">看詳細版的圖表和解說</a></p>
 </article>
 </main></div>
 <script>
