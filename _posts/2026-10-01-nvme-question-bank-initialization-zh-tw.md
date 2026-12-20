@@ -25,6 +25,7 @@ last_modified_at: 2026-12-20
 <li><a href="#q-006"><span class="qv-number">Q6</span>CSTS.CFS=1 表示什麼？Host 要怎麼恢復？</a></li>
 <li><a href="#q-008"><span class="qv-number">Q8</span>停用、各種重設和關機，差在哪裡？</a></li>
 <li><a href="#q-009"><span class="qv-number">Q9</span>Controller Reset 之後，什麼還在、什麼不見了？</a></li>
+<li><a href="#q-334"><span class="qv-number">Q334</span>初始化做到一半失敗，從哪一步開始查？</a></li>
 </ol></nav>
 <article class="qv-question" id="q-001" data-question="1" data-merged=""><h2><span class="qv-number">Q1</span>從 CAP 和 VS 可以知道 controller 的哪些能力？</h2>
 <h3>答案</h3><p>VS 說明 controller 照哪一版規格做，CAP 說明它的介面支援什麼，例如 queue 最長多長、可以用哪些 page size、有哪些命令集。</p>
@@ -81,6 +82,13 @@ last_modified_at: 2026-12-20
 <h3>容易搞混</h3><p>位置還在，不代表舊的完成結果還有效。Host 要先把 Admin CQ 清乾淨，才不會把舊結果當成新的。</p>
 <p class="qv-source">答案來自：Base 2.4 §3.7.2（122–123 頁）、§3.7.4（124 頁）、§4.2.4（156–157 頁）、Figure 126–127（167–168 頁）、<a href="/nvme/figure-reference/features/zh-tw/#figure-b466">Figure 466</a>（458–459 頁）；PCIe Transport 1.4 §3.3（11 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/initialization.html#q-009">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-334" data-question="334" data-merged=""><h2><span class="qv-number">Q334</span>初始化做到一半失敗，從哪一步開始查？</h2>
+<h3>答案</h3><p>從最早沒有完成的那一步查起，順序是：RDY 有沒有變成 1、第一筆 Admin 命令有沒有完成、queue 有沒有建立成功。</p>
+<h3>原因</h3><p>前兩步之前還沒有 CQE 可以看，只能靠暫存器判斷。Admin 命令能完成之後，錯誤才會寫在 CQE 裡。</p>
+<h3>容易搞混</h3><p>超過期限之後，RDY 仍然可能變成 1，所以 RDY=1 不等於初始化成功。</p>
+<p class="qv-source">答案來自：Base 2.4 §3.5.1（105–106 頁）、§3.5.4（111–112 頁）、<a href="/nvme/figure-reference/init/zh-tw/#figure-b42">Figure 42</a>（65 頁）、Figure 243（255–256 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/initialization.html#q-334">看詳細版的圖表和解說</a></p>
 </article>
 </main></div>
 <script>

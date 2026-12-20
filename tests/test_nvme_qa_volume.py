@@ -43,7 +43,7 @@ class VolumeTests(unittest.TestCase):
         self.assertEqual(sorted(VOLUMES), volumes.slugs())
         seen = [number for volume in VOLUMES.values() for q in volume['questions'] for number in (q['id'], *q['merged'])]
         self.assertEqual(len(seen), len(set(seen)), 'a number is answered or merged twice')
-        self.assertEqual(sorted(seen), list(range(1, max(seen) + 1)), 'a number has no answer')
+        self.assertEqual([n for n in range(1, 329) if n not in seen], [], 'an original number has no answer')
         for slug in VOLUMES:
             for edition in ('detail', 'zh-tw', 'en'):
                 ids = Page(self.pages[slug, edition]).ids

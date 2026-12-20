@@ -25,6 +25,7 @@ last_modified_at: 2026-12-20
 <li><a href="#q-006"><span class="qv-number">Q6</span>What does CSTS.CFS=1 mean, and how does the host recover?</a></li>
 <li><a href="#q-008"><span class="qv-number">Q8</span>How do disable, the resets and shutdown differ?</a></li>
 <li><a href="#q-009"><span class="qv-number">Q9</span>What survives a Controller Reset, and what is gone?</a></li>
+<li><a href="#q-334"><span class="qv-number">Q334</span>Initialization fails halfway. Where should one start looking?</a></li>
 </ol></nav>
 <article class="qv-question" id="q-001" data-question="1" data-merged=""><h2><span class="qv-number">Q1</span>What do CAP and VS tell the host about a controller?</h2>
 <h3>Answer</h3><p>VS says which version of the specification the controller follows. CAP says what its interface supports, such as the longest queue, the page sizes and the command sets.</p>
@@ -81,6 +82,13 @@ last_modified_at: 2026-12-20
 <h3>Easily confused</h3><p>A surviving address does not make old completions valid. The host clears the Admin CQ first so that it does not take an old result for a new one.</p>
 <p class="qv-source">Read from: Base 2.4 §3.7.2 (p. 122–123), §3.7.4 (p. 124), §4.2.4 (p. 156–157), Figure 126–127 (p. 167–168), <a href="/nvme/figure-reference/features/en/#figure-b466">Figure 466</a> (p. 458–459); PCIe Transport 1.4 §3.3 (p. 11)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/initialization.html#q-009">Detailed explanation with figures (Chinese)</a></p>
+</article>
+<article class="qv-question" id="q-334" data-question="334" data-merged=""><h2><span class="qv-number">Q334</span>Initialization fails halfway. Where should one start looking?</h2>
+<h3>Answer</h3><p>Start from the earliest step that did not finish: did RDY become 1, did the first Admin command complete, were the queues created.</p>
+<h3>Why</h3><p>Before the second step there is no CQE to look at, so only the registers can tell. Once Admin commands complete, errors are written in a CQE.</p>
+<h3>Easily confused</h3><p>RDY may still become 1 after a failure, so RDY=1 does not mean that initialization succeeded.</p>
+<p class="qv-source">Read from: Base 2.4 §3.5.1 (p. 105–106), §3.5.4 (p. 111–112), <a href="/nvme/figure-reference/init/en/#figure-b42">Figure 42</a> (p. 65), Figure 243 (p. 255–256)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/initialization.html#q-334">Detailed explanation with figures (Chinese)</a></p>
 </article>
 </main></div>
 <script>
