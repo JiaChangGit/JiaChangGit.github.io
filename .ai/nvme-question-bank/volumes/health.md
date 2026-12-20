@@ -170,13 +170,13 @@ en: Performance suddenly dropped. How do you tell whether it is cooling itself?
 --- zh
 看 SMART 的 TMT1TC 和 TMT2TC 有沒有增加。它們記錄 HCTM 讓 controller 開始降溫的次數，另外兩個欄位記錄持續了幾秒。
 
-Host 可以設兩個溫度門檻。超過 TMT1，盡量不影響效能地降溫；超過 TMT2，不管效能，先降溫。
+Host 可以設兩個溫度門檻。在 TMT1 和 TMT2 之間，盡量不影響效能地降溫；到了 TMT2，不管效能，先降溫。
 
 次數沒有增加，不代表沒有降溫。controller 也可能使用自己的溫度保護，不經過 HCTM。
 --- en
 See whether TMT1TC and TMT2TC in SMART went up. They count how often HCTM made the controller start cooling, and two other fields tell for how many seconds.
 
-The host can set two temperature thresholds. Above TMT1 the controller cools while limiting the effect on performance. Above TMT2 it cools whatever the cost.
+The host can set two temperature thresholds. Between TMT1 and TMT2 the controller cools while limiting the effect on performance. From TMT2 on it cools whatever the cost.
 
 A count that stays the same does not rule out cooling. The controller may also protect itself outside HCTM.
 --- figures
@@ -263,7 +263,7 @@ text 380 204 "Composite Temperature 升高" middle muted
 caption 依 Base 2.4 Figure 213 和 Figure 338 整理。
 ```
 
-兩段時間是分開算的。溫度衝過 CCTEMP 之後，累計的是 CCTT，不會同時算進 WCTT。所以看到 WCTT 沒有增加，還要看 CCTT，才能說沒有過熱。
+兩段時間是分開算的。溫度衝過 CCTEMP 之後，累計的是 CCTT，不算進 WCTT。有設定溫度的 hysteresis，也就是要多降幾度才算恢復時，WCTT 還會把那段等待算進去。所以看到 WCTT 沒有增加，還要看 CCTT，才能說沒有過熱。
 
 溫度的單位是 Kelvin，時間的單位是分鐘，短暫的尖峰可能看不出來。門檻是 0 時，表示 controller 沒有回報這個門檻，累計時間也就一直是 0。
 
@@ -354,7 +354,7 @@ text 250 206 "AVSPT，低於這裡就警告" middle accent
 caption 示意圖，依 Base 2.4 Figure 213 整理。兩條線各自獨立。
 ```
 
-PUSED 是估計值，由廠商根據實際用量和預測的壽命算出來。它適合拿來安排更換時間，例如看過去半年增加多少，推測還剩多久。它一個小時最多更新一次，短時間看不出變化很正常。
+PUSED 是估計值，由廠商根據實際用量和預測的壽命算出來。它適合拿來安排更換時間，例如看過去半年增加多少，推測還剩多久。它每個通電小時更新一次，controller 在睡眠狀態時除外，所以短時間看不出變化很正常。
 
 AVSP 更像是安全存量。媒體出現壞的地方，就拿備用的來補。平常變化很小，如果短時間內快速下降，比 PUSED 高更值得注意。
 
@@ -408,11 +408,11 @@ caption 依 Base 2.4 §5.2.13.1.3 的說明舉例。
 | 用了多久 | POH | 停在不處理 I/O 的省電狀態時，可能沒有算進去 |
 | 開過幾次機 | PWRC | 電源循環的次數。是不是非預期斷電，看 [[Q186]] |
 
-錯誤也有兩個累計值，不要混在一起。MDIE 算的是救不回來的資料錯誤，這個數字增加要認真看待。NEILE 算的是 Error Information 記過幾筆，命令填錯也會增加，所以它變大不一定表示裝置不健康。
+錯誤也有兩個累計值，不要混在一起。MDIE 算的是救不回來的資料錯誤，這個數字增加要認真看待。NEILE 算的是 Error Information 記過幾筆。命令填錯如果留下紀錄，它也會增加，所以變大不一定表示裝置不健康。
 
 資料量是 0 時，要先懷疑是不是沒有回報。規格讓 controller 用 0 表示 DUR 或 DUW 不提供。
 --- confuse
 DUW 除以容量，就是媒體被寫過幾次 | 它只算 Host 寫入的量，controller 內部搬移的不在裡面
 CBT 高，表示效能已經到頂 | 只表示一直有 I/O 沒完成，不說明同時有幾筆
-NEILE 增加，表示裝置快壞了 | 命令填錯也會留下紀錄。要看 MDIE 有沒有增加
+NEILE 增加，表示裝置快壞了 | 命令填錯也可能留下紀錄。要看 MDIE 有沒有增加
 DUW 是 0，表示沒有寫過資料 | 0 也可能表示沒有提供這個數字

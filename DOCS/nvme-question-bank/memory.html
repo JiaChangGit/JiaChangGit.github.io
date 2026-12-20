@@ -252,436 +252,113 @@ html[data-theme="dark"] .spec-teaching[data-spec-series="nvme"] { --st-accent:#7
  .spec-teaching .st-step { break-inside:avoid; }
 }
 </style></head><body class="qr-standalone">
-<div class="nvme-quickref nvme-qa spec-teaching" data-spec-series="nvme">
-<nav class="qr-top" aria-label="題庫與版本"><a href="#content">跳到內容</a><a href="index.html">題庫總索引</a><a href="/nvme/question-bank/memory/zh-tw/">Pages 中文</a><a href="/nvme/question-bank/memory/en/">English</a></nav>
-<button class="qa-theme" type="button" data-theme-toggle>切換明／暗色</button>
-<main id="content"><p class="qr-eyebrow">NVMe · Q1–328</p>
+<div class="nvme-quickref nvme-qa spec-teaching qv" data-spec-series="nvme">
+<nav class="qv-top" aria-label="題庫與版本"><a href="index.html">題庫總索引</a><a href="/nvme/question-bank/memory/zh-tw/">重點版</a><a href="/nvme/question-bank/memory/en/">Key points (English)</a><button type="button" data-theme-toggle>切換明暗</button></nav>
+<main id="content">
 <div class="st-specs" aria-label="Specification editions"><span>NVM Express Base 2.4</span><span>NVM Command Set 1.3</span><span>NVMe over PCIe Transport 1.4</span></div>
-<header><p class="qa-range">Q223–Q236</p><h1>HMB、CMB 與 PMR</h1><dl class="st-terms" aria-label="本段名詞"><div><dt>HMB</dt><dd>Host Memory Buffer，主機記憶體緩衝</dd></div><div><dt>CMB</dt><dd>Controller Memory Buffer，控制器記憶體緩衝</dd></div><div><dt>PMR</dt><dd>Persistent Memory Region，持久性記憶體區域</dd></div></dl><aside class="st-context"><p>HMB（Host Memory Buffer）使用主機提供的記憶體；CMB（Controller Memory Buffer）與 PMR（Persistent Memory Region）則有各自的控制器端區域與存取規則。以下先定位記憶體由誰提供、誰能存取，再看啟用、同步與生命週期。</p></aside><p class="qr-intro">先看記憶體位於哪裡、由誰提供與何時可回收，再看持久性。HMB、CMB、PMR 不能因都含 Memory 就套同一組 reset 規則。</p><p>每個問題都接著完整解說，依內容帶讀欄位、比較機制或追蹤流程。先看本冊總覽，再沿問題閱讀；必要條件與正常路徑直接顯示。所有數字案例均為教學假設；Status 以 SCT/SC 表示，代碼後的 h 代表十六進位。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>SCT</dt><dd>Status Code Type，完成狀態代碼類型</dd></div></dl></header>
-<section id="overview" class="qa-overview"><h2>位置、使用者與持久性</h2><p class="qa-takeaway">位址設定保留，不代表原內容保留；CQE 成功也不必然證明 PMR 資料已持久化。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>CQE</dt><dd>Completion Queue Entry，佇列中的完成項目</dd></div></dl>
-<div class="qr-table" tabindex="0" role="region" aria-label="可橫向捲動的比較表"><table><thead><tr><th scope="col">機制</th><th scope="col">記憶體與用途</th><th scope="col">結束或確認條件</th></tr></thead><tbody><tr><td>HMB</td><td>Host 提供 controller 專用 buffer</td><td>成功停用後才能回收</td></tr><tr><td>CMB</td><td>Controller 提供可選用途記憶體</td><td>依 reset／CMSE 規則重建內容</td></tr><tr><td>PMR</td><td>PCIe function 提供持久記憶體</td><td>檢查 Ready、健康及 PMRWBM</td></tr></tbody></table></div>
-<p><strong>舉例看懂：</strong>HMB 停用成功前，Host 不能重用其 buffer。CMB 在某些 reset 後即使 CBA 還在，CQ 內容仍須重新初始化；PMR 則另有持久性與健康要求。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>CQ</dt><dd>Completion Queue，完成佇列</dd></div></dl>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a></p>
-</section>
-<section class="qa-lesson"><h2>先把觀念接起來</h2>
-<article><h3>教學 1 · HMB是借出去的Host記憶體</h3><p>Host 仍擁有實體記憶體，但在 HMB 啟用期間，controller 具有規範允許的專用使用權。Host 不能因某筆普通命令完成就回收它，也不能改寫 descriptor list。先成功停用 HMB，確認存取生命週期結束，再釋放或重用，才能避免 controller 寫到新用途資料。</p>
+<header><p class="qv-edition">NVMe 自問自答題庫 · 詳細版</p><h1>HMB、CMB 與 PMR：記憶體借來借去</h1><p class="qv-intro">命令、資料和 queue 通常放在 Host 的記憶體。NVMe 另外有三種選配的安排，有的讓 controller 借用 Host 的記憶體，有的讓 Host 使用 controller 的記憶體。這一冊每題用一張主圖說明，文字照著圖上的編號走。</p><p class="qv-note">undefined 表示規格沒有規定結果。頁碼是文件上印的頁碼，Base 2.4 的 PDF 頁碼要再加 26。</p></header>
+<nav class="qv-list" id="question-index" aria-label="本冊題目"><ol>
+<li><a href="#q-223"><span class="qv-number">Q223</span>HMB、CMB 和 PMR，到底是誰的記憶體、給誰用？</a></li>
+<li><a href="#q-224"><span class="qv-number">Q224</span>Host 要怎麼把記憶體借給 controller？給得不合要求會怎樣？</a></li>
+<li><a href="#q-226"><span class="qv-number">Q226</span>借出去的 HMB，什麼時候才能拿回來？重設之後呢？</a></li>
+<li><a href="#q-228"><span class="qv-number">Q228</span>把 queue 或資料放進 CMB 有什麼好處？放錯會怎樣？</a></li>
+<li><a href="#q-231"><span class="qv-number">Q231</span>重設之後，CMB 的設定和內容還在嗎？</a></li>
+<li><a href="#q-232"><span class="qv-number">Q232</span>PMR 什麼時候才能讀寫？太早寫進去會怎樣？</a></li>
+<li><a href="#q-235"><span class="qv-number">Q235</span>斷電之後，怎麼知道 PMR 的資料真的還在？</a></li>
+</ol></nav>
+<article class="qv-question" id="q-223" data-question="223" data-merged="236"><span class="qv-anchor" id="q-236"></span><h2><span class="qv-number">Q223 · Q236</span>HMB、CMB 和 PMR，到底是誰的記憶體、給誰用？</h2>
+<section><h3>答案</h3><p class="qv-answer">HMB 是 Host 的記憶體，借給 controller 獨用。CMB 和 PMR 都在 controller 這一邊，開放給 Host 和命令使用，差別是 PMR 斷電後內容還在。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 §8.2.4（744 頁）</th><td data-label="看哪裡">第一段</td><td data-label="讀出什麼">HMB 是 Host 的記憶體，只給 controller 用</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §8.2.1（742 頁）</th><td data-label="看哪裡">前三段</td><td data-label="讀出什麼">CMB 在 controller 上，可以有哪些用途</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §8.2.5（745 頁）</th><td data-label="看哪裡">第一段，和 The contents of data written 開頭的那段</td><td data-label="讀出什麼">PMR 在 controller 上，內容會保留</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/init.html#figure-b36">Figure 36</a>（55–56 頁）</th><td data-label="看哪裡">CMBS 和 PMRS 位元</td><td data-label="讀出什麼">有沒有 CMB 和 PMR</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/identify.html#figure-b338">Figure 338</a>（357 頁）</th><td data-label="看哪裡">HMPRE 欄位</td><td data-label="讀出什麼">不是 0 就有支援 HMB</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>先看它們在哪裡，再看箭頭從誰出發：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 340" role="img" aria-labelledby="q-223-d-f1-t"><title id="q-223-d-f1-t">左邊是 Host 的記憶體，裡面劃出一塊 HMB，由 controller 使用。右邊是 controller，裡面有 CMB 和 PMR，由 Host 和命令使用。重設後，HMB 要重新提供，CMB 內容不保證，PMR 內容還在。</title><defs><marker id="q-223-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="q-223-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="q-223-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><rect x="10" y="40" width="300" height="250" rx="4" class="qv-box "/><text x="160" y="28" text-anchor="middle" class="qv-text"><tspan x="160" dy="0">Host 這一邊</tspan></text><rect x="450" y="40" width="300" height="250" rx="4" class="qv-box "/><text x="600" y="28" text-anchor="middle" class="qv-text"><tspan x="600" dy="0">controller 這一邊</tspan></text><rect x="30" y="60" width="260" height="90" rx="4" class="qv-box qv-soft"/><text x="160" y="90" text-anchor="middle" class="qv-text"><tspan x="160" dy="0">① HMB</tspan><tspan x="160" dy="20">Host 借出去的一塊</tspan><tspan x="160" dy="20">重設後要重新提供</tspan></text><rect x="470" y="60" width="260" height="90" rx="4" class="qv-box qv-soft"/><text x="600" y="90" text-anchor="middle" class="qv-text"><tspan x="600" dy="0">② CMB</tspan><tspan x="600" dy="20">一般的讀寫記憶體</tspan><tspan x="600" dy="20">重設後內容不保證</tspan></text><rect x="470" y="180" width="260" height="90" rx="4" class="qv-box qv-accent"/><text x="600" y="210" text-anchor="middle" class="qv-text"><tspan x="600" dy="0">③ PMR</tspan><tspan x="600" dy="20">斷電也會保留</tspan><tspan x="600" dy="20">重設後內容還在</tspan></text><rect x="30" y="180" width="260" height="90" rx="4" class="qv-box qv-dash"/><text x="160" y="220" text-anchor="middle" class="qv-text"><tspan x="160" dy="0">其他記憶體</tspan><tspan x="160" dy="20">平常的 queue 和資料在這裡</tspan></text><path d="M466 85 L296 85" class="qv-line qv-l-accent" marker-end="url(#q-223-d-f1-accent)"/><text x="380" y="76" text-anchor="middle" class="qv-text"><tspan x="380" dy="0">controller 使用</tspan></text><path d="M314 200 L400 200" class="qv-line qv-l-muted"/><path d="M400 200 L400 125" class="qv-line qv-l-muted"/><path d="M400 125 L466 125" class="qv-line qv-l-muted" marker-end="url(#q-223-d-f1-muted)"/><path d="M314 225 L466 225" class="qv-line qv-l-muted" marker-end="url(#q-223-d-f1-muted)"/><text x="380" y="246" text-anchor="middle" class="qv-text"><tspan x="380" dy="0">Host 使用</tspan></text><text x="380" y="318" text-anchor="middle" class="qv-text qv-muted"><tspan x="380" dy="0">箭頭從使用的人出發，指向那塊記憶體</tspan></text></svg></div><figcaption>依 Base 2.4 §8.2.1、§8.2.4 和 §8.2.5 繪製。CMB 在 Function Level Reset 和 Controller Reset 後內容是 undefined。</figcaption></figure>
+<p>① controller 自己的記憶體不夠時，可以請 Host 借一塊。借出去之後 Host 不應該再動它，controller 拿來放什麼由廠商決定。沒有借到也沒關係，規格要求 controller 在沒有 HMB 的時候仍然要正常工作。</p>
+<p>② CMB 把方向反過來。Host 可以把命令直接寫進 controller 的記憶體，controller 就不必再跨過 PCIe 來拿。哪些東西可以放進去，由 controller 宣告。</p>
+<p>③ PMR 也在 controller 上，多了一個特性，斷電之後內容還在。適合放那些「寫進去就希望不要消失」的資料。</p>
+<p>三種都是選配的，要先確認有沒有支援，再談怎麼使用。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">HMB 是裝置上的記憶體</th><td data-label="其實">它在 Host 這一邊，只是借給 controller 用</td></tr><tr><th scope="row" data-label="容易以為">沒有 HMB，controller 就不能工作</th><td data-label="其實">規格要求它仍然要正常運作，只是可能比較慢</td></tr><tr><th scope="row" data-label="容易以為">CMB 和 PMR 只差名稱</th><td data-label="其實">PMR 的內容會跨過斷電保留，CMB 不會</td></tr><tr><th scope="row" data-label="容易以為">Host 借出 HMB 之後，還可以拿來放自己的東西</th><td data-label="其實">停用之前，這塊只給 controller 用</td></tr></tbody></table></div></section>
 </article>
-<article><h3>教學 2 · CMB要先查用途再放東西</h3><p>支援 CMB 不代表能放所有 queue、資料或清單。SQS、CQS、LISTS、RDS、WDS 各管不同用途，其他限制還管是否能混用 Host 與 CMB 範圍。先把某筆命令需要的 queue、data、metadata、list 逐一標位置，再檢查每種用途，不能只確認地址落在 CMB 就算合法。</p>
+<article class="qv-question" id="q-224" data-question="224" data-merged="225"><span class="qv-anchor" id="q-225"></span><h2><span class="qv-number">Q224 · Q225</span>Host 要怎麼把記憶體借給 controller？給得不合要求會怎樣？</h2>
+<section><h3>答案</h3><p class="qv-answer">Host 把零散的記憶體寫成一張清單，每一列是一個位址和長度，再用 Set Features 把清單的位置交給 controller。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/identify.html#figure-b338">Figure 338</a>（357 頁）</th><td data-label="看哪裡">HMPRE 和 HMMIN 欄位</td><td data-label="讀出什麼">希望多大，最少要多少</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/identify.html#figure-b338">Figure 338</a>（362 頁）</th><td data-label="看哪裡">HMMINDS 和 HMMAXD 欄位</td><td data-label="讀出什麼">一塊最小多少才有用，最多用幾列</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 546–551（517–518 頁）</th><td data-label="看哪裡">HSIZE、HMDLEC、BSIZE、BADD</td><td data-label="讀出什麼">總共多大、清單幾列、每一列寫什麼</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §8.2.4（744 頁）</th><td data-label="看哪裡">第二段</td><td data-label="讀出什麼">超出限制時，記憶體可能沒有完全用到</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §5.2.30.2.3（515 頁）</th><td data-label="看哪裡">第五段</td><td data-label="讀出什麼">已經啟用時再啟用，會得到什麼</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>把記憶體借出去，像整理一張「這些位置給你用」的單子：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 350" role="img" aria-labelledby="q-224-d-f1-t"><title id="q-224-d-f1-t">由左到右。controller 在 Identify 說明需求；Host 從記憶體找出三塊不相連的空間；寫成三列的清單；Set Features 把清單的位置、列數和總大小交給 controller。</title><defs><marker id="q-224-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="q-224-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="q-224-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><rect x="10" y="30" width="170" height="110" rx="4" class="qv-box qv-soft"/><text x="95" y="70" text-anchor="middle" class="qv-text"><tspan x="95" dy="0">① 看需求</tspan><tspan x="95" dy="20">HMPRE 想要多少</tspan><tspan x="95" dy="20">HMMIN 最少多少</tspan></text><rect x="230" y="30" width="150" height="270" rx="4" class="qv-box "/><text x="305" y="322" text-anchor="middle" class="qv-text qv-muted"><tspan x="305" dy="0">Host 的記憶體</tspan></text><rect x="240" y="44" width="130" height="40" rx="4" class="qv-box "/><text x="305" y="69" text-anchor="middle" class="qv-text"><tspan x="305" dy="0">找到的一塊</tspan></text><rect x="240" y="128" width="130" height="60" rx="4" class="qv-box "/><text x="305" y="163" text-anchor="middle" class="qv-text"><tspan x="305" dy="0">找到的一塊</tspan></text><rect x="240" y="244" width="130" height="40" rx="4" class="qv-box "/><text x="305" y="269" text-anchor="middle" class="qv-text"><tspan x="305" dy="0">找到的一塊</tspan></text><text x="305" y="112" text-anchor="middle" class="qv-text qv-muted"><tspan x="305" dy="0">② 可以不相連</tspan></text><rect x="430" y="60" width="140" height="180" rx="4" class="qv-box "/><text x="500" y="50" text-anchor="middle" class="qv-text"><tspan x="500" dy="0">③ 清單</tspan></text><rect x="438" y="70" width="124" height="46" rx="4" class="qv-box qv-soft"/><text x="500" y="98" text-anchor="middle" class="qv-text"><tspan x="500" dy="0">位址、長度</tspan></text><rect x="438" y="126" width="124" height="46" rx="4" class="qv-box qv-soft"/><text x="500" y="154" text-anchor="middle" class="qv-text"><tspan x="500" dy="0">位址、長度</tspan></text><rect x="438" y="182" width="124" height="46" rx="4" class="qv-box qv-soft"/><text x="500" y="210" text-anchor="middle" class="qv-text"><tspan x="500" dy="0">位址、長度</tspan></text><path d="M434 93 L374 66" class="qv-line qv-l-muted" marker-end="url(#q-224-d-f1-muted)"/><path d="M434 149 L374 157" class="qv-line qv-l-muted" marker-end="url(#q-224-d-f1-muted)"/><path d="M434 205 L374 260" class="qv-line qv-l-muted" marker-end="url(#q-224-d-f1-muted)"/><rect x="620" y="90" width="130" height="120" rx="4" class="qv-box qv-accent"/><text x="685" y="125" text-anchor="middle" class="qv-text"><tspan x="685" dy="0">④ Set Features</tspan><tspan x="685" dy="20">清單在哪裡</tspan><tspan x="685" dy="20">共幾列</tspan><tspan x="685" dy="20">總共多大</tspan></text><path d="M616 150 L576 150" class="qv-line qv-l-accent" marker-end="url(#q-224-d-f1-accent)"/></svg></div><figcaption>依 Base 2.4 §5.2.30.2.3 的 Figure 546 到 Figure 551 繪製。</figcaption></figure>
+<p>① Host 先看 controller 要多少。HMPRE 是希望的大小，0 表示根本不支援。HMMIN 是最少希望有多少，0 表示給多少都好。</p>
+<p>② Host 去找可以長時間不動的記憶體。每一塊自己要連續，並且對齊 memory page，塊和塊之間不需要相連。</p>
+<p>③ 每一塊寫成清單的一列。長度寫 0 的那一列，controller 會略過。</p>
+<p>④ 最後告訴 controller 清單在哪裡、有幾列、總共多大。從這一刻起，清單和它指到的記憶體都不能再改。</p>
+<p>給得不理想時，結果分成兩種。HMMINDS 和 HMMAXD 說明「太小的塊、太多的列我用不到」，違反它們，命令可能照樣成功，只是有些記憶體白白借出去。清單列數填 0，或在已經啟用時又啟用一次，才會失敗，分別得到 Invalid Field in Command 和 Command Sequence Error。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">HMB 一定要是一整塊連續的記憶體</th><td data-label="其實">可以分成很多塊，用清單描述</td></tr><tr><th scope="row" data-label="容易以為">命令成功，表示借出去的全部都用到了</th><td data-label="其實">太小或超過列數上限的部分，controller 可以不用</td></tr><tr><th scope="row" data-label="容易以為">想改大小，再送一次啟用就好</th><td data-label="其實">已經啟用時會得到 Command Sequence Error，要先停用</td></tr><tr><th scope="row" data-label="容易以為">HMPRE 是 0，表示要多少都可以</th><td data-label="其實">0 表示不支援 HMB</td></tr></tbody></table></div></section>
 </article>
-<article><h3>教學 3 · PMR有可存取與可信資料兩層</h3><p>EN 設定後仍需等 NRDY 清除，再看 ERR 及 HSTS。先前寫入是否已持久化，還要按 PMRWBM 使用支援的確認方法。即使讀取可以完成，Restore Error 或 Read Only 也會改變能做的推論；不能只憑讀回一個值就宣稱整份資料歷經斷電仍可靠。</p>
+<article class="qv-question" id="q-226" data-question="226" data-merged="227"><span class="qv-anchor" id="q-227"></span><h2><span class="qv-number">Q226 · Q227</span>借出去的 HMB，什麼時候才能拿回來？重設之後呢？</h2>
+<section><h3>答案</h3><p class="qv-answer">送出停用 HMB 的 Set Features，等它的 CQE 回來，才能動那塊記憶體。在那之前，controller 可能還在裡面讀寫。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 §5.2.30.2.3（515 頁）</th><td data-label="看哪裡">第三段到第六段</td><td data-label="讀出什麼">停用之前不能寫，CQE 回來才代表安全</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 <a href="../nvme-quick-reference/features.html#figure-b545">Figure 545</a>（516 頁）</th><td data-label="看哪裡">MR 和 EHM 位元</td><td data-label="讀出什麼">啟用、停用，以及交回原來那塊的條件</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §8.2.4（744–745 頁）</th><td data-label="看哪裡">第三段到最後一段</td><td data-label="讀出什麼">關機前要收回，重設後要重新提供，突然移除也不能掉資料</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>把 HMB 想成借出去的抽屜。要拿回來，得先等對方把東西清走：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 256" role="img" aria-labelledby="q-226-d-f1-t"><title id="q-226-d-f1-t">時間由左到右。Host 啟用 HMB 後，controller 獨用這塊記憶體。Host 送出停用命令，controller 先把需要的資料取回，再回覆 CQE。CQE 之前 Host 不能動，之後才可以收回。</title><defs><marker id="q-226-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="q-226-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="q-226-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><text x="10" y="44" text-anchor="start" class="qv-text"><tspan x="10" dy="0">Host</tspan></text><text x="10" y="214" text-anchor="start" class="qv-text"><tspan x="10" dy="0">controller</tspan></text><path d="M100 40 L740 40" class="qv-line qv-l-muted" marker-end="url(#q-226-d-f1-muted)"/><path d="M100 210 L740 210" class="qv-line qv-l-muted" marker-end="url(#q-226-d-f1-muted)"/><rect x="130" y="84" width="400" height="80" rx="4" class="qv-box qv-soft"/><text x="235" y="120" text-anchor="middle" class="qv-text"><tspan x="235" dy="0">這塊記憶體</tspan><tspan x="235" dy="20">只給 controller 使用</tspan></text><text x="436" y="130" text-anchor="middle" class="qv-text qv-accent"><tspan x="436" dy="0">Host 還不能動</tspan></text><rect x="560" y="84" width="180" height="80" rx="4" class="qv-box "/><text x="650" y="129" text-anchor="middle" class="qv-text"><tspan x="650" dy="0">Host 可以拿回來</tspan></text><path d="M130 40 L130 206" class="qv-line qv-l-accent" marker-end="url(#q-226-d-f1-accent)"/><text x="136" y="28" text-anchor="start" class="qv-text"><tspan x="136" dy="0">① 啟用</tspan></text><path d="M340 40 L340 206" class="qv-line qv-l-accent" marker-end="url(#q-226-d-f1-accent)"/><text x="340" y="28" text-anchor="middle" class="qv-text"><tspan x="340" dy="0">② 要求停用</tspan></text><text x="430" y="240" text-anchor="middle" class="qv-text"><tspan x="430" dy="0">③ 把需要的資料拿回去</tspan></text><path d="M345 222 L515 222" class="qv-line qv-l-accent"/><path d="M545 210 L545 44" class="qv-line qv-l-accent" marker-end="url(#q-226-d-f1-accent)"/><text x="545" y="28" text-anchor="middle" class="qv-text"><tspan x="545" dy="0">④ CQE</tspan></text></svg></div><figcaption>依 Base 2.4 §5.2.30.2.3 和 §8.2.4 繪製。</figcaption></figure>
+<p>① 啟用成功之後，Host 不可以寫入這塊記憶體，也不可以改清單。</p>
+<p>② Host 想拿回記憶體，或準備關機、進入 Runtime D3，就先送停用的命令。</p>
+<p>③ controller 可能有資料還在裡面，要先取回。這一步花多少時間由 controller 決定。</p>
+<p>④ CQE 回來，才表示它不會再碰這塊記憶體。</p>
+<p>如果 Host 在 ④ 之前就拿去做別的事，controller 可能讀到被改過的內容，或把資料寫到已經屬於別人的地方。規格禁止 Host 這樣做，所以出了問題，要先查 Host。</p>
+<p>重設會跳過上面的步驟。controller 不會記得之前借過什麼，HMB 要重新啟用。Host 如果把同一塊原封不動交回去，MR 設成 1，大小、清單位置、清單內容和裡面的資料都要和之前相同，controller 才能接著用。有任何改變，就當成新的一塊，MR 設成 0。</p>
+<p>突然拔除裝置時沒有人能走這個流程。規格把責任放在 controller，使用 HMB 的期間就算突然被移除，也不能因此遺失或弄壞資料。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">停用命令送出去，就可以把記憶體收回</th><td data-label="其實">要等 CQE</td></tr><tr><th scope="row" data-label="容易以為">重設後 HMB 會自動恢復</th><td data-label="其實">Host 要重新提供</td></tr><tr><th scope="row" data-label="容易以為">MR 設成 1 一定比較快，所以都設成 1</th><td data-label="其實">內容有任何改變就不能設，否則 controller 會用到錯的資料</td></tr><tr><th scope="row" data-label="容易以為">突然斷電時，HMB 裡的資料遺失是正常的</th><td data-label="其實">規格要求 controller 在突然移除時不能遺失或弄壞資料</td></tr></tbody></table></div></section>
 </article>
-</section>
-<details class="qa-glossary st-glossary"><summary>需要時回顧本篇名詞</summary><dl><dt>Controller / namespace</dt><dd>controller 接收命令並管理存取；namespace 是命令可指定的一份邏輯儲存空間。NVM subsystem 則包含 controller 與非揮發儲存資源，同一 subsystem 可以有多個 controller。</dd><dt>SQ / CQ / SQE / CQE</dt><dd>Submission Queue（SQ）是提交佇列，Completion Queue（CQ）是完成佇列；SQE 與 CQE 分別是其中的一筆命令及完成項目。QID 識別 queue，CID 區分同一 SQ 中尚未完成的命令，NSID 則識別 namespace。</dd><dt>Register / Identify / Feature / Log</dt><dd>Register 提供可存取的控制或狀態資訊；Identify 查詢物件的能力與屬性；Feature 用來讀取或變更工作設定；Log Page 回報特定種類的狀態或紀錄。FID、LID、CNS、CSI 則分別用來選擇 Feature、Log Page、Identify 資料結構及命令集。</dd><dt>index / offset / zero-based</dt><dd>index 指出清單中的第幾筆，通常從 0 起算；offset 表示與起點相隔多遠，解讀時必須確認單位。若數量欄位採 zero-based 編碼，實際數量等於欄位值加 1；但不是所有欄位看到 0 都要加 1。Dword 是 4 bytes，1 byte 是 8 bits。</dd><dt>Scope / reset / retention</dt><dd>scope 表示操作影響哪些物件；retention 表示狀態是否保留。清除 CC.EN 所觸發的 Controller Reset，是 Controller Level Reset（CLR）的一種。同屬 CLR 的不同觸發方式，仍可能採用不同的 Register 保留規則。</dd></dl></details>
-<div class="qa-controls" hidden><label>搜尋本頁 <input type="search" id="qa-search" placeholder="題號、欄位或關鍵字"></label><button type="button" data-expand="true">展開全部解答</button><button type="button" data-expand="false">收合全部解答</button><output id="qa-count" aria-live="polite"></output></div>
-<section id="question-index"><h2>本冊題目</h2><ol class="qa-index">
-<li><a href="#q-223">Q223 · HMB、CMB 與 PMR 分別解決什麼問題？</a></li>
-<li><a href="#q-224">Q224 · HMB 大小與 Descriptor List 如何配置？</a></li>
-<li><a href="#q-225">Q225 · HMB 位址、大小或 Descriptor 數量不合法時如何判斷？</a></li>
-<li><a href="#q-226">Q226 · HMB 如何啟用、停用並在 Reset 後重新提供？</a></li>
-<li><a href="#q-227">Q227 · Host 提前回收仍在使用的 HMB 會有什麼後果？</a></li>
-<li><a href="#q-228">Q228 · Host 如何找出 CMB 的位置、大小與可用用途？</a></li>
-<li><a href="#q-229">Q229 · 哪些 Queue、Data、Metadata 與指標清單可放 CMB？</a></li>
-<li><a href="#q-230">Q230 · CMB 超出範圍或用於不支援用途時如何處理？</a></li>
-<li><a href="#q-231">Q231 · Reset 後 CMB 設定與內容會保留嗎？</a></li>
-<li><a href="#q-232">Q232 · PMR 如何確認支援、啟用並等待 Ready？</a></li>
-<li><a href="#q-233">Q233 · PMR 未 Ready、發生錯誤或過早存取時會怎樣？</a></li>
-<li><a href="#q-234">Q234 · Host 如何安全停用 PMR？</a></li>
-<li><a href="#q-235">Q235 · Reset 與 Power Cycle 如何影響 PMR 狀態及持久資料？</a></li>
-<li><a href="#q-236">Q236 · Host Memory、HMB、CMB 與 PMR 的存取與生命週期如何比較？</a></li>
-</ol></section>
-<article class="qa-question" id="q-223" data-question="223" data-answer-kind="compare"><h2><a class="qa-qid" href="#q-223">Q223</a> HMB、CMB 與 PMR 分別解決什麼問題？</h2>
-
-<details open class="qa-answer" id="q-223-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-223-a-01">它們都與記憶體有關，但借用方向、使用者與保存承諾不同；先辨認這三件事，才不會錯配 buffer。</p><div class="qa-sections">
-<section class="qa-section" id="q-223-s-01" data-answer-section="1"><h3><span>1.</span> 差別在哪裡</h3>
-<span class="qa-anchor" id="q-223-a-02"></span><p>HMB 位於 Host，專供 controller 使用；CMB 位於 controller，供宣告支援的 queue 或 buffer；PMR 是可直接讀寫的持久記憶體區域。</p>
-<span class="qa-anchor" id="q-223-a-04"></span><p>HMB 用 FID0Dh 配置 descriptor；CMB 用 CMBMSC／CMBLOC 建立地址關係；PMR 用 PMRCTL 與 PMRSTS 確認啟用和健康。</p>
-</section>
-<section class="qa-section" id="q-223-s-02" data-answer-section="2"><h3><span>2.</span> 如何選擇與確認</h3>
-<span class="qa-anchor" id="q-223-a-03"></span><p>HMB 查 HMPRE；CMB 查 CAP.CMBS、CMBSZ；PMR 查 CAP.PMRS、PMRCAP。</p>
-<span class="qa-anchor" id="q-223-a-05"></span><p>依需求選擇：借 Host RAM 給韌體使用選 HMB；將 SQ 放到裝置記憶體須查 CMB.SQS；要直接存放持久資料則研究 PMR 的 barrier 與健康。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>SQ</dt><dd>Submission Queue，提交佇列</dd></div></dl>
-<span class="qa-anchor" id="q-223-a-06"></span><p>正確結果是功能可用且符合各自使用限制，不是所有記憶體都能放所有資料結構。</p>
-</section>
-<section class="qa-section" id="q-223-s-03" data-answer-section="3"><h3><span>3.</span> 比較時要保留的條件</h3>
-<span class="qa-anchor" id="q-223-a-07"></span><p>PMR 的 queue、PRP／SGL list 支援不在規範範圍，controller 可回 Invalid Field；不能因 PMR 可讀寫就把它當成另一個 CMB。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>PRP</dt><dd>Physical Region Page，描述資料頁位置的指標</dd></div><div><dt>SGL</dt><dd>Scatter Gather List，描述分散資料區段的清單</dd></div></dl>
-<span class="qa-anchor" id="q-223-a-16"></span><p>用能力、配置、存取方式與恢復後內容交叉比對，而不是只看一個地址能不能讀到 bytes。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-223-a-17"></span><span class="qa-anchor" id="q-223-a-08"></span><span class="qa-anchor" id="q-223-a-09"></span><span class="qa-anchor" id="q-223-a-10"></span><span class="qa-anchor" id="q-223-a-11"></span><span class="qa-anchor" id="q-223-a-12"></span><span class="qa-anchor" id="q-223-a-13"></span><span class="qa-anchor" id="q-223-a-14"></span><span class="qa-anchor" id="q-223-a-15"></span>
-<p class="qa-related">相關機制：<a href="memory.html#q-226">Q226</a> · <a href="memory.html#q-231">Q231</a> · <a href="memory.html#q-235">Q235</a></p>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-224" data-question="224" data-answer-kind="fields"><h2><a class="qa-qid" href="#q-224">Q224</a> HMB 大小與 Descriptor List 如何配置？</h2>
-
-<details open class="qa-answer" id="q-224-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-224-a-01">Host 以多段實體連續記憶體提供 HMB，不必一次取得整塊連續 RAM，但 descriptor list 本身必須實體連續。</p><div class="qa-sections">
-<section class="qa-section" id="q-224-s-01" data-answer-section="1"><h3><span>1.</span> 先確認資料的來源與範圍</h3>
-<span class="qa-anchor" id="q-224-a-02"></span><p>配置給一個 controller 專用，Host 啟用後不能當一般工作 buffer 改寫。</p>
-<span class="qa-anchor" id="q-224-a-03"></span><p>查 HMPRE、HMMIN、HMMINDS、HMMAXD；前兩者及 HMMINDS 用 4 KiB 單位。</p>
-</section>
-<section class="qa-section" id="q-224-s-02" data-answer-section="2"><h3><span>2.</span> 欄位、單位與判讀例子</h3>
-<span class="qa-anchor" id="q-224-a-04"></span><p>HSIZE 與每筆 BSIZE 卻用 CC.MPS page 單位；HMDLEC 是實際筆數，list address 16-byte 對齊，BADD 按 CC.MPS 對齊。</p>
-<span class="qa-anchor" id="q-224-a-05"></span><p>先配置並固定 RAM，填 16-byte descriptors，核對各段大小與 HSIZE，再以 EHM=1 啟用，等 CQE 成功才交給 controller 使用。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>CQE</dt><dd>Completion Queue Entry，佇列中的完成項目</dd></div></dl>
-<span class="qa-anchor" id="q-224-a-06"></span><p>Get 回 EHM 與 attributes 可核對實際配置。假設 CC.MPS 選 8 KiB，HSIZE=256 表示 2 MiB，不是 1 MiB。</p>
-</section>
-<section class="qa-section" id="q-224-s-03" data-answer-section="3"><h3><span>3.</span> 判讀時要保留的條件</h3>
-<span class="qa-anchor" id="q-224-a-07"></span><p>HMDLEC=0 須 Invalid Field；超過建議可用 descriptor 限制可能只使部分記憶體未利用，不能一律預期拒絕整個配置。</p>
-<span class="qa-anchor" id="q-224-a-16"></span><p>同時比對能力單位、命令單位與 Get attributes，不能直接將 HMPRE 數字抄進 HSIZE。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-224-a-17"></span><span class="qa-anchor" id="q-224-a-08"></span><span class="qa-anchor" id="q-224-a-09"></span><span class="qa-anchor" id="q-224-a-10"></span><span class="qa-anchor" id="q-224-a-11"></span><span class="qa-anchor" id="q-224-a-12"></span><span class="qa-anchor" id="q-224-a-13"></span><span class="qa-anchor" id="q-224-a-14"></span><span class="qa-anchor" id="q-224-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-225" data-question="225" data-answer-kind="error"><h2><a class="qa-qid" href="#q-225">Q225</a> HMB 位址、大小或 Descriptor 數量不合法時如何判斷？</h2>
-
-<details open class="qa-answer" id="q-225-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-225-a-01">不同欄位的錯誤規則不同；驗證時要指定單一錯誤，才知道應預期哪一種反應。</p><div class="qa-sections">
-<section class="qa-section" id="q-225-s-01" data-answer-section="1"><h3><span>1.</span> 先區分是哪一種失敗</h3>
-<span class="qa-anchor" id="q-225-a-02"></span><p>包含 descriptor list 本身、每筆記憶體範圍，以及目前 HMB 是否已啟用。</p>
-<span class="qa-anchor" id="q-225-a-04"></span><p>HMDLEC=0 是 Invalid Field；BSIZE=0 的 descriptor 必須忽略。HMDLLA 低 4 bits 要清零，但 controller 必須如同其為零運作，且不必檢查。</p>
-<span class="qa-anchor" id="q-225-a-07"></span><p>已啟用又要求 EHM=1 必須 Command Sequence Error；不支援 HMBR 卻設 HMNARE=1 必須 Invalid Field。不能要求每個低位對齊錯誤都回相同 Status。</p>
-</section>
-<section class="qa-section" id="q-225-s-02" data-answer-section="2"><h3><span>2.</span> 用哪些資料確認原因</h3>
-<span class="qa-anchor" id="q-225-a-03"></span><p>查 HMMINDS／HMMAXD、HMBR 與 Get.EHM，再核對 Set 的欄位。</p>
-<span class="qa-anchor" id="q-225-a-05"></span><p>先測可判定的格式錯誤，再將地址無法存取造成的傳輸失敗分開；不要把 Host 錯誤 mapping 當作同一種參數錯誤。</p>
-</section>
-<section class="qa-section" id="q-225-s-03" data-answer-section="3"><h3><span>3.</span> 結果與後續驗證</h3>
-<span class="qa-anchor" id="q-225-a-06"></span><p>合法配置成功；超出可用 descriptor 限制時，可出現未完全利用 HMB 的結果。</p>
-<span class="qa-anchor" id="q-225-a-16"></span><p>將具體欄位條件對到指定反應，保留「忽略」與「必須拒絕」之間的差別。</p>
-<span class="qa-anchor" id="q-225-a-17"></span><p>先確認測試是否同時放入多種錯誤，造成 Status 無法唯一預測。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-225-a-08"></span><span class="qa-anchor" id="q-225-a-09"></span><span class="qa-anchor" id="q-225-a-10"></span><span class="qa-anchor" id="q-225-a-11"></span><span class="qa-anchor" id="q-225-a-12"></span><span class="qa-anchor" id="q-225-a-13"></span><span class="qa-anchor" id="q-225-a-14"></span><span class="qa-anchor" id="q-225-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-226" data-question="226" data-answer-kind="process"><h2><a class="qa-qid" href="#q-226">Q226</a> HMB 如何啟用、停用並在 Reset 後重新提供？</h2>
-
-<details open class="qa-answer" id="q-226-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-226-a-01">HMB 的使用權要明確交接，Host 才知道何時能回收記憶體。</p><div class="qa-sections">
-<section class="qa-section" id="q-226-s-01" data-answer-section="1"><h3><span>1.</span> 操作前先準備什麼</h3>
-<span class="qa-anchor" id="q-226-a-02"></span><p>EHM 控制 controller 是否可使用 HMB，MR 描述返回的內容是否仍符合原狀。</p>
-<span class="qa-anchor" id="q-226-a-03"></span><p>先 Get.EHM 與配置，Reset 後也重新確認，而不沿用 Host 記錄的啟用狀態。</p>
-<span class="qa-anchor" id="q-226-a-04"></span><p>EHM=0 時 CDW12～15 忽略；MR=1 要求原大小、list 位址、list 內容及 buffer 內容完全相同。</p>
-</section>
-<section class="qa-section" id="q-226-s-02" data-answer-section="2"><h3><span>2.</span> 先後順序與完成條件</h3>
-<span class="qa-anchor" id="q-226-a-05"></span>
-<span class="qa-anchor" id="q-226-a-06"></span>
-<span class="qa-anchor" id="q-226-a-16"></span>
-<span class="qa-anchor" id="q-226-a-17"></span>
-<figure class="qa-flow" id="q-226-flow"><figcaption>以停用完成作為 HMB 記憶體交接點</figcaption>
-<p>Host 已提交停用命令時，controller 仍可能在使用 HMB。要等完成結果，才能回收記憶體。</p><ol class="qa-flow-steps">
-<li class="qa-flow-step"><strong>啟用成功 → Controller 可使用 HMB</strong><p>Host 維持 buffer、Descriptor List 與位址映射有效。</p></li>
-<li class="qa-flow-step"><span class="qa-flow-arrow" aria-hidden="true">↓</span><strong>要求 EHM=0 → 等成功 CQE</strong><p>尚未成功完成前，不改寫或回收仍由 controller 使用的記憶體。</p></li>
-<li class="qa-flow-step"><span class="qa-flow-arrow" aria-hidden="true">↓</span><strong>停用成功 → Host 可回收或重配</strong><p>在重新啟用前，controller 不得再存取 HMB；原本就停用時，再停用也成功且不做其他動作。</p></li>
-<li class="qa-flow-branch"><strong>另一種情況：Reset 後重新提供配置</strong><p>Reset 不是停用 HMB 的必做步驟。若發生 Reset，可提供保留的原配置或新配置；只有完全符合 MR 前提時才能設 MR=1。</p></li>
-</ol><p class="qa-flow-conclusion">驗證時把最後一次 HMB 存取、停用 CQE 與 Host 回收時刻放在同一條時間軸上。</p></figure>
-</section>
-<section class="qa-section" id="q-226-s-03" data-answer-section="3"><h3><span>3.</span> 未符合條件時如何處理</h3>
-<span class="qa-anchor" id="q-226-a-07"></span><p>已啟用再次啟用是 Command Sequence Error；內容已被改動卻宣告 MR=1 是 Host 違反前提，不能期待原快取仍安全可用。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-226-a-08"></span><span class="qa-anchor" id="q-226-a-09"></span><span class="qa-anchor" id="q-226-a-10"></span><span class="qa-anchor" id="q-226-a-11"></span><span class="qa-anchor" id="q-226-a-12"></span><span class="qa-anchor" id="q-226-a-13"></span><span class="qa-anchor" id="q-226-a-14"></span><span class="qa-anchor" id="q-226-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-227" data-question="227" data-answer-kind="concept"><h2><a class="qa-qid" href="#q-227">Q227</a> Host 提前回收仍在使用的 HMB 會有什麼後果？</h2>
-
-<details open class="qa-answer" id="q-227-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-227-a-01">這會破壞 controller 專用記憶體的前提，可能讓裝置讀到其他用途的資料，或改寫已被重新分配的 RAM。</p><div class="qa-sections">
-<section class="qa-section" id="q-227-s-01" data-answer-section="1"><h3><span>1.</span> 機制與適用範圍</h3>
-<span class="qa-anchor" id="q-227-a-02"></span><p>受影響可能超過 NVMe buffer 本身，因為 Host 已把同一實體頁交给別的程式。</p>
-<span class="qa-anchor" id="q-227-a-04"></span><p>HMB descriptor 與描述的 ranges 都受保護；只保留 list 卻回收資料頁，仍違反規則。</p>
-</section>
-<section class="qa-section" id="q-227-s-02" data-answer-section="2"><h3><span>2.</span> 用操作與結果理解</h3>
-<span class="qa-anchor" id="q-227-a-03"></span><p>查 EHM 與最後一次停用 CQE，並保存記憶體配置和 mapping 的生命週期。</p>
-<span class="qa-anchor" id="q-227-a-05"></span><p>先請求停用，等成功完成，再解除 mapping 與回收；若故障無法停用，需完成足以終止舊存取的恢復流程後才回收。</p>
-<span class="qa-anchor" id="q-227-a-06"></span><p>正確交接後，controller 不再使用舊區域，Host 才可安全重用。</p>
-</section>
-<section class="qa-section" id="q-227-s-03" data-answer-section="3"><h3><span>3.</span> 容易誤判的地方</h3>
-<span class="qa-anchor" id="q-227-a-07"></span><p>這種 Host 違規沒有保證會被 controller 偵測或以固定 Status 拒絕；可能出現資料損壞，不能靠期待 Error Log 防護。</p>
-<span class="qa-anchor" id="q-227-a-16"></span><p>區分 Host 提前回收與 controller 在成功停用後仍存取：前者是 Host 問題，後者才違反明定停止存取要求。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-227-a-17"></span><span class="qa-anchor" id="q-227-a-08"></span><span class="qa-anchor" id="q-227-a-09"></span><span class="qa-anchor" id="q-227-a-10"></span><span class="qa-anchor" id="q-227-a-11"></span><span class="qa-anchor" id="q-227-a-12"></span><span class="qa-anchor" id="q-227-a-13"></span><span class="qa-anchor" id="q-227-a-14"></span><span class="qa-anchor" id="q-227-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-228" data-question="228" data-answer-kind="lookup"><h2><a class="qa-qid" href="#q-228">Q228</a> Host 如何找出 CMB 的位置、大小與可用用途？</h2>
-
-<details open class="qa-answer" id="q-228-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-228-a-01">需要同時知道 Host 如何存取 CMB，以及命令中的地址如何讓 controller 指向同一區域。</p><div class="qa-sections">
-<section class="qa-section" id="q-228-s-01" data-answer-section="1"><h3><span>1.</span> 要查哪個對象、哪份資料</h3>
-<span class="qa-anchor" id="q-228-a-02"></span><p>CMB 有 PCIe address range 與 controller address range，兩者基底可不同，相同 offset 對應相同內容。</p>
-<span class="qa-anchor" id="q-228-a-03"></span><p>查 CAP.CMBS，設 CMBMSC.CRE 後讀 CMBLOC 與 CMBSZ；CRE=0 時這兩個屬性可為零。</p>
-<span class="qa-anchor" id="q-228-a-04"></span><p>CMBLOC.BIR 選 BAR、OFST 配合大小單位求偏移；CMBSZ.SZ×SZU 求大小，再受 BAR 可用範圍限制。SQS、CQS、LISTS、RDS、WDS 各自宣告用途。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>BAR</dt><dd>Base Address Register，基底位址暫存器</dd></div></dl>
-</section>
-<section class="qa-section" id="q-228-s-02" data-answer-section="2"><h3><span>2.</span> 查詢順序與回覆判讀</h3>
-<span class="qa-anchor" id="q-228-a-05"></span><p>配置不衝突的 CBA，設 CMSE，檢查 CMBSTS.CBAI，再初始化要放入的 queue 或 buffer。</p>
-<span class="qa-anchor" id="q-228-a-06"></span><p>Host 與命令使用各自正確的地址，同一 offset 對到同一份 CMB 內容。</p>
-</section>
-<section class="qa-section" id="q-228-s-03" data-answer-section="3"><h3><span>3.</span> 證據不足或不一致時怎麼判斷</h3>
-<span class="qa-anchor" id="q-228-a-07"></span><p>無效 CBA 會使 CBAI=1 且未成功啟用 controller memory space；這是 Register 狀態，不是回一筆 Admin CQE。</p>
-<span class="qa-anchor" id="q-228-a-16"></span><p>比對 BAR 範圍、OFST、SZU、CBA 與支援 flags，不能只看 CAP.CMBS。</p>
-<span class="qa-anchor" id="q-228-a-17"></span><p>先檢查是否把 BAR 地址直接拿去當已重新配置的 controller 地址。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-228-a-08"></span><span class="qa-anchor" id="q-228-a-09"></span><span class="qa-anchor" id="q-228-a-10"></span><span class="qa-anchor" id="q-228-a-11"></span><span class="qa-anchor" id="q-228-a-12"></span><span class="qa-anchor" id="q-228-a-13"></span><span class="qa-anchor" id="q-228-a-14"></span><span class="qa-anchor" id="q-228-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-229" data-question="229" data-answer-kind="concept"><h2><a class="qa-qid" href="#q-229">Q229</a> 哪些 Queue、Data、Metadata 與指標清單可放 CMB？</h2>
-
-<details open class="qa-answer" id="q-229-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-229-a-01">CMB 用途由多個能力位元分別控制，支援 SQ 不表示同時支援 CQ 或資料。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>SQ</dt><dd>Submission Queue，提交佇列</dd></div><div><dt>CQ</dt><dd>Completion Queue，完成佇列</dd></div></dl><div class="qa-sections">
-<section class="qa-section" id="q-229-s-01" data-answer-section="1"><h3><span>1.</span> 機制與適用範圍</h3>
-<span class="qa-anchor" id="q-229-a-02"></span><p>限制可能以整條 queue、單筆命令的 list，或該命令的所有 data／metadata 為單位。</p>
-<span class="qa-anchor" id="q-229-a-04"></span><p>CQMMS=0 要求單一 queue 全在 CMB 或全在外；CQPDS=0 要求 CMB queue 實體連續。LISTS 控制 PRP／SGL list，其他 bits 再決定混放與 SQ 位置限制。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>PRP</dt><dd>Physical Region Page，描述資料頁位置的指標</dd></div><div><dt>SGL</dt><dd>Scatter Gather List，描述分散資料區段的清單</dd></div></dl>
-</section>
-<section class="qa-section" id="q-229-s-02" data-answer-section="2"><h3><span>2.</span> 用操作與結果理解</h3>
-<span class="qa-anchor" id="q-229-a-03"></span><p>查 CMBSZ.SQS、CQS、LISTS、RDS、WDS，以及 CMBLOC.CQMMS、CQPDS、CDPMLS、CDPCILS、CDMMMS。</p>
-<span class="qa-anchor" id="q-229-a-05"></span><p>先按物件選用途 flag，再檢查它和 SQ、data、metadata 的組合條件，最後才配置地址。</p>
-<span class="qa-anchor" id="q-229-a-06"></span><p>假設 SQS=1、CQS=0，可把支援的 SQ 放 CMB，CQ 仍放 Host memory；不是兩者一定一起搬。</p>
-</section>
-<section class="qa-section" id="q-229-s-03" data-answer-section="3"><h3><span>3.</span> 容易誤判的地方</h3>
-<span class="qa-anchor" id="q-229-a-07"></span><p>違反使用要求一般須 Invalid Use of Controller Memory Buffer；但 LISTS=0 仍放 list 的條文明定 undefined，不能強行替它指定固定 Status。</p>
-<span class="qa-anchor" id="q-229-a-16"></span><p>RDS／WDS 要按命令資料方向解讀，例如 Read 的結果是 controller 傳向 Host 的資料。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-229-a-17"></span><span class="qa-anchor" id="q-229-a-08"></span><span class="qa-anchor" id="q-229-a-09"></span><span class="qa-anchor" id="q-229-a-10"></span><span class="qa-anchor" id="q-229-a-11"></span><span class="qa-anchor" id="q-229-a-12"></span><span class="qa-anchor" id="q-229-a-13"></span><span class="qa-anchor" id="q-229-a-14"></span><span class="qa-anchor" id="q-229-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-230" data-question="230" data-answer-kind="error"><h2><a class="qa-qid" href="#q-230">Q230</a> CMB 超出範圍或用於不支援用途時如何處理？</h2>
-
-<details open class="qa-answer" id="q-230-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-230-a-01">要分清無效 mapping、合法 mapping 中的用途違規，以及根本不被解讀成 CMB 的地址。</p><div class="qa-sections">
-<section class="qa-section" id="q-230-s-01" data-answer-section="1"><h3><span>1.</span> 先區分是哪一種失敗</h3>
-<span class="qa-anchor" id="q-230-a-02"></span><p>CBA 與大小決定 controller address range；CMSE=0 時 Host 提供的地址不被視為 CMB。</p>
-<span class="qa-anchor" id="q-230-a-04"></span><p>CBA 不得使範圍溢出 64-bit 地址，也不得與已啟用的 PMR controller range 重疊。</p>
-<span class="qa-anchor" id="q-230-a-07"></span><p>無效 mapping 看 CBAI；用途違規依 Invalid Use of CMB；範圍外地址可能被當成其他記憶體，不能一律預期「CMB 越界」專用 Status。</p>
-</section>
-<section class="qa-section" id="q-230-s-02" data-answer-section="2"><h3><span>2.</span> 用哪些資料確認原因</h3>
-<span class="qa-anchor" id="q-230-a-03"></span><p>保存 CMBMSC、CMBSTS、CMBLOC、CMBSZ 與命令完整資料範圍。</p>
-<span class="qa-anchor" id="q-230-a-05"></span><p>先算起點與末端，再判斷每個地址落在哪個空間；最後檢查用途旗標與混放條件。</p>
-</section>
-<section class="qa-section" id="q-230-s-03" data-answer-section="3"><h3><span>3.</span> 結果與後續驗證</h3>
-<span class="qa-anchor" id="q-230-a-06"></span><p>合法範圍且符合用途限制時，命令按正常資料存取執行。</p>
-<span class="qa-anchor" id="q-230-a-16"></span><p>命令錯誤與 Register 狀態是兩份證據；沒有 CQE 不表示 Register 啟用成功。</p>
-<span class="qa-anchor" id="q-230-a-17"></span><p>先檢查範圍計算是否溢位，以及計算用的是 Host 還是 controller 地址。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-230-a-08"></span><span class="qa-anchor" id="q-230-a-09"></span><span class="qa-anchor" id="q-230-a-10"></span><span class="qa-anchor" id="q-230-a-11"></span><span class="qa-anchor" id="q-230-a-12"></span><span class="qa-anchor" id="q-230-a-13"></span><span class="qa-anchor" id="q-230-a-14"></span><span class="qa-anchor" id="q-230-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-231" data-question="231" data-answer-kind="lifecycle"><h2><a class="qa-qid" href="#q-231">Q231</a> Reset 後 CMB 設定與內容會保留嗎？</h2>
-
-<details open class="qa-answer" id="q-231-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-231-a-01">位址保留與內容保留是兩件事，這是 CMB 恢復時最容易混淆的地方。</p><div class="qa-sections">
-<section class="qa-section" id="q-231-s-01" data-answer-section="1"><h3><span>1.</span> 先界定觸發方式與影響對象</h3>
-<span class="qa-anchor" id="q-231-a-02"></span><p>CC.EN 觸發的 CLR 與 FLR 有明確 CMBMSC 保留例外，其他來源須看對應 Register 規則。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>FLR</dt><dd>Function Level Reset，以功能為範圍的重設</dd></div></dl>
-<span class="qa-anchor" id="q-231-a-03"></span><p>保存 Reset 來源、CMBMSC 與 CMBSTS，恢復後再讀取確認。</p>
-</section>
-<section class="qa-section" id="q-231-s-02" data-answer-section="2"><h3><span>2.</span> 哪些狀態改變，恢復後怎麼處理</h3>
-<span class="qa-anchor" id="q-231-a-04"></span><p>CMSE 由 0 轉 1、Controller Reset 或 FLR，都使 CMB 內容 undefined。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>FLR</dt><dd>Function Level Reset，以功能為範圍的重設</dd></div></dl>
-<span class="qa-anchor" id="q-231-a-05"></span><p>恢復 mapping 後重新初始化會用到的記憶體，再建立 queue；CQ 尤其要初始化 Phase，避免誤讀殘留完成。</p>
-<span class="qa-anchor" id="q-231-a-06"></span><p>新的使用期間從已初始化的內容開始，不能沿用舊 queue 指標或假定資料保存。</p>
-</section>
-<section class="qa-section" id="q-231-s-03" data-answer-section="3"><h3><span>3.</span> 重設或斷電時，要確認什麼</h3>
-<span class="qa-anchor" id="q-231-a-12"></span>
-<span class="qa-anchor" id="q-231-a-13"></span>
-<span class="qa-anchor" id="q-231-a-14"></span>
-<div class="qr-table" tabindex="0" role="region" aria-label="可橫向捲動的比較表"><table><thead><tr><th scope="col">觸發方式</th><th scope="col">這項操作或狀態會如何變化</th></tr></thead><tbody><tr><td>Controller Reset 後是否保留或繼續？</td><td>CC.EN 觸發的 CLR 與 FLR 保留 CMBMSC，但 CMB 內容變成 undefined。Host 必須重新初始化要使用的內容，特別是 CQ Phase；位址設定保留不等於 queue 或資料有效。</td></tr><tr><td>NVM Subsystem Reset 後是否保留或繼續？</td><td>Subsystem Reset 後重新確認 CMB Register 與 mapping，重建使用它的 queues。不能把 CC.EN／FLR 的特定 CMBMSC 保留規則擴大成所有重設都保留。</td></tr><tr><td>Power Cycle 後是否保留或繼續？</td><td>CMB 不提供 PMR 的跨斷電持久性保證。Power Cycle 後重新配置、初始化，再使用支援的用途。</td></tr></tbody></table></div>
-</section>
-<section class="qa-section" id="q-231-s-04" data-answer-section="4"><h3><span>4.</span> 如何驗證保留或恢復結果</h3>
-<span class="qa-anchor" id="q-231-a-07"></span><p>讀到與 Reset 前相同 bytes 也不代表規範保證保留；undefined 可以碰巧相同。</p>
-<span class="qa-anchor" id="q-231-a-16"></span><p>用 Register 保留規則驗 mapping，用 queue 與內容初始化規則驗使用權，兩項分開判定。</p>
-<span class="qa-anchor" id="q-231-a-17"></span><p>先檢查是否因 CMBMSC 沒變，就省略了 CQ 與 buffer 初始化。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-231-a-08"></span><span class="qa-anchor" id="q-231-a-09"></span><span class="qa-anchor" id="q-231-a-10"></span><span class="qa-anchor" id="q-231-a-11"></span><span class="qa-anchor" id="q-231-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-232" data-question="232" data-answer-kind="process"><h2><a class="qa-qid" href="#q-232">Q232</a> PMR 如何確認支援、啟用並等待 Ready？</h2>
-
-<details open class="qa-answer" id="q-232-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-232-a-01">PMR 可獨立於 NVMe 命令處理環境啟用，Host 必須等其自己的 Ready 狀態。</p><div class="qa-sections">
-<section class="qa-section" id="q-232-s-01" data-answer-section="1"><h3><span>1.</span> 操作前先準備什麼</h3>
-<span class="qa-anchor" id="q-232-a-02"></span><p>PMR 占用 PMRCAP.BIR 指定 BAR 的整個區域；controller 地址可另由 PMRMSC 設定。</p>
-<span class="qa-anchor" id="q-232-a-03"></span><p>查 CAP.PMRS、PMRCAP 的 BIR、CMSS、RDS、WDS、PMRWBM、PMRTO、PMRTU。</p>
-<span class="qa-anchor" id="q-232-a-04"></span><p>PMRCTL.EN 啟用；PMRSTS.NRDY=0 配合 EN=1 才代表 Ready，還要看 HSTS 與 ERR。</p>
-</section>
-<section class="qa-section" id="q-232-s-02" data-answer-section="2"><h3><span>2.</span> 先後順序與完成條件</h3>
-<span class="qa-anchor" id="q-232-a-05"></span>
-<span class="qa-anchor" id="q-232-a-06"></span>
-<span class="qa-anchor" id="q-232-a-16"></span>
-<span class="qa-anchor" id="q-232-a-17"></span>
-<figure class="qa-flow" id="q-232-flow"><figcaption>PMR 使用自己的 Enable 與 Ready</figcaption>
-<p>不要把 CSTS.RDY 或 CC.EN 當成 PMR 是否可用的答案。</p><ol class="qa-flow-steps">
-<li class="qa-flow-step"><strong>先配置所需的位址空間</strong><p>依能力建立 BAR／controller 位址映射；無效 controller base address 另查 CBAI。</p></li>
-<li class="qa-flow-step"><span class="qa-flow-arrow" aria-hidden="true">↓</span><strong>設 PMRCTL.EN=1</strong><p>PMR 可以在 CC.EN=0 時啟用，不必先建立 NVMe 命令處理環境。</p></li>
-<li class="qa-flow-step"><span class="qa-flow-arrow" aria-hidden="true">↓</span><strong>等待 PMRSTS.NRDY=0</strong><p>判斷未完成轉換前，Host 應至少等待 PMRTO×PMRTU；確認 PMRTU 使用分鐘或 500 ms 單位。</p></li>
-<li class="qa-flow-step"><span class="qa-flow-arrow" aria-hidden="true">↓</span><strong>再確認 HSTS、ERR 與用途</strong><p>EN=1、NRDY=0、健康與映射條件成立後，才能依支援用途存取。</p></li>
-</ol><p class="qa-flow-conclusion">NRDY=1 的意思是「尚未就緒」。PMRTO 也不是任意一筆 I/O 命令的執行期限。</p></figure>
-</section>
-<section class="qa-section" id="q-232-s-03" data-answer-section="3"><h3><span>3.</span> 未符合條件時如何處理</h3>
-<span class="qa-anchor" id="q-232-a-07"></span><p>PMRTO 是 Host 應給的等待時間，不可直接寫成 controller 每筆命令的 timeout。CBA 無效另看 CBAI。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-232-a-08"></span><span class="qa-anchor" id="q-232-a-09"></span><span class="qa-anchor" id="q-232-a-10"></span><span class="qa-anchor" id="q-232-a-11"></span><span class="qa-anchor" id="q-232-a-12"></span><span class="qa-anchor" id="q-232-a-13"></span><span class="qa-anchor" id="q-232-a-14"></span><span class="qa-anchor" id="q-232-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-233" data-question="233" data-answer-kind="error"><h2><a class="qa-qid" href="#q-233">Q233</a> PMR 未 Ready、發生錯誤或過早存取時會怎樣？</h2>
-
-<details open class="qa-answer" id="q-233-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-233-a-01">存取在傳輸層完成，不表示記憶體內容有效；PMR 必須同時檢查自身狀態。</p><div class="qa-sections">
-<section class="qa-section" id="q-233-s-01" data-answer-section="1"><h3><span>1.</span> 先區分是哪一種失敗</h3>
-<span class="qa-anchor" id="q-233-a-02"></span><p>直接 PMR 讀寫與 NVMe 命令使用 PMR buffer，兩者的錯誤觀察方式不同。</p>
-<span class="qa-anchor" id="q-233-a-04"></span><p>Not-ready 直接讀可成功卻回 undefined；直接寫可成功卻不更新內容。HSTS 可表示 Restore Error、Read Only 或 Unreliable。</p>
-<span class="qa-anchor" id="q-233-a-07"></span><p>若關聯 controller 偵測命令寫 PMR 未成功，應以 Data Transfer Error 中止；直接 MMIO 存取沒有可要求的 NVMe CQE。</p><dl class="st-terms" aria-label="本段名詞"><div><dt>MMIO</dt><dd>Memory-Mapped I/O，記憶體映射輸入輸出</dd></div></dl>
-</section>
-<section class="qa-section" id="q-233-s-02" data-answer-section="2"><h3><span>2.</span> 用哪些資料確認原因</h3>
-<span class="qa-anchor" id="q-233-a-03"></span><p>檢查 EN、NRDY、HSTS、ERR；HSTS 在 not-ready 時清零，因此零 HSTS 不能單獨證明健康可用。</p>
-<span class="qa-anchor" id="q-233-a-05"></span><p>先確認 Ready，再存取；完成後用支援的 barrier 與狀態檢查，遇到健康改變則回查上次正常觀察後的操作。</p>
-</section>
-<section class="qa-section" id="q-233-s-03" data-answer-section="3"><h3><span>3.</span> 結果與後續驗證</h3>
-<span class="qa-anchor" id="q-233-a-06"></span><p>NVMe 命令成功把資料寫向 PMR，也不單憑 CQE 保證 PMR 實際寫入成功。</p>
-<span class="qa-anchor" id="q-233-a-16"></span><p>將 CQE 成功與 PMRSTS 正常分別核對，不可用其中一項替代另一項。</p>
-<span class="qa-anchor" id="q-233-a-17"></span><p>先檢查存取當時 EN／NRDY，而不只看較晚恢復後的狀態。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-233-a-08"></span><span class="qa-anchor" id="q-233-a-09"></span><span class="qa-anchor" id="q-233-a-10"></span><span class="qa-anchor" id="q-233-a-11"></span><span class="qa-anchor" id="q-233-a-12"></span><span class="qa-anchor" id="q-233-a-13"></span><span class="qa-anchor" id="q-233-a-14"></span><span class="qa-anchor" id="q-233-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-234" data-question="234" data-answer-kind="process"><h2><a class="qa-qid" href="#q-234">Q234</a> Host 如何安全停用 PMR？</h2>
-
-<details open class="qa-answer" id="q-234-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-234-a-01">停用前要先確認先前寫入已完成且持久，避免把仍在路上的寫入誤當成保存完成。</p><div class="qa-sections">
-<section class="qa-section" id="q-234-s-01" data-answer-section="1"><h3><span>1.</span> 操作前先準備什麼</h3>
-<span class="qa-anchor" id="q-234-a-02"></span><p>包含直接 PMR 存取與仍以 PMR 為 buffer 的命令，所有使用者都要協調停止。</p>
-<span class="qa-anchor" id="q-234-a-03"></span><p>查 PMRWBM 支援的 barrier、PMRSTS 健康與 PMRTO／PMRTU。</p>
-<span class="qa-anchor" id="q-234-a-04"></span><p>依能力可用 PMR memory read 或 PMRSTS read 建立先前寫入已持久的保證；不能假設任意 Register read 都是 barrier。</p>
-</section>
-<section class="qa-section" id="q-234-s-02" data-answer-section="2"><h3><span>2.</span> 先後順序與完成條件</h3>
-<span class="qa-anchor" id="q-234-a-05"></span><p>停止新存取，等相關工作結束，執行支援的 barrier 並確認健康，再清 PMRCTL.EN，等待 NRDY=1。</p>
-<span class="qa-anchor" id="q-234-a-06"></span><p>NRDY=1 表示停用完成到可再次啟用的狀態；先前合法持久內容不因停用就變成 CMB 那樣的 undefined。</p>
-</section>
-<section class="qa-section" id="q-234-s-03" data-answer-section="3"><h3><span>3.</span> 未符合條件時如何處理</h3>
-<span class="qa-anchor" id="q-234-a-07"></span><p>ERR 非零或 HSTS 不正常時，不能把停用成功當成先前資料已正確保存；應保留錯誤證據。</p>
-<span class="qa-anchor" id="q-234-a-16"></span><p>用 barrier、健康與 EN／NRDY 的順序驗證，不只看最後 EN=0。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-234-a-17"></span><span class="qa-anchor" id="q-234-a-08"></span><span class="qa-anchor" id="q-234-a-09"></span><span class="qa-anchor" id="q-234-a-10"></span><span class="qa-anchor" id="q-234-a-11"></span><span class="qa-anchor" id="q-234-a-12"></span><span class="qa-anchor" id="q-234-a-13"></span><span class="qa-anchor" id="q-234-a-14"></span><span class="qa-anchor" id="q-234-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-235" data-question="235" data-answer-kind="lifecycle"><h2><a class="qa-qid" href="#q-235">Q235</a> Reset 與 Power Cycle 如何影響 PMR 狀態及持久資料？</h2>
-
-<details open class="qa-answer" id="q-235-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-235-a-01">持久資料與目前可存取狀態不同；即使內容應保留，恢復期間仍可能尚未 Ready。</p><div class="qa-sections">
-<section class="qa-section" id="q-235-s-01" data-answer-section="1"><h3><span>1.</span> 先界定觸發方式與影響對象</h3>
-<span class="qa-anchor" id="q-235-a-02"></span><p>資料保留適用已完成且持久的 PMR 寫入，不擴張到 Host 尚未確認的寫入。</p>
-<span class="qa-anchor" id="q-235-a-03"></span><p>重設前保存 barrier 結果，恢復後讀 EN、NRDY、HSTS、ERR 與 mapping。</p>
-</section>
-<section class="qa-section" id="q-235-s-02" data-answer-section="2"><h3><span>2.</span> 哪些狀態改變，恢復後怎麼處理</h3>
-<span class="qa-anchor" id="q-235-a-04"></span><p>HSTS=Restore Error 表示 PMR 現在運作且持久，但前次內容可能未正確恢復；與目前 Unreliable 意義不同。</p>
-<span class="qa-anchor" id="q-235-a-05"></span><p>先恢復 Ready，再驗健康，最後按測試保存的內容核對；若同時做 Sanitize，另依清除規則判斷。</p>
-<span class="qa-anchor" id="q-235-a-06"></span><p>符合前提的持久資料應跨 CLR、停用與 Power Cycle 保留；Register 保留則依 Reset 來源分別檢查。</p>
-</section>
-<section class="qa-section" id="q-235-s-03" data-answer-section="3"><h3><span>3.</span> 重設或斷電時，要確認什麼</h3>
-<span class="qa-anchor" id="q-235-a-12"></span>
-<span class="qa-anchor" id="q-235-a-13"></span>
-<span class="qa-anchor" id="q-235-a-14"></span>
-<div class="qr-table" tabindex="0" role="region" aria-label="可橫向捲動的比較表"><table><thead><tr><th scope="col">觸發方式</th><th scope="col">這項操作或狀態會如何變化</th></tr></thead><tbody><tr><td>Controller Reset 後是否保留或繼續？</td><td>Ready 且已確認持久的內容跨 CLR 保留。CC.EN 觸發的 CLR 另保留 PMR 控制／狀態 Register；但仍應確認健康，不能因 Register 保留就忽略 Restore Error。</td></tr><tr><td>NVM Subsystem Reset 後是否保留或繼續？</td><td>Subsystem Reset 後重新確認啟用與 Ready 狀態，再檢查 HSTS。PMR 的資料持久性與 Register 是否須重建是不同問題；Restore Error 表示原內容可能未正確恢復。</td></tr><tr><td>Power Cycle 後是否保留或繼續？</td><td>Ready 時已完成且確認持久的寫入應跨 Power Cycle 保留；恢復後仍須確認 HSTS 與 ERR。Sanitize 可清除 PMR，不能把同時發生的 Sanitize 當成一般斷電遺失。</td></tr></tbody></table></div>
-</section>
-<section class="qa-section" id="q-235-s-04" data-answer-section="4"><h3><span>4.</span> 如何驗證保留或恢復結果</h3>
-<span class="qa-anchor" id="q-235-a-07"></span><p>PMRSTS.ERR 非零會維持到 PCI Function reset；清 CC.EN 不保證把錯誤清零。</p>
-<span class="qa-anchor" id="q-235-a-16"></span><p>內容、Register 與錯誤狀態分三項驗證，不能只因其中一項符合就宣稱全部通過。</p>
-<span class="qa-anchor" id="q-235-a-17"></span><p>先確認失去的是已持久內容，還是尚未完成的寫入或尚未恢復的讀取。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-235-a-08"></span><span class="qa-anchor" id="q-235-a-09"></span><span class="qa-anchor" id="q-235-a-10"></span><span class="qa-anchor" id="q-235-a-11"></span><span class="qa-anchor" id="q-235-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-<article class="qa-question" id="q-236" data-question="236" data-answer-kind="compare"><h2><a class="qa-qid" href="#q-236">Q236</a> Host Memory、HMB、CMB 與 PMR 的存取與生命週期如何比較？</h2>
-
-<details open class="qa-answer" id="q-236-answer"><summary>跟著解說理解</summary>
-<p class="qa-answer-lead" id="q-236-a-01">同樣是資料地址，背後可能有不同擁有者、初始化責任與可回收條件。</p><div class="qa-sections">
-<section class="qa-section" id="q-236-s-01" data-answer-section="1"><h3><span>1.</span> 差別在哪裡</h3>
-<span class="qa-anchor" id="q-236-a-02"></span><p>普通 Host buffer 由 Host 管理，命令期間供 controller 存取；HMB 專供 controller；CMB 位於裝置；PMR 額外提供持久性機制。</p>
-<span class="qa-anchor" id="q-236-a-04"></span><p>普通 buffer 按命令與 queue 生命週期回收；HMB 等停用完成；CMB 重設後需初始化；PMR 保存前需支援的 barrier 與健康確認。</p>
-</section>
-<section class="qa-section" id="q-236-s-02" data-answer-section="2"><h3><span>2.</span> 如何選擇與確認</h3>
-<span class="qa-anchor" id="q-236-a-03"></span><p>以 HMPRE、CMB/PMR flags 與每筆命令資料指標，確認實際使用哪一種空間。</p>
-<span class="qa-anchor" id="q-236-a-05"></span><p>先畫出 Host 地址、controller 地址與實際記憶體的對應，再標註從何時開始可存取、何時才能回收。</p>
-<span class="qa-anchor" id="q-236-a-06"></span><p>例如一個成功 Write CQE 可結束其來源 Host buffer 使用，但不代表整塊 HMB 同時釋放，也不代表 PMR barrier 已執行。</p>
-</section>
-<section class="qa-section" id="q-236-s-03" data-answer-section="3"><h3><span>3.</span> 比較時要保留的條件</h3>
-<span class="qa-anchor" id="q-236-a-07"></span><p>錯誤回應依違反哪個介面規則決定，不存在統一「記憶體錯誤」Status 可套用全部情況。</p>
-<span class="qa-anchor" id="q-236-a-16"></span><p>核對 ownership、mapping、命令完成與持久性各自的證據，避免用「還能讀到資料」代替全部驗證。</p>
-</section>
-</div>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-<span class="qa-anchor" id="q-236-a-17"></span><span class="qa-anchor" id="q-236-a-08"></span><span class="qa-anchor" id="q-236-a-09"></span><span class="qa-anchor" id="q-236-a-10"></span><span class="qa-anchor" id="q-236-a-11"></span><span class="qa-anchor" id="q-236-a-12"></span><span class="qa-anchor" id="q-236-a-13"></span><span class="qa-anchor" id="q-236-a-14"></span><span class="qa-anchor" id="q-236-a-15"></span>
-<details class="qa-source-links"><summary>本題原文定位</summary>
-<p class="qa-citations">來源：<a href="#ref-hmb">Base 2.4 §5.2.30.2.3, 8.2.4</a> · <a href="#ref-cmb">Base 2.4 §8.2.1 (memory placement and lifetime)</a> · <a href="#ref-cmbreg">Base 2.4 §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</a> · <a href="#ref-pmr">Base 2.4 §8.2.5 (memory behavior; exclude PCIe packet detail)</a> · <a href="#ref-pmrreg">Base 2.4 §3.1.4 (PMR properties)</a> · <a href="#ref-idctrl">Base 2.4 §5.2.14.2.1</a> · <a href="#ref-reset">Base 2.4 §3.7.1–3.7.4</a> · <a href="#ref-status">Base 2.4 §4.2.3</a> · <a href="#ref-error">Base 2.4 §5.2.13.1.2</a> · <a href="#ref-aer">Base 2.4 §5.2.2</a> · <a href="#ref-pel">Base 2.4 §5.2.13.1.14 (header, reset, hardware, Set Feature events)</a></p>
-</details></details><a class="qa-back" href="#question-index">回本冊題目</a></article>
-
-<section id="source-index"><h2>原文定位與既有圖表判讀</h2><p>Base 的文件頁碼等於 PDF 頁碼減 26；NVM 與 PCIe 兩份規格的文件頁碼則與 PDF 頁碼相同。以下依提供的 PDF 本文列出章節、頁碼及 Figure 編號。若同一頁包含其他主題，只引用本題需要的定義，不納入 Fabrics 或 PCIe Link、封包內容。</p><ul class="qa-references">
-<li id="ref-cmbreg"><strong>Base 2.4 · §3.1.4 (CMBLOC, CMBSZ, CMBMSC, CMBSTS)</strong><br>文件頁 67–69, 70–72 · PDF 93–95, 96–98 · Figure 47–48, 52–55</li>
-<li id="ref-pmrreg"><strong>Base 2.4 · §3.1.4 (PMR properties)</strong><br>文件頁 73–77 · PDF 99–103 · Figure 58–64</li>
-<li id="ref-reset"><strong>Base 2.4 · §3.7.1–3.7.4</strong><br>文件頁 120–124 · PDF 146–150</li>
-<li id="ref-status"><strong>Base 2.4 · §4.2.3</strong><br>文件頁 145–155 · PDF 171–181 · Figure 101–105</li>
-<li id="ref-aer"><strong>Base 2.4 · §5.2.2</strong><br>文件頁 183–190 · PDF 209–216 · Figure 150–156</li>
-<li id="ref-error"><strong>Base 2.4 · §5.2.13.1.2</strong><br>文件頁 218–220 · PDF 244–246 · Figure 212</li>
-<li id="ref-pel"><strong>Base 2.4 · §5.2.13.1.14 (header, reset, hardware, Set Feature events)</strong><br>文件頁 244–256, 258, 262–264 · PDF 270–282, 284, 288–290 · Figure 232–244, 246, 252–253</li>
-<li id="ref-idctrl"><strong>Base 2.4 · §5.2.14.2.1</strong><br>文件頁 340–387 · PDF 366–413 · Figure 338–341</li>
-<li id="ref-hmb"><strong>Base 2.4 · §5.2.30.2.3, 8.2.4</strong><br>文件頁 515–519, 744 · PDF 541–545, 770 · Figure 545–553</li>
-<li id="ref-cmb"><strong>Base 2.4 · §8.2.1 (memory placement and lifetime)</strong><br>文件頁 742–744 · PDF 768–770</li>
-<li id="ref-pmr"><strong>Base 2.4 · §8.2.5 (memory behavior; exclude PCIe packet detail)</strong><br>文件頁 745–746 · PDF 771–772</li>
-</ul><h3>需要看欄位圖時</h3><p>以下連結可開啟對應的圖表教學，查閱欄位及判讀方式。每張圖保留固定的教學位置，方便之後反覆查詢。</p><ul>
-<li><a href="../nvme-quick-reference/command.html#figure-b101">Base 2.4 Figure 101 · Completion Queue Entry: Status Field</a></li>
-<li><a href="../nvme-quick-reference/command.html#figure-b104">Base 2.4 Figure 104 · Status Code – Command Specific Status Values</a></li>
-<li><a href="../nvme-quick-reference/identify.html#figure-b338">Base 2.4 Figure 338 · Identify – Identify Controller Data Structure, I/O Command Set Independent</a></li>
-</ul><details><summary>使用的原始文件</summary><ul class="qr-sources">
-<li>NVM Express Base Specification · Revision 2.4 · 2026-07-31<br><code>NVM-Express-Base-Specification-Revision-2.4-Ratified-2026.07.31.pdf</code></li>
-<li>NVM Express NVM Command Set Specification · Revision 1.3 · 2026-07-31<br><code>NVM-Express-NVM-Command-Set-Specification-Revision-1.3-Ratified-2026.07.31.pdf</code></li>
-<li>NVM Express NVMe over PCIe Transport Specification · Revision 1.4 · 2026-07-31<br><code>NVM-Express-NVMe-over-PCIe-Transport-Specification-Revision-1.4-Ratified-2026.07.31.pdf</code></li>
-</ul></details></section>
-</main>
-<nav class="qr-top" aria-label="題庫與版本"><a href="#content">跳到內容</a><a href="index.html">題庫總索引</a><a href="/nvme/question-bank/memory/zh-tw/">Pages 中文</a><a href="/nvme/question-bank/memory/en/">English</a></nav>
-</div>
+<article class="qv-question" id="q-228" data-question="228" data-merged="229 230"><span class="qv-anchor" id="q-229"></span><span class="qv-anchor" id="q-230"></span><h2><span class="qv-number">Q228 · Q229 · Q230</span>把 queue 或資料放進 CMB 有什麼好處？放錯會怎樣？</h2>
+<section><h3>答案</h3><p class="qv-answer">好處是少跨一次 PCIe。SQ 放在 CMB 時，Host 直接把命令寫到 controller 身邊，它不用再來 Host 的記憶體讀。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 §8.2.1（742–743 頁）</th><td data-label="看哪裡">Submission Queues in host memory 開頭的那段</td><td data-label="讀出什麼">為什麼放進 CMB 會比較快</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 48（68–69 頁）</th><td data-label="看哪裡">SQS、CQS、LISTS、RDS、WDS</td><td data-label="讀出什麼">每一種東西能不能放</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 47（67–68 頁）</th><td data-label="看哪裡">CQMMS、CDPCILS、CDMMMS、BIR、OFST</td><td data-label="讀出什麼">能不能一半放裡面一半放外面，以及它在哪裡</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 52（70–71 頁）</th><td data-label="看哪裡">CRE 和 CMSE 位元</td><td data-label="讀出什麼">怎麼打開 CMB</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §8.2.1（744 頁）</th><td data-label="看哪裡">If the requirements 開頭的那段</td><td data-label="讀出什麼">違反規則時的 Status</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>同樣是送一筆命令，SQ 放的位置不同，路徑就不同：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 360" role="img" aria-labelledby="q-228-d-f1-t"><title id="q-228-d-f1-t">上下兩種情況。上面 SQ 在 Host 記憶體：Host 寫入命令，寫 Doorbell，controller 再跨過 PCIe 把命令讀回來。下面 SQ 在 CMB：Host 把命令直接寫進 controller，寫 Doorbell，controller 在自己這邊讀取。</title><defs><marker id="q-228-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="q-228-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="q-228-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><path d="M400 30 L400 344" class="qv-line qv-l-muted qv-dashed"/><text x="400" y="20" text-anchor="middle" class="qv-text qv-muted"><tspan x="400" dy="0">PCIe</tspan></text><text x="10" y="50" text-anchor="start" class="qv-text"><tspan x="10" dy="0">SQ 在 Host 記憶體</tspan></text><rect x="30" y="70" width="270" height="86" rx="4" class="qv-box "/><text x="165" y="108" text-anchor="middle" class="qv-text"><tspan x="165" dy="0">Host</tspan><tspan x="165" dy="20">SQ 在這裡，① 寫入命令</tspan></text><rect x="500" y="70" width="230" height="86" rx="4" class="qv-box "/><text x="615" y="118" text-anchor="middle" class="qv-text"><tspan x="615" dy="0">controller</tspan></text><path d="M300 92 L496 92" class="qv-line qv-l-ink" marker-end="url(#q-228-d-f1-ink)"/><text x="408" y="86" text-anchor="start" class="qv-text"><tspan x="408" dy="0">② Doorbell</tspan></text><path d="M496 134 L304 134" class="qv-line qv-l-accent" marker-end="url(#q-228-d-f1-accent)"/><text x="408" y="128" text-anchor="start" class="qv-text"><tspan x="408" dy="0">③ 過來讀命令</tspan></text><text x="10" y="210" text-anchor="start" class="qv-text"><tspan x="10" dy="0">SQ 在 CMB</tspan></text><rect x="30" y="230" width="270" height="86" rx="4" class="qv-box "/><text x="165" y="278" text-anchor="middle" class="qv-text"><tspan x="165" dy="0">Host</tspan></text><rect x="500" y="230" width="230" height="86" rx="4" class="qv-box qv-soft"/><text x="615" y="268" text-anchor="middle" class="qv-text"><tspan x="615" dy="0">controller</tspan><tspan x="615" dy="20">SQ 在 CMB，③ 就近讀取</tspan></text><path d="M300 252 L496 252" class="qv-line qv-l-accent" marker-end="url(#q-228-d-f1-accent)"/><text x="408" y="246" text-anchor="start" class="qv-text"><tspan x="408" dy="0">① 寫入命令</tspan></text><path d="M300 294 L496 294" class="qv-line qv-l-ink" marker-end="url(#q-228-d-f1-ink)"/><text x="408" y="288" text-anchor="start" class="qv-text"><tspan x="408" dy="0">② Doorbell</tspan></text></svg></div><figcaption>依 Base 2.4 §8.2.1 的說明繪製。</figcaption></figure>
+<p>兩邊的步驟數看起來一樣，差別在方向。上面的 ③ 是一來一回，controller 要先發出讀取要求，再等資料送來。下面的 ① 只有單向寫入，寫完就走。PRP List、SGL 和小量的寫入資料也是同樣的道理。</p>
+<p>放進去之前，有三件事要確認。</p>
+<p>第一，能不能放。CMBSZ 為每一種用途各準備一個位元，SQ 可以放，不代表 CQ 也可以。</p>
+<p>第二，能不能混著放。預設的規則是「要就全部在裡面，要就全部在外面」，例如同一個 queue、同一筆命令的資料。PRP List 或 SGL 想放在 CMB，送出它的命令也要在 CMB 的 SQ 裡。controller 可以用 CMBLOC 的位元宣告它不要求這些限制。</p>
+<p>第三，順序要對。Host 必須先把命令需要的內容都寫進 CMB，再寫 Doorbell，controller 才不會讀到寫了一半的東西。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">有 CMB，就什麼都可以放</th><td data-label="其實">每一種用途分開宣告</td></tr><tr><th scope="row" data-label="容易以為">CMBSZ 讀到 0，表示沒有 CMB</th><td data-label="其實">也可能只是 CRE 還沒設定，支援與否先看 CAP.CMBS</td></tr><tr><th scope="row" data-label="容易以為">放錯一定會得到 Invalid Use of Controller Memory Buffer</th><td data-label="其實">在不支援時硬放 PRP List 或 SGL，Figure 48 寫的是 undefined</td></tr><tr><th scope="row" data-label="容易以為">資料放在 CMB 就等於寫進儲存媒體</th><td data-label="其實">它只是一般的讀寫記憶體</td></tr></tbody></table></div></section>
+</article>
+<article class="qv-question" id="q-231" data-question="231" data-merged=""><h2><span class="qv-number">Q231</span>重設之後，CMB 的設定和內容還在嗎？</h2>
+<section><h3>答案</h3><p class="qv-answer">設定和內容要分開看。Controller Reset 和 FLR 之後，CMBMSC 的設定會保留，CMB 裡的內容卻是 undefined。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 §8.2.1（742 頁）</th><td data-label="看哪裡">最後一段和下面的兩項</td><td data-label="讀出什麼">哪兩種重設會保留 CMBMSC，原因是什麼</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §8.2.1（743 頁）</th><td data-label="看哪裡">The contents of the Controller Memory Buffer are undefined 開頭的那段</td><td data-label="讀出什麼">哪三種情況內容不能相信</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 52（70–71 頁）</th><td data-label="看哪裡">CBA、CMSE、CRE</td><td data-label="讀出什麼">保留下來的是哪些設定</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §3.7.2（122–123 頁）</th><td data-label="看哪裡">例外清單</td><td data-label="讀出什麼">其他重設不在保留的名單裡</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>把 CMB 想成一個房間。門牌是設定，房間裡的東西是內容。重設之後，門牌還掛著，裡面卻不知道變成什麼樣子：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 290" role="img" aria-labelledby="q-231-d-f1-t"><title id="q-231-d-f1-t">重設前後對照。上排是設定 CMBMSC，Controller Reset 和 FLR 之後保留。下排是 CMB 的內容，重設後是 undefined，Host 要重新初始化才能使用。</title><defs><marker id="q-231-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="q-231-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="q-231-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><path d="M300 20 L300 240" class="qv-line qv-l-accent qv-dashed"/><text x="300" y="262" text-anchor="middle" class="qv-text qv-accent"><tspan x="300" dy="0">① 重設</tspan></text><text x="300" y="282" text-anchor="middle" class="qv-text qv-muted"><tspan x="300" dy="0">Controller Reset 或 FLR</tspan></text><text x="10" y="66" text-anchor="start" class="qv-text"><tspan x="10" dy="0">設定</tspan></text><text x="10" y="86" text-anchor="start" class="qv-text qv-muted"><tspan x="10" dy="0">CMBMSC</tspan></text><rect x="100" y="46" width="190" height="50" rx="4" class="qv-box "/><text x="195" y="76" text-anchor="middle" class="qv-text"><tspan x="195" dy="0">位址、已啟用</tspan></text><rect x="312" y="46" width="430" height="50" rx="4" class="qv-box qv-soft"/><text x="527" y="76" text-anchor="middle" class="qv-text"><tspan x="527" dy="0">② 還在，位址、已啟用</tspan></text><text x="10" y="176" text-anchor="start" class="qv-text"><tspan x="10" dy="0">內容</tspan></text><rect x="100" y="146" width="190" height="70" rx="4" class="qv-box "/><text x="195" y="186" text-anchor="middle" class="qv-text"><tspan x="195" dy="0">queue、資料</tspan></text><rect x="312" y="146" width="190" height="70" rx="4" class="qv-box qv-dash"/><text x="407" y="186" text-anchor="middle" class="qv-text"><tspan x="407" dy="0">③ undefined</tspan></text><path d="M504 181 L540 181" class="qv-line qv-l-accent" marker-end="url(#q-231-d-f1-accent)"/><rect x="546" y="146" width="196" height="70" rx="4" class="qv-box qv-accent"/><text x="644" y="176" text-anchor="middle" class="qv-text"><tspan x="644" dy="0">④ Host 重新初始化</tspan><tspan x="644" dy="20">才能再使用</tspan></text></svg></div><figcaption>依 Base 2.4 §8.2.1 和 §3.7.2 繪製。其他種類的重設會把 CMBMSC 也清掉。</figcaption></figure>
+<p>① 這張圖說的是 Controller Reset 和 FLR。換成 Conventional Reset 或 NVM Subsystem Reset，CMBMSC 不在保留的名單裡，連門牌也要重新掛上。</p>
+<p>② 設定保留的理由很具體。controller 交給虛擬機使用時，Host 先把 CMB 設定好，但虛擬機裡可能是不認識 CMBMSC 的舊版驅動程式。如果它每次重設都清掉這個設定，CMB 就無法使用了。</p>
+<p>③ 內容 undefined 的意思是，讀出來什麼都有可能，包括看起來像原來的資料。不能因為讀到正確的值，就推論它有保留。</p>
+<p>④ 重設已經刪除所有 I/O queue，所以本來就要重新建立。放在 CMB 的 CQ，Host 要先把內容清乾淨，否則舊的 Phase Tag 會被當成新的結果，這和 Host 記憶體裡的 CQ 是一樣的道理（<a href="doorbells.html#q-026">Q26</a>）。</p>
+<p>還有一個不是重設、卻有相同效果的時刻。Host 把 CMSE 從關改成開的時候，內容也會變成 undefined，所以要先開啟，再寫入。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">CMBMSC 還在，內容也就還在</th><td data-label="其實">兩者分開看，內容是 undefined</td></tr><tr><th scope="row" data-label="容易以為">重設後讀到原來的資料，表示可以相信</th><td data-label="其實">undefined 包括碰巧一樣</td></tr><tr><th scope="row" data-label="容易以為">先把資料寫進 CMB，再打開 CMSE</th><td data-label="其實">打開的那一刻內容會變成 undefined</td></tr><tr><th scope="row" data-label="容易以為">所有重設都會保留 CMBMSC</th><td data-label="其實">只有 Controller Reset 和 FLR</td></tr></tbody></table></div></section>
+</article>
+<article class="qv-question" id="q-232" data-question="232" data-merged="233 234"><span class="qv-anchor" id="q-233"></span><span class="qv-anchor" id="q-234"></span><h2><span class="qv-number">Q232 · Q233 · Q234</span>PMR 什麼時候才能讀寫？太早寫進去會怎樣？</h2>
+<section><h3>答案</h3><p class="qv-answer">先把 PMRCTL 的 EN 設成 1，等 PMRSTS 的 NRDY 變成 0，才可以讀寫。停用時反過來，清除 EN 之後等 NRDY 變成 1。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 59（74 頁）</th><td data-label="看哪裡">EN 位元</td><td data-label="讀出什麼">啟用和停用的要求</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 60（75 頁）</th><td data-label="看哪裡">NRDY 位元</td><td data-label="讀出什麼">什麼時候才真的可以用</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 58（73–74 頁）</th><td data-label="看哪裡">PMRTO 和 PMRWBM 欄位</td><td data-label="讀出什麼">至少等多久；怎麼確認寫入已經保存</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §8.2.5（746 頁）</th><td data-label="看哪裡">The host enables the PMR 開頭的那段和下面兩項</td><td data-label="讀出什麼">沒有就緒時，讀和寫各會怎樣</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>PMR 像一間會自動整理的倉庫。開門和關門都要等它整理完：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 340" role="img" aria-labelledby="q-232-d-f1-t"><title id="q-232-d-f1-t">四個階段繞成一圈。停用，Host 設定 EN；準備中，等 NRDY 變成 0；就緒，可以讀寫，Host 清除 EN；收尾中，等 NRDY 變成 1，回到停用。只有就緒時讀寫有效。</title><defs><marker id="q-232-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="q-232-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="q-232-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><rect x="20" y="40" width="200" height="80" rx="4" class="qv-box "/><text x="120" y="75" text-anchor="middle" class="qv-text"><tspan x="120" dy="0">① 停用</tspan><tspan x="120" dy="20">EN=0、NRDY=1</tspan></text><rect x="540" y="40" width="200" height="80" rx="4" class="qv-box qv-dash"/><text x="640" y="75" text-anchor="middle" class="qv-text"><tspan x="640" dy="0">② 準備中</tspan><tspan x="640" dy="20">EN=1、NRDY=1</tspan></text><rect x="540" y="220" width="200" height="80" rx="4" class="qv-box qv-accent"/><text x="640" y="255" text-anchor="middle" class="qv-text"><tspan x="640" dy="0">③ 就緒</tspan><tspan x="640" dy="20">EN=1、NRDY=0</tspan></text><rect x="20" y="220" width="200" height="80" rx="4" class="qv-box qv-dash"/><text x="120" y="255" text-anchor="middle" class="qv-text"><tspan x="120" dy="0">④ 收尾中</tspan><tspan x="120" dy="20">EN=0、NRDY=0</tspan></text><path d="M220 80 L536 80" class="qv-line qv-l-accent" marker-end="url(#q-232-d-f1-accent)"/><text x="380" y="70" text-anchor="middle" class="qv-text"><tspan x="380" dy="0">Host 設定 EN</tspan></text><path d="M640 120 L640 216" class="qv-line qv-l-ink" marker-end="url(#q-232-d-f1-ink)"/><text x="630" y="172" text-anchor="end" class="qv-text"><tspan x="630" dy="0">拿回保存的內容</tspan></text><path d="M540 260 L224 260" class="qv-line qv-l-accent" marker-end="url(#q-232-d-f1-accent)"/><text x="380" y="250" text-anchor="middle" class="qv-text"><tspan x="380" dy="0">確認寫入已保存，再清除 EN</tspan></text><path d="M120 220 L120 124" class="qv-line qv-l-ink" marker-end="url(#q-232-d-f1-ink)"/><text x="130" y="172" text-anchor="start" class="qv-text"><tspan x="130" dy="0">把內容存好</tspan></text><text x="380" y="290" text-anchor="middle" class="qv-text qv-accent"><tspan x="380" dy="0">只有 ③ 的讀寫有效</tspan></text></svg></div><figcaption>依 Base 2.4 Figure 59、Figure 60 和 §8.2.5 繪製。PMR 不需要先啟用 controller。</figcaption></figure>
+<p>① 停用時，PMR 不處理讀寫。想使用它，不必先啟用 controller，這和一般命令不同。</p>
+<p>② 設定 EN 之後還不能用。規格要 Host 至少等 PMRTO 那麼久，看 NRDY 有沒有改變。這段時間內的讀取會成功但內容不可信，寫入也會成功但什麼都沒存進去。<strong>沒有就緒時的寫入不會報錯，這是 PMR 最容易出事的地方。</strong></p>
+<p>③ NRDY 變成 0 之後，讀寫才有效。寫完想確定資料真的保存了，要用 controller 宣告的確認方式，可能是讀一次 PMRSTS，或讀一次 PMR 裡的任何位址，PMRWBM 說明支援哪一種。</p>
+<p>④ 停用前，先用同樣的方式確認之前的寫入都完成了，再清除 EN，並等 NRDY 變成 1。這個先後順序是從前面的規則推出來的，規格沒有列成一份停用步驟。</p>
+<p>發生錯誤時看 PMRSTS 的 ERR。它一旦不是 0，就會維持到 PCI function 重設為止，所以之後每次讀到的錯誤，可能都是同一次留下的。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">EN 設成 1 就可以寫</th><td data-label="其實">要等 NRDY 變成 0</td></tr><tr><th scope="row" data-label="容易以為">寫入沒有報錯，表示存進去了</th><td data-label="其實">沒有就緒時，寫入也會成功完成，但內容不變</td></tr><tr><th scope="row" data-label="容易以為">要先啟用 controller 才能用 PMR</th><td data-label="其實">不需要</td></tr><tr><th scope="row" data-label="容易以為">Doorbell 寫得進去，PMR 也就可以放 queue</th><td data-label="其實">把 queue、PRP 或 SGL 放進 PMR，不在規格的範圍內，controller 可以拒絕</td></tr></tbody></table></div></section>
+</article>
+<article class="qv-question" id="q-235" data-question="235" data-merged=""><h2><span class="qv-number">Q235</span>斷電之後，怎麼知道 PMR 的資料真的還在？</h2>
+<section><h3>答案</h3><p class="qv-answer">重新啟用 PMR，等它就緒，再看 PMRSTS 的 HSTS。它會說明正常、還原可能有問題、變成唯讀，或已經不可靠。</p></section>
+<section><h3>答案在哪幾張圖表</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">圖表或章節</th><th scope="col">看哪裡</th><th scope="col">讀出什麼</th></tr></thead><tbody><tr><th scope="row" data-label="圖表或章節">Base 2.4 §8.2.5（745–746 頁）</th><td data-label="看哪裡">The contents of data written 開頭的那段</td><td data-label="讀出什麼">哪些資料會跨過斷電、重設和停用</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 60（75 頁）</th><td data-label="看哪裡">HSTS 欄位的四種值</td><td data-label="讀出什麼">還原之後健不健康</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 Figure 58（74 頁）</th><td data-label="看哪裡">PMRWBM 欄位</td><td data-label="讀出什麼">怎麼確認前面的寫入已經保存</td></tr><tr><th scope="row" data-label="圖表或章節">Base 2.4 §8.2.5（746 頁）</th><td data-label="看哪裡">When the PMR becomes read-only 開頭的那段</td><td data-label="讀出什麼">變成唯讀或不可靠時，怎麼通知</td></tr></tbody></table></div></section>
+<section><h3>解說</h3><p>資料庫把交易紀錄寫進 PMR，然後停電了。恢復供電之後，哪些紀錄可以相信？答案分成斷電前和恢復後兩段：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 340" role="img" aria-labelledby="q-235-d-f1-t"><title id="q-235-d-f1-t">時間由左到右。斷電前寫入 A 並確認保存，再寫入 B 但還沒確認。斷電。恢復後啟用 PMR，等就緒，看 HSTS。A 可以相信，B 不確定。</title><defs><marker id="q-235-d-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="q-235-d-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="q-235-d-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><path d="M410 20 L410 250" class="qv-line qv-l-accent qv-dashed"/><text x="410" y="272" text-anchor="middle" class="qv-text qv-accent"><tspan x="410" dy="0">斷電</tspan></text><rect x="10" y="40" width="110" height="56" rx="4" class="qv-box "/><text x="65" y="73" text-anchor="middle" class="qv-text"><tspan x="65" dy="0">① 寫入 A</tspan></text><path d="M120 68 L134 68" class="qv-line qv-l-ink" marker-end="url(#q-235-d-f1-ink)"/><rect x="138" y="40" width="130" height="56" rx="4" class="qv-box qv-soft"/><text x="203" y="73" text-anchor="middle" class="qv-text"><tspan x="203" dy="0">② 確認保存</tspan></text><path d="M268 68 L282 68" class="qv-line qv-l-ink" marker-end="url(#q-235-d-f1-ink)"/><rect x="286" y="40" width="112" height="56" rx="4" class="qv-box qv-dash"/><text x="342" y="63" text-anchor="middle" class="qv-text"><tspan x="342" dy="0">③ 寫入 B</tspan><tspan x="342" dy="20">還沒確認</tspan></text><rect x="430" y="40" width="140" height="56" rx="4" class="qv-box "/><text x="500" y="63" text-anchor="middle" class="qv-text"><tspan x="500" dy="0">④ 啟用 PMR</tspan><tspan x="500" dy="20">等 NRDY=0</tspan></text><path d="M570 68 L586 68" class="qv-line qv-l-ink" marker-end="url(#q-235-d-f1-ink)"/><rect x="590" y="40" width="150" height="56" rx="4" class="qv-box qv-accent"/><text x="665" y="73" text-anchor="middle" class="qv-text"><tspan x="665" dy="0">⑤ 看 HSTS</tspan></text><text x="10" y="150" text-anchor="start" class="qv-text"><tspan x="10" dy="0">A</tspan></text><rect x="40" y="130" width="700" height="34" rx="4" class="qv-box qv-soft"/><text x="390" y="152" text-anchor="middle" class="qv-text"><tspan x="390" dy="0">確認過，會保留</tspan></text><text x="10" y="210" text-anchor="start" class="qv-text"><tspan x="10" dy="0">B</tspan></text><rect x="290" y="190" width="108" height="34" rx="4" class="qv-box "/><text x="344" y="212" text-anchor="middle" class="qv-text"><tspan x="344" dy="0">可能還在途中</tspan></text><rect x="424" y="190" width="316" height="34" rx="4" class="qv-box qv-dash"/><text x="582" y="212" text-anchor="middle" class="qv-text"><tspan x="582" dy="0">不確定，要用其他方法檢查</tspan></text><text x="740" y="312" text-anchor="end" class="qv-text"><tspan x="740" dy="0">正常、還原錯誤、唯讀、不可靠</tspan></text><path d="M665 96 L665 126" class="qv-line qv-l-muted"/><path d="M665 168 L665 186" class="qv-line qv-l-muted"/><path d="M665 228 L665 292" class="qv-line qv-l-muted" marker-end="url(#q-235-d-f1-muted)"/></svg></div><figcaption>依 Base 2.4 §8.2.5、Figure 58 和 Figure 60 繪製。</figcaption></figure>
+<p>①② 寫入之後要多做一個動作，確認它已經保存。寫進 PCIe 不等於已經到達不會消失的地方，中間可能還有緩衝。</p>
+<p>③ 沒有確認就斷電的資料，可能在，也可能不在。</p>
+<p>④ 恢復供電後，Host 要重新設定 EN 並等就緒。讀取太早，看到的內容不可信。</p>
+<p>⑤ 就緒之後看 HSTS：</p>
+<div class="qr-table qv-table qv-rows" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col">HSTS</th><th scope="col">意思</th><th scope="col">可以怎麼想</th></tr></thead><tbody><tr><th scope="row" data-label="HSTS">Normal Operation</th><td data-label="意思">運作正常</td><td data-label="可以怎麼想">確認過的資料可以使用</td></tr><tr><th scope="row" data-label="HSTS">Restore Error</th><td data-label="意思">現在運作正常，但還原的內容可能不對</td><td data-label="可以怎麼想">舊資料要另外檢查</td></tr><tr><th scope="row" data-label="HSTS">Read Only</th><td data-label="意思">只能讀，讀到的是最後寫入的內容</td><td data-label="可以怎麼想">先把資料搬走</td></tr><tr><th scope="row" data-label="HSTS">Unreliable</th><td data-label="意思">讀寫都可能出錯，也可能不再保留</td><td data-label="可以怎麼想">不要再相信它</td></tr></tbody></table></div>
+<p>變成唯讀或不可靠時，SMART 的 Critical Warning 也會出現對應的警告，可以觸發事件通知。通知可能晚一點才到，所以收到之後，要把最後一次確認正常之後的操作都當成可疑的。</p></section>
+<section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">寫入完成，斷電後就一定還在</th><td data-label="其實">要用 PMRWBM 說明的方式確認過才算</td></tr><tr><th scope="row" data-label="容易以為">HSTS 是 0，表示一切正常</th><td data-label="其實">沒有就緒時固定是 0，要先看 NRDY</td></tr><tr><th scope="row" data-label="容易以為">Sanitize 不會影響 PMR</th><td data-label="其實">整個 subsystem 的 Sanitize 也會清掉 PMR 的資料</td></tr><tr><th scope="row" data-label="容易以為">Restore Error 表示 PMR 壞了不能用</th><td data-label="其實">它現在運作正常，問題在於還原的舊內容可能不對</td></tr></tbody></table></div></section>
+</article>
+</main></div>
 <script>
 (function(){
- const root=document.querySelector('.nvme-qa'); if(!root)return;
- root.querySelectorAll('.qa-controls').forEach(x=>x.hidden=false);
- root.querySelectorAll('[data-expand]').forEach(b=>b.addEventListener('click',()=>root.querySelectorAll('.qa-answer').forEach(d=>d.open=b.dataset.expand==='true')));
- const input=root.querySelector('#qa-search'),items=[...root.querySelectorAll('.qa-question,.qa-search-item')],output=root.querySelector('#qa-count');
- if(input)input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();let n=0;items.forEach(el=>{el.hidden=!el.textContent.toLowerCase().includes(q);if(!el.hidden)n++;});output.textContent=n+' / '+items.length;});
- function reveal(){let el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el){for(let p=el;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}el.hidden=false;}}
- addEventListener('hashchange',reveal);reveal();
- let printState=[];addEventListener('beforeprint',()=>{printState=[...root.querySelectorAll('details')].map(d=>[d,d.open]);printState.forEach(([d])=>d.open=true);});addEventListener('afterprint',()=>printState.forEach(([d,open])=>d.open=open));
- const toggle=root.querySelector('[data-theme-toggle]');if(toggle)toggle.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=dark?'light':'dark';});
+ const id=location.hash.slice(1),old=/^(q-\d{3})-a-\d{2}$/.exec(id);
+ if(old&&!document.getElementById(id))location.replace('#'+old[1]);
+ const toggle=document.querySelector('[data-theme-toggle]'),root=document.documentElement;
+ if(toggle)toggle.addEventListener('click',()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';});
 })();
 </script>
 </body></html>

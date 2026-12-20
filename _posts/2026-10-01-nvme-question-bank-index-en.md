@@ -202,20 +202,13 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/en/#q-218">Q218 · Q221 · Why does the Keep Alive time read back differently, and does it survive a reset?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/en/#q-219">Q219 · Q222 · I/O never stopped, so why did Keep Alive time out?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/en/#q-220">Q220 · What does the host see after a Keep Alive timeout?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/memory/en/#q-223">Q223 · What problems do HMB, CMB and PMR solve?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/memory/en/#q-224">Q224 · How are HMB size and descriptor lists configured?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/memory/en/#q-225">Q225 · How are malformed HMB allocations handled?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/memory/en/#q-226">Q226 · How is HMB enabled, disabled and returned after reset?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/memory/en/#q-227">Q227 · What happens if the host prematurely reclaims HMB?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/memory/en/#q-228">Q228 · How are CMB location, size and uses discovered?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/memory/en/#q-229">Q229 · Which queues, buffers and lists may reside in CMB?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/memory/en/#q-230">Q230 · How are out-of-range or unsupported CMB uses handled?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/memory/en/#q-231">Q231 · Do CMB configuration and contents survive reset?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/memory/en/#q-232">Q232 · How is PMR discovered, enabled and made ready?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/memory/en/#q-233">Q233 · What happens for not-ready or unhealthy PMR accesses?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/memory/en/#q-234">Q234 · How is PMR safely disabled?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/memory/en/#q-235">Q235 · How do resets and power cycles affect PMR state and data?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/memory/en/#q-236">Q236 · How do host memory, HMB, CMB and PMR lifetimes compare?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/memory/en/#q-223">Q223 · Q236 · HMB, CMB and PMR: whose memory is it, and who uses it?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/memory/en/#q-224">Q224 · Q225 · How does the host lend memory, and what if it does not match the request?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/memory/en/#q-226">Q226 · Q227 · When may the host take HMB back, and what about after a reset?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/memory/en/#q-228">Q228 · Q229 · Q230 · Why place a queue or data in CMB, and what if it is placed wrongly?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/memory/en/#q-231">Q231 · After a reset, are the settings and contents of CMB still there?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/memory/en/#q-232">Q232 · Q233 · Q234 · When may PMR be read and written, and what if it is written too early?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/memory/en/#q-235">Q235 · After a power loss, how do you know the data in PMR is really intact?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/security/en/#q-237">Q237 · How are Security Send/Receive and protocols discovered?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/security/en/#q-238">Q238 · How are invalid security selectors or lengths handled?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/security/en/#q-239">Q239 · How are security transfer and protocol failures distinguished?</a></li>
@@ -255,27 +248,16 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/media/en/#q-273">Q273 · Can Media Unit Status directly establish namespace unavailability?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/media/en/#q-274">Q274 · Which notices and records can accompany media changes?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/media/en/#q-275">Q275 · How are entity scopes distinguished without confusing identifiers?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/pointers/en/#q-276">Q276 · How does PRP1 describe the first data page?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/pointers/en/#q-277">Q277 · When is PRP2 a second-page address or a list pointer?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/pointers/en/#q-278">Q278 · How are multiple PRP-list pages chained?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/pointers/en/#q-279">Q279 · What alignment rules apply to PRPs and lists?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/pointers/en/#q-280">Q280 · Do zero, invalid or broken-chain PRPs have one universal error?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/pointers/en/#q-281">Q281 · How do SGL data, segment and last-segment descriptors work?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/pointers/en/#q-282">Q282 · How are SGL address, length, count and type errors distinguished?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/pointers/en/#q-283">Q283 · How do Identify SGL capabilities constrain usage?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/pointers/en/#q-284">Q284 · How do pointer-format errors differ from Data Transfer Error?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/pointers/en/#q-285">Q285 · How are pointer errors correlated with completion and Error Information?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/en/#q-286">Q286 · How does a CQ select an interrupt vector?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/en/#q-287">Q287 · How do shared and dedicated CQ vectors differ?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/en/#q-288">Q288 · How do coalescing threshold and time work?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/en/#q-289">Q289 · How is interrupt coalescing disabled?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/en/#q-290">Q290 · Does FID 09h mask interrupts, and where are actual masks configured?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/en/#q-291">Q291 · Can completions be posted while a vector is masked?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/en/#q-292">Q292 · How are accumulated completions handled after unmasking?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/en/#q-293">Q293 · Can an in-use vector be reconfigured?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/en/#q-294">Q294 · How are interrupts restored after reset?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/en/#q-295">Q295 · How are interrupt resources reclaimed after queue deletion?</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/en/#q-296">Q296 · How are interrupt settings, CQ state and completions cross-checked?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/pointers/en/#q-276">Q276 · Q277 · PRP2 is sometimes data and sometimes a list. How do you tell?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/pointers/en/#q-278">Q278 · Q279 · How does a PRP List go on for large data, and which addresses must be aligned?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/pointers/en/#q-280">Q280 · Q282 · Q284 · Q285 · What error appears when the data address is wrong?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/pointers/en/#q-281">Q281 · How does an SGL string together data that is spread around?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/pointers/en/#q-283">Q283 · When is PRP used, and when may SGL be used?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/en/#q-286">Q286 · Q287 · Must every CQ have its own interrupt, or can one be shared?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/en/#q-290">Q290 · Can Interrupt Vector Configuration switch an interrupt off?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/en/#q-291">Q291 · Q292 · While an interrupt is masked, can new results be missed?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/en/#q-293">Q293 · Q294 · Q295 · What happens to interrupts when a vector is changed, a CQ deleted or the controller reset?</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/en/#q-296">Q296 · A result without an interrupt, or an interrupt without a result: where is the fault?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/integration/en/#q-297">Q297 · Where do you start when an advertised command fails?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/integration/en/#q-298">Q298 · Does success of an unadvertised command prove compliance?</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/integration/en/#q-299">Q299 · How is a successful Set with different readback or behavior investigated?</a></li>

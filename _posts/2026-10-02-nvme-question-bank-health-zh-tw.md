@@ -49,7 +49,7 @@ last_modified_at: 2026-12-19
 </article>
 <article class="qv-question" id="q-193" data-question="193" data-merged="194"><span class="qv-anchor" id="q-194"></span><h2><span class="qv-number">Q193 · Q194</span>效能忽然掉下來，怎麼看是不是在降溫？</h2>
 <h3>答案</h3><p>看 SMART 的 TMT1TC 和 TMT2TC 有沒有增加。它們記錄 HCTM 讓 controller 開始降溫的次數，另外兩個欄位記錄持續了幾秒。</p>
-<h3>原因</h3><p>Host 可以設兩個溫度門檻。超過 TMT1，盡量不影響效能地降溫；超過 TMT2，不管效能，先降溫。</p>
+<h3>原因</h3><p>Host 可以設兩個溫度門檻。在 TMT1 和 TMT2 之間，盡量不影響效能地降溫；到了 TMT2，不管效能，先降溫。</p>
 <h3>容易搞混</h3><p>次數沒有增加，不代表沒有降溫。controller 也可能使用自己的溫度保護，不經過 HCTM。</p>
 <p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/logs/zh-tw/#figure-b213">Figure 213</a>（224 頁）、Figure 741（671 頁）、§8.1.19.5（670 頁）、<a href="/nvme/figure-reference/features/zh-tw/#figure-b482">Figure 482</a>（472 頁）、§8.1.19（666 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/health.html#q-193">看詳細版的圖表和解說</a></p>

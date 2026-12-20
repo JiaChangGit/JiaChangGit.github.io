@@ -49,7 +49,7 @@ last_modified_at: 2026-12-19
 </article>
 <article class="qv-question" id="q-193" data-question="193" data-merged="194"><span class="qv-anchor" id="q-194"></span><h2><span class="qv-number">Q193 · Q194</span>Performance suddenly dropped. How do you tell whether it is cooling itself?</h2>
 <h3>Answer</h3><p>See whether TMT1TC and TMT2TC in SMART went up. They count how often HCTM made the controller start cooling, and two other fields tell for how many seconds.</p>
-<h3>Why</h3><p>The host can set two temperature thresholds. Above TMT1 the controller cools while limiting the effect on performance. Above TMT2 it cools whatever the cost.</p>
+<h3>Why</h3><p>The host can set two temperature thresholds. Between TMT1 and TMT2 the controller cools while limiting the effect on performance. From TMT2 on it cools whatever the cost.</p>
 <h3>Easily confused</h3><p>A count that stays the same does not rule out cooling. The controller may also protect itself outside HCTM.</p>
 <p class="qv-source">Read from: Base 2.4 <a href="/nvme/figure-reference/logs/en/#figure-b213">Figure 213</a> (p. 224), Figure 741 (p. 671), §8.1.19.5 (p. 670), <a href="/nvme/figure-reference/features/en/#figure-b482">Figure 482</a> (p. 472), §8.1.19 (p. 666)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/health.html#q-193">Detailed explanation with figures (Chinese)</a></p>

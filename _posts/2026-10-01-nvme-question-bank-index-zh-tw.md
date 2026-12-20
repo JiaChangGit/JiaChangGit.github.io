@@ -202,20 +202,13 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/zh-tw/#q-218">Q218 · Q221 · 設定的 Keep Alive 時間，讀回來為什麼不一樣？重設後還在嗎？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/zh-tw/#q-219">Q219 · Q222 · 一直都有讀寫，為什麼還是 Keep Alive 逾時？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/keep-alive/zh-tw/#q-220">Q220 · Keep Alive 逾時之後，Host 會看到什麼？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/memory/zh-tw/#q-223">Q223 · HMB、CMB 與 PMR 分別解決什麼問題？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/memory/zh-tw/#q-224">Q224 · HMB 大小與 Descriptor List 如何配置？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/memory/zh-tw/#q-225">Q225 · HMB 位址、大小或 Descriptor 數量不合法時如何判斷？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/memory/zh-tw/#q-226">Q226 · HMB 如何啟用、停用並在 Reset 後重新提供？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/memory/zh-tw/#q-227">Q227 · Host 提前回收仍在使用的 HMB 會有什麼後果？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/memory/zh-tw/#q-228">Q228 · Host 如何找出 CMB 的位置、大小與可用用途？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/memory/zh-tw/#q-229">Q229 · 哪些 Queue、Data、Metadata 與指標清單可放 CMB？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/memory/zh-tw/#q-230">Q230 · CMB 超出範圍或用於不支援用途時如何處理？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/memory/zh-tw/#q-231">Q231 · Reset 後 CMB 設定與內容會保留嗎？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/memory/zh-tw/#q-232">Q232 · PMR 如何確認支援、啟用並等待 Ready？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/memory/zh-tw/#q-233">Q233 · PMR 未 Ready、發生錯誤或過早存取時會怎樣？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/memory/zh-tw/#q-234">Q234 · Host 如何安全停用 PMR？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/memory/zh-tw/#q-235">Q235 · Reset 與 Power Cycle 如何影響 PMR 狀態及持久資料？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/memory/zh-tw/#q-236">Q236 · Host Memory、HMB、CMB 與 PMR 的存取與生命週期如何比較？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/memory/zh-tw/#q-223">Q223 · Q236 · HMB、CMB 和 PMR，到底是誰的記憶體、給誰用？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/memory/zh-tw/#q-224">Q224 · Q225 · Host 要怎麼把記憶體借給 controller？給得不合要求會怎樣？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/memory/zh-tw/#q-226">Q226 · Q227 · 借出去的 HMB，什麼時候才能拿回來？重設之後呢？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/memory/zh-tw/#q-228">Q228 · Q229 · Q230 · 把 queue 或資料放進 CMB 有什麼好處？放錯會怎樣？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/memory/zh-tw/#q-231">Q231 · 重設之後，CMB 的設定和內容還在嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/memory/zh-tw/#q-232">Q232 · Q233 · Q234 · PMR 什麼時候才能讀寫？太早寫進去會怎樣？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/memory/zh-tw/#q-235">Q235 · 斷電之後，怎麼知道 PMR 的資料真的還在？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/security/zh-tw/#q-237">Q237 · 如何確認 Security Send／Receive 與實際協定支援？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/security/zh-tw/#q-238">Q238 · Security Protocol、欄位或資料長度不合法時如何處理？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/security/zh-tw/#q-239">Q239 · Security 資料傳輸失敗應如何區分 Status 與協定錯誤？</a></li>
@@ -255,27 +248,16 @@ last_modified_at: 2026-10-23
 <li class="qa-search-item"><a href="/nvme/question-bank/media/zh-tw/#q-273">Q273 · 能從 Media Unit Status 直接判斷 Namespace 不可用嗎？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/media/zh-tw/#q-274">Q274 · 媒體狀態變化會產生哪些通知與紀錄？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/media/zh-tw/#q-275">Q275 · 如何辨識管理實體的 Scope，避免混用 ID？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/pointers/zh-tw/#q-276">Q276 · PRP1 如何描述第一頁的資料？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/pointers/zh-tw/#q-277">Q277 · PRP2 何時是第二頁，何時是清單？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/pointers/zh-tw/#q-278">Q278 · PRP List 如何串接多頁？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/pointers/zh-tw/#q-279">Q279 · PRP 位址、Offset 與 List 有哪些對齊要求？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/pointers/zh-tw/#q-280">Q280 · PRP 為 0、位址無效或鏈結錯誤時，能指定同一種錯誤嗎？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/pointers/zh-tw/#q-281">Q281 · SGL Data Block、Segment 與 Last Segment 如何配合？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/pointers/zh-tw/#q-282">Q282 · SGL 位址、長度、數量與類型錯誤如何區分？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/pointers/zh-tw/#q-283">Q283 · Identify 的 SGL 能力如何限制合法用法？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/pointers/zh-tw/#q-284">Q284 · Data Pointer 錯誤與 Data Transfer Error 有何不同？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/pointers/zh-tw/#q-285">Q285 · PRP／SGL 錯誤如何與 CQE 及 Error Information 對回？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/zh-tw/#q-286">Q286 · CQ 如何指定 Interrupt Vector？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/zh-tw/#q-287">Q287 · 多條 CQ 共用 Vector 與獨立 Vector 有何不同？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/zh-tw/#q-288">Q288 · Interrupt Coalescing 的 Threshold 與 Time 如何作用？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/zh-tw/#q-289">Q289 · 如何停用 Interrupt Coalescing？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/zh-tw/#q-290">Q290 · FID09h 是遮蔽中斷嗎？真正的 Mask 要如何設定？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/zh-tw/#q-291">Q291 · Vector 被遮蔽時，Controller 還能寫 CQE 嗎？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/zh-tw/#q-292">Q292 · 解除 Mask 後如何處理累積完成？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/zh-tw/#q-293">Q293 · 已被 CQ 使用的 Vector 可以修改設定嗎？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/zh-tw/#q-294">Q294 · Reset 後中斷設定要如何恢復？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/zh-tw/#q-295">Q295 · Queue 刪除後如何回收中斷資源？</a></li>
-<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/zh-tw/#q-296">Q296 · 如何比對 Interrupt、CQ 與實際完成行為？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/pointers/zh-tw/#q-276">Q276 · Q277 · PRP2 有時候是資料，有時候是清單，怎麼分？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/pointers/zh-tw/#q-278">Q278 · Q279 · 資料很大時，PRP List 怎麼接下去？哪些位址要對齊？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/pointers/zh-tw/#q-280">Q280 · Q282 · Q284 · Q285 · 資料的位址填錯了，會看到什麼錯誤？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/pointers/zh-tw/#q-281">Q281 · SGL 怎麼把散在各處的資料串起來？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/pointers/zh-tw/#q-283">Q283 · 什麼時候用 PRP，什麼時候可以用 SGL？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/zh-tw/#q-286">Q286 · Q287 · 每個 CQ 一定要有自己的中斷嗎？可以共用嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/zh-tw/#q-290">Q290 · Interrupt Vector Configuration 可以用來關掉中斷嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/zh-tw/#q-291">Q291 · Q292 · 把中斷遮起來的時候，有新結果會漏掉嗎？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/zh-tw/#q-293">Q293 · Q294 · Q295 · 想換 vector、刪除 CQ，或重設之後，中斷要怎麼處理？</a></li>
+<li class="qa-search-item"><a href="/nvme/question-bank/interrupts/zh-tw/#q-296">Q296 · 有結果卻沒有中斷，或有中斷卻沒有結果，問題在哪裡？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/integration/zh-tw/#q-297">Q297 · 宣告支援的 Command 卻失敗，第一步怎麼查？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/integration/zh-tw/#q-298">Q298 · 未宣告支援的 Command 卻成功，是否一定合規？</a></li>
 <li class="qa-search-item"><a href="/nvme/question-bank/integration/zh-tw/#q-299">Q299 · Set 成功但 Get 或行為不同，如何縮小問題？</a></li>
