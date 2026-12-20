@@ -1,56 +1,68 @@
-# 全部題目 | All questions
-> 暫用 | Temporary
-## 非同步事件：controller 怎麼主動通知 Host | Asynchronous events: how the controller notifies the host
-82 83 84 345 88 89 86 91 92
-## 容量：從整個裝置分到每個 namespace | Capacity: from the whole device down to a namespace
-256 257 258 260 261 262 263 264 265
-## 命令、CQE 與執行順序 | Commands, completions and ordering
-31 34 35 32 338 33 38 337 41
-## 讀寫資料：成功到底保證了什麼 | Reading and writing data: what success guarantees
-321 322 323 324 325 326 327 328
-## Doorbell、Phase Tag 與 CQ 滿載 | Doorbells, the Phase Tag and a full CQ
-22 24 26 28 23 336
-## 錯誤：看懂命令為什麼失敗 | Errors: understanding why a command failed
-94 96 346 97 104 99 100 106
-## Feature：讀取和修改 controller 的設定 | Features: reading and changing controller settings
-54 57 56 66 55 58 59 60 62 342 64 341 65
-## 韌體更新與 Boot Partition | Firmware update and Boot Partitions
-136 137 139 144 142 141 146 147
-## Format 與 Sanitize：改格式和清除資料 | Format and Sanitize: changing the format and erasing data
-119 118 348 120 121 122 123 128 127 130 131 133 134
-## 省電、溫度與 SMART 健康狀態 | Power states, temperature and SMART health
-188 190 191 352 353 193 200 196 197 198
-## Identify：認識 controller 和 namespace | Identify: getting to know controllers and namespaces
-44 49 339 45 340 50 51 52
-## Controller 初始化與停用 | Controller initialization and disable
-1 2 3 4 5 6 8 9 334
-## 中斷：controller 怎麼提醒 Host 來看結果 | Interrupts: how the controller calls the host to look
-286 291 290 364 293 296
-## Keep Alive：確認對方還在 | Keep Alive: checking that the other side is still there
-217 218 219 220
-## Log Page：查詢狀態、記錄和支援能力 | Log pages: status, history and support
-69 71 70 74 75 77 343 344 78 79 81
-## 媒體與資源歸屬：資料放在哪一塊 | Media and ownership: which part holds the data
-268 269 270 271 272 274 355 275
-## HMB、CMB 與 PMR：記憶體借來借去 | HMB, CMB and PMR: memory lent in both directions
-223 224 226 228 231 232 235
-## Namespace：建立、附加、刪除 | Namespaces: create, attach and delete
-157 158 159 160 161 164 166 167 169 170
-## Persistent Event Log：事後還原發生過什麼 | Persistent Event Log: reconstructing what happened
-205 206 208 213 214 216
-## PRP 與 SGL：告訴 controller 資料在哪裡 | PRP and SGL: telling the controller where the data is
-276 278 281 283 354 280
-## I/O Queue 的建立與刪除 | Creating and deleting I/O queues
-12 16 11 13 15 17 19 335
-## 恢復：命令沒有回應時怎麼辦 | Recovery: what to do when a command does not answer
-117 116 107 110 112 113 115 347
-## Reservation：多台 Host 共用一個 namespace | Reservations: several hosts sharing one namespace
-329 330 331 332 333
-## 關機、斷電與重設之後 | Shutdown, power loss and after a reset
-182 183 184 349 186 187 350 351 175 176
-## 安全：上鎖、解鎖與禁止命令 | Security: locking, unlocking and prohibiting commands
-237 238 240 242 243 244 245
-## 自我測試：讓裝置檢查自己 | Self-test: letting the device check itself
-149 150 151 152 153 155 156 356
-## 多個 controller 與虛擬化 | Multiple controllers and virtualization
-246 254 253 255 249 252
+# 找問題的原因 | Find the cause of a problem
+> 從看到的現象開始找。 | Start from what you see.
+## 裝置起不來、認不到 | The device does not start or is not found
+334 3 6 160 169 253
+## 命令沒有回應 | A command does not answer
+117 116 28 5 338 113 110 112 219 220 296
+## 命令回報錯誤 | A command reports an error
+35 94 96 97 104 32 33 56 15 17 23 121 159 265 280 321 240 243 331
+## 資料不對或不見了 | Data is wrong or missing
+346 322 323 325 326 328 327 115 347 60 231 232 235
+## 變慢、變熱、太耗電 | Slow, hot or using too much power
+193 190 191 200 62 352 353 362 363 359 354
+## 壽命和健康的警告 | Warnings about wear and health
+196 197 198 70 260 261 272 274 355
+## 收不到通知，或紀錄對不起來 | No notice, or records that disagree
+88 345 84 86 92 106 99 100 69 78 79 205 206 213 214 216
+## 韌體更新、測試、清除沒有照預期 | Firmware update, test or erase went differently
+144 142 139 153 155 156 151 150 123 131 128 130
+## 關機、斷電、重設之後不一樣了 | Different after a shutdown, power loss or reset
+186 187 176 175 55 66 218 245 255 333
+
+# 檢查韌體是否符合規格 | Check firmware against the specification
+> 依功能排列。每題會分清楚哪些是必須，哪些是建議。 | Sorted by function. Each answer separates what is required from what is recommended.
+## 初始化、重設與關機 | Initialization, reset and shutdown
+1 2 3 4 5 9 182 183 184 349 350
+## Queue、Doorbell 與中斷 | Queues, doorbells and interrupts
+11 12 16 19 335 22 24 26 336 286 290 291 293
+## 命令、Status 與資料指標 | Commands, status and data pointers
+31 34 32 338 337 276 278 281 283
+## Identify 與 Feature | Identify and features
+44 49 339 50 51 52 54 57 58 59 64 341 342
+## Log 與事件 | Logs and events
+74 75 77 81 82 83 89 91 208
+## 中止與恢復 | Abort and recovery
+107 110 112 113 115 347 217 218
+## 韌體與 Boot Partition | Firmware and Boot Partitions
+136 137 139 141 147
+## 自我測試、Format 與 Sanitize | Self-test, Format and Sanitize
+149 151 152 356 118 120 122 127 133 134
+## namespace 與容量 | Namespaces and capacity
+157 158 161 164 166 167 170 257 258 262 263 264 265
+## 記憶體、虛擬化與多條路徑 | Memory, virtualization and several paths
+224 226 228 232 254 253 249 252
+## 安全與共用 | Security and sharing
+65 238 242 244 357 330 332
+
+# 開會或向別人解釋 | Explain it to others
+> 依主題排列，從最基本的概念開始。 | Sorted by topic, starting from the basics.
+## 命令怎麼來回 | How a command travels
+31 22 34 13 26 38 41 364
+## namespace、容量和它們的名稱 | Namespaces, capacity and their names
+45 340 256 268 269 275 158 170
+## 資料怎麼放、怎麼寫才快 | Where data goes and how to write it fast
+270 271 361 359 360 283 354
+## 寫入成功代表什麼 | What a successful write means
+322 323 60 324
+## 清除資料與加密 | Erasing data and encryption
+119 348 237 358 357 65
+## 省電、斷電與溫度 | Power, power loss and temperature
+188 351 62 342 184 352
+## 重設有哪些、差在哪裡 | The kinds of reset
+8 175 9
+## 好幾台 Host 或虛擬機共用 | Sharing between hosts or virtual machines
+329 330 246 252 362 336
+## 紀錄與診斷工具 | Records and diagnostic tools
+71 70 343 344 196 356
+## 其他常被問到的名詞 | Other terms that come up often
+223 146 217 363 59

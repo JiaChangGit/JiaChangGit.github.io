@@ -19,6 +19,10 @@ HMB is host memory lent to the controller for its own use. CMB and PMR are on th
 There are three because the problems differ. HMB helps a controller with little memory, CMB saves trips back and forth, and PMR offers memory that survives a power loss.
 
 The first letter is the clue. H belongs to the host, C to the controller, and P means persistent.
+--- answer
+HMB 是 Host 的記憶體，借給 controller 獨用。CMB 和 PMR 都在 controller 這一邊，開放給 Host 和命令使用，差別是 PMR 斷電後內容還在，CMB 沒有這種保證。
+
+三種要解決的問題不同：HMB 補 controller 的記憶體不足，CMB 減少來回搬運，PMR 提供斷電也不會消失的記憶體。都是選配的，要先確認支援。
 --- figures
 B §8.2.4 744 | 第一段 | HMB 是 Host 的記憶體，只給 controller 用
 B §8.2.1 742 | 前三段 | CMB 在 controller 上，可以有哪些用途
@@ -26,7 +30,7 @@ B §8.2.5 745 | 第一段，和 The contents of data written 開頭的那段 | P
 B §3.1.4 F36 55-56 | CMBS 和 PMRS 位元 | 有沒有 CMB 和 PMR
 B §5.2.14.2.1 F338 357 | HMPRE 欄位 | 不是 0 就有支援 HMB
 --- explain
-先看它們在哪裡，再看箭頭從誰出發：
+規格表上寫著「支援 HMB、CMB」，採購問這兩個是不是指 SSD 多了記憶體。只對了一半，因為其中一個用的是主機的記憶體。先看它們在哪裡，再看箭頭從誰出發：
 
 ```draw 760 340 | 左邊是 Host 的記憶體，裡面劃出一塊 HMB，由 controller 使用。右邊是 controller，裡面有 CMB 和 PMR，由 Host 和命令使用。重設後，HMB 要重新提供，CMB 內容不保證，PMR 內容還在。
 box h 10 40 300 250 ""
@@ -76,6 +80,10 @@ The host writes scattered pieces of memory into a list, an address and a length 
 HMPRE tells how much is wanted and HMMIN the least that is asked for. A list is used because the host may not find one unbroken area.
 
 Pieces that are too small, or too many of them, need not cause a failure; the controller may simply leave them unused. A list with zero entries is what gets refused.
+--- answer
+Host 把零散的記憶體寫成一張清單，每一列是一個位址和長度，再用 Set Features 把清單的位置、列數和總大小交給 controller。想要多少看 HMPRE，最少希望有多少看 HMMIN。
+
+太零碎或列數太多，不一定會失敗，controller 可能只是用不到那些部分。列數填 0 會得到 Invalid Field in Command；已經啟用又啟用一次，會得到 Command Sequence Error。
 --- figures
 B §5.2.14.2.1 F338 357 | HMPRE 和 HMMIN 欄位 | 希望多大，最少要多少
 B §5.2.14.2.1 F338 362 | HMMINDS 和 HMMAXD 欄位 | 一塊最小多少才有用，最多用幾列
@@ -83,7 +91,7 @@ B §5.2.30.2.3 F546-551 517-518 | HSIZE、HMDLEC、BSIZE、BADD | 總共多大�
 B §8.2.4 744 | 第二段 | 超出限制時，記憶體可能沒有完全用到
 B §5.2.30.2.3 515 | 第五段 | 已經啟用時再啟用，會得到什麼
 --- explain
-把記憶體借出去，像整理一張「這些位置給你用」的單子：
+沒有內建 DRAM 的 SSD 裝進筆電，隨機讀取比規格表慢很多。查下去，Host 根本沒有把記憶體借給它。把記憶體借出去，像整理一張「這些位置給你用」的單子：
 
 ```draw 760 350 | 由左到右。controller 在 Identify 說明需求；Host 從記憶體找出三塊不相連的空間；寫成三列的清單；Set Features 把清單的位置、列數和總大小交給 controller。
 box a 10 30 170 110 "① 看需求\nHMPRE 想要多少\nHMMIN 最少多少" soft
@@ -136,12 +144,16 @@ Send the Set Features that disables HMB and touch the memory only after its CQE 
 The controller may keep data it needs there, so it fetches that data back before it answers.
 
 After a reset HMB is no longer in effect and has to be provided again. If nothing in it was changed, setting MR to 1 tells the controller that it is the same memory.
+--- answer
+送出停用 HMB 的 Set Features，等它的 CQE 回來，才能動那塊記憶體。在那之前，controller 可能還在裡面讀寫，或正在把需要的資料拿回去。
+
+重設之後 HMB 就不再有效，Host 要重新提供。如果大小、清單和內容完全沒有動過，可以把 MR 設成 1，告訴 controller 這是原來那一塊；有任何改變，就不能設。
 --- figures
 B §5.2.30.2.3 515 | 第三段到第六段 | 停用之前不能寫，CQE 回來才代表安全
 B §5.2.30.2.3 F545 516 | MR 和 EHM 位元 | 啟用、停用，以及交回原來那塊的條件
 B §8.2.4 744-745 | 第三段到最後一段 | 關機前要收回，重設後要重新提供，突然移除也不能掉資料
 --- explain
-把 HMB 想成借出去的抽屜。要拿回來，得先等對方把東西清走：
+系統準備進入睡眠，驅動程式先把 HMB 的記憶體還給作業系統，再通知 SSD。喚醒之後，另一個程式的資料莫名其妙被改掉了。順序反了。把 HMB 想成借出去的抽屜，要拿回來，得先等對方把東西清走：
 
 ```draw 760 256 | 時間由左到右。Host 啟用 HMB 後，controller 獨用這塊記憶體。Host 送出停用命令，controller 先把需要的資料取回，再回覆 CQE。CQE 之前 Host 不能動，之後才可以收回。
 text 10 44 "Host" start
@@ -197,6 +209,10 @@ It saves one trip across PCIe. With the SQ in CMB, the host writes commands righ
 CMBSZ tells what may go in, with separate bits for queues, for PRP Lists or SGLs, for read data and for write data. CMBLOC gives the place. Both show values only after CRE in CMBMSC is set.
 
 When the rules are broken, the command concerned gets Invalid Use of Controller Memory Buffer.
+--- answer
+好處是少跨一次 PCIe。SQ 放在 CMB 時，Host 直接把命令寫到 controller 身邊，它不用再來 Host 的記憶體讀。能放什麼看 CMBSZ，每一種用途各用一個位元宣告；位置看 CMBLOC，兩者要先設定 CRE 才看得到。
+
+違反使用規則時，相關的命令會得到 Invalid Use of Controller Memory Buffer。在不支援時硬放 PRP List 或 SGL，結果則是 undefined。
 --- figures
 B §8.2.1 742-743 | Submission Queues in host memory 開頭的那段 | 為什麼放進 CMB 會比較快
 B §3.1.4 F48 68-69 | SQS、CQS、LISTS、RDS、WDS | 每一種東西能不能放
@@ -204,7 +220,7 @@ B §3.1.4 F47 67-68 | CQMMS、CDPCILS、CDMMMS、BIR、OFST | 能不能一半放
 B §3.1.4 F52 70-71 | CRE 和 CMSE 位元 | 怎麼打開 CMB
 B §8.2.1 744 | If the requirements 開頭的那段 | 違反規則時的 Status
 --- explain
-同樣是送一筆命令，SQ 放的位置不同，路徑就不同：
+小筆隨機寫入的延遲想再降一點，有人建議把 SQ 搬到 CMB。同樣是送一筆命令，SQ 放的位置不同，路徑就不同：
 
 ```draw 760 360 | 上下兩種情況。上面 SQ 在 Host 記憶體：Host 寫入命令，寫 Doorbell，controller 再跨過 PCIe 把命令讀回來。下面 SQ 在 CMB：Host 把命令直接寫進 controller，寫 Doorbell，controller 在自己這邊讀取。
 line 400 30 400 344 dash muted
@@ -256,13 +272,17 @@ Settings and contents have to be told apart. After a Controller Reset or an FLR 
 The settings are kept for the sake of virtual machines. An older driver inside does not know this register, so a reset must not wipe it.
 
 Old contents cannot be used after a reset. A queue placed there has to be initialized again, above all the Phase Tag of a CQ.
+--- answer
+設定和內容要分開看。Controller Reset 和 FLR 之後，CMBMSC 的設定會保留，CMB 裡的內容卻是 undefined。換成其他種類的重設，連設定也不保留。
+
+所以重設後不能接著使用舊的內容。要放 queue，就要重新初始化，尤其是 CQ 的 Phase Tag。把 CMSE 從關改成開的時候，內容也會變成 undefined。
 --- figures
 B §8.2.1 742 | 最後一段和下面的兩項 | 哪兩種重設會保留 CMBMSC，原因是什麼
 B §8.2.1 743 | The contents of the Controller Memory Buffer are undefined 開頭的那段 | 哪三種情況內容不能相信
 B §3.1.4 F52 70-71 | CBA、CMSE、CRE | 保留下來的是哪些設定
 B §3.7.2 122-123 | 例外清單 | 其他重設不在保留的名單裡
 --- explain
-把 CMB 想成一個房間。門牌是設定，房間裡的東西是內容。重設之後，門牌還掛著，裡面卻不知道變成什麼樣子：
+重設之後，驅動程式發現 CMB 還在原來的位置，就直接接著用裡面的 CQ，結果處理了一堆早就完成的命令。把 CMB 想成一個房間，門牌是設定，房間裡的東西是內容。重設之後，門牌還掛著，裡面卻不知道變成什麼樣子：
 
 ```draw 760 290 | 重設前後對照。上排是設定 CMBMSC，Controller Reset 和 FLR 之後保留。下排是 CMB 的內容，重設後是 undefined，Host 要重新初始化才能使用。
 line 300 20 300 240 dash accent
@@ -310,13 +330,17 @@ Set EN in PMRCTL to 1 and wait until NRDY in PMRSTS becomes 0 before reading or 
 The wait is there because the device needs time to bring back what it saved, or to save it when disabling.
 
 Writing too early is the worst case. The PCIe write appears to succeed, yet nothing changes and no error is reported.
+--- answer
+先把 PMRCTL 的 EN 設成 1，等 PMRSTS 的 NRDY 變成 0，才可以讀寫。停用時反過來，先確認之前的寫入都保存了，清除 EN，再等 NRDY 變成 1。
+
+太早寫最危險：寫入看起來成功，內容卻沒有改變，而且沒有任何錯誤回報。使用 PMR 不需要先啟用 controller。
 --- figures
 B §3.1.4 F59 74 | EN 位元 | 啟用和停用的要求
 B §3.1.4 F60 75 | NRDY 位元 | 什麼時候才真的可以用
 B §3.1.4 F58 73-74 | PMRTO 和 PMRWBM 欄位 | 至少等多久；怎麼確認寫入已經保存
 B §8.2.5 746 | The host enables the PMR 開頭的那段和下面兩項 | 沒有就緒時，讀和寫各會怎樣
 --- explain
-PMR 像一間會自動整理的倉庫。開門和關門都要等它整理完：
+開機後馬上把記錄寫進 PMR，程式沒有收到任何錯誤，之後讀回來卻是舊的內容。PMR 像一間會自動整理的倉庫，開門和關門都要等它整理完：
 
 ```draw 760 340 | 四個階段繞成一圈。停用，Host 設定 EN；準備中，等 NRDY 變成 0；就緒，可以讀寫，Host 清除 EN；收尾中，等 NRDY 變成 1，回到停用。只有就緒時讀寫有效。
 box a 20 40 200 80 "① 停用\nEN=0、NRDY=1"
@@ -365,6 +389,10 @@ Enable PMR again, wait until it is ready, then read HSTS in PMRSTS. It tells whe
 What the specification promises to keep is data written while PMR was ready. The last writes before the power loss, if not confirmed as saved, cannot be assumed to be there.
 
 HSTS is always 0 while PMR is not ready, which looks like normal, so wait for readiness first.
+--- answer
+重新啟用 PMR，等它就緒，再看 PMRSTS 的 HSTS。它會說明正常、還原可能有問題、變成唯讀，或已經不可靠。沒有就緒時 HSTS 固定是 0，看起來像正常，所以一定要先等就緒。
+
+規格保證的是「就緒期間寫入、而且確認過已經保存的資料」。斷電前還沒確認的最後幾筆，不能假設都在。
 --- figures
 B §8.2.5 745-746 | The contents of data written 開頭的那段 | 哪些資料會跨過斷電、重設和停用
 B §3.1.4 F60 75 | HSTS 欄位的四種值 | 還原之後健不健康

@@ -20,6 +20,8 @@ last_modified_at: 2026-12-20
 <li><a href="#q-237"><span class="qv-number">Q237</span>To lock a drive with TCG, which part do NVMe commands play?</a></li>
 <li><a href="#q-238"><span class="qv-number">Q238</span>The command succeeded, so why is the drive still locked?</a></li>
 <li><a href="#q-240"><span class="qv-number">Q240</span>What errors appear on a locked device, and does a restart unlock it?</a></li>
+<li><a href="#q-357"><span class="qv-number">Q357</span>What is the RPMB, and why can its contents not be changed unnoticed?</a></li>
+<li><a href="#q-358"><span class="qv-number">Q358</span>How can every I/O use a different encryption key?</a></li>
 <li><a href="#q-242"><span class="qv-number">Q242</span>What can Lockdown prohibit, and what can it not?</a></li>
 <li><a href="#q-243"><span class="qv-number">Q243</span>It was locked down, so why does the command still run?</a></li>
 <li><a href="#q-244"><span class="qv-number">Q244</span>How do you see which commands are prohibited now?</a></li>
@@ -45,6 +47,20 @@ last_modified_at: 2026-12-20
 <h3>Easily confused</h3><p>Whether a reset or power loss locks the device again is also a rule of the protocol. With TCG a common setting is to lock on power loss, so a restart may add a lock.</p>
 <p class="qv-source">Read from: Base 2.4 <a href="/nvme/figure-reference/command/en/#figure-b107">Figure 107</a> (p. 154), <a href="/nvme/figure-reference/command/en/#figure-b103">Figure 103</a> (p. 148), §5.2.28 (p. 454)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/security.html#q-240">Detailed explanation with figures (Chinese)</a></p>
+</article>
+<article class="qv-question" id="q-357" data-question="357" data-merged=""><h2><span class="qv-number">Q357</span>What is the RPMB, and why can its contents not be changed unnoticed?</h2>
+<h3>Answer</h3><p>The RPMB is a small special storage area. Every write carries an authentication code calculated with a key. Someone without the key cannot calculate it, and the controller refuses.</p>
+<h3>Why</h3><p>It also prevents replay. A counter goes up with every write and is part of the code, so sending a recorded valid request again fails because the counter no longer matches.</p>
+<h3>Easily confused</h3><p>It suits things that must not be rolled back, such as security settings.</p>
+<p class="qv-source">Read from: Base 2.4 §8.1.24 (p. 690), §8.1.24.2.3 (p. 696–697), <a href="/nvme/figure-reference/identify/en/#figure-b338">Figure 338</a> (p. 358)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/security.html#q-357">Detailed explanation with figures (Chinese)</a></p>
+</article>
+<article class="qv-question" id="q-358" data-question="358" data-merged=""><h2><span class="qv-number">Q358</span>How can every I/O use a different encryption key?</h2>
+<h3>Answer</h3><p>With Key Per I/O. The host first uses a security protocol to place many keys in the SSD, each with a number. Every read and write then carries a number, and the controller encrypts or decrypts with that key.</p>
+<h3>Why</h3><p>Data of different customers in one namespace can have different keys, and removing one key erases that customer&#x27;s data.</p>
+<h3>Easily confused</h3><p>A read has to name the same key as the write, or the data cannot be decoded.</p>
+<p class="qv-source">Read from: Base 2.4 §8.1.15 (p. 658), Figure 734 (p. 658–659), <a href="/nvme/figure-reference/identify/en/#figure-b338">Figure 338</a> (p. 364)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/security.html#q-358">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-242" data-question="242" data-merged=""><h2><span class="qv-number">Q242</span>What can Lockdown prohibit, and what can it not?</h2>
 <h3>Answer</h3><p>It prohibits management actions, that is, a given Admin command or a change to a given Feature. I/O commands such as reads and writes are outside its range.</p>

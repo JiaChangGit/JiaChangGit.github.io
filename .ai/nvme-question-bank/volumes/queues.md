@@ -439,7 +439,7 @@ caption 依 Base 2.4 §8.1.28 繪製。虛線的命令仍會執行，只是可�
 
 ③ 把備份用的 SQ 拿去讀寫 Set 1。規格建議 Host 不要這樣做，因為可能影響延遲的可預測性，不過命令不會因此被拒絕。會被拒絕的是另一種錯誤：建立 SQ 時，填了 NVM Set List 裡沒有的編號。
 
-這個功能是選配。支援它的 controller，也一定支援 NVM Set 和 Predictable Latency Mode；反過來，Predictable Latency Mode 不需要它也能運作，見 〔Q363〕。
+這個功能是選配。支援它的 controller，也一定支援 NVM Set 和 Predictable Latency Mode；反過來，Predictable Latency Mode 不需要它也能運作，見 [[Q363]]。
 --- confuse
 關聯之後，SQ 只能存取那個 Set | 它只是提示，不是存取限制
 只替重要的 SQ 設定就有效果 | 規格要求每個 SQ 都要有關聯，效果才會出現

@@ -18,12 +18,17 @@ last_modified_at: 2026-12-20
 <header><p class="qv-edition">NVMe self-study bank · Key points</p><p class="qv-intro">A successful read or write promises less than one may think. The data may still sit in a cache, may be mixed with another write, or may never have been checked. This volume starts from doubts met in practice and shows what each command guarantees and what it does not.</p><p class="qv-note">Undefined means the specification sets no result. Page numbers are the printed ones; add 26 for the PDF page in Base 2.4.</p></header>
 <nav class="qv-list" id="question-index" aria-label="Questions in this volume"><ol>
 <li><a href="#q-321"><span class="qv-number">Q321</span>Which limits apply to the length of a read or write, and what if it is exceeded?</a></li>
+<li><a href="#q-359"><span class="qv-number">Q359</span>Which sizes should a write align to for good performance?</a></li>
 <li><a href="#q-322"><span class="qv-number">Q322</span>The write succeeded. Will the data survive a power loss?</a></li>
 <li><a href="#q-323"><span class="qv-number">Q323</span>Two programs write the same place at once. Can half of each remain?</a></li>
 <li><a href="#q-324"><span class="qv-number">Q324</span>Read, Compare and Verify all succeed. What does each prove?</a></li>
 <li><a href="#q-325"><span class="qv-number">Q325</span>Does deleted data always read back as zeros?</a></li>
 <li><a href="#q-326"><span class="qv-number">Q326</span>The data was corrupt, so why did the PI check miss it?</a></li>
 <li><a href="#q-327"><span class="qv-number">Q327</span>A Copy failed partway. How do you know what was copied?</a></li>
+<li><a href="#q-360"><span class="qv-number">Q360</span>How does Copy differ from reading and writing back, and what are its limits?</a></li>
+<li><a href="#q-361"><span class="qv-number">Q361</span>Streams and FDP both sort writes. How do they differ?</a></li>
+<li><a href="#q-362"><span class="qv-number">Q362</span>One user keeps taking all the bandwidth. Can the rate be limited?</a></li>
+<li><a href="#q-363"><span class="qv-number">Q363</span>How does Predictable Latency Mode keep read latency steady?</a></li>
 <li><a href="#q-328"><span class="qv-number">Q328</span>Does Unrecovered Read Error always mean bad media?</a></li>
 </ol></nav>
 <article class="qv-question" id="q-321" data-question="321" data-merged=""><h2><span class="qv-number">Q321</span>Which limits apply to the length of a read or write, and what if it is exceeded?</h2>
@@ -32,6 +37,13 @@ last_modified_at: 2026-12-20
 <h3>Easily confused</h3><p>MDTS of 0 means no limit. Commands that move no data, such as Verify and Write Zeroes, are not covered by MDTS and have limits of their own.</p>
 <p class="qv-source">Read from: Base 2.4 <a href="/nvme/figure-reference/identify/en/#figure-b338">Figure 338</a> (p. 342); NVM Command Set 1.3 §3.1.2 (p. 25), <a href="/nvme/figure-reference/identify/en/#figure-n123">Figure 123</a> (p. 85)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/data-io.html#q-321">Detailed explanation with figures (Chinese)</a></p>
+</article>
+<article class="qv-question" id="q-359" data-question="359" data-merged=""><h2><span class="qv-number">Q359</span>Which sizes should a write align to for good performance?</h2>
+<h3>Answer</h3><p>Look at the recommendations in Identify Namespace. Use a length that is a multiple of NPWG, start on an NPWA boundary, and do not cross a NOIOB boundary.</p>
+<h3>Why</h3><p>The device works on whole units internally. Writing only part of one makes it read the rest, merge and write again, which is slower.</p>
+<h3>Easily confused</h3><p>These are recommendations. Ignoring them keeps the data correct and only costs speed.</p>
+<p class="qv-source">Read from: NVM Command Set 1.3 §5.2.2 (p. 122–123), <a href="/nvme/figure-reference/identify/en/#figure-n123">Figure 123</a> (p. 90–91), Figure 145 (p. 124), <a href="/nvme/figure-reference/identify/en/#figure-n123">Figure 123</a> (p. 85)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/data-io.html#q-359">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-322" data-question="322" data-merged=""><h2><span class="qv-number">Q322</span>The write succeeded. Will the data survive a power loss?</h2>
 <h3>Answer</h3><p>Not necessarily. When the controller uses a cache that loses its contents without power, it may report success while the data is still there.</p>
@@ -74,6 +86,34 @@ last_modified_at: 2026-12-20
 <h3>Easily confused</h3><p>Dword 0 of 0 leaves two possibilities: nothing was written, or the first range already failed.</p>
 <p class="qv-source">Read from: NVM Command Set 1.3 §3.3.2.5 (p. 43), Figure 43 (p. 43–44)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/data-io.html#q-327">Detailed explanation with figures (Chinese)</a></p>
+</article>
+<article class="qv-question" id="q-360" data-question="360" data-merged=""><h2><span class="qv-number">Q360</span>How does Copy differ from reading and writing back, and what are its limits?</h2>
+<h3>Answer</h3><p>With Copy the data moves inside the device and never travels to the host and back, which saves bandwidth and CPU time. One command can name several source ranges and write them to one continuous destination.</p>
+<h3>Why</h3><p>Three limits apply: the length of one range, the total, and the number of ranges, given by MSSRL, MCL and MSRC.</p>
+<h3>Easily confused</h3><p>The host never sees the content, so it cannot change anything on the way.</p>
+<p class="qv-source">Read from: NVM Command Set 1.3 §3.3.2 (p. 30), <a href="/nvme/figure-reference/identify/en/#figure-n123">Figure 123</a> (p. 91), §3.3.2.1 (p. 38–39)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/data-io.html#q-360">Detailed explanation with figures (Chinese)</a></p>
+</article>
+<article class="qv-question" id="q-361" data-question="361" data-merged=""><h2><span class="qv-number">Q361</span>Streams and FDP both sort writes. How do they differ?</h2>
+<h3>Answer</h3><p>Streams only says that some data belongs together and leaves the placement to the controller. FDP lets the host say which pile to write to, and tells it how large a pile is and how much is left.</p>
+<h3>Why</h3><p>Both aim to keep data of similar lifetime together and reduce internal moves. FDP adds feedback, so the host can see whether its sorting works.</p>
+<h3>Easily confused</h3><p>A write names the kind in one field, so a single command uses only one of them.</p>
+<p class="qv-source">Read from: Base 2.4 Figure 702 (p. 617), §8.1.9.3 (p. 620), §8.1.12.1 (p. 647–648)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/data-io.html#q-361">Detailed explanation with figures (Chinese)</a></p>
+</article>
+<article class="qv-question" id="q-362" data-question="362" data-merged=""><h2><span class="qv-number">Q362</span>One user keeps taking all the bandwidth. Can the rate be limited?</h2>
+<h3>Answer</h3><p>Yes. A device with Rate Limiting can set a ceiling on bandwidth and on commands per second for each controller.</p>
+<h3>Why</h3><p>There are two modes. Hard Limit is never exceeded. Soft Limit allows more while others leave capacity unused.</p>
+<h3>Easily confused</h3><p>The limit applies to a controller, not to a namespace or a program. To limit them separately, give them separate controllers.</p>
+<p class="qv-source">Read from: NVM Command Set 1.3 §5.10 (p. 165–166), §5.10.1 (p. 166–167), §5.10.2 (p. 168), Figure 106 (p. 73)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/data-io.html#q-362">Detailed explanation with figures (Chinese)</a></p>
+</article>
+<article class="qv-question" id="q-363" data-question="363" data-merged=""><h2><span class="qv-number">Q363</span>How does Predictable Latency Mode keep read latency steady?</h2>
+<h3>Answer</h3><p>Time is split into two kinds of window. In one, latency is steady and suits serving users. In the other, the device tidies up and promises nothing. The host can let them alternate.</p>
+<h3>Why</h3><p>Latency mostly varies because of internal housekeeping. Moving it into its own window leaves the rest of the time quiet.</p>
+<h3>Easily confused</h3><p>The steady window has an allowance. When the reads, writes or time run out, the device may switch by itself.</p>
+<p class="qv-source">Read from: Base 2.4 §8.1.21 (p. 682), Figure 751 (p. 682), §8.1.21.1 (p. 683–684), <a href="/nvme/figure-reference/identify/en/#figure-b338">Figure 338</a> (p. 346)</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/data-io.html#q-363">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-328" data-question="328" data-merged=""><h2><span class="qv-number">Q328</span>Does Unrecovered Read Error always mean bad media?</h2>
 <h3>Answer</h3><p>No. If someone used Write Uncorrectable on that place, later reads give the same error. The mark was made on purpose.</p>

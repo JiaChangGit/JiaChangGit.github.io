@@ -20,6 +20,8 @@ last_modified_at: 2026-12-20
 <li><a href="#q-237"><span class="qv-number">Q237</span>想用 TCG 上鎖，NVMe 的命令負責哪一部分？</a></li>
 <li><a href="#q-238"><span class="qv-number">Q238</span>命令顯示成功，為什麼還是沒有解鎖？</a></li>
 <li><a href="#q-240"><span class="qv-number">Q240</span>裝置被鎖住時，會看到什麼錯誤？重新開機會解開嗎？</a></li>
+<li><a href="#q-357"><span class="qv-number">Q357</span>RPMB 是什麼？為什麼別人不能偷偷改它的內容？</a></li>
+<li><a href="#q-358"><span class="qv-number">Q358</span>每個 I/O 用不同的金鑰加密，怎麼做到？</a></li>
 <li><a href="#q-242"><span class="qv-number">Q242</span>Lockdown 可以禁止哪些事？不能禁止哪些？</a></li>
 <li><a href="#q-243"><span class="qv-number">Q243</span>已經 Lockdown 了，為什麼命令還能執行？</a></li>
 <li><a href="#q-244"><span class="qv-number">Q244</span>怎麼查現在禁止了哪些命令？</a></li>
@@ -45,6 +47,20 @@ last_modified_at: 2026-12-20
 <h3>容易搞混</h3><p>重設或斷電後會不會重新上鎖，也是協定的規則。以 TCG 來說，常見的設定是斷電就上鎖，所以重開機反而可能多出鎖定。</p>
 <p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/command/zh-tw/#figure-b107">Figure 107</a>（154 頁）、<a href="/nvme/figure-reference/command/zh-tw/#figure-b103">Figure 103</a>（148 頁）、§5.2.28（454 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/security.html#q-240">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-357" data-question="357" data-merged=""><h2><span class="qv-number">Q357</span>RPMB 是什麼？為什麼別人不能偷偷改它的內容？</h2>
+<h3>答案</h3><p>RPMB 是一小塊特別的儲存區，寫入時要附上用 key 算出來的驗證碼。不知道 key 的人算不出來，controller 就會拒絕。</p>
+<h3>原因</h3><p>它還防止「重播」。每寫一次，計數就加一，驗證碼也包含這個計數，所以把以前錄下來的合法要求再送一次，會因為計數不對而失敗。</p>
+<h3>容易搞混</h3><p>適合存放不能被倒回舊版的東西，例如安全設定。</p>
+<p class="qv-source">答案來自：Base 2.4 §8.1.24（690 頁）、§8.1.24.2.3（696–697 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（358 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/security.html#q-357">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-358" data-question="358" data-merged=""><h2><span class="qv-number">Q358</span>每個 I/O 用不同的金鑰加密，怎麼做到？</h2>
+<h3>答案</h3><p>用 Key Per I/O。Host 先用安全協定把許多金鑰放進 SSD，每一把有一個編號。之後每筆讀寫都附上編號，controller 就用那一把加密或解密。</p>
+<h3>原因</h3><p>這樣同一個 namespace 裡，不同客戶的資料可以用不同的金鑰，刪掉一把，就等於清掉那個客戶的資料。</p>
+<h3>容易搞混</h3><p>讀取時要用寫入時的同一個編號，否則解不開。</p>
+<p class="qv-source">答案來自：Base 2.4 §8.1.15（658 頁）、Figure 734（658–659 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（364 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/security.html#q-358">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-242" data-question="242" data-merged=""><h2><span class="qv-number">Q242</span>Lockdown 可以禁止哪些事？不能禁止哪些？</h2>
 <h3>答案</h3><p>它禁止的是管理動作，包括某個 Admin 命令，或修改某一個 Feature。讀取和寫入這類 I/O 命令不在範圍內。</p>

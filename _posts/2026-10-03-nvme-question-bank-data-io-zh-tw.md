@@ -18,12 +18,17 @@ last_modified_at: 2026-12-20
 <header><p class="qv-edition">NVMe 自問自答題庫 · 重點版</p><p class="qv-intro">一筆讀寫成功，代表的事比想像中少。資料可能還在快取、可能和別人的寫入混在一起，也可能根本沒有檢查過內容。這一冊從實際碰到的疑問出發，說明每一種命令保證了什麼、沒有保證什麼。</p><p class="qv-note">undefined 表示規格沒有規定結果。頁碼是文件上印的頁碼，Base 2.4 的 PDF 頁碼要再加 26。</p></header>
 <nav class="qv-list" id="question-index" aria-label="本冊題目"><ol>
 <li><a href="#q-321"><span class="qv-number">Q321</span>讀寫長度要符合哪些限制？超過會怎樣？</a></li>
+<li><a href="#q-359"><span class="qv-number">Q359</span>寫入要對齊哪些大小，效能才會好？</a></li>
 <li><a href="#q-322"><span class="qv-number">Q322</span>寫入已經成功，斷電後資料一定還在嗎？</a></li>
 <li><a href="#q-323"><span class="qv-number">Q323</span>兩個程式同時寫同一個地方，會不會各留一半？</a></li>
 <li><a href="#q-324"><span class="qv-number">Q324</span>Read、Compare、Verify 都成功了，各能證明什麼？</a></li>
 <li><a href="#q-325"><span class="qv-number">Q325</span>刪除過的資料，讀出來一定是 0 嗎？</a></li>
 <li><a href="#q-326"><span class="qv-number">Q326</span>資料已經壞了，PI 檢查為什麼沒有發現？</a></li>
 <li><a href="#q-327"><span class="qv-number">Q327</span>Copy 做到一半失敗，怎麼知道哪些已經複製了？</a></li>
+<li><a href="#q-360"><span class="qv-number">Q360</span>Copy 和「讀出來再寫回去」差在哪裡？有什麼限制？</a></li>
+<li><a href="#q-361"><span class="qv-number">Q361</span>Streams 和 FDP 都是分類寫入，差在哪裡？</a></li>
+<li><a href="#q-362"><span class="qv-number">Q362</span>有人一直佔滿頻寬，可以限制速度嗎？</a></li>
+<li><a href="#q-363"><span class="qv-number">Q363</span>想要讀取延遲穩定，Predictable Latency Mode 怎麼運作？</a></li>
 <li><a href="#q-328"><span class="qv-number">Q328</span>讀取出現 Unrecovered Read Error，一定是媒體壞了嗎？</a></li>
 </ol></nav>
 <article class="qv-question" id="q-321" data-question="321" data-merged=""><h2><span class="qv-number">Q321</span>讀寫長度要符合哪些限制？超過會怎樣？</h2>
@@ -32,6 +37,13 @@ last_modified_at: 2026-12-20
 <h3>容易搞混</h3><p>MDTS 是 0 表示沒有上限。不傳資料的命令，例如 Verify 和 Write Zeroes，不受 MDTS 管，另外有自己的限制。</p>
 <p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（342 頁）；NVM Command Set 1.3 §3.1.2（25 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-n123">Figure 123</a>（85 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/data-io.html#q-321">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-359" data-question="359" data-merged=""><h2><span class="qv-number">Q359</span>寫入要對齊哪些大小，效能才會好？</h2>
+<h3>答案</h3><p>看 Identify Namespace 的建議值。長度用 NPWG 的倍數，起點對齊 NPWA，並且不要跨過 NOIOB 的邊界。</p>
+<h3>原因</h3><p>裝置內部一次處理一整塊。只寫其中一部分，它就要先把其他部分讀出來，合併之後再寫，因此變慢。</p>
+<h3>容易搞混</h3><p>這些都是建議。沒有照做，資料還是正確的，只是比較慢。</p>
+<p class="qv-source">答案來自：NVM Command Set 1.3 §5.2.2（122–123 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-n123">Figure 123</a>（90–91 頁）、Figure 145（124 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-n123">Figure 123</a>（85 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/data-io.html#q-359">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-322" data-question="322" data-merged=""><h2><span class="qv-number">Q322</span>寫入已經成功，斷電後資料一定還在嗎？</h2>
 <h3>答案</h3><p>不一定。controller 如果開著會因斷電消失的快取，資料可能還在裡面就回報成功了。</p>
@@ -74,6 +86,34 @@ last_modified_at: 2026-12-20
 <h3>容易搞混</h3><p>Dword 0 是 0 有兩種可能，什麼都沒寫，或第一段就沒有成功。</p>
 <p class="qv-source">答案來自：NVM Command Set 1.3 §3.3.2.5（43 頁）、Figure 43（43–44 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/data-io.html#q-327">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-360" data-question="360" data-merged=""><h2><span class="qv-number">Q360</span>Copy 和「讀出來再寫回去」差在哪裡？有什麼限制？</h2>
+<h3>答案</h3><p>Copy 讓資料留在裝置裡搬，不用傳到 Host 再傳回去，省下頻寬和 CPU。一筆命令可以指定好幾段來源，合併寫到一段連續的目的地。</p>
+<h3>原因</h3><p>限制有三個：一段最長多少、總共多少、最多幾段，分別看 MSSRL、MCL 和 MSRC。</p>
+<h3>容易搞混</h3><p>Host 完全看不到內容，所以中間不能修改資料。</p>
+<p class="qv-source">答案來自：NVM Command Set 1.3 §3.3.2（30 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-n123">Figure 123</a>（91 頁）、§3.3.2.1（38–39 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/data-io.html#q-360">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-361" data-question="361" data-merged=""><h2><span class="qv-number">Q361</span>Streams 和 FDP 都是分類寫入，差在哪裡？</h2>
+<h3>答案</h3><p>Streams 只說「這些資料是一組」，怎麼放完全由 controller 決定。FDP 讓 Host 指定寫到哪一堆，還能知道每一堆多大、還剩多少。</p>
+<h3>原因</h3><p>兩種都是為了讓壽命相近的資料放在一起，減少內部搬移。FDP 多了回報，Host 才知道分類有沒有效果。</p>
+<h3>容易搞混</h3><p>寫入命令裡用同一個欄位說明類型，所以一筆命令只能選一種。</p>
+<p class="qv-source">答案來自：Base 2.4 Figure 702（617 頁）、§8.1.9.3（620 頁）、§8.1.12.1（647–648 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/data-io.html#q-361">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-362" data-question="362" data-merged=""><h2><span class="qv-number">Q362</span>有人一直佔滿頻寬，可以限制速度嗎？</h2>
+<h3>答案</h3><p>可以，支援 Rate Limiting 的裝置能替每個 controller 設定頻寬和每秒命令數的上限。</p>
+<h3>原因</h3><p>有兩種模式。Hard Limit 無論如何都不超過；Soft Limit 在其他人沒有用到時，可以多用一點。</p>
+<h3>容易搞混</h3><p>限制的對象是 controller，不是 namespace 或程式。想分開限制，要先讓它們使用不同的 controller。</p>
+<p class="qv-source">答案來自：NVM Command Set 1.3 §5.10（165–166 頁）、§5.10.1（166–167 頁）、§5.10.2（168 頁）、Figure 106（73 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/data-io.html#q-362">看詳細版的圖表和解說</a></p>
+</article>
+<article class="qv-question" id="q-363" data-question="363" data-merged=""><h2><span class="qv-number">Q363</span>想要讀取延遲穩定，Predictable Latency Mode 怎麼運作？</h2>
+<h3>答案</h3><p>把時間分成兩種。一種時段延遲穩定，適合服務使用者；另一種時段讓裝置整理內部，延遲不保證。Host 可以安排兩種時段輪流。</p>
+<h3>原因</h3><p>延遲不穩，多半是裝置在背景整理資料。集中在特定時段做，其他時間就安靜了。</p>
+<h3>容易搞混</h3><p>穩定時段有額度。讀寫超過額度或時間用完，裝置可能自己切換。</p>
+<p class="qv-source">答案來自：Base 2.4 §8.1.21（682 頁）、Figure 751（682 頁）、§8.1.21.1（683–684 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（346 頁）</p>
+<p class="qv-more"><a href="/DOCS/nvme-question-bank/data-io.html#q-363">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-328" data-question="328" data-merged=""><h2><span class="qv-number">Q328</span>讀取出現 Unrecovered Read Error，一定是媒體壞了嗎？</h2>
 <h3>答案</h3><p>不一定。有人對那個位置用過 Write Uncorrectable，之後讀取就會得到同樣的錯誤，這是故意標記的。</p>
