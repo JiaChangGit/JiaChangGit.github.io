@@ -1,6 +1,6 @@
 # NVMe question bank
 
-Rewritten in December 2026. The decisions are at the top of `AGENTS.md`; the notes of the earlier 17-part format are in
+Rewritten in December 2026. The rules in force are in `AGENTS.md`, the dated decisions in `docs/agents-history.md`; the notes of the earlier 17-part format are in
 the Git history of this file.
 
 ## Content and pages
