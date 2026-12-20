@@ -35,14 +35,14 @@ last_modified_at: 2026-12-20
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/security.html#q-237">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-238" data-question="238" data-merged="239"><span class="qv-anchor" id="q-239"></span><h2><span class="qv-number">Q238 · Q239</span>命令顯示成功，為什麼還是沒有解鎖？</h2>
-<h3>答案</h3><p>因為有兩層結果。CQE 的 Status 只說明信有沒有送到，解鎖成不成功寫在 Security Receive 拿回來的內容裡。</p>
+<h3>答案</h3><p>因為有兩層結果。CQE 的 Status 說的是 NVMe 這個命令有沒有成功，解鎖成不成功寫在 Security Receive 拿回來的內容裡。</p>
 <h3>原因</h3><p>密碼錯誤是協定裡的失敗，命令本身照樣可以成功完成。</p>
 <h3>容易搞混</h3><p>反過來，Status 是 Invalid Field in Command 時，問題在命令的欄位，例如協定編號不支援，協定根本還沒開始處理。</p>
 <p class="qv-source">答案來自：Base 2.4 Figure 457（454 頁）、Figure 461（456 頁）、§5.2.29（455 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/security.html#q-238">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-240" data-question="240" data-merged="241"><span class="qv-anchor" id="q-241"></span><h2><span class="qv-number">Q240 · Q241</span>裝置被鎖住時，會看到什麼錯誤？重新開機會解開嗎？</h2>
-<h3>答案</h3><p>讀寫資料會得到 Access Denied。其他命令因為權限不足被拒絕，會得到 Operation Denied。看到這兩種，就往安全設定去查。</p>
+<h3>答案</h3><p>因為權限不足被拒絕時，讀寫資料的命令通常得到 Access Denied，其他命令得到 Operation Denied。看到這兩種，就往安全設定去查。</p>
 <h3>原因</h3><p>哪些範圍被鎖、哪些命令受影響，由安全協定決定，NVMe 只規定用哪個 Status 回報。</p>
 <h3>容易搞混</h3><p>重設或斷電後會不會重新上鎖，也是協定的規則。以 TCG 來說，常見的設定是斷電就上鎖，所以重開機反而可能多出鎖定。</p>
 <p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/command/zh-tw/#figure-b107">Figure 107</a>（154 頁）、<a href="/nvme/figure-reference/command/zh-tw/#figure-b103">Figure 103</a>（148 頁）、§5.2.28（454 頁）</p>
@@ -56,14 +56,14 @@ last_modified_at: 2026-12-20
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/security.html#q-357">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-358" data-question="358" data-merged=""><h2><span class="qv-number">Q358</span>每個 I/O 用不同的金鑰加密，怎麼做到？</h2>
-<h3>答案</h3><p>用 Key Per I/O。Host 先用安全協定把許多金鑰放進 SSD，每一把有一個編號。之後每筆讀寫都附上編號，controller 就用那一把加密或解密。</p>
+<h3>答案</h3><p>用 Key Per I/O。Host 先用安全協定把許多金鑰放進 SSD，每一把有一個編號。之後讀寫命令附上編號，controller 就用那一把加密或解密。</p>
 <h3>原因</h3><p>這樣同一個 namespace 裡，不同客戶的資料可以用不同的金鑰，刪掉一把，就等於清掉那個客戶的資料。</p>
 <h3>容易搞混</h3><p>讀取時要用寫入時的同一個編號，否則解不開。</p>
 <p class="qv-source">答案來自：Base 2.4 §8.1.15（658 頁）、Figure 734（658–659 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（364 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/security.html#q-358">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-242" data-question="242" data-merged=""><h2><span class="qv-number">Q242</span>Lockdown 可以禁止哪些事？不能禁止哪些？</h2>
-<h3>答案</h3><p>它禁止的是管理動作，包括某個 Admin 命令，或修改某一個 Feature。讀取和寫入這類 I/O 命令不在範圍內。</p>
+<h3>答案</h3><p>它禁止的是管理動作：某個 Admin 命令、修改某一個 Feature，或管理介面自己的命令。讀取和寫入這類 I/O 命令不在範圍內。</p>
 <h3>原因</h3><p>能禁止哪些由廠商決定，要先讀 Lockdown 的 log 才知道。</p>
 <h3>容易搞混</h3><p>它不是保護資料的鎖。想避免資料被讀走，要用安全協定；想避免資料被改，用 namespace 的寫入保護。</p>
 <p class="qv-source">答案來自：Base 2.4 §8.1.5（597 頁）、Figure 365（406 頁）、§5.2.13.1.20（279 頁）</p>

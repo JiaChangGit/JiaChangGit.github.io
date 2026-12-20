@@ -46,9 +46,9 @@ text 380 196 "信的內容由協定規定，NVMe 規格不說明" middle muted
 caption 依 Base 2.4 §5.2.28 和 §5.2.29 繪製。
 ```
 
-① 和 ② 通常成對出現。送出之後要自己去拿結果，controller 不會主動通知。
+① 和 ② 通常成對出現。送出之後，協定的結果要由 Host 用 Security Receive 去拿。
 
-中間如果發生重設，還沒拿走的結果可能不會保留，所以要從頭再來一次。
+中間如果發生 Controller Level Reset 或連線中斷，還沒拿走的結果可能不會保留，所以要從頭再來一次。
 
 所以分工很清楚。要查命令怎麼送、欄位怎麼填，看 NVMe；要查密碼怎麼設、哪一段要上鎖、失敗代表什麼，看安全協定自己的規格，例如 TCG 的文件。
 --- confuse
@@ -60,19 +60,19 @@ NVMe 規格有說明怎麼設定密碼 | 那在安全協定自己的規格裡
 zh: 命令顯示成功，為什麼還是沒有解鎖？
 en: The command succeeded, so why is the drive still locked?
 --- zh
-因為有兩層結果。CQE 的 Status 只說明信有沒有送到，解鎖成不成功寫在 Security Receive 拿回來的內容裡。
+因為有兩層結果。CQE 的 Status 說的是 NVMe 這個命令有沒有成功，解鎖成不成功寫在 Security Receive 拿回來的內容裡。
 
 密碼錯誤是協定裡的失敗，命令本身照樣可以成功完成。
 
 反過來，Status 是 Invalid Field in Command 時，問題在命令的欄位，例如協定編號不支援，協定根本還沒開始處理。
 --- en
-Because there are two layers of result. The status in the CQE says only that the letter was delivered. Whether the unlock worked is in the content returned by Security Receive.
+Because there are two layers of result. The status in the CQE says whether the NVMe command itself succeeded. Whether the unlock worked is in the content returned by Security Receive.
 
 A wrong password is a failure inside the protocol, and the command itself may still complete successfully.
 
 On the other hand, Invalid Field in Command points to a field of the command, such as an unsupported protocol number, and the protocol never started.
 --- answer
-因為有兩層結果。CQE 的 Status 只說明信有沒有送到，解鎖成不成功寫在 Security Receive 拿回來的內容裡。密碼錯誤是協定裡的失敗，命令本身照樣可以成功完成。
+因為有兩層結果。CQE 的 Status 說的是 NVMe 這個命令有沒有成功，解鎖成不成功寫在 Security Receive 拿回來的內容裡。密碼錯誤是協定裡的失敗，命令本身照樣可以成功完成。
 
 反過來，Status 是 Invalid Field in Command 時，問題在命令的欄位，例如協定編號不支援，協定根本還沒開始處理。
 --- figures
@@ -83,7 +83,7 @@ B §5.2.29 455 | 第一段 | 協定的狀態要用 Security Receive 取得
 解鎖工具回報「成功」，資料卻還是讀不出來。先問這個成功是哪一層說的：
 
 ```draw 760 210 | 兩層結果。第一層是命令的 Status：欄位錯誤、傳輸錯誤會在這裡出現。第二層是協定的結果：密碼錯誤、權限不足在這裡，要用 Security Receive 讀。
-box a 20 30 330 70 "① 第一層：命令送到了嗎？\n看 CQE 的 Status" soft
+box a 20 30 330 70 "① 第一層：命令成功了嗎？\n看 CQE 的 Status" soft
 box b 20 120 330 70 "② 第二層：協定答應了嗎？\n看 Security Receive 的內容" accent
 line 354 65 406 65 arrow
 line 354 155 406 155 arrow
@@ -92,7 +92,7 @@ text 416 150 "密碼錯誤、順序不對、\n權限不足" start
 caption 依 Base 2.4 §5.2.28 和 §5.2.29 整理，第二層的例子由安全協定定義。
 ```
 
-① 只看有沒有送到。② 才是真正的答案，而且要自己去拿，controller 不會主動告訴你。
+① 只說 NVMe 命令本身有沒有出錯。② 才是真正的答案，要用 Security Receive 去拿。
 
 除錯時照這個順序走。第一層失敗，修改命令；第一層成功，就讀第二層，再去查那個協定的規格。把第二層的錯誤當成 NVMe 的問題回報，通常會找錯人。
 --- confuse
@@ -104,19 +104,19 @@ Security Receive 成功，就表示上一步成功 | 它只表示結果拿到了
 zh: 裝置被鎖住時，會看到什麼錯誤？重新開機會解開嗎？
 en: What errors appear on a locked device, and does a restart unlock it?
 --- zh
-讀寫資料會得到 Access Denied。其他命令因為權限不足被拒絕，會得到 Operation Denied。看到這兩種，就往安全設定去查。
+因為權限不足被拒絕時，讀寫資料的命令通常得到 Access Denied，其他命令得到 Operation Denied。看到這兩種，就往安全設定去查。
 
 哪些範圍被鎖、哪些命令受影響，由安全協定決定，NVMe 只規定用哪個 Status 回報。
 
 重設或斷電後會不會重新上鎖，也是協定的規則。以 TCG 來說，常見的設定是斷電就上鎖，所以重開機反而可能多出鎖定。
 --- en
-Reading or writing data gives Access Denied. Other commands refused for lack of rights give Operation Denied. Either one points to the security settings.
+When access rights are missing, reads and writes normally get Access Denied and other commands get Operation Denied. Either one points to the security settings.
 
 Which ranges are locked and which commands are affected is decided by the security protocol. NVMe only says which status to report.
 
 Whether a reset or power loss locks the device again is also a rule of the protocol. With TCG a common setting is to lock on power loss, so a restart may add a lock.
 --- answer
-讀寫資料會得到 Access Denied；其他命令因為權限不足被拒絕，會得到 Operation Denied。看到這兩種，就往安全設定去查。哪些範圍被鎖、哪些命令受影響，由安全協定決定。
+因為權限不足被拒絕時，讀寫資料的命令通常得到 Access Denied，其他命令得到 Operation Denied。看到這兩種，就往安全設定去查。哪些範圍被鎖、哪些命令受影響，由安全協定決定。
 
 重設或斷電後會不會重新上鎖，也是協定的規則。以 TCG 來說，常見的設定是斷電就上鎖，所以重開機反而可能多出鎖定。
 --- figures
@@ -138,7 +138,7 @@ caption 依 Base 2.4 Figure 103 和 Figure 107 整理。
 
 不要把它當成媒體故障。媒體有問題時，Status 會是 Unrecovered Read Error 這一類，而且通常只有部分位置失敗；上鎖則是整個範圍都失敗，而且每次都一樣。
 
-要解開，得用安全協定的方法。NVMe 的重設沒有這個能力。
+要解開，得照安全協定規定的步驟做，這些步驟不在 NVMe 規格裡。
 --- confuse
 Format 可以清掉上鎖的資料重新使用 | 受保護時 Format 也可能被拒絕
 Controller Reset 可以解除鎖定 | 鎖定由安全協定管理，重設不會解開
@@ -203,19 +203,19 @@ RPMB 是某一個 namespace | 它獨立於 namespace 之外，命令的 NSID 要
 zh: 每個 I/O 用不同的金鑰加密，怎麼做到？
 en: How can every I/O use a different encryption key?
 --- zh
-用 Key Per I/O。Host 先用安全協定把許多金鑰放進 SSD，每一把有一個編號。之後每筆讀寫都附上編號，controller 就用那一把加密或解密。
+用 Key Per I/O。Host 先用安全協定把許多金鑰放進 SSD，每一把有一個編號。之後讀寫命令附上編號，controller 就用那一把加密或解密。
 
 這樣同一個 namespace 裡，不同客戶的資料可以用不同的金鑰，刪掉一把，就等於清掉那個客戶的資料。
 
 讀取時要用寫入時的同一個編號，否則解不開。
 --- en
-With Key Per I/O. The host first uses a security protocol to place many keys in the SSD, each with a number. Every read and write then carries a number, and the controller encrypts or decrypts with that key.
+With Key Per I/O. The host first uses a security protocol to place many keys in the SSD, each with a number. A read or write can then carry a number, and the controller encrypts or decrypts with that key.
 
 Data of different customers in one namespace can have different keys, and removing one key erases that customer's data.
 
 A read has to name the same key as the write, or the data cannot be decoded.
 --- answer
-用 Key Per I/O。Host 先用安全協定（例如 TCG）把金鑰放進 SSD，每一把對應一個 key tag。之後每筆讀寫在 CEV 欄位填上 key tag，controller 就用那一把加密或解密。
+用 Key Per I/O。Host 先用安全協定（例如 TCG）把金鑰放進 SSD，每一把對應一個 key tag。之後讀寫命令把 CETYPE 設成 KPIOTAG，並在 CEV 填上 key tag，controller 就用那一把加密或解密。
 
 這是選配的功能。controller 支不支援看 KPIOS，namespace 支不支援看 KPIOSNS。金鑰怎麼放進去、怎麼和編號對應，不在 NVMe 規格的範圍內。
 --- figures
@@ -255,19 +255,19 @@ caption 依 Base 2.4 §8.1.15 舉例。
 zh: Lockdown 可以禁止哪些事？不能禁止哪些？
 en: What can Lockdown prohibit, and what can it not?
 --- zh
-它禁止的是管理動作，包括某個 Admin 命令，或修改某一個 Feature。讀取和寫入這類 I/O 命令不在範圍內。
+它禁止的是管理動作：某個 Admin 命令、修改某一個 Feature，或管理介面自己的命令。讀取和寫入這類 I/O 命令不在範圍內。
 
 能禁止哪些由廠商決定，要先讀 Lockdown 的 log 才知道。
 
 它不是保護資料的鎖。想避免資料被讀走，要用安全協定；想避免資料被改，用 namespace 的寫入保護。
 --- en
-It prohibits management actions, that is, a given Admin command or a change to a given Feature. I/O commands such as reads and writes are outside its range.
+It prohibits management actions: a given Admin command, a change to a given Feature, or a command of the management interface. I/O commands such as reads and writes are outside its range.
 
 The vendor decides which ones can be prohibited, and the Lockdown log tells.
 
 It is not a lock for data. To keep data from being read use a security protocol, and to keep it from being changed use namespace write protection.
 --- answer
-它禁止的是管理動作，包括某個 Admin 命令，或修改某一個 Feature，讀取和寫入這類 I/O 命令不在範圍內。能禁止哪些由廠商決定，要先讀 Lockdown 的 log 才知道。
+它禁止的是管理動作，對象有四種：Admin 命令、修改某一個 Feature，以及管理介面的兩類命令（Management Interface 和 PCIe Command Set）。讀取和寫入這類 I/O 命令不在範圍內。能禁止哪些由廠商決定，要先讀 Lockdown 的 log 才知道。
 
 它不是保護資料的鎖。想避免資料被讀走，要用安全協定；想避免資料被改，用 namespace 的寫入保護。
 --- figures
@@ -290,7 +290,7 @@ caption 依 Base 2.4 Figure 365 整理。
 
 ③ 支援指定 controller 是另一項能力，不是每個裝置都有。
 --- confuse
-Lockdown 之後，資料就不能讀寫 | 它管的是 Admin 命令和 Feature，不管讀寫
+Lockdown 之後，資料就不能讀寫 | 它管的是 Admin 命令、Feature 和管理介面的命令，不管讀寫
 禁止一個命令，所有入口都會擋 | 要看 IFC 選了哪個入口
 任何命令都可以禁止 | 能禁止哪些由廠商決定，不允許的會在設定當時失敗
 

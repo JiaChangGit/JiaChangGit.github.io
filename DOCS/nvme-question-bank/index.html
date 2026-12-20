@@ -372,9 +372,9 @@ html[data-theme="dark"] .spec-teaching[data-spec-series="nvme"] { --st-accent:#7
 <li class="qa-search-item"><a href="memory.html#q-232"><span class="qv-number">Q232 · Q233 · Q234</span>PMR 什麼時候才能讀寫？太早寫進去會怎樣？</a><p>先把 PMRCTL 的 EN 設成 1，等 PMRSTS 的 NRDY 變成 0，才可以讀寫。停用時反過來，清除 EN 之後等 NRDY 變成 1。</p></li>
 <li class="qa-search-item"><a href="memory.html#q-235"><span class="qv-number">Q235</span>斷電之後，怎麼知道 PMR 的資料真的還在？</a><p>重新啟用 PMR，等它就緒，再看 PMRSTS 的 HSTS。它會說明正常、還原可能有問題、變成唯讀，或已經不可靠。</p></li>
 <li class="qa-search-item"><a href="security.html#q-237"><span class="qv-number">Q237</span>想用 TCG 上鎖，NVMe 的命令負責哪一部分？</a><p>只負責傳送。Security Send 把安全協定的內容送給 controller，Security Receive 把結果拿回來。內容是什麼意思，由那個協定自己規定。</p></li>
-<li class="qa-search-item"><a href="security.html#q-238"><span class="qv-number">Q238 · Q239</span>命令顯示成功，為什麼還是沒有解鎖？</a><p>因為有兩層結果。CQE 的 Status 只說明信有沒有送到，解鎖成不成功寫在 Security Receive 拿回來的內容裡。</p></li>
-<li class="qa-search-item"><a href="security.html#q-240"><span class="qv-number">Q240 · Q241</span>裝置被鎖住時，會看到什麼錯誤？重新開機會解開嗎？</a><p>讀寫資料會得到 Access Denied。其他命令因為權限不足被拒絕，會得到 Operation Denied。看到這兩種，就往安全設定去查。</p></li>
-<li class="qa-search-item"><a href="security.html#q-242"><span class="qv-number">Q242</span>Lockdown 可以禁止哪些事？不能禁止哪些？</a><p>它禁止的是管理動作，包括某個 Admin 命令，或修改某一個 Feature。讀取和寫入這類 I/O 命令不在範圍內。</p></li>
+<li class="qa-search-item"><a href="security.html#q-238"><span class="qv-number">Q238 · Q239</span>命令顯示成功，為什麼還是沒有解鎖？</a><p>因為有兩層結果。CQE 的 Status 說的是 NVMe 這個命令有沒有成功，解鎖成不成功寫在 Security Receive 拿回來的內容裡。</p></li>
+<li class="qa-search-item"><a href="security.html#q-240"><span class="qv-number">Q240 · Q241</span>裝置被鎖住時，會看到什麼錯誤？重新開機會解開嗎？</a><p>因為權限不足被拒絕時，讀寫資料的命令通常得到 Access Denied，其他命令得到 Operation Denied。看到這兩種，就往安全設定去查。</p></li>
+<li class="qa-search-item"><a href="security.html#q-242"><span class="qv-number">Q242</span>Lockdown 可以禁止哪些事？不能禁止哪些？</a><p>它禁止的是管理動作：某個 Admin 命令、修改某一個 Feature，或管理介面自己的命令。讀取和寫入這類 I/O 命令不在範圍內。</p></li>
 <li class="qa-search-item"><a href="security.html#q-243"><span class="qv-number">Q243 · Q316</span>已經 Lockdown 了，為什麼命令還能執行？</a><p>先看禁止的是哪個入口、哪個 controller。只禁止 Admin Queue 時，管理介面仍然可以用；只禁止一個 controller 時，其他的不受影響。</p></li>
 <li class="qa-search-item"><a href="security.html#q-244"><span class="qv-number">Q244</span>怎麼查現在禁止了哪些命令？</a><p>讀 Command and Feature Lockdown log，並且在命令裡說清楚要問什麼。同一份 log 可以回答三種問題：可以禁止哪些、Admin Queue 現在禁止哪些、管理介面現在禁止哪些。</p></li>
 <li class="qa-search-item"><a href="security.html#q-245"><span class="qv-number">Q245</span>斷電之後，Lockdown 還有效嗎？</a><p>預設不會。禁令持續到 subsystem 斷電，或有另一個 Lockdown 命令解除它。單純的 Controller Reset 不在解除的條件裡。</p></li>
@@ -421,7 +421,7 @@ html[data-theme="dark"] .spec-teaching[data-spec-series="nvme"] { --st-accent:#7
 <li class="qa-search-item"><a href="reservations.html#q-329"><span class="qv-number">Q329</span>兩台 Host 共用一個 namespace，怎麼避免互相蓋掉資料？</a><p>用 Reservation。每台 Host 先登記一把自己的 key，再由其中一台占用 namespace。之後沒有權限的 Host 來寫，controller 會直接擋下。</p></li>
 <li class="qa-search-item"><a href="reservations.html#q-330"><span class="qv-number">Q330</span>六種 Reservation 差在哪裡？各擋得住誰？</a><p>看兩件事：擋寫入，還是讀寫都擋；以及誰可以不受限制。</p></li>
 <li class="qa-search-item"><a href="reservations.html#q-331"><span class="qv-number">Q331</span>收到 Reservation Conflict，是誰擋住的？</a><p>是 controller 照著目前的占用狀態擋下的。占用者是別的 Host，不是裝置故障。</p></li>
-<li class="qa-search-item"><a href="reservations.html#q-332"><span class="qv-number">Q332</span>原本的 Host 當掉了，怎麼把占用權搶過來？</a><p>用 Reservation Acquire 的 Preempt。先確定自己登記過，再指出要搶的是哪一把 key，controller 會把對方除名、解除原來的占用，並換成新的占用者。</p></li>
+<li class="qa-search-item"><a href="reservations.html#q-332"><span class="qv-number">Q332</span>原本的 Host 當掉了，怎麼把占用權搶過來？</a><p>用 Reservation Acquire 的 Preempt。先確定自己登記過，再指出目前占用者的 key，controller 會把對方除名、解除原來的占用，並換成新的占用者。</p></li>
 <li class="qa-search-item"><a href="reservations.html#q-333"><span class="qv-number">Q333</span>斷電之後占用還在嗎？怎麼知道被別人改過？</a><p>重設不會影響占用和登記，斷電則看 PTPL：設為 1 會保留，設為 0 就全部消失。</p></li>
 <li class="qa-search-item"><a href="initialization.html#q-334"><span class="qv-number">Q334</span>初始化做到一半失敗，從哪一步開始查？</a><p>從最早沒有完成的那一步查起，順序是：RDY 有沒有變成 1、第一筆 Admin 命令有沒有完成、queue 有沒有建立成功。</p></li>
 <li class="qa-search-item"><a href="queues.html#q-335"><span class="qv-number">Q335</span>SQ 可以綁定某個 NVM Set 嗎？有什麼好處？</a><p>支援 SQ Associations 的 controller 可以。建立 SQ 時在 NVMSETID 填入 NVM Set 的編號，就和那個 Set 建立關聯。</p></li>
@@ -447,7 +447,7 @@ html[data-theme="dark"] .spec-teaching[data-spec-series="nvme"] { --st-accent:#7
 <li class="qa-search-item"><a href="media.html#q-355"><span class="qv-number">Q355</span>哪些 LBA 以後可能讀不出來，可以先問出來嗎？</a><p>支援 Get LBA Status 的裝置可以。controller 會列出「可能救不回來」的 LBA 範圍，Host 就能趁早從備份重新寫一次。</p></li>
 <li class="qa-search-item"><a href="self-test.html#q-356"><span class="qv-number">Q356</span>Host-Initiated Refresh 是測試嗎？什麼時候用？</a><p>它借用自我測試的命令，但目的是保養。controller 會檢查媒體，把容易出錯的資料重新寫好，不會改變使用者的資料。</p></li>
 <li class="qa-search-item"><a href="security.html#q-357"><span class="qv-number">Q357</span>RPMB 是什麼？為什麼別人不能偷偷改它的內容？</a><p>RPMB 是一小塊特別的儲存區，寫入時要附上用 key 算出來的驗證碼。不知道 key 的人算不出來，controller 就會拒絕。</p></li>
-<li class="qa-search-item"><a href="security.html#q-358"><span class="qv-number">Q358</span>每個 I/O 用不同的金鑰加密，怎麼做到？</a><p>用 Key Per I/O。Host 先用安全協定把許多金鑰放進 SSD，每一把有一個編號。之後每筆讀寫都附上編號，controller 就用那一把加密或解密。</p></li>
+<li class="qa-search-item"><a href="security.html#q-358"><span class="qv-number">Q358</span>每個 I/O 用不同的金鑰加密，怎麼做到？</a><p>用 Key Per I/O。Host 先用安全協定把許多金鑰放進 SSD，每一把有一個編號。之後讀寫命令附上編號，controller 就用那一把加密或解密。</p></li>
 <li class="qa-search-item"><a href="data-io.html#q-359"><span class="qv-number">Q359</span>寫入要對齊哪些大小，效能才會好？</a><p>看 Identify Namespace 的建議值。長度用 NPWG 的倍數，起點對齊 NPWA，並且不要跨過 NOIOB 的邊界。</p></li>
 <li class="qa-search-item"><a href="data-io.html#q-360"><span class="qv-number">Q360</span>Copy 和「讀出來再寫回去」差在哪裡？有什麼限制？</a><p>Copy 讓資料留在裝置裡搬，不用傳到 Host 再傳回去，省下頻寬和 CPU。一筆命令可以指定好幾段來源，合併寫到一段連續的目的地。</p></li>
 <li class="qa-search-item"><a href="data-io.html#q-361"><span class="qv-number">Q361</span>Streams 和 FDP 都是分類寫入，差在哪裡？</a><p>Streams 只說「這些資料是一組」，怎麼放完全由 controller 決定。FDP 讓 Host 指定寫到哪一堆，還能知道每一堆多大、還剩多少。</p></li>

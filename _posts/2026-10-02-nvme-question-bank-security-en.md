@@ -35,14 +35,14 @@ last_modified_at: 2026-12-20
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/security.html#q-237">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-238" data-question="238" data-merged="239"><span class="qv-anchor" id="q-239"></span><h2><span class="qv-number">Q238 · Q239</span>The command succeeded, so why is the drive still locked?</h2>
-<h3>Answer</h3><p>Because there are two layers of result. The status in the CQE says only that the letter was delivered. Whether the unlock worked is in the content returned by Security Receive.</p>
+<h3>Answer</h3><p>Because there are two layers of result. The status in the CQE says whether the NVMe command itself succeeded. Whether the unlock worked is in the content returned by Security Receive.</p>
 <h3>Why</h3><p>A wrong password is a failure inside the protocol, and the command itself may still complete successfully.</p>
 <h3>Easily confused</h3><p>On the other hand, Invalid Field in Command points to a field of the command, such as an unsupported protocol number, and the protocol never started.</p>
 <p class="qv-source">Read from: Base 2.4 Figure 457 (p. 454), Figure 461 (p. 456), §5.2.29 (p. 455)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/security.html#q-238">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-240" data-question="240" data-merged="241"><span class="qv-anchor" id="q-241"></span><h2><span class="qv-number">Q240 · Q241</span>What errors appear on a locked device, and does a restart unlock it?</h2>
-<h3>Answer</h3><p>Reading or writing data gives Access Denied. Other commands refused for lack of rights give Operation Denied. Either one points to the security settings.</p>
+<h3>Answer</h3><p>When access rights are missing, reads and writes normally get Access Denied and other commands get Operation Denied. Either one points to the security settings.</p>
 <h3>Why</h3><p>Which ranges are locked and which commands are affected is decided by the security protocol. NVMe only says which status to report.</p>
 <h3>Easily confused</h3><p>Whether a reset or power loss locks the device again is also a rule of the protocol. With TCG a common setting is to lock on power loss, so a restart may add a lock.</p>
 <p class="qv-source">Read from: Base 2.4 <a href="/nvme/figure-reference/command/en/#figure-b107">Figure 107</a> (p. 154), <a href="/nvme/figure-reference/command/en/#figure-b103">Figure 103</a> (p. 148), §5.2.28 (p. 454)</p>
@@ -56,14 +56,14 @@ last_modified_at: 2026-12-20
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/security.html#q-357">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-358" data-question="358" data-merged=""><h2><span class="qv-number">Q358</span>How can every I/O use a different encryption key?</h2>
-<h3>Answer</h3><p>With Key Per I/O. The host first uses a security protocol to place many keys in the SSD, each with a number. Every read and write then carries a number, and the controller encrypts or decrypts with that key.</p>
+<h3>Answer</h3><p>With Key Per I/O. The host first uses a security protocol to place many keys in the SSD, each with a number. A read or write can then carry a number, and the controller encrypts or decrypts with that key.</p>
 <h3>Why</h3><p>Data of different customers in one namespace can have different keys, and removing one key erases that customer&#x27;s data.</p>
 <h3>Easily confused</h3><p>A read has to name the same key as the write, or the data cannot be decoded.</p>
 <p class="qv-source">Read from: Base 2.4 §8.1.15 (p. 658), Figure 734 (p. 658–659), <a href="/nvme/figure-reference/identify/en/#figure-b338">Figure 338</a> (p. 364)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/security.html#q-358">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-242" data-question="242" data-merged=""><h2><span class="qv-number">Q242</span>What can Lockdown prohibit, and what can it not?</h2>
-<h3>Answer</h3><p>It prohibits management actions, that is, a given Admin command or a change to a given Feature. I/O commands such as reads and writes are outside its range.</p>
+<h3>Answer</h3><p>It prohibits management actions: a given Admin command, a change to a given Feature, or a command of the management interface. I/O commands such as reads and writes are outside its range.</p>
 <h3>Why</h3><p>The vendor decides which ones can be prohibited, and the Lockdown log tells.</p>
 <h3>Easily confused</h3><p>It is not a lock for data. To keep data from being read use a security protocol, and to keep it from being changed use namespace write protection.</p>
 <p class="qv-source">Read from: Base 2.4 §8.1.5 (p. 597), Figure 365 (p. 406), §5.2.13.1.20 (p. 279)</p>

@@ -131,8 +131,8 @@ B §5.2.13.1.14.2.1 251-252 | 第一段 | SMART 快照多久留一次
 
 ```draw 760 250 | 兩排事件放在同一條時間軸上。上排是 Host 的命令：韌體更新、namespace 變更、Format、Sanitize。下排是裝置自己的狀況：上電和重設、硬體錯誤、溫度過高、SMART 快照。
 text 10 44 "Host 做過什麼" start
-box a 150 20 140 46 "① Firmware Commit" soft
-box b 300 20 150 46 "② Change Namespace" soft
+box a 150 20 140 46 "① Firmware\nCommit" soft
+box b 300 20 150 46 "② Change\nNamespace" soft
 box c 460 20 130 46 "③ Format" soft
 box d 600 20 140 46 "④ Sanitize" soft
 line 20 120 740 120 arrow muted

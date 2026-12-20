@@ -38,7 +38,7 @@ last_modified_at: 2026-12-20
 <article class="qv-question" id="q-183" data-question="183" data-merged=""><h2><span class="qv-number">Q183</span>After a shutdown is requested, when may power really be removed?</h2>
 <h3>Answer</h3><p>When CSTS.SHST reports completion. If CAP.CPS says that the power scope covers several controllers, all of them must be ready.</p>
 <h3>Why</h3><p>RTD3E is only a typical time, not a promise. The work may not be done when the time is up, so watch the status rather than the clock.</p>
-<h3>Easily confused</h3><p>Being ready can also end. If the controller is enabled or reset after the shutdown, it has to be shut down again.</p>
+<h3>Easily confused</h3><p>Being ready can also end. Enabling the controller again ends it. After a reset alone the specification allows either outcome, so shut down again to be sure.</p>
 <p class="qv-source">Read from: Base 2.4 <a href="/nvme/figure-reference/init/en/#figure-b42">Figure 42</a> (p. 64), Figure 85 (p. 113), <a href="/nvme/figure-reference/init/en/#figure-b36">Figure 36</a> (p. 56), §3.6.1 (p. 115), <a href="/nvme/figure-reference/identify/en/#figure-b338">Figure 338</a> (p. 342)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/reset-shutdown.html#q-183">Detailed explanation with figures (Chinese)</a></p>
 </article>
@@ -79,7 +79,7 @@ last_modified_at: 2026-12-20
 </article>
 <article class="qv-question" id="q-351" data-question="351" data-merged=""><h2><span class="qv-number">Q351</span>Is it worth cutting power while idle (Runtime D3), and how can one tell?</h2>
 <h3>Answer</h3><p>Compare two numbers with the idle time. Entry latency (RTD3E) plus resume latency (RTD3R) should be much shorter than the expected idle period.</p>
-<h3>Why</h3><p>Runtime D3 removes main power. It saves more than any power state, but coming back means initializing again.</p>
+<h3>Why</h3><p>Runtime D3 removes main power from the controller. That saves additional power over a long idle period, but coming back means initializing again.</p>
 <h3>Easily confused</h3><p>For short idle periods a non-operational power state is the better choice, because it wakes much faster.</p>
 <p class="qv-source">Read from: Base 2.4 §8.1.19.4 (p. 669–670), <a href="/nvme/figure-reference/identify/en/#figure-b338">Figure 338</a> (p. 342)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/reset-shutdown.html#q-351">Detailed explanation with figures (Chinese)</a></p>

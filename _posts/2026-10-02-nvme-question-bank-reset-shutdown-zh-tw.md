@@ -38,7 +38,7 @@ last_modified_at: 2026-12-20
 <article class="qv-question" id="q-183" data-question="183" data-merged=""><h2><span class="qv-number">Q183</span>通知關機之後，什麼時候才可以真的斷電？</h2>
 <h3>答案</h3><p>等 CSTS.SHST 顯示完成。如果 CAP.CPS 說電源範圍包含好幾個 controller，就要等全部都準備好。</p>
 <h3>原因</h3><p>RTD3E 只是一般需要的時間，不是保證。時間到了，工作不一定做完，所以要看狀態，不能只算時間。</p>
-<h3>容易搞混</h3><p>準備好了，也可能再變回沒準備好。例如關機完成後又重新啟用或重設，就要重新關機一次。</p>
+<h3>容易搞混</h3><p>準備好了，也可能再變回沒準備好。關機完成後又重新啟用，就一定要再關機一次；只是重設的話，規格允許兩種結果，所以也要重新關機才有把握。</p>
 <p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/init/zh-tw/#figure-b42">Figure 42</a>（64 頁）、Figure 85（113 頁）、<a href="/nvme/figure-reference/init/zh-tw/#figure-b36">Figure 36</a>（56 頁）、§3.6.1（115 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（342 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/reset-shutdown.html#q-183">看詳細版的圖表和解說</a></p>
 </article>
@@ -79,7 +79,7 @@ last_modified_at: 2026-12-20
 </article>
 <article class="qv-question" id="q-351" data-question="351" data-merged=""><h2><span class="qv-number">Q351</span>閒置時直接斷電（Runtime D3）划算嗎？怎麼判斷？</h2>
 <h3>答案</h3><p>比較兩個數字。進入要花的時間（RTD3E）加上回來要花的時間（RTD3R），如果比預期的閒置時間短很多，才划算。</p>
-<h3>原因</h3><p>Runtime D3 是把主電源關掉，比任何 power state 都省電，但回來時要重新初始化。</p>
+<h3>原因</h3><p>Runtime D3 會關掉 controller 的主電源，閒置很久時可以再多省一些電，但回來時要重新初始化。</p>
 <h3>容易搞混</h3><p>閒置時間短的時候，用不處理 I/O 的 power state 比較合適，醒來快得多。</p>
 <p class="qv-source">答案來自：Base 2.4 §8.1.19.4（669–670 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b338">Figure 338</a>（342 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/reset-shutdown.html#q-351">看詳細版的圖表和解說</a></p>

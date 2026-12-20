@@ -10,13 +10,13 @@ en: Two hosts share a namespace. How do they avoid overwriting each other?
 --- zh
 用 Reservation。每台 Host 先登記一把自己的 key，再由其中一台占用 namespace。之後沒有權限的 Host 來寫，controller 會直接擋下。
 
-只靠 Host 之間說好誰能寫並不夠。其中一台出了問題，不照約定做，就可能把資料寫壞。由 controller 來擋，才攔得住。
+只靠 Host 之間說好誰能寫並不夠。其中一台出了問題，不照約定做，就可能把資料寫壞。改由 controller 檢查每一筆命令，就不必靠每台 Host 都守規矩。
 
 Reservation 只負責擋，誰該占用、什麼時候交接，還是要由 Host 的軟體決定。
 --- en
 With reservations. Each host first registers a key of its own, and one of them then holds the namespace. When a host without the right tries to write, the controller refuses the command.
 
-An agreement between hosts is not enough. A host that has gone wrong and no longer follows it can still damage the data. The controller stands in the way even then.
+An agreement between hosts is not enough. A host that has gone wrong and no longer follows it can still damage the data. With a reservation the controller checks each command, whether or not the host behaves.
 
 A reservation only refuses commands. Who should hold it and when it changes hands is still decided by the hosts' software.
 --- answer
@@ -51,7 +51,7 @@ caption 依 Base 2.4 §8.1.25 舉例，占用方式是只允許占用者寫入�
 
 ① 登記讓 SSD 認得每一台 Host。同一台 Host 可能從好幾個 controller 連進來，靠 Host Identifier 認出是同一台，所以登記一次就好。
 
-② 占用才會真正產生限制，同一時間只能有一個占用。③ 之後的檢查由 controller 執行，B 不用配合，也繞不過去。
+② 占用才會真正產生限制，同一時間只能有一個占用。③ 之後由 controller 檢查每一筆命令，不靠 B 自己守規矩。不過 Reservation 是用來協調的，不是身分驗證，誰能登記、key 怎麼選，都由叢集軟體管理。
 
 占用的方式有六種，有的連讀取也擋，有的讓登記過的 Host 都能寫，見 [[Q330]]。A 真的當機時，B 要怎麼接手，見 [[Q332]]。
 --- confuse
@@ -159,7 +159,7 @@ caption 依 Base 2.4 §8.1.25 整理。
 
 ② 是占用或搶占時的錯誤。要先登記才能占用，key 要和登記時相同，而且同一時間只能有一個占用。
 
-重送沒有用，占用狀態不變，結果就不會變。該做的是登記、等占用者釋放，或在確定對方已經失效時搶占（[[Q332]]）。
+占用狀態沒有改變的話，重送多少次結果都一樣。該做的是登記、等占用者釋放，或在確定對方已經失效時搶占（[[Q332]]）。
 
 檢查只在 controller 開始處理命令的時候做一次。通過檢查的命令，不會因為後來有人占用而被 Reservation Conflict 中止。
 --- confuse
@@ -172,19 +172,19 @@ Reservation Conflict 表示 namespace 壞了 | 只是沒有權限，資料和裝
 zh: 原本的 Host 當掉了，怎麼把占用權搶過來？
 en: The holder has crashed. How can another host take over?
 --- zh
-用 Reservation Acquire 的 Preempt。先確定自己登記過，再指出要搶的是哪一把 key，controller 會把對方除名、解除原來的占用，並換成新的占用者。
+用 Reservation Acquire 的 Preempt。先確定自己登記過，再指出目前占用者的 key，controller 會把對方除名、解除原來的占用，並換成新的占用者。
 
 這些動作一次完成，中間不會有空檔讓第三者插進來。
 
 原來那台 Host 的命令可能還在執行。選 Preempt and Abort，會一併要求中止它們，並等它們都結束才回報完成。
 --- en
-With the Preempt action of Reservation Acquire. After making sure it has registered itself, the new host names the key it wants to displace. The controller removes that registration, ends the old reservation and installs the new holder.
+With the Preempt action of Reservation Acquire. After making sure it has registered itself, the new host names the key of the current holder. The controller removes that registration, ends the old reservation and installs the new holder.
 
 All of this happens as one step, leaving no gap for a third host.
 
 Commands from the old host may still be running. Preempt and Abort also asks for them to be aborted, and completes only when they have all ended.
 --- answer
-用 Reservation Acquire 的 Preempt。搶的人要先登記過，再用對方的 key 指出要搶誰。controller 會把對方除名、解除原來的占用，並建立新的占用，這三件事是一個不可分割的動作。
+用 Reservation Acquire 的 Preempt。搶的人要先登記過，再用 PRKEY 指出目前占用者的 key。controller 會把對方除名、解除原來的占用，並建立新的占用，這三件事是一個不可分割的動作。如果指到的是其他登記者，就只會把它除名，占用不變。
 
 對方的命令可能還在執行，所以接手之前，用 Preempt and Abort 比較安全。它會要求中止那些命令，並等它們都結束才完成；能不能真的中止，仍然是盡力而為。
 --- figures
@@ -207,7 +207,7 @@ text 675 146 "之後才回報完成" middle muted
 caption 依 Base 2.4 §8.1.25.7 整理。
 ```
 
-① 沒有登記就不能搶占。② 要指出對方的 key，所以叢集軟體通常會事先記錄每台 Host 用哪一把。③ 是一個整體，不會出現「A 已經除名，B 還沒占用」的空檔。
+① 沒有登記就不能搶占。② 要指出對方的 key，所以叢集軟體通常會事先記錄每台 Host 用哪一把。占用方式是 All Registrants 時，每個登記者都算占用者，要把 PRKEY 填 0，才會一次換掉全部的人。③ 是一個整體，不會出現「A 已經除名，B 還沒占用」的空檔。
 
 ④ 是 Preempt 和 Preempt and Abort 的差別。A 看起來當掉了，它先前送出的寫入卻可能還在 controller 裡。只用 Preempt 就接手，B 剛寫好的資料有可能被 A 的舊命令蓋掉。等 ④ 完成，A 的舊命令都有了結果，B 才可以放心寫。
 
@@ -238,7 +238,7 @@ When a reservation is taken or released, or a registration is removed, the contr
 --- answer
 Controller Level Reset 和 NVM Subsystem Reset 都不會影響占用和登記。斷電則看每個 namespace 自己的 PTPL：1 會保留，0 就全部消失。重新上電之後，要用 Reservation Report 確認。
 
-被別人改變時，controller 會留下三種通知：登記被搶占、占用被釋放、占用被清除。受影響的 Host 可以用非同步事件得知，再讀 Reservation Notification log，一次讀一筆。
+被別人改變時，controller 會留下通知，分成登記被搶占、占用被釋放、占用被清除三種，Host 可以關掉不想收的。受影響的 Host 可以用非同步事件得知，再讀 Reservation Notification log，一次讀一筆。
 --- figures
 B §8.1.25.1 704 | Figure 768 後面那一段 | 重設和斷電的差別
 B §5.2.30.1.37 F540 512 | PTPL 位元 | 每個 namespace 怎麼設定
@@ -271,7 +271,7 @@ caption 依 Base 2.4 §8.1.25.1 和 §8.1.25.2 整理。
 
 ③ 的通知有三種：Registration Preempted 是你被除名了，Reservation Released 是占用解除了，Reservation Preempted 是有人用 Clear 全部清掉了。收到非同步事件之後去讀 Reservation Notification log，每讀一次拿到最舊的一筆，並從佇列移除，NALP 說明後面還有幾筆。
 
-佇列滿了會漏掉通知，但編號（LPC）仍然會增加。看到編號跳號，就要重新查一次目前的狀態。編號在重設之後從頭開始算。
+佇列滿了會漏掉通知，但編號（LPC）仍然會增加。看到編號跳號，就要重新查一次目前的狀態。Controller Level Reset 之後，編號會從頭開始算。
 --- confuse
 重設 controller 可以解除占用 | 重設不影響占用和登記
 斷電後占用一定會消失 | 看 PTPL。設為 1 就會保留

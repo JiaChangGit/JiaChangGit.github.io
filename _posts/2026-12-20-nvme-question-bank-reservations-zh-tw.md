@@ -25,7 +25,7 @@ last_modified_at: 2026-12-20
 </ol></nav>
 <article class="qv-question" id="q-329" data-question="329" data-merged=""><h2><span class="qv-number">Q329</span>兩台 Host 共用一個 namespace，怎麼避免互相蓋掉資料？</h2>
 <h3>答案</h3><p>用 Reservation。每台 Host 先登記一把自己的 key，再由其中一台占用 namespace。之後沒有權限的 Host 來寫，controller 會直接擋下。</p>
-<h3>原因</h3><p>只靠 Host 之間說好誰能寫並不夠。其中一台出了問題，不照約定做，就可能把資料寫壞。由 controller 來擋，才攔得住。</p>
+<h3>原因</h3><p>只靠 Host 之間說好誰能寫並不夠。其中一台出了問題，不照約定做，就可能把資料寫壞。改由 controller 檢查每一筆命令，就不必靠每台 Host 都守規矩。</p>
 <h3>容易搞混</h3><p>Reservation 只負責擋，誰該占用、什麼時候交接，還是要由 Host 的軟體決定。</p>
 <p class="qv-source">答案來自：Base 2.4 §8.1.25（701 頁）、Figure 767（702 頁）、§8.1.25.3（706 頁）、§8.1.25.5（707 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-b346">Figure 346</a>（392 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/reservations.html#q-329">看詳細版的圖表和解說</a></p>
@@ -45,7 +45,7 @@ last_modified_at: 2026-12-20
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/reservations.html#q-331">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-332" data-question="332" data-merged=""><h2><span class="qv-number">Q332</span>原本的 Host 當掉了，怎麼把占用權搶過來？</h2>
-<h3>答案</h3><p>用 Reservation Acquire 的 Preempt。先確定自己登記過，再指出要搶的是哪一把 key，controller 會把對方除名、解除原來的占用，並換成新的占用者。</p>
+<h3>答案</h3><p>用 Reservation Acquire 的 Preempt。先確定自己登記過，再指出目前占用者的 key，controller 會把對方除名、解除原來的占用，並換成新的占用者。</p>
 <h3>原因</h3><p>這些動作一次完成，中間不會有空檔讓第三者插進來。</p>
 <h3>容易搞混</h3><p>原來那台 Host 的命令可能還在執行。選 Preempt and Abort，會一併要求中止它們，並等它們都結束才回報完成。</p>
 <p class="qv-source">答案來自：Base 2.4 §8.1.25.7（708–709 頁）、§8.1.25.8（709 頁）、Figure 659（571–572 頁）</p>

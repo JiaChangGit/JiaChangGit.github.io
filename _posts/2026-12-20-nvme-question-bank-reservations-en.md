@@ -25,7 +25,7 @@ last_modified_at: 2026-12-20
 </ol></nav>
 <article class="qv-question" id="q-329" data-question="329" data-merged=""><h2><span class="qv-number">Q329</span>Two hosts share a namespace. How do they avoid overwriting each other?</h2>
 <h3>Answer</h3><p>With reservations. Each host first registers a key of its own, and one of them then holds the namespace. When a host without the right tries to write, the controller refuses the command.</p>
-<h3>Why</h3><p>An agreement between hosts is not enough. A host that has gone wrong and no longer follows it can still damage the data. The controller stands in the way even then.</p>
+<h3>Why</h3><p>An agreement between hosts is not enough. A host that has gone wrong and no longer follows it can still damage the data. With a reservation the controller checks each command, whether or not the host behaves.</p>
 <h3>Easily confused</h3><p>A reservation only refuses commands. Who should hold it and when it changes hands is still decided by the hosts&#x27; software.</p>
 <p class="qv-source">Read from: Base 2.4 §8.1.25 (p. 701), Figure 767 (p. 702), §8.1.25.3 (p. 706), §8.1.25.5 (p. 707), <a href="/nvme/figure-reference/identify/en/#figure-b346">Figure 346</a> (p. 392)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/reservations.html#q-329">Detailed explanation with figures (Chinese)</a></p>
@@ -45,7 +45,7 @@ last_modified_at: 2026-12-20
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/reservations.html#q-331">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-332" data-question="332" data-merged=""><h2><span class="qv-number">Q332</span>The holder has crashed. How can another host take over?</h2>
-<h3>Answer</h3><p>With the Preempt action of Reservation Acquire. After making sure it has registered itself, the new host names the key it wants to displace. The controller removes that registration, ends the old reservation and installs the new holder.</p>
+<h3>Answer</h3><p>With the Preempt action of Reservation Acquire. After making sure it has registered itself, the new host names the key of the current holder. The controller removes that registration, ends the old reservation and installs the new holder.</p>
 <h3>Why</h3><p>All of this happens as one step, leaving no gap for a third host.</p>
 <h3>Easily confused</h3><p>Commands from the old host may still be running. Preempt and Abort also asks for them to be aborted, and completes only when they have all ended.</p>
 <p class="qv-source">Read from: Base 2.4 §8.1.25.7 (p. 708–709), §8.1.25.8 (p. 709), Figure 659 (p. 571–572)</p>

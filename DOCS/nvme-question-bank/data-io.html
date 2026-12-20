@@ -383,7 +383,7 @@ html[data-theme="dark"] .spec-teaching[data-spec-series="nvme"] { --st-accent:#7
 <p>① 和 ② 的原因完全不同，Host 看到的卻是同一個 Status。</p>
 <p>SMART 的 MDIE 也幫不上忙，因為規格允許把標記造成的錯誤算進去，也允許不算。要查的是 Host 這一邊，看管理這顆碟的軟體有沒有送過 Write Uncorrectable、有沒有留下紀錄。</p>
 <p>Write Uncorrectable 不寫入任何內容，只改變這個位置的狀態，所以原來的資料也不能用讀取的方式拿回來。</p>
-<p>先試著從備份重新寫入，再讀一次。寫完就讀得到，多半是 ②，或 controller 已經換到好的位置；寫入也失敗，才比較像 ①。想在出事之前先找出可疑的位置，見 <a href="media.html#q-355">Q355</a>。</p></section>
+<p>先試著從備份重新寫入，再讀一次。寫完就讀得到，可能是 ②，也可能是 controller 已經換到好的位置；寫入也失敗，就比較像 ①。這只是排查的線索，不能單靠它斷定原因。想在出事之前先找出可疑的位置，見 <a href="media.html#q-355">Q355</a>。</p></section>
 <section><h3>容易搞混</h3><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">同一個位置一直讀取失敗，一定要換碟</th><td data-label="其實">可能只是標記，重新寫入就恢復</td></tr><tr><th scope="row" data-label="容易以為">Write Uncorrectable 會弄壞媒體</th><td data-label="其實">它只做標記，寫入之後就能正常使用</td></tr><tr><th scope="row" data-label="容易以為">MDIE 增加，就一定是媒體的問題</th><td data-label="其實">標記造成的錯誤可能也算進去</td></tr></tbody></table></div></section>
 </article>
 </main></div>

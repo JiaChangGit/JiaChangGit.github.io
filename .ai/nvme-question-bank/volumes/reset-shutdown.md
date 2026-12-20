@@ -75,17 +75,17 @@ en: After a shutdown is requested, when may power really be removed?
 
 RTD3E 只是一般需要的時間，不是保證。時間到了，工作不一定做完，所以要看狀態，不能只算時間。
 
-準備好了，也可能再變回沒準備好。例如關機完成後又重新啟用或重設，就要重新關機一次。
+準備好了，也可能再變回沒準備好。關機完成後又重新啟用，就一定要再關機一次；只是重設的話，規格允許兩種結果，所以也要重新關機才有把握。
 --- en
 When CSTS.SHST reports completion. If CAP.CPS says that the power scope covers several controllers, all of them must be ready.
 
 RTD3E is only a typical time, not a promise. The work may not be done when the time is up, so watch the status rather than the clock.
 
-Being ready can also end. If the controller is enabled or reset after the shutdown, it has to be shut down again.
+Being ready can also end. Enabling the controller again ends it. After a reset alone the specification allows either outcome, so shut down again to be sure.
 --- answer
 等 CSTS.SHST 顯示完成。如果 CAP.CPS 說電源範圍包含好幾個 controller，就要等全部都準備好。RTD3E 只是一般需要的時間，不是保證，所以要看狀態，不能只算時間。
 
-準備好了，也可能再變回沒準備好。例如關機完成後又重新啟用或重設，就要重新關機一次。
+準備好了，也可能再變回沒準備好。關機完成後又重新啟用，就一定要再關機一次；只是重設的話，規格允許兩種結果，所以也要重新關機才有把握。
 --- figures
 B §3.1.4 F42 64 | SHST 和 ST 欄位 | 完成了沒有；完成的是哪一種關機
 B §3.6 F85 113 | Controller ready to be powered off 那一欄 | 哪些狀態可以斷電
@@ -181,7 +181,7 @@ caption 依 Base 2.4 §3.6.1 繪製。長度只是示意，不代表實際時間
 
 要注意的是，關機的種類不能拿來推論「某一筆寫入有沒有存好」。緊急關機時，還沒完成的 I/O 結果不明。正常關機會先等它們完成，這正是多做那幾步的價值。
 --- confuse
-緊急關機後，UPL 一定會增加 | 等到 CSTS.SHST 完成才斷電，就不會增加
+緊急關機後，UPL 一定會增加 | 等到 CSTS.SHST 完成才斷電，通常不會增加，少見的例外見 [[Q186]]
 緊急關機不會回報完成 | 兩種關機都用 CSTS.SHST 回報
 正常關機只是名稱好聽，效果一樣 | 它會先等 I/O 完成、刪除 queue，留下的不確定比較少
 
@@ -257,7 +257,7 @@ A reset without a power loss does not raise UPL. The field used to be called Uns
 --- answer
 因為它看的是斷電那一刻。當時 CSTS.SHST 如果不是「完成」，UPL 就會加 1，不管之前送過哪一種關機通知。常見的原因是還在處理就斷電，或完成之後又重設、重新啟用，然後才斷電。
 
-只有重設、沒有斷電，UPL 不會增加。這個欄位以前叫 Unsafe Shutdowns，舊文件可能還用舊名稱。
+顯示完成也有一個例外：管理介面送來的命令指定忽略關機狀態，把媒體叫醒，這時斷電一樣加 1。只有重設、沒有斷電，UPL 不會增加。這個欄位以前叫 Unsafe Shutdowns，舊文件可能還用舊名稱。
 --- figures
 B §5.2.13.1.3 F213 223 | UPL 欄位的條件 a 和 b | 什麼情況會加 1
 B §3.1.4 F42 65 | SHST 欄位，遇到重設時的規定 | 關機完成後再重設，狀態會變回一般運作
@@ -308,7 +308,7 @@ caption 依 Base 2.4 Figure 213 的 UPL 說明整理。
 判斷時，比較斷電前後兩次讀到的差值就好，不要用總數。還要確認中間沒有其他人切過電源。
 --- confuse
 UPL 增加，表示 Host 沒有送關機通知 | 也可能送了，但沒等到完成，或完成後又重設
-緊急關機一定會讓 UPL 增加 | 只看斷電時有沒有完成，不看種類
+緊急關機一定會讓 UPL 增加 | 看的是斷電時的狀態，不看種類
 每重設一次，UPL 就加 1 | 沒有失去主要電源，就不會增加
 Unsafe Shutdowns 和 UPL 是兩個不同的計數 | 是同一個欄位，Base 2.4 改了名稱
 
@@ -437,19 +437,19 @@ en: Is it worth cutting power while idle (Runtime D3), and how can one tell?
 --- zh
 比較兩個數字。進入要花的時間（RTD3E）加上回來要花的時間（RTD3R），如果比預期的閒置時間短很多，才划算。
 
-Runtime D3 是把主電源關掉，比任何 power state 都省電，但回來時要重新初始化。
+Runtime D3 會關掉 controller 的主電源，閒置很久時可以再多省一些電，但回來時要重新初始化。
 
 閒置時間短的時候，用不處理 I/O 的 power state 比較合適，醒來快得多。
 --- en
 Compare two numbers with the idle time. Entry latency (RTD3E) plus resume latency (RTD3R) should be much shorter than the expected idle period.
 
-Runtime D3 removes main power. It saves more than any power state, but coming back means initializing again.
+Runtime D3 removes main power from the controller. That saves additional power over a long idle period, but coming back means initializing again.
 
 For short idle periods a non-operational power state is the better choice, because it wakes much faster.
 --- answer
 把進入的時間（RTD3E）和回來的時間（RTD3R）加起來，和預期的閒置時間比較。閒置時間比較長才划算；時間短的話，用不處理 I/O 的 power state 比較合適。
 
-Runtime D3 會關掉主電源，省得最多，但回來時 Host 要重新啟用和初始化 controller。進入之前也要先走正常關機，等 CSTS.SHST 顯示完成才能切電。
+Runtime D3 會關掉主電源，可以再多省一些電，但回來時 Host 要重新啟用和初始化 controller。進入之前也要先走正常關機，等 CSTS.SHST 顯示完成才能切電。
 --- figures
 B §8.1.19.4 669-670 | 整節 | 兩個時間各包含什麼，怎麼判斷划不划算
 B §5.2.14.2.1 F338 342 | RTD3R 和 RTD3E 欄位 | 這顆裝置大約需要多久
@@ -459,7 +459,7 @@ B §5.2.14.2.1 F338 342 | RTD3R 和 RTD3E 欄位 | 這顆裝置大約需要多�
 ```draw 760 260 | 兩條時間軸。閒置時間長：進入和回來只占一小部分，大部分時間完全沒有耗電。閒置時間短：還沒省到電就要回來。
 text 10 52 "① 閒置很久" start strong
 box a1 130 30 90 40 "進入" soft
-box a2 220 30 410 40 "主電源關閉，最省電" accent
+box a2 220 30 410 40 "主電源關閉，省電" accent
 box a3 630 30 120 40 "回來" soft
 text 10 142 "② 閒置很短" start strong
 box b1 130 120 90 40 "進入" soft
