@@ -43,16 +43,6 @@
         "*-nvme-figure-reference-*.md"
       ]
     },
-    "nvme_transport": {
-      "accent": "green",
-      "report_id": "pcie-transport-1.4",
-      "path_prefixes": [
-        "DOCS/nvme-spec-report/pcie-transport-1.4/"
-      ],
-      "post_patterns": [
-        "*-nvme-pcie-transport-1-4-*.md"
-      ]
-    },
     "nvme_nvm_command_set": {
       "accent": "green",
       "report_id": "nvm-command-set-1.3",

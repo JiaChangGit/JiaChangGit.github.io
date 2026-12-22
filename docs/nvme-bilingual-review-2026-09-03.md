@@ -15,7 +15,7 @@
 | NVMe Base 2.4：Power／Thermal Features 與 Power Management | [中文](../_posts/2026-09-02-nvme-base-power-thermal-features-zh-tw.md) / [English](../_posts/2026-09-02-nvme-base-power-thermal-features-en.md) | 24 | 55 |
 | NVMe Base 2.4：Device Self-test、HMB、Doorbell Emulation 與 Vendor Commands | [中文](../_posts/2026-09-02-nvme-base-self-test-hmb-emulation-zh-tw.md) / [English](../_posts/2026-09-02-nvme-base-self-test-hmb-emulation-en.md) | 28 | 67 |
 | NVMe Base 2.4：Device Self-test 與 Namespace Management | [中文](../_posts/2026-09-02-nvme-base-self-test-namespace-management-zh-tw.md) / [English](../_posts/2026-09-02-nvme-base-self-test-namespace-management-en.md) | 32 | 73 |
-| NVMe over PCIe Transport 1.4：完整傳輸綁定 | [中文](../_posts/2026-08-28-nvme-pcie-transport-1-4-zh-tw.md) / [English](../_posts/2026-08-28-nvme-pcie-transport-1-4-en.md) | 24 | 93 |
+| NVMe over PCIe Transport 1.4：完整傳輸綁定 | 2026-12-22 併入 [PCIe 從零開始第 7 章](../DOCS/pcie-course/nvme-over-pcie.html) | 24 | 93 |
 | NVMe 2.4：Boot Partitions、Telemetry 與 Sanitize 完整教學 | [中文](../_posts/2026-09-03-nvme-boot-telemetry-sanitize-zh-tw.md) / [English](../_posts/2026-09-03-nvme-boot-telemetry-sanitize-en.md) | 32 | 118 |
 
 ## 新增報告的範圍對照

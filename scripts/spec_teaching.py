@@ -1,7 +1,7 @@
 """Small escaped components shared by explicitly selected teaching series."""
 from html import escape
 
-SERIES_REPORTS = frozenset({'pcie-transport-1.4','nvm-command-set-1.3'})
+SERIES_REPORTS = frozenset({'nvm-command-set-1.3'})
 
 def specification_badges(series='nvme'):
     labels = (['PCI Express Base 6.0'] if series=='pcie' else

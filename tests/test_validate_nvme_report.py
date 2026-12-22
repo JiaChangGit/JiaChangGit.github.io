@@ -214,7 +214,7 @@ class NvmeReportContractTest(unittest.TestCase):
                     r'class="axis-paragraph-number"[^>]*>(\d{2}-\d{2})</span>', text
                 )
             ]
-            if artifact['report_id'] in {'pcie-transport-1.4','nvm-command-set-1.3'}:
+            if artifact['report_id'] == 'nvm-command-set-1.3':
                 self.assertIn('id="main-ideas"',text,artifact['id'])
                 self.assertIn('class="st-route"',text,artifact['id'])
                 self.assertIn('<svg ',text,artifact['id'])
@@ -437,22 +437,21 @@ class NvmeReportContractTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout)
         self.assertIn("publish contract validated", result.stdout)
 
-    def test_contract_has_twenty_reports_and_sixty_artifacts(self):
+    def test_contract_has_three_editions_of_every_report(self):
         contract = json.loads(
             (ROOT / ".ai/nvme-report/output-contract.json").read_text(encoding="utf-8")
         )
         artifacts = contract["artifacts"]
-        self.assertEqual(len(artifacts), 66)
-        self.assertEqual(sum(item["format"] == "html" for item in artifacts), 22)
-        self.assertEqual(sum(item["format"] == "markdown" for item in artifacts), 44)
-        self.assertEqual(len({item["report_id"] for item in artifacts}), 22)
+        self.assertEqual(len(artifacts), 63)
+        self.assertEqual(sum(item["format"] == "html" for item in artifacts), 21)
+        self.assertEqual(sum(item["format"] == "markdown" for item in artifacts), 42)
+        self.assertEqual(len({item["report_id"] for item in artifacts}), 21)
         self.assertEqual(
             {item.get("parity_group") for item in artifacts if item["format"] == "markdown"},
             {
                 "base12-bilingual",
                 "base3-bilingual",
                 "base4-bilingual",
-                "pcie14-bilingual",
                 "basefwlog-bilingual",
                 "basepower-bilingual",
                 "baseselftest-bilingual", "basehmb-bilingual", "basenamespace-bilingual",
@@ -655,7 +654,7 @@ class NvmeReportContractTest(unittest.TestCase):
     def test_html_has_responsive_accessible_reading_structure(self):
         contract = VALIDATOR.load_json("output-contract.json")
         artifacts = [a for a in contract["artifacts"] if a["format"] == "html"]
-        self.assertEqual(len(artifacts), 22)
+        self.assertEqual(len(artifacts), 21)
         for artifact in artifacts:
             with self.subTest(artifact=artifact["id"]):
                 self.assertFalse(VALIDATOR.validate_html(ROOT / artifact["path"]))

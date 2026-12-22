@@ -3,9 +3,9 @@
 
 Content lives in .ai/pcie-course/chapters: one <slug>.md per chapter (format in pcie_chapter.py) and index.md, which
 groups the chapters for the overview ("# GROUP", then "NUMBER | what the chapter answers"). The addresses of the 38
-older chapters stay: each becomes a small page that leads to the chapter it went into.
+older chapters and of the NVMe over PCIe report stay: each becomes a small page that leads to its new chapter.
 
---check compares the pages with their content and writes nothing.
+--check compares the pages with their content and writes nothing; --site-dir looks for every page in a built site.
 """
 from __future__ import annotations
 
@@ -26,6 +26,7 @@ CONTENT = ROOT / '.ai/pcie-course/chapters'
 OUTPUT = ROOT / 'DOCS/pcie-course'
 DATE = '2026-12-22'
 OLD = range(38)
+REPORT = 'transport-1.4'  # the report that became a chapter, as its header names it
 E = html.escape
 
 
@@ -169,7 +170,22 @@ def artifacts() -> dict[Path, str]:
             result[ROOT / '_pages' / f'pcie-chapter-{old}-{suffix}.html'] = forward(
                 [(url(course[n], lang), names[n][lang == 'en']) for n in places], lang,
                 f'---\nlayout: null\npermalink: /pcie/chapter-{old}-{suffix}/\nsitemap: false\n---\n')
+    chapter = next(chapter for chapter in course.values() if chapter['old'] == REPORT)
+    result[ROOT / 'DOCS/nvme-spec-report/pcie-transport-1.4/tutorial-zh-tw.html'] = forward([(f'../../pcie-course/{chapter["slug"]}.html', chapter['title'])], 'zh')
+    for lang, suffix in (('zh', 'zh-tw'), ('en', 'en')):
+        result[ROOT / '_pages' / f'pcie-transport-report-{suffix}.html'] = forward(
+            [(url(chapter, lang), chapter['title' if lang == 'zh' else 'title-en'])], lang,
+            f'---\nlayout: null\npermalink: /nvmenvme-pcie-transport-1-4-{suffix}0828\nsitemap: false\n---\n')
     check_links(result)
+    return result
+
+
+def published(outputs: dict[Path, str]) -> list[str]:
+    """Where each page lies in the built site."""
+    result = []
+    for path, text in outputs.items():
+        address = re.search(r'^permalink: /(\S+)$', text, re.M)
+        result.append(path.relative_to(ROOT).as_posix() if not address else address[1] + ('index.html' if address[1].endswith('/') else '.html'))
     return result
 
 
@@ -213,12 +229,17 @@ def check_links(outputs: dict[Path, str]) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
+    parser.add_argument('--site-dir', type=Path)
     args = parser.parse_args()
     try:
         outputs = artifacts()
     except (OSError, ValueError, KeyError) as error:
         print(f'PCIe course failed: {error}', file=sys.stderr)
         return 1
+    if args.site_dir:
+        missing = [name for name in published(outputs) if not (args.site_dir / name).is_file()]
+        print(f'{len(outputs) - len(missing)} of {len(outputs)} PCIe pages are in the built site' + (', missing: ' + ', '.join(missing) if missing else ''))
+        return int(bool(missing))
     changed = [path for path, text in outputs.items() if not path.exists() or path.read_text(encoding='utf-8') != text]
     if args.check and changed:
         print('PCIe pages differ from their content: ' + ', '.join(str(path.relative_to(ROOT)) for path in changed[:8]) + f' ({len(changed)} in all)', file=sys.stderr)
@@ -226,7 +247,7 @@ def main() -> int:
     for path in changed:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(outputs[path], encoding='utf-8', newline='\n')
-    print(f'{"Verified" if args.check else "Built"} {len(outputs)} PCIe pages: {len(chapters())} chapters in 3 editions, an overview, and {len(OLD)} older addresses in 3 editions')
+    print(f'{"Verified" if args.check else "Built"} {len(outputs)} PCIe pages: {len(chapters())} chapters in 3 editions, an overview, and {len(OLD) + 1} older addresses in 3 editions')
     return 0
 
 

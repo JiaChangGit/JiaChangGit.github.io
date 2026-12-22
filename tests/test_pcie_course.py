@@ -89,7 +89,15 @@ class Course(unittest.TestCase):
             self.assertEqual(path.read_text(encoding='utf-8'), text, path.name)
         written = {path for folder, pattern in ((course.OUTPUT, '*.html'), (course.ROOT / '_posts', '*-pcie-*.md'), (course.ROOT / '_pages', 'pcie-*.html'))
                    for path in folder.glob(pattern) if not re.match(r'[\d-]+-nvme-', path.name)}
-        self.assertEqual(written, set(self.pages))
+        report = course.ROOT / 'DOCS/nvme-spec-report/pcie-transport-1.4/tutorial-zh-tw.html'
+        self.assertEqual(written | {report}, set(self.pages))
+
+    def test_the_built_site_holds_every_page_where_its_address_says(self):
+        names = course.published(self.pages)
+        self.assertEqual(len(names), len(set(names)))
+        for name in ('DOCS/pcie-course/one-tree.html', 'pcie/one-tree/en/index.html', 'pcie/chapter-0-zh-tw/index.html',
+                     'nvmenvme-pcie-transport-1-4-en0828.html'):
+            self.assertIn(name, names)
 
     def test_the_short_editions_have_no_drawings_and_the_pages_no_private_words(self):
         for path, text in self.pages.items():

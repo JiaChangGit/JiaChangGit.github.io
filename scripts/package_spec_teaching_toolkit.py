@@ -90,13 +90,13 @@ python3 -B scripts/run_project_checks.py --repo /path/to/site --output /outside/
 python3 -B scripts/verify_teaching_bundle.py --zip /path/to/toolkit.zip
 ```
 
-請在原專案使用快照中的產生器與資料。先改 authored 來源，再產生頁面；兩篇 NVMe 專篇使用 `build_nvme_reports.py --reports pcie-transport-1.4 nvm-command-set-1.3`。其他 NVMe 專篇不在本輪改寫範圍。盤點腳本只列需校閱處，不會證明中文通順、條文已完整涵蓋或真人已學會。
+請在原專案使用快照中的產生器與資料。先改 authored 來源，再產生頁面；NVM Command Set 專篇使用 `build_nvme_reports.py --reports nvm-command-set-1.3`。其他 NVMe 專篇不在本輪改寫範圍。盤點腳本只列需校閱處，不會證明中文通順、條文已完整涵蓋或真人已學會。
 
 ## 版本與完成範圍
 
 PCIe 主課程依 Base 6.0；Firmware 3.3 另保留其 Base 5.0 參考邊界。NVMe 依 Base 2.4、NVM Command Set 1.3、Transport 1.4（均為 2026-07-31 ratified 的登記文件）；Transport 1.4 自身引用 PCIe Base 6.2。來源雜湊可在登記表核對，本包沒有來源 PDF 或擷取全文。
 
-PCIe 從零開始共 20 章三版，只講觀念，不是整份規格的逐條帶讀。指定 NVMe 系列保留 Q1–Q328、45 情境／117 圖及兩篇專篇。
+PCIe 從零開始共 20 章三版，只講觀念，不是整份規格的逐條帶讀。指定 NVMe 系列保留 Q1–Q328、45 情境／117 圖及 NVM Command Set 專篇。
 
 `MANIFEST.json` 列出每個檔案的 SHA-256 與長度，用於傳輸完整性核對；內含 manifest 不是數位簽章。原始 PDF、私人路徑、憑證、擷取文字、測試截圖和私人執行紀錄不納入本包。
 '''

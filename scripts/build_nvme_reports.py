@@ -655,6 +655,8 @@ from scripts.nvme_nwp import install as install_nwp
 install_nwp(REPORTS, CORE_TITLES, REPORT_MODULES, REPORT_GLOSSARIES, POST_IMAGES)
 from scripts.nvme_pel import install as install_pel
 install_pel(REPORTS, CORE_TITLES, REPORT_MODULES, REPORT_GLOSSARIES, POST_IMAGES)
+# Became chapter 7 of the PCIe course (2026-12-22); build_pcie_course.py leads its addresses there.
+RETIRED = {'pcie-transport-1.4'}
 for new_id, (old_id, *_) in SPLITS.items():
     POST_IMAGES[new_id] = POST_IMAGES[old_id]
     REPORTS[new_id]['date'] = '2026-09-11'
@@ -1494,7 +1496,7 @@ FW_GLOSSARY = [
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--reports', nargs='+', choices=list(REPORTS), help='Rebuild selected reports, newest first by default.')
+    parser.add_argument('--reports', nargs='+', choices=[key for key in REPORTS if key not in RETIRED], help='Rebuild selected reports, newest first by default.')
     args = parser.parse_args()
     sys.path.insert(0, str(ROOT))
     from scripts.nvme_reader import render
@@ -1514,7 +1516,7 @@ def main() -> int:
     all_claims = []
 
     priority = ['base-persistent-event-log', 'base-namespace-write-protection', 'base-endurance-group-events', 'base-sq-associations', 'base-read-recovery-level', 'base-command-feature-lockdown', 'base-flexible-data-placement', 'base-directives-streams', 'admin-io-spec-walkthrough', 'nvm-command-set-1.3', 'base-boot-partitions', 'base-telemetry', 'base-sanitize']
-    order = priority + [key for key in reversed(REPORTS) if key not in priority]
+    order = priority + [key for key in reversed(REPORTS) if key not in priority and key not in RETIRED]
     for report_id in order:
         report = REPORTS[report_id]
         figures = sorted(

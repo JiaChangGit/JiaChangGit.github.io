@@ -118,47 +118,6 @@
       ]
     },
     {
-      "id": "pcie14-tutorial-html",
-      "report_id": "pcie-transport-1.4",
-      "path": "DOCS/nvme-spec-report/pcie-transport-1.4/tutorial-zh-tw.html",
-      "language": "zh-Hant-TW",
-      "format": "html",
-      "claim_coverage": "all",
-      "purpose": "中文漸進教學與完整逐圖解釋",
-      "required_source_ids": [
-        "NVME-PCIE-TRANSPORT-1.4",
-        "NVME-BASE-2.4"
-      ]
-    },
-    {
-      "id": "pcie14-zh-md",
-      "report_id": "pcie-transport-1.4",
-      "path": "_posts/2026-08-28-nvme-pcie-transport-1-4-zh-tw.md",
-      "language": "zh-Hant-TW",
-      "format": "markdown",
-      "claim_coverage": "overview",
-      "parity_group": "pcie14-bilingual",
-      "purpose": "全局觀念、流程與案例；接續閱讀 Spec；中英文對等",
-      "required_source_ids": [
-        "NVME-PCIE-TRANSPORT-1.4",
-        "NVME-BASE-2.4"
-      ]
-    },
-    {
-      "id": "pcie14-en-md",
-      "report_id": "pcie-transport-1.4",
-      "path": "_posts/2026-08-28-nvme-pcie-transport-1-4-en.md",
-      "language": "en",
-      "format": "markdown",
-      "claim_coverage": "overview",
-      "parity_group": "pcie14-bilingual",
-      "purpose": "全局觀念、流程與案例；接續閱讀 Spec；中英文對等",
-      "required_source_ids": [
-        "NVME-PCIE-TRANSPORT-1.4",
-        "NVME-BASE-2.4"
-      ]
-    },
-    {
       "id": "basefwlog-tutorial-html",
       "report_id": "base-admin-fw-logs",
       "path": "DOCS/nvme-spec-report/base-admin-fw-logs/tutorial-zh-tw.html",
@@ -922,7 +881,6 @@
     "base12-tutorial-html",
     "base3-tutorial-html",
     "base4-tutorial-html",
-    "pcie14-tutorial-html",
     "basefwlog-tutorial-html",
     "basepower-tutorial-html",
     "nvmcs13-tutorial-html",
@@ -964,5 +922,5 @@
     "per_figure_takeaway_example_details": true,
     "post_purpose": "global view before opening the specification"
   },
-  "report_count": 22
+  "report_count": 21
 }

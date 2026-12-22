@@ -64,19 +64,7 @@ jobs:
       - name: Verify PCIe pages were included
         run: |
           python3 -B scripts/validate_public_teaching.py --site-dir _site
-          python3 -B - <<'PY'
-          import re
-          from pathlib import Path
-          expected = [Path('_site') / path for path in sorted(Path('DOCS/pcie-course').glob('*.html'))]
-          for page in [*Path('_posts').glob('*-pcie-*.md'), *Path('_pages').glob('pcie-*.html')]:
-              address = re.search(r'^permalink: (/pcie/\S+/)$', page.read_text(encoding='utf-8'), re.M)
-              if address:
-                  expected.append(Path('_site' + address[1]) / 'index.html')
-          missing = [str(path) for path in expected if not path.is_file()]
-          if missing or len(expected) != 175:
-              raise SystemExit(f'Expected 175 published PCIe pages, found {len(expected) - len(missing)}. Missing: ' + ', '.join(missing))
-          print(f'Verified {len(expected)} published PCIe pages.')
-          PY
+          python3 -B scripts/build_pcie_course.py --site-dir _site
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5

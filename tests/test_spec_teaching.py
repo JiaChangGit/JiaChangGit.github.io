@@ -20,8 +20,6 @@ class SharedTeachingTests(unittest.TestCase):
 
     def test_report_opening_links_match_existing_editions_and_anchors(self):
         pairs=[
-            ('pcie-transport-1.4','2026-08-28-nvme-pcie-transport-1-4',
-             'doorbells','q-027','command','exercise-command-01'),
             ('nvm-command-set-1.3','2026-09-03-nvme-nvm-command-set-1-3',
              'data-io','q-321','io','exercise-io-01'),
         ]

@@ -6,14 +6,10 @@ from pathlib import Path
 import re
 
 REPORT_COMMENT = re.compile(
-    r'<!--\s*(?:(?:claim|figure-table):(?:PCIE14|NVMCS13)-[A-Z0-9-]+'
-    r'|qa:(?:pcie-transport-1\.4|nvm-command-set-1\.3)-[a-z0-9-]+)\s*-->'
+    r'<!--\s*(?:(?:claim|figure-table):NVMCS13-[A-Z0-9-]+|qa:nvm-command-set-1\.3-[a-z0-9-]+)\s*-->'
 )
 REPORT_PAGES = {
-    'DOCS/nvme-spec-report/pcie-transport-1.4/tutorial-zh-tw.html',
     'DOCS/nvme-spec-report/nvm-command-set-1.3/tutorial-zh-tw.html',
-    'nvmenvme-pcie-transport-1-4-zh-tw0828.html',
-    'nvmenvme-pcie-transport-1-4-en0828.html',
     'nvme/nvm-command-set-1-3-zh-tw/index.html',
     'nvme/nvm-command-set-1-3-en/index.html',
 }

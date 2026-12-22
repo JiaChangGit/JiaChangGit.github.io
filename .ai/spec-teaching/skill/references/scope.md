@@ -7,10 +7,9 @@
 1. PCIe：2026-12-22 起是 20 章的「PCIe 從零開始」與總覽，舊的 Chapter 0–37 併入其中。課程依理解順序安排，不必照 Spec 順序。
 2. NVMe 自問自答：27 冊、Q1–Q328 與總索引。
 3. NVMe 圖表判讀與情境練習：7 冊、45 個情境、117 張既有圖表與總索引。
-4. NVMe over PCIe Transport 1.4：同名專篇，report_id=`pcie-transport-1.4`。
-5. NVM Command Set 1.3：同名專篇，report_id=`nvm-command-set-1.3`。
+4. NVM Command Set 1.3：同名專篇，report_id=`nvm-command-set-1.3`。
 
-各項均包含繁中教學 HTML、中英文文章；有索引的系列同時整理索引。兩篇 NVMe 專篇也是綠色系列。其他 NVMe 專篇與整站外觀不在範圍內。
+各項均包含繁中教學 HTML、中英文文章；有索引的系列同時整理索引。NVM Command Set 專篇也是綠色系列。其他 NVMe 專篇與整站外觀不在範圍內。
 
 ## 版本邊界
 
