@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe chapter 19: Turning a virtual machine's address into the real one"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:22:00 +0800
 permalink: /pcie/address-translation/en/
 categories: ["PCIe"]
 tags: ["PCIe"]

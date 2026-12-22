@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe chapter 12: Who reports an error, and how it is contained"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:36:00 +0800
 permalink: /pcie/error-containment/en/
 categories: ["PCIe"]
 tags: ["PCIe"]

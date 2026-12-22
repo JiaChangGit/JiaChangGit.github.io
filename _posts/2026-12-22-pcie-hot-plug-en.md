@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe chapter 14: Hot-plug and readiness: replacing an SSD without a shutdown"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:32:00 +0800
 permalink: /pcie/hot-plug/en/
 categories: ["PCIe"]
 tags: ["PCIe"]

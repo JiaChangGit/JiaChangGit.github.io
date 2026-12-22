@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe 第 1 章：PCIe 的全貌：一棵樹，三層分工"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:59:00 +0800
 permalink: /pcie/one-tree/zh-tw/
 categories: ["PCIe"]
 tags: ["PCIe"]

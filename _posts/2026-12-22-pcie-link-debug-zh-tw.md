@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe 第 11 章：連線出問題，從哪裡查起"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:39:00 +0800
 permalink: /pcie/link-debug/zh-tw/
 categories: ["PCIe"]
 tags: ["PCIe"]

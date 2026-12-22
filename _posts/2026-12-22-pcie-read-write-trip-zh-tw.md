@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe 第 4 章：一次讀寫的完整路程：要求、回覆與配對"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:53:00 +0800
 permalink: /pcie/read-write-trip/zh-tw/
 categories: ["PCIe"]
 tags: ["PCIe"]

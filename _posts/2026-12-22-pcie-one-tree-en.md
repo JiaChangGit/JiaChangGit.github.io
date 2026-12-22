@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe chapter 1: PCIe at a glance: one tree, three layers"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:58:00 +0800
 permalink: /pcie/one-tree/en/
 categories: ["PCIe"]
 tags: ["PCIe"]

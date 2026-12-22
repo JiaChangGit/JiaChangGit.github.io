@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe 第 9 章：資料怎麼不掉：流量控制與重送"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:43:00 +0800
 permalink: /pcie/flow-control-and-replay/zh-tw/
 categories: ["PCIe"]
 tags: ["PCIe"]

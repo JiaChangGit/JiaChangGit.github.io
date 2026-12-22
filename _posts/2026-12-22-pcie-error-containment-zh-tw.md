@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe 第 12 章：出錯時誰來回報，怎麼隔開"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:37:00 +0800
 permalink: /pcie/error-containment/zh-tw/
 categories: ["PCIe"]
 tags: ["PCIe"]

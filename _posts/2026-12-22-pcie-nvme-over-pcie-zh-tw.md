@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe 第 7 章：NVMe over PCIe：一個命令從頭到尾"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:47:00 +0800
 permalink: /pcie/nvme-over-pcie/zh-tw/
 categories: ["PCIe"]
 tags: ["PCIe"]

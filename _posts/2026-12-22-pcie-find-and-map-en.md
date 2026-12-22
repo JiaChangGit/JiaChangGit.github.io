@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe chapter 3: How a computer finds an SSD and gives it an address"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:54:00 +0800
 permalink: /pcie/find-and-map/en/
 categories: ["PCIe"]
 tags: ["PCIe"]

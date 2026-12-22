@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe chapter 8: How a link comes up, and why it runs slower than expected"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:44:00 +0800
 permalink: /pcie/link-up-and-speed/en/
 categories: ["PCIe"]
 tags: ["PCIe"]

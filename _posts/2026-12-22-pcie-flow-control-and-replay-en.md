@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe chapter 9: How nothing gets lost: flow control and replay"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:42:00 +0800
 permalink: /pcie/flow-control-and-replay/en/
 categories: ["PCIe"]
 tags: ["PCIe"]

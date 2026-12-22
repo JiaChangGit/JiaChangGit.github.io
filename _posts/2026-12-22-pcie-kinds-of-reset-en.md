@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe chapter 13: What each kind of reset clears and keeps"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:34:00 +0800
 permalink: /pcie/kinds-of-reset/en/
 categories: ["PCIe"]
 tags: ["PCIe"]

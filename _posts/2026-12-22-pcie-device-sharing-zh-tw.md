@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe 第 18 章：一個裝置，怎麼給好幾台虛擬機用"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:25:00 +0800
 permalink: /pcie/device-sharing/zh-tw/
 categories: ["PCIe"]
 tags: ["PCIe"]

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe 第 6 章：中斷：SSD 怎麼通知處理器"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:49:00 +0800
 permalink: /pcie/interrupts/zh-tw/
 categories: ["PCIe"]
 tags: ["PCIe"]

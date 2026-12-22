@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe 第 17 章：效能、優先順序與時間同步"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:27:00 +0800
 permalink: /pcie/performance/zh-tw/
 categories: ["PCIe"]
 tags: ["PCIe"]

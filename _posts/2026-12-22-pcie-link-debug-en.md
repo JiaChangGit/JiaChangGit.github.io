@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe chapter 11: Finding out what is wrong with a link"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:38:00 +0800
 permalink: /pcie/link-debug/en/
 categories: ["PCIe"]
 tags: ["PCIe"]

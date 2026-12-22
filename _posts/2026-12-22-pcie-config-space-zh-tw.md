@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe 第 2 章：設定空間：軟體怎麼認識一個裝置"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:57:00 +0800
 permalink: /pcie/config-space/zh-tw/
 categories: ["PCIe"]
 tags: ["PCIe"]

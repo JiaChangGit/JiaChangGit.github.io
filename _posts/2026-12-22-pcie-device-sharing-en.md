@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe chapter 18: Sharing one device between virtual machines"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:24:00 +0800
 permalink: /pcie/device-sharing/en/
 categories: ["PCIe"]
 tags: ["PCIe"]

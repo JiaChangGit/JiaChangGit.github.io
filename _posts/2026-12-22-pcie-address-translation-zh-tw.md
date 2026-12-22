@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe 第 19 章：虛擬機的位址，怎麼變成真正的位址"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:23:00 +0800
 permalink: /pcie/address-translation/zh-tw/
 categories: ["PCIe"]
 tags: ["PCIe"]

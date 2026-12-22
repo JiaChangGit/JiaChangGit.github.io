@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe chapter 10: What it looks like on the wire: encoding, Flits, CRC and FEC"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:40:00 +0800
 permalink: /pcie/on-the-wire/en/
 categories: ["PCIe"]
 tags: ["PCIe"]

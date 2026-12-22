@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe 第 13 章：各種重設差在哪裡"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:35:00 +0800
 permalink: /pcie/kinds-of-reset/zh-tw/
 categories: ["PCIe"]
 tags: ["PCIe"]

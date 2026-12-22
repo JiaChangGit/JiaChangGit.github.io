@@ -157,7 +157,8 @@ def artifacts() -> dict[Path, str]:
         for lang in ('zh', 'en'):
             title = f'PCIe 第 {number} 章：{base.space(chapter["title"])}' if lang == 'zh' else f'PCIe chapter {number}: {chapter["title-en"]}'
             first = next(line for line in chapter[lang].strip().split('\n') if line.strip())
-            front = {'layout': 'post', 'title': title, 'date': f'{DATE} 00:00:00 +0800', 'permalink': url(chapter, lang), 'categories': ['PCIe'],
+            minute = 61 - 2 * number - (lang == 'en')  # the site lists the newest post first: chapter 1, then 2, Chinese before English
+            front = {'layout': 'post', 'title': title, 'date': f'{DATE} 00:{minute:02}:00 +0800', 'permalink': url(chapter, lang), 'categories': ['PCIe'],
                      'tags': ['PCIe'], 'lang': 'zh-TW' if lang == 'zh' else 'en', 'description': re.sub(r'[*`]', '', first),
                      'nvme_quickref': True, 'nvme_qa': True, 'spec_teaching': True, 'spec_series': 'pcie'}
             header = '\n'.join(f'{name}: {value if name in ("layout", "date", "permalink", "lang") else json.dumps(value, ensure_ascii=False)}' for name, value in front.items())

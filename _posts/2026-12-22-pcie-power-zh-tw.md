@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe 第 16 章：省電與供電：誰可以睡，睡多深"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:29:00 +0800
 permalink: /pcie/power/zh-tw/
 categories: ["PCIe"]
 tags: ["PCIe"]

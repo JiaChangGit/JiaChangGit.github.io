@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe 第 14 章：熱插拔與裝置就緒：不關機換一顆 SSD"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:33:00 +0800
 permalink: /pcie/hot-plug/zh-tw/
 categories: ["PCIe"]
 tags: ["PCIe"]

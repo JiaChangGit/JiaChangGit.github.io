@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe chapter 20: Security and alternate protocols: whom to trust on this link"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:20:00 +0800
 permalink: /pcie/security-and-other-protocols/en/
 categories: ["PCIe"]
 tags: ["PCIe"]

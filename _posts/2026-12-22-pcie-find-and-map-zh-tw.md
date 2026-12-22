@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe 第 3 章：開機後，電腦怎麼找到 SSD、給它位址"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:55:00 +0800
 permalink: /pcie/find-and-map/zh-tw/
 categories: ["PCIe"]
 tags: ["PCIe"]

@@ -92,6 +92,15 @@ class Course(unittest.TestCase):
         report = course.ROOT / 'DOCS/nvme-spec-report/pcie-transport-1.4/tutorial-zh-tw.html'
         self.assertEqual(written | {report}, set(self.pages))
 
+    def test_the_home_page_lists_the_chapters_in_order(self):
+        posts = [(re.search(r'^date: (.+)$', text, re.M)[1], re.search(r'^permalink: (.+)$', text, re.M)[1])
+                 for path, text in self.pages.items() if path.parent.name == '_posts']
+        self.assertEqual(len({date for date, _ in posts}), 40, 'posts of the same minute are listed by file name')
+        self.assertTrue(all(re.fullmatch(course.DATE + r' 00:[0-5]\d:00 \+0800', date) for date, _ in posts), 'the day in the file name')
+        slugs = [chapter['slug'] for _, chapter in sorted(course.chapters().items())]
+        self.assertEqual([address for _, address in sorted(posts, reverse=True)],
+                         [f'/pcie/{slug}/{lang}/' for slug in slugs for lang in ('zh-tw', 'en')])
+
     def test_the_built_site_holds_every_page_where_its_address_says(self):
         names = course.published(self.pages)
         self.assertEqual(len(names), len(set(names)))

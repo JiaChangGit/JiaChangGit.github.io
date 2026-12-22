@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe 第 8 章：連線怎麼建立，為什麼會降速"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:45:00 +0800
 permalink: /pcie/link-up-and-speed/zh-tw/
 categories: ["PCIe"]
 tags: ["PCIe"]

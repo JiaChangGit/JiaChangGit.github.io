@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe 第 20 章：安全與替代協定：這條線上可以相信誰"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:21:00 +0800
 permalink: /pcie/security-and-other-protocols/zh-tw/
 categories: ["PCIe"]
 tags: ["PCIe"]

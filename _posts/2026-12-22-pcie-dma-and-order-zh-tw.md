@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe 第 5 章：SSD 自己搬資料：DMA 與順序"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:51:00 +0800
 permalink: /pcie/dma-and-order/zh-tw/
 categories: ["PCIe"]
 tags: ["PCIe"]

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe 第 10 章：線上的樣子：編碼、Flit、CRC 與 FEC"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:41:00 +0800
 permalink: /pcie/on-the-wire/zh-tw/
 categories: ["PCIe"]
 tags: ["PCIe"]

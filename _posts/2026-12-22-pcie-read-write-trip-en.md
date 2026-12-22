@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe chapter 4: The full trip of a read: request, completion and matching"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:52:00 +0800
 permalink: /pcie/read-write-trip/en/
 categories: ["PCIe"]
 tags: ["PCIe"]

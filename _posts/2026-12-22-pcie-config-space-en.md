@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe chapter 2: Configuration space: how software gets to know a device"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:56:00 +0800
 permalink: /pcie/config-space/en/
 categories: ["PCIe"]
 tags: ["PCIe"]

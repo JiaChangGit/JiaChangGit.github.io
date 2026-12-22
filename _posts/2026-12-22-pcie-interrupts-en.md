@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe chapter 6: Interrupts: how an SSD tells the processor"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:48:00 +0800
 permalink: /pcie/interrupts/en/
 categories: ["PCIe"]
 tags: ["PCIe"]

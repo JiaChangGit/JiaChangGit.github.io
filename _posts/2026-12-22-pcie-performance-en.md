@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe chapter 17: Performance, priorities and a common time"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:26:00 +0800
 permalink: /pcie/performance/en/
 categories: ["PCIe"]
 tags: ["PCIe"]

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe 第 15 章：韌體和作業系統怎麼分工"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:31:00 +0800
 permalink: /pcie/firmware-and-os/zh-tw/
 categories: ["PCIe"]
 tags: ["PCIe"]

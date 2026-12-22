@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "PCIe chapter 7: NVMe over PCIe: one command from start to finish"
-date: 2026-12-22 00:00:00 +0800
+date: 2026-12-22 00:46:00 +0800
 permalink: /pcie/nvme-over-pcie/en/
 categories: ["PCIe"]
 tags: ["PCIe"]
