@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>PCIe 第 18 章：一個裝置，怎麼給好幾台虛擬機用</title><style>/* Independently scoped quick-reference layout. All text follows explicit theme colors. */
+.nvme-quickref { --qr-paper:#f0f4f7; --qr-surface:#fff; --qr-ink:#172b3b; --qr-muted:#4b6070; --qr-line:#cbd7df; --qr-accent:#096e68; --qr-soft:#e1f2ee; color:var(--qr-ink); background:var(--qr-paper); font:17px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif; -webkit-text-size-adjust:100%; padding:clamp(16px,3vw,36px); border-radius:12px; }
+.nvme-quickref * { box-sizing:border-box; }
+@media(prefers-color-scheme:dark) { .nvme-quickref { --qr-paper:#111923; --qr-surface:#172330; --qr-ink:#e4eef5; --qr-muted:#b2c3d0; --qr-line:#3a5060; --qr-accent:#66d8c5; --qr-soft:#173b39; } }
+html[data-theme="dark"] .nvme-quickref { --qr-paper:#111923; --qr-surface:#172330; --qr-ink:#e4eef5; --qr-muted:#b2c3d0; --qr-line:#3a5060; --qr-accent:#66d8c5; --qr-soft:#173b39; }
+html[data-theme="light"] .nvme-quickref { --qr-paper:#f0f4f7; --qr-surface:#fff; --qr-ink:#172b3b; --qr-muted:#4b6070; --qr-line:#cbd7df; --qr-accent:#096e68; --qr-soft:#e1f2ee; }
+.qr-standalone { margin:0; background:#e8eef2; }
+@media(prefers-color-scheme:dark) { .qr-standalone { background:#0d141c; } }
+.qr-standalone .nvme-quickref { max-width:1120px; margin:auto; border-radius:0; min-height:100vh; padding-top:max(24px,env(safe-area-inset-top)); }
+.nvme-quickref main { min-width:0; max-width:900px; margin:auto; }
+.nvme-quickref h1,.nvme-quickref h2,.nvme-quickref h3,.nvme-quickref p,.nvme-quickref li,.nvme-quickref td,.nvme-quickref th,.nvme-quickref summary,.nvme-quickref strong { color:var(--qr-ink); }
+.nvme-quickref h1 { font-size:clamp(27px,4vw,39px); line-height:1.4; margin:14px 0 22px; }
+.nvme-quickref h2 { font-size:clamp(21px,2.8vw,28px); line-height:1.5; margin:0 0 16px; }
+.nvme-quickref h3 { font-size:19px; line-height:1.6; margin:24px 0 10px; }
+.nvme-quickref p { margin:0 0 20px; max-width:80ch; overflow-wrap:anywhere; }
+.nvme-quickref a { color:var(--qr-accent); text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; min-height:44px; display:inline-flex; align-items:center; }
+.nvme-quickref a:focus-visible,.nvme-quickref summary:focus-visible { outline:3px solid var(--qr-accent); outline-offset:3px; }
+.nvme-quickref [id] { scroll-margin-top:24px; }
+.nvme-quickref :target { outline:2px solid var(--qr-accent); outline-offset:5px; }
+.nvme-quickref .qr-top { display:flex; gap:8px 22px; flex-wrap:wrap; font-size:15px; margin-bottom:18px; }
+.nvme-quickref .qr-eyebrow,.nvme-quickref .qr-number { color:var(--qr-accent); font:700 14px/1.6 ui-monospace,monospace; }
+.nvme-quickref .qr-number { display:block; margin-bottom:8px; }
+.nvme-quickref .qr-intro { font-size:19px; }
+.nvme-quickref .qr-note { background:var(--qr-soft); padding:18px 20px; border-left:4px solid var(--qr-accent); margin:24px 0; }
+.nvme-quickref .qr-note p:last-child { margin-bottom:0; }
+.nvme-quickref .qr-toc { padding:20px; background:var(--qr-surface); border:1px solid var(--qr-line); border-radius:8px; margin:28px 0; }
+.nvme-quickref .qr-toc ol { padding-left:24px; margin:0; columns:2; column-gap:30px; }
+.nvme-quickref .qr-toc li { break-inside:avoid; padding:0 0 4px; }
+.nvme-quickref .qr-card { background:var(--qr-surface); padding:clamp(18px,3vw,30px); margin:28px 0; border:1px solid var(--qr-line); border-radius:10px; }
+.nvme-quickref .qr-original { font-size:15px; color:var(--qr-muted); line-height:1.65; margin-bottom:10px; }
+.nvme-quickref .qr-location { font-size:15px; color:var(--qr-muted); border-bottom:1px solid var(--qr-line); padding-bottom:14px; margin-bottom:22px; }
+.nvme-quickref .qr-step { font:700 13px/1.7 ui-monospace,monospace; color:var(--qr-accent); display:block; margin-bottom:6px; }
+.nvme-quickref .qr-tags { font-size:14px; color:var(--qr-muted); overflow-wrap:anywhere; }
+.nvme-quickref .qr-related { border-top:1px solid var(--qr-line); padding-top:10px; font-size:15px; }
+.nvme-quickref .qr-related a { margin-right:18px; }
+.nvme-quickref .qr-table { overflow-x:auto; border:1px solid var(--qr-line); border-radius:6px; margin:20px 0; }
+.nvme-quickref table { width:100%; border-collapse:collapse; background:var(--qr-surface); font-size:15px; margin:0; }
+.nvme-quickref th,.nvme-quickref td { text-align:left; vertical-align:top; padding:12px 14px; border:0; border-bottom:1px solid var(--qr-line); min-width:100px; overflow-wrap:anywhere; }
+.nvme-quickref th { background:var(--qr-soft); position:sticky; top:0; }
+.nvme-quickref tr:last-child td { border-bottom:0; }
+.nvme-quickref code { background:var(--qr-soft); color:var(--qr-ink); white-space:normal; overflow-wrap:anywhere; }
+.nvme-quickref .qr-catalog td:first-child { width:28%; }
+.nvme-quickref .qr-catalog td:last-child { width:40%; }
+.nvme-quickref .qr-sources { font-size:14px; overflow-wrap:anywhere; }
+.nvme-quickref .qr-sources li { padding:10px 0; }
+.nvme-quickref .qr-case h3 { margin:0 0 18px; font-size:22px; }
+.nvme-quickref h4 { color:var(--qr-ink); font-size:16px; margin:18px 0 10px; }
+.nvme-quickref .qr-observations { background:var(--qr-soft); padding:1px 18px 12px; border-left:4px solid var(--qr-accent); margin:20px 0; }
+.nvme-quickref .qr-observations li { margin:8px 0; overflow-wrap:anywhere; }
+.nvme-quickref .qr-answer { border-top:1px solid var(--qr-line); margin:20px 0 6px; }
+.nvme-quickref .qr-answer summary { cursor:pointer; min-height:48px; padding:14px 0; font-weight:650; color:var(--qr-accent); }
+.nvme-quickref .qr-answer[open] summary { margin-bottom:18px; }
+.nvme-quickref .qr-route { border-bottom:1px solid var(--qr-line); padding-bottom:18px; }
+.nvme-quickref .qr-case-sources { font-size:14px; padding-left:20px; line-height:1.8; }
+.nvme-quickref .qr-case-sources li { margin:10px 0; overflow-wrap:anywhere; }
+.nvme-quickref .qr-exercise-list { padding-left:24px; }
+.nvme-quickref .qr-series { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.nvme-quickref .qr-series article { padding:20px; background:var(--qr-surface); border:1px solid var(--qr-line); border-radius:8px; }
+.nvme-quickref .qr-series h2 { font-size:20px; margin:0; }
+.nvme-quickref .qr-series p { font-size:16px; }
+.nvme-quickref footer { padding:24px 0; border-top:1px solid var(--qr-line); }
+@media(max-width:900px) { .nvme-quickref .qr-toc ol { columns:1; } }
+@media(max-width:620px) { .nvme-quickref .qr-series { grid-template-columns:1fr; } .nvme-quickref .qr-card { padding:16px; } .nvme-quickref .qr-catalog { min-width:620px; } }
+@media(prefers-reduced-motion:reduce) { .nvme-quickref * { scroll-behavior:auto!important; } }
+@media(forced-colors:active) { .nvme-quickref,.nvme-quickref .qr-card { background:Canvas; color:CanvasText; } .nvme-quickref a { color:LinkText; } }
+@media print { .nvme-quickref { --qr-paper:#fff!important; --qr-surface:#fff!important; --qr-ink:#000!important; --qr-muted:#333!important; --qr-line:#999!important; --qr-accent:#000!important; --qr-soft:#fff!important; font-size:11pt; padding:0; } .nvme-quickref .qr-top,.nvme-quickref .qr-toc { display:none; } .nvme-quickref .qr-card { border:0; border-top:1px solid #999; border-radius:0; } .nvme-quickref h2,.nvme-quickref h3 { break-after:avoid; } .nvme-quickref p { orphans:3; widows:3; } .nvme-quickref .qr-table { overflow:visible; } }
+
+/* Question bank: search, buttons and focus. */
+.nvme-qa [hidden] {display:none!important;}
+.nvme-qa input {font:inherit;color:var(--st-ink);background:var(--st-surface);border:1px solid var(--st-line);border-radius:5px;padding:.45rem .7rem;width:100%;max-width:26rem;box-sizing:border-box;}
+.nvme-qa button {font:inherit;font-size:.88em;background:var(--st-surface);color:var(--st-ink);border:1px solid var(--st-line);border-radius:5px;padding:.4rem .8rem;cursor:pointer;}
+.nvme-qa :focus-visible {outline:3px solid var(--st-accent);outline-offset:3px;}
+.nvme-qa .qa-controls {margin:1.6rem 0;}
+.nvme-qa .qa-controls label {display:block;margin-bottom:.4rem;}
+.nvme-qa .qa-controls output {display:block;margin-top:.3rem;font-size:.88em;color:var(--st-muted);min-height:1.6em;}
+/* The index: plain lists under headings, so a question is found by scanning, not by opening boxes. */
+.qv .qv-jump ul {list-style:none;display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;padding:.8rem 0;margin:0;border-top:1px solid var(--st-line);border-bottom:1px solid var(--st-line);}
+.qv .qv-situation {margin:2.6rem 0 0;}
+.qv .qv-situation h3 {margin:1.8rem 0 .3rem;font-size:1em;color:var(--st-accent);}
+.qv .qv-situation h3 + ul,.qv .qv-results {list-style:none;padding:0;margin:0;}
+.qv .qv-situation h3 + ul li,.qv .qv-results li {border-bottom:1px solid var(--st-line);}
+.qv .qv-situation h3 + ul a,.qv .qv-results a {display:flex;gap:.9rem;padding:.5rem 0;text-decoration:none;color:var(--st-ink);line-height:1.6;}
+.qv .qv-situation h3 + ul a:hover,.qv .qv-results a:hover {color:var(--st-accent);}
+.qv .qv-situation h3 + ul .qv-number {flex:0 0 3.2rem;}
+.qv .qv-results .qv-number {flex:0 0 auto;min-width:3.2rem;}
+.qv .qv-results p {margin:0 0 .8rem;font-size:.92em;line-height:1.75;color:var(--st-muted);}
+.qv .qv-results p a {display:inline;padding:0;}
+.qv .qv-situation dt {margin-top:1.1rem;}
+.qv .qv-situation dd {margin:.2rem 0 0;font-size:.92em;line-height:1.75;color:var(--st-muted);}
+@media print {.nvme-qa .qa-controls {display:none;}}
+/* The volumes: plain reading column, rules instead of boxes, figures drawn in theme colours. */
+.qv main {max-width:820px;}
+.qv .qv-top {display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;align-items:center;font-size:.9em;margin-bottom:1rem;}
+.qv .qv-top button {margin-left:auto;}
+.qv .qv-edition {margin:1.2rem 0 0;color:var(--st-muted);font-size:.9em;}
+.qv h1 {margin:.2rem 0 1rem;}
+.qv .qv-note {color:var(--st-muted);font-size:.9em;}
+.qv .qv-list {margin:1.6rem 0 0;border-top:1px solid var(--st-line);}
+.qv .qv-list ol {list-style:none;margin:0;padding:0;}
+.qv .qv-list li {border-bottom:1px solid var(--st-line);}
+.qv .qv-list a {display:flex;gap:.9rem;padding:.55rem 0;text-decoration:none;color:var(--st-ink);line-height:1.6;}
+.qv .qv-list a:hover {color:var(--st-accent);}
+.qv .qv-list .qv-number {flex:0 0 3.2rem;white-space:nowrap;}
+.qv .qv-number {color:var(--st-accent);font-weight:700;font-size:.9em;font-variant-numeric:tabular-nums;}
+.qv .qv-question {margin:0;padding:2.6rem 0 1rem;border-bottom:1px solid var(--st-line);scroll-margin-top:1rem;}
+.qv .qv-question:target,.qv .qv-anchor:target {outline:none;}
+.qv .qv-question h2 {margin:0 0 1rem;}
+.qv .qv-question h2 .qv-number {display:block;line-height:1.6;font-size:.62em;}
+.qv .qv-question h3 {margin:2.1rem 0 .6rem;font-size:1.12em;}
+.qv :is(ul,ol) {padding-left:1.5rem;}
+.qv :is(.qv-question li) {margin:.4rem 0;}
+.qv code {font-size:.92em;background:var(--st-soft);color:var(--st-ink);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere;}
+.qv .qv-table {border:0;border-top:2px solid var(--st-ink);border-bottom:1px solid var(--st-ink);border-radius:0;margin:1.2rem 0 1.6rem;}
+html .qv .qv-table,html .qv .qv-table table {background:transparent;border-radius:0;}
+html .qv .qv-table table,html .qv .qv-table :is(tr,th,td) {border-left:0;border-right:0;border-top:0;}
+html .qv .qv-table :is(th,td) {background:transparent;padding:.6rem .8rem .6rem 0;min-width:7.5em;border-bottom:1px solid var(--st-line);font-size:.95em;line-height:1.7;}
+.qv .qv-table thead th {position:static;color:var(--st-muted);font-weight:400;font-size:.88em;}
+.qv .qv-table tbody th {font-weight:400;}
+html .qv .qv-table :is(th,td) {overflow-wrap:normal;}
+.qv .qv-table table {min-width:33em;}
+html .qv .st-specs {font-size:.8em;}
+html .qv .qv-table tbody tr:last-child :is(th,td) {border-bottom:0;}
+.qv .qv-figure {margin:1.4rem 0 1.8rem;}
+.qv .qv-scroll {overflow-x:auto;}
+.qv .qv-figure svg {display:block;width:100%;min-width:640px;height:auto;}
+.qv .qv-figure figcaption {margin-top:.5rem;font-size:.88em;line-height:1.7;color:var(--st-muted);}
+.qv .qv-text {fill:var(--st-ink);font-size:14px;}
+.qv .qv-text.qv-small {font-size:12px;}
+.qv .qv-text.qv-strong {font-size:15px;}
+.qv .qv-text.qv-muted {fill:var(--st-muted);}
+.qv .qv-text.qv-accent {fill:var(--st-accent);}
+.qv .qv-text.qv-mono {font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;}
+.qv .qv-box {fill:var(--st-surface);stroke:var(--st-muted);stroke-width:1;}
+.qv .qv-box.qv-soft {fill:var(--st-soft);stroke:var(--st-accent);}
+.qv .qv-box.qv-accent {fill:var(--st-surface);stroke:var(--st-accent);stroke-width:2.5;}
+.qv .qv-box.qv-dash {stroke-dasharray:5 4;}
+.qv .qv-line {fill:none;stroke-width:1.6;}
+.qv .qv-l-ink {stroke:var(--st-ink);} .qv .qv-l-accent {stroke:var(--st-accent);stroke-width:2;} .qv .qv-l-muted {stroke:var(--st-muted);}
+.qv .qv-dashed {stroke-dasharray:6 5;}
+.qv marker .qv-ink {fill:var(--st-ink);} .qv marker .qv-accent {fill:var(--st-accent);} .qv marker .qv-muted {fill:var(--st-muted);}
+.qv .qv-source {font-size:.85em;line-height:1.75;color:var(--st-muted);margin-top:1.4rem;}
+.qv .qv-source a {display:inline;min-height:0;color:inherit;}
+.qv .qv-question p a,.qv .qv-question :is(li,td,th) a {display:inline;min-height:0;}
+.qv .qv-more {margin:.4rem 0 0;}
+@media print {.qv .qv-top{display:none}.qv .qv-figure{break-inside:avoid}.qv .qv-figure svg{min-width:0}}
+.qv .qv-question h3 {margin:1.6em 0 .4em;color:var(--st-accent);font-size:1em;font-weight:700;}
+/* Bold is kept for headings and one sentence per question (2026-12-20), so the answer stands out by size alone. */
+.qv .qv-answer {font-size:1.12em;}
+/* On a phone every table becomes a labelled list, so no column is cut off. The fixed tables keep their labels in a
+   column of their own; tables in an explanation have longer headings, so the label leads the line instead. */
+@media (max-width:640px) {
+  .qv :is(.qv-stack,.qv-rows) table {min-width:0;}
+  .qv :is(.qv-stack,.qv-rows) thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  .qv :is(.qv-stack,.qv-rows) :is(table,tbody,tr) {display:block;}
+  .qv :is(.qv-stack,.qv-rows) tbody tr {padding:.7em 0;border-bottom:1px solid var(--st-line);}
+  .qv :is(.qv-stack,.qv-rows) tbody tr:last-child {border-bottom:0;}
+  html .qv .qv-rows tbody :is(th,td) {display:block;padding:.15em 0;border:0;}
+  .qv .qv-rows tbody :is(th,td):not([data-label=""])::before {content:attr(data-label) "：";color:var(--st-muted);font-size:.88em;font-weight:400;}
+  html .qv .qv-stack tbody :is(th,td) {display:block;position:relative;padding:.15em 0 .15em 5.4em;border:0;}
+  .qv .qv-stack tbody :is(th,td)::before {content:attr(data-label);position:absolute;left:0;color:var(--st-muted);font-size:.88em;font-weight:400;}
+}
+
+/* Applied only to explicitly authorized teaching roots. */
+html .spec-teaching[data-spec-series] .st-terms { margin:.35rem 0 1rem; padding:.5rem .8rem; border-inline-start:3px solid var(--st-accent); background:var(--st-soft); font-size:.88em; color:var(--st-muted); }
+html .spec-teaching[data-spec-series] .st-terms > div { display:flex; flex-wrap:wrap; gap:.2em .7em; }
+html .spec-teaching[data-spec-series] .st-terms dt { font-weight:650; }
+html .spec-teaching[data-spec-series] .st-terms dd { margin:0; flex:1 1 14em; }
+html .spec-teaching[data-spec-series] {
+ --st-diagram-width:900px;
+ --st-paper:#f2f6f8; --st-surface:#fff; --st-ink:#192d40; --st-muted:#4c6479;
+ --st-line:#cbd9e3; --st-accent:#145f9d; --st-soft:#edf5fc;
+ --paper:var(--st-paper); --surface:var(--st-surface); --surface-2:var(--st-soft); --surface-alt:var(--st-soft);
+ --ink:var(--st-ink); --muted:var(--st-muted); --line:var(--st-line);
+ --accent:var(--st-accent); --accent-2:var(--st-accent); --soft:var(--st-soft); --blue-soft:var(--st-soft); --teal-soft:var(--st-soft);
+ --qr-paper:var(--st-paper); --qr-surface:var(--st-surface); --qr-ink:var(--st-ink); --qr-muted:var(--st-muted);
+ --qr-line:var(--st-line); --qr-accent:var(--st-accent); --qr-soft:var(--st-soft);
+ color:var(--st-ink); background:var(--st-paper); font-size:17px; line-height:1.9;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+html .spec-teaching[data-spec-series="nvme"] { --st-accent:#086b56; --st-soft:#e7f4ee; }
+@media(prefers-color-scheme:dark) {
+ html:not([data-theme="light"]) .spec-teaching { --st-paper:#101b26; --st-surface:#172635; --st-ink:#e5eef5; --st-muted:#b7c8d6; --st-line:#40566a; --st-accent:#81bdf0; --st-soft:#1b354b; }
+ html:not([data-theme="light"]) .spec-teaching[data-spec-series="nvme"] { --st-accent:#79d8b4; --st-soft:#173d32; }
+}
+html[data-theme="dark"] .spec-teaching { --st-paper:#101b26; --st-surface:#172635; --st-ink:#e5eef5; --st-muted:#b7c8d6; --st-line:#40566a; --st-accent:#81bdf0; --st-soft:#1b354b; }
+html[data-theme="dark"] .spec-teaching[data-spec-series="nvme"] { --st-accent:#79d8b4; --st-soft:#173d32; }
+.spec-teaching * { box-sizing:border-box; }
+.spec-teaching :is(h1,h2,h3,h4,h5,p,li,td,th,summary,strong,figcaption) { color:var(--st-ink); }
+.spec-teaching svg text { font-family:inherit; }
+.spec-teaching h1 { font-size:clamp(1.8rem,3.2vw,2.65rem); line-height:1.4; }
+.spec-teaching h2 { font-size:clamp(1.3rem,2.5vw,1.7rem); line-height:1.55; }
+.spec-teaching h3 { font-size:1.15rem; line-height:1.65; }
+.spec-teaching h4 { font-size:1rem; line-height:1.7; }
+.spec-teaching :is(h1,h2,h3,h4) { overflow-wrap:anywhere; }
+.spec-teaching p { margin:.7rem 0 1.15rem; }
+.spec-teaching :is(a,summary) { text-underline-offset:.2em; }
+.spec-teaching :focus-visible { outline:3px solid var(--st-accent); outline-offset:4px; }
+.spec-teaching :is(.qa-takeaway,.qa-answer-lead,.st-takeaway) { color:var(--st-ink); font-weight:650; font-size:1.06rem; line-height:1.9; }
+.spec-teaching :is(.qa-question,.qr-card,.guided-walk) { border:1px solid var(--st-line); border-radius:12px; background:var(--st-surface); padding:clamp(18px,3vw,30px); margin:1.8rem 0; }
+.spec-teaching :is(.qa-flow,.qr-note,.qr-observations,.st-context,.st-route) { background:var(--st-soft); border-left:4px solid var(--st-accent); padding:1rem 1.2rem; margin:1.4rem 0; }
+.spec-teaching :is(.qr-step,.qa-qid,.st-label) { color:var(--st-accent); font-weight:700; }
+.spec-teaching :is(.qa-citations,.qa-source-links,.qr-case-sources,.walk-source,.st-source) { font-size:.84rem; line-height:1.75; color:var(--st-muted); overflow-wrap:anywhere; }
+.spec-teaching :is(.qr-table,.table-wrap) { overflow-x:auto; margin:1.4rem 0; border-radius:7px; }
+.spec-teaching :is(th,td) { line-height:1.8; vertical-align:top; min-width:120px; }
+.spec-teaching :is(table,td) { background:var(--st-surface); }
+.spec-teaching th { background:var(--st-soft); }
+.spec-teaching .st-step { border-left:3px solid var(--st-line); padding:.6rem 1rem; margin:1.2rem 0; }
+.spec-teaching .st-step:target { border-left-color:var(--st-accent); background:var(--st-soft); }
+.spec-teaching .st-glossary { border:1px solid var(--st-line); padding:.7rem 1rem; margin:1.4rem 0; border-radius:8px; }
+.spec-teaching .st-glossary > summary { min-height:44px; cursor:pointer; }
+.spec-teaching .st-specs { display:flex; flex-wrap:wrap; gap:.4rem 1rem; color:var(--st-muted); font-size:.8rem; line-height:1.8; margin:1rem 0; }
+.spec-teaching .st-specs span { border-bottom:2px solid var(--st-accent); padding:.2rem 0; }
+@media(max-width:620px) { .spec-teaching :is(.qa-question,.qr-card,.guided-walk) { padding:16px; } .spec-teaching .diagram svg { min-width:var(--st-diagram-width); } }
+@media print {
+ .spec-teaching { --st-paper:#fff!important; --st-surface:#fff!important; --st-ink:#000!important; --st-muted:#333!important; --st-line:#999!important; --st-accent:#000!important; --st-soft:#fff!important; }
+ .spec-teaching details > * { display:block!important; }
+ .spec-teaching details::details-content { content-visibility:visible!important; }
+ .spec-teaching .st-step { break-inside:avoid; }
+}
+
+/* PCIe chapters: what they add to the shared teaching styles. Embedded in the standalone pages only. */
+.qv .qv-source p {margin:0;}
+.qv .qv-source ul {margin:.1rem 0 0;}
+.qv .qv-source li {margin:.1rem 0;}
+.qv .pc-check dt {font-weight:650;margin-top:1.2rem;}
+.qv .pc-check dd {margin:.3rem 0 0;}
+.qv .pc-next {padding:2rem 0;}
+.qv .pc-part {margin:2.4rem 0 .3rem;font-size:1.12em;}
+.qv .pc-part + .qv-list {margin-top:0;}
+.qv .pc-line {display:block;color:var(--st-muted);font-size:.9em;}
+</style></head><body class="qr-standalone">
+<div class="nvme-quickref nvme-qa spec-teaching qv" data-spec-series="pcie">
+<nav class="qv-top" aria-label="課程與版本"><a href="index.html">課程總覽</a><a href="performance.html">← 第 17 章</a><a href="address-translation.html">→ 第 19 章</a><a href="/pcie/device-sharing/zh-tw/">重點版</a><a href="/pcie/device-sharing/en/">Key points (English)</a><button type="button" data-theme-toggle>切換明暗</button></nav>
+<main id="content"><header><p class="qv-edition">PCIe 從零開始 · 第 18 章</p><h1>一個裝置，怎麼給好幾台虛擬機用</h1><p>到目前為止，一顆 SSD 只給一個作業系統用。這一章把它分給好幾台虛擬機：每台都覺得自己有一個 SSD，而且碰不到別人的資料。</p>
+<p>先記得三件事：Function 是裝置裡可以單獨設定的功能（<a href="config-space.html">第 2 章</a>）；軟體靠 BAR 給每個 Function 一塊位址（<a href="find-and-map.html">第 3 章</a>）；SSD 會自己讀寫主機的記憶體（<a href="dma-and-order.html">第 5 章</a>）。</p></header>
+<nav class="qv-list" aria-label="本章內容"><ol><li><a href="#story">情境</a></li><li><a href="#s-1">分成兩種：PF 和 VF</a></li><li><a href="#s-2">打開 VF，要先準備什麼</a></li><li><a href="#s-3">NVMe SSD 裡面怎麼分</a></li><li><a href="#s-4">分開了，還不等於隔離</a></li><li><a href="#s-5">換人用、重設，會影響誰</a></li><li><a href="#confuse">容易搞混</a></li><li><a href="#check">檢查自己</a></li></ol></nav>
+<section class="qv-question" id="story"><h2>情境</h2><p>一台伺服器跑三台虛擬機，共用一顆 SSD。管理虛擬機的軟體把每一次讀寫都攔下來，檢查之後代替虛擬機送出去。</p>
+<p>虛擬機越來越忙之後，SSD 還很閒，處理器卻先滿了：時間都花在攔截和轉送。直接把 SSD 交給其中一台，另外兩台就沒得用。</p>
+<p>比較好的做法是讓 SSD 自己分成好幾份。管理軟體只負責分配，分好之後，每台虛擬機直接用自己的那一份。</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 330" role="img" aria-labelledby="c18-f1-t"><title id="c18-f1-t">管理軟體透過 PF 分配，虛擬機各自直接使用 VF，中間要經過隔離檢查</title><defs><marker id="c18-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="c18-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="c18-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><rect x="10" y="14" width="170" height="62" rx="4" class="qv-box qv-soft"/><text x="95" y="50" text-anchor="middle" class="qv-text"><tspan x="95" dy="0">管理虛擬機的軟體</tspan></text><rect x="210" y="14" width="160" height="62" rx="4" class="qv-box "/><text x="290" y="50" text-anchor="middle" class="qv-text"><tspan x="290" dy="0">虛擬機甲</tspan></text><rect x="400" y="14" width="160" height="62" rx="4" class="qv-box "/><text x="480" y="50" text-anchor="middle" class="qv-text"><tspan x="480" dy="0">虛擬機乙</tspan></text><rect x="590" y="14" width="160" height="62" rx="4" class="qv-box "/><text x="670" y="50" text-anchor="middle" class="qv-text"><tspan x="670" dy="0">虛擬機丙</tspan></text><rect x="10" y="134" width="740" height="40" rx="4" class="qv-box qv-accent"/><text x="380" y="159" text-anchor="middle" class="qv-text"><tspan x="380" dy="0">3 隔離：位址要經過轉換和檢查，不能走到別人那裡</tspan></text><rect x="10" y="220" width="740" height="100" rx="4" class="qv-box "/><text x="24" y="240" text-anchor="start" class="qv-text qv-strong"><tspan x="24" dy="0">SSD</tspan></text><rect x="24" y="250" width="142" height="58" rx="4" class="qv-box qv-soft qv-over"/><text x="95" y="274" text-anchor="middle" class="qv-text"><tspan x="95" dy="0">PF</tspan><tspan x="95" dy="20">管理用的那一份</tspan></text><rect x="224" y="250" width="132" height="58" rx="4" class="qv-box qv-over"/><text x="290" y="284" text-anchor="middle" class="qv-text"><tspan x="290" dy="0">VF 1</tspan></text><rect x="414" y="250" width="132" height="58" rx="4" class="qv-box qv-over"/><text x="480" y="284" text-anchor="middle" class="qv-text"><tspan x="480" dy="0">VF 2</tspan></text><rect x="604" y="250" width="132" height="58" rx="4" class="qv-box qv-over"/><text x="670" y="284" text-anchor="middle" class="qv-text"><tspan x="670" dy="0">VF 3</tspan></text><path d="M95 76 L95 132" class="qv-line qv-l-ink" marker-end="url(#c18-f1-ink)"/><path d="M95 174 L95 248" class="qv-line qv-l-ink" marker-end="url(#c18-f1-ink)"/><text x="108" y="110" text-anchor="start" class="qv-text qv-strong"><tspan x="108" dy="0">1 分配</tspan></text><path d="M290 76 L290 132" class="qv-line qv-l-accent" marker-end="url(#c18-f1-accent)"/><path d="M290 174 L290 248" class="qv-line qv-l-accent" marker-end="url(#c18-f1-accent)"/><text x="303" y="110" text-anchor="start" class="qv-text qv-strong"><tspan x="303" dy="0">2 直接讀寫</tspan></text><path d="M480 76 L480 132" class="qv-line qv-l-accent" marker-end="url(#c18-f1-accent)"/><path d="M480 174 L480 248" class="qv-line qv-l-accent" marker-end="url(#c18-f1-accent)"/><path d="M670 76 L670 132" class="qv-line qv-l-accent" marker-end="url(#c18-f1-accent)"/><path d="M670 174 L670 248" class="qv-line qv-l-accent" marker-end="url(#c18-f1-accent)"/></svg></div><figcaption>圖 1：1 只在開始和調整時發生。2 是平常的讀寫，不經過管理軟體。3 是分給虛擬機之前一定要先準備好的。</figcaption></figure></section>
+<section class="qv-question" id="s-1"><h2>分成兩種：PF 和 VF</h2><p>這個做法叫 Single Root I/O Virtualization（SR-IOV）。它把 Function 分成兩種：</p>
+<div class="qr-table qv-table qv-rows" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col"></th><th scope="col">PF（Physical Function）</th><th scope="col">VF（Virtual Function）</th></tr></thead><tbody><tr><th scope="row" data-label="">是什麼</th><td data-label="PF（Physical Function）">完整的 Function，多了分出 VF 的能力</td><td data-label="VF（Virtual Function）">從 PF 分出來的精簡版</td></tr><tr><th scope="row" data-label="">通常給誰</th><td data-label="PF（Physical Function）">管理虛擬機的軟體</td><td data-label="VF（Virtual Function）">虛擬機</td></tr><tr><th scope="row" data-label="">自己有什麼</th><td data-label="PF（Physical Function）">完整的設定空間</td><td data-label="VF（Virtual Function）">讀寫資料要用的東西，例如佇列和中斷</td></tr><tr><th scope="row" data-label="">種類</th><td data-label="PF（Physical Function）">可以是 SSD、網路卡或其他</td><td data-label="VF（Virtual Function）">一定和它的 PF 同一種</td></tr></tbody></table></div>
+<p>虛擬機直接用 VF 讀寫資料，但是不應該直接改設定空間。設定的要求由管理軟體攔下來處理，不然一台虛擬機就可能影響別人。</p>
+<p>每個 PF 和 VF 都有自己的編號（Routing ID），送出的每個要求都帶著它。後面的隔離靠它認出是誰送的。</p><div class="qv-source"><p>想看規格原文</p><ul><li>為什麼要讓管理軟體退出讀寫：PCIe Base 6.0 §9.1（1434–1435 頁）</li><li>VF 給誰用，設定歸誰管：PCIe Base 6.0 §9.1（1437 頁）</li><li>VF 和 PF 同一種：PCIe Base 6.0 §9.1（1437 頁）</li><li>每一個都有自己的編號：PCIe Base 6.0 §9.1（1440 頁）</li></ul></div></section>
+<section class="qv-question" id="s-2"><h2>打開 VF，要先準備什麼</h2><p>VF 平常不存在。軟體在 PF 上打開之後，它們才會出現。打開之前要先決定三件事：</p>
+<ol><li>要幾個。VF 打開之後就不能改數量，要先全部關掉再改。</li><li>編號夠不夠。一個 Bus Number 最多放 256 個 Function，VF 太多時要用到下一個，上面的 Switch 也要先留好範圍。</li><li>位址夠不夠。軟體只給第一個 VF 起點，後面的一個接一個排下去，所以要一次留一整塊。</li></ol>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 220" role="img" aria-labelledby="c18-f2-t"><title id="c18-f2-t">PF 有自己的位址，VF 的位址從同一個起點一個接一個排下去</title><defs><marker id="c18-f2-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="c18-f2-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="c18-f2-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><rect x="10" y="60" width="170" height="60" rx="4" class="qv-box qv-soft"/><text x="95" y="85" text-anchor="middle" class="qv-text"><tspan x="95" dy="0">PF 的 BAR</tspan><tspan x="95" dy="20">指向自己的區域</tspan></text><rect x="10" y="140" width="170" height="60" rx="4" class="qv-box qv-accent"/><text x="95" y="165" text-anchor="middle" class="qv-text"><tspan x="95" dy="0">VF 的 BAR</tspan><tspan x="95" dy="20">只寫第一個的起點</tspan></text><rect x="330" y="20" width="180" height="40" rx="4" class="qv-box qv-soft"/><text x="420" y="45" text-anchor="middle" class="qv-text"><tspan x="420" dy="0">PF 的區域</tspan></text><rect x="330" y="90" width="130" height="50" rx="4" class="qv-box qv-accent"/><text x="395" y="120" text-anchor="middle" class="qv-text"><tspan x="395" dy="0">VF 1 的區域</tspan></text><rect x="460" y="90" width="130" height="50" rx="4" class="qv-box "/><text x="525" y="120" text-anchor="middle" class="qv-text"><tspan x="525" dy="0">VF 2 的區域</tspan></text><rect x="590" y="90" width="130" height="50" rx="4" class="qv-box "/><text x="655" y="120" text-anchor="middle" class="qv-text"><tspan x="655" dy="0">VF 3 的區域</tspan></text><path d="M180 80 L328 42" class="qv-line qv-l-ink" marker-end="url(#c18-f2-ink)"/><path d="M180 165 L328 120" class="qv-line qv-l-accent" marker-end="url(#c18-f2-accent)"/><text x="330" y="168" text-anchor="start" class="qv-text qv-muted"><tspan x="330" dy="0">每一塊一樣大，連在一起</tspan></text><text x="330" y="192" text-anchor="start" class="qv-text qv-muted"><tspan x="330" dy="0">留的空間要夠放全部的 VF</tspan></text></svg></div><figcaption>圖 2：VF 的位址設定放在 PF 裡，VF 自己沒有。記憶體區域的開關也只有一個，全部的 VF 一起開、一起關。</figcaption></figure>
+<p>打開之後還要等：通常至少 100 毫秒才能開始問 VF，1 秒之後還不正常回答，才能說它壞了。這和<a href="kinds-of-reset.html">第 13 章</a>重設之後的規則很像。</p><div class="qv-source"><p>想看規格原文</p><ul><li>在 PF 上打開，數量也在 PF 上設：PCIe Base 6.0 §9.2.1.1（1445 頁）</li><li>打開之後不能改數量：PCIe Base 6.0 §9.2.1.2（1446 頁）</li><li>Bus Number 要先留夠：PCIe Base 6.0 §9.2.1.2（1448 頁）</li><li>後面的 VF 怎麼排位址：PCIe Base 6.0 §9.2.1.1.1（1445 頁）</li><li>記憶體區域一起開關：PCIe Base 6.0 §9.1（1439 頁）</li><li>要等多久：PCIe Base 6.0 §9.3.3.3.1（1456 頁）</li></ul></div></section>
+<section class="qv-question" id="s-3"><h2>NVMe SSD 裡面怎麼分</h2><p>PCIe 只說每個 VF 是一個獨立的 Function。SSD 裡面的佇列、中斷和資料怎麼分，由 NVMe 規定。</p>
+<p>NVMe 把 PF 的控制器叫 Primary Controller，VF 的叫 Secondary Controller。SSD 支援 Virtualization Enhancements 這個選用功能時，佇列和中斷可以放在一起，由前者分給後者：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 300" role="img" aria-labelledby="c18-f3-t"><title id="c18-f3-t">主控制器從共用的佇列和中斷裡，分給每個次控制器；資料可以私有或共用</title><defs><marker id="c18-f3-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="c18-f3-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="c18-f3-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><rect x="10" y="20" width="200" height="70" rx="4" class="qv-box qv-soft"/><text x="110" y="50" text-anchor="middle" class="qv-text"><tspan x="110" dy="0">Primary Controller</tspan><tspan x="110" dy="20">（PF）負責分配</tspan></text><rect x="280" y="20" width="200" height="70" rx="4" class="qv-box "/><text x="380" y="50" text-anchor="middle" class="qv-text"><tspan x="380" dy="0">還沒分出去的</tspan><tspan x="380" dy="20">佇列和中斷</tspan></text><path d="M210 55 L278 55" class="qv-line qv-l-ink" marker-end="url(#c18-f3-ink)"/><rect x="550" y="10" width="200" height="60" rx="4" class="qv-box qv-accent"/><text x="650" y="35" text-anchor="middle" class="qv-text"><tspan x="650" dy="0">Secondary 1（VF 1）</tspan><tspan x="650" dy="20">佇列 5 對，中斷 5 個</tspan></text><rect x="550" y="90" width="200" height="60" rx="4" class="qv-box qv-accent"/><text x="650" y="115" text-anchor="middle" class="qv-text"><tspan x="650" dy="0">Secondary 2（VF 2）</tspan><tspan x="650" dy="20">佇列 2 對，中斷 2 個</tspan></text><path d="M480 45 L548 40" class="qv-line qv-l-accent" marker-end="url(#c18-f3-accent)"/><path d="M480 70 L548 116" class="qv-line qv-l-accent" marker-end="url(#c18-f3-accent)"/><text x="244" y="46" text-anchor="middle" class="qv-text qv-strong"><tspan x="244" dy="0">1</tspan></text><text x="514" y="34" text-anchor="middle" class="qv-text qv-strong"><tspan x="514" dy="0">2</tspan></text><rect x="280" y="200" width="140" height="50" rx="4" class="qv-box "/><text x="350" y="220" text-anchor="middle" class="qv-text"><tspan x="350" dy="0">資料區 A</tspan><tspan x="350" dy="20">只給 VF 1</tspan></text><rect x="445" y="200" width="140" height="50" rx="4" class="qv-box "/><text x="515" y="220" text-anchor="middle" class="qv-text"><tspan x="515" dy="0">資料區 B</tspan><tspan x="515" dy="20">兩個都能用</tspan></text><rect x="610" y="200" width="140" height="50" rx="4" class="qv-box "/><text x="680" y="220" text-anchor="middle" class="qv-text"><tspan x="680" dy="0">資料區 C</tspan><tspan x="680" dy="20">只給 VF 2</tspan></text><text x="10" y="214" text-anchor="start" class="qv-text qv-strong"><tspan x="10" dy="0">3 資料區（Namespace）</tspan></text><text x="10" y="236" text-anchor="start" class="qv-text qv-muted"><tspan x="10" dy="0">另外決定誰看得到</tspan></text><text x="280" y="280" text-anchor="start" class="qv-text qv-muted"><tspan x="280" dy="0">佇列和中斷的數量是舉例。</tspan></text></svg></div><figcaption>圖 3：1 PF 的控制器管理共用的資源，2 分給每個 VF，3 再決定每個 VF 看得到哪些資料區。</figcaption></figure>
+<p>這樣分配時，每個 VF 至少要兩對佇列：一對管理用，一對讀寫用。支援分配中斷的 SSD，還至少要給它一個中斷。不夠就不能上線。</p>
+<p>分配的順序是：先讓那個 VF 離線，分給它佇列和中斷，對它做一次 FLR，再讓它上線。少了中間的 FLR，虛擬機看到的中斷數量可能還是舊的。</p>
+<p>會影響整顆 SSD 的命令，例如刪除資料區，規格建議只讓 Primary Controller 做。</p><div class="qv-source"><p>想看規格原文</p><ul><li>主控制器分配資源：NVMe Base 2.4 §8.2.7（754–755 頁）</li><li>PF 和 VF 各是哪一種控制器：NVMe Base 2.4 §8.2.7（756 頁）</li><li>至少要兩對佇列：NVMe Base 2.4 §8.2.7.1（756 頁）</li><li>上線的順序：NVMe Base 2.4 §8.2.7.3（757 頁）</li><li>哪些命令只給主控制器：NVMe Base 2.4 §3.10（135 頁）</li><li>資料區可以私有，也可以共用：NVMe Base 2.4 §2.4.1（36 頁）</li></ul></div></section>
+<section class="qv-question" id="s-4"><h2>分開了，還不等於隔離</h2><p>分出 VF 只是讓每台虛擬機有自己的門。還有兩條路可以走到別人那裡：</p>
+<ol><li>讀寫到別人的記憶體。虛擬機給 SSD 的位址是它自己以為的位址，直接拿去用會寫錯地方。主機要有硬體認出是哪個 VF，再轉換和檢查位址，這是<a href="address-translation.html">第 19 章</a>的內容。</li><li>在 Switch 裡抄近路。Switch 只看位址轉送。VF 給的位址剛好落在旁邊另一個裝置的範圍時，封包會直接轉過去，根本不經過主機的檢查。</li></ol>
+<p>第二條路由 Access Control Services（ACS）管。它有好幾個開關，這裡用的是把鄰居之間的要求改成先往上送的那一個（P2P Request Redirect）：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 310" role="img" aria-labelledby="c18-f4-t"><title id="c18-f4-t">沒有 ACS 時封包在 Switch 裡直接轉到隔壁；打開之後先送回主機檢查</title><defs><marker id="c18-f4-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="c18-f4-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="c18-f4-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><text x="185" y="22" text-anchor="middle" class="qv-text qv-strong"><tspan x="185" dy="0">沒有打開 ACS</tspan></text><rect x="85" y="34" width="200" height="48" rx="4" class="qv-box qv-soft"/><text x="185" y="53" text-anchor="middle" class="qv-text"><tspan x="185" dy="0">主機</tspan><tspan x="185" dy="20">檢查位址</tspan></text><rect x="35" y="130" width="300" height="50" rx="4" class="qv-box "/><text x="185" y="160" text-anchor="middle" class="qv-text"><tspan x="185" dy="0">Switch</tspan></text><rect x="20" y="242" width="140" height="52" rx="4" class="qv-box "/><text x="90" y="273" text-anchor="middle" class="qv-text"><tspan x="90" dy="0">SSD 的 VF</tspan></text><rect x="210" y="242" width="140" height="52" rx="4" class="qv-box "/><text x="280" y="273" text-anchor="middle" class="qv-text"><tspan x="280" dy="0">另一個裝置</tspan></text><path d="M90 242 L90 182" class="qv-line qv-l-ink" marker-end="url(#c18-f4-ink)"/><path d="M110 180 L110 206 L252 206 L252 240" class="qv-line qv-l-ink" marker-end="url(#c18-f4-ink)"/><text x="185" y="200" text-anchor="middle" class="qv-text"><tspan x="185" dy="0">直接轉過去</tspan></text><text x="575" y="22" text-anchor="middle" class="qv-text qv-strong"><tspan x="575" dy="0">打開 ACS</tspan></text><rect x="475" y="34" width="200" height="48" rx="4" class="qv-box qv-accent"/><text x="575" y="53" text-anchor="middle" class="qv-text"><tspan x="575" dy="0">主機</tspan><tspan x="575" dy="20">檢查位址</tspan></text><rect x="425" y="130" width="300" height="50" rx="4" class="qv-box "/><text x="575" y="160" text-anchor="middle" class="qv-text"><tspan x="575" dy="0">Switch</tspan></text><rect x="410" y="242" width="140" height="52" rx="4" class="qv-box "/><text x="480" y="273" text-anchor="middle" class="qv-text"><tspan x="480" dy="0">SSD 的 VF</tspan></text><rect x="600" y="242" width="140" height="52" rx="4" class="qv-box "/><text x="670" y="273" text-anchor="middle" class="qv-text"><tspan x="670" dy="0">另一個裝置</tspan></text><path d="M480 242 L480 182" class="qv-line qv-l-accent" marker-end="url(#c18-f4-accent)"/><path d="M520 130 L520 84" class="qv-line qv-l-accent" marker-end="url(#c18-f4-accent)"/><path d="M630 82 L630 128" class="qv-line qv-l-ink qv-dashed" marker-end="url(#c18-f4-ink)"/><path d="M670 180 L670 240" class="qv-line qv-l-ink qv-dashed" marker-end="url(#c18-f4-ink)"/><text x="510" y="112" text-anchor="end" class="qv-text"><tspan x="510" dy="0">1 先送上去</tspan></text><text x="640" y="112" text-anchor="start" class="qv-text"><tspan x="640" dy="0">2 允許才送下來</tspan></text></svg></div><figcaption>圖 4：左邊的封包沒有經過檢查就到了隔壁。右邊的先往上送，由主機決定放行還是擋下。</figcaption></figure>
+<p>ACS 預設是關的。把 VF 交給虛擬機之前，要確認從主機到 SSD，路上的 Switch 和 Root Port 都支援並打開它。SSD 的各個 Function 如果可以直接互傳，SSD 自己也要打開。</p>
+<p>還有一種封包，ACS 大多管不到：Multicast。它寫一次，就由 Switch 複製給好幾個裝置，有自己的一套允許名單。</p><div class="qv-source"><p>想看規格原文</p><ul><li>為什麼會走錯，誰要先檢查：PCIe Base 6.0 §6.12.3（758 頁）</li><li>打開之後，先往上送：PCIe Base 6.0 §6.12.1.1（753 頁）</li><li>預設是關的，Multicast 不歸它管：PCIe Base 6.0 §6.12（752 頁）</li><li>Multicast 怎麼分組和檢查：PCIe Base 6.0 §6.14（765 頁）</li></ul></div></section>
+<section class="qv-question" id="s-5"><h2>換人用、重設，會影響誰</h2><p>一台虛擬機關掉之後，它的 VF 可以交給下一台。交出去之前要先重設，清掉前一個使用者留下的狀態。重設哪一個，結果差很多：</p>
+<div class="qr-table qv-table qv-rows" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col">做什麼</th><th scope="col">那個 VF</th><th scope="col">其他 VF</th></tr></thead><tbody><tr><th scope="row" data-label="做什麼">對一個 VF 做 FLR</th><td data-label="那個 VF">狀態清掉，但是還在，位址也不變</td><td data-label="其他 VF">不受影響</td></tr><tr><th scope="row" data-label="做什麼">對 PF 做 FLR</th><td data-label="那個 VF">消失</td><td data-label="其他 VF">全部消失</td></tr><tr><th scope="row" data-label="做什麼">Hot Reset 或重新供電</th><td data-label="那個 VF">消失</td><td data-label="其他 VF">全部消失</td></tr><tr><th scope="row" data-label="做什麼">重設 PF 裡的 NVMe 控制器（用上面的方法分配時）</th><td data-label="那個 VF">離線</td><td data-label="其他 VF">全部離線</td></tr></tbody></table></div>
+<p>所以 <strong>PF 出問題，所有虛擬機都會一起受影響</strong>。平常只對 VF 做重設；要動 PF，先把虛擬機移走或停下來。</p>
+<p>FLR 清的是控制器的狀態，不是 SSD 裡存的資料。換人用之前，資料區要另外處理。</p><div class="qv-source"><p>想看規格原文</p><ul><li>只重設一個 VF：PCIe Base 6.0 §9.2.2.2（1449 頁）</li><li>重設 PF，VF 都消失：PCIe Base 6.0 §9.2.2.3（1449 頁）</li><li>Hot Reset 也一樣：PCIe Base 6.0 §9.2.2.1（1449 頁）</li><li>主控制器重設，其他都離線：NVMe Base 2.4 §8.2.7.3（758 頁）</li></ul></div></section>
+<section class="qv-question" id="confuse"><h2>容易搞混</h2><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">VF 是軟體模擬出來的</th><td data-label="其實">它是 SSD 真的提供的 Function，有自己的編號和佇列</td></tr><tr><th scope="row" data-label="容易以為">有了 VF，虛擬機之間就隔離了</th><td data-label="其實">還要轉換位址，也要打開路上每一段的 ACS</td></tr><tr><th scope="row" data-label="容易以為">VF 不夠用，隨時多開幾個</th><td data-label="其實">要先把全部的 VF 關掉，才能改數量</td></tr><tr><th scope="row" data-label="容易以為">對 PF 做 FLR，只影響管理軟體</th><td data-label="其實">所有的 VF 都會消失</td></tr><tr><th scope="row" data-label="容易以為">FLR 之後，SSD 裡的資料也清掉了</th><td data-label="其實">只清掉狀態。存進去的資料還在</td></tr></tbody></table></div></section>
+<section class="qv-question" id="check"><h2>檢查自己</h2><dl class="pc-check"><dt>三台虛擬機各用一個 VF，其中一台的 VF 卡住了。要重設什麼？</dt><dd>對那個 VF 做 FLR。它的位址不變，其他兩台不受影響。</dd><dt>SSD 支援 SR-IOV，主機也會轉換位址，但是中間有一個不支援 ACS 的 Switch。可以放心把 VF 交給虛擬機嗎？</dt><dd>不行。封包可能在 Switch 裡直接轉到隔壁的裝置，沒有經過主機的檢查。</dd><dt>剛打開 VF，馬上讀它的設定空間，沒有得到正常的回答。是壞了嗎？</dt><dd>還不能這樣說。通常要先等 100 毫秒，1 秒之後還不正常回答才算。</dd></dl></section>
+<section class="pc-next"><h2>下一章</h2><p>這一章說主機會「認出是誰，再轉換位址」。<a href="address-translation.html">第 19 章</a>看它怎麼做：每次都查表會變慢，所以裝置可以自己先把答案記起來，還要知道答案什麼時候過期。</p></section></main>
+<nav class="qv-top" aria-label="前後章節"><a href="index.html">課程總覽</a><a href="performance.html">← 第 17 章</a><a href="address-translation.html">→ 第 19 章</a></nav></div>
+<script>
+(function(){
+ const id=location.hash.slice(1),old=/^(q-\d{3})-a-\d{2}$/.exec(id);
+ if(old&&!document.getElementById(id))location.replace('#'+old[1]);
+ const toggle=document.querySelector('[data-theme-toggle]'),root=document.documentElement;
+ if(toggle)toggle.addEventListener('click',()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';});
+ const input=document.getElementById('qa-search');if(!input)return;
+ const list=document.getElementById('qa-results'),browse=document.getElementById('qa-browse'),count=document.getElementById('qa-count');
+ const items=[...list.children].map(el=>[el,el.textContent.toLowerCase()]);
+ input.closest('.qa-controls').hidden=false;
+ function search(){
+  const words=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let found=0;
+  items.forEach(([el,text])=>{const hit=words.every(word=>text.includes(word));el.hidden=!hit;found+=hit;});
+  list.hidden=!words.length;browse.hidden=!!words.length;count.textContent=words.length?found+' / '+items.length:'';
+ }
+ input.addEventListener('input',search);search();
+})();
+</script>
+</body></html>

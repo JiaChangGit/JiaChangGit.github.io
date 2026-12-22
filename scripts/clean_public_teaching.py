@@ -5,8 +5,6 @@ import argparse
 from pathlib import Path
 import re
 
-WALK_COMMENT = re.compile(r'<!--\s*(?:pcie-walk:[^<>\r\n]*|/pcie-walk)\s*-->')
-SOURCE_CLAIMS = re.compile(r'\sdata-source-claims="[^"]*"')
 REPORT_COMMENT = re.compile(
     r'<!--\s*(?:(?:claim|figure-table):(?:PCIE14|NVMCS13)-[A-Z0-9-]+'
     r'|qa:(?:pcie-transport-1\.4|nvm-command-set-1\.3)-[a-z0-9-]+)\s*-->'
@@ -25,17 +23,10 @@ def clean(site: Path, *, check: bool = False) -> list[str]:
     changed = []
     for path in site.rglob('*.html'):
         rel = path.relative_to(site).as_posix()
-        is_pcie = rel.startswith('DOCS/pcie-course/') or bool(
-            re.fullmatch(r'pcie/chapter-\d+-(?:en|zh-tw)/index\.html', rel)
-        )
-        if not is_pcie and rel not in REPORT_PAGES:
+        if rel not in REPORT_PAGES:
             continue
         original = path.read_text(encoding='utf-8')
-        text = original
-        if is_pcie:
-            text = SOURCE_CLAIMS.sub('', WALK_COMMENT.sub('', text))
-        if rel in REPORT_PAGES:
-            text = REPORT_COMMENT.sub('', text)
+        text = REPORT_COMMENT.sub('', original)
         if text != original:
             changed.append(rel)
             if not check:

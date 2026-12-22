@@ -7,24 +7,20 @@ on:
       - ".ai/spec-teaching/**"
       - "assets/css/spec-teaching.css"
       - "scripts/spec_teaching.py"
-      - "scripts/spec_terms.py"
       - "scripts/run_project_checks.py"
       - "scripts/package_spec_teaching_toolkit.py"
       - "scripts/verify_teaching_bundle.py"
       - "scripts/validate_public_teaching.py"
       - "DOCS/pcie-course/**"
-      - "_posts/*pcie-chapter*.md"
-      - "docs/pcie-course-plan.md"
+      - "_posts/*-pcie-*.md"
+      - "_pages/pcie-*.html"
+      - "assets/css/pcie-course.css"
       - "scripts/build_pcie_course.py"
-      - "scripts/validate_pcie_course.py"
-      - "scripts/validate_pcie_examples.py"
-      - "tests/test_pcie_examples.py"
-      - "tests/test_spec_terms.py"
+      - "scripts/pcie_chapter.py"
+      - "scripts/pcie_sources.py"
+      - "scripts/nvme_qa_volume.py"
+      - "tests/test_pcie_course.py"
       - "tests/test_spec_teaching.py"
-      - "scripts/pcie_teaching.py"
-      - "scripts/validate_pcie_teaching.py"
-      - "scripts/check_pcie_browser.cjs"
-      - "tests/test_pcie_teaching.py"
       - ".github/workflows/pcie-course-check.yml"
   pull_request:
     paths:
@@ -32,24 +28,20 @@ on:
       - ".ai/spec-teaching/**"
       - "assets/css/spec-teaching.css"
       - "scripts/spec_teaching.py"
-      - "scripts/spec_terms.py"
       - "scripts/run_project_checks.py"
       - "scripts/package_spec_teaching_toolkit.py"
       - "scripts/verify_teaching_bundle.py"
       - "scripts/validate_public_teaching.py"
       - "DOCS/pcie-course/**"
-      - "_posts/*pcie-chapter*.md"
-      - "docs/pcie-course-plan.md"
+      - "_posts/*-pcie-*.md"
+      - "_pages/pcie-*.html"
+      - "assets/css/pcie-course.css"
       - "scripts/build_pcie_course.py"
-      - "scripts/validate_pcie_course.py"
-      - "scripts/validate_pcie_examples.py"
-      - "tests/test_pcie_examples.py"
-      - "tests/test_spec_terms.py"
+      - "scripts/pcie_chapter.py"
+      - "scripts/pcie_sources.py"
+      - "scripts/nvme_qa_volume.py"
+      - "tests/test_pcie_course.py"
       - "tests/test_spec_teaching.py"
-      - "scripts/pcie_teaching.py"
-      - "scripts/validate_pcie_teaching.py"
-      - "scripts/check_pcie_browser.cjs"
-      - "tests/test_pcie_teaching.py"
       - ".github/workflows/pcie-course-check.yml"
   workflow_dispatch:
 
@@ -65,9 +57,7 @@ jobs:
       - name: Check generated course and example evidence
         run: |
           python3 -B scripts/build_pcie_course.py --check
-          python3 -B scripts/validate_pcie_course.py
-          python3 -B scripts/validate_pcie_teaching.py
-          python3 -B scripts/validate_pcie_examples.py
+          python3 -B scripts/pcie_sources.py --check
           python3 -B scripts/validate_public_teaching.py
           python3 -B -m unittest discover -s tests -p 'test_pcie*.py' -v
           python3 -B -m unittest discover -s tests -p 'test_spec*.py' -v

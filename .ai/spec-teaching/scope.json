@@ -6,16 +6,15 @@
   "series": {
     "pcie": {
       "accent": "blue",
-      "existing_chapters": [
-        0,
-        13
+      "chapters": [
+        1,
+        20
       ],
-      "expand_to": "PCI Express Base Specification Revision 6.0, including appendices",
       "path_prefixes": [
         "DOCS/pcie-course/"
       ],
       "post_patterns": [
-        "*-pcie-chapter-*.md"
+        "*-pcie-*.md"
       ]
     },
     "nvme_questions": {

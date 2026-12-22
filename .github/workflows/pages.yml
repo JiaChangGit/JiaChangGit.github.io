@@ -48,9 +48,7 @@ jobs:
       - name: Verify PCIe course and worked example
         run: |
           python3 -B scripts/build_pcie_course.py --check
-          python3 -B scripts/validate_pcie_course.py
-          python3 -B scripts/validate_pcie_teaching.py
-          python3 -B scripts/validate_pcie_examples.py
+          python3 -B scripts/pcie_sources.py --check
           python3 -B scripts/validate_public_teaching.py
 
       - name: Build with Jekyll
@@ -67,19 +65,16 @@ jobs:
         run: |
           python3 -B scripts/validate_public_teaching.py --site-dir _site
           python3 -B - <<'PY'
-          import json
+          import re
           from pathlib import Path
-          curriculum = json.loads(Path('.ai/pcie-course/curriculum.json').read_text(encoding='utf-8'))
-          expected = [Path('_site/DOCS/pcie-course/index.html')]
-          for chapter in curriculum['chapters']:
-              if chapter['status'] != 'ready':
-                  continue
-              number = chapter['number']
-              expected.append(Path(f'_site/DOCS/pcie-course/chapter-{number}.html'))
-              expected.extend(Path(f'_site/pcie/chapter-{number}-{language}/index.html') for language in ('zh-tw', 'en'))
+          expected = [Path('_site') / path for path in sorted(Path('DOCS/pcie-course').glob('*.html'))]
+          for page in [*Path('_posts').glob('*-pcie-*.md'), *Path('_pages').glob('pcie-*.html')]:
+              address = re.search(r'^permalink: (/pcie/\S+/)$', page.read_text(encoding='utf-8'), re.M)
+              if address:
+                  expected.append(Path('_site' + address[1]) / 'index.html')
           missing = [str(path) for path in expected if not path.is_file()]
-          if missing:
-              raise SystemExit('Missing published PCIe pages: ' + ', '.join(missing))
+          if missing or len(expected) != 175:
+              raise SystemExit(f'Expected 175 published PCIe pages, found {len(expected) - len(missing)}. Missing: ' + ', '.join(missing))
           print(f'Verified {len(expected)} published PCIe pages.')
           PY
 

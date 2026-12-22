@@ -9,9 +9,7 @@ import sys
 
 CHECKS = {
  'pcie_build':['scripts/build_pcie_course.py','--check'],
- 'pcie_evidence':['scripts/validate_pcie_course.py'],
- 'pcie_guides':['scripts/validate_pcie_teaching.py'],
- 'pcie_examples':['scripts/validate_pcie_examples.py'],
+ 'pcie_sources':['scripts/pcie_sources.py','--check'],
  'nvme_questions':['scripts/build_nvme_question_bank.py','--check'],
  'nvme_question_sources':['scripts/nvme_qa_sources.py','--check'],
  'nvme_figures':['scripts/build_nvme_quickref.py','--check'],

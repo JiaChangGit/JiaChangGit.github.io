@@ -14,8 +14,8 @@ explanation is a small Markdown subset plus two figure fences, so figures stay t
     ```bits CAPTION          one register row; each line is "31:24 NAME VALUE" or "0 NAME VALUE"
     ```draw WIDTH HEIGHT | ALT TEXT
     box ID X Y W H "line 1\\nline 2" [soft|accent|dash]
-    line X1 Y1 X2 Y2 [arrow] [dash] [accent|muted]
-    text X Y "line 1\\nline 2" [start|middle|end] [muted|strong|accent]
+    line X1 Y1 X2 Y2 [X3 Y3 ...] [arrow|both] [dash] [accent|muted]     both: a head at each end
+    text X Y "line 1\\nline 2" [start|middle|end] [muted|strong|accent] [small]
     caption ...
     ```
 
@@ -125,18 +125,24 @@ def draw(header: str, body: list[str], key: str) -> str:
                 rows = text.count('\\n') + 1
                 parts.append(_lines(x + w / 2, y + h / 2 - (rows - 1) * 10 + 5, text, 'middle', 'qv-text'))
         elif kind == 'line':
-            x1, y1, x2, y2, *style = args
+            style = [word for word in args if not re.fullmatch(r'-?[\d.]+', word)]
+            numbers = args[:len(args) - len(style)]
+            if len(numbers) < 4 or len(numbers) % 2 or numbers + style != args or set(style) - {'arrow', 'both', 'dash', 'accent', 'muted'}:
+                raise ValueError(f'Unreadable line: {line!r}')
             tone = next((s for s in style if s in ('accent', 'muted')), 'ink')
-            end = f' marker-end="url(#{key}-{tone})"' if 'arrow' in style else ''
-            parts.append(f'<path d="M{x1} {y1} L{x2} {y2}" class="qv-line qv-l-{tone}{" qv-dashed" if "dash" in style else ""}"{end}/>')
+            end = f' marker-end="url(#{key}-{tone})"' if {'arrow', 'both'} & set(style) else ''
+            end += f' marker-start="url(#{key}-{tone})"' if 'both' in style else ''
+            path = ' L'.join(f'{x} {y}' for x, y in zip(numbers[::2], numbers[1::2]))
+            parts.append(f'<path d="M{path}" class="qv-line qv-l-{tone}{" qv-dashed" if "dash" in style else ""}"{end}/>')
         elif kind == 'text':
             x, y, text, *style = args
             anchor = next((s for s in style if s in ('start', 'middle', 'end')), 'start')
-            tone = ' '.join('qv-' + s for s in style if s in ('muted', 'strong', 'accent'))
+            tone = ' '.join('qv-' + s for s in style if s in ('muted', 'strong', 'accent', 'small'))
             parts.append(_lines(float(x), float(y), text, anchor, f'qv-text {tone}'.strip()))
         else:
             raise ValueError(f'Unknown drawing command: {line!r}')
-    return _svg(width, height, alt.strip(), parts, caption, key)
+    figure = _svg(width, height, alt.strip(), parts, caption, key)
+    return figure.replace('orient="auto"', 'orient="auto-start-reverse"') if 'marker-start' in figure else figure
 
 
 def bits(caption: str, body: list[str], key: str, lang: str) -> str:

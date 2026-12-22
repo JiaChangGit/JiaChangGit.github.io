@@ -1,227 +1,165 @@
 <!doctype html>
-<html lang="zh-Hant-TW">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="data:,">
-  <meta name="theme-color" content="#f2f6f8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#101b26" media="(prefers-color-scheme: dark)">
-  <meta name="description" content="先建立系統觀，再依角色、流程與規格圖表深入各領域。Chapter 0–37 依 PCI Express Base 6.0 全文及附錄安排主題導讀；逐條涵蓋狀態另由規格對照表追蹤，主題導讀不等於完整條文已全部帶讀。">
-  <title>PCIe 系統觀與規格閱讀課程 · PCIe 系統與規格閱讀</title>
-  <style>
-/* Every selector is scoped so the same reading styles can be embedded in Jekyll. */
-.pcie-surface {
-  --paper: #f2f6f8;
-  --surface: #ffffff;
-  --surface-alt: #f4f8fb;
-  --ink: #192d40;
-  --muted: #4c6479;
-  --accent: #145f9d;
-  --accent-2: #0b756c;
-  --line: #cbd9e3;
-  --blue-soft: #edf5fc;
-  --teal-soft: #edf8f5;
-  --warm-soft: #fff7e8;
-  --warm-ink: #775016;
-  --focus: #95530c;
-  --radius: 14px;
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-  font-size: 17px;
-  line-height: 1.85;
-  -webkit-text-size-adjust: 100%;
-  color-scheme: light dark;
-  overflow-wrap: break-word;
-}
-.pcie-surface *, .pcie-surface *::before, .pcie-surface *::after { box-sizing: border-box; }
-.pcie-surface a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .2em; display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
-.pcie-surface a:hover { text-decoration-thickness: 2px; }
-.pcie-surface :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 3px; }
-.pcie-surface [id] { scroll-margin-top: 28px; }
-.pcie-surface .skip-link { position: absolute; left: 16px; top: -100px; padding: .5rem 1rem; background: var(--surface); z-index: 20; }
-.pcie-surface .skip-link:focus { top: 12px; }
-.pcie-surface .site-shell { width: min(100% - 56px, 1360px); margin: 0 auto; }
-.pcie-surface .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: max(22px, env(safe-area-inset-top)) 0 18px; border-bottom: 1px solid var(--line); }
-.pcie-surface .topbar a { font-size: .88rem; text-decoration: none; }
-.pcie-surface .series-name { font-weight: 750; letter-spacing: .04em; gap: 12px; }
-.pcie-surface .series-name span { color: var(--muted); font-weight: 450; letter-spacing: .02em; }
-.pcie-surface .page-header { padding: 50px 0 36px; max-width: 1050px; }
-.pcie-surface .eyebrow { font-size: .76rem; font-weight: 750; letter-spacing: .14em; color: var(--accent-2); margin: 0 0 15px; }
-.pcie-surface h1 { font-size: clamp(2rem, 3.4vw, 3.2rem); line-height: 1.35; letter-spacing: -.025em; font-weight: 750; margin: 0 0 20px; max-width: 24em; text-wrap: balance; }
-.pcie-surface .header-description { max-width: 49em; color: var(--muted); font-size: 1.08rem; line-height: 1.8; margin: 0; }
-.pcie-surface .edition { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 22px; font-size: .78rem; color: var(--muted); }
-.pcie-surface .reading-layout { display: grid; gap: 30px; align-items: start; padding-bottom: 48px; }
-.pcie-surface .toc-panel { border-top: 3px solid var(--accent-2); border-bottom: 1px solid var(--line); padding: 14px 0; }
-.pcie-surface .toc-label { margin: 0 0 9px; font-size: .74rem; font-weight: 750; letter-spacing: .12em; color: var(--muted); }
-.pcie-surface .toc-panel ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 20px; list-style: none; padding: 0; margin: 0; }
-.pcie-surface .toc-panel a { width: 100%; font-size: .84rem; line-height: 1.55; color: var(--muted); text-decoration: none; padding: 8px 0; }
-.pcie-surface .toc-panel a:hover { color: var(--accent); text-decoration: underline; }
-.pcie-surface main { min-width: 0; }
-.pcie-surface .lesson { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(24px, 4vw, 54px); }
-.pcie-surface .lesson > :first-child { margin-top: 0; }
-.pcie-surface .lesson > section { margin-top: 3.1rem; }
-.pcie-surface .lesson > section:first-child { margin-top: 0; }
-.pcie-surface .lesson > section + section { border-top: 1px solid var(--line); padding-top: 2.7rem; }
-.pcie-surface h2 { font-size: 1.6rem; line-height: 1.55; letter-spacing: -.015em; margin: 0 0 1.2rem; font-weight: 700; }
-.pcie-surface h3 { font-size: 1.17rem; line-height: 1.6; margin: 2rem 0 .7rem; font-weight: 700; }
-.pcie-surface h4 { font-size: 1rem; line-height: 1.7; margin: 1.6rem 0 .5rem; }
-.pcie-surface p, .pcie-surface ul, .pcie-surface ol, .pcie-surface dl, .pcie-surface blockquote { max-width: 76ch; }
-.pcie-surface p { margin: .85rem 0 1.1rem; }
-.pcie-surface ul, .pcie-surface ol { padding-left: 1.45rem; margin: .8rem 0 1.3rem; }
-.pcie-surface li { margin: .45rem 0; padding-left: .12rem; }
-.pcie-surface li::marker { color: var(--accent-2); }
-.pcie-surface strong { font-weight: 700; }
-.pcie-surface code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: .87em; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 4px; padding: .08em .28em; overflow-wrap: anywhere; }
-.pcie-surface pre { overflow-x: auto; padding: 1rem; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 8px; font-size: .88rem; line-height: 1.7; }
-.pcie-surface pre code { background: none; border: 0; padding: 0; }
-.pcie-surface blockquote { margin: 1.3rem 0; padding: .2rem 1.3rem; border-left: 3px solid var(--accent-2); color: var(--muted); }
-.pcie-surface .lead { font-size: 1.08rem; line-height: 1.95; }
-.pcie-surface .question { color: var(--accent); font-weight: 700; }
-.pcie-surface .answer { margin-top: 1rem; }
-.pcie-surface .question .answer { font-weight: 400; color: var(--ink); }
-.pcie-surface details.question > :not(summary) { font-weight: 400; color: var(--ink); }
-.pcie-surface .term-note { color: var(--muted); font-size: .88rem; padding-left: 1rem; border-left: 2px solid var(--line); margin: 1rem 0 1.4rem; }
-.pcie-surface .example, .pcie-surface .note, .pcie-surface .takeaway { border: 1px solid var(--line); border-left: 4px solid var(--accent-2); border-radius: 0 10px 10px 0; background: var(--teal-soft); padding: 1rem 1.3rem; margin: 1.6rem 0; }
-.pcie-surface .example > :first-child, .pcie-surface .note > :first-child, .pcie-surface .takeaway > :first-child { margin-top: 0; }
-.pcie-surface .example > :last-child, .pcie-surface .note > :last-child, .pcie-surface .takeaway > :last-child { margin-bottom: 0; }
-.pcie-surface .note { border-left-color: var(--accent); background: var(--blue-soft); }
-.pcie-surface .takeaway { font-weight: 600; }
-.pcie-surface .table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1.5rem 0; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
-.pcie-surface table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .9rem; line-height: 1.75; text-align: left; }
-.pcie-surface caption { text-align: left; padding: 12px 16px; font-weight: 650; color: var(--ink); background: var(--surface-alt); border-bottom: 1px solid var(--line); }
-.pcie-surface th, .pcie-surface td { padding: 13px 16px; vertical-align: top; border-bottom: 1px solid var(--line); min-width: 9em; }
-.pcie-surface th { font-weight: 650; color: var(--ink); background: var(--blue-soft); }
-.pcie-surface thead th { position: sticky; top: 0; z-index: 2; }
-.pcie-surface tbody th, .pcie-surface tbody td:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface-alt); }
-.pcie-surface thead th:first-child { left: 0; z-index: 3; }
-.pcie-surface tbody tr:last-child td, .pcie-surface tbody tr:last-child th { border-bottom: 0; }
-.pcie-surface td p, .pcie-surface th p { margin: .2rem 0 .5rem; }
-.pcie-surface .field { font-family: "SFMono-Regular", Consolas, monospace; color: var(--accent); overflow-wrap: anywhere; }
-.pcie-surface figure { margin: 1.6rem 0; }
-.pcie-surface .diagram { padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-alt); }
-.pcie-surface svg { display: block; width: 100%; height: auto; max-width: 100%; color: var(--ink); }
-.pcie-surface svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
-.pcie-surface .diagram .box { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
-.pcie-surface .diagram .arrow { fill: none; stroke: var(--accent); stroke-width: 2; }
-.pcie-surface .diagram svg[aria-labelledby="journey-title journey-desc"] text,
-.pcie-surface .diagram svg[aria-labelledby="msix-title msix-desc"] text { fill: var(--ink); font-size: 18px; }
-.pcie-surface figcaption { color: var(--muted); font-size: .85rem; line-height: 1.75; margin-top: 12px; }
-.pcie-surface details { border: 1px solid var(--line); border-radius: 9px; background: var(--surface-alt); padding: 0 18px; margin: 1.2rem 0; }
-.pcie-surface summary { cursor: pointer; min-height: 44px; padding: 12px 0; font-weight: 650; line-height: 1.65; }
-.pcie-surface summary::marker { color: var(--accent-2); }
-.pcie-surface details[open] { padding-bottom: 8px; }
-.pcie-surface details[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 12px; }
-.pcie-surface .source-note { background: transparent; font-size: .84rem; color: var(--muted); }
-.pcie-surface .source-note summary { font-weight: 500; }
-.pcie-surface .source-ref { font-size: .81rem; color: var(--muted); }
-.pcie-surface .route { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 0; margin: 1.5rem 0; list-style-position: inside; max-width: none; }
-.pcie-surface .route > li { margin: 0; padding: 15px; border: 1px solid var(--line); border-top: 3px solid var(--accent-2); border-radius: 7px; background: var(--surface-alt); font-size: .88rem; }
-.pcie-surface .steps > li { margin: 1rem 0; padding-left: .3rem; }
-.pcie-surface .route > li::marker, .pcie-surface .steps > li::marker { font-weight: 750; }
-.pcie-surface :target { outline: 2px solid var(--accent-2); outline-offset: 7px; }
-.pcie-surface main:target { outline: none; }
-.pcie-surface .bottom-nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 24px 4px 0; font-size: .88rem; }
-.pcie-surface .page-footer { border-top: 1px solid var(--line); padding: 22px 0 38px; font-size: .78rem; color: var(--muted); }
-.pcie-surface .page-footer p { margin: .3rem 0; }
-.pcie-surface .chapter-list { display: grid; gap: 18px; margin-top: 1.5rem; }
-.pcie-surface .chapter-card { padding: 21px 24px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-.pcie-surface .chapter-card.ready { border-top: 4px solid var(--accent-2); background: var(--teal-soft); }
-.pcie-surface .chapter-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: .75rem; color: var(--muted); font-weight: 650; }
-.pcie-surface .status { padding: 2px 9px; border: 1px solid var(--line); border-radius: 4px; }
-.pcie-surface .ready .status { color: var(--accent-2); border-color: var(--accent-2); }
-.pcie-surface .chapter-card h3 { font-size: 1.15rem; margin: 10px 0 8px; }
-.pcie-surface .chapter-card h3 a { min-height: 44px; }
-.pcie-surface .chapter-card .chapter-question { margin: 0 0 10px; color: var(--muted); font-size: .94rem; }
-.pcie-surface .chapter-card ul { font-size: .9rem; margin: .6rem 0; }
-.pcie-surface .prerequisites { font-size: .8rem; color: var(--muted); margin-bottom: 0; }
-.pcie-surface .start-link { padding: 9px 18px; border-radius: 6px; background: var(--accent); color: var(--surface); text-decoration: none; font-weight: 650; }
-@media (min-width: 1200px) {
-  .pcie-surface .reading-layout { grid-template-columns: 232px minmax(0, 1fr); gap: 38px; }
-  .pcie-surface .toc-panel { position: sticky; top: calc(24px + env(safe-area-inset-top)); }
-  .pcie-surface .toc-panel ol { display: block; }
-  .pcie-surface .toc-panel li { margin: 2px 0; }
-  .pcie-surface .toc-panel a { padding: 7px 0; font-size: .8rem; }
-  .pcie-surface .page-header { padding-left: 270px; max-width: none; }
-}
-@media (min-width: 760px) and (max-width: 1199px) {
-  .pcie-surface .site-shell { width: min(100% - 48px, 900px); }
-}
-@media (max-width: 759px) {
-  .pcie-surface .site-shell { width: min(100% - 28px, 700px); }
-  .pcie-surface .topbar { gap: 10px; }
-  .pcie-surface .series-name { gap: 6px; }
-  .pcie-surface .series-name span { font-size: .72rem; }
-  .pcie-surface .page-header { padding: 32px 2px 26px; }
-  .pcie-surface .header-description { font-size: 1rem; }
-  .pcie-surface .toc-panel ol { grid-template-columns: 1fr; }
-  .pcie-surface .lesson { padding: 25px 19px; }
-  .pcie-surface h2 { font-size: 1.4rem; }
-  .pcie-surface .lesson > section + section { padding-top: 2rem; }
-  .pcie-surface .diagram { padding: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .pcie-surface .diagram::before { content: "圖可左右捲動"; display: block; color: var(--muted); font-size: .8rem; margin-bottom: 8px; }
-  .pcie-surface[lang="en"] .diagram::before { content: "Scroll horizontally to view the diagram"; }
-  .pcie-surface .diagram svg { min-width: 700px; }
-  .pcie-surface .example, .pcie-surface .note { padding: 1rem; }
-  .pcie-surface .chapter-card { padding: 18px; }
-  .pcie-surface .route { grid-template-columns: 1fr; }
-}
-@media (prefers-color-scheme: dark) {
-  .pcie-surface {
-    --paper: #101b26;
-    --surface: #172635;
-    --surface-alt: #1c3041;
-    --ink: #e0ebf5;
-    --muted: #b2c4d4;
-    --accent: #8ac9ff;
-    --accent-2: #75d4c4;
-    --line: #40596b;
-    --blue-soft: #203a50;
-    --teal-soft: #183b3c;
-    --warm-soft: #3e3324;
-    --warm-ink: #edd09a;
-    --focus: #ffcf83;
-  }
-  .pcie-surface .start-link { color: #102334; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pcie-surface *, .pcie-surface *::before, .pcie-surface *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-}
-@media print {
-  .pcie-surface { --paper: #fff; --surface: #fff; --surface-alt: #f6f6f6; --ink: #111; --muted: #444; --accent: #174d73; --accent-2: #1e5a4c; --line: #aaa; --blue-soft: #f2f5f7; --teal-soft: #f0f6f3; color-scheme: light; font-size: 11pt; line-height: 1.7; background: #fff; }
-  .pcie-surface .site-shell { width: 100%; }
-  .pcie-surface .topbar, .pcie-surface .skip-link, .pcie-surface .toc-panel, .pcie-surface .bottom-nav { display: none; }
-  .pcie-surface .reading-layout { display: block; padding: 0; }
-  .pcie-surface .page-header { padding: 0 0 20px; }
-  .pcie-surface h1 { font-size: 24pt; }
-  .pcie-surface h2 { font-size: 17pt; }
-  .pcie-surface h3 { font-size: 13pt; }
-  .pcie-surface .lesson { border: 0; padding: 0; }
-  .pcie-surface a { display: inline; min-width: 0; min-height: 0; text-decoration: underline; }
-  .pcie-surface h2, .pcie-surface h3, .pcie-surface h4, .pcie-surface summary { break-after: avoid; }
-  .pcie-surface figure, .pcie-surface tr, .pcie-surface .example, .pcie-surface .chapter-card { break-inside: avoid; }
-  .pcie-surface .table-wrap { overflow: visible; }
-  .pcie-surface th, .pcie-surface td { min-width: 0; padding: 7px 9px; position: static !important; }
-  .pcie-surface details { background: transparent; }
-  .pcie-surface details > * { display: block !important; }
-  .pcie-surface details::details-content { content-visibility: visible !important; }
-  .pcie-surface .diagram { overflow: visible; }
-  .pcie-surface .diagram::before { display: none; }
-  .pcie-surface .diagram svg { min-width: 0; }
-  .pcie-surface .page-footer { margin-top: 20px; }
-  .pcie-surface :target { outline: 0; }
-}
-@media (forced-colors: active) {
-  .pcie-surface { --paper: Canvas; --surface: Canvas; --surface-alt: Canvas; --ink: CanvasText; --muted: CanvasText; --accent: LinkText; --accent-2: LinkText; --line: CanvasText; --blue-soft: Canvas; --teal-soft: Canvas; --warm-soft: Canvas; --warm-ink: CanvasText; --focus: Highlight; }
-  .pcie-surface a { text-decoration: underline; }
-  .pcie-surface .start-link { border: 1px solid LinkText; color: LinkText; background: Canvas; }
-  .pcie-surface svg { forced-color-adjust: none; }
-}
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>PCIe 從零開始</title><style>/* Independently scoped quick-reference layout. All text follows explicit theme colors. */
+.nvme-quickref { --qr-paper:#f0f4f7; --qr-surface:#fff; --qr-ink:#172b3b; --qr-muted:#4b6070; --qr-line:#cbd7df; --qr-accent:#096e68; --qr-soft:#e1f2ee; color:var(--qr-ink); background:var(--qr-paper); font:17px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif; -webkit-text-size-adjust:100%; padding:clamp(16px,3vw,36px); border-radius:12px; }
+.nvme-quickref * { box-sizing:border-box; }
+@media(prefers-color-scheme:dark) { .nvme-quickref { --qr-paper:#111923; --qr-surface:#172330; --qr-ink:#e4eef5; --qr-muted:#b2c3d0; --qr-line:#3a5060; --qr-accent:#66d8c5; --qr-soft:#173b39; } }
+html[data-theme="dark"] .nvme-quickref { --qr-paper:#111923; --qr-surface:#172330; --qr-ink:#e4eef5; --qr-muted:#b2c3d0; --qr-line:#3a5060; --qr-accent:#66d8c5; --qr-soft:#173b39; }
+html[data-theme="light"] .nvme-quickref { --qr-paper:#f0f4f7; --qr-surface:#fff; --qr-ink:#172b3b; --qr-muted:#4b6070; --qr-line:#cbd7df; --qr-accent:#096e68; --qr-soft:#e1f2ee; }
+.qr-standalone { margin:0; background:#e8eef2; }
+@media(prefers-color-scheme:dark) { .qr-standalone { background:#0d141c; } }
+.qr-standalone .nvme-quickref { max-width:1120px; margin:auto; border-radius:0; min-height:100vh; padding-top:max(24px,env(safe-area-inset-top)); }
+.nvme-quickref main { min-width:0; max-width:900px; margin:auto; }
+.nvme-quickref h1,.nvme-quickref h2,.nvme-quickref h3,.nvme-quickref p,.nvme-quickref li,.nvme-quickref td,.nvme-quickref th,.nvme-quickref summary,.nvme-quickref strong { color:var(--qr-ink); }
+.nvme-quickref h1 { font-size:clamp(27px,4vw,39px); line-height:1.4; margin:14px 0 22px; }
+.nvme-quickref h2 { font-size:clamp(21px,2.8vw,28px); line-height:1.5; margin:0 0 16px; }
+.nvme-quickref h3 { font-size:19px; line-height:1.6; margin:24px 0 10px; }
+.nvme-quickref p { margin:0 0 20px; max-width:80ch; overflow-wrap:anywhere; }
+.nvme-quickref a { color:var(--qr-accent); text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; min-height:44px; display:inline-flex; align-items:center; }
+.nvme-quickref a:focus-visible,.nvme-quickref summary:focus-visible { outline:3px solid var(--qr-accent); outline-offset:3px; }
+.nvme-quickref [id] { scroll-margin-top:24px; }
+.nvme-quickref :target { outline:2px solid var(--qr-accent); outline-offset:5px; }
+.nvme-quickref .qr-top { display:flex; gap:8px 22px; flex-wrap:wrap; font-size:15px; margin-bottom:18px; }
+.nvme-quickref .qr-eyebrow,.nvme-quickref .qr-number { color:var(--qr-accent); font:700 14px/1.6 ui-monospace,monospace; }
+.nvme-quickref .qr-number { display:block; margin-bottom:8px; }
+.nvme-quickref .qr-intro { font-size:19px; }
+.nvme-quickref .qr-note { background:var(--qr-soft); padding:18px 20px; border-left:4px solid var(--qr-accent); margin:24px 0; }
+.nvme-quickref .qr-note p:last-child { margin-bottom:0; }
+.nvme-quickref .qr-toc { padding:20px; background:var(--qr-surface); border:1px solid var(--qr-line); border-radius:8px; margin:28px 0; }
+.nvme-quickref .qr-toc ol { padding-left:24px; margin:0; columns:2; column-gap:30px; }
+.nvme-quickref .qr-toc li { break-inside:avoid; padding:0 0 4px; }
+.nvme-quickref .qr-card { background:var(--qr-surface); padding:clamp(18px,3vw,30px); margin:28px 0; border:1px solid var(--qr-line); border-radius:10px; }
+.nvme-quickref .qr-original { font-size:15px; color:var(--qr-muted); line-height:1.65; margin-bottom:10px; }
+.nvme-quickref .qr-location { font-size:15px; color:var(--qr-muted); border-bottom:1px solid var(--qr-line); padding-bottom:14px; margin-bottom:22px; }
+.nvme-quickref .qr-step { font:700 13px/1.7 ui-monospace,monospace; color:var(--qr-accent); display:block; margin-bottom:6px; }
+.nvme-quickref .qr-tags { font-size:14px; color:var(--qr-muted); overflow-wrap:anywhere; }
+.nvme-quickref .qr-related { border-top:1px solid var(--qr-line); padding-top:10px; font-size:15px; }
+.nvme-quickref .qr-related a { margin-right:18px; }
+.nvme-quickref .qr-table { overflow-x:auto; border:1px solid var(--qr-line); border-radius:6px; margin:20px 0; }
+.nvme-quickref table { width:100%; border-collapse:collapse; background:var(--qr-surface); font-size:15px; margin:0; }
+.nvme-quickref th,.nvme-quickref td { text-align:left; vertical-align:top; padding:12px 14px; border:0; border-bottom:1px solid var(--qr-line); min-width:100px; overflow-wrap:anywhere; }
+.nvme-quickref th { background:var(--qr-soft); position:sticky; top:0; }
+.nvme-quickref tr:last-child td { border-bottom:0; }
+.nvme-quickref code { background:var(--qr-soft); color:var(--qr-ink); white-space:normal; overflow-wrap:anywhere; }
+.nvme-quickref .qr-catalog td:first-child { width:28%; }
+.nvme-quickref .qr-catalog td:last-child { width:40%; }
+.nvme-quickref .qr-sources { font-size:14px; overflow-wrap:anywhere; }
+.nvme-quickref .qr-sources li { padding:10px 0; }
+.nvme-quickref .qr-case h3 { margin:0 0 18px; font-size:22px; }
+.nvme-quickref h4 { color:var(--qr-ink); font-size:16px; margin:18px 0 10px; }
+.nvme-quickref .qr-observations { background:var(--qr-soft); padding:1px 18px 12px; border-left:4px solid var(--qr-accent); margin:20px 0; }
+.nvme-quickref .qr-observations li { margin:8px 0; overflow-wrap:anywhere; }
+.nvme-quickref .qr-answer { border-top:1px solid var(--qr-line); margin:20px 0 6px; }
+.nvme-quickref .qr-answer summary { cursor:pointer; min-height:48px; padding:14px 0; font-weight:650; color:var(--qr-accent); }
+.nvme-quickref .qr-answer[open] summary { margin-bottom:18px; }
+.nvme-quickref .qr-route { border-bottom:1px solid var(--qr-line); padding-bottom:18px; }
+.nvme-quickref .qr-case-sources { font-size:14px; padding-left:20px; line-height:1.8; }
+.nvme-quickref .qr-case-sources li { margin:10px 0; overflow-wrap:anywhere; }
+.nvme-quickref .qr-exercise-list { padding-left:24px; }
+.nvme-quickref .qr-series { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.nvme-quickref .qr-series article { padding:20px; background:var(--qr-surface); border:1px solid var(--qr-line); border-radius:8px; }
+.nvme-quickref .qr-series h2 { font-size:20px; margin:0; }
+.nvme-quickref .qr-series p { font-size:16px; }
+.nvme-quickref footer { padding:24px 0; border-top:1px solid var(--qr-line); }
+@media(max-width:900px) { .nvme-quickref .qr-toc ol { columns:1; } }
+@media(max-width:620px) { .nvme-quickref .qr-series { grid-template-columns:1fr; } .nvme-quickref .qr-card { padding:16px; } .nvme-quickref .qr-catalog { min-width:620px; } }
+@media(prefers-reduced-motion:reduce) { .nvme-quickref * { scroll-behavior:auto!important; } }
+@media(forced-colors:active) { .nvme-quickref,.nvme-quickref .qr-card { background:Canvas; color:CanvasText; } .nvme-quickref a { color:LinkText; } }
+@media print { .nvme-quickref { --qr-paper:#fff!important; --qr-surface:#fff!important; --qr-ink:#000!important; --qr-muted:#333!important; --qr-line:#999!important; --qr-accent:#000!important; --qr-soft:#fff!important; font-size:11pt; padding:0; } .nvme-quickref .qr-top,.nvme-quickref .qr-toc { display:none; } .nvme-quickref .qr-card { border:0; border-top:1px solid #999; border-radius:0; } .nvme-quickref h2,.nvme-quickref h3 { break-after:avoid; } .nvme-quickref p { orphans:3; widows:3; } .nvme-quickref .qr-table { overflow:visible; } }
 
-/* Self-contained teaching diagrams use the same theme in standalone pages and posts. */
-.pcie-surface .course-diagram text { fill: var(--ink); font-family: inherit; font-size: 18px; }
+/* Question bank: search, buttons and focus. */
+.nvme-qa [hidden] {display:none!important;}
+.nvme-qa input {font:inherit;color:var(--st-ink);background:var(--st-surface);border:1px solid var(--st-line);border-radius:5px;padding:.45rem .7rem;width:100%;max-width:26rem;box-sizing:border-box;}
+.nvme-qa button {font:inherit;font-size:.88em;background:var(--st-surface);color:var(--st-ink);border:1px solid var(--st-line);border-radius:5px;padding:.4rem .8rem;cursor:pointer;}
+.nvme-qa :focus-visible {outline:3px solid var(--st-accent);outline-offset:3px;}
+.nvme-qa .qa-controls {margin:1.6rem 0;}
+.nvme-qa .qa-controls label {display:block;margin-bottom:.4rem;}
+.nvme-qa .qa-controls output {display:block;margin-top:.3rem;font-size:.88em;color:var(--st-muted);min-height:1.6em;}
+/* The index: plain lists under headings, so a question is found by scanning, not by opening boxes. */
+.qv .qv-jump ul {list-style:none;display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;padding:.8rem 0;margin:0;border-top:1px solid var(--st-line);border-bottom:1px solid var(--st-line);}
+.qv .qv-situation {margin:2.6rem 0 0;}
+.qv .qv-situation h3 {margin:1.8rem 0 .3rem;font-size:1em;color:var(--st-accent);}
+.qv .qv-situation h3 + ul,.qv .qv-results {list-style:none;padding:0;margin:0;}
+.qv .qv-situation h3 + ul li,.qv .qv-results li {border-bottom:1px solid var(--st-line);}
+.qv .qv-situation h3 + ul a,.qv .qv-results a {display:flex;gap:.9rem;padding:.5rem 0;text-decoration:none;color:var(--st-ink);line-height:1.6;}
+.qv .qv-situation h3 + ul a:hover,.qv .qv-results a:hover {color:var(--st-accent);}
+.qv .qv-situation h3 + ul .qv-number {flex:0 0 3.2rem;}
+.qv .qv-results .qv-number {flex:0 0 auto;min-width:3.2rem;}
+.qv .qv-results p {margin:0 0 .8rem;font-size:.92em;line-height:1.75;color:var(--st-muted);}
+.qv .qv-results p a {display:inline;padding:0;}
+.qv .qv-situation dt {margin-top:1.1rem;}
+.qv .qv-situation dd {margin:.2rem 0 0;font-size:.92em;line-height:1.75;color:var(--st-muted);}
+@media print {.nvme-qa .qa-controls {display:none;}}
+/* The volumes: plain reading column, rules instead of boxes, figures drawn in theme colours. */
+.qv main {max-width:820px;}
+.qv .qv-top {display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;align-items:center;font-size:.9em;margin-bottom:1rem;}
+.qv .qv-top button {margin-left:auto;}
+.qv .qv-edition {margin:1.2rem 0 0;color:var(--st-muted);font-size:.9em;}
+.qv h1 {margin:.2rem 0 1rem;}
+.qv .qv-note {color:var(--st-muted);font-size:.9em;}
+.qv .qv-list {margin:1.6rem 0 0;border-top:1px solid var(--st-line);}
+.qv .qv-list ol {list-style:none;margin:0;padding:0;}
+.qv .qv-list li {border-bottom:1px solid var(--st-line);}
+.qv .qv-list a {display:flex;gap:.9rem;padding:.55rem 0;text-decoration:none;color:var(--st-ink);line-height:1.6;}
+.qv .qv-list a:hover {color:var(--st-accent);}
+.qv .qv-list .qv-number {flex:0 0 3.2rem;white-space:nowrap;}
+.qv .qv-number {color:var(--st-accent);font-weight:700;font-size:.9em;font-variant-numeric:tabular-nums;}
+.qv .qv-question {margin:0;padding:2.6rem 0 1rem;border-bottom:1px solid var(--st-line);scroll-margin-top:1rem;}
+.qv .qv-question:target,.qv .qv-anchor:target {outline:none;}
+.qv .qv-question h2 {margin:0 0 1rem;}
+.qv .qv-question h2 .qv-number {display:block;line-height:1.6;font-size:.62em;}
+.qv .qv-question h3 {margin:2.1rem 0 .6rem;font-size:1.12em;}
+.qv :is(ul,ol) {padding-left:1.5rem;}
+.qv :is(.qv-question li) {margin:.4rem 0;}
+.qv code {font-size:.92em;background:var(--st-soft);color:var(--st-ink);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere;}
+.qv .qv-table {border:0;border-top:2px solid var(--st-ink);border-bottom:1px solid var(--st-ink);border-radius:0;margin:1.2rem 0 1.6rem;}
+html .qv .qv-table,html .qv .qv-table table {background:transparent;border-radius:0;}
+html .qv .qv-table table,html .qv .qv-table :is(tr,th,td) {border-left:0;border-right:0;border-top:0;}
+html .qv .qv-table :is(th,td) {background:transparent;padding:.6rem .8rem .6rem 0;min-width:7.5em;border-bottom:1px solid var(--st-line);font-size:.95em;line-height:1.7;}
+.qv .qv-table thead th {position:static;color:var(--st-muted);font-weight:400;font-size:.88em;}
+.qv .qv-table tbody th {font-weight:400;}
+html .qv .qv-table :is(th,td) {overflow-wrap:normal;}
+.qv .qv-table table {min-width:33em;}
+html .qv .st-specs {font-size:.8em;}
+html .qv .qv-table tbody tr:last-child :is(th,td) {border-bottom:0;}
+.qv .qv-figure {margin:1.4rem 0 1.8rem;}
+.qv .qv-scroll {overflow-x:auto;}
+.qv .qv-figure svg {display:block;width:100%;min-width:640px;height:auto;}
+.qv .qv-figure figcaption {margin-top:.5rem;font-size:.88em;line-height:1.7;color:var(--st-muted);}
+.qv .qv-text {fill:var(--st-ink);font-size:14px;}
+.qv .qv-text.qv-small {font-size:12px;}
+.qv .qv-text.qv-strong {font-size:15px;}
+.qv .qv-text.qv-muted {fill:var(--st-muted);}
+.qv .qv-text.qv-accent {fill:var(--st-accent);}
+.qv .qv-text.qv-mono {font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;}
+.qv .qv-box {fill:var(--st-surface);stroke:var(--st-muted);stroke-width:1;}
+.qv .qv-box.qv-soft {fill:var(--st-soft);stroke:var(--st-accent);}
+.qv .qv-box.qv-accent {fill:var(--st-surface);stroke:var(--st-accent);stroke-width:2.5;}
+.qv .qv-box.qv-dash {stroke-dasharray:5 4;}
+.qv .qv-line {fill:none;stroke-width:1.6;}
+.qv .qv-l-ink {stroke:var(--st-ink);} .qv .qv-l-accent {stroke:var(--st-accent);stroke-width:2;} .qv .qv-l-muted {stroke:var(--st-muted);}
+.qv .qv-dashed {stroke-dasharray:6 5;}
+.qv marker .qv-ink {fill:var(--st-ink);} .qv marker .qv-accent {fill:var(--st-accent);} .qv marker .qv-muted {fill:var(--st-muted);}
+.qv .qv-source {font-size:.85em;line-height:1.75;color:var(--st-muted);margin-top:1.4rem;}
+.qv .qv-source a {display:inline;min-height:0;color:inherit;}
+.qv .qv-question p a,.qv .qv-question :is(li,td,th) a {display:inline;min-height:0;}
+.qv .qv-more {margin:.4rem 0 0;}
+@media print {.qv .qv-top{display:none}.qv .qv-figure{break-inside:avoid}.qv .qv-figure svg{min-width:0}}
+.qv .qv-question h3 {margin:1.6em 0 .4em;color:var(--st-accent);font-size:1em;font-weight:700;}
+/* Bold is kept for headings and one sentence per question (2026-12-20), so the answer stands out by size alone. */
+.qv .qv-answer {font-size:1.12em;}
+/* On a phone every table becomes a labelled list, so no column is cut off. The fixed tables keep their labels in a
+   column of their own; tables in an explanation have longer headings, so the label leads the line instead. */
+@media (max-width:640px) {
+  .qv :is(.qv-stack,.qv-rows) table {min-width:0;}
+  .qv :is(.qv-stack,.qv-rows) thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  .qv :is(.qv-stack,.qv-rows) :is(table,tbody,tr) {display:block;}
+  .qv :is(.qv-stack,.qv-rows) tbody tr {padding:.7em 0;border-bottom:1px solid var(--st-line);}
+  .qv :is(.qv-stack,.qv-rows) tbody tr:last-child {border-bottom:0;}
+  html .qv .qv-rows tbody :is(th,td) {display:block;padding:.15em 0;border:0;}
+  .qv .qv-rows tbody :is(th,td):not([data-label=""])::before {content:attr(data-label) "：";color:var(--st-muted);font-size:.88em;font-weight:400;}
+  html .qv .qv-stack tbody :is(th,td) {display:block;position:relative;padding:.15em 0 .15em 5.4em;border:0;}
+  .qv .qv-stack tbody :is(th,td)::before {content:attr(data-label);position:absolute;left:0;color:var(--st-muted);font-size:.88em;font-weight:400;}
+}
 
 /* Applied only to explicitly authorized teaching roots. */
 html .spec-teaching[data-spec-series] .st-terms { margin:.35rem 0 1rem; padding:.5rem .8rem; border-inline-start:3px solid var(--st-accent); background:var(--st-soft); font-size:.88em; color:var(--st-muted); }
@@ -280,83 +218,43 @@ html[data-theme="dark"] .spec-teaching[data-spec-series="nvme"] { --st-accent:#7
  .spec-teaching details::details-content { content-visibility:visible!important; }
  .spec-teaching .st-step { break-inside:avoid; }
 }
-  </style>
-</head>
-<body class="pcie-surface spec-teaching" data-spec-series="pcie">
-  <a class="skip-link" href="#content">跳到正文</a>
-  <div class="site-shell">
-    <nav class="topbar" aria-label="課程導覽">
-      <a class="series-name" href="index.html">PCIe <span>系統與規格閱讀</span></a>
-      <a href="chapter-0.html">開始 Chapter 0</a>
-    </nav>
-    <header class="page-header">
-      <p class="eyebrow">PCIe · 系統與規格閱讀 / COURSE GUIDE</p>
-      <h1>PCIe 系統觀與規格閱讀課程</h1>
-      <p class="header-description">先建立系統觀，再依角色、流程與規格圖表深入各領域。Chapter 0–37 依 PCI Express Base 6.0 全文及附錄安排主題導讀；逐條涵蓋狀態另由規格對照表追蹤，主題導讀不等於完整條文已全部帶讀。</p>
-      <div class="edition"><span>繁體中文 · 規格與情境推演</span><span>2026-10-29</span></div>
-    </header>
-    <div class="reading-layout">
-      <aside class="toc-panel" aria-label="本頁目錄">
-        <p class="toc-label">課程導讀</p>
-        <nav aria-label="章節段落"><ol><li><a href="#start">先把系統看懂，再深入各領域</a></li><li><a href="#method">讀情境，也讀推理過程</a></li><li><a href="#curriculum">課程安排</a></li><li><a href="#versions">版本與來源怎麼讀？</a></li></ol></nav>
-      </aside>
-      <main id="content" tabindex="-1">
-        <article class="lesson">
-<section id="start"><h2>先把系統看懂，再深入各領域</h2>
-<p class="lead">這套課程從裝置在系統裡的角色出發。先理解軟體為什麼要查這個欄位，再沿著規格找出答案，逐步走進裝置發現、資源配置、傳輸與系統管理。</p>
-<p>目前可閱讀 Chapter 0–37。先從系統觀建立共同基礎，再依需要選擇交易、實體層、虛擬化或管理主題。各章列出本次帶讀的條文與圖表位置。</p>
-<p><a class="start-link" href="chapter-0.html">從 Chapter 0 開始 →</a></p></section>
-<section id="method"><h2>讀情境，也讀推理過程</h2>
-<p>課程先從總覽圖看角色與路徑，再跟著正常流程閱讀。每一步都會指出相關的規格圖表、使用的欄位，以及接下來的動作。案例中的配置與讀值標明為作者假設，適用條件則在使用前交代。</p>
-<ul><li><strong>跟著圖解走一遍：</strong>完整圖與文字持續顯示，可選擇步驟標出當下的元件與解說。</li><li><strong>接上本章需要的背景：</strong>前情提要只回顧接下來會使用的關係，延伸背景可就近展開。</li><li><strong>沿流程閱讀規格：</strong>先看簡短的閱讀路線，再逐步對照 Figure、Table 與相關條文。</li></ul></section>
-<section id="curriculum"><h2>課程安排</h2><p>章號提供一條漸進的閱讀路徑；已有相關基礎時，也可以依各章的先備知識選擇切入點。</p>
-<div class="chapter-list"><article class="chapter-card ready" id="chapter-0"><div class="chapter-meta"><span>CHAPTER 0</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-0.html">從系統全貌到第一次規格查詢</a></h3><p class="chapter-question">一個 PCIe 裝置如何被系統認識並使用？又該如何查出它支援什麼？</p><ul><li>PCIe 的用途與 CPU、記憶體、裝置之間的關係</li><li>Root Complex、Root Port、Switch、Endpoint 的角色辨識</li><li>建立連線、發現裝置、配置資源與開始使用的整體流程</li><li>Configuration Space、MMIO 與 DMA 的用途區分</li><li>支援能力、控制設定與目前狀態的差別</li><li>依序查找 Capability、Figure、Table 與欄位的完整速率判讀案例</li><li>用反例說明低於最高支援速率不等於已證明故障</li></ul><p class="prerequisites"><strong>先備知識：</strong>基本程式與 CPU／記憶體概念；不需要 PCIe 經驗</p></article>
-<article class="chapter-card ready" id="chapter-1"><div class="chapter-meta"><span>CHAPTER 1</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-1.html">拓撲、交易角色與逐 Link 判讀</a></h3><p class="chapter-question">如何從同一張系統圖辨認 Function、Port 與 Link，再把交易角色與欄位讀值放回正確的位置？</p><ul><li>Component、Device、Function、Port、Link 與 Lane 的關係</li><li>沿 Memory Read 與 Completion 追蹤固定方向與當次傳輸角色</li><li>為 Switch 各條外部 Link 配對相鄰 Port</li><li>從 Device/Port Type 核對 Function 類型與欄位適用性</li><li>分別比較 Port 能力、Link 共同能力與目前結果</li><li>以 BDF、Bridge Bus 範圍與 Requester ID 補上軟體識別</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 0</p></article>
-<article class="chapter-card ready" id="chapter-2"><div class="chapter-meta"><span>CHAPTER 2</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-2.html">讀取設定空間與尋找 Capability</a></h3><p class="chapter-question">我要確認某項功能是否存在，應從哪裡開始找，又如何避免讀錯欄位？</p><ul><li>設定空間存取與 Configuration Header</li><li>Type 0 與 Type 1 Header 的用途</li><li>傳統 Capability 與 Extended Capability 的清單走訪</li><li>Capability ID、Next Pointer、相對位移與絕對位址</li><li>欄位大小、位元編碼、Reserved 與存取屬性</li><li>Capability 版本與適用的 Function／Port 類型</li><li>建立可重複使用的 Figure、Table、條文查詢方法</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 0、Chapter 1</p></article>
-<article class="chapter-card ready" id="chapter-3"><div class="chapter-meta"><span>CHAPTER 3</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-3.html">從未知拓樸到完成裝置發現</a></h3><p class="chapter-question">開機時還不知道有哪些裝置，系統如何逐步找到它們？</p><ul><li>Enumeration 的前提與觀察對象</li><li>Root Bridge、Bridge 與下游匯流排的搜尋</li><li>Bus Number 配置與橋接器的轉送範圍</li><li>多功能裝置的發現方式</li><li>裝置身分、Class Code 與軟體接手的線索</li><li>無回應、尚未就緒與不存在裝置的證據區分</li><li>韌體建立初始配置與 OS 後續處理的關係</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 1、Chapter 2</p></article>
-<article class="chapter-card ready" id="chapter-4"><div class="chapter-meta"><span>CHAPTER 4</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-4.html">BAR、位址空間與資源配置</a></h3><p class="chapter-question">找到裝置後，CPU 要把資料寫到哪裡，裝置才會收到？</p><ul><li>BAR 表示的資源需求與位址配置</li><li>Memory BAR、I/O BAR、32-bit 與 64-bit BAR</li><li>大小、對齊與 Prefetchable 屬性</li><li>Bridge Window 與上游位址空間的涵蓋關係</li><li>Memory Space Enable、I/O Space Enable 與 Bus Master Enable 的不同作用</li><li>資源分配、解碼啟用與開始使用的先後條件</li><li>MMIO 位址、主記憶體位址與裝置內部位置的區別</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 2、Chapter 3</p></article>
-<article class="chapter-card ready" id="chapter-5"><div class="chapter-meta"><span>CHAPTER 5</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-5.html">一次讀寫如何變成 PCIe 交易</a></h3><p class="chapter-question">CPU 讀取裝置暫存器後，要求和回覆如何穿過 PCIe 拓樸？</p><ul><li>Transaction Layer Packet 的用途</li><li>Memory、Configuration、I/O 與 Message 交易</li><li>依位址、ID 或隱含規則進行路由</li><li>Posted、Non-Posted 與 Completion</li><li>Requester、Completer、Tag 與要求配對</li><li>資料長度、Byte Enable 與封包邊界</li><li>完成狀態與沒有一般 Completion 的交易</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 1、Chapter 2、Chapter 4</p></article>
-<article class="chapter-card ready" id="chapter-6"><div class="chapter-meta"><span>CHAPTER 6</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-6.html">DMA、可見性與交易順序</a></h3><p class="chapter-question">裝置已經發出寫入，CPU 就一定看得到正確資料嗎？</p><ul><li>DMA 的要求者、目標與位址觀點</li><li>IOMMU 的必要背景與位址轉換邊界</li><li>PCIe 交易排序與作業系統記憶體模型的責任區分</li><li>Relaxed Ordering、No Snoop 與相關適用條件</li><li>資料、描述項與通知的可見性關係</li><li>軟體同步、快取一致性與 PCIe 規則不能互相代替</li><li>以兩筆交易推演允許與不允許的觀察結果</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 4、Chapter 5</p></article>
-<article class="chapter-card ready" id="chapter-7"><div class="chapter-meta"><span>CHAPTER 7</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-7.html">中斷如何把事件交給軟體</a></h3><p class="chapter-question">裝置有事情要處理時，如何通知 CPU？通知內容又在哪裡設定？</p><ul><li>事件、資料與通知之間的關係</li><li>INTx 的相容用途</li><li>MSI 與 MSI-X 的能力查詢與設定</li><li>MSI-X Table、PBA 與 BAR 的關係</li><li>向量、遮罩、Pending 與觸發條件</li><li>中斷寫入與先前資料交易的順序</li><li>以假設值追蹤一個向量的設定及通知結果</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 2、Chapter 4、Chapter 5、Chapter 6</p></article>
-<article class="chapter-card ready" id="chapter-8"><div class="chapter-meta"><span>CHAPTER 8</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-8.html">Link 建立與可靠傳遞</a></h3><p class="chapter-question">兩端都支援 PCIe，為什麼還需要訓練連線、流量控制與重送？</p><ul><li>Lane、Link、速度與寬度的關係</li><li>LTSSM 的主要狀態與訓練目的</li><li>支援速率、目標設定與協商結果</li><li>Data Link 與 Transaction Layer 的責任邊界</li><li>流量控制、緩衝空間與傳送許可</li><li>傳輸錯誤的偵測與恢復</li><li>PCIe 6.0 中 Flit Mode 與 Non-Flit Mode 的適用範圍</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 0、Chapter 2、Chapter 5</p></article>
-<article class="chapter-card ready" id="chapter-9"><div class="chapter-meta"><span>CHAPTER 9</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-9.html">Reset 的範圍與恢復條件</a></h3><p class="chapter-question">重設一個 Function、重設一條 Link 與重新上電，會改變同樣的狀態嗎？</p><ul><li>各種 Reset 的觸發方式與影響範圍</li><li>Fundamental Reset、Hot Reset 與 Function Level Reset</li><li>Reset 與 Link 狀態變化的關係</li><li>進行中的交易與重新存取的時機</li><li>欄位重設值、保存狀態與重新配置</li><li>裝置停止 DMA 與恢復軟體使用的條件</li><li>以狀態表比較同一欄位在不同事件後的結果</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 2、Chapter 4、Chapter 5、Chapter 8</p></article>
-<article class="chapter-card ready" id="chapter-10"><div class="chapter-meta"><span>CHAPTER 10</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-10.html">裝置與連線如何省電</a></h3><p class="chapter-question">裝置暫時沒有工作時，哪些部分可以休息？需要工作時又如何回來？</p><ul><li>Function 電源狀態與 Link 電源狀態的區別</li><li>PCI Power Management Capability</li><li>ASPM 與軟體主導的電源管理</li><li>L1 Substates 的能力、控制與依賴條件</li><li>PME 與喚醒路徑</li><li>進入、退出與重新可用的延遲</li><li>平台電源資源與 PCIe 電源機制的分工</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 2、Chapter 8、Chapter 9</p></article>
-<article class="chapter-card ready" id="chapter-11"><div class="chapter-meta"><span>CHAPTER 11</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-11.html">熱插拔與拓樸變動</a></h3><p class="chapter-question">系統運作中新增或移除裝置，如何維持資源與軟體狀態的一致性？</p><ul><li>Hot-Plug 能力與 Slot 的關係</li><li>Presence、事件狀態、控制與通知</li><li>插入、供電、建立連線與開始枚舉</li><li>正常移除與 Surprise Removal 的條件差異</li><li>預留資源與重新配置的問題</li><li>軟體停止使用與實體裝置離開的先後關係</li><li>DPC 對錯誤隔離的用途，連回錯誤處理章深入</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 3、Chapter 4、Chapter 7、Chapter 8、Chapter 9、Chapter 10</p></article>
-<article class="chapter-card ready" id="chapter-12"><div class="chapter-meta"><span>CHAPTER 12</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-12.html">錯誤證據、回報與隔離</a></h3><p class="chapter-question">收到 PCIe 錯誤時，應如何從紀錄判斷發生了什麼，以及哪些結論仍缺乏證據？</p><ul><li>Correctable 與 Uncorrectable 錯誤</li><li>狀態、Mask、Severity 與回報控制</li><li>AER 的查詢入口及紀錄解讀</li><li>Root Port 回報與錯誤來源追蹤</li><li>DPC 的隔離與恢復條件</li><li>Header Log 與必要的交易背景</li><li>保留證據、判斷範圍與清除狀態的順序</li><li>以跨元件紀錄練習避免過度推論</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 2、Chapter 5、Chapter 7、Chapter 8、Chapter 9</p></article>
-<article class="chapter-card ready" id="chapter-13"><div class="chapter-meta"><span>CHAPTER 13</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-13.html">韌體、ACPI 與 OS 的控制權</a></h3><p class="chapter-question">同一個 PCIe 功能，究竟由韌體還是 OS 管理？軟體如何得知平台的限制？</p><ul><li>UEFI 階段的 PCI Bus 與 PCI I/O 介面</li><li>ACPI 描述的 Root Bridge、設定空間與資源</li><li>MCFG、_CRS 與相關描述的用途</li><li>_OSC 等控制權協調與能力確認</li><li>原生 Hot-Plug、AER 與電源管理的管理者</li><li>系統啟動交接與執行期間的責任邊界</li><li>區分 PCI Firmware、UEFI、ACPI 各自規定的內容</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 3、Chapter 4、Chapter 7、Chapter 10、Chapter 11、Chapter 12</p></article>
-<article class="chapter-card ready" id="chapter-14"><div class="chapter-meta"><span>CHAPTER 14</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-14.html">從 TLP 標頭到 Flit 封包布局</a></h3><p class="chapter-question">收到一段封包資料，要從哪個欄位開始讀？</p><ul><li>Non-Flit 與 Flit 的封包類別、長度與位置</li><li>Memory、I/O、Configuration、Message 與 Completion 的格式</li><li>Prefix、OHC、識別、路由與有效條件</li><li>保留位元及資料負載的判讀路線</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 2、Chapter 5、Chapter 8</p></article>
-<article class="chapter-card ready" id="chapter-15"><div class="chapter-meta"><span>CHAPTER 15</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-15.html">接收要求、完成回覆與進階交易</a></h3><p class="chapter-question">要求到了接收端，什麼時候才算完成？</p><ul><li>Completer 檢查、回覆、Byte Count 與分段條件</li><li>Completion Timeout 與進行中要求的生命週期</li><li>Locked Transactions 與 AtomicOps 的目標、路由及保證</li><li>Deferrable Memory Write 的能力、請求與回覆</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 5、Chapter 6、Chapter 9、Chapter 14</p></article>
-<article class="chapter-card ready" id="chapter-16"><div class="chapter-meta"><span>CHAPTER 16</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-16.html">Traffic Class、Virtual Channel 與仲裁</a></h3><p class="chapter-question">不同流量共用一條 Link，如何避免一起被堵住？</p><ul><li>TC 到 VC 的對應與獨立資源</li><li>Port 與多功能裝置的 VC 能力、資源及仲裁</li><li>VC 配置、啟用與協調條件</li><li>Appendix A 的等時性需求與端到端預算</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 5、Chapter 8、Chapter 14</p></article>
-<article class="chapter-card ready" id="chapter-17"><div class="chapter-meta"><span>CHAPTER 17</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-17.html">資料連結初始化、流量控制與重送細節</a></h3><p class="chapter-question">credit、Ack 和 Completion 各自在哪一步發生？</p><ul><li>Data Link 管理狀態、Feature Exchange 與 FC 初始化</li><li>Scaled Flow Control、不同封包類別與額度更新</li><li>Non-Flit 與 Flit 的確認、序號、錯誤及重送差異</li><li>ECRC、LCRC、Poison 的責任邊界</li><li>Appendix H 的更新與 ACK 延遲計算</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 8、Chapter 14、Chapter 16</p></article>
-<article class="chapter-card ready" id="chapter-18"><div class="chapter-meta"><span>CHAPTER 18</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-18.html">編碼、Flit、CRC 與 FEC 如何合作</a></h3><p class="chapter-question">Flit、編碼與錯誤更正，怎麼放在同一張圖裡？</p><ul><li>8b/10b、128b/130b 與 1b/1b 的適用範圍</li><li>封包框定、Ordered Sets、Scrambling 與 Flit 布局</li><li>CRC 與 Forward Error Correction 的各自用途</li><li>Appendices B、J、K 的編碼與矩陣閱讀方法</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 8、Chapter 14、Chapter 17</p></article>
-<article class="chapter-card ready" id="chapter-19"><div class="chapter-meta"><span>CHAPTER 19</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-19.html">LTSSM、Equalization 與 Retimer</a></h3><p class="chapter-question">Link 還沒到正常傳送狀態，應該追哪個階段？</p><ul><li>完整訓練狀態、狀態進入與離開條件</li><li>速率、Lane 寬度、Lane 編號與降級</li><li>不同速率的 Equalization 與訓練交換</li><li>Retimer 的分段、轉送、設定與重設關係</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 8、Chapter 9、Chapter 18</p></article>
-<article class="chapter-card ready" id="chapter-20"><div class="chapter-meta"><span>CHAPTER 20</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-20.html">發射端電氣條件與量測觀點</a></h3><p class="chapter-question">要判讀發送端電氣規格，為什麼不能先抄一個電壓上限？</p><ul><li>電氣規格的量測位置、方向與單位</li><li>不同速率的發射電壓、抖動與等化參數</li><li>PAM4 發射條件與線性相關量</li><li>以規格表串起量測條件與允收範圍</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 18、Chapter 19</p></article>
-<article class="chapter-card ready" id="chapter-21"><div class="chapter-meta"><span>CHAPTER 21</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-21.html">接收端、通道與參考時脈</a></h3><p class="chapter-question">發送端符合規格，為什麼接收端還要另做測試？</p><ul><li>接收測試的校準流程、模型眼圖與 BER 結果</li><li>TP2／TP2P、通道損耗與壓力參考點</li><li>Refclk 架構、Sj 條件與濾波模型</li><li>平台通道與外形規格的分工邊界</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 18、Chapter 19、Chapter 20</p></article>
-<article class="chapter-card ready" id="chapter-22"><div class="chapter-meta"><span>CHAPTER 22</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-22.html">連線診斷、Lane Margining 與 Flit 紀錄</a></h3><p class="chapter-question">要檢查某條 Lane，設定空間應該怎麼查？</p><ul><li>從 Port、Function 與預設 Lane 找到 Margining 入口</li><li>能力查詢、No Command 交握與 Step Margin 回覆</li><li>獨立取樣器、取樣量、錯誤上限與測後復原</li><li>Flit Logging、Device 3 與錯誤注入的不同用途</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 12、Chapter 17、Chapter 19、Chapter 21</p></article>
-<article class="chapter-card ready" id="chapter-23"><div class="chapter-meta"><span>CHAPTER 23</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-23.html">功率預算、動態分配與緊急降功耗</a></h3><p class="chapter-question">裝置已進 D0，功率限制還有哪些層次？</p><ul><li>按回報範圍、工作條件與電源軌整理 Power Budgeting 資料</li><li>區分功耗需求、Slot 授權與初始化時的 Power Limit</li><li>串起 DPA 配置陣列、目標延遲、Control 與 Status</li><li>Enabled 的 RW1C、緊急降功耗恢復與 PF／VF 分工</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 10、Chapter 16</p></article>
-<article class="chapter-card ready" id="chapter-24"><div class="chapter-meta"><span>CHAPTER 24</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-24.html">TPH、LTR 與 OBFF 的平台協調</a></h3><p class="chapter-question">資料用途、可等待的延遲與平台活動時窗，分別要查哪條規格路線？</p><ul><li>TPH 模式、Steering Tag 表格與實際選取案例</li><li>LTR 設定上限與訊息欄位的差異</li><li>Switch 彙整、延遲更新與舊需求失效</li><li>OBFF 訊號選擇、Variation 與接收條件</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 1、Chapter 10、Chapter 16</p></article>
-<article class="chapter-card ready" id="chapter-25"><div class="chapter-meta"><span>CHAPTER 25</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-25.html">PTM 與時間同步的角色、交換與精度</a></h3><p class="chapter-question">如何把兩回合 PTM 交換，換成可解讀事件的共同時間？</p><ul><li>PTM 時間階層、控制 Function 與啟用案例</li><li>兩回合時序、ResponseD 欄位與歷史資料配對</li><li>Equation 6-2 時間換算、Byte Order 與錯配案例</li><li>ePTM Replay 失效、粒度與擷取精度邊界</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 1、Chapter 14、Chapter 18</p></article>
-<article class="chapter-card ready" id="chapter-26"><div class="chapter-meta"><span>CHAPTER 26</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-26.html">多功能、ARI、SR-IOV 與 Shadow Functions</a></h3><p class="chapter-question">同一組 VF 的 ARI 身分、BAR 範圍與可用時機，如何一起確認？</p><ul><li>多 Function 共用 Port 與 ARI 的實際轉送位置</li><li>SR-IOV 數量、頁面、RID 與 64-bit VF BAR 完整案例</li><li>VF Enable、RRS、Configuration 成功與 VF MSE 的時序</li><li>VF 特有 Configuration、Reset 及 Shadow Functions 邊界</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 1、Chapter 2、Chapter 4、Chapter 7、Chapter 9</p></article>
-<article class="chapter-card ready" id="chapter-27"><div class="chapter-meta"><span>CHAPTER 27</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-27.html">ATS、PRI 與 PASID 的位址轉譯流程</a></h3><p class="chapter-question">轉譯、失效與頁面群組的回覆，如何接回真正的資料存取？</p><ul><li>PASID／ATS／Page Request 三份結構的配置與作用範圍</li><li>4KiB Translation Request、權限與 Memory Read 完整案例</li><li>ITag Vector、CC 與跨TC失效完成條件</li><li>兩頁PRG的Last、PASID、額度與重新查ATS流程</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 6、Chapter 14、Chapter 26</p></article>
-<article class="chapter-card ready" id="chapter-28"><div class="chapter-meta"><span>CHAPTER 28</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-28.html">ACS、Peer-to-Peer 與 Multicast</a></h3><p class="chapter-question">同一顆 Switch 內，直送、導引與多播如何由欄位決定？</p><ul><li>入口ACS、Port Number vector與Table 6-11的完整判讀</li><li>Request／Completion路徑、排序前提與ACS Violation</li><li>四個多播視窗、群組阻擋與兩個出口的完整案例</li><li>MC_Overlay地址改寫與ECRC處理</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 1、Chapter 5、Chapter 14、Chapter 26、Chapter 27</p></article>
-<article class="chapter-card ready" id="chapter-29"><div class="chapter-meta"><span>CHAPTER 29</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-29.html">Enhanced Allocation、Resizable BAR 與拓樸轉譯</a></h3><p class="chapter-question">如何從 BAR 支援大小，走到完整資源配置？</p><ul><li>Enhanced Allocation 的資源描述與有效欄位</li><li>Resizable BAR 的支援大小、選擇與重新配置</li><li>Hierarchy ID 與 FPB 的識別及範圍轉譯</li><li>沿能力、設定與路由核對同一個 Function</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 2、Chapter 3、Chapter 4、Chapter 26</p></article>
-<article class="chapter-card ready" id="chapter-30"><div class="chapter-meta"><span>CHAPTER 30</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-30.html">Root Complex 連結宣告、身分與裝置資料</a></h3><p class="chapter-question">裝置身分、產品資料與內部拓樸，要用同一份資訊嗎？</p><ul><li>Root Complex 拓樸宣告、內部連結與 RCRB</li><li>Root Complex Event Collector 的關聯資訊</li><li>DSN、Subsystem ID、VPD 的查詢與用途</li><li>Vendor-Specific、VSEC、DVSEC 與 Null 結構的閱讀邊界</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 1、Chapter 2、Chapter 3、Chapter 12、Chapter 29</p></article>
-<article class="chapter-card ready" id="chapter-31"><div class="chapter-meta"><span>CHAPTER 31</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-31.html">DOE 與元件量測、認證</a></h3><p class="chapter-question">如何透過 DOE 找到並交換元件支援的協定？</p><ul><li>DOE 的協定探索、信箱、控制與狀態</li><li>物件交換的先後、長度、等待與錯誤處理</li><li>CMA／SPDM 的角色、測量與信任邊界</li><li>Base 規則與外部安全協定的來源分工</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 2、Chapter 5、Chapter 28、Chapter 30</p></article>
-<article class="chapter-card ready" id="chapter-32"><div class="chapter-meta"><span>CHAPTER 32</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-32.html">IDE 的保護範圍、Stream 與金鑰生命週期</a></h3><p class="chapter-question">如何確認 IDE Stream 的保護範圍和目前狀態？</p><ul><li>Link IDE 與 Selective IDE 的保護範圍</li><li>Stream 的身分、位址關聯、配置與狀態</li><li>金鑰、IV、完整性與資料保密的角色</li><li>啟用、狀態改變、失敗與恢復條件</li><li>Appendix L 的封包範例閱讀</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 14、Chapter 17、Chapter 28、Chapter 31</p></article>
-<article class="chapter-card ready" id="chapter-33"><div class="chapter-meta"><span>CHAPTER 33</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-33.html">Protocol Multiplexing 與替代協定</a></h3><p class="chapter-question">共用 Link 時，如何配置 PMUX Channel 並辨識協定？</p><ul><li>Appendix G 的協定多工角色與交換</li><li>Alternate Protocol 能力、選擇與適用條件</li><li>流量分類、轉送與原生 PCIe 的分工</li><li>重設、模式改變及互通性邊界</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 14、Chapter 18、Chapter 19</p></article>
-<article class="chapter-card ready" id="chapter-34"><div class="chapter-meta"><span>CHAPTER 34</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-34.html">Readiness、進階熱插拔與平台管理</a></h3><p class="chapter-question">Link 已啟動，軟體還要等多久才能讀設定空間？</p><ul><li>Readiness Notifications、FRS Queueing 與時間回報</li><li>Async Hot-Plug 與 Appendix I 參考模型</li><li>NPEM 的能力、控制、狀態與外殼管理</li><li>Conventional PCI AF 與 SFI 的平台約定</li><li>不同管理者、就緒狀態及事件的串接</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 9、Chapter 11、Chapter 12、Chapter 13、Chapter 23、Chapter 26</p></article>
-<article class="chapter-card ready" id="chapter-35"><div class="chapter-meta"><span>CHAPTER 35</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-35.html">Expansion ROM 與開機路徑</a></h3><p class="chapter-question">開機韌體如何從 ROM 位址走到正確的映像？</p><ul><li>Expansion ROM BAR 與裝置初始化前提</li><li>Firmware 3.3 的 ROM 結構、映像與選擇</li><li>開機前存取、驅動與 OS 接手的界線</li><li>相容規則與平台政策分開標示</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 2、Chapter 4、Chapter 13、Chapter 30</p></article>
-<article class="chapter-card ready" id="chapter-36"><div class="chapter-meta"><span>CHAPTER 36</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-36.html">交易依賴、ID-Based Ordering 與 Message</a></h3><p class="chapter-question">先送資料、再送通知，讀者要確認哪些排序條件？</p><ul><li>Device Synchronization 與交易依賴</li><li>Appendix D 的相依關係與等待條件</li><li>Appendix E 的 ID-Based Ordering 使用情境</li><li>Appendix F 的 Message Code 分配與選擇</li><li>以跨元件案例核對允許及禁止的先後</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 5、Chapter 6、Chapter 14、Chapter 15、Chapter 16、Chapter 17</p></article>
-<article class="chapter-card ready" id="chapter-37"><div class="chapter-meta"><span>CHAPTER 37</span><span class="status">已完成 · 可閱讀</span></div><h3><a href="chapter-37.html">效能推估與跨章觀察</a></h3><p class="chapter-question">速率與寬度都很高，為什麼應用仍跑不滿？</p><ul><li>GT/s、編碼、Flit、協定開銷與有效資料</li><li>MPS、MRRS、分段、Tag 數與往返延遲</li><li>Virtual Channel、仲裁、共享路徑與瓶頸</li><li>Flit Performance Measurement 的能力與讀值</li><li>以假設工作負載串起欄位、限制及觀察結果</li></ul><p class="prerequisites"><strong>先備知識：</strong>Chapter 14、Chapter 16、Chapter 17、Chapter 18、Chapter 19、Chapter 22、Chapter 24、Chapter 26、Chapter 29、Chapter 36</p></article></div></section>
-<section id="versions"><h2>版本與來源怎麼讀？</h2>
-<p>目前已完成章節的欄位與圖表以 <strong>PCI Express Base Specification Revision 6.0</strong> 為準，韌體背景另參考 <strong>PCI Firmware Specification Revision 3.3</strong>。Firmware 3.3 列出的 Base 參考版本為 5.0，因此教材逐項保留來源版本，不把兩份文件當成同版配套。</p>
-<p>章內引用會列出章節、適用的 Figure／Table 與頁碼。補充資料標明來源及版本；作者設計的配置、讀值與推演也會另行標示。後續進階章節若需要其他規格，會在完成查證後再納入教材。</p>
-<p><a href="chapter-0.html#sources">查看 Chapter 0 的來源與版本說明 →</a></p></section>
-        </article>
-        <nav class="bottom-nav" aria-label="下一步"><a href="chapter-0.html">開始閱讀 Chapter 0 →</a><a href="#content">回到導讀</a></nav>
-      </main>
-    </div>
-    <footer class="page-footer"><p>PCIe · 系統與規格閱讀</p><p>本頁可離線閱讀。引用的 Figure 與 Table 編號，請搭配本文標示的規格版本使用。</p></footer>
-  </div>
-</body>
-</html>
+
+/* PCIe chapters: what they add to the shared teaching styles. Embedded in the standalone pages only. */
+.qv .qv-source p {margin:0;}
+.qv .qv-source ul {margin:.1rem 0 0;}
+.qv .qv-source li {margin:.1rem 0;}
+.qv .pc-check dt {font-weight:650;margin-top:1.2rem;}
+.qv .pc-check dd {margin:.3rem 0 0;}
+.qv .pc-next {padding:2rem 0;}
+.qv .pc-part {margin:2.4rem 0 .3rem;font-size:1.12em;}
+.qv .pc-part + .qv-list {margin-top:0;}
+.qv .pc-line {display:block;color:var(--st-muted);font-size:.9em;}
+</style></head><body class="qr-standalone">
+<div class="nvme-quickref nvme-qa spec-teaching qv" data-spec-series="pcie">
+<nav class="qv-top" aria-label="課程"><a href="one-tree.html">從第 1 章開始</a><a href="../nvme-question-bank/index.html">NVMe 自問自答題庫</a><button type="button" data-theme-toggle>切換明暗</button></nav>
+<main id="content"><header><p class="qv-edition">PCIe 從零開始</p><h1>PCIe 從零開始：20 章</h1><p>從一台電腦裡誰接著誰講起，一直到虛擬機和加密。不需要先懂 PCIe。大多數的例子是 NVMe SSD，因為它剛好用到 PCIe 的每一個部分。</p><p>第一次讀，照順序走。已經碰到問題的人，先看<a href="one-tree.html">第 1 章</a>最後的表，從現象找到該讀的章節。</p><p class="qv-note">內容依據 PCI Express Base 6.0、NVMe over PCIe Transport 1.4 和 NVMe Base 2.4。每一節最後列出規格的章節與頁碼。這裡只講觀念，寫程式或做驗證時，請看規格原文。</p></header><h2 class="pc-part">先認識全貌</h2><nav class="qv-list" aria-label="先認識全貌"><ol><li><a href="one-tree.html"><span class="qv-number">1</span><span>PCIe 的全貌：一棵樹，三層分工<span class="pc-line">一台電腦裡誰接著誰，資料出問題時先懷疑哪一段</span></span></a></li><li><a href="config-space.html"><span class="qv-number">2</span><span>設定空間：軟體怎麼認識一個裝置<span class="pc-line">一個裝置怎麼說明自己是誰、會做什麼</span></span></a></li><li><a href="find-and-map.html"><span class="qv-number">3</span><span>開機後，電腦怎麼找到 SSD、給它位址<span class="pc-line">從按下電源到能讀寫 SSD，軟體做了哪六件事</span></span></a></li></ol></nav>
+<h2 class="pc-part">一個命令怎麼走完</h2><nav class="qv-list" aria-label="一個命令怎麼走完"><ol><li><a href="read-write-trip.html"><span class="qv-number">4</span><span>一次讀寫的完整路程：要求、回覆與配對<span class="pc-line">處理器讀一次暫存器，封包怎麼去、答案怎麼回來</span></span></a></li><li><a href="dma-and-order.html"><span class="qv-number">5</span><span>SSD 自己搬資料：DMA 與順序<span class="pc-line">SSD 自己讀寫主機的記憶體，順序怎麼保證</span></span></a></li><li><a href="interrupts.html"><span class="qv-number">6</span><span>中斷：SSD 怎麼通知處理器<span class="pc-line">SSD 做完了，怎麼讓處理器知道</span></span></a></li><li><a href="nvme-over-pcie.html"><span class="qv-number">7</span><span>NVMe over PCIe：一個命令從頭到尾<span class="pc-line">把前面全部接起來：讀 4 KiB 資料的每一筆封包</span></span></a></li></ol></nav>
+<h2 class="pc-part">連線本身</h2><nav class="qv-list" aria-label="連線本身"><ol><li><a href="link-up-and-speed.html"><span class="qv-number">8</span><span>連線怎麼建立，為什麼會降速<span class="pc-line">兩端怎麼談好速度和寬度，為什麼會比預期慢</span></span></a></li><li><a href="flow-control-and-replay.html"><span class="qv-number">9</span><span>資料怎麼不掉：流量控制與重送<span class="pc-line">封包壞了、對方滿了，誰來處理</span></span></a></li><li><a href="on-the-wire.html"><span class="qv-number">10</span><span>線上的樣子：編碼、Flit、CRC 與 FEC<span class="pc-line">封包在線上變成什麼樣子，錯誤怎麼當場修好</span></span></a></li></ol></nav>
+<h2 class="pc-part">出問題的時候</h2><nav class="qv-list" aria-label="出問題的時候"><ol><li><a href="link-debug.html"><span class="qv-number">11</span><span>連線出問題，從哪裡查起<span class="pc-line">連線一直有錯誤，怎麼找到是哪一段、哪一條</span></span></a></li><li><a href="error-containment.html"><span class="qv-number">12</span><span>出錯時誰來回報，怎麼隔開<span class="pc-line">錯誤由誰回報，怎麼不讓一個裝置拖垮整台電腦</span></span></a></li><li><a href="kinds-of-reset.html"><span class="qv-number">13</span><span>各種重設差在哪裡<span class="pc-line">重設有哪幾種，各清掉什麼，之後要等多久</span></span></a></li><li><a href="hot-plug.html"><span class="qv-number">14</span><span>熱插拔與裝置就緒：不關機換一顆 SSD<span class="pc-line">不關機換一顆 SSD，每一步在等什麼</span></span></a></li></ol></nav>
+<h2 class="pc-part">分工、省電與效能</h2><nav class="qv-list" aria-label="分工、省電與效能"><ol><li><a href="firmware-and-os.html"><span class="qv-number">15</span><span>韌體和作業系統怎麼分工<span class="pc-line">哪些事是韌體做的，哪些要交給作業系統</span></span></a></li><li><a href="power.html"><span class="qv-number">16</span><span>省電與供電：誰可以睡，睡多深<span class="pc-line">誰可以睡、睡多深，插槽給多少電</span></span></a></li><li><a href="performance.html"><span class="qv-number">17</span><span>效能、優先順序與時間同步<span class="pc-line">為什麼比標示慢，急的資料怎麼先走</span></span></a></li></ol></nav>
+<h2 class="pc-part">分享與保護</h2><nav class="qv-list" aria-label="分享與保護"><ol><li><a href="device-sharing.html"><span class="qv-number">18</span><span>一個裝置，怎麼給好幾台虛擬機用<span class="pc-line">一顆 SSD 怎麼分給好幾台虛擬機</span></span></a></li><li><a href="address-translation.html"><span class="qv-number">19</span><span>虛擬機的位址，怎麼變成真正的位址<span class="pc-line">虛擬機給的位址不是真的，誰來轉換</span></span></a></li><li><a href="security-and-other-protocols.html"><span class="qv-number">20</span><span>安全與替代協定：這條線上可以相信誰<span class="pc-line">裝置是不是真的，路上有沒有人偷看</span></span></a></li></ol></nav></main>
+</div>
+<script>
+(function(){
+ const id=location.hash.slice(1),old=/^(q-\d{3})-a-\d{2}$/.exec(id);
+ if(old&&!document.getElementById(id))location.replace('#'+old[1]);
+ const toggle=document.querySelector('[data-theme-toggle]'),root=document.documentElement;
+ if(toggle)toggle.addEventListener('click',()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';});
+ const input=document.getElementById('qa-search');if(!input)return;
+ const list=document.getElementById('qa-results'),browse=document.getElementById('qa-browse'),count=document.getElementById('qa-count');
+ const items=[...list.children].map(el=>[el,el.textContent.toLowerCase()]);
+ input.closest('.qa-controls').hidden=false;
+ function search(){
+  const words=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let found=0;
+  items.forEach(([el,text])=>{const hit=words.every(word=>text.includes(word));el.hidden=!hit;found+=hit;});
+  list.hidden=!words.length;browse.hidden=!!words.length;count.textContent=words.length?found+' / '+items.length:'';
+ }
+ input.addEventListener('input',search);search();
+})();
+</script>
+</body></html>

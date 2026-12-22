@@ -4,16 +4,16 @@ Repository 的 `.ai/spec-teaching/scope.json` 限定可處理的文章，任何�
 
 ## 編輯入口
 
-- PCIe：`.ai/pcie-course/curriculum.json`、各章 authored HTML、claim、`walks/` 與來源登記。Chapter 0 post 檔名沒有 chapter0 前綴。以 `build_pcie_course.py` 產生三版；`pcie_teaching.py` 更新逐步圖的 authored 區塊。
+- PCIe：`.ai/pcie-course/chapters/` 一章一個檔，格式在 `scripts/pcie_chapter.py` 開頭。以 `build_pcie_course.py` 產生三版與舊網址的轉址頁，`pcie_sources.py` 核對出處。
 - NVMe 自問自答：`scripts/nvme_qa_*.py` 保存題目、教學、案例、呈現與來源，`build_nvme_question_bank.py` 整合三版。保留 Q1–Q328，不恢復固定 17 項回答模板。
 - NVMe 圖表情境：內容在 `.ai/nvme-quickref/volumes/`，由 `build_nvme_quickref.py` 產生頁面，`nvme_quickref_sources.py` 核對出處。117 張圖及 45 個情境維持原本固定位置。
 - 兩篇 NVMe 專篇：由 `.ai/nvme-report/output-contract.json` 中的 `pcie-transport-1.4`、`nvm-command-set-1.3` 定位三版。使用 `build_nvme_reports.py --reports pcie-transport-1.4 nvm-command-set-1.3` 限定輸出，保留其他專篇、共用 claims 與 landing page；相關索引的必要文字另外維護。
 
-`spec_terms.py` 在 PCIe、NVMe 題庫與圖表系列的前兩次使用處插入可見說明；兩篇專篇沿用 `nvme_reader.py` 的上下文名詞處理。歧義縮寫、欄位全名與正文因果仍須人工校閱。必要時在 authored 來源中直接解釋，避免將多種含義硬塞進同一個字典。
+兩篇專篇沿用 `nvme_reader.py` 的上下文名詞處理。歧義縮寫、欄位全名與正文因果仍須人工校閱，必要時在內容中直接解釋。
 
 ## 原始依據
 
-PCIe 來源與 claim 位於 `.ai/pcie-course/`；NVMe 在 `.ai/nvme-report/source-register.json`、`.ai/nvme-question-bank/`、`.ai/nvme-quickref/`。依登記的 PDF 版本核對。新增或變更來源回到原 PDF 檢查圖、表、註腳及完整條件，不只比較文字快取。
+PCIe 來源與已核對的出處位於 `.ai/pcie-course/`；NVMe 在 `.ai/nvme-report/source-register.json`、`.ai/nvme-question-bank/`、`.ai/nvme-quickref/`。依登記的 PDF 版本核對。新增或變更來源回到原 PDF 檢查圖、表、註腳及完整條件，不只比較文字快取。
 
 `extract_spec_outline.py` 產生的項目一律為待核對。已有 claim 命中某章節，也不等於完整教過該章節。建立全規格對照表後，逐項記錄教學位置、涵蓋深度與待補內容。
 
@@ -21,7 +21,7 @@ PCIe 來源與 claim 位於 `.ai/pcie-course/`；NVMe 在 `.ai/nvme-report/sourc
 
 先跑 scoped inventory 和各 builder 的 `--check`；來源、算例與雙語依原有檢查核對。`run_project_checks.py` 只執行只讀檢查，省略會改寫其他 NVMe 報告的主 builder。
 
-`validate_pcie_examples.py` 重算新增進階章的作者算例，檢查三版的可見數值；它不確認假設是否符合實際裝置。專篇若變更了 claim 的呈現文字，應在隔離副本用完整 builder 核對相應登記，並比對範圍外產物，不能直接把其他報告重建差異納入本輪。
+專篇若變更了 claim 的呈現文字，應在隔離副本用完整 builder 核對相應登記，並比對範圍外產物，不能直接把其他報告重建差異納入本輪。
 
 `audit_spec_teaching.py` 只讀頁面，列出預設收合的主解說、來源名稱疑義及其他需人工查看的地方。它不自動改寫文字、不給學習分數，也不把單字出現視為已解釋。`validate_public_teaching.py` 檢查公開檔案邊界、主要教材的本機路徑與離線主動內容；Jekyll 建置後加 `--site-dir` 核對輸出。
 

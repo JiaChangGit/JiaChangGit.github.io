@@ -22,7 +22,7 @@ Jekyll 網站（GitHub Pages）加上可以離線看的 NVMe、PCIe 教材。這
 
 - **NVMe 自問自答題庫**（已改寫上線）：詳細版每題四段，答案、答案在哪幾張圖表、解說、容易搞混；重點版三段，答案、原因、容易搞混，合計 200 字以內。新題從 Q329 之後接續編號。內容在 `.ai/nvme-question-bank/volumes/`，格式在 `scripts/nvme_qa_volume.py` 開頭，做法見 `docs/nvme-question-bank-maintenance.md`。
 - **NVMe 圖表判讀與情境練習**（已改寫上線）：題庫講觀念，這個系列教怎麼讀規格圖表。每個情境一張主圖，沒用到的圖表放冊尾速查表；和題庫重複的觀念只留一句話和連結。內容在 `.ai/nvme-quickref/volumes/`，做法見 `docs/nvme-quickref-maintenance.md`。
-- **PCIe 從零開始**（改寫中）：38 章合併成 20 章，前後相連，以從零自學為主；安排在 `.ai/pcie-course/chapters/plan.md`。第 3 章樣本的寫法已定案，其他章照它寫：情境、分步驟、每步附規格出處、容易搞混、檢查自己、下一章。`pcie-transport-1.4` 專篇併入第 7 章，舊網址轉過去。20 章全部寫完一次上線，在那之前舊章節維持原樣。
+- **PCIe 從零開始**（20 章，2026-12-22 改寫完成）：前後相連，以從零自學為主。一章一個檔，在 `.ai/pcie-course/chapters/`，格式在 `scripts/pcie_chapter.py` 開頭：情境、分步驟、每步附規格出處、容易搞混、檢查自己、下一章；`index.md` 是總覽的分組，`plan.md` 是新舊章節對照。改了內容就跑 `scripts/build_pcie_course.py`；改了出處，用 `scripts/pcie_sources.py --source-dir 規格資料夾 --refresh` 對照 PDF 再登記。舊的 Chapter 0–37 網址由同一支程式產生轉址頁。
 - **22 篇 NVMe 報告**：每篇 3 版，共 66 個檔，契約在 `.ai/nvme-report/output-contract.json`。範圍、技術結論、圖表來源分別在同資料夾的 `scope.json`、`claims.json`、`figure-table-register.json`；寫法見 `.ai/nvme-report/style-guide.md`。改某一篇之前，先讀 `docs/` 裡那一篇的 `*-scope-and-teaching.md`。
 
 ## 來源與公開範圍

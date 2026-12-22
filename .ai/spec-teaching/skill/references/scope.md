@@ -4,7 +4,7 @@
 
 ## 納入
 
-1. PCIe：現有 Chapter 0–13 與索引，並查證、編排、補足 PCI Express Base Specification Revision 6.0 全文尚未涵蓋的主題。附錄也須核對，不預先排除。新增課程依理解順序安排，不必照 Spec 順序。
+1. PCIe：2026-12-22 起是 20 章的「PCIe 從零開始」與總覽，舊的 Chapter 0–37 併入其中。課程依理解順序安排，不必照 Spec 順序。
 2. NVMe 自問自答：27 冊、Q1–Q328 與總索引。
 3. NVMe 圖表判讀與情境練習：7 冊、45 個情境、117 張既有圖表與總索引。
 4. NVMe over PCIe Transport 1.4：同名專篇，report_id=`pcie-transport-1.4`。

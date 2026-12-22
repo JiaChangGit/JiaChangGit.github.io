@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>PCIe 第 14 章：熱插拔與裝置就緒：不關機換一顆 SSD</title><style>/* Independently scoped quick-reference layout. All text follows explicit theme colors. */
+.nvme-quickref { --qr-paper:#f0f4f7; --qr-surface:#fff; --qr-ink:#172b3b; --qr-muted:#4b6070; --qr-line:#cbd7df; --qr-accent:#096e68; --qr-soft:#e1f2ee; color:var(--qr-ink); background:var(--qr-paper); font:17px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif; -webkit-text-size-adjust:100%; padding:clamp(16px,3vw,36px); border-radius:12px; }
+.nvme-quickref * { box-sizing:border-box; }
+@media(prefers-color-scheme:dark) { .nvme-quickref { --qr-paper:#111923; --qr-surface:#172330; --qr-ink:#e4eef5; --qr-muted:#b2c3d0; --qr-line:#3a5060; --qr-accent:#66d8c5; --qr-soft:#173b39; } }
+html[data-theme="dark"] .nvme-quickref { --qr-paper:#111923; --qr-surface:#172330; --qr-ink:#e4eef5; --qr-muted:#b2c3d0; --qr-line:#3a5060; --qr-accent:#66d8c5; --qr-soft:#173b39; }
+html[data-theme="light"] .nvme-quickref { --qr-paper:#f0f4f7; --qr-surface:#fff; --qr-ink:#172b3b; --qr-muted:#4b6070; --qr-line:#cbd7df; --qr-accent:#096e68; --qr-soft:#e1f2ee; }
+.qr-standalone { margin:0; background:#e8eef2; }
+@media(prefers-color-scheme:dark) { .qr-standalone { background:#0d141c; } }
+.qr-standalone .nvme-quickref { max-width:1120px; margin:auto; border-radius:0; min-height:100vh; padding-top:max(24px,env(safe-area-inset-top)); }
+.nvme-quickref main { min-width:0; max-width:900px; margin:auto; }
+.nvme-quickref h1,.nvme-quickref h2,.nvme-quickref h3,.nvme-quickref p,.nvme-quickref li,.nvme-quickref td,.nvme-quickref th,.nvme-quickref summary,.nvme-quickref strong { color:var(--qr-ink); }
+.nvme-quickref h1 { font-size:clamp(27px,4vw,39px); line-height:1.4; margin:14px 0 22px; }
+.nvme-quickref h2 { font-size:clamp(21px,2.8vw,28px); line-height:1.5; margin:0 0 16px; }
+.nvme-quickref h3 { font-size:19px; line-height:1.6; margin:24px 0 10px; }
+.nvme-quickref p { margin:0 0 20px; max-width:80ch; overflow-wrap:anywhere; }
+.nvme-quickref a { color:var(--qr-accent); text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; min-height:44px; display:inline-flex; align-items:center; }
+.nvme-quickref a:focus-visible,.nvme-quickref summary:focus-visible { outline:3px solid var(--qr-accent); outline-offset:3px; }
+.nvme-quickref [id] { scroll-margin-top:24px; }
+.nvme-quickref :target { outline:2px solid var(--qr-accent); outline-offset:5px; }
+.nvme-quickref .qr-top { display:flex; gap:8px 22px; flex-wrap:wrap; font-size:15px; margin-bottom:18px; }
+.nvme-quickref .qr-eyebrow,.nvme-quickref .qr-number { color:var(--qr-accent); font:700 14px/1.6 ui-monospace,monospace; }
+.nvme-quickref .qr-number { display:block; margin-bottom:8px; }
+.nvme-quickref .qr-intro { font-size:19px; }
+.nvme-quickref .qr-note { background:var(--qr-soft); padding:18px 20px; border-left:4px solid var(--qr-accent); margin:24px 0; }
+.nvme-quickref .qr-note p:last-child { margin-bottom:0; }
+.nvme-quickref .qr-toc { padding:20px; background:var(--qr-surface); border:1px solid var(--qr-line); border-radius:8px; margin:28px 0; }
+.nvme-quickref .qr-toc ol { padding-left:24px; margin:0; columns:2; column-gap:30px; }
+.nvme-quickref .qr-toc li { break-inside:avoid; padding:0 0 4px; }
+.nvme-quickref .qr-card { background:var(--qr-surface); padding:clamp(18px,3vw,30px); margin:28px 0; border:1px solid var(--qr-line); border-radius:10px; }
+.nvme-quickref .qr-original { font-size:15px; color:var(--qr-muted); line-height:1.65; margin-bottom:10px; }
+.nvme-quickref .qr-location { font-size:15px; color:var(--qr-muted); border-bottom:1px solid var(--qr-line); padding-bottom:14px; margin-bottom:22px; }
+.nvme-quickref .qr-step { font:700 13px/1.7 ui-monospace,monospace; color:var(--qr-accent); display:block; margin-bottom:6px; }
+.nvme-quickref .qr-tags { font-size:14px; color:var(--qr-muted); overflow-wrap:anywhere; }
+.nvme-quickref .qr-related { border-top:1px solid var(--qr-line); padding-top:10px; font-size:15px; }
+.nvme-quickref .qr-related a { margin-right:18px; }
+.nvme-quickref .qr-table { overflow-x:auto; border:1px solid var(--qr-line); border-radius:6px; margin:20px 0; }
+.nvme-quickref table { width:100%; border-collapse:collapse; background:var(--qr-surface); font-size:15px; margin:0; }
+.nvme-quickref th,.nvme-quickref td { text-align:left; vertical-align:top; padding:12px 14px; border:0; border-bottom:1px solid var(--qr-line); min-width:100px; overflow-wrap:anywhere; }
+.nvme-quickref th { background:var(--qr-soft); position:sticky; top:0; }
+.nvme-quickref tr:last-child td { border-bottom:0; }
+.nvme-quickref code { background:var(--qr-soft); color:var(--qr-ink); white-space:normal; overflow-wrap:anywhere; }
+.nvme-quickref .qr-catalog td:first-child { width:28%; }
+.nvme-quickref .qr-catalog td:last-child { width:40%; }
+.nvme-quickref .qr-sources { font-size:14px; overflow-wrap:anywhere; }
+.nvme-quickref .qr-sources li { padding:10px 0; }
+.nvme-quickref .qr-case h3 { margin:0 0 18px; font-size:22px; }
+.nvme-quickref h4 { color:var(--qr-ink); font-size:16px; margin:18px 0 10px; }
+.nvme-quickref .qr-observations { background:var(--qr-soft); padding:1px 18px 12px; border-left:4px solid var(--qr-accent); margin:20px 0; }
+.nvme-quickref .qr-observations li { margin:8px 0; overflow-wrap:anywhere; }
+.nvme-quickref .qr-answer { border-top:1px solid var(--qr-line); margin:20px 0 6px; }
+.nvme-quickref .qr-answer summary { cursor:pointer; min-height:48px; padding:14px 0; font-weight:650; color:var(--qr-accent); }
+.nvme-quickref .qr-answer[open] summary { margin-bottom:18px; }
+.nvme-quickref .qr-route { border-bottom:1px solid var(--qr-line); padding-bottom:18px; }
+.nvme-quickref .qr-case-sources { font-size:14px; padding-left:20px; line-height:1.8; }
+.nvme-quickref .qr-case-sources li { margin:10px 0; overflow-wrap:anywhere; }
+.nvme-quickref .qr-exercise-list { padding-left:24px; }
+.nvme-quickref .qr-series { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.nvme-quickref .qr-series article { padding:20px; background:var(--qr-surface); border:1px solid var(--qr-line); border-radius:8px; }
+.nvme-quickref .qr-series h2 { font-size:20px; margin:0; }
+.nvme-quickref .qr-series p { font-size:16px; }
+.nvme-quickref footer { padding:24px 0; border-top:1px solid var(--qr-line); }
+@media(max-width:900px) { .nvme-quickref .qr-toc ol { columns:1; } }
+@media(max-width:620px) { .nvme-quickref .qr-series { grid-template-columns:1fr; } .nvme-quickref .qr-card { padding:16px; } .nvme-quickref .qr-catalog { min-width:620px; } }
+@media(prefers-reduced-motion:reduce) { .nvme-quickref * { scroll-behavior:auto!important; } }
+@media(forced-colors:active) { .nvme-quickref,.nvme-quickref .qr-card { background:Canvas; color:CanvasText; } .nvme-quickref a { color:LinkText; } }
+@media print { .nvme-quickref { --qr-paper:#fff!important; --qr-surface:#fff!important; --qr-ink:#000!important; --qr-muted:#333!important; --qr-line:#999!important; --qr-accent:#000!important; --qr-soft:#fff!important; font-size:11pt; padding:0; } .nvme-quickref .qr-top,.nvme-quickref .qr-toc { display:none; } .nvme-quickref .qr-card { border:0; border-top:1px solid #999; border-radius:0; } .nvme-quickref h2,.nvme-quickref h3 { break-after:avoid; } .nvme-quickref p { orphans:3; widows:3; } .nvme-quickref .qr-table { overflow:visible; } }
+
+/* Question bank: search, buttons and focus. */
+.nvme-qa [hidden] {display:none!important;}
+.nvme-qa input {font:inherit;color:var(--st-ink);background:var(--st-surface);border:1px solid var(--st-line);border-radius:5px;padding:.45rem .7rem;width:100%;max-width:26rem;box-sizing:border-box;}
+.nvme-qa button {font:inherit;font-size:.88em;background:var(--st-surface);color:var(--st-ink);border:1px solid var(--st-line);border-radius:5px;padding:.4rem .8rem;cursor:pointer;}
+.nvme-qa :focus-visible {outline:3px solid var(--st-accent);outline-offset:3px;}
+.nvme-qa .qa-controls {margin:1.6rem 0;}
+.nvme-qa .qa-controls label {display:block;margin-bottom:.4rem;}
+.nvme-qa .qa-controls output {display:block;margin-top:.3rem;font-size:.88em;color:var(--st-muted);min-height:1.6em;}
+/* The index: plain lists under headings, so a question is found by scanning, not by opening boxes. */
+.qv .qv-jump ul {list-style:none;display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;padding:.8rem 0;margin:0;border-top:1px solid var(--st-line);border-bottom:1px solid var(--st-line);}
+.qv .qv-situation {margin:2.6rem 0 0;}
+.qv .qv-situation h3 {margin:1.8rem 0 .3rem;font-size:1em;color:var(--st-accent);}
+.qv .qv-situation h3 + ul,.qv .qv-results {list-style:none;padding:0;margin:0;}
+.qv .qv-situation h3 + ul li,.qv .qv-results li {border-bottom:1px solid var(--st-line);}
+.qv .qv-situation h3 + ul a,.qv .qv-results a {display:flex;gap:.9rem;padding:.5rem 0;text-decoration:none;color:var(--st-ink);line-height:1.6;}
+.qv .qv-situation h3 + ul a:hover,.qv .qv-results a:hover {color:var(--st-accent);}
+.qv .qv-situation h3 + ul .qv-number {flex:0 0 3.2rem;}
+.qv .qv-results .qv-number {flex:0 0 auto;min-width:3.2rem;}
+.qv .qv-results p {margin:0 0 .8rem;font-size:.92em;line-height:1.75;color:var(--st-muted);}
+.qv .qv-results p a {display:inline;padding:0;}
+.qv .qv-situation dt {margin-top:1.1rem;}
+.qv .qv-situation dd {margin:.2rem 0 0;font-size:.92em;line-height:1.75;color:var(--st-muted);}
+@media print {.nvme-qa .qa-controls {display:none;}}
+/* The volumes: plain reading column, rules instead of boxes, figures drawn in theme colours. */
+.qv main {max-width:820px;}
+.qv .qv-top {display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;align-items:center;font-size:.9em;margin-bottom:1rem;}
+.qv .qv-top button {margin-left:auto;}
+.qv .qv-edition {margin:1.2rem 0 0;color:var(--st-muted);font-size:.9em;}
+.qv h1 {margin:.2rem 0 1rem;}
+.qv .qv-note {color:var(--st-muted);font-size:.9em;}
+.qv .qv-list {margin:1.6rem 0 0;border-top:1px solid var(--st-line);}
+.qv .qv-list ol {list-style:none;margin:0;padding:0;}
+.qv .qv-list li {border-bottom:1px solid var(--st-line);}
+.qv .qv-list a {display:flex;gap:.9rem;padding:.55rem 0;text-decoration:none;color:var(--st-ink);line-height:1.6;}
+.qv .qv-list a:hover {color:var(--st-accent);}
+.qv .qv-list .qv-number {flex:0 0 3.2rem;white-space:nowrap;}
+.qv .qv-number {color:var(--st-accent);font-weight:700;font-size:.9em;font-variant-numeric:tabular-nums;}
+.qv .qv-question {margin:0;padding:2.6rem 0 1rem;border-bottom:1px solid var(--st-line);scroll-margin-top:1rem;}
+.qv .qv-question:target,.qv .qv-anchor:target {outline:none;}
+.qv .qv-question h2 {margin:0 0 1rem;}
+.qv .qv-question h2 .qv-number {display:block;line-height:1.6;font-size:.62em;}
+.qv .qv-question h3 {margin:2.1rem 0 .6rem;font-size:1.12em;}
+.qv :is(ul,ol) {padding-left:1.5rem;}
+.qv :is(.qv-question li) {margin:.4rem 0;}
+.qv code {font-size:.92em;background:var(--st-soft);color:var(--st-ink);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere;}
+.qv .qv-table {border:0;border-top:2px solid var(--st-ink);border-bottom:1px solid var(--st-ink);border-radius:0;margin:1.2rem 0 1.6rem;}
+html .qv .qv-table,html .qv .qv-table table {background:transparent;border-radius:0;}
+html .qv .qv-table table,html .qv .qv-table :is(tr,th,td) {border-left:0;border-right:0;border-top:0;}
+html .qv .qv-table :is(th,td) {background:transparent;padding:.6rem .8rem .6rem 0;min-width:7.5em;border-bottom:1px solid var(--st-line);font-size:.95em;line-height:1.7;}
+.qv .qv-table thead th {position:static;color:var(--st-muted);font-weight:400;font-size:.88em;}
+.qv .qv-table tbody th {font-weight:400;}
+html .qv .qv-table :is(th,td) {overflow-wrap:normal;}
+.qv .qv-table table {min-width:33em;}
+html .qv .st-specs {font-size:.8em;}
+html .qv .qv-table tbody tr:last-child :is(th,td) {border-bottom:0;}
+.qv .qv-figure {margin:1.4rem 0 1.8rem;}
+.qv .qv-scroll {overflow-x:auto;}
+.qv .qv-figure svg {display:block;width:100%;min-width:640px;height:auto;}
+.qv .qv-figure figcaption {margin-top:.5rem;font-size:.88em;line-height:1.7;color:var(--st-muted);}
+.qv .qv-text {fill:var(--st-ink);font-size:14px;}
+.qv .qv-text.qv-small {font-size:12px;}
+.qv .qv-text.qv-strong {font-size:15px;}
+.qv .qv-text.qv-muted {fill:var(--st-muted);}
+.qv .qv-text.qv-accent {fill:var(--st-accent);}
+.qv .qv-text.qv-mono {font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;}
+.qv .qv-box {fill:var(--st-surface);stroke:var(--st-muted);stroke-width:1;}
+.qv .qv-box.qv-soft {fill:var(--st-soft);stroke:var(--st-accent);}
+.qv .qv-box.qv-accent {fill:var(--st-surface);stroke:var(--st-accent);stroke-width:2.5;}
+.qv .qv-box.qv-dash {stroke-dasharray:5 4;}
+.qv .qv-line {fill:none;stroke-width:1.6;}
+.qv .qv-l-ink {stroke:var(--st-ink);} .qv .qv-l-accent {stroke:var(--st-accent);stroke-width:2;} .qv .qv-l-muted {stroke:var(--st-muted);}
+.qv .qv-dashed {stroke-dasharray:6 5;}
+.qv marker .qv-ink {fill:var(--st-ink);} .qv marker .qv-accent {fill:var(--st-accent);} .qv marker .qv-muted {fill:var(--st-muted);}
+.qv .qv-source {font-size:.85em;line-height:1.75;color:var(--st-muted);margin-top:1.4rem;}
+.qv .qv-source a {display:inline;min-height:0;color:inherit;}
+.qv .qv-question p a,.qv .qv-question :is(li,td,th) a {display:inline;min-height:0;}
+.qv .qv-more {margin:.4rem 0 0;}
+@media print {.qv .qv-top{display:none}.qv .qv-figure{break-inside:avoid}.qv .qv-figure svg{min-width:0}}
+.qv .qv-question h3 {margin:1.6em 0 .4em;color:var(--st-accent);font-size:1em;font-weight:700;}
+/* Bold is kept for headings and one sentence per question (2026-12-20), so the answer stands out by size alone. */
+.qv .qv-answer {font-size:1.12em;}
+/* On a phone every table becomes a labelled list, so no column is cut off. The fixed tables keep their labels in a
+   column of their own; tables in an explanation have longer headings, so the label leads the line instead. */
+@media (max-width:640px) {
+  .qv :is(.qv-stack,.qv-rows) table {min-width:0;}
+  .qv :is(.qv-stack,.qv-rows) thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  .qv :is(.qv-stack,.qv-rows) :is(table,tbody,tr) {display:block;}
+  .qv :is(.qv-stack,.qv-rows) tbody tr {padding:.7em 0;border-bottom:1px solid var(--st-line);}
+  .qv :is(.qv-stack,.qv-rows) tbody tr:last-child {border-bottom:0;}
+  html .qv .qv-rows tbody :is(th,td) {display:block;padding:.15em 0;border:0;}
+  .qv .qv-rows tbody :is(th,td):not([data-label=""])::before {content:attr(data-label) "：";color:var(--st-muted);font-size:.88em;font-weight:400;}
+  html .qv .qv-stack tbody :is(th,td) {display:block;position:relative;padding:.15em 0 .15em 5.4em;border:0;}
+  .qv .qv-stack tbody :is(th,td)::before {content:attr(data-label);position:absolute;left:0;color:var(--st-muted);font-size:.88em;font-weight:400;}
+}
+
+/* Applied only to explicitly authorized teaching roots. */
+html .spec-teaching[data-spec-series] .st-terms { margin:.35rem 0 1rem; padding:.5rem .8rem; border-inline-start:3px solid var(--st-accent); background:var(--st-soft); font-size:.88em; color:var(--st-muted); }
+html .spec-teaching[data-spec-series] .st-terms > div { display:flex; flex-wrap:wrap; gap:.2em .7em; }
+html .spec-teaching[data-spec-series] .st-terms dt { font-weight:650; }
+html .spec-teaching[data-spec-series] .st-terms dd { margin:0; flex:1 1 14em; }
+html .spec-teaching[data-spec-series] {
+ --st-diagram-width:900px;
+ --st-paper:#f2f6f8; --st-surface:#fff; --st-ink:#192d40; --st-muted:#4c6479;
+ --st-line:#cbd9e3; --st-accent:#145f9d; --st-soft:#edf5fc;
+ --paper:var(--st-paper); --surface:var(--st-surface); --surface-2:var(--st-soft); --surface-alt:var(--st-soft);
+ --ink:var(--st-ink); --muted:var(--st-muted); --line:var(--st-line);
+ --accent:var(--st-accent); --accent-2:var(--st-accent); --soft:var(--st-soft); --blue-soft:var(--st-soft); --teal-soft:var(--st-soft);
+ --qr-paper:var(--st-paper); --qr-surface:var(--st-surface); --qr-ink:var(--st-ink); --qr-muted:var(--st-muted);
+ --qr-line:var(--st-line); --qr-accent:var(--st-accent); --qr-soft:var(--st-soft);
+ color:var(--st-ink); background:var(--st-paper); font-size:17px; line-height:1.9;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+html .spec-teaching[data-spec-series="nvme"] { --st-accent:#086b56; --st-soft:#e7f4ee; }
+@media(prefers-color-scheme:dark) {
+ html:not([data-theme="light"]) .spec-teaching { --st-paper:#101b26; --st-surface:#172635; --st-ink:#e5eef5; --st-muted:#b7c8d6; --st-line:#40566a; --st-accent:#81bdf0; --st-soft:#1b354b; }
+ html:not([data-theme="light"]) .spec-teaching[data-spec-series="nvme"] { --st-accent:#79d8b4; --st-soft:#173d32; }
+}
+html[data-theme="dark"] .spec-teaching { --st-paper:#101b26; --st-surface:#172635; --st-ink:#e5eef5; --st-muted:#b7c8d6; --st-line:#40566a; --st-accent:#81bdf0; --st-soft:#1b354b; }
+html[data-theme="dark"] .spec-teaching[data-spec-series="nvme"] { --st-accent:#79d8b4; --st-soft:#173d32; }
+.spec-teaching * { box-sizing:border-box; }
+.spec-teaching :is(h1,h2,h3,h4,h5,p,li,td,th,summary,strong,figcaption) { color:var(--st-ink); }
+.spec-teaching svg text { font-family:inherit; }
+.spec-teaching h1 { font-size:clamp(1.8rem,3.2vw,2.65rem); line-height:1.4; }
+.spec-teaching h2 { font-size:clamp(1.3rem,2.5vw,1.7rem); line-height:1.55; }
+.spec-teaching h3 { font-size:1.15rem; line-height:1.65; }
+.spec-teaching h4 { font-size:1rem; line-height:1.7; }
+.spec-teaching :is(h1,h2,h3,h4) { overflow-wrap:anywhere; }
+.spec-teaching p { margin:.7rem 0 1.15rem; }
+.spec-teaching :is(a,summary) { text-underline-offset:.2em; }
+.spec-teaching :focus-visible { outline:3px solid var(--st-accent); outline-offset:4px; }
+.spec-teaching :is(.qa-takeaway,.qa-answer-lead,.st-takeaway) { color:var(--st-ink); font-weight:650; font-size:1.06rem; line-height:1.9; }
+.spec-teaching :is(.qa-question,.qr-card,.guided-walk) { border:1px solid var(--st-line); border-radius:12px; background:var(--st-surface); padding:clamp(18px,3vw,30px); margin:1.8rem 0; }
+.spec-teaching :is(.qa-flow,.qr-note,.qr-observations,.st-context,.st-route) { background:var(--st-soft); border-left:4px solid var(--st-accent); padding:1rem 1.2rem; margin:1.4rem 0; }
+.spec-teaching :is(.qr-step,.qa-qid,.st-label) { color:var(--st-accent); font-weight:700; }
+.spec-teaching :is(.qa-citations,.qa-source-links,.qr-case-sources,.walk-source,.st-source) { font-size:.84rem; line-height:1.75; color:var(--st-muted); overflow-wrap:anywhere; }
+.spec-teaching :is(.qr-table,.table-wrap) { overflow-x:auto; margin:1.4rem 0; border-radius:7px; }
+.spec-teaching :is(th,td) { line-height:1.8; vertical-align:top; min-width:120px; }
+.spec-teaching :is(table,td) { background:var(--st-surface); }
+.spec-teaching th { background:var(--st-soft); }
+.spec-teaching .st-step { border-left:3px solid var(--st-line); padding:.6rem 1rem; margin:1.2rem 0; }
+.spec-teaching .st-step:target { border-left-color:var(--st-accent); background:var(--st-soft); }
+.spec-teaching .st-glossary { border:1px solid var(--st-line); padding:.7rem 1rem; margin:1.4rem 0; border-radius:8px; }
+.spec-teaching .st-glossary > summary { min-height:44px; cursor:pointer; }
+.spec-teaching .st-specs { display:flex; flex-wrap:wrap; gap:.4rem 1rem; color:var(--st-muted); font-size:.8rem; line-height:1.8; margin:1rem 0; }
+.spec-teaching .st-specs span { border-bottom:2px solid var(--st-accent); padding:.2rem 0; }
+@media(max-width:620px) { .spec-teaching :is(.qa-question,.qr-card,.guided-walk) { padding:16px; } .spec-teaching .diagram svg { min-width:var(--st-diagram-width); } }
+@media print {
+ .spec-teaching { --st-paper:#fff!important; --st-surface:#fff!important; --st-ink:#000!important; --st-muted:#333!important; --st-line:#999!important; --st-accent:#000!important; --st-soft:#fff!important; }
+ .spec-teaching details > * { display:block!important; }
+ .spec-teaching details::details-content { content-visibility:visible!important; }
+ .spec-teaching .st-step { break-inside:avoid; }
+}
+
+/* PCIe chapters: what they add to the shared teaching styles. Embedded in the standalone pages only. */
+.qv .qv-source p {margin:0;}
+.qv .qv-source ul {margin:.1rem 0 0;}
+.qv .qv-source li {margin:.1rem 0;}
+.qv .pc-check dt {font-weight:650;margin-top:1.2rem;}
+.qv .pc-check dd {margin:.3rem 0 0;}
+.qv .pc-next {padding:2rem 0;}
+.qv .pc-part {margin:2.4rem 0 .3rem;font-size:1.12em;}
+.qv .pc-part + .qv-list {margin-top:0;}
+.qv .pc-line {display:block;color:var(--st-muted);font-size:.9em;}
+</style></head><body class="qr-standalone">
+<div class="nvme-quickref nvme-qa spec-teaching qv" data-spec-series="pcie">
+<nav class="qv-top" aria-label="課程與版本"><a href="index.html">課程總覽</a><a href="kinds-of-reset.html">← 第 13 章</a><a href="firmware-and-os.html">→ 第 15 章</a><a href="/pcie/hot-plug/zh-tw/">重點版</a><a href="/pcie/hot-plug/en/">Key points (English)</a><button type="button" data-theme-toggle>切換明暗</button></nav>
+<main id="content"><header><p class="qv-edition">PCIe 從零開始 · 第 14 章</p><h1>熱插拔與裝置就緒：不關機換一顆 SSD</h1><p><a href="error-containment.html">第 12 章</a>看連線突然斷掉怎麼處理，<a href="kinds-of-reset.html">第 13 章</a>看重設之後要做什麼。這一章把兩件事接起來：機器不關，直接換一顆 SSD。</p></header>
+<nav class="qv-list" aria-label="本章內容"><ol><li><a href="#story">情境</a></li><li><a href="#s-1">誰在管插槽</a></li><li><a href="#s-2">先問再拔：為什麼要等那麼多次</a></li><li><a href="#s-3">直接拔掉：看到錯誤是正常的</a></li><li><a href="#s-4">插進去：有卡，不等於可以用</a></li><li><a href="#s-5">不要一直問，讓裝置自己說</a></li><li><a href="#s-6">通知收不到第二次</a></li><li><a href="#confuse">容易搞混</a></li><li><a href="#check">檢查自己</a></li></ol></nav>
+<section class="qv-question" id="story"><h2>情境</h2><p>伺服器前面有一排 SSD，其中一顆壞了。機器正在服務客人，不能關。</p>
+<p>有兩種換法。一種是先問：按下按鈕，等燈熄了再拔。另一種是直接拔：很多人就是這樣做，機器也得撐得住。</p>
+<p>拔出來只是一半。新的 SSD 插進去之後，燈亮了，作業系統卻還看不到它。它還在忙什麼？</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 316" role="img" aria-labelledby="c14-f1-t"><title id="c14-f1-t">先問再拔：人按按鈕，作業系統先停止使用 SSD，再命令插槽關電，等一秒，燈熄了才能拔</title><defs><marker id="c14-f1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="c14-f1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="c14-f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><text x="90" y="22" text-anchor="middle" class="qv-text qv-strong"><tspan x="90" dy="0">人</tspan></text><text x="380" y="22" text-anchor="middle" class="qv-text qv-strong"><tspan x="380" dy="0">作業系統</tspan></text><text x="660" y="22" text-anchor="middle" class="qv-text qv-strong"><tspan x="660" dy="0">SSD 上面的那個埠</tspan></text><path d="M90 34 L90 300" class="qv-line qv-l-muted"/><path d="M380 34 L380 300" class="qv-line qv-l-muted"/><path d="M660 34 L660 300" class="qv-line qv-l-muted"/><path d="M90 50 L660 74" class="qv-line qv-l-ink" marker-end="url(#c14-f1-ink)"/><text x="210" y="48" text-anchor="middle" class="qv-text"><tspan x="210" dy="0">1 按按鈕</tspan></text><path d="M660 82 L380 100" class="qv-line qv-l-ink" marker-end="url(#c14-f1-ink)"/><text x="540" y="82" text-anchor="middle" class="qv-text"><tspan x="540" dy="0">2 通知</tspan></text><text x="392" y="126" text-anchor="start" class="qv-text"><tspan x="392" dy="0">燈開始閃。可以反悔的時間到了，</tspan></text><text x="392" y="146" text-anchor="start" class="qv-text"><tspan x="392" dy="0">3 才停止使用這顆 SSD</tspan></text><path d="M380 166 L660 184" class="qv-line qv-l-accent" marker-end="url(#c14-f1-accent)"/><text x="500" y="166" text-anchor="middle" class="qv-text qv-accent"><tspan x="500" dy="0">4 關電</tspan></text><path d="M660 194 L380 212" class="qv-line qv-l-ink" marker-end="url(#c14-f1-ink)"/><text x="560" y="220" text-anchor="middle" class="qv-text"><tspan x="560" dy="0">5 命令做完了</tspan></text><text x="392" y="242" text-anchor="start" class="qv-text"><tspan x="392" dy="0">6 至少再等 1 秒</tspan></text><path d="M380 258 L660 272" class="qv-line qv-l-accent" marker-end="url(#c14-f1-accent)"/><text x="560" y="256" text-anchor="middle" class="qv-text qv-accent"><tspan x="560" dy="0">7 把燈關掉</tspan></text><text x="104" y="290" text-anchor="start" class="qv-text"><tspan x="104" dy="0">8 看到燈熄，才拔</tspan></text></svg></div><figcaption>圖 1：按鈕只是提出要求。答應不答應、什麼時候可以拔，由作業系統決定。</figcaption></figure></section>
+<section class="qv-question" id="s-1"><h2>誰在管插槽</h2><p>管插槽的不是 SSD，是它上面的那個埠：Root Port 或 Switch 的下行埠。道理很簡單，SSD 拔走之後，總要有人留下來回報。所以查插槽的狀態，要讀上面那個埠的 Slot 暫存器。</p>
+<p>插槽能有的東西很多，每種外形規定不一樣。有的全都有，有的一樣都沒有：</p>
+<div class="qr-table qv-table qv-rows" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col">東西</th><th scope="col">用來做什麼</th></tr></thead><tbody><tr><th scope="row" data-label="東西">電源燈（綠色）</th><td data-label="用來做什麼">告訴人現在能不能拔</td></tr><tr><th scope="row" data-label="東西">注意燈（黃色或琥珀色）</th><td data-label="用來做什麼">亮著是有問題，閃著是「你要找的是這一格」</td></tr><tr><th scope="row" data-label="東西">按鈕</th><td data-label="用來做什麼">提出要換卡的要求</td></tr><tr><th scope="row" data-label="東西">固定片和它的感應器</th><td data-label="用來做什麼">固定住卡，打開時通知埠</td></tr><tr><th scope="row" data-label="東西">電源控制</th><td data-label="用來做什麼">讓軟體開關這個插槽的電</td></tr><tr><th scope="row" data-label="東西">有沒有卡的感應器</th><td data-label="用來做什麼">不靠連線，也知道卡在不在</td></tr></tbody></table></div>
+<p>看燈只要記得一件事：<strong>電源燈熄了才能拔，亮著和閃著都不行。</strong></p><div class="qv-source"><p>想看規格原文</p><ul><li>插槽可以有哪些東西：PCIe Base 6.0 §6.7.1（728 頁）</li><li>電源燈的三種狀態：PCIe Base 6.0 §6.7.1.1.2 Table 6-9（729 頁）</li><li>注意燈：PCIe Base 6.0 §6.7.1.1.1（728 頁）</li></ul></div></section>
+<section class="qv-question" id="s-2"><h2>先問再拔：為什麼要等那麼多次</h2><p>圖 1 有三個地方在等，各有各的原因：</p>
+<ul><li>第 2 步之後，燈開始閃，有 5 秒可以反悔。再按一次按鈕就取消。</li><li>第 3 步，要等 SSD 手上的工作做完。檔案系統要先停用，資料要先寫完，驅動程式才能放手（<a href="kinds-of-reset.html">第 13 章</a>）。</li><li>第 6 步，「命令做完了」只表示埠收到命令、也動作了，不表示電已經放完。規格要求軟體關電之後至少等 1 秒，才能做任何以為電已經沒了的事，包括把燈關掉。</li></ul>
+<p>如果第 3 步失敗，例如有程式還在用這顆 SSD，作業系統應該拒絕，並且說明原因。燈會回到亮著。</p><div class="qv-source"><p>想看規格原文</p><ul><li>5 秒內可以取消：PCIe Base 6.0 §6.7.1.5（731 頁）</li><li>關電之後至少等 1 秒：PCIe Base 6.0 §6.7.1.8（732 頁）</li><li>命令和命令做完：PCIe Base 6.0 §6.7.3.2（735 頁）</li></ul></div></section>
+<section class="qv-question" id="s-3"><h2>直接拔掉：看到錯誤是正常的</h2><p>沒有先問就拔，規格叫 async removal。這時候埠和 SSD 可能正在講話，話講到一半斷掉。所以紀錄裡通常會有一些錯誤，都是正常的：</p>
+<div class="qr-table qv-table qv-rows" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col">會看到</th><th scope="col">為什麼</th></tr></thead><tbody><tr><th scope="row" data-label="會看到">幾個可修正的錯誤</th><td data-label="為什麼">接點分開的那一瞬間，信號是亂的</td></tr><tr><th scope="row" data-label="會看到">Surprise Down</th><td data-label="為什麼">連線沒有先說就斷了</td></tr><tr><th scope="row" data-label="會看到">Completion Timeout</th><td data-label="為什麼">問出去的問題，永遠等不到回答</td></tr></tbody></table></div>
+<p>真正要擔心的是後面。軟體還不知道 SSD 走了，會繼續讀寫。讀到的可能全部是 1，寫入則不見了，也沒有人告訴它。</p>
+<p>所以建議用<a href="error-containment.html">第 12 章</a>的 DPC。連線一斷，埠就把後面的往來都擋住，再通知軟體。軟體因此知道是從哪裡開始不能算數。以前有另一個做法叫 Hot-Plug Surprise，它不擋，軟體很難分清楚哪些寫入成功了。規格已經不建議在這種情況用它。</p>
+<p>拔掉之前還沒寫進去的資料，DPC 救不回來。能不能直接拔，不只看插槽，還要看上面的軟體有沒有準備，例如有沒有另一份資料。</p><div class="qv-source"><p>想看規格原文</p><ul><li>沒有先通知就拔掉：PCIe Base 6.0 §6.7.6（741 頁）</li><li>會看到的錯誤：PCIe Base 6.0 §6.7.6（742 頁）</li><li>建議用 DPC：PCIe Base 6.0 §6.7.6（742 頁）</li></ul></div></section>
+<section class="qv-question" id="s-4"><h2>插進去：有卡，不等於可以用</h2><p>新的 SSD 插進去之後，要走過好幾關。每一關都有自己的記號，看到前面的，不能當成後面的：</p>
+<figure class="qv-figure"><div class="qv-scroll" tabindex="0"><svg viewBox="0 0 760 210" role="img" aria-labelledby="c14-f2-t"><title id="c14-f2-t">插入之後依序是有卡、通電、連線通了、裝置就緒、分到位址、驅動程式可以用</title><defs><marker id="c14-f2-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-ink"/></marker><marker id="c14-f2-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-accent"/></marker><marker id="c14-f2-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qv-muted"/></marker></defs><rect x="10" y="50" width="112" height="70" rx="4" class="qv-box qv-soft"/><text x="66" y="80" text-anchor="middle" class="qv-text"><tspan x="66" dy="0">1 有卡</tspan><tspan x="66" dy="20">感應器看到</tspan></text><rect x="138" y="50" width="112" height="70" rx="4" class="qv-box "/><text x="194" y="90" text-anchor="middle" class="qv-text"><tspan x="194" dy="0">2 通電</tspan></text><rect x="266" y="50" width="112" height="70" rx="4" class="qv-box "/><text x="322" y="80" text-anchor="middle" class="qv-text"><tspan x="322" dy="0">3 連線通了</tspan><tspan x="322" dy="20">第 8 章</tspan></text><rect x="394" y="50" width="112" height="70" rx="4" class="qv-box qv-accent"/><text x="450" y="80" text-anchor="middle" class="qv-text"><tspan x="450" dy="0">4 就緒</tspan><tspan x="450" dy="20">可以回答</tspan></text><rect x="522" y="50" width="112" height="70" rx="4" class="qv-box "/><text x="578" y="80" text-anchor="middle" class="qv-text"><tspan x="578" dy="0">5 有位址</tspan><tspan x="578" dy="20">第 3 章</tspan></text><rect x="650" y="50" width="100" height="70" rx="4" class="qv-box "/><text x="700" y="80" text-anchor="middle" class="qv-text"><tspan x="700" dy="0">6 可以用</tspan><tspan x="700" dy="20">第 7 章</tspan></text><path d="M123 85 L136 85" class="qv-line qv-l-ink" marker-end="url(#c14-f2-ink)"/><path d="M251 85 L264 85" class="qv-line qv-l-ink" marker-end="url(#c14-f2-ink)"/><path d="M379 85 L392 85" class="qv-line qv-l-ink" marker-end="url(#c14-f2-ink)"/><path d="M507 85 L520 85" class="qv-line qv-l-ink" marker-end="url(#c14-f2-ink)"/><path d="M635 85 L648 85" class="qv-line qv-l-ink" marker-end="url(#c14-f2-ink)"/><path d="M322 124 L322 150" class="qv-line qv-l-ink"/><path d="M322 150 L450 150" class="qv-line qv-l-ink"/><path d="M450 150 L450 124" class="qv-line qv-l-ink" marker-end="url(#c14-f2-ink)"/><text x="386" y="172" text-anchor="middle" class="qv-text qv-strong"><tspan x="386" dy="0">最容易漏掉的等待</tspan></text><text x="10" y="28" text-anchor="start" class="qv-text qv-muted"><tspan x="10" dy="0">作業系統看到的，要到第 5 關以後</tspan></text></svg></div><figcaption>圖 2：情境裡燈亮了卻看不到，是停在第 2 到第 5 關的其中一關。</figcaption></figure>
+<p>第 3 關到第 4 關之間最容易出錯。連線通了，只表示兩端可以送封包。SSD 裡面的韌體可能還在啟動，還不能回答問題。所以軟體要先等，等多久和<a href="kinds-of-reset.html">第 13 章</a>重設之後一樣：至少 100 毫秒才能開始問；過了 1 秒還是不能正常回答，才可以說它壞了。</p>
+<p>第 5 關也可能失敗。開機時，每座橋已經分好一段位址範圍（<a href="find-and-map.html">第 3 章</a>）。如果當時沒有為空的插槽留下位址，新的 SSD 就沒有地方放。連線好好的，暫存器卻讀不到。供電也是一樣，插槽給的電不夠，裝置就不能全速工作（<a href="power.html">第 16 章</a>）。</p><div class="qv-source"><p>想看規格原文</p><ul><li>連線通了之後要等：PCIe Base 6.0 §6.7.3.3（736 頁）</li><li>多久才能說它壞了：PCIe Base 6.0 §6.7.3.3（736 頁）</li></ul></div></section>
+<section class="qv-question" id="s-5"><h2>不要一直問，讓裝置自己說</h2><p>固定等 100 毫秒，再每隔一段時間問一次，很浪費。快的裝置早就好了，慢的又要問好幾次。所以有一種選用的通知，讓裝置好了自己說：</p>
+<div class="qr-table qv-table qv-rows" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table><thead><tr><th scope="col">通知</th><th scope="col">意思</th><th scope="col">什麼時候送</th></tr></thead><tbody><tr><th scope="row" data-label="通知">DRS（Device Readiness Status）</th><td data-label="意思">整個裝置可以回答設定空間的問題了</td><td data-label="什麼時候送">連線重新接通之後</td></tr><tr><th scope="row" data-label="通知">FRS（Function Readiness Status）</th><td data-label="意思">某一個 Function 可以了</td><td data-label="什麼時候送">單獨重設、從睡眠醒來，或虛擬功能打開之後</td></tr></tbody></table></div>
+<p>DRS 只送到上面那個埠，留在那裡讓軟體看。FRS 會一直送到 Root Port，排進一個佇列。佇列滿了，後來的會丟掉，只留下「有漏掉」的記號。所以看到這個記號，軟體不能再只靠佇列，要自己去問每一個 Function。</p>
+<p>用 Flit 傳輸的連線，兩端一定支援 DRS。其他的要先查。沒有 DRS，就照原本的時間等。</p>
+<p>這兩個通知說的都是「可以問了」，不是「可以用了」。NVMe 控制器還要另外打開，等它自己的 Ready（<a href="kinds-of-reset.html">第 13 章</a>）。</p><div class="qv-source"><p>想看規格原文</p><ul><li>為什麼要有這些通知：PCIe Base 6.0 §6.22（805 頁）</li><li>DRS 什麼時候送：PCIe Base 6.0 §6.22.1（808 頁）</li><li>FRS 什麼時候送：PCIe Base 6.0 §6.22.2（809 頁）</li><li>佇列滿了：PCIe Base 6.0 §6.22.3（810 頁）</li></ul></div></section>
+<section class="qv-question" id="s-6"><h2>通知收不到第二次</h2><p>插槽的事件有兩個部分：一個記號，表示「發生過」；一個開關，表示「發生時要不要叫我」。</p>
+<p>記號沒有清掉之前，同一種事件再發生，埠會當作沒看到。所以軟體的順序很重要：先清掉記號，再去看現在的狀態。反過來做，中間發生的變化可能就漏了。</p>
+<p>常見的例子是拔掉又馬上插回去。軟體收到「有變化」，看一眼有卡，以為什麼事都沒發生。其實那可能是另一顆 SSD。所以只要變化過，就要當成新的裝置重新認識，不能沿用舊的設定。</p><div class="qv-source"><p>想看規格原文</p><ul><li>沒清掉之前不會再記：PCIe Base 6.0 §6.7.3.1（735 頁）</li></ul></div></section>
+<section class="qv-question" id="confuse"><h2>容易搞混</h2><div class="qr-table qv-table qv-stack"><table><thead><tr><th scope="col">容易以為</th><th scope="col">其實</th></tr></thead><tbody><tr><th scope="row" data-label="容易以為">電源燈在閃，表示可以拔了</th><td data-label="其實">正在通電或關電，不能拔</td></tr><tr><th scope="row" data-label="容易以為">按了按鈕就可以拔</th><td data-label="其實">按鈕只是提出要求，要等燈熄</td></tr><tr><th scope="row" data-label="容易以為">插槽的狀態要問 SSD</th><td data-label="其實">要讀上面那個埠的 Slot 暫存器</td></tr><tr><th scope="row" data-label="容易以為">連線通了，就可以讀設定空間</th><td data-label="其實">還要等裝置就緒</td></tr><tr><th scope="row" data-label="容易以為">直接拔掉之後有錯誤紀錄，表示機器壞了</th><td data-label="其實">拔的那一瞬間本來就可能有。要看的是後面有沒有擋住、有沒有恢復</td></tr></tbody></table></div></section>
+<section class="qv-question" id="check"><h2>檢查自己</h2><dl class="pc-check"><dt>按下按鈕之後，燈開始閃，你發現按錯了一格。怎麼辦？</dt><dd>5 秒內再按一次，取消這次的要求。</dd><dt>新的 SSD 插進去，連線的速度和寬度都對，作業系統卻看不到它。接著查什麼？</dt><dd>先看等的時間夠不夠、裝置就緒了沒有；再看上面的橋有沒有留位址給它。</dd><dt>軟體收到 DRS，可以馬上送 NVMe 命令嗎？</dt><dd>不行。DRS 只表示可以讀設定空間。還要分配位址、打開控制器，等它的 Ready。</dd></dl></section>
+<section class="pc-next"><h2>下一章</h2><p>插槽的事件，可能是韌體在處理，也可能是作業系統在處理。兩個都動手就會打架。<a href="firmware-and-os.html">第 15 章</a>看它們怎麼分工。</p></section></main>
+<nav class="qv-top" aria-label="前後章節"><a href="index.html">課程總覽</a><a href="kinds-of-reset.html">← 第 13 章</a><a href="firmware-and-os.html">→ 第 15 章</a></nav></div>
+<script>
+(function(){
+ const id=location.hash.slice(1),old=/^(q-\d{3})-a-\d{2}$/.exec(id);
+ if(old&&!document.getElementById(id))location.replace('#'+old[1]);
+ const toggle=document.querySelector('[data-theme-toggle]'),root=document.documentElement;
+ if(toggle)toggle.addEventListener('click',()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';});
+ const input=document.getElementById('qa-search');if(!input)return;
+ const list=document.getElementById('qa-results'),browse=document.getElementById('qa-browse'),count=document.getElementById('qa-count');
+ const items=[...list.children].map(el=>[el,el.textContent.toLowerCase()]);
+ input.closest('.qa-controls').hidden=false;
+ function search(){
+  const words=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let found=0;
+  items.forEach(([el,text])=>{const hit=words.every(word=>text.includes(word));el.hidden=!hit;found+=hit;});
+  list.hidden=!words.length;browse.hidden=!!words.length;count.textContent=words.length?found+' / '+items.length:'';
+ }
+ input.addEventListener('input',search);search();
+})();
+</script>
+</body></html>

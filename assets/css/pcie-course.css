@@ -1,0 +1,10 @@
+/* PCIe chapters: what they add to the shared teaching styles. Embedded in the standalone pages only. */
+.qv .qv-source p {margin:0;}
+.qv .qv-source ul {margin:.1rem 0 0;}
+.qv .qv-source li {margin:.1rem 0;}
+.qv .pc-check dt {font-weight:650;margin-top:1.2rem;}
+.qv .pc-check dd {margin:.3rem 0 0;}
+.qv .pc-next {padding:2rem 0;}
+.qv .pc-part {margin:2.4rem 0 .3rem;font-size:1.12em;}
+.qv .pc-part + .qv-list {margin-top:0;}
+.qv .pc-line {display:block;color:var(--st-muted);font-size:.9em;}

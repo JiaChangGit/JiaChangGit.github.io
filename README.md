@@ -1,34 +1,8 @@
-## PCIe 課程
+## PCIe 從零開始
 
-[課程閱讀路線](DOCS/pcie-course/index.html) · [Chapter 0 完整中文教學](DOCS/pcie-course/chapter-0.html) · [中文文章](https://jiachanggit.github.io/pcie/chapter-0-zh-tw/) · [English](https://jiachanggit.github.io/pcie/chapter-0-en/) · [編寫與來源維護計畫](docs/pcie-course-plan.md)
+[課程總覽](https://jiachanggit.github.io/DOCS/pcie-course/index.html)：20 章，從一台電腦裡誰接著誰講起，一直到虛擬機和加密。每章有繁中詳細版（圖解、規格出處，離線可看）、中文重點版和英文重點版。
 
-[Chapter 1 完整中文教學](DOCS/pcie-course/chapter-1.html) · [Chapter 1 中文文章](https://jiachanggit.github.io/pcie/chapter-1-zh-tw/) · [Chapter 1 English](https://jiachanggit.github.io/pcie/chapter-1-en/)
-
-[Chapter 2 設定空間與 Capability](DOCS/pcie-course/chapter-2.html) · [中文文章](https://jiachanggit.github.io/pcie/chapter-2-zh-tw/) · [English](https://jiachanggit.github.io/pcie/chapter-2-en/)
-
-[Chapter 3 枚舉與裝置發現](DOCS/pcie-course/chapter-3.html) · [中文文章](https://jiachanggit.github.io/pcie/chapter-3-zh-tw/) · [English](https://jiachanggit.github.io/pcie/chapter-3-en/)
-
-[Chapter 4 BAR 與資源配置](DOCS/pcie-course/chapter-4.html) · [中文文章](https://jiachanggit.github.io/pcie/chapter-4-zh-tw/) · [English](https://jiachanggit.github.io/pcie/chapter-4-en/)
-
-[Chapter 5 一次讀寫如何變成 PCIe 交易](DOCS/pcie-course/chapter-5.html) · [中文文章](https://jiachanggit.github.io/pcie/chapter-5-zh-tw/) · [English](https://jiachanggit.github.io/pcie/chapter-5-en/)
-
-[Chapter 6 DMA、可見性與交易順序](DOCS/pcie-course/chapter-6.html) · [中文文章](https://jiachanggit.github.io/pcie/chapter-6-zh-tw/) · [English](https://jiachanggit.github.io/pcie/chapter-6-en/)
-
-[Chapter 7 中斷如何把事件交給軟體](DOCS/pcie-course/chapter-7.html) · [中文文章](https://jiachanggit.github.io/pcie/chapter-7-zh-tw/) · [English](https://jiachanggit.github.io/pcie/chapter-7-en/)
-
-[Chapter 8 Link 建立與可靠傳遞](DOCS/pcie-course/chapter-8.html) · [中文文章](https://jiachanggit.github.io/pcie/chapter-8-zh-tw/) · [English](https://jiachanggit.github.io/pcie/chapter-8-en/)
-
-[Chapter 9 Reset 的範圍與恢復條件](DOCS/pcie-course/chapter-9.html) · [中文文章](https://jiachanggit.github.io/pcie/chapter-9-zh-tw/) · [English](https://jiachanggit.github.io/pcie/chapter-9-en/)
-
-[Chapter 10 裝置與連線如何省電](DOCS/pcie-course/chapter-10.html) · [中文文章](https://jiachanggit.github.io/pcie/chapter-10-zh-tw/) · [English](https://jiachanggit.github.io/pcie/chapter-10-en/)
-
-[Chapter 11 熱插拔與拓樸變動](DOCS/pcie-course/chapter-11.html) · [中文文章](https://jiachanggit.github.io/pcie/chapter-11-zh-tw/) · [English](https://jiachanggit.github.io/pcie/chapter-11-en/)
-
-[Chapter 12 錯誤證據、回報與隔離](DOCS/pcie-course/chapter-12.html) · [中文文章](https://jiachanggit.github.io/pcie/chapter-12-zh-tw/) · [English](https://jiachanggit.github.io/pcie/chapter-12-en/)
-
-[Chapter 13 韌體、ACPI 與 OS 的控制權](DOCS/pcie-course/chapter-13.html) · [中文文章](https://jiachanggit.github.io/pcie/chapter-13-zh-tw/) · [English](https://jiachanggit.github.io/pcie/chapter-13-en/)
-
-目前完成 Chapter 0–13；Chapter 14–19 是後續規劃。從系統全貌出發，以情境問題串接規格、欄位與流程；自訂讀值與推演另行標示。
+內容在 `.ai/pcie-course/chapters/`，一章一個檔；`python3 -B scripts/build_pcie_course.py` 產生頁面，`scripts/pcie_sources.py` 核對規格出處。舊的 Chapter 0–37 網址都會轉到新的章節。
 
 ## NVMe reports / 規格教學
 
