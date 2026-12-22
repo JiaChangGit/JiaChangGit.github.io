@@ -72,7 +72,7 @@ caption 圖 2：第 4 步的要求多帶一個記號，說明位址已經轉換�
 
 ATS 是選用的。沒有 ATS 的裝置照樣能用，每次都由主機轉換。就算裝置有 ATS，也可以有時候問、有時候不問。
 
-「已經轉換」這個記號要小心：主機准許這個裝置使用它時，看到記號可能就不再檢查。裝置如果亂標，就能碰到不該碰的記憶體。所以**只有信得過的裝置，才應該打開 ATS**。不打算開的時候，可以在上面的埠打開 ACS 的 Translation Blocking，帶著記號的要求一來就擋下，當作錯誤回報。
+「已經轉換」這個記號要小心：主機准許這個裝置使用它時，可能就不再轉換，直接照裝置給的位址讀寫。這時會不會再檢查一次權限，規格沒有說，要看平台。平台不檢查，裝置又亂標，就能碰到不該碰的記憶體。所以這裡的建議是：**只替信得過的裝置打開 ATS。**不打算開的時候，可以在上面的埠打開 ACS 的 Translation Blocking，帶著記號的要求一來就擋下，當作錯誤回報。
 
 @ B §10.1.1 1471 | 裝置怎麼問
 @ B §10.1.1 1472 | 可以混用兩種位址
@@ -119,7 +119,7 @@ Page Request Interface（PRI）讓裝置也可以等：
 
 1. 裝置用 ATS 問位址，發現這一頁現在不能用。
 2. 裝置送出 Page Request，請主機準備這一頁。
-3. 主機把那一頁搬回記憶體，更新表，回覆裝置。
+3. 主機處理這個要求，通常是把那一頁搬回記憶體，再回覆裝置。
 4. 裝置再用 ATS 問一次，拿到位址，開始讀寫。
 
 第 3 步的回覆只說「處理好了」，沒有附上位址，所以第 4 步不能省。PRI 要靠 ATS 才能用；有 ATS 的裝置不一定有 PRI。
@@ -129,9 +129,9 @@ Page Request Interface（PRI）讓裝置也可以等：
 @ B §10.4 1505-1506 | 四個步驟
 
 === 同一個 VF，分給好幾個程式：PASID
-編號只認得出是哪個 Function。如果一個 VF 由好幾個程式一起用，每個程式又有自己的位址，光看編號就選不出表。
+編號只認得出是哪個 Function。如果一個 VF 由好幾個程式一起用，每個程式又有自己的位址，光看編號就分不出來。
 
-PASID 是加在要求上的第二個標籤，說明是哪個程式的位址。主機用「編號加 PASID」選表。兩個 Function 用了同一個 PASID 也沒有關係，它們互不相干。
+PASID 是加在要求上的第二個標籤，說明是哪個程式的位址。主機用「編號加 PASID」認出是哪一個程式的位址。兩個 Function 用了同一個 PASID 也沒有關係，它們互不相干。
 
 所以主機收到一個讀寫的要求時，會看三樣東西：
 
@@ -151,7 +151,7 @@ NVMe Base 2.4 和 NVMe over PCIe Transport 1.4 的內文都沒有提到 ATS 和 
 
 --- confuse
 要有 ATS，主機才能轉換位址 | 主機自己就能轉換。ATS 只是讓裝置先問好，少查幾次
-有 IOMMU，裝置就不可能寫錯地方 | 標著「已經轉換」的要求可能不再檢查，要先確定裝置信得過
+有 IOMMU，裝置就不可能寫錯地方 | 標著「已經轉換」的要求可能不再轉換；會不會再檢查，要看平台
 主機改好表，舊的位址就不會再被用到 | 裝置可能還記著舊答案，要等它回覆作廢完成
 PRI 的回覆會附上位址 | 只說處理好了。裝置要再用 ATS 問一次
 PASID 可以代替編號 | 要兩個一起看。不同 Function 可以用同一個 PASID
@@ -167,7 +167,7 @@ SSD 沒有 ATS。虛擬機可以直接使用它的 VF 嗎？ | 可以。每個�
 --- zh
 虛擬機給裝置的位址，不是主機真正的位址。主機的轉換硬體（IOMMU）用要求裡的編號選表，轉換位址，也檢查權限。沒有虛擬機時，它也能限制壞掉的裝置。
 
-- ATS：裝置先問好位址，記在自己的 ATC，之後送出標明「已經轉換」的要求。主機可能不再檢查，所以只給信得過的裝置打開。
+- ATS：裝置先問好位址，記在自己的 ATC，之後送出標明「已經轉換」的要求。主機可能直接使用這個位址，會不會再檢查要看平台，所以建議只替信得過的裝置打開。
 - 作廢：主機改表之後，要通知裝置刪掉舊答案，等它回覆完成，才能把記憶體給別人。做 FLR 之前，先等通知都有回覆，關掉 ATS。
 - PRI：記憶體不在時，裝置請主機搬回來，再用 ATS 問一次位址。它要靠 ATS。
 - PASID：同一個 Function 由好幾個程式使用時，多一個標籤說明是哪個程式的位址。要在打開 ATS 之前設好。
@@ -177,7 +177,7 @@ SSD 沒有 ATS。虛擬機可以直接使用它的 VF 嗎？ | 可以。每個�
 --- en
 The address a virtual machine gives to a device is not the real address in the host. The host's translation hardware (IOMMU) picks a table by the number of the sender, translates the address, and checks the access rights. Even without virtual machines it limits what a broken device can damage.
 
-- ATS: the device asks for the address in advance, keeps the answer in its own cache (ATC), and then sends requests marked as translated. The host may not check these again, so enable ATS only for devices you trust.
+- ATS: the device asks for the address in advance, keeps the answer in its own cache (ATC), and then sends requests marked as translated. The host may use such an address as it is; whether it checks the access rights again depends on the platform, so our advice is to enable ATS only for devices you trust.
 - Invalidation: after changing a table, the host tells the device to drop the old answer and waits for the completion. Only then may the memory go to someone else. Before an FLR, wait for all these replies and turn ATS off.
 - PRI: when a page is not in memory, the device asks the host to bring it back, and then asks for the address again through ATS. It depends on ATS.
 - PASID: when several programs use the same function, a second label says whose address it is. Set it up before enabling ATS.
