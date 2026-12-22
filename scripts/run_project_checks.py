@@ -13,6 +13,7 @@ CHECKS = {
  'nvme_questions':['scripts/build_nvme_question_bank.py','--check'],
  'nvme_question_sources':['scripts/nvme_qa_sources.py','--check'],
  'nvme_figures':['scripts/build_nvme_quickref.py','--check'],
+ 'paper_guides':['scripts/build_paper_guide.py','--check'],
  'nvme_reports':['scripts/validate_nvme_report.py','--phase','publish'],
  'publication_boundaries':['scripts/validate_public_teaching.py'],
 }

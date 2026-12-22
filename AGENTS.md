@@ -24,6 +24,7 @@ Jekyll 網站（GitHub Pages）加上可以離線看的 NVMe、PCIe 教材。這
 - **NVMe 圖表判讀與情境練習**（已改寫上線）：題庫講觀念，這個系列教怎麼讀規格圖表。每個情境一張主圖，沒用到的圖表放冊尾速查表；和題庫重複的觀念只留一句話和連結。內容在 `.ai/nvme-quickref/volumes/`，做法見 `docs/nvme-quickref-maintenance.md`。
 - **PCIe 從零開始**（20 章，2026-12-22 改寫完成）：前後相連，以從零自學為主。一章一個檔，在 `.ai/pcie-course/chapters/`，格式在 `scripts/pcie_chapter.py` 開頭：情境、分步驟、每步附規格出處、容易搞混、檢查自己、下一章；`index.md` 是總覽的分組，`plan.md` 是新舊章節對照。改了內容就跑 `scripts/build_pcie_course.py`；改了出處，用 `scripts/pcie_sources.py --source-dir 規格資料夾 --refresh` 對照 PDF 再登記。舊的 Chapter 0–37 和 `pcie-transport-1.4` 專篇的網址由同一支程式產生轉址頁。
 - **21 篇 NVMe 報告**：每篇 3 版，共 63 個檔，契約在 `.ai/nvme-report/output-contract.json`。範圍、技術結論、圖表來源分別在同資料夾的 `scope.json`、`claims.json`、`figure-table-register.json`；寫法見 `.ai/nvme-report/style-guide.md`。改某一篇之前，先讀 `docs/` 裡那一篇的 `*-scope-and-teaching.md`。
+- **論文帶讀**（CXLMC，2026-12-22）：一篇論文一頁，用問答帶讀。內容在 `.ai/paper-guides/名稱/`，格式在 `scripts/build_paper_guide.py` 開頭；改完跑它，再加 `--paper 論文.pdf` 核對出處。只收授權允許改作的論文，頁面要寫出處與授權；CXL 規格只標章節和頁碼，不放原文。
 
 ## 來源與公開範圍
 
