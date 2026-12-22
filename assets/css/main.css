@@ -624,6 +624,11 @@ svg {
   font-size: 18px;
   color: var(--main);
 }
+.main-nav ul li a::after {
+  content: "";
+  display: block;
+  clear: both;
+}
 .main-nav ul li a:hover {
   opacity: .8;
   color: var(--accent-dark);
@@ -835,6 +840,7 @@ svg.menu-icon-house {
   display: block;
   width: 100%;
   min-height: 150px;
+  background-color: var(--grey5);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -1202,9 +1208,26 @@ aside.toc {
   font-family: sans-serif;
   font-weight:var(--font1-bold);
   width: max-content;
+  max-width: 100%;
 }
 .toc {
   max-width: 480px;
+}
+@media (max-width: 1199px) {
+  /* The table of contents sits in the text here: readable size, room for a finger, never wider than the page. */
+  aside.toc {
+    width: auto;
+    max-width: 100%;
+    font-size: .7em;
+  }
+  .toc-content a {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+  .toc li {
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
 }
 .toc-title {
   padding: 5px;
@@ -1446,6 +1469,9 @@ tweet a {
 .page-image .cover-image {
   height: 100%;
   width: 100%;
+}
+.page-image.no-cover {
+  height: 110px; /* the text card below moves up by 80px */
 }
 
 .page-content {
@@ -1753,6 +1779,59 @@ img + small, img + br + small {
           transform: scale(1.3);
 }
 
+/* = = = = = = = = = = Catalogue and starting points  = = = = = = = = = = */
+.catalogue {
+  max-width: 46rem;
+  margin: 0 auto;
+  font-size: .85em;
+}
+.catalogue h1 {
+  font-size: 1.7em;
+}
+.catalogue h2 {
+  margin: 2em 0 .3em;
+  font-size: 1.25em;
+}
+.catalogue a, .start-here a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--grey3);
+  text-underline-offset: .2em;
+}
+.catalogue a:hover, .start-here a:hover {
+  text-decoration-color: currentColor;
+}
+.catalogue ul, .start-here ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.catalogue li {
+  padding: .5em 0;
+  border-top: 1px solid var(--grey5);
+  line-height: 1.5;
+}
+.catalogue p a, .catalogue-en {
+  margin-left: .5em;
+}
+.catalogue-en {
+  font-size: .85em;
+  white-space: nowrap;
+}
+.start-here {
+  margin-bottom: 1.5em;
+  font-size: .85em;
+}
+.start-here li {
+  padding: .5em .4em;
+  border-bottom: 1px solid var(--grey5);
+}
+.start-here span {
+  display: inline-block;
+  margin-left: .8em;
+  color: var(--grey1);
+  font-size: .85em;
+}
 /* = = = = = = = = = = Post Lists  = = = = = = = = = = */
 .tag-master h1 {
     color: var(--grey4);

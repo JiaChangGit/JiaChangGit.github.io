@@ -303,9 +303,7 @@ Adam Blog 2.0/
 ├── README.md                  # Includes all of the documentation for this theme
 ├── feed.xml                   # Generates atom file which Jekyll points to
 ├── 404.html                   # custom and responsive 404 page
-├── all-posts.json             # database of all posts used for infinite scroll
 ├── ipfs-404.html              # 404 page for IPFS
-├── posts-by-tag.json          # database of posts by tag
 ├── robots.txt                 # SEO crawlers exclusion file
 ├── search.json                # database of posts used for search
 └── sitemap.xml                # automatically generated sitemap for search engines

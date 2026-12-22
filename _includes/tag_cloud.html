@@ -4,14 +4,14 @@
     {% if include.context == "post" %}
     <ul class="tags {{ include.class }}">
         {% for tag in page.tags %}
-        <li><a href="{{ relativebase }}tag.html?tag={{ tag | url_encode }}" class="tag {{ include.class }}">{{ tag
+        <li><a href="{{ relativebase }}tags.html#{{ tag | url_encode }}" class="tag {{ include.class }}">{{ tag
                 }}</a></li>
         {% endfor %}
         {% else %}
         <ul class="tags">
             {% for item in (0..site.tags.size) %}{% unless forloop.last %}
             {% capture this_word %}{{ tag_words[item] | strip_newlines }}{% endcapture %}
-            <li><a href="{{ relativebase }}tag.html?tag={{ this_word | url_encode }}" class="tag">{{ this_word }}
+            <li><a href="{{ relativebase }}tags.html#{{ this_word | url_encode }}" class="tag">{{ this_word }}
                     <span>({{ site.tags[this_word].size }})</span></a></li>
             {% endunless %}{% endfor %}
             {% endif %}

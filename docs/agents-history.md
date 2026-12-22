@@ -181,3 +181,13 @@ workflow，不得把單一 Pages 成功或網站 HTTP 200 當作 CI 全數成功
 2026-09-23：新增 Namespace Write Protection 專篇，Base §8.1.18 與 §5.2.30.1.38（FID84h）；4張主圖與12張必要引用。NWPC能力、WPC進入許可、WPS狀態分開；控制位重設不解除既有保護，不可保存不等於不持續。維護紀錄見 docs/nvme-nwp-scope-and-teaching.md。
 
 2026-09-25：新增 Persistent Event Log 專篇，Base §5.2.13.1.14 與 NVM §4.1.4.4；30張主範圍與31張必要引用。EL包含VSI，ACT3的RCE0不是建立失敗；Namespace Sanitize PREQ在bit4，不能套用subsystem的bit11。來源差異與範圍裁切見 docs/nvme-pel-scope-and-teaching.md。
+
+## 2026-12-23：讓文章找得到，修手機版面
+
+- 標籤頁原本整頁空白：頁面把每篇文章截成一百個字放進去，截斷後的 HTML 沒有收尾，後面的標籤全被包進前一個隱藏的區塊。現在標籤連結直接到 `tags.html` 的那一段。
+- 「All Posts」原本把整篇文章接著貼，捲到底才載入下一篇。中文沒有空格，一百個「字」等於整篇。改成照主題排的目錄。
+- 首頁第一頁上方加三個入口；選單加 PCIe。
+- 八篇英文報告的目錄在手機上把整頁撐寬，改成可以換行，字也放大。
+- 沒有封面圖的文章不再留一塊空白，也不再去要一張不存在的圖。
+- 搜尋結果裡沒有說明的文章原本會印出 `{description}`。
+- 寫文章的範本頁不再公開；`CLAUDE.md`、`README.md` 和舊主題留下的一支腳本不再放上網站。

@@ -3,13 +3,22 @@ layout: home-page
 ---
 {% include calculate_relative_base.html %}
 
+{% if paginator.page == 1 %}
+<nav class="start-here" aria-label="從哪裡開始讀">
+  <ul>
+    <li><a href="{{ '/DOCS/pcie-course/index.html' | relative_url }}">PCIe 從零開始</a><span>二十章，從插上一張卡讀到除錯</span></li>
+    <li><a href="{{ '/nvme-notes/' | relative_url }}">NVMe 教學與報告</a><span>題庫、圖表練習和各主題的報告</span></li>
+    <li><a href="{{ '/archive.html' | relative_url }}">全部文章</a><span>照主題排列的目錄</span></li>
+  </ul>
+</nav>
+{% endif %}
 <ol class="post-card-box clearfix">
   {% for post in paginator.posts %}
   {% include remove_double_slash.html %}
   <li>
     <div class="post-card">
       <a href="{{ post_url }}" title="{{ post.title }}" class="post-card-image"
-        style="background: url('{{ relativebase }}assets/img/{{ post.img }}') center no-repeat; background-size: cover;">
+        {% if post.img %}style="background: url('{{ relativebase }}assets/img/{{ post.img }}') center no-repeat; background-size: cover;"{% endif %}>
       </a>
       <div class="post-card-body">
         <p class="post-card-title-and-meta">

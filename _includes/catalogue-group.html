@@ -1,0 +1,34 @@
+{% comment %}
+One group of the catalogue: every Chinese post of a series with its English version.
+  name, note   heading and one sentence
+  path         start of the addresses in the group; "report" means the NVMe reports, oldest first
+  order        optional reading order (the word after path, separated by commas); posts not named come last
+  full         optional link to the detailed edition or the overview
+{% endcomment %}
+{% assign found = "" | split: "" %}
+{% assign listed = site.posts %}{% if include.path == "report" %}{% assign listed = site.posts | reverse %}{% endif %}
+{% for post in listed %}
+  {% unless post.url contains "zh-tw" %}{% continue %}{% endunless %}
+  {% if include.path == "report" %}
+    {% if post.nvme_quickref %}{% continue %}{% endif %}
+  {% else %}
+    {% assign start = post.url | split: include.path | first %}
+    {% unless post.url contains include.path and start == "" %}{% continue %}{% endunless %}
+  {% endif %}
+  {% assign found = found | push: post %}
+{% endfor %}
+{% assign sorted = "" | split: "" %}
+{% assign order = include.order | split: "," %}
+{% for word in order %}{% assign address = include.path | append: word | append: "/zh-tw/" %}{% for post in found %}{% if post.url == address %}{% assign sorted = sorted | push: post %}{% endif %}{% endfor %}{% endfor %}
+{% for post in found %}{% unless sorted contains post %}{% assign sorted = sorted | push: post %}{% endunless %}{% endfor %}
+<section class="catalogue-group">
+  <h2>{{ include.name }}</h2>
+  <p>{{ include.note }}{% if include.full %}<a href="{{ include.full | relative_url }}">{{ include.full_name | default: "詳細版（圖和解說）" }}</a>{% endif %}</p>
+  <ul>
+    {% for post in sorted %}
+    {% assign english = post.url | replace: "zh-tw", "en" %}
+    {% assign other = site.posts | where: "url", english | first %}
+    <li><a href="{{ post.url | relative_url }}">{{ post.title | remove_first: include.cut | escape_once }}</a>{% if other %} <a class="catalogue-en" lang="en" href="{{ other.url | relative_url }}">English</a>{% endif %}</li>
+    {% endfor %}
+  </ul>
+</section>

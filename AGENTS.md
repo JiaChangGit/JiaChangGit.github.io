@@ -26,6 +26,8 @@ Jekyll 網站（GitHub Pages）加上可以離線看的 NVMe、PCIe 教材。這
 - **21 篇 NVMe 報告**：每篇 3 版，共 63 個檔，契約在 `.ai/nvme-report/output-contract.json`。範圍、技術結論、圖表來源分別在同資料夾的 `scope.json`、`claims.json`、`figure-table-register.json`；寫法見 `.ai/nvme-report/style-guide.md`。改某一篇之前，先讀 `docs/` 裡那一篇的 `*-scope-and-teaching.md`。
 - **論文帶讀**（CXLMC，2026-12-22）：一篇論文一頁，用問答帶讀。內容在 `.ai/paper-guides/名稱/`，格式在 `scripts/build_paper_guide.py` 開頭；改完跑它，再加 `--paper 論文.pdf` 核對出處。只收授權允許改作的論文，頁面要寫出處與授權；CXL 規格只標章節和頁碼，不放原文。
 
+- **全部文章**（`_pages/archive.html`，2026-12-23）：照主題排的目錄，每一組用 `_includes/catalogue-group.html` 從文章的網址自動列出中文和英文。題庫和圖表練習的閱讀順序寫在 `order`；開新系列時，加一組。標籤只有 `tags.html` 一頁，舊網址 `tag.html?tag=…` 會轉過去。`_posts/2026-08-28-template.md` 是寫新文章的範本，不公開。
+
 ## 來源與公開範圍
 
 - 規格 PDF、抽出的全文、本機路徑、個人資料與內部檢查產物，不得進入公開儲存庫、CI artifact 或網站。

@@ -22,9 +22,9 @@ layout: default
   {% include header.html %}
   <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
     {% include schema-meta.html %}
-    <div class="page-image">
-      <div class="cover-image"
-        style="background: url('{{ relativebase }}assets/img/{{ page.img }}') center no-repeat; background-size: cover;">
+    <div class="page-image{% unless page.img %} no-cover{% endunless %}">
+      <div class="cover-image"{% if page.img %}
+        style="background: url('{{ relativebase }}assets/img/{{ page.img }}') center no-repeat; background-size: cover;"{% endif %}>
       </div>
     </div>
     <div class="wrapper">
