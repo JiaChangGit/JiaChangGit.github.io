@@ -103,6 +103,9 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 .nvme-note .diagram-scroll { overflow-x: auto; }
 .nvme-note svg { width: 100%; height: auto; display: block; color: var(--ink); min-width: 440px; }
 .nvme-note svg text { fill: var(--ink); font-family: var(--mono); }
+.nvme-note svg.v-narrow { min-width: 0; max-width: 520px; margin-inline: auto; }
+.nvme-note svg.v-narrow text { font-family: inherit; }
+.nvme-note .v-narrow .v-changed { stroke-width: 3; }
 .nvme-note .v-object { fill: var(--soft); stroke: var(--accent); stroke-width: 1.5; }
 .nvme-note .v-command { fill: var(--surface-2); stroke: var(--blue); stroke-width: 1.5; }
 .nvme-note .v-decision { fill: var(--surface-2); stroke: var(--violet); stroke-width: 1.5; }

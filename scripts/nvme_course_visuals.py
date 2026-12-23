@@ -68,26 +68,9 @@ def course_illustration(key):
           box(585,230,155,75,['PS0','處理 I/O'],'success'),
           route([(50,340),(710,340)],'恢復處理：轉移最多 500 μs，另加命令處理時間',(380,373))
           ],410)
-    if key == 'boot-protection':
-        return diagram('Set Features 控制時的 Boot 寫入保護狀態',
-          '這張圖只描述目前由 Set Features 控制、且允許使用圖中狀態的分割區。Write Unlocked 跨 Controller Level Reset 保留，但 power cycle 後回 Write Locked。Write Locked Until Power Cycle 的變更要求會被拒絕；power cycle 後回到 Write Locked，仍須明確解鎖才能更新。multi-domain 且跨控制器共享的分割區不得進入 until-power-cycle 狀態；RPMB 控制時改用另一套操作及保留規則。', [
-          box(20,75,245,85,['Write Locked','禁止修改內容']),
-          box(485,75,245,85,['Write Unlocked','允許依更新流程寫入'],'success'),
-          route([(265,95),(485,95)],'Set：解鎖 001b',(375,75)),
-          route([(485,140),(265,140)],'Set：鎖定 010b',(375,185)),
-          box(240,300,290,100,['Write Locked Until','Power Cycle'],'decision'),
-          route([(70,160),(70,350),(240,350)],'Set：011b',(130,280)),
-          route([(530,350),(710,350),(710,230),(140,230),(140,160)],'power cycle → Write Locked',(440,252)),
-          '<text x="385" y="440" text-anchor="middle" font-size="16">Until Power Cycle 中：一般 Set 變更 → Feature Not Changeable</text>'
-          ],475)
-    if key == 'boot-read':
-        return diagram('讀取 Boot 資料時，來源與目的各有自己的座標',
-          '說明性例子：BPSZ=2，每個分割區有 256 KiB；選 BP1、BPROF=1、BPRSZ=2，表示從 BP1 的 4 KiB 位置取 8 KiB。BMBBA 指向 4 KiB 對齊的主機接收位址；BRS=10b 才表示這條 Properties 路徑讀取成功。LID 15h 是另一條 Admin 路徑，含 16-byte header，不能沿用同一個 log offset 起點。', [
-          box(20,55,270,120,['BP1 · 256 KiB','來源起點：1 × 4 KiB','本次長度：2 × 4 KiB']),
-          box(470,55,270,120,['Host memory','目的：BMBBA << 12','接收空間至少 8 KiB'],'success'),
-          arrow(290,115,470,115,'8 KiB'),
-          box(140,245,480,70,['BRS：01b 讀取中 → 10b 成功','11b 錯誤：buffer 內容未定義'],'command')
-          ],350)
+    if key in {'boot-protection', 'boot-read'}:
+        from scripts.nvme_boot_visuals import illustration
+        return illustration(key)
     if key == 'selftest-command-state-machine':
         return diagram('Device Self-test 的命令與背景作業使用不同完成點',
           '命令成功回覆代表要求被接受，背景測試仍可能繼續。測試期間看 DSTOS／DSTCS；測試結束後再由結果紀錄判讀 DSTR 與有效旗標。時間軸只表示順序，不按持續時間比例繪製。', [

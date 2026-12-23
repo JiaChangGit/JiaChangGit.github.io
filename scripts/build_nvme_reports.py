@@ -1609,13 +1609,14 @@ def main() -> int:
     # Topic landing page lists only current editions. Retired URLs are ordinary
     # pages with links, so neither pagination nor feeds repeat the old articles.
     from scripts.nvme_reader_context import REPORT_CONTEXT
+    from scripts.nvme_report_split import HUB_SUMMARIES
     hub=['---\nlayout: menu-page\ntitle: NVMe 教學與報告\npermalink: /nvme-notes/\nnvme_notes: true\n---\n<div class="nvme-note">',
          '<h1>NVMe 教學與報告</h1><p>第一次讀一個主題，先看詳細版：從頭一步一步解釋，也帶讀每張圖表。重點版給讀過的人複習，或是在打開規格之前先抓住主軸。</p>']
     hub.append('<section><h2>NVMe 自問自答題庫</h2><p>工作時查閱用：可以照情境找（找問題原因、檢查韌體、向別人解釋），也可以搜尋 Status 名稱和欄位。</p><ul><li><a href="/DOCS/nvme-question-bank/index.html">詳細版（圖表和解說）</a></li><li><a href="/nvme/question-bank/zh-tw/">中文重點版</a></li><li><a href="/nvme/question-bank/en/">English question bank</a></li></ul></section>')
     hub.append('<section><h2>NVMe 圖表判讀與情境練習</h2><p>題庫講觀念，這裡練習讀規格的圖表：遇到一個狀況，該翻開哪張圖、看哪個欄位、能得到什麼結論。也可以用圖號或欄位名稱搜尋。</p><ul><li><a href="/DOCS/nvme-quick-reference/index.html">詳細版（主圖和解說）</a></li><li><a href="/nvme/figure-reference/zh-tw/">中文重點版</a></li><li><a href="/nvme/figure-reference/en/">English key points</a></li></ul></section>')
     for rid in order:
         editions=[a for a in contract['artifacts'] if a['report_id']==rid]
-        hub.append('<section><h2>'+html.escape(REPORTS[rid]['title_zh'])+'</h2><p>'+html.escape(REPORT_CONTEXT[rid]['intro']['zh'])+'</p><ul>')
+        hub.append('<section><h2>'+html.escape(REPORTS[rid]['title_zh'])+'</h2><p>'+html.escape(HUB_SUMMARIES.get(rid,REPORT_CONTEXT[rid]['intro']['zh']))+'</p><ul>')
         for a in editions:
             if a['format']=='html':
                 link='/'+a['path']; label='詳細版（圖解，一步一步講）'

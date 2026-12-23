@@ -49,8 +49,8 @@ context(['base-namespace-management'], 'base', [155,474], 'namespace-notices', '
         ('NAN bit 8／Attached Namespace Attribute Changed','啟用目前控制器的已附加 namespace 屬性變動通知。','收到事件後，依變動查 active namespace 清單或相關屬性；不能直接由事件數量推算新 NSID。'),
         ('ANSAN bit 19／Allocated Namespace Attribute Changed','啟用已配置 namespace 屬性變動通知，關心的是配置集合。','Create 與 Attach 改變不同集合：CNS 10h 查 allocated，CNS 02h 查 active，查錯清單可能漏掉剛建立但尚未附加的物件。'))
 context(['base-boot-partitions'], 'base', [36,338], 'boot-capability', '有 Boot 讀取能力，不等於所有保護機制都支援',
-        'CAP.BPS 決定 Boot Partitions 能力；LPA 與 BPCAP 再分別補充 log 讀取及保護方式。multi-domain 是共享配置的判斷條件，不是一種保護狀態。',
-        ('CAP.BPS／LPA 的 Boot Partition Log Page Support','先確認 Boot 功能，再確認是否能透過 LID 15h 取得內容。','CAP.BPS=1 不能單獨代替 LPA 的 log 支援檢查。'),
+        'CAP.BPS 說控制器有沒有開機分割區。能不能用紀錄頁讀、支援哪一種鎖的管法，要另外查。multi-domain 說的是裝置怎麼組成，不是一種鎖的狀態。',
+        ('CAP.BPS／LID 15h 的 LSUPP','CAP.BPS 說有沒有開機分割區。能不能用紀錄頁 LID 15h 讀，看 Supported Log Pages 紀錄頁裡 LID 15h 那一項的 LSUPP（LID Supported）。','CAP.BPS=1 只保證有開機分割區；LID 15h 是選用的，要另外確認支援。'),
         ('BPCAP','回報 Set Features 與 RPMB Boot 保護能力；啟用哪一個機制還要看目前控制狀態。','同時支援兩套機制時，不是把兩個解鎖命令都送一次；先確認現在由誰控制。'),
         ('CTRATT.MDS／分割區共享關係','MDS=1 且分割區跨控制器共享，才形成這裡的 until-power-cycle 限制條件。','A、B 共享 BP0 的 multi-domain subsystem：不得把 BP0 設為 Write Locked Until Power Cycle；正常讀取 BP0 並未因此被禁止。'))
 context(['base-telemetry'], 'base', [338,491], 'telemetry-capability', '讓控制器支援與主機可理解的資料區一致',

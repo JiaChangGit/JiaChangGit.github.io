@@ -383,8 +383,11 @@ class NvmeReportContractTest(unittest.TestCase):
             self.assertEqual(int(exit_latency)+int(entry_latency),int(total))
         boot = (ROOT/'DOCS/nvme-spec-report/base-boot-partitions/tutorial-zh-tw.html').read_text()
         self.assertNotIn('共享 multi-domain partition 不可用',boot)
-        self.assertIn('Power cycle 後',boot)
-        self.assertIn('仍須明確解鎖',boot)
+        self.assertIn('斷電再上電之後',boot)
+        self.assertIn('要寫入還得再解鎖一次',boot)
+        # Base Figure 680: both the locked and the unlocked state can be locked until power cycle.
+        states = boot[boot.index('用 Set Features 管鎖時，一塊開機分割區的三種狀態</title>'):]
+        self.assertEqual(states[:states.index('</svg>')].count('>鎖到斷電<'),3)
 
     def test_precise_five_primary_scopes_are_preserved(self):
         reports = {r['id']:r for r in VALIDATOR.load_json('scope.json')['reports']}

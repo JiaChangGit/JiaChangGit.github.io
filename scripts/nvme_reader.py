@@ -13,6 +13,9 @@ from scripts.nvme_lessons import LESSONS
 from scripts.spec_teaching import SERIES_REPORTS, specification_badges
 from scripts.nvme_plain_language import chinese
 
+# Reports rewritten in plain words: scenario first, one main picture, codes in a name table.
+PLAIN_REPORTS = {'base-boot-partitions'}
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -157,7 +160,7 @@ class Reading:
         self.used_claims.add(c["id"])
         return f'<!-- claim:{c["id"]} -->\n' + self.paragraph(c[text_key(self.lang)]) + self.source([c])
 
-    def table(self, headers, rows, caption="", labelledby=""):
+    def table(self, headers, rows, caption="", labelledby="", terms=True):
         if not rows:
             return ""
         out = ['<div class="table-wrap"><table'+(' aria-labelledby="'+esc(labelledby)+'"' if labelledby else '')+'>']
@@ -166,7 +169,7 @@ class Reading:
         out += ['<thead><tr>' + ''.join('<th scope="col">' + esc(c) + '</th>' for c in headers) + '</tr></thead><tbody>']
         out += ['<tr>' + ''.join('<td>' + esc(c) + '</td>' for c in row) + '</tr>' for row in rows]
         out.append('</tbody></table></div>')
-        return ''.join(out) + self.terms(' '.join(' '.join(row) for row in rows))
+        return ''.join(out) + (self.terms(' '.join(' '.join(row) for row in rows)) if terms else '')
 
     def figure(self, f):
         if f['id'] in self.used_figures:
@@ -265,7 +268,8 @@ class Reading:
         self.begin_section(0)
         out = ['<section id="topic-overview" class="topic-overview">']
         out.append(self.paragraph(context['intro'][self.lang], css='opening'))
-        out.append('<h2 id="main-ideas">' + pair(self.lang, '這篇的主軸', 'The main ideas') + '</h2>')
+        plain = self.id in PLAIN_REPORTS
+        out.append('<h2 id="main-ideas">' + (pair(self.lang, '這篇講三件事', 'Three things to know') if plain else pair(self.lang, '這篇的主軸', 'The main ideas')) + '</h2>')
         out.append('<div class="topic-map">')
         for index, (title, explanation) in enumerate(context['axes'][self.lang], 1):
             self.begin_axis(index)
@@ -278,9 +282,12 @@ class Reading:
         if self.tutorial and self.id == 'admin-io-spec-walkthrough':
             from scripts.nvme_admin_io_deep_course import CONNECTIONS
             overview = {'zh':CONNECTIONS}
-        out.append('<div class="overview-connections"><h3>' + pair(self.lang, '把主軸連起來', 'Connecting the main ideas') + '</h3>')
+        out.append('<div class="overview-connections"><h3>' + (pair(self.lang, '為什麼要留兩塊', 'Why there are two') if plain else pair(self.lang, '把主軸連起來', 'Connecting the main ideas')) + '</h3>')
         for passage in overview[self.lang]:
             out.append(self.paragraph(passage))
+        if plain:
+            from scripts.nvme_boot_visuals import update_story
+            out.append(update_story(self.lang))
         out.append('</div>')
         out.append('</section>')
         if self.id in SERIES_REPORTS:
@@ -353,15 +360,19 @@ class Reading:
                 out.append(illustration)
                 out.append(self.terms(re.sub('<[^>]+>', ' ', illustration)))
             if self.tutorial and fresh:
-                out.append('<h3>把流程對回規格條件</h3>')
+                out.append('<h3>' + ('規格的條件，一條一條看（第一次讀可以跳過）' if plain else '把流程對回規格條件') + '</h3>')
             out.extend(self.claim(c) for c in fresh)
             rows = module['rows'][self.lang]
             headers = lesson['headers'][self.lang]
             if rows:
-                out.append(self.table(headers[:len(rows[0])], rows, module['title'][self.lang]))
+                out.append(self.table(headers[:len(rows[0])], rows, module.get('caption', module['title'])[self.lang]))
             example = module['example'][self.lang]
             if example and not (self.tutorial and course) and not any(similar(module['example'][lang], c[text_key(lang)]) for c in sources for lang in ('zh', 'en')):
-                out.append('<aside class="worked-example"><h3>' + pair(self.lang, '說明性範例', 'Illustrative example') + '</h3>' + self.paragraph(example) + '</aside>')
+                out.append('<aside class="worked-example"><h3>' + (pair(self.lang, '舉個例子', 'An example') if plain else pair(self.lang, '說明性範例', 'Illustrative example')) + '</h3>' + self.paragraph(example) + '</aside>')
+            if plain:
+                from scripts.nvme_boot_visuals import names_table
+                out.append(self.table(pair(self.lang, ['這裡的說法', '規格裡的名稱', '補充'], ['Here', 'In the specification', 'Note']),
+                                      names_table(module['id'], self.lang), pair(self.lang, '翻規格時，這些東西叫什麼（第一次讀可以跳過）', 'What the specification calls these things (skip this on a first reading)'), terms=False))
             # Normative exceptions live in the claim; simulated debugging is omitted.
             if groups[module['id']]:
                 out.append('<a class="reading-link" href="#reading-' + module['id'] + '">' + pair(self.lang, '閱讀相關規格圖表 → ', 'Read the related specification figures → ') + esc(module['title'][self.lang]) + '</a>')
@@ -385,8 +396,8 @@ class Reading:
             out.append(self.api.render_questions(self.id,self.all_modules,self.claims,self.lang,'html',len(self.modules)+2))
             return '\n'.join(out)
         if not self.tutorial:
-            out.append('<section id="spec-reading"><h2>' + pair(self.lang, '接著打開 Spec 看什麼', 'Where to continue in the specification') + '</h2>')
-            out.append(self.paragraph(pair(self.lang,
+            out.append('<section id="spec-reading"><h2>' + (pair(self.lang, '想看規格原文，從哪裡找', 'Where to find this in the specification') if plain else pair(self.lang, '接著打開 Spec 看什麼', 'Where to continue in the specification')) + '</h2>')
+            out.append(self.paragraph(pair(self.lang, '照這張表找章節。中文詳細版另外逐張解釋了規格裡的圖表。', 'Use this table to find the sections. The detailed Chinese edition also explains each specification figure.') if plain else pair(self.lang,
                 '正式報告時使用開頭的 B01–B22、N01–N07 順向路徑；以下僅供按觀念查找，不需要逐列重新翻一次 Spec。' if self.id == 'admin-io-spec-walkthrough' else '以下按概念列出閱讀位置。報告時先用上面的流程說明問題，再打開對應章節看欄位與完整條件。中文教學 HTML 另有本篇全部圖表的逐圖重點、案例與細節。',
                 'Use the opening B01–B22 and N01–N07 route for the live report. The following is a conceptual lookup index, not another pass through the specification.' if self.id == 'admin-io-spec-walkthrough' else 'Use the flow above to frame the problem, then open the corresponding sections for fields and full conditions. The Chinese tutorial also explains every in-scope figure with its takeaway, example, and details.')))
             rows=[]

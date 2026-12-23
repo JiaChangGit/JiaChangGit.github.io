@@ -235,16 +235,16 @@ add('nvmcs-export-state', '狀態欄位|保存或描述什麼|長度及一致性
     '布局圖先把固定 header 與可變內容分開，使用 64+4×NVMECSS 計算總長度。內層版本決定內容格式，CSATTR.CP 決定可以推論的暫停條件；這三種資訊各回答不同問題。',
     'Separate the fixed header and variable contents, calculating total bytes as 64+4×NVMECSS. The nested version selects the content format, while CSATTR.CP describes the suspension condition. Length, version, and consistency are separate questions.')
 
-add('boot-read', '讀取路徑或欄位|從哪裡取得資料或狀態|操作環境與單位', 'Read path or field|Where data or status is obtained|Operating context and unit',
+add('boot-read', '比較什麼|直接讀寫暫存器|用 Get Log Page 命令', 'Question|Through the registers|With Get Log Page',
     'Boot Partition 提供開機映像的儲存空間。開機早期可能還沒有建立一般 Admin 命令所需的環境，因此規格提供由 properties 控制的讀取路徑。當 Admin 命令環境已可使用，也可以透過 Get Log Page 取得 Boot Partition 資料。兩條路徑的啟動方式和完成狀態不同。',
     '讀取哪個 partition，與哪個 partition 被選為 active，是不同選擇。主機可以讀 BP1 來了解其映像，而不改變 active partition。計算 log 長度時，BPSZ 先乘 128 KiB 得到 Boot data 長度，再加上 16-byte header；同樣大小的 data 不表示整個傳輸緩衝區也只有那麼大。',
-    'Properties 路徑依序連接 CAP.BPS、BPINFO、BPRSEL、BPMBL：支援能力、狀態、讀取選擇、主機緩衝區。LID 15h 則分開讀 header 與 data，並以 Admin CQE 解讀這筆命令的結果。',
+    '直接讀寫暫存器時會用到四個：CAP 說支不支援，BPINFO 說目前的狀況，BPRSEL 指定要讀哪裡，BPMBL 指定放到主機記憶體的哪裡。用紀錄頁（LID 15h）讀時，先看表頭，後面才是內容。',
     'For the property path, connect CAP.BPS, BPINFO, BPRSEL, and BPMBL as support, status, read selection, and host buffer. For LID 15h, distinguish header from data and use the Admin CQE for the command result.')
 
-add('boot-protection', '目前的控制機制與狀態|Controller Level Reset 後|Power cycle 後', 'Current mechanism and state|After Controller Level Reset|After power cycle',
+add('boot-protection', '誰在管、現在的狀態|只重設控制器之後|斷電再上電之後', 'Who manages the lock, and its state|After a controller reset only|After a power cycle',
     '更新開機映像同時涉及內容更新及寫入保護。Download 傳送資料，Commit 選擇保存與啟用行為，保護設定則決定哪些修改被允許。把這些動作畫在同一條時間線上，才能看出「已下載」「已寫入 partition」「已被選為 active」不是同一個時刻。',
     'FID 85h 與 RPMB 控制的保護機制，具有不同的解鎖方式及狀態保留規則。主機不能把其中一套的重設行為套到另一套。RPMB 訊息還包含驗證和計數相關欄位，用來確認要求是否符合該機制；這些欄位不是一般 Boot data 的一部分。',
-    '保護狀態表先選定 FID 85h 或 RPMB 控制，再沿「目前狀態→允許的操作→重設／斷電後狀態」閱讀。RPMB frame 與訊息流程應配對看，分清要求、回應、計數器和驗證資料各自的位置。',
+    '先看是誰在管鎖：Set Features（功能編號 85h）或 RPMB。再看現在的狀態、允許做什麼，以及重設或斷電之後會變成什麼。RPMB 的圖表講的是怎麼用金鑰證明身分：要求和回覆各長什麼樣子，計數器和驗證資料放在哪裡。',
     'Choose FID 85h or RPMB control before following current state, allowed operation, and state after reset or power cycling. Read RPMB frames alongside message flows to distinguish requests, responses, counters, and authentication data.')
 
 add('telemetry-layout', '資料區域|包含哪些 blocks|Last Block 數值的限制', 'Data area|Included blocks|Last Block constraints',

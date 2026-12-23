@@ -72,8 +72,8 @@ OPENINGS = {
   ('Namespace Management 管理主機可使用的儲存空間。建立 namespace 決定容量與格式；附加 namespace 才把它連到指定控制器。因此，存在一份儲存空間，與主機能經由某個控制器使用它，是兩個不同狀態。', 'Namespace Management manages host-visible storage. Creation determines capacity and format; attachment connects the namespace to a controller. Storage existing and being usable through a particular controller are distinct states.'),
   ('先理解容量與識別碼，再準備建立資料；Create 成功後取得 NSID，接著以 Attachment 建立存取關係。需要調整配置時，分別考慮 Detach、Delete 或還原預設配置，並處理受影響控制器收到的變更通知。', 'Understand capacity and identifiers before preparing creation data. Successful Create returns an NSID; Attachment then establishes access. Configuration changes use Detach, Delete, or restoration of defaults as appropriate, with notifications to affected controllers.')),
  'base-boot-partitions': (
-  ('Boot Partitions 提供存放開機映像的空間。這篇從「還沒建立一般 I/O 佇列時，主機如何取到開機資料」開始，再說明映像更新、選擇啟用的分割區與寫入保護。', 'Boot Partitions store boot images. Start with how a host retrieves boot data before normal I/O queues exist, then follow image updates, active-partition selection, and write protection.'),
-  ('讀取時要選對分割區與範圍，並提供接收資料的主機記憶體；更新時則要分清傳入映像、替換內容與選擇啟用分割區。寫入保護限制的是更新行為，其狀態在不同 reset 或斷電條件下的保留方式需要另外判讀。', 'Reading selects a partition and range and supplies host destination memory. Updating separates image transfer, replacement, and active-partition selection. Write protection constrains updates; its persistence depends on the reset or power condition.')),
+  ('電腦剛通電時，只有主機裡固定的一小段程式在跑。它得先拿到真正的開機程式（例如 UEFI），可是這時作業系統還沒載入，和 SSD 之間連命令佇列都還沒建好。一種做法是把開機程式放在另一顆小晶片（例如 SPI flash）裡。NVMe 提供另一種：SSD 自己留兩塊一樣大的空間專門放它，叫 Boot Partition，這裡叫它開機分割區。主機不必先啟用控制器，就能把裡面的內容讀出來。', 'When a computer has just powered on, only a small fixed program inside the host is running. It has to fetch the real boot code, such as UEFI, before any operating system is loaded and before any command queues exist between the host and the SSD. One option is to keep that code in a separate small chip, such as SPI flash. NVMe offers another: the SSD sets aside two areas of equal size for it, called Boot Partitions. The host can read them without enabling the controller first.'),
+  ('有兩塊，更新時就可以只動沒在用的那一塊，核對過再改用它；萬一寫壞了，原本那一塊還在。圖 1 就是這個過程：使用中的是 0 號，新版寫進 1 號，核對過才改用 1 號。', 'With two, an update touches only the partition that is not in use, and the host can check it before switching. If the write goes wrong, the original is still there. Figure 1 shows the process: partition 0 is in use, the new version goes into partition 1, and the host switches only after checking it.')),
  'base-telemetry': (
   ('Telemetry 把裝置收集的內部狀態整理成主機可讀取的紀錄。這篇的重點是取得一份完整且一致的資料：誰建立紀錄、各資料區有多大，以及分段讀取期間紀錄是否已經換成另一份。', 'Telemetry exposes collected internal state as host-readable logs. The goal is a complete, consistent capture: who creates it, how large each area is, and whether it changes during segmented retrieval.'),
   ('先分清主機發起與控制器發起的紀錄，再從 header 得知資料區範圍。讀取多個區段時，要保留同一份紀錄的識別資訊，並依該類紀錄的規則確認讀取完成；資料區位置可由標準解釋，廠商自訂內容則需要相應格式資料。', 'Distinguish host-initiated and controller-initiated logs, then use the header to establish area boundaries. Preserve capture identity across reads and acknowledge retrieval according to that log’s rules. Standardized locations do not define the contents of vendor-specific payloads.')),
@@ -82,6 +82,11 @@ OPENINGS = {
   ('先選清除目標與支援的方法，再根據方法設定命令；之後由狀態紀錄判斷進度、成功或失敗。若進入媒體驗證狀態，還要分清驗證讀取與正常資料存取，並用 NVM Command Set 的規則理解清除後讀到的內容。', 'Select the target and supported method, then encode method-specific parameters. Read status to distinguish progress, success, and failure. Media verification has separate access rules; post-sanitize data interpretation follows the NVM Command Set.')),
 }
 
+
+# A shorter text for the report list, when the opening scenario is too long for it.
+HUB_SUMMARIES = {
+ 'base-boot-partitions': 'SSD 裡專門放開機程式的兩塊空間：電腦剛通電時怎麼讀、怎麼安全地換成新版，平時怎麼鎖住不讓人改。',
+}
 
 AXES = {
  'base-device-self-test': [
@@ -98,9 +103,9 @@ AXES = {
   ('分清移除連接與刪除資料空間', 'Detach 移除控制器的存取關係，Delete 刪除 namespace；還原預設配置又有不同的前提與結果。', 'Separate disconnection from deletion', 'Detach removes access through a controller; Delete removes the namespace. Restoring defaults has its own prerequisites and outcome.'),
   ('讓主機得知配置變動', '建立、附加或刪除後，其他控制器與主機看到的資訊可能改變；透過通知及重新識別更新認識。', 'Keep the host’s view current', 'Creation, attachment, and deletion can change what controllers and hosts see. Follow notifications and refresh identification data.')],
  'base-boot-partitions': [
-  ('取出開機映像', '從選擇分割區、指定讀取範圍，到把資料放入主機記憶體，理解開機讀取的完整流程。', 'Retrieve a boot image', 'Follow partition selection, range selection, and transfer into host memory as one boot-read workflow.'),
-  ('更新並選擇啟用映像', '傳入新映像、替換分割區內容、選擇啟用分割區，各自解決不同問題。', 'Update and activate an image', 'Separate transferring a new image, replacing partition contents, and selecting the active partition.'),
-  ('保護已寫入的內容', '比較不同寫入保護狀態，以及重設或斷電後哪些限制仍然保留。', 'Protect written contents', 'Compare write-protection states and the restrictions that persist across resets or power loss.')],
+  ('讀出開機程式', '主機說要哪一塊、哪一段、放到記憶體哪裡；控制器把資料搬過去，再回報有沒有成功。', 'Read the boot code', 'The host says which partition, which part, and where in memory to put it. The controller copies the data and reports whether it succeeded.'),
+  ('更新，再改用新的', '傳過去不等於寫進去，寫進去也不等於已經改用它。這是三個動作，要分開確認。', 'Update, then switch', 'Sending the new version does not write it, and writing it does not put it in use. These are three actions, each confirmed separately.'),
+  ('平時鎖住', '鎖住時只能讀，不能改。解開之後什麼時候會自己鎖回去，要看是誰在管這個鎖。', 'Keep it locked', 'A locked partition can be read but not changed. When an unlocked one locks itself again depends on who manages the lock.')],
  'base-telemetry': [
   ('先確認誰建立紀錄', '主機發起與控制器發起的紀錄有不同建立方式；先分清來源，才能正確選擇讀取與確認完成的做法。', 'Establish who created the capture', 'Host-initiated and controller-initiated logs have different creation and acknowledgment rules.'),
   ('從表頭找出資料範圍', '先讀表頭，再用資料區邊界決定要讀哪些區段；標準定義位置，廠商資料格式決定如何理解內容。', 'Use the header to find the data', 'Read the header and area boundaries to plan retrieval. Standardized locations and vendor-specific payload formats answer different questions.'),
