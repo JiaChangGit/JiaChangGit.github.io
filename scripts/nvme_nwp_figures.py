@@ -9,137 +9,137 @@ def example(number,takeaway,worked,en):
 def group(key,title,relation,numbers,*rows):
     ident='nwp-'+key
     GUIDES[ident]=dict(id=ident,title=title,relation=relation,rows=list(rows),
-        headers=['欄位或圖上標示','讀值與條件','帶入例子後的結論'])
+        headers=['表裡寫的','意思','容易看錯的地方'])
     for n in numbers:MEMBERS[n]=ident
 
 def lesson(figure):return EXAMPLES[int(figure['number'])]
 def guide(figure):return GUIDES[MEMBERS[int(figure['number'])]]
 
-example(735,'M／O 表示支援要求；兩個 persistence 欄表示事件發生後是否仍保持原狀態。',
- 'WPS=2 這列在 Power Cycles 是 No、Controller Level Resets 是 Yes。配合正文可知：真正 power cycle 後回到 0；沒有 power cycle 的控制器重設仍是 2。不是看見任一 Reset 就讀 No。',
+example(735,'四種狀態各占一列。後面兩欄問的是：斷電之後還在不在、只重設控制器之後還在不在。',
+ '一個 namespace 設成「保護到斷電為止」。只重設控制器，保護還在；真的斷電再開，保護就解除了。表裡這一列的 No 和 Yes，說的就是這兩件事。',
  'M/O describes support requirements; the two persistence columns describe retention across different events.')
-group('state-definitions','把狀態、支援要求與持續性分開讀',
- 'Figure 735 不是能力 bitmap，也不是命令格式；每一列是一種狀態。以下代碼用 Figure 541 補上，讓名稱、數值與事件結果接得起來。',[735],
- ('M／O 與註腳','M：有實作本功能時必備；O：有實作本功能時仍可選擇是否支援。','NWPC bit0=1、bits2:1=0 的裝置可以只有狀態 0、1。'),
- ('No Write Protect／Write Protect','0 為未設保護，1 為一般保護；兩者都跨 power cycle 與 Controller Level Reset 保留。','斷電不會自動把 1 解除成 0。'),
- ('Write Protect Until Power Cycle','2 在沒有 power cycle 的 Controller Level Reset 後保留；power cycle 才使其回到 0。','僅重設控制器後，仍不能送 Set WPS=0 來解除 2。'),
- ('Permanent Write Protect','3 是永久保護；兩種事件後都保持。','power cycle 不提供 3 → 0 的路徑。'),
- ('Persistent Across 欄的讀法','先選目前狀態，再選實際事件；No 表示不保留原狀態，轉到哪裡要結合正文。','狀態 2 的 No 不是功能消失，而是狀態轉為 0。'))
+group('state-definitions','一列是一種保護，後兩欄說它能撐多久',
+ '先看左邊的 M 和 O：這種狀態一定要支援嗎？再看後兩欄：斷電、重設之後還在嗎？表裡沒有寫每種狀態的代碼，代碼在 Figure 541，下面一起列出來。',[735],
+ ('M 和 O','M（mandatory）：有寫入保護這個功能，就一定要支援這種狀態。O（optional）：有這個功能，也可以不支援這種狀態。','裝置可能只支援「沒有保護」和「一般保護」兩種。'),
+ ('No Write Protect、Write Protect','沒有保護（代碼 0）和一般保護（代碼 1）。斷電、重設之後都不變。','斷電不會自動解除一般保護。'),
+ ('Write Protect Until Power Cycle','保護到斷電為止（代碼 2）。只重設控制器時還在，斷電再開就回到沒有保護。','想提早解除它，重設控制器沒有用，下命令也沒有用。'),
+ ('Permanent Write Protect','永久保護（代碼 3）。斷電、重設之後都還在。','斷電再開也解不掉。'),
+ ('Persistent Across 兩欄','Power Cycles 是斷電再開，Controller Level Resets 是控制器重設。Yes 是狀態留著，No 是不留。','No 沒有說會變成什麼。答案在正文：回到沒有保護。'))
 
-example(736,'圖上的普通箭頭由 Set Features 觸發，唯一標 Power Cycle 的箭頭是 2 回到 0。',
- '原圖有 1 → 2 與 1 → 3，但沒有 2 → 3。即使永久保護受支援且 PWPC=1，已在 2 時要求改成 3 仍會被拒絕；必須尊重目前狀態，而不只檢查目的地能力。',
+example(736,'大部分的箭頭是主機下命令（Set Features）走的，只有一條是斷電走的：從「保護到斷電為止」回到「沒有保護」。',
+ '現在是「保護到斷電為止」，想直接改成「永久保護」，走不通：圖上沒有這條箭頭。就算裝置支援永久保護、也打開了許可，還是會被拒絕。要先斷電，回到沒有保護，再重新設定。',
  'Ordinary arrows are Set Features transitions; the explicitly labeled power-cycle arrow returns state 2 to 0.')
-group('state-arrows','用起點、方向和觸發事件讀狀態機',
- '這張圖沒有 bit 欄位，節點與箭頭就是需要解讀的資訊。Figure 736 只畫轉換關係；可用能力、WPC 與 MDS 的附加條件見控制欄位組。',[736],
- ('Initial state → No Write Protect','新建 namespace 從 0 開始。','這是建立時的起點，不代表每次控制器重設都回到 0。'),
- ('0 → 1 與 1 → 0','成功 Set Features 進入一般保護或解除一般保護。','先在 1，要求 0，是有箭頭的操作。'),
- ('0／1 → 2','兩個來源都可以要求進入 Until Power Cycle，另須支援、WPUPCC=1、MDS=0。','來源 1 也能進入 2，不必先解除成 0。'),
- ('0／1 → 3','兩個來源都可以要求進入 Permanent，另須支援且 PWPC=1。','來源 2 不在這組箭頭內。'),
- ('2 → 0：Power Cycle','這個返回箭頭的事件不是 Set Features。','沒有 power cycle 的重設保留 2。'),
- ('3 沒有離開箭頭；2 沒有 Set 離開箭頭','要區分「改變到另一狀態」與同值請求；本節的 Feature Not Changeable 條文針對改變狀態的嘗試。','不替原圖補上 3 → 1，也不把條文擴寫成所有同值請求必須失敗。'))
+group('state-arrows','從現在的狀態出發，找得到箭頭才走得到',
+ '這張圖沒有欄位，只有圓圈和箭頭。先找到現在的狀態，再看有哪些箭頭從它出去。圖上只畫了哪裡可以到哪裡，走過去還要滿足的條件寫在別的表。',[736],
+ ('Initial state → No Write Protect','剛建立的 namespace 沒有保護。','這是剛建立時的起點，不是每次重設控制器都回到這裡。'),
+ ('No Write Protect ↔ Write Protect','一般保護可以設，也可以解除，都是下命令。','四種狀態裡，只有一般保護能用命令解除。'),
+ ('到 Write Protect Until Power Cycle','沒有保護或一般保護，都可以走到這裡。條件是裝置支援它、許可（WPUPCC）打開，而且 NVM subsystem 不是分成好幾個 domain 的那一種。','一般保護可以直接走過來，不用先解除。'),
+ ('到 Permanent Write Protect','沒有保護或一般保護，都可以走到這裡。條件是裝置支援它，許可（PWPC）也打開。','「保護到斷電為止」沒有箭頭走到這裡。'),
+ ('Power Cycle 那條箭頭','從「保護到斷電為止」回到沒有保護，靠的是斷電，不是命令。','只重設控制器，不會走這條。'),
+ ('沒有箭頭出去的地方','永久保護一條都沒有；「保護到斷電為止」沒有命令可以走的。想用命令改成別的狀態，會被中止，原因是 Feature Not Changeable。','規格說的是「想改變狀態」的命令，沒有說重送同樣的狀態也一定失敗。'))
 
-example(338,'NWPC 說明裝置能力，MDS 限制狀態 2，SSFS 決定是否能使用非零查詢選項。',
- 'NWPC=05h 表示支援 0／1 與 3，不支援 2；不是目前 WPS=5。若 NWPC=07h 但 MDS=1，也仍不能使用狀態 2。這些結論要讀各自的 bit，不能比較整個 CTRATT 是否只等於 400h。',
+example(338,'同一張大表裡的三格：支援哪幾種保護、是不是分成好幾個 domain、能不能用進階的讀法和存法。',
+ '一個 controller 說四種保護都支援，但 NVM subsystem 分成好幾個 domain。這時候「保護到斷電為止」還是不能用，因為它要求 namespace 和所有連著的 controller 同時斷電。',
  'NWPC advertises state support, MDS restricts state 2, and SSFS controls nonzero Feature selectors.')
-group('identify','先辨認位元組位置，再辨認每個 bit 的問題',
- 'Figure 338 很長；本篇只取 NWPC、CTRATT.MDS 與 ONCS.SSFS。其他未在此列出的能力 bit 有各自用途，不是全都保留。位置從 Identify Controller 結構起點起算。',[338],
- ('NWPC byte 531：bit0 NWPWPS','1 支援 No Write Protect／Write Protect；0 不支援本功能，bits1、2 也須為 0。','NWPC=01h 已表示支援本功能的基本兩種狀態。'),
- ('NWPC bit1 WPUPCS','1 支援 Until Power Cycle，且必須支援 WPC 控制欄位。','(NWPC >> 1) & 1 = 0 時，不選 WPS=2。'),
- ('NWPC bit2 PWPS；bits7:3 保留','1 支援 Permanent，且必須支援 WPC。bit2 本身不是 PWPC 進入許可。','05h 的 bit2=1；仍要另外確認 WPC.PWPC。'),
- ('CTRATT bytes 99:96：bit10 MDS','1 支援多 domain；0 表示單 domain 且不支援多 domain 回報。','使用 (CTRATT >> 10) & 1；MDS=1 阻止進入 2。'),
- ('ONCS bytes 521:520：bit4 SSFS','1 支援非零 SEL／SV；0 時不使用非零選項。特定 Feature 的限制仍優先適用。','SSFS=1 不會讓不可保存的 FID84h 變成可以 SV=1。'))
+group('identify','三格回答三個問題，要一起看',
+ '這幾格都在 Identify Controller 的回覆裡。這裡只列這一篇用得到的，其他位元各有自己的意思，不是空的。',[338],
+ ('NWPC：byte 531，bit 0（NWPWPS）','有沒有寫入保護這個功能。1 是有，而且一定支援「沒有保護」和「一般保護」兩種。0 是沒有，後面兩個 bit 也一定是 0。','這是裝置會什麼，不是 namespace 現在的狀態。'),
+ ('NWPC：bit 1（WPUPCS）','1 是支援「保護到斷電為止」，而且一定有 WPC 那一格可以控制許可。','這裡是 0，就不要設成這種狀態。'),
+ ('NWPC：bit 2（PWPS）','1 是支援「永久保護」，一樣一定有 WPC。bits 7:3 保留。','支援不等於現在准許設定。許可要另外看 WPC 的 PWPC。'),
+ ('CTRATT：bytes 99:96，bit 10（MDS）','1 是 NVM subsystem 可以分成好幾個 domain，這時不能用「保護到斷電為止」。0 是只有一個 domain。','CTRATT 裡還有別的能力，只看這一個 bit。'),
+ ('ONCS：bytes 521:520，bit 4（SSFS）','1 是支援進階的讀法和存法，讀的時候 SEL、改的時候 SV 才能填 0 以外的值。','這裡是 1，寫入保護也還是不能存，因為這個設定本來就不能存。'))
 
-example(756,'WPC 的兩個 bit 只控制進入請求，不儲存 namespace 目前的 WPS。',
- 'Device Configuration Block byte2=02h：PWPC=1、WPUPCC=0，所以只開放進入永久狀態的這項控制條件。重設後 byte2 的這兩個 bit 清零，先前已成功設為 3 的 namespace 仍是 3。',
+example(756,'這兩個 bit 是許可：准不准把 namespace 設成「保護到斷電為止」或「永久保護」。它們不記錄現在的狀態。',
+ '工廠要把一個 namespace 設成永久保護，先打開永久保護的許可，再下命令。之後控制器重設，許可自動關上，但已經設好的永久保護還在。',
  'The WPC bits control entry requests; they do not store the current namespace state.')
-group('rpmb-control','WPC 的位置、兩個許可與重設後結果',
- '本篇引用 Figure 756 的 byte2。它是 RPMB target0 的 512-byte Device Configuration Block 的一部分；相鄰 bytes0、1 屬 Boot Partition 保護，不能拿來解讀 namespace 的 WPS。',[756],
- ('byte2：WPC；Type=RW','可讀寫的控制欄位，透過 RPMB 的存取機制操作；不在 FID84h 的命令參數內。','WPC=01h 不等於某個 namespace 已是 WPS=1。'),
- ('WPC bit0：WPUPCC','0 拒絕要求進入 2 的 Set；1 允許處理該要求，但仍須符合能力與狀態條件。','NWPC 支援且 WPC=01h，也不能忽略 MDS=1 的禁止。'),
- ('WPC bit1：PWPC','0 拒絕要求進入 3 的 Set；1 允許處理，並不直接執行狀態轉換。','把 PWPC 設為 1 本身不會把所有 namespace 變永久保護。'),
- ('power cycle／Controller Level Reset','支援本功能時，WPUPCC、PWPC 均清為 0。','重設後要進入 3 的新請求與既有 WPS=3 的保留，是不同問題。'),
- ('保留區與不支援時','WPC bits7:2 保留；不支援 Namespace Write Protection 時 WPC 必須為 0。結構 bytes511:3 保留。','例子只使用 00h～03h，不把保留 bit 當成更多保護狀態。'))
+group('rpmb-control','兩個開關，准許之後才能設',
+ '這一格叫 WPC（Write Protection Control），放在 RPMB 的設定區裡。RPMB（Replay Protected Memory Block）是一小塊要通過驗證才能寫的儲存空間。前面兩個 byte 管的是另一種保護（Boot Partition），不要看錯格。',[756],
+ ('byte 2：WPC，Type 是 RW','可以讀、可以寫，但要用 RPMB 的方式去寫，不是用設定寫入保護的那個命令。','這裡填 1，不表示有 namespace 正在一般保護。'),
+ ('bit 0：WPUPCC','1 是控制器會處理「改成保護到斷電為止」的命令，0 是一律中止。','打開許可之後，還是要裝置支援、只有一個 domain，才設得成。'),
+ ('bit 1：PWPC','1 是控制器會處理「改成永久保護」的命令，0 是一律中止。','打開它，不會讓任何 namespace 變成永久保護。還要再下命令。'),
+ ('斷電或控制器重設之後','支援寫入保護的控制器，會把這兩個 bit 都清成 0。','許可關上了，已經設好的永久保護不受影響。'),
+ ('Reserved，和不支援的時候','bits 7:2 保留。控制器不支援寫入保護的話，整格都是 0。','保留的位元不是更多種保護。'))
 
-example(541,'WPS 是低 3 bits 的狀態代碼；成功的非能力查詢把同一格式放在 CQE DW0。',
- 'CDW11=00000003h 表示 Permanent，雖然二進位是 011b，仍只選一個狀態。Get SEL=0 成功回 DW0=00000002h 才表示目前 Until Power Cycle；它不是 NWPC bit1 的能力回報。',
+example(541,'最低的 3 個 bit 直接寫狀態的代碼。設定時填在命令裡，讀的時候用同樣的格式放在完成通知裡。',
+ '想設成永久保護，就填 3。讀現在的狀態，成功之後看完成通知（Completion Queue Entry，CQE）的第一格，是 2 就表示正在「保護到斷電為止」。',
  'WPS is a three-bit state code; a successful non-capability Get returns that layout in completion DW0.')
-group('wps','把名稱、bit 編碼與回覆位置連起來',
- 'Set 的參數與 Get 的回覆共用 WPS 格式，但所在的位置不同。只有命令成功時，才按該次 SEL 的回覆格式解讀結果。',[541],
- ('bits2:0：WPS=000b／001b','0：No Write Protect；1：Write Protect。','Set CDW11=00000001h 要求進入一般保護。'),
- ('WPS=010b／011b','2：Until Power Cycle；3：Permanent。','3 是狀態代碼，不是兩個可獨立開關的保護 flags。'),
- ('WPS=100b～111b；bits31:3','4～7 是保留代碼，高 29 bits 也是保留。','能力查詢 DW0=6 不用此表；用此表硬解會讀到保留代碼。'),
- ('Get 成功且 SEL≠3：CQE DW0','以 Figure541 格式回覆；本功能沒有 default，實務查目前值使用 SEL=0。','Get 命令不以 CDW11 的舊內容作為回覆，主機讀的是 completion DW0。'))
+group('wps','設定和讀取用同一種寫法，放的地方不同',
+ '這一格叫 WPS（Write Protection State）。設定的時候在命令的 CDW11，讀的時候在完成通知的 DW0。命令成功了，才能照這個格式讀答案。',[541],
+ ('WPS（bits 2:0）填 0 或 1','0 是沒有保護，1 是一般保護。','要解除一般保護，就設成 0。'),
+ ('WPS 填 2 或 3','2 是保護到斷電為止，3 是永久保護。','這是狀態的代碼，不是兩個開關。3 不是「1 和 2 一起開」。'),
+ ('WPS 是 4 到 7，和 bits 31:3','都保留。','問能力的時候會讀到更大的數字，那是另一種格式，不能用這張表看。'),
+ ('讀取成功時，CQE 的 DW0','SEL 不是 3 的時候，回答就是這個格式。要知道現在的狀態，SEL 填 0。這個設定沒有預設值可以問。','答案在完成通知裡，不在送出去的命令裡。'))
 
-example(93,'NSID 選對象，CDW10 選 Feature，CDW11 放 WPS；序號與欄位值不可混淆。',
- 'namespace7 的 NSID 位於 bytes7:4；WPS=1 位於 CDW11 bits2:0，CDW11 的 byte offset 是 11×4=44。offset44 是欄位的位置，不是 namespace ID 或狀態。',
+example(93,'每個命令的格子都排在同樣的位置：哪個 namespace、哪一種設定、設成什麼，各有一格。',
+ '要保護第 7 個 namespace：NSID 填 7，CDW10 選「寫入保護」這個設定，CDW11 填要哪一種保護。三個數字各有各的格子，不能互換。',
  'NSID selects the namespace, CDW10 selects the feature, and CDW11 carries WPS; locations are not values.')
-example(463,'Set 是否使用 DPTR 取決於 Feature 是否需要資料結構；FID84h 不需要。',
- '設定 WPS=1 的 1 直接放 CDW11，不配置一個含 1 的資料 buffer 再把地址放 DPTR。Figure466 的 FID84h 列標示 Uses Data Buffer=No。',
+example(463,'DPTR 寫的是「資料放在記憶體哪裡」。要另外附一份資料的設定，才用得到它。',
+ '設定保護只要一個代碼，直接寫在命令裡。不用準備一塊記憶體放那個代碼，也不用填位址。',
  'Set needs DPTR only for a feature attribute structure; FID84h uses no such structure.')
-example(464,'SV 是保存請求，FID 是功能識別值；不使用 SV 不代表保護會在斷電後消失。',
- 'SV=0、FID84h 得 CDW10=00000084h；把 bit31 設為 1 得 80000084h，卻會對此不可保存的功能提出無效的保存要求。WPS=1 的跨斷電持續性仍由狀態規則決定。',
+example(464,'FID 選哪一種設定，SV 選要不要存起來。寫入保護不能存，所以 SV 一定填 0。',
+ '不能存，聽起來像是斷電就沒了，其實不是。一般保護斷電之後還在，因為每種保護能撐多久，是由保護狀態自己的規則決定的，和 SV 無關。',
  'SV requests saving and FID selects the feature; clearing SV does not imply loss of protection on power cycling.')
-example(466,'FID84h 的 No 帶註腳8，必須回到此 Feature 的狀態規則判斷持續性。',
- '只看 Current Setting Persists 的 No，會錯把 WPS=1 讀成斷電即解除。註腳8 指定由該 Feature 定義，而 Figure735 規定 WPS=1 保留；本列同時指出 namespace 作用範圍、無屬性 buffer。',
+example(466,'寫入保護那一列寫著 No，但旁邊有註腳 8，意思是：能不能保留，去看這個設定自己的規則。',
+ '只看到 No，會以為斷電就解除保護。照註腳回去看 Figure 735，一般保護和永久保護斷電後都還在，只有「保護到斷電為止」會解除。',
  'The FID84h persistence cell carries footnote 8, which delegates retention to the feature-specific state rules.')
-group('command-envelope','把目標、外框與功能參數放到正確位置',
- '只取 Figure93 的 NSID、CDW 位置，Figure463 的資料指標用途、Figure464 的 SV／FID，以及 Figure466 的 FID84h 列與註腳2、8。',[93,463,464,466],
- ('NSID bytes7:4：active、inactive、invalid','active 已附接本控制器；inactive 已配置但未附接；invalid 是無效識別值。通用格式對 inactive 回 Invalid Field in Command，對 invalid 回 Invalid Namespace or Format，除非另有特例。','不存在的 ID 和存在但未附接的 ID 不要寫成同一種「不可用」。'),
- ('NSID=FFFFFFFFh','Set：MDS=0 通常設定本控制器附接的所有 namespace，MDS=1 拒絕。Get：本功能沒有全體查詢特例，回 Invalid Namespace or Format。','不從一次 broadcast Set 推論每個目標都可轉換，也不假設更新原子性。'),
- ('CDW10 bytes43:40','SV bit31；FID bits7:0；bits30:8 保留。FID84h 不可保存，使用 SV=0。','(0 << 31) | 84h = 00000084h。'),
- ('CDW11 bytes47:44；DPTR bytes39:24','CDW11 帶 WPS；Figure463 定義的 DPTR 不用來放本 Feature 屬性。','byte offset44 = 11×4；不是把 WPS 左移44位。'),
- ('Figure466：84h 列 Scope／Uses Data Buffer','Scope=Namespace；Uses Data Buffer=No。','不是只對收到命令的控制器生效。'),
- ('Figure466：註腳2與8','持續性欄只供不可保存 Feature 使用；84h 正是不可保存，但註腳8仍要求使用專屬狀態規則。','WPS1保留、WPS2在power cycle清除，不能一起讀成No。'))
+group('command-envelope','命令共同的外框，加上這個設定自己的一格',
+ '這裡只取四張表裡用得到的幾格。CDW（Command Dword）是命令裡 4 個 byte 的一格，後面的數字是第幾格，不是格子裡的值。',[93,463,464,466],
+ ('NSID：bytes 7:4','要保護哪一個 namespace。填的編號根本無效，命令會被中止，原因是 Invalid Namespace or Format；編號有效、但沒有連到這個 controller，原因是 Invalid Field in Command。個別命令另外有規定的，照它的規定。','「不存在」和「存在但沒有連上」是兩種錯誤。'),
+ ('NSID 填 FFFFFFFFh','意思是「全部的 namespace」。設定時，只有一個 domain 的話，會設到所有連著這個 controller 的 namespace；分成好幾個 domain 的話，會被拒絕。讀取時不能這樣填。','一次設全部，不保證每一個都設得成，也不保證同一瞬間完成。'),
+ ('CDW10：bytes 43:40','FID（bits 7:0）選哪一種設定，寫入保護是 84h。SV（bit 31）填 0，中間的位元保留。','寫入保護不能存，SV 填 1 會失敗。'),
+ ('CDW11：bytes 47:44；DPTR：bytes 39:24','CDW11 填要哪一種保護，格式看 Figure 541。DPTR 用不到。','保護的代碼不是填在 DPTR。'),
+ ('Figure 466：84h 那一列','Scope 是 Namespace，表示管的是整個 namespace。Uses Data Buffer 是 No，不用另外的資料。','不是只對收到命令的那個 controller 有效。'),
+ ('Figure 466：註腳 2 和 8','註腳 2：這一欄只給不能存的設定用。註腳 8：這個設定能不能保留，看它自己的規則。','四種狀態的答案不一樣，不能一起當成 No。'))
 
-example(197,'Get 不需要資料 buffer，也可以在完成項目裡回報 WPS。',
- '讀 namespace7 的 WPS 時，成功 CQE DW0=1 就是結果；預先配置的 buffer 未被寫入不代表控制器沒有回答。Figure197 規定無資料結構時忽略 DPTR。',
+example(197,'讀保護狀態的時候，裝置不看 DPTR，因為沒有另外的資料要放。',
+ '回答直接寫在完成通知裡。自己準備的記憶體沒有被寫入，不表示裝置沒有回答。',
  'Get may return WPS in completion DW0 without transferring an attribute buffer.')
-example(198,'SEL 選的是要問的問題，本功能不提供每一種選項的有效值。',
- 'FID84h 的 CDW10=00000084h 問 current；00000184h 問 default，卻因沒有 default 被拒絕。SEL=2 也不代表查前一次 WPS，因為它問的是通用 saved 值。',
+example(198,'SEL 選要問哪一個：現在的、預設的、存起來的，或是「能不能改、能不能存」。寫入保護只有第一個和最後一個問得到答案。',
+ '想知道現在有沒有保護，SEL 填 0。問預設值會被中止，因為這個設定沒有預設值。問存起來的值也沒有用：這個設定不能存，裝置會改用預設值來回答，結果一樣沒有答案。',
  'SEL selects the question; this feature does not provide a value for every selector.')
-example(201,'CHANG 可以為 1，即使 namespace 目前已在不可改變的永久狀態。',
- 'SEL3 成功回 DW0=6：bit2 CHANG=1、bit1 NSSPEC=1、bit0 SVBL=0。表示功能有可變更值、屬 namespace 作用範圍、不可保存；不是允許把目前 WPS3 解除，也不是第6種保護狀態。',
+example(201,'SEL 填 3 的時候，回來的是三個「是或不是」，不是保護狀態。',
+ '裝置回答：可以改、每個 namespace 各自設定、不能存。就算這個 namespace 已經永久保護，還是會回答「可以改」，因為它說的是這個設定，不是這個 namespace 現在的情形。',
  'CHANG can remain set even when the current namespace state is permanent and unchangeable.')
-group('query','先看 SEL，再決定如何解讀 DW0',
- '以下非零 SEL 的討論以控制器支援 SSFS 為前提。成功 Get 的回覆格式不能只根據 DW0 數字猜測。',[197,198,201],
- ('CDW10 FID bits7:0、SEL bits10:8','FID84h；SEL0問current，1問default，2問saved，3問capabilities；4～7保留，bits31:11保留。','SEL3需左移8位：00000384h。'),
- ('SEL0／1／2 與 DPTR','0成功回WPS；1因沒有default回Invalid Field in Command。2因不可保存轉問default，所以也不能取得WPS。沒有屬性結構，忽略DPTR。','需要目前保護狀態就用SEL0，不使用default或saved猜測。'),
- ('SEL3 DW0 bit2：CHANG','只要此Feature任一屬性有可變更值，就回1，即使目前值不可改。','不能因CHANG1就畫出Permanent的解除箭頭。'),
- ('SEL3 DW0 bit1：NSSPEC','1表示namespace 作用範圍。','WPS針對所選namespace，其他控制器也須遵守。'),
- ('SEL3 DW0 bit0：SVBL；bits31:3保留','FID84h不可保存，SVBL0。','6 = 4 + 2；能力三位元與WPS三位元剛好同寬，但語意不同。'))
+group('query','先記得自己問了什麼，再看回答',
+ 'Figure 198 是送出去的問題，Figure 201 是 SEL 填 3 時的回答。SEL 要填 0 以外的值，得先確認裝置支援進階的讀法（SSFS）。',[197,198,201],
+ ('CDW10 的 SEL（bits 10:8）和 FID（bits 7:0）','SEL 選要問什麼：0 現在的，1 預設的，2 存起來的，3 能力，4 到 7 保留。FID 填寫入保護（84h）。','想問別的只改 SEL，FID 不變。'),
+ ('SEL 填 0、1、2','0 會回答現在的保護狀態。1 會被中止，原因是 Invalid Field in Command。2 會變成問預設值，所以也問不到。三種都不看 DPTR。','要知道現在的狀態，不要從預設值去猜。'),
+ ('回答裡的 CHANG：bit 2','1 是這個設定有東西可以改。','不表示現在就改得動。永久保護還是解不掉。'),
+ ('回答裡的 NSSPEC：bit 1','1 是每個 namespace 各自設定。','其他連著同一個 namespace 的 controller，也要遵守同樣的保護。'),
+ ('回答裡的 SVBL：bit 0','1 是可以存，0 是不能存。寫入保護是 0。bits 31:3 保留。','這三個 bit 和保護的代碼剛好都是 3 個 bit，意思完全不同。'))
 
-example(737,'先找命令名稱，再看上標註腳，最後判斷這次動作會不會修改受保護媒體。',
- 'Dataset Management 在右欄卻帶註腳1；若該次動作嘗試修改受保護 namespace 的非揮發媒體，必須失敗。Flush 的註腳2則明確規定成功且不產生作用，兩者不能用同一句「允許」概括。',
+example(737,'先找到命令的名字，再看旁邊有沒有小小的註腳數字，最後想一想：這次的動作會不會改到被保護的資料？',
+ 'Flush 和 Dataset Management 都在表裡。對被保護的 namespace 下 Flush，會成功，但什麼都不做。下 Dataset Management，只要這次的動作想改資料，就會失敗。兩個都「在表裡」，結果不一樣。',
  'Find the command, read its footnote, and then consider whether this particular action modifies protected media.')
-group('allowed-commands','把兩個命令集合與三項註腳讀完整',
- 'Figure737 不是 bit 表。左右兩欄分別屬 Admin 與 NVM Command Set；上下相鄰的命令沒有一一配對或執行先後關係。以下按共同限制重新編排，保留全部列出的命令。',[737],
- ('Admin：無特別上標的列','Device Self-test、Get Features、Get Log Page、Identify、Namespace Attachment，依各命令規則正常處理。','正常處理仍可能因其他原因失敗，不保證每筆成功。'),
- ('Admin：註腳1','Directive Send、Security Receive、Security Send、Set Features、Vendor Specific；若指定動作嘗試修改該 namespace 非揮發媒體，必須失敗。','Set Features列在表內不代表可以略過WPS轉換限制。'),
- ('Admin：Directive Receive／註腳3','嘗試配置Streams資源時，以Namespace is Write Protected中止。','同一命令的其他操作仍需按自己的定義處理。'),
- ('NVM：無特別上標的列','Compare、Read、Reservation Register、Reservation Report、Reservation Acquire、Reservation Release、Verify，正常處理。','保護媒體不等於完全禁止查詢或存取協調。'),
- ('NVM：註腳1','Dataset Management、Vendor Specific；嘗試修改該namespace非揮發媒體的動作必須失敗。','不能僅看到Dataset Management在表中就說所有動作都允許。'),
- ('NVM：Flush／註腳2','必須成功且無作用；該namespace所有volatile write cache資料與metadata已在進入保護時提交到非揮發媒體。','不是讓Flush在已保護的媒體上繼續寫回舊資料。'),
- ('表後三種拒絕條件','未列出的命令：指定受保護NSID，或指定未受保護NSID但會改到受保護namespace，或未指定NSID卻會改到受保護namespace。','依次可用Write、跨namespace的Format NVM、會影響受保護namespace的Sanitize理解。'))
+group('allowed-commands','表裡的命令可以下，但有三種註腳要注意',
+ '左邊一欄是管理用的命令（Admin），右邊是讀寫資料用的（NVM）。左右兩格排在一起，沒有關係。下面照「有沒有限制」重新分組，表裡的命令都列到了。',[737],
+ ('左欄，沒有註腳','Device Self-test、Get Features、Get Log Page、Identify、Namespace Attachment。照平常的規則處理。','照平常處理，也可能因為別的原因失敗。'),
+ ('左欄，註腳 1','Directive Send、Security Receive、Security Send、Set Features、Vendor Specific。這次的動作想改這個 namespace 的資料，就一定失敗。','Set Features 在表裡，不表示保護狀態想改就改得了。'),
+ ('左欄，Directive Receive（註腳 3）','想配置 Streams 的資源，會被中止，原因是 Namespace is Write Protected。','同一個命令的其他用途，照它自己的規則。'),
+ ('右欄，沒有註腳','Compare、Read、Verify，還有四個 Reservation 命令：Reservation Register、Reservation Report、Reservation Acquire、Reservation Release。照平常的規則處理。','保護擋的是改資料，讀取和協調誰能存取都還可以。'),
+ ('右欄，註腳 1','Dataset Management、Vendor Specific。這次的動作想改這個 namespace 的資料，就一定失敗。','在表裡，不等於每一種動作都可以。'),
+ ('右欄，Flush（註腳 2）','一定成功，而且什麼都不做。快取裡的資料，在進入保護的時候就已經寫進去了。','不是趁 Flush 再寫進舊資料。'),
+ ('不在表裡的命令','三種情形會被中止，原因是 Namespace is Write Protected：指定了被保護的 namespace；指定的是別的 namespace，但會改到被保護的那一個；沒有指定，但會改到被保護的那一個。','例子依序是 Write、有些情形的 Format NVM、Sanitize。'))
 
-example(213,'AMRO 是健康警告，不是「有人把 namespace 設成 Write Protect」的通知。',
- 'namespace7 的 WPS=1 且 SMART Critical Warning bit3=0 並不矛盾。即使所有namespace都用本功能保護，也不能只因此把AMRO設為1。',
+example(213,'AMRO 是健康警告：全部的媒體都變成只能讀。自己設定的寫入保護，不會讓它亮起來。',
+ '你把每一個 namespace 都設成寫入保護，SMART 的這個警告還是 0。這不是漏報，規格就是規定：因為寫入保護而不能寫，不可以把它設成 1。',
  'AMRO is a health warning, not a notification that Namespace Write Protection was configured.')
-group('health','只讀 SMART 的相關位元，不借用它代表設定',
- 'Figure213 只取 byte0 Critical Warning 的 bit3。此處不把其他健康欄位納入教學範圍。',[213],
- ('byte0 bit3：All Media Read-Only (AMRO)','1回報全部媒體處於唯讀狀況，但不可僅因Namespace Write Protection狀態改變造成唯讀就設1。','AMRO0不能證明namespace7的WPS是0。'),
- ('健康欄位與Feature的界線','用Get FID84h查WPS；不要把AMRO當另一份WPS或狀態機的事件旗標。','WPS0也只表示本機制未設保護，不保證媒體健康且所有Write成功。'))
+group('health','健康警告和保護設定是兩回事',
+ '這裡只看 SMART 裡 Critical Warning 的一個 bit，其他健康資料不在這一篇的範圍。',[213],
+ ('byte 0，bit 3：AMRO（All Media Read-Only）','1 是全部的媒體都變成只能讀。如果不能寫是寫入保護造成的，控制器不可以把它設成 1。','它是 0，不表示 namespace 沒有保護。'),
+ ('想知道有沒有保護','用讀取設定的命令（Get Features）去問，不要看這個警告。','沒有保護，也不保證每次寫入都會成功。'))
 
-example(103,'Namespace is Write Protected 表示命令被保護限制，不是進入保護的要求被拒絕。',
- '受保護namespace的Write回SCT=0、SC=20h；要求把WPS2改成0則用Figure554的Feature Not Changeable。先辨認原命令在做什麼，再比較完成狀態。',
+example(103,'Namespace is Write Protected 的意思是：這個命令被保護擋住了。',
+ '對被保護的 namespace 寫資料，會得到這個原因。想把「保護到斷電為止」改成沒有保護，得到的是另一個：Feature Not Changeable。先看自己下了什麼命令，再看原因。',
  'Namespace is Write Protected identifies an operation blocked by protection, not a rejected request to enter protection.')
-example(554,'Feature Not Saveable 與 Not Changeable 分別拒絕保存要求與當下不可執行的值變更。',
- 'WPS0時錯送SV1：不可保存；WPS2時要求改成0：不可改變。兩者都不是用重送相同參數就能證明已設好狀態。',
+example(554,'兩種失敗原因很像：一個是「這個設定不能存」，一個是「現在不能改」。',
+ '沒有保護的時候，要求把設定存起來，會得到「不能存」。正在保護到斷電為止，要求改成沒有保護，會得到「不能改」。同樣的命令重送一次，結果還是一樣。',
  'Not Saveable rejects a save request; Not Changeable rejects a currently disallowed value change.')
-group('status','以狀態類型與代碼區分三種失敗',
- '本篇只取Figure103的20h與Figure554的0Dh、0Eh。SCT是狀態碼類型，SC是該類型內的代碼；以下不是整個CQE Status欄的16-bit編碼。',[103,554],
- ('SCT0／SC20h：Namespace is Write Protected','命令受到本狀態機的寫入保護禁止。','Write指定已受保護的namespace，不能只用另一控制器重送來繞過。'),
- ('SCT1／SC0Dh：Feature Identifier Not Saveable','所選Feature不支援保存值。','FID84h搭SV1，不能解讀成「永久保護能力不支援」。'),
- ('SCT1／SC0Eh：Feature Not Changeable','Feature值不支援變更，或此時該值不能改。','原WPS2／3的改變請求、WPC不允許的進入要求、MDS1下進入2，都屬本篇相關情境。'))
+group('status','三種失敗原因，說的是三件事',
+ '失敗原因分成兩個數字：SCT（Status Code Type）是哪一類，SC（Status Code）是那一類裡的哪一個。兩個一起看才知道是哪一種。',[103,554],
+ ('SCT 0、SC 20h：Namespace is Write Protected','命令想改被保護的資料，所以被擋下來。','換另一個 controller 再送一次也一樣，保護是跟著 namespace 的。'),
+ ('SCT 1、SC 0Dh：Feature Identifier Not Saveable','這個設定不能存，卻要求存起來。','不是說裝置不支援永久保護。'),
+ ('SCT 1、SC 0Eh：Feature Not Changeable','這個設定現在不能改。可能是已經在「保護到斷電為止」或「永久保護」，可能是許可沒有打開，也可能是分成好幾個 domain，卻想設成「保護到斷電為止」。','原因不只一種，要回頭看現在的狀態、許可和裝置的能力。'))
 
 SOURCES={
  735:('8.1.18','690','model','Namespace Write Protection State Definitions'),

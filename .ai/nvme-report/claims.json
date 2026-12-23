@@ -2278,7 +2278,7 @@
       "printed_pages": "140-142",
       "pdf_pages": "166-168",
       "normative_keyword": "none",
-      "zh_tw": "NSID 選對象，CDW10 選 Feature，CDW11 放 WPS；序號與欄位值不可混淆。",
+      "zh_tw": "每個命令的格子都排在同樣的位置：哪個 namespace、哪一種設定、設成什麼，各有一格。",
       "en": "Figure 93, \"Common Command Format\": NSID selects the namespace, CDW10 selects the feature, and CDW11 carries WPS; locations are not values.",
       "scope_entry_id": "NWP-BASE-DEPENDENCY",
       "source_keywords": [
@@ -2317,7 +2317,7 @@
       "printed_pages": "149",
       "pdf_pages": "175",
       "normative_keyword": "none",
-      "zh_tw": "Namespace is Write Protected 表示命令被保護限制，不是進入保護的要求被拒絕。",
+      "zh_tw": "Namespace is Write Protected 的意思是：這個命令被保護擋住了。",
       "en": "Figure 103, \"Status Code – Generic Command Status Values\": Namespace is Write Protected identifies an operation blocked by protection, not a rejected request to enter protection.",
       "scope_entry_id": "NWP-BASE-DEPENDENCY",
       "source_keywords": [
@@ -2345,7 +2345,7 @@
       "printed_pages": "209",
       "pdf_pages": "235",
       "normative_keyword": "none",
-      "zh_tw": "Get 不需要資料 buffer，也可以在完成項目裡回報 WPS。",
+      "zh_tw": "讀保護狀態的時候，裝置不看 DPTR，因為沒有另外的資料要放。",
       "en": "Figure 197, \"Get Features – Data Pointer\": Get may return WPS in completion DW0 without transferring an attribute buffer.",
       "scope_entry_id": "NWP-BASE-DEPENDENCY",
       "source_keywords": [
@@ -2384,7 +2384,7 @@
       "printed_pages": "209-210",
       "pdf_pages": "235-236",
       "normative_keyword": "none",
-      "zh_tw": "SEL 選的是要問的問題，本功能不提供每一種選項的有效值。",
+      "zh_tw": "SEL 選要問哪一個：現在的、預設的、存起來的，或是「能不能改、能不能存」。寫入保護只有第一個和最後一個問得到答案。",
       "en": "Figure 198, \"Get Features – Command Dword 10\": SEL selects the question; this feature does not provide a value for every selector.",
       "scope_entry_id": "NWP-BASE-DEPENDENCY",
       "source_keywords": [
@@ -2423,7 +2423,7 @@
       "printed_pages": "212",
       "pdf_pages": "238",
       "normative_keyword": "none",
-      "zh_tw": "CHANG 可以為 1，即使 namespace 目前已在不可改變的永久狀態。",
+      "zh_tw": "SEL 填 3 的時候，回來的是三個「是或不是」，不是保護狀態。",
       "en": "Figure 201, \"Completion Queue Entry Dword 0 when Select is set to 11b\": CHANG can remain set even when the current namespace state is permanent and unchangeable.",
       "scope_entry_id": "NWP-BASE-DEPENDENCY",
       "source_keywords": [
@@ -2461,7 +2461,7 @@
       "printed_pages": "221",
       "pdf_pages": "247",
       "normative_keyword": "none",
-      "zh_tw": "AMRO 是健康警告，不是「有人把 namespace 設成 Write Protect」的通知。",
+      "zh_tw": "AMRO 是健康警告：全部的媒體都變成只能讀。自己設定的寫入保護，不會讓它亮起來。",
       "en": "Figure 213, \"SMART / Health Information Log\": AMRO is a health warning, not a notification that Namespace Write Protection was configured.",
       "scope_entry_id": "NWP-BASE-DEPENDENCY",
       "source_keywords": [
@@ -2487,7 +2487,7 @@
       "printed_pages": "346,371-372,375",
       "pdf_pages": "372,397-398,401",
       "normative_keyword": "none",
-      "zh_tw": "NWPC 說明裝置能力，MDS 限制狀態 2，SSFS 決定是否能使用非零查詢選項。",
+      "zh_tw": "同一張大表裡的三格：支援哪幾種保護、是不是分成好幾個 domain、能不能用進階的讀法和存法。",
       "en": "Figure 338, \"Identify – Identify Controller Data Structure, I/O Command Set Independent\": NWPC advertises state support, MDS restricts state 2, and SSFS controls nonzero Feature selectors.",
       "scope_entry_id": "NWP-BASE-DEPENDENCY",
       "source_keywords": [
@@ -2527,7 +2527,7 @@
       "printed_pages": "456",
       "pdf_pages": "482",
       "normative_keyword": "none",
-      "zh_tw": "Set 是否使用 DPTR 取決於 Feature 是否需要資料結構；FID84h 不需要。",
+      "zh_tw": "DPTR 寫的是「資料放在記憶體哪裡」。要另外附一份資料的設定，才用得到它。",
       "en": "Figure 463, \"Set Features – Data Pointer\": Set needs DPTR only for a feature attribute structure; FID84h uses no such structure.",
       "scope_entry_id": "NWP-BASE-DEPENDENCY",
       "source_keywords": [
@@ -2566,7 +2566,7 @@
       "printed_pages": "457",
       "pdf_pages": "483",
       "normative_keyword": "none",
-      "zh_tw": "SV 是保存請求，FID 是功能識別值；不使用 SV 不代表保護會在斷電後消失。",
+      "zh_tw": "FID 選哪一種設定，SV 選要不要存起來。寫入保護不能存，所以 SV 一定填 0。",
       "en": "Figure 464, \"Set Features – Command Dword 10\": SV requests saving and FID selects the feature; clearing SV does not imply loss of protection on power cycling.",
       "scope_entry_id": "NWP-BASE-DEPENDENCY",
       "source_keywords": [
@@ -2604,7 +2604,7 @@
       "printed_pages": "459",
       "pdf_pages": "485",
       "normative_keyword": "none",
-      "zh_tw": "FID84h 的 No 帶註腳8，必須回到此 Feature 的狀態規則判斷持續性。",
+      "zh_tw": "寫入保護那一列寫著 No，但旁邊有註腳 8，意思是：能不能保留，去看這個設定自己的規則。",
       "en": "Figure 466, \"Set Features – Feature Identifiers\": The FID84h persistence cell carries footnote 8, which delegates retention to the feature-specific state rules.",
       "scope_entry_id": "NWP-BASE-DEPENDENCY",
       "source_keywords": [
@@ -2644,7 +2644,7 @@
       "printed_pages": "512",
       "pdf_pages": "538",
       "normative_keyword": "none",
-      "zh_tw": "WPS 是低 3 bits 的狀態代碼；成功的非能力查詢把同一格式放在 CQE DW0。",
+      "zh_tw": "最低的 3 個 bit 直接寫狀態的代碼。設定時填在命令裡，讀的時候用同樣的格式放在完成通知裡。",
       "en": "Figure 541, \"Write Protection – Command Dword 11\": WPS is a three-bit state code; a successful non-capability Get returns that layout in completion DW0.",
       "scope_entry_id": "NWP-BASE-INCLUDE",
       "source_keywords": [
@@ -2680,7 +2680,7 @@
       "printed_pages": "519",
       "pdf_pages": "545",
       "normative_keyword": "none",
-      "zh_tw": "Feature Not Saveable 與 Not Changeable 分別拒絕保存要求與當下不可執行的值變更。",
+      "zh_tw": "兩種失敗原因很像：一個是「這個設定不能存」，一個是「現在不能改」。",
       "en": "Figure 554, \"Set Features – Command Specific Status Values\": Not Saveable rejects a save request; Not Changeable rejects a currently disallowed value change.",
       "scope_entry_id": "NWP-BASE-DEPENDENCY",
       "source_keywords": [
@@ -2707,7 +2707,7 @@
       "printed_pages": "664",
       "pdf_pages": "690",
       "normative_keyword": "none",
-      "zh_tw": "M／O 表示支援要求；兩個 persistence 欄表示事件發生後是否仍保持原狀態。",
+      "zh_tw": "四種狀態各占一列。後面兩欄問的是：斷電之後還在不在、只重設控制器之後還在不在。",
       "en": "Figure 735, \"Namespace Write Protection State Definitions\": M/O describes support requirements; the two persistence columns describe retention across different events.",
       "scope_entry_id": "NWP-BASE-INCLUDE",
       "source_keywords": [
@@ -2733,7 +2733,7 @@
       "printed_pages": "664",
       "pdf_pages": "690",
       "normative_keyword": "none",
-      "zh_tw": "圖上的普通箭頭由 Set Features 觸發，唯一標 Power Cycle 的箭頭是 2 回到 0。",
+      "zh_tw": "大部分的箭頭是主機下命令（Set Features）走的，只有一條是斷電走的：從「保護到斷電為止」回到「沒有保護」。",
       "en": "Figure 736, \"Namespace Write Protection State Machine Model\": Ordinary arrows are Set Features transitions; the explicitly labeled power-cycle arrow returns state 2 to 0.",
       "scope_entry_id": "NWP-BASE-INCLUDE",
       "source_keywords": [
@@ -2762,7 +2762,7 @@
       "printed_pages": "665-666",
       "pdf_pages": "691-692",
       "normative_keyword": "none",
-      "zh_tw": "先找命令名稱，再看上標註腳，最後判斷這次動作會不會修改受保護媒體。",
+      "zh_tw": "先找到命令的名字，再看旁邊有沒有小小的註腳數字，最後想一想：這次的動作會不會改到被保護的資料？",
       "en": "Figure 737, \"Commands Allowed when Specifying a Write Protected NSID\": Find the command, read its footnote, and then consider whether this particular action modifies protected media.",
       "scope_entry_id": "NWP-BASE-INCLUDE",
       "source_keywords": [
@@ -2791,7 +2791,7 @@
       "printed_pages": "691-692",
       "pdf_pages": "717-718",
       "normative_keyword": "none",
-      "zh_tw": "WPC 的兩個 bit 只控制進入請求，不儲存 namespace 目前的 WPS。",
+      "zh_tw": "這兩個 bit 是許可：准不准把 namespace 設成「保護到斷電為止」或「永久保護」。它們不記錄現在的狀態。",
       "en": "Figure 756, \"RPMB Device Configuration Block Data Structure\": The WPC bits control entry requests; they do not store the current namespace state.",
       "scope_entry_id": "NWP-BASE-DEPENDENCY",
       "source_keywords": [

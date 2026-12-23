@@ -37,9 +37,9 @@ class NamespaceWriteProtectionTest(unittest.TestCase):
         self.assertEqual((cdw10&255,cdw10>>31),(0x84,0))
         self.assertEqual((cdw11&7,cdw11>>3),(1,0))
         html=self.outputs['nwp-tutorial-html']
-        self.assertIn(f'{(3<<8)|0x84:08X}h',html)
+        self.assertIn('0 現在的，1 預設的，2 存起來的，3 能力',html)
         self.assertEqual(((6>>2)&1,(6>>1)&1,6&1),(1,1,0))
-        self.assertIn('DW0=6',html)
+        self.assertIn('可以改、每個 namespace 各自設定、不能存',html)
         # NWPC=03h advertises only basic and until-power-cycle states;
         # WPS=3 selects Permanent. Identical numerals are not identical formats.
         nwpc=3
@@ -51,11 +51,11 @@ class NamespaceWriteProtectionTest(unittest.TestCase):
     def test_state_persistence_does_not_follow_control_reset_or_save_bit(self):
         from scripts.nvme_nwp_figures import EXAMPLES,GUIDES
         from scripts.nvme_nwp_content import UNITS
-        self.assertIn('沒有 2 → 3',EXAMPLES[736]['example'])
-        self.assertIn('仍是 3',EXAMPLES[756]['example'])
-        self.assertIn('註腳8',EXAMPLES[466]['example'])
-        self.assertIn('控制器重設仍是 2',EXAMPLES[735]['example'])
-        self.assertIn('同值請求',str(GUIDES['nwp-state-arrows']))
+        self.assertIn('圖上沒有這條箭頭',EXAMPLES[736]['example'])
+        self.assertIn('已經設好的永久保護還在',EXAMPLES[756]['example'])
+        self.assertIn('註腳 8',EXAMPLES[466]['takeaway'])
+        self.assertIn('只重設控制器，保護還在',EXAMPLES[735]['example'])
+        self.assertIn('重送同樣的狀態',str(GUIDES['nwp-state-arrows']))
         unit=next(u for u in UNITS if u['key']=='transitions')
         self.assertIn('非永久狀態回到 0，永久狀態維持',unit['claims'][1]['text']['zh'])
 
@@ -64,10 +64,10 @@ class NamespaceWriteProtectionTest(unittest.TestCase):
         text=str(GUIDES['nwp-allowed-commands'])
         for name in ['Device Self-test','Directive Send','Directive Receive','Get Features','Get Log Page','Identify','Namespace Attachment','Security Receive','Security Send','Set Features','Vendor Specific','Compare','Dataset Management','Read','Reservation Register','Reservation Report','Reservation Acquire','Reservation Release','Flush','Verify']:
             self.assertIn(name,text)
-        for rule in ['註腳1','註腳2','註腳3','成功且無作用','配置Streams資源','未指定NSID']:
+        for rule in ['註腳 1','註腳 2','註腳 3','一定成功，而且什麼都不做','配置 Streams 的資源','沒有指定，但會改到被保護的那一個']:
             self.assertIn(rule,text)
         html=self.outputs['nwp-tutorial-html']
-        for code in ['SCT0／SC20h','SCT1／SC0Dh','SCT1／SC0Eh']:
+        for code in ['SCT 0、SC 20h','SCT 1、SC 0Dh','SCT 1、SC 0Eh']:
             self.assertIn(code,html)
 
     def test_bilingual_parity_and_forward_route_only_in_posts(self):
