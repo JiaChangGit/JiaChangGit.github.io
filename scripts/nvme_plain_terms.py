@@ -45,6 +45,11 @@ RAE | Retain Asynchronous Event | 讀紀錄時要不要保留通知：1 保留�
 NUMD | Number of Dwords | 要讀多長，以 4 bytes 為單位，從 0 算起 | the length to read in units of 4 bytes, counted from zero
 CTRATT | Controller Attributes | Identify Controller 裡的一個欄位，列出控制器有哪些選用能力 | a field of Identify Controller listing optional abilities
 OACS | Optional Admin Command Support | Identify Controller 裡的一個欄位，列出支援哪些選用的管理命令 | a field of Identify Controller listing the optional admin commands supported
+ONCS | Optional NVM Command Support | Identify Controller 裡的一個欄位，列出支援哪些選用的功能 | a field of Identify Controller listing optional features
+SV | Save | 改設定時，要求連斷電後都保留 | asks that a changed setting is kept across power cycles
+CHANG | Changeable | 這個設定項目可以改 | the feature can be changed
+NSSPEC | NS Specific | 這個設定項目以 namespace 為單位 | the feature is set per namespace
+SVBL | Saveable | 這個設定項目可以存起來 | the feature can be saved
 LPA | Log Page Attributes | Identify Controller 裡的一個欄位，說明紀錄方面的能力 | a field of Identify Controller describing abilities related to log pages
 CAP | Controller Capabilities | 控制器用來說明自己能力的暫存器 | the register in which the controller states its capabilities
 CC | Controller Configuration | 主機用來啟用和設定控制器的暫存器 | the register with which the host enables and configures the controller
@@ -230,4 +235,38 @@ MAXDNA | Maximum Domain Namespace Attachments | 一個區域裡，所有控制�
 MAXCNA | Maximum I/O Controller Namespace Attachments | 一個控制器最多附加幾個 namespace | the most namespaces attached to one controller
 RDNCS | Restore Default Namespace Configuration Supported | 支不支援恢復出廠的 namespace 配置 | whether the default namespace configuration can be restored
 DNCS | Default Namespace Configuration Status | 現在是不是出廠的 namespace 配置 | whether the namespaces are in the default configuration
+''')
+
+# Write protection, endurance groups
+add('''
+NWPC | Namespace Write Protection Capabilities | Identify Controller 裡的一個欄位，說支援哪幾種保護狀態 | a field of Identify Controller listing the protection states supported
+WPS | Write Protection State | 這個 namespace 現在的保護狀態 | the protection state of the namespace
+WPC | Write Protection Control | RPMB 裡的一個欄位，決定准不准進入那兩種嚴格的狀態 | a field in the RPMB that permits entry into the two strict states
+WPUPCC | Write Protect Until Power Cycle Control | 准不准進入「保護到斷電」 | permits entry into “until power cycle”
+PWPC | Permanent Write Protect Control | 准不准進入「永久保護」 | permits entry into “permanent”
+AMRO | All Media Read-Only | 健康紀錄裡的警告：整顆的媒體都變成只能讀 | the health warning that all media have become read-only
+EGCW | Endurance Group Critical Warning | 這個群組目前有哪些警告 | the warnings that apply to the group now
+EGASB | Endurance Group Available Spare Below | 警告：備用空間低於門檻 | the warning that spare space is below the threshold
+EGDR | Endurance Group Degraded Reliability | 警告：可靠度下降 | the warning that reliability has degraded
+EGRO | Endurance Group Read-Only | 警告：整個群組變成只能讀 | the warning that the whole group is read-only
+AVSP | Available Spare | 備用空間還剩百分之幾 | the percentage of spare space left
+AVSPT | Available Spare Threshold | 備用空間低於百分之幾要警告 | the percentage below which a warning may follow
+PUSED | Percentage Used | 估計壽命用掉百分之幾，可以超過 100 | the estimated percentage of life used, which may exceed 100
+EE | Endurance Estimate | 估計一輩子總共可以寫入多少 | the estimated total that can be written over the lifetime
+DUR | Data Units Read | 主機要求讀了多少，不含內部整理 | what the host has read, without internal work
+DUW | Data Units Written | 主機要求寫了多少，不含內部整理 | what the host has written, without internal work
+MUW | Media Units Written | 實際寫進媒體多少，包含內部整理 | what was really written to the media, including internal work
+HRC | Host Read Commands | 完成了幾個讀取類的命令 | the number of completed read-type commands
+HWC | Host Write Commands | 完成了幾個寫入類的命令 | the number of completed write-type commands
+TEGCAP | Total Endurance Group Capacity | 這個群組總共多大，單位是 bytes | the total capacity of the group in bytes
+UEGCAP | Unallocated Endurance Group Capacity | 這個群組還有多少沒分出去，單位是 bytes | the capacity of the group not yet given out, in bytes
+AER | Asynchronous Event Request | 主機先送來放著的命令，控制器有事要通知時才用它回報 | a command the host leaves with the controller, completed when there is something to report
+LSI | Log Specific Identifier | 讀紀錄時另外指定的編號，例如要看哪一個群組 | an extra number given when reading a log, such as the group
+ENDGIDMAX | Endurance Group Identifier Maximum | 群組編號最大是多少 | the largest endurance group number
+''')
+add('''
+Endurance Group | - | 耐用度群組：一起計算磨損、共用備用空間的一塊儲存空間 | a part of the storage that shares its wear and spare space
+power cycle | - | 斷電之後再上電；只重設控制器不算 | switching the power off and on again; a mere reset does not count
+garbage collection | - | 裝置在背景搬移資料、騰出可以重新寫入的空間 | the device moves data in the background to make space writable again
+write amplification | - | 寫入放大：主機寫一份，媒體實際寫了更多份 | the media is written more than the host asked for
 ''')
