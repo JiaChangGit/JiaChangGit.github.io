@@ -237,650 +237,724 @@ html[data-theme="dark"] .spec-teaching[data-spec-series="nvme"] { --st-accent:#7
 <p><a href="../../nvme-quick-reference/io.html#exercise-io-01">圖表情境：正常原子性與斷電原子性有什麼不同？</a></p>
 </nav>
 <section class="lesson" id="module-nvmcs-foundation"><h2 id="heading-nvmcs-foundation"><span class="section-number">01</span> 一格有多大</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="01.01">01.01.</span><span class="paragraph-text">SSD 的容量切成一格一格，叫 logical block，每一格有一個編號（LBA）。常見一格是 512 bytes 或 4 KiB，有的還會附帶幾個 bytes 的附加資料。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>logical block</dt><dd>邏輯區塊；namespace 可定址的基本單位，其資料大小由使用中的格式決定。</dd></div><div><dt>LBA</dt><dd>Logical Block Address。區塊的位址，從 0 開始編號。</dd></div></dl>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>先確定格子</h3>
-<h4>大小是 2 的次方</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="01.01">01.01.</span><span class="paragraph-text">512 bytes、1 KiB、2 KiB、4 KiB，以此類推。</span></p>
-<h4>附加資料不算在大小裡</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="01.02">01.02.</span><span class="paragraph-text">說 4 KiB 的格式，指的是資料；附加資料另外算。</span></p>
-<h4>編號相同，意思可能不同</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="01.03">01.03.</span><span class="paragraph-text">命令、設定、紀錄都用數字編號。看到 02h，要先知道是哪一種。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="01.04">01.04.</span><span class="paragraph-text">先查格式，再算大小。</span></p></aside></div>
+<h4>大小是 2 的次方</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="01.02">01.02.</span><span class="paragraph-text">512 bytes、1 KiB、2 KiB、4 KiB，以此類推。</span></p>
+<h4>附加資料不算在大小裡</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="01.03">01.03.</span><span class="paragraph-text">說 4 KiB 的格式，指的是資料；附加資料另外算。</span></p>
+<h4>編號相同，意思可能不同</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="01.04">01.04.</span><span class="paragraph-text">命令、設定、紀錄都用數字編號。看到 02h，要先知道是哪一種。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="01.05">01.05.</span><span class="paragraph-text">先查格式，再算大小。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §1.1-1.6; 4.1.3.9; 4.1.4.8; 4.1.5</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §1.1-1.6; 4.1.3.9; 4.1.4.8; 4.1.5, 文件頁 9-12,73-75,79-83, PDF 頁 9-12,73-75,79-83</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-FOUNDATION -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="01.05">01.05.</span><span class="paragraph-text">NVM Command Set 補充 Base 規格，定義以 logical block 為單位的命令。logical block 的資料大小（LBADS）不含 metadata。這組命令的 CSI 是 00h。命令的 opcode、Feature 的 FID、log page 的 LID 和 Identify 的 CNS 是各自獨立的編號。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>logical block</dt><dd>邏輯區塊；namespace 可定址的基本單位，其資料大小由使用中的格式決定。</dd></div><div><dt>metadata</dt><dd>隨 logical block 儲存的附加資料，可包含資料保護資訊，也可有其他用途。</dd></div><div><dt>LBADS</dt><dd>LBA Data Size 的 exponent；資料 bytes=2^LBADS，0表示目前不可用。</dd></div><div><dt>CNS</dt><dd>Controller or Namespace Structure。用 Identify 命令時，說明要哪一種資料。</dd></div><div><dt>CSI</dt><dd>Command Set Identifier。這個 namespace 用哪一套命令，一般讀寫區塊的那一套是 0。</dd></div><div><dt>FID</dt><dd>Feature Identifier。設定項目的編號。</dd></div><div><dt>LID</dt><dd>Log Page Identifier。紀錄的編號，讀紀錄時用它指定要哪一份。</dd></div><div><dt>NVM</dt><dd>Non-Volatile Memory。斷電後內容還在的儲存媒體，例如快閃記憶體。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §1.1-1.6; 4.1.3.9; 4.1.4.8; 4.1.5</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §1.1-1.6; 4.1.3.9; 4.1.4.8; 4.1.5, 文件頁 9-12,73-75,79-83, PDF 頁 9-12,73-75,79-83</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="01.06">01.06.</span><span class="paragraph-text">NVM Command Set 補充 Base 規格，定義以 logical block 為單位的命令。logical block 的資料大小（LBADS）不含 metadata。這組命令的 CSI 是 00h。命令的 opcode、Feature 的 FID、log page 的 LID 和 Identify 的 CNS 是各自獨立的編號。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>metadata</dt><dd>隨 logical block 儲存的附加資料，可包含資料保護資訊，也可有其他用途。</dd></div><div><dt>LBADS</dt><dd>LBA Data Size 的 exponent；資料 bytes=2^LBADS，0表示目前不可用。</dd></div><div><dt>CNS</dt><dd>Controller or Namespace Structure。用 Identify 命令時，說明要哪一種資料。</dd></div><div><dt>CSI</dt><dd>Command Set Identifier。這個 namespace 用哪一套命令，一般讀寫區塊的那一套是 0。</dd></div><div><dt>FID</dt><dd>Feature Identifier。設定項目的編號。</dd></div><div><dt>LID</dt><dd>Log Page Identifier。紀錄的編號，讀紀錄時用它指定要哪一份。</dd></div><div><dt>NVM</dt><dd>Non-Volatile Memory。斷電後內容還在的儲存媒體，例如快閃記憶體。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §1.1-1.6; 4.1.3.9; 4.1.4.8; 4.1.5</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §1.1-1.6; 4.1.3.9; 4.1.4.8; 4.1.5, 文件頁 9-12,73-75,79-83, PDF 頁 9-12,73-75,79-83</p></details>
 <div class="table-wrap"><table><caption>三個基本名詞</caption><thead><tr><th scope="col">名稱</th><th scope="col">是什麼</th><th scope="col">例子</th></tr></thead><tbody><tr><td>Logical block</td><td>讀寫的最小單位</td><td>4 KiB</td></tr><tr><td>LBA</td><td>這一格的編號</td><td>100</td></tr><tr><td>Metadata</td><td>每一格另外附的資料</td><td>8 或 16 bytes</td></tr></tbody></table></div><dl class="term-note" aria-label="本段名詞"><div><dt>metadata</dt><dd>隨 logical block 儲存的附加資料，可包含資料保護資訊，也可有其他用途。</dd></div><div><dt>LBA</dt><dd>Logical Block Address。區塊的位址，從 0 開始編號。</dd></div></dl>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="01.07">01.07.</span><span class="paragraph-text">同樣說「寫 8 格」，512 bytes 的格式是 4 KiB，4 KiB 的格式是 32 KiB。先看格式，才知道寫了多少。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>一格的資料大小</td><td>LBADS</td><td>2 的次方</td></tr><tr><td>附加資料的大小</td><td>MS</td><td>bytes</td></tr><tr><td>自己算的例子</td><td>LBADS=0Ch、MS=16</td><td>4096 bytes 資料，加上 16 bytes</td></tr><tr><td>這一組命令的編號</td><td>CSI=00h</td><td>NVM Command Set</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-foundation">閱讀相關規格圖表 → 一格有多大</a>
 </section>
 <section class="lesson" id="module-nvmcs-capacity"><h2 id="heading-nvmcs-capacity"><span class="section-number">02</span> 編號到哪裡、能放多少、放了多少</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="02.01">02.01.</span><span class="paragraph-text">一個 namespace 有三個大小：編號有幾格、最多能同時放幾格、現在放了幾格。三個可以不一樣。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>namespace</dt><dd>一塊格式化好的儲存空間，每塊有編號；在作業系統裡通常顯示成一顆磁碟。</dd></div></dl>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>分清楚三個大小</h3>
-<h4>大部分 SSD 前兩個一樣</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="02.01">02.01.</span><span class="paragraph-text">沒有 thin provisioning 時，編號有幾格，就能放幾格。</span></p>
-<h4>讀取不會占空間</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="02.02">02.02.</span><span class="paragraph-text">讀沒寫過的格子，它還是沒有被使用。</span></p>
-<h4>全是零，不代表沒有使用</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="02.03">02.03.</span><span class="paragraph-text">寫了零也是寫。要看有沒有使用，得看使用量，不是看內容。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="02.04">02.04.</span><span class="paragraph-text">編號、上限、使用量，分開看。</span></p></aside></div>
+<h4>大部分 SSD 前兩個一樣</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="02.02">02.02.</span><span class="paragraph-text">沒有 thin provisioning 時，編號有幾格，就能放幾格。</span></p>
+<h4>讀取不會占空間</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="02.03">02.03.</span><span class="paragraph-text">讀沒寫過的格子，它還是沒有被使用。</span></p>
+<h4>全是零，不代表沒有使用</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="02.04">02.04.</span><span class="paragraph-text">寫了零也是寫。要看有沒有使用，得看使用量，不是看內容。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="02.05">02.05.</span><span class="paragraph-text">編號、上限、使用量，分開看。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §2.1.1; 4.1.5.1</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §2.1.1; 4.1.5.1, 文件頁 13-14,85-93, PDF 頁 13-14,85-93</p></details>
 </div>
 <figure><div class="diagram-scroll"><svg class="v-narrow" viewBox="0 0 420 210" role="img"><title>三個大小</title><desc>圖 2　編號可以到 999，但最多只能同時放 800 格。這叫 thin provisioning：先給很多編號，空間用到才分配。</desc><text x="6" y="18" text-anchor="start" font-size="14" font-weight="700">可以編號到哪裡（NSZE）</text><rect x="6" y="26" width="408" height="34" rx="6" class="v-object"/><text x="210.0" y="49" text-anchor="middle" font-size="14" font-weight="400">1000 格</text><text x="6" y="88" text-anchor="start" font-size="14" font-weight="700">最多能同時放多少（NCAP）</text><rect x="6" y="96" width="326" height="34" rx="6" class="v-decision"/><text x="169.0" y="119" text-anchor="middle" font-size="14" font-weight="400">800 格</text><text x="6" y="158" text-anchor="start" font-size="14" font-weight="700">現在放了多少（NUSE）</text><rect x="6" y="166" width="245" height="34" rx="6" class="v-success"/><text x="128.5" y="189" text-anchor="middle" font-size="14" font-weight="400">600 格</text></svg></div><figcaption>圖 2　編號可以到 999，但最多只能同時放 800 格。這叫 thin provisioning：先給很多編號，空間用到才分配。</figcaption></figure>
 <dl class="term-note" aria-label="本段名詞"><div><dt>NCAP</dt><dd>Namespace Capacity。最多可以真的占用多少個區塊。</dd></div><div><dt>NSZE</dt><dd>Namespace Size。namespace 有多少個區塊可以編號，主機能用的位址就到這裡。</dd></div><div><dt>NUSE</dt><dd>Namespace Utilization。現在已經占用多少個區塊。</dd></div></dl>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-CAPACITY -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="02.05">02.05.</span><span class="paragraph-text">NSZE 是 namespace 的總格數，NCAP 是任何時候最多能配置的格數，NUSE 是目前配置的格數，而且 NSZE ≥ NCAP ≥ NUSE。THINP＝0 時，NCAP 必須等於 NSZE；THINP＝1 時，NCAP 可以小於 NSZE，而且 NUSE 必須追蹤實際配置的數量。NVMCAP 以 bytes 計。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>namespace</dt><dd>一塊格式化好的儲存空間，每塊有編號；在作業系統裡通常顯示成一顆磁碟。</dd></div><div><dt>NVMCAP</dt><dd>NVM Capacity；以 bytes 計，不能與 NSZE／NCAP 的 logical-block 數直接比較。</dd></div><div><dt>THINP</dt><dd>Thin Provisioning。精簡配置：可以宣稱的空間比真的準備的還大。</dd></div><div><dt>NCAP</dt><dd>Namespace Capacity。最多可以真的占用多少個區塊。</dd></div><div><dt>NSZE</dt><dd>Namespace Size。namespace 有多少個區塊可以編號，主機能用的位址就到這裡。</dd></div><div><dt>NUSE</dt><dd>Namespace Utilization。現在已經占用多少個區塊。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §2.1.1; 4.1.5.1</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §2.1.1; 4.1.5.1, 文件頁 13-14,85-93, PDF 頁 13-14,85-93</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="02.06">02.06.</span><span class="paragraph-text">NSZE 是 namespace 的總格數，NCAP 是任何時候最多能配置的格數，NUSE 是目前配置的格數，而且 NSZE ≥ NCAP ≥ NUSE。THINP＝0 時，NCAP 必須等於 NSZE；THINP＝1 時，NCAP 可以小於 NSZE，而且 NUSE 必須追蹤實際配置的數量。NVMCAP 以 bytes 計。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>namespace</dt><dd>一塊格式化好的儲存空間，每塊有編號；在作業系統裡通常顯示成一顆磁碟。</dd></div><div><dt>NVMCAP</dt><dd>NVM Capacity；以 bytes 計，不能與 NSZE／NCAP 的 logical-block 數直接比較。</dd></div><div><dt>THINP</dt><dd>Thin Provisioning。精簡配置：可以宣稱的空間比真的準備的還大。</dd></div><div><dt>NCAP</dt><dd>Namespace Capacity。最多可以真的占用多少個區塊。</dd></div><div><dt>NSZE</dt><dd>Namespace Size。namespace 有多少個區塊可以編號，主機能用的位址就到這裡。</dd></div><div><dt>NUSE</dt><dd>Namespace Utilization。現在已經占用多少個區塊。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §2.1.1; 4.1.5.1</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §2.1.1; 4.1.5.1, 文件頁 13-14,85-93, PDF 頁 13-14,85-93</p></details>
 <div class="table-wrap"><table><caption>三個大小</caption><thead><tr><th scope="col">大小</th><th scope="col">回答什麼</th></tr></thead><tbody><tr><td>NSZE</td><td>編號有幾格</td></tr><tr><td>NCAP</td><td>最多能同時放幾格</td></tr><tr><td>NUSE</td><td>現在放了幾格</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="02.07">02.07.</span><span class="paragraph-text">編號到 999，寫第 900 格卻得到「空間不足」。編號沒有錯，是已經放滿 800 格了。刪掉一些不要的，就能再寫。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>支援 thin provisioning</td><td>THINP（Thin Provisioning）</td><td>是 1 才可能 NCAP 小於 NSZE</td></tr><tr><td>有幾 bytes</td><td>NVMCAP</td><td>和前三個單位不同</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-capacity">閱讀相關規格圖表 → 編號到哪裡、能放多少、放了多少</a>
 </section>
 <section class="lesson" id="module-nvmcs-identify"><h2 id="heading-nvmcs-identify"><span class="section-number">03</span> 去哪裡查這個 namespace</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="03.01">03.01.</span><span class="paragraph-text">一個 namespace 的說明分在好幾份資料裡：共同的、這組命令專用的、以及控制器的。要合起來看。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>查資料</h3>
-<h4>支援的，和現在用的</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="03.01">03.01.</span><span class="paragraph-text">資料裡會列出支援的格式，也會說現在用哪一種。不要看錯。</span></p>
-<h4>0 有好幾種意思</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="03.02">03.02.</span><span class="paragraph-text">可能是「沒有回報」、「沒有限制」或「不支援」。每個欄位的說明不一樣。</span></p>
-<h4>格式化之後重查</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="03.03">03.03.</span><span class="paragraph-text">大小和建議值都可能改變。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="03.04">03.04.</span><span class="paragraph-text">選對那一份，再讀欄位。</span></p></aside></div>
+<h4>支援的，和現在用的</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="03.02">03.02.</span><span class="paragraph-text">資料裡會列出支援的格式，也會說現在用哪一種。不要看錯。</span></p>
+<h4>0 有好幾種意思</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="03.03">03.03.</span><span class="paragraph-text">可能是「沒有回報」、「沒有限制」或「不支援」。每個欄位的說明不一樣。</span></p>
+<h4>格式化之後重查</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="03.04">03.04.</span><span class="paragraph-text">大小和建議值都可能改變。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="03.05">03.05.</span><span class="paragraph-text">選對那一份，再讀欄位。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.5</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.5, 文件頁 83-110, PDF 頁 83-110</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-IDENTIFY -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="03.05">03.05.</span><span class="paragraph-text">一個 namespace 的完整說明，要合看 CNS 08h（和命令組無關的部分）、CNS 00h（NVM Command Set 的部分）、CNS 05h 加 CSI 00h（延伸部分）。控制器的資料在 CNS 01h 和 CNS 06h。CNS 09h 和 0Ah 查指定的某一種格式。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>namespace</dt><dd>一塊格式化好的儲存空間，每塊有編號；在作業系統裡通常顯示成一顆磁碟。</dd></div><div><dt>CNS</dt><dd>Controller or Namespace Structure。用 Identify 命令時，說明要哪一種資料。</dd></div><div><dt>CSI</dt><dd>Command Set Identifier。這個 namespace 用哪一套命令，一般讀寫區塊的那一套是 0。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.5</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.5, 文件頁 83-110, PDF 頁 83-110</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="03.06">03.06.</span><span class="paragraph-text">一個 namespace 的完整說明，要合看 CNS 08h（和命令組無關的部分）、CNS 00h（NVM Command Set 的部分）、CNS 05h 加 CSI 00h（延伸部分）。控制器的資料在 CNS 01h 和 CNS 06h。CNS 09h 和 0Ah 查指定的某一種格式。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>CNS</dt><dd>Controller or Namespace Structure。用 Identify 命令時，說明要哪一種資料。</dd></div><div><dt>CSI</dt><dd>Command Set Identifier。這個 namespace 用哪一套命令，一般讀寫區塊的那一套是 0。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.5</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.5, 文件頁 83-110, PDF 頁 83-110</p></details>
 <div class="table-wrap"><table><caption>四份資料</caption><thead><tr><th scope="col">想知道</th><th scope="col">看哪一份</th></tr></thead><tbody><tr><td>大小、格式、原子性</td><td>namespace 的基本資料（CNS 00h）</td></tr><tr><td>保護資訊的細節</td><td>延伸資料（CNS 05h）</td></tr><tr><td>有沒有寫入快取等共同資訊</td><td>共同資料（CNS 08h）</td></tr><tr><td>命令一次能多大</td><td>控制器的資料（CNS 01h、06h）</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="03.07">03.07.</span><span class="paragraph-text">想知道還沒用到的第 3 種格式有什麼特性，不能看目前 namespace 的資料，要用「查某一種格式」的查詢。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>查詢命令</td><td>Identify，CNS（Controller or Namespace Structure）選哪一份</td><td>CSI 選哪一組命令</td></tr><tr><td>某一種格式的資料</td><td>CNS（Controller or Namespace Structure）09h、0Ah</td><td>指定格式編號</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-identify">閱讀相關規格圖表 → 去哪裡查這個 namespace</a>
 </section>
 <section class="lesson" id="module-nvmcs-format-list"><h2 id="heading-nvmcs-format-list"><span class="section-number">04</span> 支援哪些格式</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="04.01">04.01.</span><span class="paragraph-text">SSD 會列出支援的格式。每一項說明一格多大、附加資料多大、相對快慢，以及保護資訊的種類。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>看格式清單</h3>
-<h4>快慢只能在同一顆裡比</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="04.01">04.01.</span><span class="paragraph-text">「最好」是跟這顆的其他格式比，不是跟別的 SSD 比。</span></p>
-<h4>列出來，不一定能用</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="04.02">04.02.</span><span class="paragraph-text">資料大小寫 0，表示支援，但現在不能選。</span></p>
-<h4>後面幾種要個別查</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="04.03">04.03.</span><span class="paragraph-text">有些格式的特性和其他的不同，不能套用共同的說明。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="04.04">04.04.</span><span class="paragraph-text">算對有幾種，再看每一種的說明。</span></p></aside></div>
+<h4>快慢只能在同一顆裡比</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="04.02">04.02.</span><span class="paragraph-text">「最好」是跟這顆的其他格式比，不是跟別的 SSD 比。</span></p>
+<h4>列出來，不一定能用</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="04.03">04.03.</span><span class="paragraph-text">資料大小寫 0，表示支援，但現在不能選。</span></p>
+<h4>後面幾種要個別查</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="04.04">04.04.</span><span class="paragraph-text">有些格式的特性和其他的不同，不能套用共同的說明。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="04.05">04.05.</span><span class="paragraph-text">算對有幾種，再看每一種的說明。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.5.1; 4.1.5.3; 5.6</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.5.1; 4.1.5.3; 5.6, 文件頁 85-94,96-102,160-162, PDF 頁 85-94,96-102,160-162</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-FORMAT-LIST -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="04.05">04.05.</span><span class="paragraph-text">LBAF 和 ELBAF 裡編號相同的項目，說明同一種格式。NLBAF 存的是數量減 1，NULBAF 直接是數量，加起來就是支援的格式總數。LBADS 是 0h 的格式，表示支援但目前不能使用。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>NULBAF</dt><dd>Unique Attribute LBA Formats 的實際數量；可以為0。</dd></div><div><dt>ELBAF</dt><dd>Extended LBA Format；與相同 index 的 LBAF 配對，補充 PI 格式與 Storage Tag 大小。</dd></div><div><dt>LBADS</dt><dd>LBA Data Size 的 exponent；資料 bytes=2^LBADS，0表示目前不可用。</dd></div><div><dt>NLBAF</dt><dd>共同屬性 LBA formats 數的 0-based 欄位。</dd></div><div><dt>LBAF</dt><dd>LBA Format；描述一種 logical block 格式，包括資料及 metadata 大小。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.5.1; 4.1.5.3; 5.6</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.5.1; 4.1.5.3; 5.6, 文件頁 85-94,96-102,160-162, PDF 頁 85-94,96-102,160-162</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="04.06">04.06.</span><span class="paragraph-text">LBAF 和 ELBAF 裡編號相同的項目，說明同一種格式。NLBAF 存的是數量減 1，NULBAF 直接是數量，加起來就是支援的格式總數。LBADS 是 0h 的格式，表示支援但目前不能使用。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>NULBAF</dt><dd>Unique Attribute LBA Formats 的實際數量；可以為0。</dd></div><div><dt>ELBAF</dt><dd>Extended LBA Format；與相同 index 的 LBAF 配對，補充 PI 格式與 Storage Tag 大小。</dd></div><div><dt>LBADS</dt><dd>LBA Data Size 的 exponent；資料 bytes=2^LBADS，0表示目前不可用。</dd></div><div><dt>NLBAF</dt><dd>共同屬性 LBA formats 數的 0-based 欄位。</dd></div><div><dt>LBAF</dt><dd>LBA Format；描述一種 logical block 格式，包括資料及 metadata 大小。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.5.1; 4.1.5.3; 5.6</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.5.1; 4.1.5.3; 5.6, 文件頁 85-94,96-102,160-162, PDF 頁 85-94,96-102,160-162</p></details>
 <div class="table-wrap"><table><caption>一種格式的說明</caption><thead><tr><th scope="col">每一項說明</th><th scope="col">例子</th></tr></thead><tbody><tr><td>資料大小、附加資料大小</td><td>4 KiB＋8 bytes</td></tr><tr><td>相對快慢</td><td>最好、較好、好、較差</td></tr><tr><td>保護資訊的種類</td><td>檢查碼有幾 bits</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="04.07">04.07.</span><span class="paragraph-text">清單說支援「3」和「2」。前面那個數字要加 1，後面那個不用，所以一共是 6 種，編號 0 到 5。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>格式清單</td><td>LBAF、ELBAF</td><td>同一個編號合起來看</td></tr><tr><td>有幾種</td><td>NLBAF、NULBAF</td><td>NLBAF 要加 1，NULBAF 直接是數量</td></tr><tr><td>現在用哪一種</td><td>FLBAS（Formatted LBA Size）</td><td>格式編號</td></tr><tr><td>相對快慢</td><td>RP</td><td>00b 最好</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-format-list">閱讀相關規格圖表 → 支援哪些格式</a>
 </section>
 <section class="lesson" id="module-nvmcs-format"><h2 id="heading-nvmcs-format"><span class="section-number">05</span> 換格式，會清掉資料</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="05.01">05.01.</span><span class="paragraph-text">要換一格的大小，或打開保護資訊，得重新格式化。做完以後，原來的資料就沒有了。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>格式化之前</h3>
-<h4>先備份</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="05.01">05.01.</span><span class="paragraph-text">這是會清掉資料的操作。</span></p>
-<h4>先查支援</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="05.02">05.02.</span><span class="paragraph-text">有些比較新的格式，要主機先說「我看得懂」，才能使用。</span></p>
-<h4>做完重新查一次</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="05.03">05.03.</span><span class="paragraph-text">格子數、建議大小、附加資料都可能變了，記憶體的安排也要重做。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="05.04">05.04.</span><span class="paragraph-text">備份、選、格式化、重新查。</span></p></aside></div>
+<h4>先備份</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="05.02">05.02.</span><span class="paragraph-text">這是會清掉資料的操作。</span></p>
+<h4>先查支援</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="05.03">05.03.</span><span class="paragraph-text">有些比較新的格式，要主機先說「我看得懂」，才能使用。</span></p>
+<h4>做完重新查一次</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="05.04">05.04.</span><span class="paragraph-text">格子數、建議大小、附加資料都可能變了，記憶體的安排也要重做。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="05.05">05.05.</span><span class="paragraph-text">備份、選、格式化、重新查。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.2; 4.1.3.7</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.2; 4.1.3.7, 文件頁 62-63,68-69, PDF 頁 62-63,68-69</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-FORMAT -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="05.05">05.05.</span><span class="paragraph-text">Format NVM 選擇支援的 LBA format、保護資訊的種類，以及 metadata 接在資料後面還是分開傳。要使用延伸的 LBA format，控制器必須支援（ELBAS），主機也要在 Host Behavior Support 設定 LBAFEE＝1h。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>LBAFEE</dt><dd>LBA Format Extension Enable。主機說自己認得比較新的區塊格式。</dd></div><div><dt>Host</dt><dd>主機，也就是電腦這一邊，負責送命令。</dd></div><div><dt>LBA</dt><dd>Logical Block Address。區塊的位址，從 0 開始編號。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.2; 4.1.3.7</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.2; 4.1.3.7, 文件頁 62-63,68-69, PDF 頁 62-63,68-69</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="05.06">05.06.</span><span class="paragraph-text">Format NVM 選擇支援的 LBA format、保護資訊的種類，以及 metadata 接在資料後面還是分開傳。要使用延伸的 LBA format，控制器必須支援（ELBAS），主機也要在 Host Behavior Support 設定 LBAFEE＝1h。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>LBAFEE</dt><dd>LBA Format Extension Enable。主機說自己認得比較新的區塊格式。</dd></div><div><dt>Host</dt><dd>主機，也就是電腦這一邊，負責送命令。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.2; 4.1.3.7</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.2; 4.1.3.7, 文件頁 62-63,68-69, PDF 頁 62-63,68-69</p></details>
 <div class="table-wrap"><table><caption>格式化要決定的三件事</caption><thead><tr><th scope="col">要決定的</th><th scope="col">選項</th></tr></thead><tbody><tr><td>用哪一種格式</td><td>從支援的清單選</td></tr><tr><td>保護資訊</td><td>不用，或三種之一</td></tr><tr><td>附加資料放哪裡</td><td>接在資料後面，或分開放</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="05.07">05.07.</span><span class="paragraph-text">從 512 bytes 換成 4 KiB。容量差不多，但格子數變成八分之一，所有原來的 LBA 都對不上，分割表也要重做。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>命令</td><td>Format NVM（Non-Volatile Memory）</td><td>選 LBA format 的編號</td></tr><tr><td>保護種類、附加資料的放法</td><td>PI、MSET</td><td>PI=0 是不用</td></tr><tr><td>主機說看得懂新格式</td><td>LBAFEE（LBA Format Extension Enable）</td><td>在 Host Behavior Support 裡設定</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-format">閱讀相關規格圖表 → 換格式，會清掉資料</a>
 </section>
 <section class="lesson" id="module-nvmcs-namespace-create"><h2 id="heading-nvmcs-namespace-create"><span class="section-number">06</span> 建立 namespace 時多填的</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="06.01">06.01.</span><span class="paragraph-text">建立一個 namespace，要說有幾格、能放幾格、用哪種格式。SSD 會建議用多大的倍數，比較不浪費。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>建立</h3>
-<h4>不要整份照抄</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="06.01">06.01.</span><span class="paragraph-text">查到的 namespace 資料，有些欄位不能拿來填。</span></p>
-<h4>建立好，還看不到</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="06.02">06.02.</span><span class="paragraph-text">還要接到控制器（attach），作業系統才看得到。</span></p>
-<h4>不必再格式化</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="06.03">06.03.</span><span class="paragraph-text">建立時已經照你說的格式準備好了。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="06.04">06.04.</span><span class="paragraph-text">選格式、算格數、建立、接上。</span></p></aside></div>
+<h4>不要整份照抄</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="06.02">06.02.</span><span class="paragraph-text">查到的 namespace 資料，有些欄位不能拿來填。</span></p>
+<h4>建立好，還看不到</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="06.03">06.03.</span><span class="paragraph-text">還要接到控制器（attach），作業系統才看得到。</span></p>
+<h4>不必再格式化</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="06.04">06.04.</span><span class="paragraph-text">建立時已經照你說的格式準備好了。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="06.05">06.05.</span><span class="paragraph-text">選格式、算格數、建立、接上。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.6; 4.1.5.8; 5.8</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.6; 4.1.5.8; 5.8, 文件頁 108,110-113,165, PDF 頁 108,110-113,165</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-NAMESPACE-CREATE -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="06.05">06.05.</span><span class="paragraph-text">建立 namespace 時，主機指定 NSZE、NCAP、格式和保護設定等欄位，大小以 logical block 計。Namespace Granularity 回報的是建議值，以 bytes 計；命令其他部分有效時，控制器不得因為不符合這個建議就中止。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.6; 4.1.5.8; 5.8</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.6; 4.1.5.8; 5.8, 文件頁 108,110-113,165, PDF 頁 108,110-113,165</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="06.06">06.06.</span><span class="paragraph-text">建立 namespace 時，主機指定 NSZE、NCAP、格式和保護設定等欄位，大小以 logical block 計。Namespace Granularity 回報的是建議值，以 bytes 計；命令其他部分有效時，控制器不得因為不符合這個建議就中止。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.6; 4.1.5.8; 5.8</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.6; 4.1.5.8; 5.8, 文件頁 108,110-113,165, PDF 頁 108,110-113,165</p></details>
 <div class="table-wrap"><table><caption>建立時要填的</caption><thead><tr><th scope="col">要填的</th><th scope="col">注意</th></tr></thead><tbody><tr><td>幾格、能放幾格</td><td>單位是格，不是 bytes</td></tr><tr><td>格式</td><td>從支援的清單選</td></tr><tr><td>建議的倍數</td><td>是建議，不照做也會成功</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="06.07">06.07.</span><span class="paragraph-text">SSD 建議以 1 MiB 為單位。你要 1 MiB 多 4 KiB，也能建立，只是可能占掉 2 MiB，多的空間用不到。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>建立</td><td>Namespace Management 命令</td><td>選 Create</td></tr><tr><td>建議的倍數</td><td>NSG（Namespace Size Granularity）、NCG（Namespace Capacity Granularity）</td><td>bytes，查詢用 CNS 16h</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-namespace-create">閱讀相關規格圖表 → 建立 namespace 時多填的</a>
 </section>
 <section class="lesson" id="module-nvmcs-metadata"><h2 id="heading-nvmcs-metadata"><span class="section-number">07</span> 附加資料怎麼送</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="07.01">07.01.</span><span class="paragraph-text">有的格式，每一格另外帶幾個 bytes 的附加資料。它在主機記憶體裡有兩種放法，格式化時就決定了。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>兩種放法</h3>
-<h4>不能各放一半</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="07.01">07.01.</span><span class="paragraph-text">附加資料只能全部用其中一種。</span></p>
-<h4>分開放的時候</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="07.02">07.02.</span><span class="paragraph-text">命令要多給一個位址，指向附加資料。</span></p>
-<h4>最常拿來放什麼</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="07.03">07.03.</span><span class="paragraph-text">保護資訊：檢查碼和這一格應該在的位置。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="07.04">07.04.</span><span class="paragraph-text">同一個 namespace 只有一種放法。</span></p></aside></div>
+<h4>不能各放一半</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="07.02">07.02.</span><span class="paragraph-text">附加資料只能全部用其中一種。</span></p>
+<h4>分開放的時候</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="07.03">07.03.</span><span class="paragraph-text">命令要多給一個位址，指向附加資料。</span></p>
+<h4>最常拿來放什麼</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="07.04">07.04.</span><span class="paragraph-text">保護資訊：檢查碼和這一格應該在的位置。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="07.05">07.05.</span><span class="paragraph-text">同一個 namespace 只有一種放法。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §2.1.6; 5.2.3; 5.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §2.1.6; 5.2.3; 5.3, 文件頁 22,129-131, PDF 頁 22,129-131</p></details>
 </div>
 <figure><div class="diagram-scroll"><svg class="v-narrow" viewBox="0 0 420 192" role="img"><title>附加資料放在記憶體的哪裡</title><desc>圖 3　「附」是跟著每一格走的附加資料（metadata）。格式化時選一種放法，之後讀寫都照這種。</desc><text x="6" y="22" text-anchor="start" font-size="14" font-weight="700">接在資料後面（extended LBA）</text><rect x="6" y="34" width="100" height="38" rx="6" class="v-success"/><text x="56" y="58" text-anchor="middle" font-size="13" font-weight="400">第 0 格</text><rect x="106" y="34" width="34" height="38" rx="6" class="v-decision"/><text x="123" y="58" text-anchor="middle" font-size="13" font-weight="400">附</text><rect x="143" y="34" width="100" height="38" rx="6" class="v-success"/><text x="193" y="58" text-anchor="middle" font-size="13" font-weight="400">第 1 格</text><rect x="243" y="34" width="34" height="38" rx="6" class="v-decision"/><text x="260" y="58" text-anchor="middle" font-size="13" font-weight="400">附</text><rect x="280" y="34" width="100" height="38" rx="6" class="v-success"/><text x="330" y="58" text-anchor="middle" font-size="13" font-weight="400">第 2 格</text><rect x="380" y="34" width="34" height="38" rx="6" class="v-decision"/><text x="397" y="58" text-anchor="middle" font-size="13" font-weight="400">附</text><text x="6" y="106" text-anchor="start" font-size="14" font-weight="700">分開放（separate buffer）</text><rect x="6" y="118" width="82" height="38" rx="6" class="v-success"/><text x="47" y="142" text-anchor="middle" font-size="13" font-weight="400">第 0 格</text><rect x="290" y="118" width="40" height="38" rx="6" class="v-decision"/><text x="310" y="142" text-anchor="middle" font-size="13" font-weight="400">附</text><rect x="90" y="118" width="82" height="38" rx="6" class="v-success"/><text x="131" y="142" text-anchor="middle" font-size="13" font-weight="400">第 1 格</text><rect x="332" y="118" width="40" height="38" rx="6" class="v-decision"/><text x="352" y="142" text-anchor="middle" font-size="13" font-weight="400">附</text><rect x="174" y="118" width="82" height="38" rx="6" class="v-success"/><text x="215" y="142" text-anchor="middle" font-size="13" font-weight="400">第 2 格</text><rect x="374" y="118" width="40" height="38" rx="6" class="v-decision"/><text x="394" y="142" text-anchor="middle" font-size="13" font-weight="400">附</text><text x="131" y="178" text-anchor="middle" font-size="13" font-weight="400">資料一塊</text><text x="352" y="178" text-anchor="middle" font-size="13" font-weight="400">附加資料另一塊</text></svg></div><figcaption>圖 3　「附」是跟著每一格走的附加資料（metadata）。格式化時選一種放法，之後讀寫都照這種。</figcaption></figure>
 
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-METADATA -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="07.05">07.05.</span><span class="paragraph-text">metadata 有兩種傳法：接在每一格資料後面（extended LBA），或放在 MPTR 指向的另一塊記憶體。格式化時為每個 namespace 選一種，不支援一部分用這種、一部分用另一種。用 PRP 傳分開的 metadata 時，那塊記憶體的實體位址必須連續。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>MPTR</dt><dd>Metadata Pointer。中繼資料放在記憶體哪裡。</dd></div><div><dt>PRP</dt><dd>Physical Region Page。說明資料在哪幾頁記憶體的一種寫法。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §2.1.6; 5.2.3; 5.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §2.1.6; 5.2.3; 5.3, 文件頁 22,129-131, PDF 頁 22,129-131</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="07.06">07.06.</span><span class="paragraph-text">metadata 有兩種傳法：接在每一格資料後面（extended LBA），或放在 MPTR 指向的另一塊記憶體。格式化時為每個 namespace 選一種，不支援一部分用這種、一部分用另一種。用 PRP 傳分開的 metadata 時，那塊記憶體的實體位址必須連續。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>MPTR</dt><dd>Metadata Pointer。中繼資料放在記憶體哪裡。</dd></div><div><dt>PRP</dt><dd>Physical Region Page。說明資料在哪幾頁記憶體的一種寫法。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §2.1.6; 5.2.3; 5.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §2.1.6; 5.2.3; 5.3, 文件頁 22,129-131, PDF 頁 22,129-131</p></details>
 <div class="table-wrap"><table><caption>兩種放法</caption><thead><tr><th scope="col">放法</th><th scope="col">記憶體的樣子</th></tr></thead><tbody><tr><td>接在後面</td><td>一格資料、一份附加資料，一直重複</td></tr><tr><td>分開放</td><td>資料一塊，附加資料另一塊</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="07.07">07.07.</span><span class="paragraph-text">程式以為是分開放，其實格式是接在後面。讀回來的第一格是對的，從第二格開始全部錯開 8 bytes。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>接在後面</td><td>extended LBA（Logical Block Address）</td><td>DPTR 指向整串</td></tr><tr><td>分開放</td><td>separate buffer</td><td>MPTR 指向附加資料</td></tr><tr><td>8 格、4096＋16 bytes（自己算的例子）</td><td>接在後面 32896 bytes</td><td>分開放是 32768 和 128 bytes</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-metadata">閱讀相關規格圖表 → 附加資料怎麼送</a>
 </section>
 <section class="lesson" id="module-nvmcs-support-status"><h2 id="heading-nvmcs-support-status"><span class="section-number">08</span> 有哪些命令，失敗了怎麼看</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="08.01">08.01.</span><span class="paragraph-text">一般 SSD 一定有讀、寫。比對、複製、清零等是選用的。失敗時會回一個狀態，要兩個數字一起看。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>支援和狀態</h3>
-<h4>先查再用</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="08.01">08.01.</span><span class="paragraph-text">選用命令支不支援，控制器資料裡都有寫。</span></p>
-<h4>能不能重試</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="08.02">08.02.</span><span class="paragraph-text">回報裡有一個 bit 說「再試一次也一樣」。沒有這個 bit，可以重試。</span></p>
-<h4>命令編號的最後兩個 bits</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="08.03">08.03.</span><span class="paragraph-text">說資料往哪個方向：主機到 SSD、SSD 到主機，或沒有資料。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="08.04">08.04.</span><span class="paragraph-text">命令、種類、代碼，三個一起記。</span></p></aside></div>
+<h4>先查再用</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="08.02">08.02.</span><span class="paragraph-text">選用命令支不支援，控制器資料裡都有寫。</span></p>
+<h4>能不能重試</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="08.03">08.03.</span><span class="paragraph-text">回報裡有一個 bit 說「再試一次也一樣」。沒有這個 bit，可以重試。</span></p>
+<h4>命令編號的最後兩個 bits</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="08.04">08.04.</span><span class="paragraph-text">說資料往哪個方向：主機到 SSD、SSD 到主機，或沒有資料。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="08.05">08.05.</span><span class="paragraph-text">命令、種類、代碼，三個一起記。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §2.2; 3.1; 3.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §2.2; 3.1; 3.3, 文件頁 22-27, PDF 頁 22-27</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-SUPPORT-STATUS -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="08.05">08.05.</span><span class="paragraph-text">支援 NVM Command Set 的 I/O controller 必須支援 Read 和 Write，其他命令多半是選用的，由 ONCS 等欄位說明。狀態要用 SCT 加 SC 一起判斷，同一個 SC 在不同 SCT 裡意思不同。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>I/O controller</dt><dd>有 I/O 佇列、可以用來讀寫資料的 controller。</dd></div><div><dt>controller</dt><dd>控制器，主機和儲存裝置之間的介面：從佇列取出主機的命令來執行，再回報結果。</dd></div><div><dt>ONCS</dt><dd>Optional NVM Command Support。Identify Controller 裡的一個欄位，列出支援哪些選用的功能。</dd></div><div><dt>I/O</dt><dd>Input/Output，對 namespace 執行資料輸入與輸出的操作類別。</dd></div><div><dt>SCT</dt><dd>Status Code Type。錯誤碼的類型，要和 SC 一起看。</dd></div><div><dt>SC</dt><dd>Status Code。錯誤碼。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §2.2; 3.1; 3.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §2.2; 3.1; 3.3, 文件頁 22-27, PDF 頁 22-27</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="08.06">08.06.</span><span class="paragraph-text">支援 NVM Command Set 的 I/O controller 必須支援 Read 和 Write，其他命令多半是選用的，由 ONCS 等欄位說明。狀態要用 SCT 加 SC 一起判斷，同一個 SC 在不同 SCT 裡意思不同。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>I/O controller</dt><dd>有 I/O 佇列、可以用來讀寫資料的 controller。</dd></div><div><dt>controller</dt><dd>控制器，主機和儲存裝置之間的介面：從佇列取出主機的命令來執行，再回報結果。</dd></div><div><dt>ONCS</dt><dd>Optional NVM Command Support。Identify Controller 裡的一個欄位，列出支援哪些選用的功能。</dd></div><div><dt>I/O</dt><dd>Input/Output，對 namespace 執行資料輸入與輸出的操作類別。</dd></div><div><dt>SCT</dt><dd>Status Code Type。錯誤碼的類型，要和 SC 一起看。</dd></div><div><dt>SC</dt><dd>Status Code。錯誤碼。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §2.2; 3.1; 3.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §2.2; 3.1; 3.3, 文件頁 22-27, PDF 頁 22-27</p></details>
 <div class="table-wrap"><table><caption>命令的支援</caption><thead><tr><th scope="col">命令</th><th scope="col">一定有嗎</th></tr></thead><tbody><tr><td>Read、Write</td><td>一定有</td></tr><tr><td>Compare、Verify、Copy</td><td>選用</td></tr><tr><td>Dataset Management、Write Zeroes</td><td>選用</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="08.07">08.07.</span><span class="paragraph-text">狀態碼 80h，可能是「編號超出範圍」，也可能是「屬性衝突」。差別在另一個數字：狀態的種類。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>支援的選用命令</td><td>ONCS（Optional NVM Command Support）</td><td>每個 bit 一項</td></tr><tr><td>狀態</td><td>SCT（Status Code Type）、SC（Status Code）</td><td>種類和代碼</td></tr><tr><td>不要重試</td><td>DNR（Do Not Retry）</td><td>1 表示再試也一樣</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-support-status">閱讀相關規格圖表 → 有哪些命令，失敗了怎麼看</a>
 </section>
 <section class="lesson" id="module-nvmcs-read-write"><h2 id="heading-nvmcs-read-write"><span class="section-number">09</span> 讀和寫</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="09.01">09.01.</span><span class="paragraph-text">讀寫命令說三件事：從第幾格、幾格、記憶體在哪裡。寫入成功不一定表示斷電也不怕；要這個保證，得多說一句。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>一次讀寫</h3>
-<h4>幾格要減 1</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="09.01">09.01.</span><span class="paragraph-text">填 0 表示 1 格，填 7 表示 8 格。</span></p>
-<h4>記憶體要準備夠大</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="09.02">09.02.</span><span class="paragraph-text">格數乘上一格的大小；附加資料另外算。</span></p>
-<h4>FUA 只管這一筆</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="09.03">09.03.</span><span class="paragraph-text">FUA（Force Unit Access）要求這一筆存進不怕斷電的地方。它不管其他命令的先後。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>FUA</dt><dd>Force Unit Access；要求 nonvolatile-media 語意，不自動建立其他命令的順序。</dd></div></dl>
-<h4>讀取也有 FUA</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="09.04">09.04.</span><span class="paragraph-text">意思是從不怕斷電的地方讀，不是只讀快取。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="09.05">09.05.</span><span class="paragraph-text">起點、數量、記憶體，再加上要不要存好。</span></p></aside></div>
+<h4>幾格要減 1</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="09.02">09.02.</span><span class="paragraph-text">填 0 表示 1 格，填 7 表示 8 格。</span></p>
+<h4>記憶體要準備夠大</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="09.03">09.03.</span><span class="paragraph-text">格數乘上一格的大小；附加資料另外算。</span></p>
+<h4>FUA 只管這一筆</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="09.04">09.04.</span><span class="paragraph-text">FUA（Force Unit Access）要求這一筆存進不怕斷電的地方。它不管其他命令的先後。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>FUA</dt><dd>Force Unit Access；要求 nonvolatile-media 語意，不自動建立其他命令的順序。</dd></div></dl>
+<h4>讀取也有 FUA</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="09.05">09.05.</span><span class="paragraph-text">意思是從不怕斷電的地方讀，不是只讀快取。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="09.06">09.06.</span><span class="paragraph-text">起點、數量、記憶體，再加上要不要存好。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §3.3.4; 3.3.6</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §3.3.4; 3.3.6, 文件頁 48-51,53-56, PDF 頁 48-51,53-56</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-READ-WRITE -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="09.06">09.06.</span><span class="paragraph-text">Read 和 Write 用 SLBA 和 NLB 指定連續的範圍，NLB 是格數減 1。FUA＝1 的 Write，控制器必須先把資料和 metadata 寫到不怕斷電的媒體，再回報完成。FUA 不表示和其他命令有先後關係。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>SLBA</dt><dd>Starting LBA；指定命令範圍的起點。</dd></div><div><dt>FUA</dt><dd>Force Unit Access；要求 nonvolatile-media 語意，不自動建立其他命令的順序。</dd></div><div><dt>NLB</dt><dd>Number of Logical Blocks；本報告命令／status descriptors 的該欄為 0-based。DSM 的 LLB 另為1-based。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §3.3.4; 3.3.6</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §3.3.4; 3.3.6, 文件頁 48-51,53-56, PDF 頁 48-51,53-56</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="09.07">09.07.</span><span class="paragraph-text">Read 和 Write 用 SLBA 和 NLB 指定連續的範圍，NLB 是格數減 1。FUA＝1 的 Write，控制器必須先把資料和 metadata 寫到不怕斷電的媒體，再回報完成。FUA 不表示和其他命令有先後關係。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>SLBA</dt><dd>Starting LBA；指定命令範圍的起點。</dd></div><div><dt>FUA</dt><dd>Force Unit Access；要求 nonvolatile-media 語意，不自動建立其他命令的順序。</dd></div><div><dt>NLB</dt><dd>Number of Logical Blocks；本報告命令／status descriptors 的該欄為 0-based。DSM 的 LLB 另為1-based。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §3.3.4; 3.3.6</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §3.3.4; 3.3.6, 文件頁 48-51,53-56, PDF 頁 48-51,53-56</p></details>
 <div class="table-wrap"><table><caption>三種寫入</caption><thead><tr><th scope="col">寫入方式</th><th scope="col">成功表示什麼</th><th scope="col">斷電後</th></tr></thead><tbody><tr><td>一般寫入，有快取</td><td>SSD 收到了</td><td>可能不見</td></tr><tr><td>一般寫入，再送 Flush</td><td>都存好了</td><td>還在</td></tr><tr><td>加上 FUA 的寫入</td><td>這一筆存好了</td><td>還在</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="09.08">09.08.</span><span class="paragraph-text">資料庫記下「交易完成」之前，會用 FUA 或 Flush，因為這句話寫下去，就不能再不見。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>起點、幾格</td><td>SLBA、NLB</td><td>NLB 填數量減 1</td></tr><tr><td>8 格、從 100 開始（自己算的例子）</td><td>SLBA=100、NLB=7</td><td>LBA 100 到 107</td></tr><tr><td>存進不怕斷電的地方</td><td>FUA</td><td>1 是要求</td></tr><tr><td>少試幾次</td><td>LR，Limited Retry</td><td>讀不到時早點放棄</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-read-write">閱讀相關規格圖表 → 讀和寫</a>
 </section>
 <section class="lesson" id="module-nvmcs-order-fused"><h2 id="heading-nvmcs-order-fused"><span class="section-number">10</span> 先後，和「一樣才改」</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="10.01">10.01.</span><span class="paragraph-text">同時送出的命令，誰先做完不一定。有一種例外：把「比對」和「寫入」綁成一組，比對成功才寫，中間不會有別人插進來。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>控制先後</h3>
-<h4>控制器不會幫你檢查</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="10.01">10.01.</span><span class="paragraph-text">讀和寫碰到同一格，誰先誰後由主機負責。</span></p>
-<h4>綁成一組的條件</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="10.02">10.02.</span><span class="paragraph-text">兩個命令相鄰，範圍一樣，而且不能超過保證的大小。</span></p>
-<h4>比對不成功</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="10.03">10.03.</span><span class="paragraph-text">寫入會被取消，資料不變。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="10.04">10.04.</span><span class="paragraph-text">要先後就等結果，要條件更新就綁成一組。</span></p></aside></div>
+<h4>控制器不會幫你檢查</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="10.02">10.02.</span><span class="paragraph-text">讀和寫碰到同一格，誰先誰後由主機負責。</span></p>
+<h4>綁成一組的條件</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="10.03">10.03.</span><span class="paragraph-text">兩個命令相鄰，範圍一樣，而且不能超過保證的大小。</span></p>
+<h4>比對不成功</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="10.04">10.04.</span><span class="paragraph-text">寫入會被取消，資料不變。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="10.05">10.05.</span><span class="paragraph-text">要先後就等結果，要條件更新就綁成一組。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §2.1.2-2.1.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §2.1.2-2.1.3, 文件頁 14-15, PDF 頁 14-15</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-ORDER-FUSED -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="10.05">10.05.</span><span class="paragraph-text">不屬於 fused operation 的命令，控制器把每一個都當成獨立的來處理，不檢查 LBA 來保證先後；需要先後時由主機負責。Compare and Write 是一組 fused operation：Compare 不成功時，Write 必須以 Command Aborted due to Failed Fused Command 中止，資料不變。兩個命令的 LBA 範圍必須相同。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §2.1.2-2.1.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §2.1.2-2.1.3, 文件頁 14-15, PDF 頁 14-15</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="10.06">10.06.</span><span class="paragraph-text">不屬於 fused operation 的命令，控制器把每一個都當成獨立的來處理，不檢查 LBA 來保證先後；需要先後時由主機負責。Compare and Write 是一組 fused operation：Compare 不成功時，Write 必須以 Command Aborted due to Failed Fused Command 中止，資料不變。兩個命令的 LBA 範圍必須相同。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §2.1.2-2.1.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §2.1.2-2.1.3, 文件頁 14-15, PDF 頁 14-15</p></details>
 <div class="table-wrap"><table><caption>兩種需求</caption><thead><tr><th scope="col">想做的</th><th scope="col">怎麼做</th></tr></thead><tbody><tr><td>A 做完才做 B</td><td>等 A 的結果，再送 B</td></tr><tr><td>內容沒被改過才寫</td><td>用 Compare and Write 這一組</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="10.07">10.07.</span><span class="paragraph-text">兩台伺服器搶一把鎖。鎖是一格資料，「沒人用」才改成「我在用」。分成兩個命令，兩台可能都看到沒人用；綁成一組，就只有一台會成功。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>綁成一組</td><td>fused operation，Compare and Write</td><td>兩個命令相鄰</td></tr><tr><td>這一組最大多大</td><td>ACWU、NACWU</td><td>整顆、這個 namespace</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-order-fused">閱讀相關規格圖表 → 先後，和「一樣才改」</a>
 </section>
 <section class="lesson" id="module-nvmcs-atomic"><h2 id="heading-nvmcs-atomic"><span class="section-number">11</span> 不會只寫一半</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="11.01">11.01.</span><span class="paragraph-text">SSD 會保證一個大小：不超過它的寫入，要嘛全部是新的，要嘛全部是舊的。平常的保證，和斷電時的保證，是兩個數字。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>原子性</h3>
-<h4>不是「存好了」</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="11.01">11.01.</span><span class="paragraph-text">全新或全舊，說的是不會混。資料是不是已經不怕斷電，是另一件事。</span></p>
-<h4>還有邊界</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="11.02">11.02.</span><span class="paragraph-text">有的 SSD 每隔固定幾格有一條線，寫入跨過去就沒有保證，即使很小。</span></p>
-<h4>比較新的作法</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="11.03">11.03.</span><span class="paragraph-text">有的 SSD 會在每條線切開，每一段各自保證。但整筆還是可能只做了幾段。</span></p>
-<h4>可以關掉平常的保證</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="11.04">11.04.</span><span class="paragraph-text">主機說不需要，SSD 可能比較快；斷電的保證還在。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="11.05">11.05.</span><span class="paragraph-text">大小夠、不跨線，才有保證。</span></p></aside></div>
+<h4>不是「存好了」</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="11.02">11.02.</span><span class="paragraph-text">全新或全舊，說的是不會混。資料是不是已經不怕斷電，是另一件事。</span></p>
+<h4>還有邊界</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="11.03">11.03.</span><span class="paragraph-text">有的 SSD 每隔固定幾格有一條線，寫入跨過去就沒有保證，即使很小。</span></p>
+<h4>比較新的作法</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="11.04">11.04.</span><span class="paragraph-text">有的 SSD 會在每條線切開，每一段各自保證。但整筆還是可能只做了幾段。</span></p>
+<h4>可以關掉平常的保證</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="11.05">11.05.</span><span class="paragraph-text">主機說不需要，SSD 可能比較快；斷電的保證還在。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="11.06">11.06.</span><span class="paragraph-text">大小夠、不跨線，才有保證。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §2.1.4; 4.1.3.4; 5.9</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §2.1.4; 4.1.3.4; 5.9, 文件頁 15-21,66-67,165, PDF 頁 15-21,66-67,165</p></details>
 </div>
 <figure><div class="diagram-scroll"><svg class="v-narrow" viewBox="0 0 420 180" role="img"><title>兩個寫入同時到</title><desc>圖 4　兩個寫入都沒有超過保證的大小，結果就像一個先做完、另一個再做，不會各寫一半。</desc><text x="6" y="22" text-anchor="start" font-size="14" font-weight="700">A 要寫第 0 到 3 格，B 要寫第 1 到 4 格</text><rect x="6" y="36" width="40" height="36" rx="6" class="v-decision"/><text x="26" y="60" text-anchor="middle" font-size="15" font-weight="400">A</text><rect x="48" y="36" width="40" height="36" rx="6" class="v-decision"/><text x="68" y="60" text-anchor="middle" font-size="15" font-weight="400">A</text><rect x="90" y="36" width="40" height="36" rx="6" class="v-decision"/><text x="110" y="60" text-anchor="middle" font-size="15" font-weight="400">A</text><rect x="132" y="36" width="40" height="36" rx="6" class="v-decision"/><text x="152" y="60" text-anchor="middle" font-size="15" font-weight="400">A</text><rect x="174" y="36" width="40" height="36" rx="6" class="v-success"/><text x="194" y="60" text-anchor="middle" font-size="15" font-weight="400">B</text><text x="228" y="60" text-anchor="start" font-size="14" font-weight="400">○ 先 B 後 A，可以</text><rect x="6" y="84" width="40" height="36" rx="6" class="v-decision"/><text x="26" y="108" text-anchor="middle" font-size="15" font-weight="400">A</text><rect x="48" y="84" width="40" height="36" rx="6" class="v-success"/><text x="68" y="108" text-anchor="middle" font-size="15" font-weight="400">B</text><rect x="90" y="84" width="40" height="36" rx="6" class="v-success"/><text x="110" y="108" text-anchor="middle" font-size="15" font-weight="400">B</text><rect x="132" y="84" width="40" height="36" rx="6" class="v-success"/><text x="152" y="108" text-anchor="middle" font-size="15" font-weight="400">B</text><rect x="174" y="84" width="40" height="36" rx="6" class="v-success"/><text x="194" y="108" text-anchor="middle" font-size="15" font-weight="400">B</text><text x="228" y="108" text-anchor="start" font-size="14" font-weight="400">○ 先 A 後 B，可以</text><rect x="6" y="132" width="40" height="36" rx="6" class="v-decision"/><text x="26" y="156" text-anchor="middle" font-size="15" font-weight="400">A</text><rect x="48" y="132" width="40" height="36" rx="6" class="v-decision"/><text x="68" y="156" text-anchor="middle" font-size="15" font-weight="400">A</text><rect x="90" y="132" width="40" height="36" rx="6" class="v-success"/><text x="110" y="156" text-anchor="middle" font-size="15" font-weight="400">B</text><rect x="132" y="132" width="40" height="36" rx="6" class="v-success"/><text x="152" y="156" text-anchor="middle" font-size="15" font-weight="400">B</text><rect x="174" y="132" width="40" height="36" rx="6" class="v-success"/><text x="194" y="156" text-anchor="middle" font-size="15" font-weight="400">B</text><text x="228" y="156" text-anchor="start" font-size="14" font-weight="400">✕ 混在一起，不可以</text></svg></div><figcaption>圖 4　兩個寫入都沒有超過保證的大小，結果就像一個先做完、另一個再做，不會各寫一半。</figcaption></figure>
 
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-ATOMIC -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="11.06">11.06.</span><span class="paragraph-text">寫入的大小不超過 AWUN／NAWUN，而且沒有跨過 atomic boundary，就保證對其他讀寫命令是原子的；不超過 AWUPF／NAWUPF 時，斷電後讀到的必須全部是舊資料，或全部是新資料。Single Atomicity Mode 裡，跨過邊界的寫入沒有保證；Multiple Atomicity Mode 裡，邊界切出來的每一段各自保證。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>NAWUPF</dt><dd>Namespace Atomic Write Unit Power Fail；namespace 失敗條件的原子寫入大小；依適用與零值規則判讀。</dd></div><div><dt>AWUPF</dt><dd>Atomic Write Unit Power Fail；失敗條件原子大小的0-based欄位。</dd></div><div><dt>NAWUN</dt><dd>Namespace Atomic Write Unit Normal；namespace 正常情況原子寫入大小；依適用與零值規則判讀。</dd></div><div><dt>AWUN</dt><dd>Atomic Write Unit Normal；controller 正常原子寫入大小的 0-based 欄位。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §2.1.4; 4.1.3.4; 5.9</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §2.1.4; 4.1.3.4; 5.9, 文件頁 15-21,66-67,165, PDF 頁 15-21,66-67,165</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="11.07">11.07.</span><span class="paragraph-text">寫入的大小不超過 AWUN／NAWUN，而且沒有跨過 atomic boundary，就保證對其他讀寫命令是原子的；不超過 AWUPF／NAWUPF 時，斷電後讀到的必須全部是舊資料，或全部是新資料。Single Atomicity Mode 裡，跨過邊界的寫入沒有保證；Multiple Atomicity Mode 裡，邊界切出來的每一段各自保證。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>NAWUPF</dt><dd>Namespace Atomic Write Unit Power Fail；namespace 失敗條件的原子寫入大小；依適用與零值規則判讀。</dd></div><div><dt>AWUPF</dt><dd>Atomic Write Unit Power Fail；失敗條件原子大小的0-based欄位。</dd></div><div><dt>NAWUN</dt><dd>Namespace Atomic Write Unit Normal；namespace 正常情況原子寫入大小；依適用與零值規則判讀。</dd></div><div><dt>AWUN</dt><dd>Atomic Write Unit Normal；controller 正常原子寫入大小的 0-based 欄位。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §2.1.4; 4.1.3.4; 5.9</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §2.1.4; 4.1.3.4; 5.9, 文件頁 15-21,66-67,165, PDF 頁 15-21,66-67,165</p></details>
 <div class="table-wrap"><table><caption>兩種保證</caption><thead><tr><th scope="col">情況</th><th scope="col">保證什麼</th><th scope="col">看哪個</th></tr></thead><tbody><tr><td>兩個人同時寫</td><td>不會混在一起</td><td>AWUN、NAWUN</td></tr><tr><td>寫到一半斷電</td><td>全新或全舊</td><td>AWUPF、NAWUPF</td></tr></tbody></table></div><dl class="term-note" aria-label="本段名詞"><div><dt>NAWUPF</dt><dd>Namespace Atomic Write Unit Power Fail；namespace 失敗條件的原子寫入大小；依適用與零值規則判讀。</dd></div><div><dt>AWUPF</dt><dd>Atomic Write Unit Power Fail；失敗條件原子大小的0-based欄位。</dd></div><div><dt>NAWUN</dt><dd>Namespace Atomic Write Unit Normal；namespace 正常情況原子寫入大小；依適用與零值規則判讀。</dd></div><div><dt>AWUN</dt><dd>Atomic Write Unit Normal；controller 正常原子寫入大小的 0-based 欄位。</dd></div></dl>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="11.08">11.08.</span><span class="paragraph-text">資料庫一頁 16 KiB，SSD 斷電時只保證 4 KiB。斷電後那一頁可能一半新一半舊，所以資料庫要另外留一份。保證有 16 KiB，就可以省掉。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>數字怎麼讀</td><td>AWUN=7</td><td>表示 8 格，存的是數量減 1</td></tr><tr><td>邊界</td><td>NABSN、NABSPF、NABO</td><td>平常的間隔、斷電的間隔、第一條線的位置</td></tr><tr><td>每段各自保證</td><td>Multiple Atomicity Mode，MAM</td><td>不適用綁成一組的命令</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-atomic">閱讀相關規格圖表 → 不會只寫一半</a>
 </section>
 <section class="lesson" id="module-nvmcs-compare-verify"><h2 id="heading-nvmcs-compare-verify"><span class="section-number">12</span> 比對內容，和檢查好壞</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="12.01">12.01.</span><span class="paragraph-text">Compare 問「跟我手上的一樣嗎」，主機要給資料。Verify 問「讀得出來、檢查碼對嗎」，不用給，也不會把資料送回來。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>選哪一個</h3>
-<h4>不一樣時</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="12.01">12.01.</span><span class="paragraph-text">Compare 會失敗，但不會說是第幾格不一樣。</span></p>
-<h4>附加資料也會比</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="12.02">12.02.</span><span class="paragraph-text">保護資訊除外，它用另外的方法檢查。</span></p>
-<h4>Verify 也會用掉讀取量</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="12.03">12.03.</span><span class="paragraph-text">SSD 還是真的去讀，所以會算進讀取統計。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="12.04">12.04.</span><span class="paragraph-text">比內容用 Compare，查好壞用 Verify。</span></p></aside></div>
+<h4>不一樣時</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="12.02">12.02.</span><span class="paragraph-text">Compare 會失敗，但不會說是第幾格不一樣。</span></p>
+<h4>附加資料也會比</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="12.03">12.03.</span><span class="paragraph-text">保護資訊除外，它用另外的方法檢查。</span></p>
+<h4>Verify 也會用掉讀取量</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="12.04">12.04.</span><span class="paragraph-text">SSD 還是真的去讀，所以會算進讀取統計。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="12.05">12.05.</span><span class="paragraph-text">比內容用 Compare，查好壞用 Verify。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §3.3.1; 3.3.5</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §3.3.1; 3.3.5, 文件頁 27-30,51-53, PDF 頁 27-30,51-53</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-COMPARE-VERIFY -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="12.05">12.05.</span><span class="paragraph-text">Compare 讀出指定的範圍，和主機提供的資料比較，不同時以 Compare Failure 結束。Verify 檢查存著的資料和 metadata 能不能讀、是否完整，不傳資料給主機。兩個命令的 PRACT 都要是 0。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>PRACT</dt><dd>Protection Information Action。保護資訊由主機準備，還是由控制器處理。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §3.3.1; 3.3.5</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §3.3.1; 3.3.5, 文件頁 27-30,51-53, PDF 頁 27-30,51-53</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="12.06">12.06.</span><span class="paragraph-text">Compare 讀出指定的範圍，和主機提供的資料比較，不同時以 Compare Failure 結束。Verify 檢查存著的資料和 metadata 能不能讀、是否完整，不傳資料給主機。兩個命令的 PRACT 都要是 0。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>PRACT</dt><dd>Protection Information Action。保護資訊由主機準備，還是由控制器處理。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §3.3.1; 3.3.5</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §3.3.1; 3.3.5, 文件頁 27-30,51-53, PDF 頁 27-30,51-53</p></details>
 <div class="table-wrap"><table><caption>三個命令</caption><thead><tr><th scope="col">命令</th><th scope="col">主機要給資料</th><th scope="col">會知道什麼</th></tr></thead><tbody><tr><td>Compare</td><td>要</td><td>內容一不一樣</td></tr><tr><td>Verify</td><td>不用</td><td>有沒有壞</td></tr><tr><td>Read</td><td>不用，會收到資料</td><td>內容本身</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="12.07">12.07.</span><span class="paragraph-text">每個月檢查一次備份有沒有壞，用 Verify，不必把幾 TB 讀回主機。要確認跟原檔一樣，才用 Compare 或讀回來比。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>不一樣</td><td>Compare Failure</td><td>SCT=2、SC=85h</td></tr><tr><td>一次多大</td><td>VSL</td><td>Verify 的大小上限或建議</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-compare-verify">閱讀相關規格圖表 → 比對內容，和檢查好壞</a>
 </section>
 <section class="lesson" id="module-nvmcs-copy"><h2 id="heading-nvmcs-copy"><span class="section-number">13</span> 在 SSD 裡面複製</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="13.01">13.01.</span><span class="paragraph-text">Copy 給 SSD 一張清單：把這幾段接起來，寫到那裡。資料不用先讀到主機再寫回去。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>複製</h3>
-<h4>有三個上限</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="13.01">13.01.</span><span class="paragraph-text">幾段、一段多大、全部多大。超過任何一個都會失敗。</span></p>
-<h4>來源和目的不要重疊</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="13.02">13.02.</span><span class="paragraph-text">跨 namespace 的寫法，重疊會直接失敗；比較舊的寫法，結果可能混在一起。</span></p>
-<h4>只要快的</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="13.03">13.03.</span><span class="paragraph-text">可以要求「不能快速複製就別做」。失敗後主機再自己讀寫。</span></p>
-<h4>不是一筆交易</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="13.04">13.04.</span><span class="paragraph-text">失敗時，會告訴你最前面沒有完成的是哪一段；後面的可能已經寫了。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="13.05">13.05.</span><span class="paragraph-text">算好範圍、查上限、失敗就整段重做。</span></p></aside></div>
+<h4>有三個上限</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="13.02">13.02.</span><span class="paragraph-text">幾段、一段多大、全部多大。超過任何一個都會失敗。</span></p>
+<h4>來源和目的不要重疊</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="13.03">13.03.</span><span class="paragraph-text">跨 namespace 的寫法，重疊會直接失敗；比較舊的寫法，結果可能混在一起。</span></p>
+<h4>只要快的</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="13.04">13.04.</span><span class="paragraph-text">可以要求「不能快速複製就別做」。失敗後主機再自己讀寫。</span></p>
+<h4>不是一筆交易</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="13.05">13.05.</span><span class="paragraph-text">失敗時，會告訴你最前面沒有完成的是哪一段；後面的可能已經寫了。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="13.06">13.06.</span><span class="paragraph-text">算好範圍、查上限、失敗就整段重做。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §3.3.2</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §3.3.2, 文件頁 30-44, PDF 頁 30-44</p></details>
 </div>
 <figure><div class="diagram-scroll"><svg class="v-narrow" viewBox="0 0 420 214" role="img"><title>把幾段接成一段</title><desc>圖 5　Copy 照清單的順序，把幾段來源接在一起，寫到一段連續的位置。資料在 SSD 裡面複製，不用經過主機。</desc><text x="210" y="22" text-anchor="middle" font-size="14" font-weight="700">來源（可以散在各處）</text><rect x="6" y="34" width="124" height="48" rx="6" class="v-object"/><text x="68" y="54" text-anchor="middle" font-size="14" font-weight="400">101–150</text><text x="68" y="73" text-anchor="middle" font-size="12" font-weight="400">50 格</text><rect x="148" y="34" width="124" height="48" rx="6" class="v-object"/><text x="210" y="54" text-anchor="middle" font-size="14" font-weight="400">2300–2399</text><text x="210" y="73" text-anchor="middle" font-size="12" font-weight="400">100 格</text><rect x="290" y="34" width="124" height="48" rx="6" class="v-object"/><text x="352" y="54" text-anchor="middle" font-size="14" font-weight="400">331–340</text><text x="352" y="73" text-anchor="middle" font-size="12" font-weight="400">10 格</text><rect x="26" y="134" width="100" height="44" rx="6" class="v-success"/><text x="76.0" y="161" text-anchor="middle" font-size="13" font-weight="400">來源 1</text><path d="M68,82 L76.0,134" class="v-line"/><path d="M69.0,129 L76.0,134 L69.0,139" class="v-line"/><rect x="126" y="134" width="200" height="44" rx="6" class="v-success"/><text x="226.0" y="161" text-anchor="middle" font-size="13" font-weight="400">來源 2</text><path d="M210,82 L226.0,134" class="v-line"/><path d="M219.0,129 L226.0,134 L219.0,139" class="v-line"/><rect x="326" y="134" width="68" height="44" rx="6" class="v-success"/><text x="360.0" y="161" text-anchor="middle" font-size="13" font-weight="400">來源 3</text><path d="M352,82 L360.0,134" class="v-line"/><path d="M353.0,129 L360.0,134 L353.0,139" class="v-line"/><text x="210" y="200" text-anchor="middle" font-size="14" font-weight="700">目的：從 10001 開始，連續 160 格</text></svg></div><figcaption>圖 5　Copy 照清單的順序，把幾段來源接在一起，寫到一段連續的位置。資料在 SSD 裡面複製，不用經過主機。</figcaption></figure>
 
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-COPY -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="13.06">13.06.</span><span class="paragraph-text">Copy 把一個以上的來源範圍，依清單順序寫到一段連續的目的範圍。來源的描述格式 2h 和 3h 可以指定其他 namespace；用這兩種時，來源和目的重疊必須以 Overlapping I/O Range 中止。段數超過 MSRC、一段超過 MSSRL、總數超過 MCL，都以 Command Size Limit Exceeded 中止。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>I/O</dt><dd>Input/Output，對 namespace 執行資料輸入與輸出的操作類別。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §3.3.2</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §3.3.2, 文件頁 30-44, PDF 頁 30-44</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="13.07">13.07.</span><span class="paragraph-text">Copy 把一個以上的來源範圍，依清單順序寫到一段連續的目的範圍。來源的描述格式 2h 和 3h 可以指定其他 namespace；用這兩種時，來源和目的重疊必須以 Overlapping I/O Range 中止。段數超過 MSRC、一段超過 MSSRL、總數超過 MCL，都以 Command Size Limit Exceeded 中止。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>I/O</dt><dd>Input/Output，對 namespace 執行資料輸入與輸出的操作類別。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §3.3.2</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §3.3.2, 文件頁 30-44, PDF 頁 30-44</p></details>
 <div class="table-wrap"><table><caption>Copy 的三個問題</caption><thead><tr><th scope="col">問題</th><th scope="col">答案</th></tr></thead><tbody><tr><td>來源可以散開嗎</td><td>可以，好幾段</td></tr><tr><td>目的呢</td><td>一段連續的</td></tr><tr><td>失敗了，前面的有複製嗎</td><td>可能有一部分，不要假設</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="13.08">13.08.</span><span class="paragraph-text">資料庫整理檔案，把散在各處的 160 格收成連續一段。自己讀寫要來回兩趟，Copy 只送一個命令。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>來源清單</td><td>Source Range Entries，格式 0h 到 3h</td><td>2h、3h 可以跨 namespace</td></tr><tr><td>三個上限</td><td>MSRC、MSSRL、MCL</td><td>幾段、一段、全部</td></tr><tr><td>只要快的</td><td>FCO</td><td>做不到會回 Fast Copy Not Possible</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-copy">閱讀相關規格圖表 → 在 SSD 裡面複製</a>
 </section>
 <section class="lesson" id="module-nvmcs-copy-pi"><h2 id="heading-nvmcs-copy-pi"><span class="section-number">14</span> 複製到不同格式</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="14.01">14.01.</span><span class="paragraph-text">兩個 namespace 的格式一樣，才能直接複製。唯一可以不同的，是「一邊有保護資訊、另一邊完全沒有附加資料」。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>格式要對得上</h3>
-<h4>不能改一格的大小</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="14.01">14.01.</span><span class="paragraph-text">512 bytes 複製到 4 KiB 的 namespace，不行。</span></p>
-<h4>讀和寫各有一個開關</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="14.02">14.02.</span><span class="paragraph-text">兩個開關的組合，決定是照抄、重做、加上，還是拿掉。</span></p>
-<h4>每一段都要符合</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="14.03">14.03.</span><span class="paragraph-text">清單裡只要有一段的格式不合，命令就失敗。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="14.04">14.04.</span><span class="paragraph-text">格式一樣最簡單；不同時先查能不能轉。</span></p></aside></div>
+<h4>不能改一格的大小</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="14.02">14.02.</span><span class="paragraph-text">512 bytes 複製到 4 KiB 的 namespace，不行。</span></p>
+<h4>讀和寫各有一個開關</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="14.03">14.03.</span><span class="paragraph-text">兩個開關的組合，決定是照抄、重做、加上，還是拿掉。</span></p>
+<h4>每一段都要符合</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="14.04">14.04.</span><span class="paragraph-text">清單裡只要有一段的格式不合，命令就失敗。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="14.05">14.05.</span><span class="paragraph-text">格式一樣最簡單；不同時先查能不能轉。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §3.3.2.3-3.3.2.4; 5.3.2.5</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §3.3.2.3-3.3.2.4; 5.3.2.5, 文件頁 40-43,146-150, PDF 頁 40-43,146-150</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-COPY-PI -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="14.05">14.05.</span><span class="paragraph-text">兩邊都有保護資訊時，格式必須相符，而且 PRINFOR.PRACT 和 PRINFOW.PRACT 要相同：都是 0 就照原樣，都是 1 就由控制器重新產生。只有一邊有保護資訊時，那一邊的 metadata 必須全部是保護資訊，另一邊不能有 metadata；目的有就用 PRINFOW.PRACT＝1 加上，來源有就用 PRINFOR.PRACT＝1 拿掉。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>PRINFOR</dt><dd>Protection Information Read；Copy 讀取端的 PI 處理與檢查欄位。</dd></div><div><dt>PRINFOW</dt><dd>Protection Information Write；Copy 寫入端的 PI 處理與檢查欄位。</dd></div><div><dt>PRACT</dt><dd>Protection Information Action。保護資訊由主機準備，還是由控制器處理。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §3.3.2.3-3.3.2.4; 5.3.2.5</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §3.3.2.3-3.3.2.4; 5.3.2.5, 文件頁 40-43,146-150, PDF 頁 40-43,146-150</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="14.06">14.06.</span><span class="paragraph-text">兩邊都有保護資訊時，格式必須相符，而且 PRINFOR.PRACT 和 PRINFOW.PRACT 要相同：都是 0 就照原樣，都是 1 就由控制器重新產生。只有一邊有保護資訊時，那一邊的 metadata 必須全部是保護資訊，另一邊不能有 metadata；目的有就用 PRINFOW.PRACT＝1 加上，來源有就用 PRINFOR.PRACT＝1 拿掉。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>PRINFOR</dt><dd>Protection Information Read；Copy 讀取端的 PI 處理與檢查欄位。</dd></div><div><dt>PRINFOW</dt><dd>Protection Information Write；Copy 寫入端的 PI 處理與檢查欄位。</dd></div><div><dt>PRACT</dt><dd>Protection Information Action。保護資訊由主機準備，還是由控制器處理。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §3.3.2.3-3.3.2.4; 5.3.2.5</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §3.3.2.3-3.3.2.4; 5.3.2.5, 文件頁 40-43,146-150, PDF 頁 40-43,146-150</p></details>
 <div class="table-wrap"><table><caption>四種組合裡的三種</caption><thead><tr><th scope="col">來源</th><th scope="col">目的</th><th scope="col">保護資訊怎麼處理</th></tr></thead><tbody><tr><td>有</td><td>有</td><td>照抄，或重新產生</td></tr><tr><td>沒有</td><td>有</td><td>控制器幫忙加上</td></tr><tr><td>有</td><td>沒有</td><td>檢查後拿掉</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="14.07">14.07.</span><span class="paragraph-text">來源 4 KiB＋16 bytes，其中 8 bytes 是你自己的附加資料。要複製到沒有附加資料的地方，會失敗，因為那 8 bytes 沒有地方放。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>照抄、重做</td><td>PRINFOR 和 PRINFOW 的 PRACT（Protection Information Action）都是 0、都是 1</td><td>兩邊都有</td></tr><tr><td>加上、拿掉</td><td>寫入端 PRACT=1、讀取端 PRACT=1</td><td>附加資料只能是保護資訊</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-copy-pi">閱讀相關規格圖表 → 複製到不同格式</a>
 </section>
 <section class="lesson" id="module-nvmcs-dsm"><h2 id="heading-nvmcs-dsm"><span class="section-number">15</span> 告訴 SSD 這些不要了</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="15.01">15.01.</span><span class="paragraph-text">刪檔案時，作業系統可以告訴 SSD 哪些格子不要了，這就是大家說的 TRIM。它是提示，SSD 可以不照做。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>送提示</h3>
-<h4>一次可以給好幾段</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="15.01">15.01.</span><span class="paragraph-text">最多 256 段，每段自己的起點和長度。</span></p>
-<h4>有上限的 SSD</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="15.02">15.02.</span><span class="paragraph-text">超過上限，有的整個命令失敗，有的只處理前面符合的部分。看它怎麼說。</span></p>
-<h4>長度的填法不同</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="15.03">15.03.</span><span class="paragraph-text">讀寫填數量減 1，這裡直接填數量。抄錯會少一格。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="15.04">15.04.</span><span class="paragraph-text">當成建議來送，不要靠它保密。</span></p></aside></div>
+<h4>一次可以給好幾段</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="15.02">15.02.</span><span class="paragraph-text">最多 256 段，每段自己的起點和長度。</span></p>
+<h4>有上限的 SSD</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="15.03">15.03.</span><span class="paragraph-text">超過上限，有的整個命令失敗，有的只處理前面符合的部分。看它怎麼說。</span></p>
+<h4>長度的填法不同</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="15.04">15.04.</span><span class="paragraph-text">讀寫填數量減 1，這裡直接填數量。抄錯會少一格。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="15.05">15.05.</span><span class="paragraph-text">當成建議來送，不要靠它保密。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §3.3.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §3.3.3, 文件頁 44-48, PDF 頁 44-48</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-DSM -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="15.05">15.05.</span><span class="paragraph-text">Dataset Management 給出一個以上範圍的屬性，控制器可以選擇不採取動作。DMRL、DMRSL、DMSL 是處理上限，三個必須同時是 0 或同時不是 0。不是 0 而且超過時：NVMDSMSV＝0 必須以 Command Size Limit Exceeded 中止；NVMDSMSV＝1 則應該只處理符合上限的格子。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>DMRSL</dt><dd>Dataset Management Range Size Limit；單一 range 的 logical block 處理數量限制。</dd></div><div><dt>DMRL</dt><dd>Dataset Management Ranges Limit，實際 range 數上限。</dd></div><div><dt>DMSL</dt><dd>Dataset Management Size Limit；整筆命令的 logical block 處理數量限制。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §3.3.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §3.3.3, 文件頁 44-48, PDF 頁 44-48</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="15.06">15.06.</span><span class="paragraph-text">Dataset Management 給出一個以上範圍的屬性，控制器可以選擇不採取動作。DMRL、DMRSL、DMSL 是處理上限，三個必須同時是 0 或同時不是 0。不是 0 而且超過時：NVMDSMSV＝0 必須以 Command Size Limit Exceeded 中止；NVMDSMSV＝1 則應該只處理符合上限的格子。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>DMRSL</dt><dd>Dataset Management Range Size Limit；單一 range 的 logical block 處理數量限制。</dd></div><div><dt>DMRL</dt><dd>Dataset Management Ranges Limit，實際 range 數上限。</dd></div><div><dt>DMSL</dt><dd>Dataset Management Size Limit；整筆命令的 logical block 處理數量限制。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §3.3.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §3.3.3, 文件頁 44-48, PDF 頁 44-48</p></details>
 <div class="table-wrap"><table><caption>兩種提示</caption><thead><tr><th scope="col">可以說什麼</th><th scope="col">SSD 會怎樣</th></tr></thead><tbody><tr><td>這幾格不要了</td><td>可能釋放，也可能不動</td></tr><tr><td>等一下會整段讀、整段寫</td><td>可能先準備，也可能不理</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="15.07">15.07.</span><span class="paragraph-text">刪掉機密檔案之後送 TRIM，不能當成已經清除。SSD 可能根本沒動。要確實清掉，用 Sanitize。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>命令</td><td>Dataset Management，AD=1 是不要了</td><td>作業系統叫 TRIM、discard</td></tr><tr><td>幾段、多長</td><td>NR、LLB</td><td>NR 是數量減 1，LLB 直接是數量</td></tr><tr><td>三個上限</td><td>DMRL、DMRSL、DMSL</td><td>幾段、一段、全部</td></tr><tr><td>超過時的行為</td><td>NVMDSMSV</td><td>0 是失敗，1 是處理符合的部分</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-dsm">閱讀相關規格圖表 → 告訴 SSD 這些不要了</a>
 </section>
 <section class="lesson" id="module-nvmcs-dealloc"><h2 id="heading-nvmcs-dealloc"><span class="section-number">16</span> 讀已經釋放的格子</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="16.01">16.01.</span><span class="paragraph-text">格子釋放之後，或從來沒寫過，去讀會得到什麼？看 SSD 的規定：全是 0、全是 1，或直接回報錯誤。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>釋放後的樣子</h3>
-<h4>讀了也不會變成使用中</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="16.01">16.01.</span><span class="paragraph-text">讀和檢查都不會改變它的狀態。</span></p>
-<h4>可以選擇當成錯誤</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="16.02">16.02.</span><span class="paragraph-text">主機可以要求「讀到沒寫過的就回報失敗」，預設是關的。</span></p>
-<h4>保護資訊會跳過</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="16.03">16.03.</span><span class="paragraph-text">釋放的格子，標籤全是 1，意思是不要檢查。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="16.04">16.04.</span><span class="paragraph-text">先看有沒有打開錯誤，再看規定回 0 還是 1。</span></p></aside></div>
+<h4>讀了也不會變成使用中</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="16.02">16.02.</span><span class="paragraph-text">讀和檢查都不會改變它的狀態。</span></p>
+<h4>可以選擇當成錯誤</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="16.03">16.03.</span><span class="paragraph-text">主機可以要求「讀到沒寫過的就回報失敗」，預設是關的。</span></p>
+<h4>保護資訊會跳過</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="16.04">16.04.</span><span class="paragraph-text">釋放的格子，標籤全是 1，意思是不要檢查。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="16.05">16.05.</span><span class="paragraph-text">先看有沒有打開錯誤，再看規定回 0 還是 1。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §3.3.3.2.1; 4.1.3.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §3.3.3.2.1; 4.1.3.3, 文件頁 47-48,66, PDF 頁 47-48,66</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-DEALLOC -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="16.05">16.05.</span><span class="paragraph-text">啟用 DULBE 時，讀到已釋放或沒寫過的格子，Copy、Read、Verify、Compare 必須以 Deallocated or Unwritten Logical Block 中止。沒有啟用時，DRB 是 001b 讀到全 0，010b 讀到全 FFh，000b 是兩者之一；在下次寫入之前，每次讀到的值必須相同。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>DULBE</dt><dd>Deallocated or Unwritten Logical Block Error Enable，需 namespace DAE 支援。</dd></div><div><dt>DRB</dt><dd>Deallocated Read Behavior；指定 deallocated logical block 的資料回傳規則。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §3.3.3.2.1; 4.1.3.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §3.3.3.2.1; 4.1.3.3, 文件頁 47-48,66, PDF 頁 47-48,66</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="16.06">16.06.</span><span class="paragraph-text">啟用 DULBE 時，讀到已釋放或沒寫過的格子，Copy、Read、Verify、Compare 必須以 Deallocated or Unwritten Logical Block 中止。沒有啟用時，DRB 是 001b 讀到全 0，010b 讀到全 FFh，000b 是兩者之一；在下次寫入之前，每次讀到的值必須相同。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>DULBE</dt><dd>Deallocated or Unwritten Logical Block Error Enable，需 namespace DAE 支援。</dd></div><div><dt>DRB</dt><dd>Deallocated Read Behavior；指定 deallocated logical block 的資料回傳規則。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §3.3.3.2.1; 4.1.3.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §3.3.3.2.1; 4.1.3.3, 文件頁 47-48,66, PDF 頁 47-48,66</p></details>
 <div class="table-wrap"><table><caption>讀到什麼</caption><thead><tr><th scope="col">SSD 的規定</th><th scope="col">讀到什麼</th></tr></thead><tbody><tr><td>打開了錯誤回報</td><td>失敗，說沒寫過</td></tr><tr><td>回 0</td><td>全是 0</td></tr><tr><td>回 1</td><td>全是 1（FFh）</td></tr><tr><td>沒有說</td><td>上面兩種之一，但每次都一樣</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="16.07">16.07.</span><span class="paragraph-text">讀到全是 0，可能是有人寫了 0，也可能是釋放了。只看內容分不出來。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>讀到什麼的規定</td><td>DLFEAT 裡的 DRB</td><td>001b 回 0，010b 回 FFh</td></tr><tr><td>當成錯誤</td><td>DULBE</td><td>預設 0</td></tr></tbody></table></div>
 </section>
 <section class="lesson" id="module-nvmcs-zero-uncorrectable"><h2 id="heading-nvmcs-zero-uncorrectable"><span class="section-number">17</span> 直接清零，或標成壞的</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="17.01">17.01.</span><span class="paragraph-text">要把一大段變成 0，不必真的送一堆 0，用 Write Zeroes 說一聲就好。Write Uncorrectable 則是故意把一段標成「讀不出來」。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>清零</h3>
-<h4>可以順便釋放</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="17.01">17.01.</span><span class="paragraph-text">主機可以請 SSD 用釋放的方式清零，省時間；只有讀釋放格子會回 0 的 SSD 才適合。</span></p>
-<h4>可以一次清整個 namespace</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="17.02">17.02.</span><span class="paragraph-text">要 SSD 支援。做完看回報裡的一個 bit，才知道清的是全部，還是只有指定的那一段。</span></p>
-<h4>標成壞的，可以救回來</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="17.03">17.03.</span><span class="paragraph-text">重新寫入那一格，就恢復正常。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="17.04">17.04.</span><span class="paragraph-text">看回報確認清了多少。</span></p></aside></div>
+<h4>可以順便釋放</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="17.02">17.02.</span><span class="paragraph-text">主機可以請 SSD 用釋放的方式清零，省時間；只有讀釋放格子會回 0 的 SSD 才適合。</span></p>
+<h4>可以一次清整個 namespace</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="17.03">17.03.</span><span class="paragraph-text">要 SSD 支援。做完看回報裡的一個 bit，才知道清的是全部，還是只有指定的那一段。</span></p>
+<h4>標成壞的，可以救回來</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="17.04">17.04.</span><span class="paragraph-text">重新寫入那一格，就恢復正常。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="17.05">17.05.</span><span class="paragraph-text">看回報確認清了多少。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §3.3.7-3.3.8</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §3.3.7-3.3.8, 文件頁 56-61, PDF 頁 56-61</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-ZERO-UNCORRECTABLE -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="17.05">17.05.</span><span class="paragraph-text">Write Zeroes 讓指定的範圍之後讀到 0；DEAC＝1 是請控制器釋放這些格子。NSZ＝1 是請求清除整個 namespace，必須和 DEAC＝1 一起用；主機應該看完成項目的 LBACZ，1 才表示整個 namespace 都是 0。Write Uncorrectable 把範圍標成無效，之後讀取會得到 Unrecovered Read Error，直到重新寫入。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>LBACZ</dt><dd>LBAs Cleared to Zero；成功 NSZ 命令的範圍確認 bit。</dd></div><div><dt>DEAC</dt><dd>Write Zeroes 的 deallocate 選擇；與 namespace 支援、NSZ、回讀規則一起判讀。</dd></div><div><dt>NSZ</dt><dd>Namespace Zeroes；要求全 namespace 清零，需額外 capability 與 DEAC 條件。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §3.3.7-3.3.8</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §3.3.7-3.3.8, 文件頁 56-61, PDF 頁 56-61</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="17.06">17.06.</span><span class="paragraph-text">Write Zeroes 讓指定的範圍之後讀到 0；DEAC＝1 是請控制器釋放這些格子。NSZ＝1 是請求清除整個 namespace，必須和 DEAC＝1 一起用；主機應該看完成項目的 LBACZ，1 才表示整個 namespace 都是 0。Write Uncorrectable 把範圍標成無效，之後讀取會得到 Unrecovered Read Error，直到重新寫入。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>LBACZ</dt><dd>LBAs Cleared to Zero；成功 NSZ 命令的範圍確認 bit。</dd></div><div><dt>DEAC</dt><dd>Write Zeroes 的 deallocate 選擇；與 namespace 支援、NSZ、回讀規則一起判讀。</dd></div><div><dt>NSZ</dt><dd>Namespace Zeroes；要求全 namespace 清零，需額外 capability 與 DEAC 條件。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §3.3.7-3.3.8</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §3.3.7-3.3.8, 文件頁 56-61, PDF 頁 56-61</p></details>
 <div class="table-wrap"><table><caption>兩個不送資料的寫入</caption><thead><tr><th scope="col">命令</th><th scope="col">之後讀到</th></tr></thead><tbody><tr><td>Write Zeroes</td><td>全是 0</td></tr><tr><td>Write Uncorrectable</td><td>錯誤</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="17.07">17.07.</span><span class="paragraph-text">做磁碟陣列重建時，有一格怎樣都救不回來。與其放一格假資料，不如標成讀不出來，讓上層知道這裡壞了。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>順便釋放</td><td>DEAC</td><td>1 是請 SSD 釋放</td></tr><tr><td>整個 namespace</td><td>NSZ，支援看 NSZS</td><td>要和 DEAC=1 一起用</td></tr><tr><td>清了全部嗎</td><td>LBACZ</td><td>1 才是全部</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-zero-uncorrectable">閱讀相關規格圖表 → 直接清零，或標成壞的</a>
 </section>
 <section class="lesson" id="module-nvmcs-pi-formats"><h2 id="heading-nvmcs-pi-formats"><span class="section-number">18</span> 保護資訊有哪三樣</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="18.01">18.01.</span><span class="paragraph-text">保護資訊跟著每一格走，有三樣：資料的檢查碼、給應用程式用的標籤、這一格應該在的位置。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>保護資訊</h3>
-<h4>檢查碼有三種長度</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="18.01">18.01.</span><span class="paragraph-text">16、32、64 bits。越長，漏掉錯誤的機會越小，占的空間也比較大。</span></p>
-<h4>比較長的要大格子</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="18.02">18.02.</span><span class="paragraph-text">32 和 64 bits 的，一格至少要 4 KiB。</span></p>
-<h4>還可以多一個 Storage Tag</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="18.03">18.03.</span><span class="paragraph-text">長的格式可以把一部分空間分給 Storage Tag，由主機決定意思。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="18.04">18.04.</span><span class="paragraph-text">內容用 Guard，位置用 Reference Tag。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>Guard</dt><dd>PI 的檢查值欄位；所選格式決定檢查值的寬度與計算方法。</dd></div></dl></aside></div>
+<h4>檢查碼有三種長度</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="18.02">18.02.</span><span class="paragraph-text">16、32、64 bits。越長，漏掉錯誤的機會越小，占的空間也比較大。</span></p>
+<h4>比較長的要大格子</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="18.03">18.03.</span><span class="paragraph-text">32 和 64 bits 的，一格至少要 4 KiB。</span></p>
+<h4>還可以多一個 Storage Tag</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="18.04">18.04.</span><span class="paragraph-text">長的格式可以把一部分空間分給 Storage Tag，由主機決定意思。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="18.05">18.05.</span><span class="paragraph-text">內容用 Guard，位置用 Reference Tag。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>Guard</dt><dd>PI 的檢查值欄位；所選格式決定檢查值的寬度與計算方法。</dd></div></dl></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §5.3.1; 4.1.5.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.3.1; 4.1.5.3, 文件頁 97-102,130-138, PDF 頁 97-102,130-138</p></details>
 </div>
 <figure><div class="diagram-scroll"><svg class="v-narrow" viewBox="0 0 420 154" role="img"><title>跟著每一格走的保護資訊</title><desc>圖 6　protection information（PI）放在附加資料裡。內容壞掉，檢查碼對不上；寫錯位置，Reference Tag 對不上。</desc><rect x="6" y="10" width="300" height="44" rx="6" class="v-success"/><text x="156" y="38" text-anchor="middle" font-size="14" font-weight="400">一格的資料，例如 4 KiB</text><rect x="308" y="10" width="106" height="44" rx="6" class="v-decision"/><text x="361" y="38" text-anchor="middle" font-size="14" font-weight="400">附加資料</text><path d="M308,54 L6,86" class="v-line" stroke-dasharray="5 4"/><path d="M414,54 L414,86" class="v-line" stroke-dasharray="5 4"/><rect x="6" y="86" width="130" height="56" rx="6" class="v-decision"/><text x="71.0" y="109" text-anchor="middle" font-size="14" font-weight="700">Guard</text><text x="71.0" y="131" text-anchor="middle" font-size="13" font-weight="400">資料的檢查碼</text><rect x="138" y="86" width="136" height="56" rx="6" class="v-decision"/><text x="206.0" y="109" text-anchor="middle" font-size="14" font-weight="700">Application Tag</text><text x="206.0" y="131" text-anchor="middle" font-size="13" font-weight="400">給應用程式用</text><rect x="276" y="86" width="138" height="56" rx="6" class="v-decision"/><text x="345.0" y="109" text-anchor="middle" font-size="14" font-weight="700">Reference Tag</text><text x="345.0" y="131" text-anchor="middle" font-size="13" font-weight="400">應該是第幾格</text></svg></div><figcaption>圖 6　protection information（PI）放在附加資料裡。內容壞掉，檢查碼對不上；寫錯位置，Reference Tag 對不上。</figcaption></figure>
 <dl class="term-note" aria-label="本段名詞"><div><dt>Guard</dt><dd>PI 的檢查值欄位；所選格式決定檢查值的寬度與計算方法。</dd></div><div><dt>PI</dt><dd>Protection Information；用 Guard 與 tags 檢查資料及其關聯資訊的保護欄位。</dd></div></dl>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-PI-FORMATS -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="18.05">18.05.</span><span class="paragraph-text">16b Guard 的保護資訊是 8 bytes，32b 和 64b Guard 的是 16 bytes。Application Tag 都是 16 bits；Storage Tag 和 Reference Tag 共用的空間分別是 32、80、48 bits。32b 和 64b Guard 只能用在資料大小至少 4 KiB 的格式。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §5.3.1; 4.1.5.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.3.1; 4.1.5.3, 文件頁 97-102,130-138, PDF 頁 97-102,130-138</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="18.06">18.06.</span><span class="paragraph-text">16b Guard 的保護資訊是 8 bytes，32b 和 64b Guard 的是 16 bytes。Application Tag 都是 16 bits；Storage Tag 和 Reference Tag 共用的空間分別是 32、80、48 bits。32b 和 64b Guard 只能用在資料大小至少 4 KiB 的格式。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §5.3.1; 4.1.5.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.3.1; 4.1.5.3, 文件頁 97-102,130-138, PDF 頁 97-102,130-138</p></details>
 <div class="table-wrap"><table><caption>三樣各管一件事</caption><thead><tr><th scope="col">部分</th><th scope="col">用來發現</th></tr></thead><tbody><tr><td>Guard</td><td>內容壞了</td></tr><tr><td>Application Tag</td><td>由應用程式決定</td></tr><tr><td>Reference Tag</td><td>寫錯位置、讀錯位置</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="18.07">18.07.</span><span class="paragraph-text">韌體有錯，把第 100 格寫到第 200 格。內容完全沒壞，檢查碼也對，只有 Reference Tag 會發現。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>整份多大</td><td>16b Guard 是 8 bytes</td><td>32b、64b 是 16 bytes</td></tr><tr><td>用哪一種</td><td>PIF、QPIF</td><td>16、32、64 bits 的 Guard</td></tr><tr><td>Storage Tag 有幾 bits</td><td>STS（Storage Tag Size）</td><td>剩下的是 Reference Tag</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-pi-formats">閱讀相關規格圖表 → 保護資訊有哪三樣</a>
 </section>
 <section class="lesson" id="module-nvmcs-crc"><h2 id="heading-nvmcs-crc"><span class="section-number">19</span> 檢查碼怎麼算才一樣</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="19.01">19.01.</span><span class="paragraph-text">檢查碼是把整格資料算成一個短數字。主機和 SSD 要用完全一樣的算法，結果才會相同。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>確認算法</h3>
-<h4>先算一格全是 0 的資料</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="19.01">19.01.</span><span class="paragraph-text">規格有給答案，對得上，算法就是對的。</span></p>
-<h4>附加資料也要算</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="19.02">19.02.</span><span class="paragraph-text">保護資訊前面如果還有你自己的附加資料，也要一起算進去。</span></p>
-<h4>保護資訊自己不算</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="19.03">19.03.</span><span class="paragraph-text">檢查碼不包含它自己。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="19.04">19.04.</span><span class="paragraph-text">先對答案，再拿去用。</span></p></aside></div>
+<h4>先算一格全是 0 的資料</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="19.02">19.02.</span><span class="paragraph-text">規格有給答案，對得上，算法就是對的。</span></p>
+<h4>附加資料也要算</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="19.03">19.03.</span><span class="paragraph-text">保護資訊前面如果還有你自己的附加資料，也要一起算進去。</span></p>
+<h4>保護資訊自己不算</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="19.04">19.04.</span><span class="paragraph-text">檢查碼不包含它自己。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="19.05">19.05.</span><span class="paragraph-text">先對答案，再拿去用。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §5.3.1.1-5.3.1.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.3.1.1-5.3.1.3, 文件頁 131-137, PDF 頁 131-137</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-CRC -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="19.05">19.05.</span><span class="paragraph-text">Guard 是用一格的資料，加上保護資訊之前的 metadata 算出來的 CRC。32b Guard 用 CRC-32C；64b Guard 用規格定義的 64b CRC，多項式是 AD93D23594C93659h。規格附有測試值可以核對。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>CRC</dt><dd>Cyclic Redundancy Check，循環冗餘檢查；由資料位元計算檢查值，以偵測資料變化。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §5.3.1.1-5.3.1.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.3.1.1-5.3.1.3, 文件頁 131-137, PDF 頁 131-137</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="19.06">19.06.</span><span class="paragraph-text">Guard 是用一格的資料，加上保護資訊之前的 metadata 算出來的 CRC。32b Guard 用 CRC-32C；64b Guard 用規格定義的 64b CRC，多項式是 AD93D23594C93659h。規格附有測試值可以核對。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>CRC</dt><dd>Cyclic Redundancy Check，循環冗餘檢查；由資料位元計算檢查值，以偵測資料變化。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §5.3.1.1-5.3.1.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.3.1.1-5.3.1.3, 文件頁 131-137, PDF 頁 131-137</p></details>
 <div class="table-wrap"><table><caption>三種算法</caption><thead><tr><th scope="col">長度</th><th scope="col">用哪一種算法</th></tr></thead><tbody><tr><td>16 bits</td><td>SCSI 規格定的 CRC-16</td></tr><tr><td>32 bits</td><td>CRC-32C</td></tr><tr><td>64 bits</td><td>NVMe 自己定的 CRC-64</td></tr></tbody></table></div><dl class="term-note" aria-label="本段名詞"><div><dt>NVMe</dt><dd>Non-Volatile Memory Express。主機和 SSD 溝通用的標準。</dd></div><div><dt>CRC</dt><dd>Cyclic Redundancy Check，循環冗餘檢查；由資料位元計算檢查值，以偵測資料變化。</dd></div></dl>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="19.07">19.07.</span><span class="paragraph-text">程式庫裡有好幾種都叫 CRC-64。拿錯一種，每一格都會檢查失敗，看起來像整顆 SSD 壞掉。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>4 KiB 全是 0 的答案</td><td>32b：98F94189h</td><td>64b：6482D367EB22B64Eh</td></tr><tr><td>字串 123456789 的答案</td><td>64b：AE8B14860A799888h</td><td>常用的測試值</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-crc">閱讀相關規格圖表 → 檢查碼怎麼算才一樣</a>
 </section>
 <section class="lesson" id="module-nvmcs-tag-layout"><h2 id="heading-nvmcs-tag-layout"><span class="section-number">20</span> 標籤在命令裡怎麼放</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="20.01">20.01.</span><span class="paragraph-text">Storage Tag 和 Reference Tag 共用一塊空間：前面是 Storage Tag，後面是 Reference Tag。空間大時，要拆到好幾個欄位。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>放標籤</h3>
-<h4>寫入時是「要存的值」</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="20.01">20.01.</span><span class="paragraph-text">每一格的 Reference Tag 會自動加 1。</span></p>
-<h4>讀取時是「應該是多少」</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="20.02">20.02.</span><span class="paragraph-text">讀出來的和你給的不同，就回報錯誤。</span></p>
-<h4>位置一樣，意思不同</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="20.03">20.03.</span><span class="paragraph-text">同一個欄位，讀和寫的名字不一樣，不要混用。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="20.04">20.04.</span><span class="paragraph-text">高的部分是 Storage Tag，低的是 Reference Tag。</span></p></aside></div>
+<h4>寫入時是「要存的值」</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="20.02">20.02.</span><span class="paragraph-text">每一格的 Reference Tag 會自動加 1。</span></p>
+<h4>讀取時是「應該是多少」</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="20.03">20.03.</span><span class="paragraph-text">讀出來的和你給的不同，就回報錯誤。</span></p>
+<h4>位置一樣，意思不同</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="20.04">20.04.</span><span class="paragraph-text">同一個欄位，讀和寫的名字不一樣，不要混用。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="20.05">20.05.</span><span class="paragraph-text">高的部分是 Storage Tag，低的是 Reference Tag。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §5.3.1.4</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.3.1.4, 文件頁 137-141, PDF 頁 137-141</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-TAG-LAYOUT -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="20.05">20.05.</span><span class="paragraph-text">Storage Tag 占共用空間裡比較高的 STS 個 bits，其餘是 Logical Block Reference Tag。命令把這些 bits 放在 CDW2、CDW3 和 CDW14，用到幾個由 Guard 的格式決定。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>CDW14</dt><dd>Command Dword 14。命令的第 14 個欄位，內容依命令而不同。</dd></div><div><dt>CDW</dt><dd>CDW（Command Dword）；命令中的 32-bit 欄位單位，例如 CDW10 的 10 是欄位 index，不是 byte offset。</dd></div><div><dt>STS</dt><dd>Storage Tag Size。保護資訊裡的標籤有幾個 bit。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §5.3.1.4</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.3.1.4, 文件頁 137-141, PDF 頁 137-141</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="20.06">20.06.</span><span class="paragraph-text">Storage Tag 占共用空間裡比較高的 STS 個 bits，其餘是 Logical Block Reference Tag。命令把這些 bits 放在 CDW2、CDW3 和 CDW14，用到幾個由 Guard 的格式決定。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>CDW14</dt><dd>Command Dword 14。命令的第 14 個欄位，內容依命令而不同。</dd></div><div><dt>CDW</dt><dd>CDW（Command Dword）；命令中的 32-bit 欄位單位，例如 CDW10 的 10 是欄位 index，不是 byte offset。</dd></div><div><dt>STS</dt><dd>Storage Tag Size。保護資訊裡的標籤有幾個 bit。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §5.3.1.4</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.3.1.4, 文件頁 137-141, PDF 頁 137-141</p></details>
 <div class="table-wrap"><table><caption>兩個標籤共用多大</caption><thead><tr><th scope="col">Guard</th><th scope="col">共用的空間</th></tr></thead><tbody><tr><td>16 bits</td><td>32 bits</td></tr><tr><td>32 bits</td><td>80 bits</td></tr><tr><td>64 bits</td><td>48 bits</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="20.07">20.07.</span><span class="paragraph-text">48 bits 的空間分 18 bits 給 Storage Tag，剩下 30 bits 是 Reference Tag。空間總共還是 48，一個變大，另一個就變小。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>放在哪裡</td><td>CDW2、CDW3、CDW14（Command Dword 14）</td><td>最多 80 bits</td></tr><tr><td>寫入的兩個</td><td>LBST、ILBRT</td><td>讀取是 ELBST、EILBRT</td></tr><tr><td>64b、STS=18（自己算的例子）</td><td>Storage Tag=12345h、Reference Tag=2Ah</td><td>CDW3 低 16 bits=48D1h、CDW14=4000002Ah</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-tag-layout">閱讀相關規格圖表 → 標籤在命令裡怎麼放</a>
 </section>
 <section class="lesson" id="module-nvmcs-pi-checking"><h2 id="heading-nvmcs-pi-checking"><span class="section-number">21</span> 誰準備、誰檢查</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="21.01">21.01.</span><span class="paragraph-text">保護資訊可以由主機準備，也可以請控制器代勞。要檢查哪幾樣，則另外指定。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>檢查的規則</h3>
-<h4>主機自己準備，保護最完整</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="21.01">21.01.</span><span class="paragraph-text">從主機到 SSD，再到讀回來，整段路都能檢查。</span></p>
-<h4>還有自己的附加資料時</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="21.02">21.02.</span><span class="paragraph-text">附加資料裡除了保護資訊還有別的，讀取時整份都會給主機，不會拿掉。</span></p>
-<h4>Reference Tag 有三種用法</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="21.03">21.03.</span><span class="paragraph-text">Type 1 一定要等於 LBA；Type 2 由主機給起點；Type 3 不拿來比對位置。</span></p>
-<h4>有一個值代表不檢查</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="21.04">21.04.</span><span class="paragraph-text">Application Tag 全是 1，Type 1 和 Type 2 就全部不檢查。用錯了，等於關掉保護。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="21.05">21.05.</span><span class="paragraph-text">決定誰準備，再決定檢查哪幾樣。</span></p></aside></div>
+<h4>主機自己準備，保護最完整</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="21.02">21.02.</span><span class="paragraph-text">從主機到 SSD，再到讀回來，整段路都能檢查。</span></p>
+<h4>還有自己的附加資料時</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="21.03">21.03.</span><span class="paragraph-text">附加資料裡除了保護資訊還有別的，讀取時整份都會給主機，不會拿掉。</span></p>
+<h4>Reference Tag 有三種用法</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="21.04">21.04.</span><span class="paragraph-text">Type 1 一定要等於 LBA；Type 2 由主機給起點；Type 3 不拿來比對位置。</span></p>
+<h4>有一個值代表不檢查</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="21.05">21.05.</span><span class="paragraph-text">Application Tag 全是 1，Type 1 和 Type 2 就全部不檢查。用錯了，等於關掉保護。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="21.06">21.06.</span><span class="paragraph-text">決定誰準備，再決定檢查哪幾樣。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §2.1.5; 5.3.2-5.3.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §2.1.5; 5.3.2-5.3.3, 文件頁 21-22,141-152, PDF 頁 21-22,141-152</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-PI-CHECKING -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="21.06">21.06.</span><span class="paragraph-text">PRACT＝0 時，保護資訊在主機和 SSD 之間照原樣傳，途中檢查。PRACT＝1 的 Write 由控制器產生或蓋掉保護資訊，不檢查；PRACT＝1 的 Read 仍然檢查，metadata 只有保護資訊時才不傳給主機。Type 1 和 Type 2 的 Application Tag 是 FFFFh 時，全部檢查都停用。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §2.1.5; 5.3.2-5.3.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §2.1.5; 5.3.2-5.3.3, 文件頁 21-22,141-152, PDF 頁 21-22,141-152</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="21.07">21.07.</span><span class="paragraph-text">PRACT＝0 時，保護資訊在主機和 SSD 之間照原樣傳，途中檢查。PRACT＝1 的 Write 由控制器產生或蓋掉保護資訊，不檢查；PRACT＝1 的 Read 仍然檢查，metadata 只有保護資訊時才不傳給主機。Type 1 和 Type 2 的 Application Tag 是 FFFFh 時，全部檢查都停用。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §2.1.5; 5.3.2-5.3.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §2.1.5; 5.3.2-5.3.3, 文件頁 21-22,141-152, PDF 頁 21-22,141-152</p></details>
 <div class="table-wrap"><table><caption>附加資料只有保護資訊時</caption><thead><tr><th scope="col">命令</th><th scope="col">主機自己準備</th><th scope="col">請控制器代勞</th></tr></thead><tbody><tr><td>寫入</td><td>控制器檢查後存起來</td><td>控制器產生，主機不用給</td></tr><tr><td>讀取</td><td>檢查後連保護資訊一起給主機</td><td>檢查後只給資料</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="21.08">21.08.</span><span class="paragraph-text">主機沒有算檢查碼的能力，也想要保護，就請控制器代勞。不過主機到 SSD 這一段，就沒有檢查了。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>誰準備</td><td>PRACT（Protection Information Action）</td><td>0 是主機，1 是控制器</td></tr><tr><td>檢查哪幾樣</td><td>PRCHK（Protection Information Check）、STC（Self-test Code）</td><td>Guard、Application、Reference；Storage</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-pi-checking">閱讀相關規格圖表 → 誰準備、誰檢查</a>
 </section>
 <section class="lesson" id="module-nvmcs-basic-features"><h2 id="heading-nvmcs-basic-features"><span class="section-number">22</span> 幾個基本設定</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="22.01">22.01.</span><span class="paragraph-text">這組命令有幾個自己的設定：讀不到時試多久、讀沒寫過的算不算錯、要不要平常的原子性保證。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>設定</h3>
-<h4>時間從開始補救算起</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="22.01">22.01.</span><span class="paragraph-text">不是從送出命令算起，所以整個命令可能更久。</span></p>
-<h4>說明用途不是保護</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="22.02">22.02.</span><span class="paragraph-text">標記「請隱藏」的那一段，別人還是讀得到。</span></p>
-<h4>關掉平常的保證</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="22.03">22.03.</span><span class="paragraph-text">只有確定不會有兩個寫入重疊，才適合關。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="22.04">22.04.</span><span class="paragraph-text">範圍、單位、預設值，三個都看。</span></p></aside></div>
+<h4>時間從開始補救算起</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="22.02">22.02.</span><span class="paragraph-text">不是從送出命令算起，所以整個命令可能更久。</span></p>
+<h4>說明用途不是保護</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="22.03">22.03.</span><span class="paragraph-text">標記「請隱藏」的那一段，別人還是讀得到。</span></p>
+<h4>關掉平常的保證</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="22.04">22.04.</span><span class="paragraph-text">只有確定不會有兩個寫入重疊，才適合關。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="22.05">22.05.</span><span class="paragraph-text">範圍、單位、預設值，三個都看。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.3.1-4.1.3.4</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.3.1-4.1.3.4, 文件頁 64-67, PDF 頁 64-67</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-BASIC-FEATURES -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="22.05">22.05.</span><span class="paragraph-text">Error Recovery（FID 05h）的 TLER 以 100 毫秒為單位，限制錯誤補救的時間，從開始補救算起；DULBE 決定讀到沒寫過的格子是否回報錯誤。Write Atomicity Normal（FID 0Ah）的 DN＝1 表示主機不需要 AWUN 和 NAWUN 的保證。LBA Range Type（FID 03h）描述各段 LBA 的用途。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>DULBE</dt><dd>Deallocated or Unwritten Logical Block Error Enable，需 namespace DAE 支援。</dd></div><div><dt>FID</dt><dd>Feature Identifier。設定項目的編號。</dd></div><div><dt>DN</dt><dd>Write Atomicity Normal 的 Disable Normal；不免除 power-fail atomicity。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.3.1-4.1.3.4</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.3.1-4.1.3.4, 文件頁 64-67, PDF 頁 64-67</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="22.06">22.06.</span><span class="paragraph-text">Error Recovery（FID 05h）的 TLER 以 100 毫秒為單位，限制錯誤補救的時間，從開始補救算起；DULBE 決定讀到沒寫過的格子是否回報錯誤。Write Atomicity Normal（FID 0Ah）的 DN＝1 表示主機不需要 AWUN 和 NAWUN 的保證。LBA Range Type（FID 03h）描述各段 LBA 的用途。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>DULBE</dt><dd>Deallocated or Unwritten Logical Block Error Enable，需 namespace DAE 支援。</dd></div><div><dt>FID</dt><dd>Feature Identifier。設定項目的編號。</dd></div><div><dt>DN</dt><dd>Write Atomicity Normal 的 Disable Normal；不免除 power-fail atomicity。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.3.1-4.1.3.4</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.3.1-4.1.3.4, 文件頁 64-67, PDF 頁 64-67</p></details>
 <div class="table-wrap"><table><caption>三個設定</caption><thead><tr><th scope="col">設定</th><th scope="col">管什麼</th></tr></thead><tbody><tr><td>Error Recovery</td><td>錯誤時最多試多久；沒寫過的算不算錯</td></tr><tr><td>Write Atomicity Normal</td><td>要不要平常的「不會混」保證</td></tr><tr><td>LBA Range Type</td><td>說明某一段拿來做什麼</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="22.07">22.07.</span><span class="paragraph-text">磁碟陣列有另一份資料，讀不到時不如早點放棄，去讀另一份。把時間設短，比等 SSD 一直重試快。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>錯誤補救</td><td>Error Recovery，FID（Feature Identifier）05h</td><td>TLER 以 100 毫秒為單位，0 是沒有限制</td></tr><tr><td>原子性</td><td>Write Atomicity Normal，FID（Feature Identifier）0Ah</td><td>DN=1 是不需要</td></tr><tr><td>用途說明</td><td>LBA Range Type，FID（Feature Identifier）03h</td><td>最多 64 段</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-basic-features">閱讀相關規格圖表 → 幾個基本設定</a>
 </section>
 <section class="lesson" id="module-nvmcs-log-events"><h2 id="heading-nvmcs-log-events"><span class="section-number">23</span> 錯誤紀錄裡的 LBA</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="23.01">23.01.</span><span class="paragraph-text">錯誤紀錄和自我測試都可能附一個 LBA。它是線索，不是完整的清單。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>看紀錄</h3>
-<h4>讀寫統計的單位</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="23.01">23.01.</span><span class="paragraph-text">以 512 bytes 為基礎計算，和一格多大沒有關係。</span></p>
-<h4>讀取量會算進別的命令</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="23.02">23.02.</span><span class="paragraph-text">Compare 和 Verify 也會讓讀取量增加，不只是 Read；Copy 不算。</span></p>
-<h4>路徑狀態改變時</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="23.03">23.03.</span><span class="paragraph-text">有些狀態下，使用量會暫時回報 0，不表示資料不見了。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="23.04">23.04.</span><span class="paragraph-text">把 LBA 當成開始找的地方。</span></p></aside></div>
+<h4>讀寫統計的單位</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="23.02">23.02.</span><span class="paragraph-text">以 512 bytes 為基礎計算，和一格多大沒有關係。</span></p>
+<h4>讀取量會算進別的命令</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="23.03">23.03.</span><span class="paragraph-text">Compare 和 Verify 也會讓讀取量增加，不只是 Read；Copy 不算。</span></p>
+<h4>路徑狀態改變時</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="23.04">23.04.</span><span class="paragraph-text">有些狀態下，使用量會暫時回報 0，不表示資料不見了。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="23.05">23.05.</span><span class="paragraph-text">把 LBA 當成開始找的地方。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §1.4.2; 4.1.1; 4.1.3.5; 4.1.4.1-4.1.4.4</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §1.4.2; 4.1.1; 4.1.3.5; 4.1.4.1-4.1.4.4, 文件頁 10-11,62,67,75-77, PDF 頁 10-11,62,67,75-77</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-LOG-EVENTS -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="23.05">23.05.</span><span class="paragraph-text">Error Information 裡的 LBA，是發生錯誤的格子裡編號最小的。Device Self-test 的 FLBA 只有在 FVLD＝1 時有效；失敗的格子超過一個時，只回報其中一個。因為 ANA 狀態而改變的 NUSE 和 NVMCAP，不會產生 namespace 屬性改變的事件。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>NVMCAP</dt><dd>NVM Capacity；以 bytes 計，不能與 NSZE／NCAP 的 logical-block 數直接比較。</dd></div><div><dt>FLBA</dt><dd>Failing LBA。其中一個失敗的區塊位址。</dd></div><div><dt>FVLD</dt><dd>FLBA Valid。失敗位置那一格能不能用。</dd></div><div><dt>ANA</dt><dd>Asymmetric Namespace Access。同一個 namespace 從不同控制器走，速度或可用狀態可以不同。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §1.4.2; 4.1.1; 4.1.3.5; 4.1.4.1-4.1.4.4</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §1.4.2; 4.1.1; 4.1.3.5; 4.1.4.1-4.1.4.4, 文件頁 10-11,62,67,75-77, PDF 頁 10-11,62,67,75-77</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="23.06">23.06.</span><span class="paragraph-text">Error Information 裡的 LBA，是發生錯誤的格子裡編號最小的。Device Self-test 的 FLBA 只有在 FVLD＝1 時有效；失敗的格子超過一個時，只回報其中一個。因為 ANA 狀態而改變的 NUSE 和 NVMCAP，不會產生 namespace 屬性改變的事件。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>NVMCAP</dt><dd>NVM Capacity；以 bytes 計，不能與 NSZE／NCAP 的 logical-block 數直接比較。</dd></div><div><dt>FLBA</dt><dd>Failing LBA。其中一個失敗的區塊位址。</dd></div><div><dt>FVLD</dt><dd>FLBA Valid。失敗位置那一格能不能用。</dd></div><div><dt>ANA</dt><dd>Asymmetric Namespace Access。同一個 namespace 從不同控制器走，速度或可用狀態可以不同。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §1.4.2; 4.1.1; 4.1.3.5; 4.1.4.1-4.1.4.4</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §1.4.2; 4.1.1; 4.1.3.5; 4.1.4.1-4.1.4.4, 文件頁 10-11,62,67,75-77, PDF 頁 10-11,62,67,75-77</p></details>
 <div class="table-wrap"><table><caption>兩個 LBA 的意思</caption><thead><tr><th scope="col">哪裡看到的</th><th scope="col">這個 LBA 是</th></tr></thead><tbody><tr><td>錯誤紀錄</td><td>出錯的格子裡，編號最小的</td></tr><tr><td>自我測試</td><td>其中一個失敗的</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="23.07">23.07.</span><span class="paragraph-text">一次讀 8 格，錯誤紀錄寫 LBA 103。103 前面的沒有錯，後面的還可能有。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>錯誤紀錄</td><td>Error Information，LID（Log Page Identifier）01h</td><td>LBA 是最小的</td></tr><tr><td>自我測試</td><td>FLBA，Failing LBA（Logical Block Address）</td><td>要先看 FVLD，FLBA Valid</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-log-events">閱讀相關規格圖表 → 錯誤紀錄裡的 LBA</a>
 </section>
 <section class="lesson" id="module-nvmcs-lba-status"><h2 id="heading-nvmcs-lba-status"><span class="section-number">24</span> 先找出可能壞掉的格子</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="24.01">24.01.</span><span class="paragraph-text">SSD 可能自己發現有些格子讀不出來。它可以通知主機，主機再問清楚是哪幾格，從別的地方拿資料補回來。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>找和補</h3>
-<h4>可以只問已經知道的</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="24.01">24.01.</span><span class="paragraph-text">這樣很快。也可以請 SSD 現在去掃，會比較久。</span></p>
-<h4>清單一次可能裝不下</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="24.02">24.02.</span><span class="paragraph-text">看回報說「全部說完了」還是「還有」。</span></p>
-<h4>還有另一種用途</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="24.03">24.03.</span><span class="paragraph-text">同一個命令也可以問「哪些格子有資料」，搬資料時只搬那些。</span></p>
-<h4>重新寫入之後</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="24.04">24.04.</span><span class="paragraph-text">補好的格子會從清單消失；還在的，表示又被發現有問題。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="24.05">24.05.</span><span class="paragraph-text">通知、範圍、確切的格子、補回來。</span></p></aside></div>
+<h4>可以只問已經知道的</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="24.02">24.02.</span><span class="paragraph-text">這樣很快。也可以請 SSD 現在去掃，會比較久。</span></p>
+<h4>清單一次可能裝不下</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="24.03">24.03.</span><span class="paragraph-text">看回報說「全部說完了」還是「還有」。</span></p>
+<h4>還有另一種用途</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="24.04">24.04.</span><span class="paragraph-text">同一個命令也可以問「哪些格子有資料」，搬資料時只搬那些。</span></p>
+<h4>重新寫入之後</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="24.05">24.05.</span><span class="paragraph-text">補好的格子會從清單消失；還在的，表示又被發現有問題。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="24.06">24.06.</span><span class="paragraph-text">通知、範圍、確切的格子、補回來。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.3.6; 4.1.4.5; 4.2.1; 5.2.1</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.3.6; 4.1.4.5; 4.2.1; 5.2.1, 文件頁 67-68,77-79,114-122, PDF 頁 67-68,77-79,114-122</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-LBA-STATUS -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="24.06">24.06.</span><span class="paragraph-text">LBA Status Information（LID 0Eh）列出建議檢查的範圍；Get LBA Status 命令再回報範圍裡的狀態。ATYPE 10h 會掃描後回報可能無法讀取的 LBA，11h 只回報已經追蹤到的；02h 回報已配置的 LBA。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>ATYPE</dt><dd>Get LBA Status Action Type；02h allocated，10h scan，11h tracked。</dd></div><div><dt>LID</dt><dd>Log Page Identifier。紀錄的編號，讀紀錄時用它指定要哪一份。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.3.6; 4.1.4.5; 4.2.1; 5.2.1</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.3.6; 4.1.4.5; 4.2.1; 5.2.1, 文件頁 67-68,77-79,114-122, PDF 頁 67-68,77-79,114-122</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="24.07">24.07.</span><span class="paragraph-text">LBA Status Information（LID 0Eh）列出建議檢查的範圍；Get LBA Status 命令再回報範圍裡的狀態。ATYPE 10h 會掃描後回報可能無法讀取的 LBA，11h 只回報已經追蹤到的；02h 回報已配置的 LBA。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>ATYPE</dt><dd>Get LBA Status Action Type；02h allocated，10h scan，11h tracked。</dd></div><div><dt>LID</dt><dd>Log Page Identifier。紀錄的編號，讀紀錄時用它指定要哪一份。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.3.6; 4.1.4.5; 4.2.1; 5.2.1</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.3.6; 4.1.4.5; 4.2.1; 5.2.1, 文件頁 67-68,77-79,114-122, PDF 頁 67-68,77-79,114-122</p></details>
 <div class="table-wrap"><table><caption>從通知到補好</caption><thead><tr><th scope="col">順序</th><th scope="col">做什麼</th></tr></thead><tbody><tr><td>1</td><td>SSD 通知：有些地方要看</td></tr><tr><td>2</td><td>主機讀紀錄，知道大概範圍</td></tr><tr><td>3</td><td>主機問那些範圍，得到確切的格子</td></tr><tr><td>4</td><td>從備份拿資料，重新寫入</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="24.08">24.08.</span><span class="paragraph-text">磁碟陣列收到通知，只補那 30 格，不用把整顆 8 TB 重建一次。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>大概的範圍</td><td>LBA Status Information，LID（Log Page Identifier）0Eh</td><td>讀完要確認，才會清掉通知</td></tr><tr><td>確切的格子</td><td>Get LBA Status 命令</td><td>ATYPE 選要掃描，還是只問已知的</td></tr><tr><td>說完了嗎</td><td>CMPC</td><td>2 是完成，1 是還有</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-lba-status">閱讀相關規格圖表 → 先找出可能壞掉的格子</a>
 </section>
 <section class="lesson" id="module-nvmcs-sanitize"><h2 id="heading-nvmcs-sanitize"><span class="section-number">25</span> 清除整顆之後</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="25.01">25.01.</span><span class="paragraph-text">Sanitize 把資料徹底清掉。清完讀到什麼，要看用哪一種方法；讀到 0 不能當成證明。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>清除和檢查</h3>
-<h4>清除時還能做什麼</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="25.01">25.01.</span><span class="paragraph-text">只有少數命令能用。錯誤紀錄可以讀，但 LBA 會回 0，不洩漏資料。</span></p>
-<h4>專門用來檢查的階段</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="25.02">25.02.</span><span class="paragraph-text">有的 SSD 清完會停在檢查階段，讓你讀讀看裡面剩下什麼。</span></p>
-<h4>檢查階段的讀取很特別</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="25.03">25.03.</span><span class="paragraph-text">內容有錯也會照給，每次讀到的還可能不同。這是為了檢查，不是一般使用。</span></p>
-<h4>細節另有一篇</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="25.04">25.04.</span><span class="paragraph-text">整個流程在「Sanitize」那篇報告。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="25.05">25.05.</span><span class="paragraph-text">證明看狀態紀錄，不是看內容。</span></p></aside></div>
+<h4>清除時還能做什麼</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="25.02">25.02.</span><span class="paragraph-text">只有少數命令能用。錯誤紀錄可以讀，但 LBA 會回 0，不洩漏資料。</span></p>
+<h4>專門用來檢查的階段</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="25.03">25.03.</span><span class="paragraph-text">有的 SSD 清完會停在檢查階段，讓你讀讀看裡面剩下什麼。</span></p>
+<h4>檢查階段的讀取很特別</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="25.04">25.04.</span><span class="paragraph-text">內容有錯也會照給，每次讀到的還可能不同。這是為了檢查，不是一般使用。</span></p>
+<h4>細節另有一篇</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="25.05">25.05.</span><span class="paragraph-text">整個流程在「Sanitize」那篇報告。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="25.06">25.06.</span><span class="paragraph-text">證明看狀態紀錄，不是看內容。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.7; 5.12</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.7; 5.12, 文件頁 113,173-175, PDF 頁 113,173-175</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-SANITIZE -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="25.06">25.06.</span><span class="paragraph-text">sanitize 成功後，Block Erase 讀到的值由廠商決定，Crypto Erase 是不確定的值，Overwrite 依 Base 規格；如果格子被釋放，就依釋放格子的規則。Media Verification 狀態裡，不檢查保護資訊的 Read 必須忽略資料完整性錯誤並回傳讀到的資料，連續讀取的結果可以不同。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.7; 5.12</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.7; 5.12, 文件頁 113,173-175, PDF 頁 113,173-175</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="25.07">25.07.</span><span class="paragraph-text">sanitize 成功後，Block Erase 讀到的值由廠商決定，Crypto Erase 是不確定的值，Overwrite 依 Base 規格；如果格子被釋放，就依釋放格子的規則。Media Verification 狀態裡，不檢查保護資訊的 Read 必須忽略資料完整性錯誤並回傳讀到的資料，連續讀取的結果可以不同。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.7; 5.12</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.7; 5.12, 文件頁 113,173-175, PDF 頁 113,173-175</p></details>
 <div class="table-wrap"><table><caption>三種方法</caption><thead><tr><th scope="col">方法</th><th scope="col">之後的內容</th></tr></thead><tbody><tr><td>清除快閃記憶體</td><td>廠商決定</td></tr><tr><td>丟掉加密金鑰</td><td>看不懂的內容</td></tr><tr><td>整顆覆寫</td><td>你指定的樣式</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="25.08">25.08.</span><span class="paragraph-text">要交報廢證明，看的是 Sanitize 的狀態紀錄寫「成功」，不是抽幾格來讀。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>進度和結果</td><td>Sanitize Status，LID（Log Page Identifier）81h</td><td>命令結束後持續更新</td></tr><tr><td>檢查階段</td><td>Media Verification</td><td>讀取回 Successful Media Verification Read</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-sanitize">閱讀相關規格圖表 → 清除整顆之後</a>
 </section>
 <section class="lesson" id="module-nvmcs-alignment"><h2 id="heading-nvmcs-alignment"><span class="section-number">26</span> 對齊了比較快</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="26.01">26.01.</span><span class="paragraph-text">SSD 裡面是用比較大的單位在寫。你寫的範圍剛好對齊，就不必先讀舊的再合併。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>照建議做</h3>
-<h4>不照做也會成功</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="26.01">26.01.</span><span class="paragraph-text">這是效能建議，不是規則。</span></p>
-<h4>分割磁碟時最重要</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="26.02">26.02.</span><span class="paragraph-text">分割區的起點沒對齊，裡面每一次寫入都對不齊。</span></p>
-<h4>有最低和最好兩種</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="26.03">26.03.</span><span class="paragraph-text">「至少這樣」比較小，「最好這樣」比較大。能湊成大的更好。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="26.04">26.04.</span><span class="paragraph-text">起點、長度都是倍數。</span></p></aside></div>
+<h4>不照做也會成功</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="26.02">26.02.</span><span class="paragraph-text">這是效能建議，不是規則。</span></p>
+<h4>分割磁碟時最重要</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="26.03">26.03.</span><span class="paragraph-text">分割區的起點沒對齊，裡面每一次寫入都對不齊。</span></p>
+<h4>有最低和最好兩種</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="26.04">26.04.</span><span class="paragraph-text">「至少這樣」比較小，「最好這樣」比較大。能湊成大的更好。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="26.05">26.05.</span><span class="paragraph-text">起點、長度都是倍數。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §5.2.2</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.2.2, 文件頁 122-129, PDF 頁 122-129</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-ALIGNMENT -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="26.05">26.05.</span><span class="paragraph-text">NPWG 和 NPWA 是建議的寫入倍數和起點，NPRG 和 NPRA 是讀取的，NOWS 和 NORS 是最佳大小。主機不照做時，控制器必須仍然正確運作，但效能可能受限。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §5.2.2</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.2.2, 文件頁 122-129, PDF 頁 122-129</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="26.06">26.06.</span><span class="paragraph-text">NPWG 和 NPWA 是建議的寫入倍數和起點，NPRG 和 NPRA 是讀取的，NOWS 和 NORS 是最佳大小。主機不照做時，控制器必須仍然正確運作，但效能可能受限。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §5.2.2</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.2.2, 文件頁 122-129, PDF 頁 122-129</p></details>
 <div class="table-wrap"><table><caption>三種建議</caption><thead><tr><th scope="col">建議</th><th scope="col">管什麼</th></tr></thead><tbody><tr><td>寫入的倍數和起點</td><td>不必先讀舊資料</td></tr><tr><td>讀取的倍數和起點</td><td>讀比較順</td></tr><tr><td>釋放的倍數和起點</td><td>真的能釋放空間</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="26.07">26.07.</span><span class="paragraph-text">SSD 建議 8 格一組。寫第 8 到 15 格剛好；寫第 9 到 16 格，也是 8 格，卻跨兩組，兩組都要先讀再合併。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>寫入</td><td>NPWG、NPWA、NOWS</td><td>倍數、起點、最好的大小</td></tr><tr><td>讀取</td><td>NPRG、NPRA、NORS</td><td>同上</td></tr><tr><td>釋放</td><td>NPDG、NPDA</td><td>有比較大的版本 NPDGL、NPDAL</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-alignment">閱讀相關規格圖表 → 對齊了比較快</a>
 </section>
 <section class="lesson" id="module-nvmcs-performance-feature"><h2 id="heading-nvmcs-performance-feature"><span class="section-number">27</span> SSD 說自己有多快</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="27.01">27.01.</span><span class="paragraph-text">SSD 可以回報一個標準條件下的讀取延遲級別。它是參考，不是保證。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>讀效能資訊</h3>
-<h4>0 是沒有回報</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="27.01">27.01.</span><span class="paragraph-text">不是 0 微秒。</span></p>
-<h4>廠商的部分不能互相比</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="27.02">27.02.</span><span class="paragraph-text">編號和意思由各家自己定。</span></p>
-<h4>要比較，自己量</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="27.03">27.03.</span><span class="paragraph-text">用你的工作來量，才知道適不適合。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="27.04">27.04.</span><span class="paragraph-text">拿來選型，不要拿來保證。</span></p></aside></div>
+<h4>0 是沒有回報</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="27.02">27.02.</span><span class="paragraph-text">不是 0 微秒。</span></p>
+<h4>廠商的部分不能互相比</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="27.03">27.03.</span><span class="paragraph-text">編號和意思由各家自己定。</span></p>
+<h4>要比較，自己量</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="27.04">27.04.</span><span class="paragraph-text">用你的工作來量，才知道適不適合。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="27.05">27.05.</span><span class="paragraph-text">拿來選型，不要拿來保證。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.3.8</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.3.8, 文件頁 69-73, PDF 頁 69-73</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-PERFORMANCE-FEATURE -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="27.05">27.05.</span><span class="paragraph-text">Performance Characteristics（FID 1Ch）用 ATTRI 選擇要讀寫的屬性：00h 是標準的效能屬性，C0h 是廠商屬性的清單，C1h 到 FFh 是廠商自己定的屬性。標準屬性只能讀。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.3.8</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.3.8, 文件頁 69-73, PDF 頁 69-73</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="27.06">27.06.</span><span class="paragraph-text">Performance Characteristics（FID 1Ch）用 ATTRI 選擇要讀寫的屬性：00h 是標準的效能屬性，C0h 是廠商屬性的清單，C1h 到 FFh 是廠商自己定的屬性。標準屬性只能讀。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.3.8</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.3.8, 文件頁 69-73, PDF 頁 69-73</p></details>
 <div class="table-wrap"><table><caption>兩類內容</caption><thead><tr><th scope="col">內容</th><th scope="col">誰定的</th></tr></thead><tbody><tr><td>標準的延遲級別</td><td>規格</td></tr><tr><td>廠商的效能設定</td><td>廠商</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="27.07">27.07.</span><span class="paragraph-text">級別寫「50 到 100 微秒」，指 4 KiB 隨機讀取的平均。你的程式同時讀很多，實際會比較久。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>這個設定</td><td>Performance Characteristics，FID（Feature Identifier）1Ch</td><td>ATTRI 選內容</td></tr><tr><td>延遲級別</td><td>R4KARL</td><td>0Eh 是 50 到 100 微秒之間</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-performance-feature">閱讀相關規格圖表 → SSD 說自己有多快</a>
 </section>
 <section class="lesson" id="module-nvmcs-rate-config"><h2 id="heading-nvmcs-rate-config"><span class="section-number">28</span> 限制每個人用多快</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="28.01">28.01.</span><span class="paragraph-text">一顆 SSD 給好幾台虛擬機用，可以替每一個控制器設定上限：每秒多少資料、每秒幾次讀寫。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>設定上限</h3>
-<h4>先查支援誰</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="28.01">28.01.</span><span class="paragraph-text">紀錄裡會列出可以限制的對象和它們的能力。</span></p>
-<h4>每一個都要設</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="28.02">28.02.</span><span class="paragraph-text">沒有設定的，會用多少由廠商決定。</span></p>
-<h4>寫入比較吃力</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="28.03">28.03.</span><span class="paragraph-text">可以設定「一次寫入算幾次」，因為寫入通常比讀取花更多資源。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="28.04">28.04.</span><span class="paragraph-text">查能力、全部設定、量看看。</span></p></aside></div>
+<h4>先查支援誰</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="28.02">28.02.</span><span class="paragraph-text">紀錄裡會列出可以限制的對象和它們的能力。</span></p>
+<h4>每一個都要設</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="28.03">28.03.</span><span class="paragraph-text">沒有設定的，會用多少由廠商決定。</span></p>
+<h4>寫入比較吃力</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="28.04">28.04.</span><span class="paragraph-text">可以設定「一次寫入算幾次」，因為寫入通常比讀取花更多資源。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="28.05">28.05.</span><span class="paragraph-text">查能力、全部設定、量看看。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.3.9; 4.1.5.4; 5.10</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.3.9; 4.1.5.4; 5.10, 文件頁 73-75,106,165-168, PDF 頁 73-75,106,165-168</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-RATE-CONFIG -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="28.05">28.05.</span><span class="paragraph-text">Rate Limiting（FID 28h）替一個對象設定總頻寬、寫入頻寬、總 IOPS 和寫入 IOPS 的上限；TGT＝0 表示對象是控制器。建議主機替每一個對象都設定；沒有設定的，上限由廠商決定。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>IOPS</dt><dd>Input/Output Operations Per Second；每秒 I/O 操作數，與每秒傳輸 bytes 的頻寬不同。</dd></div><div><dt>TGT</dt><dd>Target；選擇 Rate Limiting 設定的目標類型。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.3.9; 4.1.5.4; 5.10</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.3.9; 4.1.5.4; 5.10, 文件頁 73-75,106,165-168, PDF 頁 73-75,106,165-168</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="28.06">28.06.</span><span class="paragraph-text">Rate Limiting（FID 28h）替一個對象設定總頻寬、寫入頻寬、總 IOPS 和寫入 IOPS 的上限；TGT＝0 表示對象是控制器。建議主機替每一個對象都設定；沒有設定的，上限由廠商決定。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>IOPS</dt><dd>Input/Output Operations Per Second；每秒 I/O 操作數，與每秒傳輸 bytes 的頻寬不同。</dd></div><div><dt>TGT</dt><dd>Target；選擇 Rate Limiting 設定的目標類型。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.3.9; 4.1.5.4; 5.10</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.3.9; 4.1.5.4; 5.10, 文件頁 73-75,106,165-168, PDF 頁 73-75,106,165-168</p></details>
 <div class="table-wrap"><table><caption>四個上限</caption><thead><tr><th scope="col">可以限制</th><th scope="col">例子</th></tr></thead><tbody><tr><td>總頻寬</td><td>每秒 500 MiB</td></tr><tr><td>其中寫入的頻寬</td><td>每秒 200 MiB</td></tr><tr><td>總次數和寫入次數</td><td>每秒 50,000 次</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="28.07">28.07.</span><span class="paragraph-text">A 客戶付比較多，上限設成 B 的兩倍。SSD 忙不過來時，A 分到的也大約是 B 的兩倍。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>這個設定</td><td>Rate Limiting，FID（Feature Identifier）28h</td><td>內容 1024 bytes</td></tr><tr><td>頻寬</td><td>TBWV 乘上 BWSF 的單位</td><td>BWSF=1 是 10 MiB/s</td></tr><tr><td>500 MiB/s（自己算的例子）</td><td>BWSF=1、TBWV=50</td><td>50×10</td></tr><tr><td>寫入算幾倍</td><td>WRBWR、WRIOPSR</td><td>頻寬、次數</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-rate-config">閱讀相關規格圖表 → 限制每個人用多快</a>
 </section>
 <section class="lesson" id="module-nvmcs-rate-modes"><h2 id="heading-nvmcs-rate-modes"><span class="section-number">29</span> 硬上限，和可以借用</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="29.01">29.01.</span><span class="paragraph-text">上限有兩種：Hard 是最多就這樣；Soft 是別人沒用到的，可以先借來用。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>兩種模式</h3>
-<h4>要穩定，用 Hard</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="29.01">29.01.</span><span class="paragraph-text">每個人每天感覺都一樣，但會浪費空閒的頻寬。</span></p>
-<h4>要用滿，用 Soft</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="29.02">29.02.</span><span class="paragraph-text">平常比較快，忙的時候會慢下來。</span></p>
-<h4>加起來超過整顆的能力</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="29.03">29.03.</span><span class="paragraph-text">可以設，但大家都忙時誰都達不到，只能照比例分。</span></p>
-<h4>規格附的做法只是範例</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="29.04">29.04.</span><span class="paragraph-text">附錄用水桶來說明（token bucket）：桶子定時加水，每次讀寫舀走一些。SSD 不一定這樣做。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>token bucket</dt><dd>權杖桶；以累積的額度限制操作速率，執行操作時扣除所需額度。</dd></div></dl>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="29.05">29.05.</span><span class="paragraph-text">穩定選 Hard，效率選 Soft。</span></p></aside></div>
+<h4>要穩定，用 Hard</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="29.02">29.02.</span><span class="paragraph-text">每個人每天感覺都一樣，但會浪費空閒的頻寬。</span></p>
+<h4>要用滿，用 Soft</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="29.03">29.03.</span><span class="paragraph-text">平常比較快，忙的時候會慢下來。</span></p>
+<h4>加起來超過整顆的能力</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="29.04">29.04.</span><span class="paragraph-text">可以設，但大家都忙時誰都達不到，只能照比例分。</span></p>
+<h4>規格附的做法只是範例</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="29.05">29.05.</span><span class="paragraph-text">附錄用水桶來說明（token bucket）：桶子定時加水，每次讀寫舀走一些。SSD 不一定這樣做。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>token bucket</dt><dd>權杖桶；以累積的額度限制操作速率，執行操作時扣除所需額度。</dd></div></dl>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="29.06">29.06.</span><span class="paragraph-text">穩定選 Hard，效率選 Soft。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §5.10.1-5.10.2; Appendix A</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.10.1-5.10.2; Appendix A, 文件頁 166-168,176-177, PDF 頁 166-168,176-177</p></details>
 </div>
 <figure><div class="diagram-scroll"><svg class="v-narrow" viewBox="0 0 420 200" role="img"><title>只有一個人在用的時候</title><desc>圖 7　整顆 SSD 的頻寬是一整格，A 的限制設在六成，另一個使用者現在沒有工作。Hard 最多就是六成；Soft 可以用到剩下的。</desc><text x="105" y="22" text-anchor="middle" font-size="15" font-weight="700">Hard Limit</text><rect x="58" y="34" width="94" height="130" rx="6" class="v-object"/><rect x="58" y="86.0" width="94" height="78.0" rx="6" class="v-decision"/><text x="105" y="130" text-anchor="middle" font-size="13" font-weight="400">設定的 60%</text><text x="105" y="65" text-anchor="middle" font-size="13" font-weight="400">空著</text><text x="105" y="188" text-anchor="middle" font-size="13" font-weight="400">多的頻寬放著不用</text><text x="315" y="22" text-anchor="middle" font-size="15" font-weight="700">Soft Limit</text><rect x="268" y="34" width="94" height="130" rx="6" class="v-object"/><rect x="268" y="86.0" width="94" height="78.0" rx="6" class="v-decision"/><text x="315" y="130" text-anchor="middle" font-size="13" font-weight="400">設定的 60%</text><rect x="268" y="34" width="94" height="52" rx="6" class="v-success"/><text x="315" y="65" text-anchor="middle" font-size="13" font-weight="400">借來的</text><text x="315" y="188" text-anchor="middle" font-size="13" font-weight="400">別人沒用，可以借</text></svg></div><figcaption>圖 7　整顆 SSD 的頻寬是一整格，A 的限制設在六成，另一個使用者現在沒有工作。Hard 最多就是六成；Soft 可以用到剩下的。</figcaption></figure>
 
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-RATE-MODES -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="29.06">29.06.</span><span class="paragraph-text">Hard Limit 是主機要求的上限。Soft Limit 相同，但有沒用到的頻寬或 IOPS 時，允許使用。NVM subsystem 達不到所有上限時，依照各對象設定的上限比例分配。Appendix A 的 token bucket 是實作範例。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>NVM subsystem</dt><dd>主機對面的整個儲存裝置：裡面有 controller 和對外的 port，也可以有 namespace 和存放資料的媒體。</dd></div><div><dt>token bucket</dt><dd>權杖桶；以累積的額度限制操作速率，執行操作時扣除所需額度。</dd></div><div><dt>IOPS</dt><dd>Input/Output Operations Per Second；每秒 I/O 操作數，與每秒傳輸 bytes 的頻寬不同。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §5.10.1-5.10.2; Appendix A</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.10.1-5.10.2; Appendix A, 文件頁 166-168,176-177, PDF 頁 166-168,176-177</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="29.07">29.07.</span><span class="paragraph-text">Hard Limit 是主機要求的上限。Soft Limit 相同，但有沒用到的頻寬或 IOPS 時，允許使用。NVM subsystem 達不到所有上限時，依照各對象設定的上限比例分配。Appendix A 的 token bucket 是實作範例。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>NVM subsystem</dt><dd>主機對面的整個儲存裝置：裡面有 controller 和對外的 port，也可以有 namespace 和存放資料的媒體。</dd></div><div><dt>token bucket</dt><dd>權杖桶；以累積的額度限制操作速率，執行操作時扣除所需額度。</dd></div><div><dt>IOPS</dt><dd>Input/Output Operations Per Second；每秒 I/O 操作數，與每秒傳輸 bytes 的頻寬不同。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §5.10.1-5.10.2; Appendix A</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.10.1-5.10.2; Appendix A, 文件頁 166-168,176-177, PDF 頁 166-168,176-177</p></details>
 <div class="table-wrap"><table><caption>兩種上限</caption><thead><tr><th scope="col">種類</th><th scope="col">別人閒著時</th><th scope="col">大家都忙時</th></tr></thead><tbody><tr><td>Hard</td><td>還是不能超過</td><td>按比例分</td></tr><tr><td>Soft</td><td>可以超過</td><td>按比例分</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="29.08">29.08.</span><span class="paragraph-text">設 500 MiB/s，量到 800。設成 Soft 時這是正常的，因為別人沒在用。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>模式</td><td>RLM：0 是 Hard，1 是 Soft</td><td>支援看 HLS、SLS</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-rate-modes">閱讀相關規格圖表 → 硬上限，和可以借用</a>
 </section>
 <section class="lesson" id="module-nvmcs-rate-graph"><h2 id="heading-nvmcs-rate-graph"><span class="section-number">30</span> 頻寬卡在哪裡</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="30.01">30.01.</span><span class="paragraph-text">SSD 會回報一張圖：連接埠、控制器、裡面的儲存空間，各自最快多少。整條路上最慢的那一段，就是上限。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>讀這張圖</h3>
-<h4>是圖，不是表</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="30.01">30.01.</span><span class="paragraph-text">紀錄裡用位置互相指來指去，要跟著走，不能從頭一項一項讀。</span></p>
-<h4>讀到一半內容可能變</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="30.02">30.02.</span><span class="paragraph-text">分幾次讀的話，最後再看一次開頭的版本號碼，變了就重讀。</span></p>
-<h4>數字是理想情況</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="30.03">30.03.</span><span class="paragraph-text">特定大小、特定數量的讀寫才達得到。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="30.04">30.04.</span><span class="paragraph-text">跟著路走，找最小的數字。</span></p></aside></div>
+<h4>是圖，不是表</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="30.02">30.02.</span><span class="paragraph-text">紀錄裡用位置互相指來指去，要跟著走，不能從頭一項一項讀。</span></p>
+<h4>讀到一半內容可能變</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="30.03">30.03.</span><span class="paragraph-text">分幾次讀的話，最後再看一次開頭的版本號碼，變了就重讀。</span></p>
+<h4>數字是理想情況</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="30.04">30.04.</span><span class="paragraph-text">特定大小、特定數量的讀寫才達得到。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="30.05">30.05.</span><span class="paragraph-text">跟著路走，找最小的數字。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.4.8; 5.10.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.4.8; 5.10.3, 文件頁 79-83,168-172, PDF 頁 79-83,168-172</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-RATE-GRAPH -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="30.05">30.05.</span><span class="paragraph-text">LID 28h 從每個 port 開始，用 dword offset 指到控制器，再指到儲存媒體的描述。不同控制器對同一份儲存空間有相同的能力時，應該指到同一個描述。分次讀取後，主機應該重讀開頭，確認 Generation Count 沒有改變。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>offset</dt><dd>位移，從指定的起點往後數多少。它回答「離起點多遠」，不等於 index。</dd></div><div><dt>Dword</dt><dd>Dword（Double word）；32 bits，也就是 4 bytes。對比 word=16 bits；例如 zero-based dword count=3 代表 4 個 Dwords，也就是 16 bytes。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.4.8; 5.10.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.4.8; 5.10.3, 文件頁 79-83,168-172, PDF 頁 79-83,168-172</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="30.06">30.06.</span><span class="paragraph-text">LID 28h 從每個 port 開始，用 dword offset 指到控制器，再指到儲存媒體的描述。不同控制器對同一份儲存空間有相同的能力時，應該指到同一個描述。分次讀取後，主機應該重讀開頭，確認 Generation Count 沒有改變。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>offset</dt><dd>位移，從指定的起點往後數多少。它回答「離起點多遠」，不等於 index。</dd></div><div><dt>Dword</dt><dd>Dword（Double word）；32 bits，也就是 4 bytes。對比 word=16 bits；例如 zero-based dword count=3 代表 4 個 Dwords，也就是 16 bytes。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.4.8; 5.10.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.4.8; 5.10.3, 文件頁 79-83,168-172, PDF 頁 79-83,168-172</p></details>
 <div class="table-wrap"><table><caption>三段路</caption><thead><tr><th scope="col">在哪一段</th><th scope="col">例子</th></tr></thead><tbody><tr><td>連接埠</td><td>PCIe 的線有多快</td></tr><tr><td>控制器</td><td>這個控制器最多多少</td></tr><tr><td>儲存空間</td><td>快閃記憶體最多多少</td></tr></tbody></table></div><dl class="term-note" aria-label="本段名詞"><div><dt>PCIe</dt><dd>PCI Express。主機和 SSD 之間的連線。</dd></div></dl>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="30.07">30.07.</span><span class="paragraph-text">兩個連接埠各 7 GB/s，裡面的快閃記憶體只有 10 GB/s。兩邊一起跑，總共就是 10，不是 14。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>這份紀錄</td><td>Rate Limiting，LID（Log Page Identifier）28h</td><td>位置以 4 bytes 為單位</td></tr><tr><td>三種項目</td><td>Port、Controller、Non-Volatile Storage Medium Access Descriptor</td><td>一個指向下一個</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-rate-graph">閱讀相關規格圖表 → 頻寬卡在哪裡</a>
 </section>
 <section class="lesson" id="module-nvmcs-fdp"><h2 id="heading-nvmcs-fdp"><span class="section-number">31</span> 決定資料放在一起</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="31.01">31.01.</span><span class="paragraph-text">FDP 讓主機決定哪些資料放在同一塊，會一起刪掉的就一起放。這裡只說這組命令多規定了什麼。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>FDP</dt><dd>Flexible Data Placement。寫入時由主機指定放在一起的資料，減少裝置內部搬移。</dd></div></dl>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>和 FDP 有關的規定</h3>
-<h4>同一張表裡，把手不能重複</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="31.01">31.01.</span><span class="paragraph-text">一個把手只能出現一次。</span></p>
-<h4>哪些命令算寫入量</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="31.02">31.02.</span><span class="paragraph-text">一般寫入、Copy 的寫入、清零、標成壞的，都算。</span></p>
-<h4>完整的說明</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="31.03">31.03.</span><span class="paragraph-text">打開、寫入、量效果，都在「Flexible Data Placement」那篇。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="31.04">31.04.</span><span class="paragraph-text">先看 FDP 那篇，再回來看這三點。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>FDP</dt><dd>Flexible Data Placement。寫入時由主機指定放在一起的資料，減少裝置內部搬移。</dd></div></dl></aside></div>
+<h4>同一張表裡，把手不能重複</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="31.02">31.02.</span><span class="paragraph-text">一個把手只能出現一次。</span></p>
+<h4>哪些命令算寫入量</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="31.03">31.03.</span><span class="paragraph-text">一般寫入、Copy 的寫入、清零、標成壞的，都算。</span></p>
+<h4>完整的說明</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="31.04">31.04.</span><span class="paragraph-text">打開、寫入、量效果，都在「Flexible Data Placement」那篇。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="31.05">31.05.</span><span class="paragraph-text">先看 FDP 那篇，再回來看這三點。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>FDP</dt><dd>Flexible Data Placement。寫入時由主機指定放在一起的資料，減少裝置內部搬移。</dd></div></dl></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §3.2.1; 4.1.4.6-4.1.4.7; 4.1.6.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §3.2.1; 4.1.4.6-4.1.4.7; 4.1.6.3, 文件頁 26,79,110-113, PDF 頁 26,79,110-113</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-FDP -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="31.05">31.05.</span><span class="paragraph-text">在啟用 FDP 的 Endurance Group 建立 namespace 時，Placement Handle List 裡同一個 Reclaim Unit Handle 不能出現兩次；共用 Reclaim Unit Handle 的 namespace 必須使用相同的 Format Index。狀態清單先依 Placement Handle、再依 Reclaim Group 的順序排列。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>Endurance Group</dt><dd>耐用度群組：一起計算磨損、共用備用空間的一塊儲存空間。</dd></div><div><dt>Reclaim Group</dt><dd>由一個或多個 Reclaim Unit 組成的一組儲存空間。</dd></div><div><dt>Format Index</dt><dd>格式索引；用來選取一組 LBAF／ELBAF 格式資訊的編號。</dd></div><div><dt>Reclaim Unit</dt><dd>controller 可以單獨抹除的一塊儲存空間，抹除時不會動到別塊。</dd></div><div><dt>index</dt><dd>編號，用來選清單裡的哪一項或哪一種格式。它回答「選哪一項」，不是「離起點多遠」。</dd></div><div><dt>FDP</dt><dd>Flexible Data Placement。寫入時由主機指定放在一起的資料，減少裝置內部搬移。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §3.2.1; 4.1.4.6-4.1.4.7; 4.1.6.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §3.2.1; 4.1.4.6-4.1.4.7; 4.1.6.3, 文件頁 26,79,110-113, PDF 頁 26,79,110-113</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="31.06">31.06.</span><span class="paragraph-text">在啟用 FDP 的 Endurance Group 建立 namespace 時，Placement Handle List 裡同一個 Reclaim Unit Handle 不能出現兩次；共用 Reclaim Unit Handle 的 namespace 必須使用相同的 Format Index。狀態清單先依 Placement Handle、再依 Reclaim Group 的順序排列。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>Endurance Group</dt><dd>耐用度群組：一起計算磨損、共用備用空間的一塊儲存空間。</dd></div><div><dt>Reclaim Group</dt><dd>由一個或多個 Reclaim Unit 組成的一組儲存空間。</dd></div><div><dt>Format Index</dt><dd>格式索引；用來選取一組 LBAF／ELBAF 格式資訊的編號。</dd></div><div><dt>Reclaim Unit</dt><dd>controller 可以單獨抹除的一塊儲存空間，抹除時不會動到別塊。</dd></div><div><dt>index</dt><dd>編號，用來選清單裡的哪一項或哪一種格式。它回答「選哪一項」，不是「離起點多遠」。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §3.2.1; 4.1.4.6-4.1.4.7; 4.1.6.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §3.2.1; 4.1.4.6-4.1.4.7; 4.1.6.3, 文件頁 26,79,110-113, PDF 頁 26,79,110-113</p></details>
 <div class="table-wrap"><table><caption>多規定的三件事</caption><thead><tr><th scope="col">時候</th><th scope="col">這組命令規定</th></tr></thead><tbody><tr><td>建立 namespace</td><td>附一張表，說用哪些把手</td></tr><tr><td>查剩多少</td><td>單位是 logical block</td></tr><tr><td>看事件</td><td>附一個被搬走的 LBA</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="31.07">31.07.</span><span class="paragraph-text">兩個 namespace 想用同一個把手，一個是 512 bytes 的格式，另一個是 4 KiB。第二個會建立失敗，因為格式要一樣。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>把手</td><td>RUH，Reclaim Unit Handle</td><td>建立時用 NPHNDLS 說有幾個</td></tr><tr><td>還能寫幾格</td><td>RUAMW（Reclaim Unit Available Media Writes）</td><td>現在這一塊</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-fdp">閱讀相關規格圖表 → 決定資料放在一起</a>
 </section>
 <section class="lesson" id="module-nvmcs-streams"><h2 id="heading-nvmcs-streams"><span class="section-number">32</span> Streams 的大小怎麼算</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="32.01">32.01.</span><span class="paragraph-text">Streams 是另一種「這些資料同一批」的提示。它建議的寫入大小，在這組命令裡是用格數計算。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>聽誰的建議</h3>
-<h4>namespace 也有建議大小</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="32.01">32.01.</span><span class="paragraph-text">兩個不一樣時，有用 Streams 就聽 Streams 的。</span></p>
-<h4>沒有用 Streams</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="32.02">32.02.</span><span class="paragraph-text">照 namespace 的建議。</span></p>
-<h4>完整的說明</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="32.03">32.03.</span><span class="paragraph-text">在「Directives 與 Streams」那篇。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="32.04">32.04.</span><span class="paragraph-text">用了 Streams，就照它的大小。</span></p></aside></div>
+<h4>namespace 也有建議大小</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="32.02">32.02.</span><span class="paragraph-text">兩個不一樣時，有用 Streams 就聽 Streams 的。</span></p>
+<h4>沒有用 Streams</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="32.03">32.03.</span><span class="paragraph-text">照 namespace 的建議。</span></p>
+<h4>完整的說明</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="32.04">32.04.</span><span class="paragraph-text">在「Directives 與 Streams」那篇。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="32.05">32.05.</span><span class="paragraph-text">用了 Streams，就照它的大小。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §5.2.2.3; 5.13</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.2.2.3; 5.13, 文件頁 128-129,175, PDF 頁 128-129,175</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-STREAMS -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="32.05">32.05.</span><span class="paragraph-text">NVM Command Set 裡，SWS 的單位是 logical block。namespace 和 Streams 的建議大小衝突時，使用 Streams 的寫入建議依 SGS 和 SWS；沒有使用時，依 namespace 的屬性。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>SGS</dt><dd>Stream Granularity Size。建議一次清掉多大，以 SWS 為單位。</dd></div><div><dt>SWS</dt><dd>Stream Write Size。建議一次寫多大，以 logical block 計。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §5.2.2.3; 5.13</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.2.2.3; 5.13, 文件頁 128-129,175, PDF 頁 128-129,175</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="32.06">32.06.</span><span class="paragraph-text">NVM Command Set 裡，SWS 的單位是 logical block。namespace 和 Streams 的建議大小衝突時，使用 Streams 的寫入建議依 SGS 和 SWS；沒有使用時，依 namespace 的屬性。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>SGS</dt><dd>Stream Granularity Size。建議一次清掉多大，以 SWS 為單位。</dd></div><div><dt>SWS</dt><dd>Stream Write Size。建議一次寫多大，以 logical block 計。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §5.2.2.3; 5.13</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.2.2.3; 5.13, 文件頁 128-129,175, PDF 頁 128-129,175</p></details>
 <div class="table-wrap"><table><caption>兩個建議大小</caption><thead><tr><th scope="col">大小</th><th scope="col">單位</th></tr></thead><tbody><tr><td>一次寫多大</td><td>格</td></tr><tr><td>一次釋放多大</td><td>前一個的倍數</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="32.07">32.07.</span><span class="paragraph-text">一次寫建議 8 格、釋放是它的 4 倍。4 KiB 的格式，就是寫 32 KiB、釋放 128 KiB。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>兩個大小</td><td>SWS（Stream Write Size）、SGS（Stream Granularity Size）</td><td>SWS 以格計，SGS 以 SWS 計</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-streams">閱讀相關規格圖表 → Streams 的大小怎麼算</a>
 </section>
 <section class="lesson" id="module-nvmcs-ana-reservations"><h2 id="heading-nvmcs-ana-reservations"><span class="section-number">33</span> 路通不通，和准不准</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="33.01">33.01.</span><span class="paragraph-text">好幾台主機共用一個 namespace 時，有兩道關卡：這條路現在通不通，以及你有沒有權限寫。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>誰可以做什麼</h3>
-<h4>兩大類保留</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="33.01">33.01.</span><span class="paragraph-text">Write Exclusive：別人可以讀，不能寫。Exclusive Access：別人連讀都不行。</span></p>
-<h4>可以分享給登記過的人</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="33.02">33.02.</span><span class="paragraph-text">有的類型讓所有登記過的主機都能寫。</span></p>
-<h4>哪些算讀、哪些算寫</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="33.03">33.03.</span><span class="paragraph-text">Compare、Verify 算讀；清零、釋放算寫；Copy 的來源算讀，目的算寫。</span></p>
-<h4>路不通時的數字</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="33.04">33.04.</span><span class="paragraph-text">使用量可能回報 0。不是資料不見了。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="33.05">33.05.</span><span class="paragraph-text">路徑和權限分開查。</span></p></aside></div>
+<h4>兩大類保留</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="33.02">33.02.</span><span class="paragraph-text">Write Exclusive：別人可以讀，不能寫。Exclusive Access：別人連讀都不行。</span></p>
+<h4>可以分享給登記過的人</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="33.03">33.03.</span><span class="paragraph-text">有的類型讓所有登記過的主機都能寫。</span></p>
+<h4>哪些算讀、哪些算寫</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="33.04">33.04.</span><span class="paragraph-text">Compare、Verify 算讀；清零、釋放算寫；Copy 的來源算讀，目的算寫。</span></p>
+<h4>路不通時的數字</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="33.05">33.05.</span><span class="paragraph-text">使用量可能回報 0。不是資料不見了。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="33.06">33.06.</span><span class="paragraph-text">路徑和權限分開查。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §5.1; 5.11</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.1; 5.11, 文件頁 119,172-173, PDF 頁 119,172-173</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-ANA-RESERVATIONS -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="33.06">33.06.</span><span class="paragraph-text">Reservation 存在時，讀類命令（Read、Compare、Verify、Copy 的來源）和寫類命令（Write、Write Zeroes、Write Uncorrectable、Dataset Management、Copy 的目的）分別判斷。Write Exclusive 類的，其他主機可以讀；Exclusive Access 類的，沒有權限的主機讀寫都得到 Reservation Conflict。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §5.1; 5.11</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.1; 5.11, 文件頁 119,172-173, PDF 頁 119,172-173</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="33.07">33.07.</span><span class="paragraph-text">Reservation 存在時，讀類命令（Read、Compare、Verify、Copy 的來源）和寫類命令（Write、Write Zeroes、Write Uncorrectable、Dataset Management、Copy 的目的）分別判斷。Write Exclusive 類的，其他主機可以讀；Exclusive Access 類的，沒有權限的主機讀寫都得到 Reservation Conflict。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §5.1; 5.11</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.1; 5.11, 文件頁 119,172-173, PDF 頁 119,172-173</p></details>
 <div class="table-wrap"><table><caption>兩道關卡</caption><thead><tr><th scope="col">關卡</th><th scope="col">不過的時候</th></tr></thead><tbody><tr><td>路徑（ANA）</td><td>換一條路再試</td></tr><tr><td>權限（Reservation）</td><td>換路也沒用，要先取得權限</td></tr></tbody></table></div><dl class="term-note" aria-label="本段名詞"><div><dt>ANA</dt><dd>Asymmetric Namespace Access。同一個 namespace 從不同控制器走，速度或可用狀態可以不同。</dd></div></dl>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="33.08">33.08.</span><span class="paragraph-text">主機 A 保留了「只有我能寫」。主機 B 讀得到，寫入卻得到 Reservation Conflict。B 的線路完全正常。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>路徑狀態</td><td>Asymmetric Namespace Access，ANA</td><td>Inaccessible 等狀態</td></tr><tr><td>沒有權限</td><td>Reservation Conflict</td><td>SCT=0、SC=83h</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-ana-reservations">閱讀相關規格圖表 → 路通不通，和准不准</a>
 </section>
 <section class="lesson" id="module-nvmcs-key-per-io"><h2 id="heading-nvmcs-key-per-io"><span class="section-number">34</span> 每筆讀寫用不同的金鑰</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="34.01">34.01.</span><span class="paragraph-text">一般加密整顆用同一把金鑰。Key Per I/O 讓每一筆讀寫自己說用哪一把，但位置和長度要對齊。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>使用條件</h3>
-<h4>要支援，也要打開</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="34.01">34.01.</span><span class="paragraph-text">控制器支援、namespace 支援、已經啟用，是三件事。</span></p>
-<h4>金鑰怎麼放進去</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="34.02">34.02.</span><span class="paragraph-text">由另一份安全規格規定，不在這裡。</span></p>
-<h4>和對齊建議不同</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="34.03">34.03.</span><span class="paragraph-text">前面的對齊是為了快，這裡不對齊就會失敗。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="34.04">34.04.</span><span class="paragraph-text">對齊是規則，不是建議。</span></p></aside></div>
+<h4>要支援，也要打開</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="34.02">34.02.</span><span class="paragraph-text">控制器支援、namespace 支援、已經啟用，是三件事。</span></p>
+<h4>金鑰怎麼放進去</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="34.03">34.03.</span><span class="paragraph-text">由另一份安全規格規定，不在這裡。</span></p>
+<h4>和對齊建議不同</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="34.04">34.04.</span><span class="paragraph-text">前面的對齊是為了快，這裡不對齊就會失敗。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="34.05">34.05.</span><span class="paragraph-text">對齊是規則，不是建議。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §5.5; 4.1.5</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.5; 4.1.5, 文件頁 91-92,105,160, PDF 頁 91-92,105,160</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-KEY-PER-IO -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="34.05">34.05.</span><span class="paragraph-text">命令指定 key tag 時，SLBA 必須對齊 KPIODAAG 指出的格數，範圍也要是它的倍數；不符合時，控制器必須以 Invalid Field in Command 中止。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>KPIODAAG</dt><dd>Key Per I/O Data Access Alignment and Granularity；0-based blocks。</dd></div><div><dt>SLBA</dt><dd>Starting LBA；指定命令範圍的起點。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §5.5; 4.1.5</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.5; 4.1.5, 文件頁 91-92,105,160, PDF 頁 91-92,105,160</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="34.06">34.06.</span><span class="paragraph-text">命令指定 key tag 時，SLBA 必須對齊 KPIODAAG 指出的格數，範圍也要是它的倍數；不符合時，控制器必須以 Invalid Field in Command 中止。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>KPIODAAG</dt><dd>Key Per I/O Data Access Alignment and Granularity；0-based blocks。</dd></div><div><dt>SLBA</dt><dd>Starting LBA；指定命令範圍的起點。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §5.5; 4.1.5</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.5; 4.1.5, 文件頁 91-92,105,160, PDF 頁 91-92,105,160</p></details>
 <div class="table-wrap"><table><caption>兩個條件</caption><thead><tr><th scope="col">檢查</th><th scope="col">不符合時</th></tr></thead><tbody><tr><td>起點對齊</td><td>命令失敗</td></tr><tr><td>長度是倍數</td><td>命令失敗</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="34.07">34.07.</span><span class="paragraph-text">規定 8 格一組。從第 16 格寫 8 格可以；從第 17 格寫 8 格，會得到「欄位錯誤」，跟金鑰對不對沒有關係。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>一組幾格</td><td>KPIODAAG</td><td>存的是數量減 1</td></tr><tr><td>指定金鑰</td><td>CETYPE、CEV</td><td>命令的延伸欄位</td></tr></tbody></table></div>
 </section>
 <section class="lesson" id="module-nvmcs-migration-queue"><h2 id="heading-nvmcs-migration-queue"><span class="section-number">35</span> 搬家時，記下哪些改過</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="35.01">35.01.</span><span class="paragraph-text">虛擬機搬到另一台主機時，磁碟還在寫。SSD 可以把「哪些格子改過」記在一個佇列裡，主機再補搬那些。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>跟著變更走</h3>
-<h4>幾次寫入可能合成一筆</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="35.01">35.01.</span><span class="paragraph-text">不要用筆數猜寫了幾次。</span></p>
-<h4>比完成通知還早</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="35.02">35.02.</span><span class="paragraph-text">記錄可能比那筆寫入的完成通知先出現，內容已經讀得到。</span></p>
-<h4>滿了就停</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="35.03">35.03.</span><span class="paragraph-text">滿了以後的變更都沒有記，不能繼續用這份。主機要讀得夠快。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="35.04">35.04.</span><span class="paragraph-text">讀記錄、補搬、一直到剩很少。</span></p></aside></div>
+<h4>幾次寫入可能合成一筆</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="35.02">35.02.</span><span class="paragraph-text">不要用筆數猜寫了幾次。</span></p>
+<h4>比完成通知還早</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="35.03">35.03.</span><span class="paragraph-text">記錄可能比那筆寫入的完成通知先出現，內容已經讀得到。</span></p>
+<h4>滿了就停</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="35.04">35.04.</span><span class="paragraph-text">滿了以後的變更都沒有記，不能繼續用這份。主機要讀得夠快。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="35.05">35.05.</span><span class="paragraph-text">讀記錄、補搬、一直到剩很少。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.8; 5.7</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.8; 5.7, 文件頁 113-114,162-164, PDF 頁 113-114,162-164</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-MIGRATION-QUEUE -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="35.05">35.05.</span><span class="paragraph-text">LBA Migration Queue 的項目說明哪些 logical block 改變或釋放了。控制器可以把好幾個命令的結果合成一個項目，而且只能在命令的處理已經生效後放進佇列，可能早於那個命令的完成項目。佇列滿了，控制器會停止記錄，最後一個項目會標明。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.8; 5.7</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.8; 5.7, 文件頁 113-114,162-164, PDF 頁 113-114,162-164</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="35.06">35.06.</span><span class="paragraph-text">LBA Migration Queue 的項目說明哪些 logical block 改變或釋放了。控制器可以把好幾個命令的結果合成一個項目，而且只能在命令的處理已經生效後放進佇列，可能早於那個命令的完成項目。佇列滿了，控制器會停止記錄，最後一個項目會標明。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.8; 5.7</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.8; 5.7, 文件頁 113-114,162-164, PDF 頁 113-114,162-164</p></details>
 <div class="table-wrap"><table><caption>三種記錄</caption><thead><tr><th scope="col">記錄說</th><th scope="col">主機要做</th></tr></thead><tbody><tr><td>這一段改過</td><td>重新讀這一段，再搬</td></tr><tr><td>這一段不要了</td><td>不用搬</td></tr><tr><td>佇列滿了</td><td>停止記錄了，要重新開始</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="35.07">35.07.</span><span class="paragraph-text">第一輪搬完 100 GB，期間改了 2 GB；第二輪只搬 2 GB，又改了 50 MB。越來越少，最後暫停一下，搬完最後一點。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>這個佇列</td><td>LBA Migration Queue</td><td>用 Track Send 開始記錄</td></tr><tr><td>哪一種範圍</td><td>LBACIR</td><td>一段、整個 namespace，或沒有範圍</td></tr><tr><td>開始、停止、滿了</td><td>ESA</td><td>111b 是滿了</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-migration-queue">閱讀相關規格圖表 → 搬家時，記下哪些改過</a>
 </section>
 <section class="lesson" id="module-nvmcs-export-template"><h2 id="heading-nvmcs-export-template"><span class="section-number">36</span> 給虛擬機一個標準的樣子</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="36.01">36.01.</span><span class="paragraph-text">不同廠牌的 SSD 長得不一樣，虛擬機搬家就會有問題。這個範本規定一個共同的樣子，讓每一顆都裝成一樣。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>使用範本</h3>
-<h4>設定只能做一次</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="36.01">36.01.</span><span class="paragraph-text">設定好就不能再改，要改只能重新建立。</span></p>
-<h4>格式要一樣</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="36.02">36.02.</span><span class="paragraph-text">真正的 namespace 一格多大，要和範本說的相同。</span></p>
-<h4>版本是固定的</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="36.03">36.03.</span><span class="paragraph-text">範本固定在某個版本，不會跟著 SSD 的新版走，這樣才搬得動。</span></p>
-<h4>這是選用功能</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="36.04">36.04.</span><span class="paragraph-text">很多 SSD 沒有。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="36.05">36.05.</span><span class="paragraph-text">挑兩邊都做得到的上限。</span></p></aside></div>
+<h4>設定只能做一次</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="36.02">36.02.</span><span class="paragraph-text">設定好就不能再改，要改只能重新建立。</span></p>
+<h4>格式要一樣</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="36.03">36.03.</span><span class="paragraph-text">真正的 namespace 一格多大，要和範本說的相同。</span></p>
+<h4>版本是固定的</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="36.04">36.04.</span><span class="paragraph-text">範本固定在某個版本，不會跟著 SSD 的新版走，這樣才搬得動。</span></p>
+<h4>這是選用功能</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="36.05">36.05.</span><span class="paragraph-text">很多 SSD 沒有。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="36.06">36.06.</span><span class="paragraph-text">挑兩邊都做得到的上限。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §5.4.1-5.4.1.1</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.4.1-5.4.1.1, 文件頁 152-159, PDF 頁 152-159</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-EXPORT-TEMPLATE -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="36.06">36.06.</span><span class="paragraph-text">Reference Exported NVM Subsystem Template 是選用的，只能用在一個控制器（編號 0h）和一個 namespace（編號 1h）。建立時 TR 必須是 1，否則以 Invalid Field in Command 中止。Exported Configuration State 只能設定一次。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §5.4.1-5.4.1.1</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.4.1-5.4.1.1, 文件頁 152-159, PDF 頁 152-159</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="36.07">36.07.</span><span class="paragraph-text">Reference Exported NVM Subsystem Template 是選用的，只能用在一個控制器（編號 0h）和一個 namespace（編號 1h）。建立時 TR 必須是 1，否則以 Invalid Field in Command 中止。Exported Configuration State 只能設定一次。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §5.4.1-5.4.1.1</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.4.1-5.4.1.1, 文件頁 152-159, PDF 頁 152-159</p></details>
 <div class="table-wrap"><table><caption>範本的內容</caption><thead><tr><th scope="col">範本規定</th><th scope="col">原因</th></tr></thead><tbody><tr><td>一個控制器、一個 namespace</td><td>簡單，到哪裡都一樣</td></tr><tr><td>版本和支援的功能</td><td>虛擬機看不出換了 SSD</td></tr><tr><td>上限由管理者填</td><td>不能超過真正的 SSD</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="36.08">36.08.</span><span class="paragraph-text">兩台主機的 SSD 分別支援 8 個和 32 個佇列。範本都設 4 個，虛擬機搬過去就不會發現佇列變少。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>範本</td><td>Reference Exported NVM Subsystem Template</td><td>控制器編號 0h，namespace 編號 1h</td></tr><tr><td>一定要用範本</td><td>TR，Template Required</td><td>建立時必須是 1</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-export-template">閱讀相關規格圖表 → 給虛擬機一個標準的樣子</a>
 </section>
 <section class="lesson" id="module-nvmcs-export-state"><h2 id="heading-nvmcs-export-state"><span class="section-number">37</span> 把控制器的狀態帶走</h2>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="37.01">37.01.</span><span class="paragraph-text">虛擬機搬家時，除了資料，還要帶走控制器當時的設定和狀態，到新的地方接著跑。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>讀狀態</h3>
-<h4>設定是現在的值</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="37.01">37.01.</span><span class="paragraph-text">不是預設值，也不是範本的值。</span></p>
-<h4>後半段長度不一定</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="37.02">37.02.</span><span class="paragraph-text">前面固定，後面多長要看它自己寫的長度。</span></p>
-<h4>沒有全程暫停</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="37.03">37.03.</span><span class="paragraph-text">標示是 0 的話，只能拿來先看看，最後一定要在暫停時再讀一次。</span></p>
-<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="37.04">37.04.</span><span class="paragraph-text">暫停、讀、確認標示、搬走。</span></p></aside></div>
+<h4>設定是現在的值</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="37.02">37.02.</span><span class="paragraph-text">不是預設值，也不是範本的值。</span></p>
+<h4>後半段長度不一定</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="37.03">37.03.</span><span class="paragraph-text">前面固定，後面多長要看它自己寫的長度。</span></p>
+<h4>沒有全程暫停</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="37.04">37.04.</span><span class="paragraph-text">標示是 0 的話，只能拿來先看看，最後一定要在暫停時再讀一次。</span></p>
+<aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="37.05">37.05.</span><span class="paragraph-text">暫停、讀、確認標示、搬走。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §5.4.1.2</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.4.1.2, 文件頁 159-160, PDF 頁 159-160</p></details>
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:NVMCS13-EXPORT-STATE -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="37.05">37.05.</span><span class="paragraph-text">Reference Exported NVM Subsystem State 包含幾個 Feature 目前的值和控制器的狀態。CSATTR 的 CP＝1 表示處理這個 Migration Receive 命令的整段時間，控制器都是暫停的。NVMECSS 是後面 NVMe Controller State 的長度，以 dword 計。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>NVMECSS</dt><dd>NVMe Controller State Size；單位 dwords，0 時可變 state 欄位不存在。</dd></div><div><dt>Dword</dt><dd>Dword（Double word）；32 bits，也就是 4 bytes。對比 word=16 bits；例如 zero-based dword count=3 代表 4 個 Dwords，也就是 16 bytes。</dd></div><div><dt>NVMe</dt><dd>Non-Volatile Memory Express。主機和 SSD 溝通用的標準。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §5.4.1.2</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.4.1.2, 文件頁 159-160, PDF 頁 159-160</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="37.06">37.06.</span><span class="paragraph-text">Reference Exported NVM Subsystem State 包含幾個 Feature 目前的值和控制器的狀態。CSATTR 的 CP＝1 表示處理這個 Migration Receive 命令的整段時間，控制器都是暫停的。NVMECSS 是後面 NVMe Controller State 的長度，以 dword 計。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>NVMECSS</dt><dd>NVMe Controller State Size；單位 dwords，0 時可變 state 欄位不存在。</dd></div><div><dt>Dword</dt><dd>Dword（Double word）；32 bits，也就是 4 bytes。對比 word=16 bits；例如 zero-based dword count=3 代表 4 個 Dwords，也就是 16 bytes。</dd></div><div><dt>NVMe</dt><dd>Non-Volatile Memory Express。主機和 SSD 溝通用的標準。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §5.4.1.2</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.4.1.2, 文件頁 159-160, PDF 頁 159-160</p></details>
 <div class="table-wrap"><table><caption>兩部分</caption><thead><tr><th scope="col">帶走什麼</th><th scope="col">例子</th></tr></thead><tbody><tr><td>現在的設定</td><td>省電、溫度、錯誤補救</td></tr><tr><td>控制器的狀態</td><td>佇列在哪裡、處理到哪裡</td></tr></tbody></table></div>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="37.07">37.07.</span><span class="paragraph-text">讀狀態時控制器還在跑，讀到一半佇列又前進了，這份狀態就不能用。要先暫停再讀。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>狀態</td><td>Reference Exported NVM Subsystem State</td><td>用 Migration Receive 讀</td></tr><tr><td>全程暫停</td><td>CP，Controller Suspended</td><td>1 才能相信</td></tr><tr><td>後半段多長</td><td>NVMECSS</td><td>以 4 bytes 為單位</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-nvmcs-export-state">閱讀相關規格圖表 → 把控制器的狀態帶走</a>
 </section>

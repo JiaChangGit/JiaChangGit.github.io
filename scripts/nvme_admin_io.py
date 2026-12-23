@@ -169,8 +169,8 @@ def render_route(reader):
             if r['source_id']!=source:continue
             out.append('<tr id="route-'+r['id']+'" data-route-source="'+source+'" data-pdf-page="'+str(r['start_pdf_page'])+'"><th scope="row">'+r['id']+'</th><td><strong>'+str(r['start_pdf_page'])+'</strong><br>§'+r['start_section']+'</td><td>'+reader.api.html.escape(ROUTE_CUES[r['id']][lang])+'</td><td>'+bi('PDF ','PDF ')[lang]+str(r['end_pdf_page'])+'<br>§'+r['stop_before_section']+bi(' 標題前',' heading')[lang]+'</td></tr>')
         out.append('</tbody></table></div>')
-    out.append(reader.paragraph(bi('有些共用表格列出已排除的功能。本次不朗讀那些功能列，也不跟進其設定章節；但保留命令本身的欄位，仍要解釋其單位與有效條件。例如 AER 的事件參數照 §5.2.2 判讀，不因此加入電壓或資料佇列 Feature 的配置。',
-        'Some shared tables list excluded functions. Skip those function rows and configuration sections while still explaining units and validity of retained command fields. For example, interpret AER event parameters in §5.2.2 without adding voltage or data-queue feature configuration.')[lang]))
+    out.append(reader.paragraph(bi('有些表格也列出這篇沒有講的功能，看到可以跳過。',
+        'Some tables also list functions that this report does not cover; skip those rows.')[lang]))
     out.append('<details class="scope-selection"><summary>'+bi('核對本篇的納入與排除清單','Check the exact inclusion and exclusion list')[lang]+'</summary>')
     selections=manifest['selection'];retained=manifest['included_selectors']
     rows=[
