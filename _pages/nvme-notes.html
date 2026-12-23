@@ -8,7 +8,7 @@ nvme_notes: true
 <h1>NVMe 教學與報告</h1><p>第一次讀一個主題，先看詳細版：從頭一步一步解釋，也帶讀每張圖表。重點版給讀過的人複習，或是在打開規格之前先抓住主軸。</p>
 <section><h2>NVMe 自問自答題庫</h2><p>工作時查閱用：可以照情境找（找問題原因、檢查韌體、向別人解釋），也可以搜尋 Status 名稱和欄位。</p><ul><li><a href="/DOCS/nvme-question-bank/index.html">詳細版（圖表和解說）</a></li><li><a href="/nvme/question-bank/zh-tw/">中文重點版</a></li><li><a href="/nvme/question-bank/en/">English question bank</a></li></ul></section>
 <section><h2>NVMe 圖表判讀與情境練習</h2><p>題庫講觀念，這裡練習讀規格的圖表：遇到一個狀況，該翻開哪張圖、看哪個欄位、能得到什麼結論。也可以用圖號或欄位名稱搜尋。</p><ul><li><a href="/DOCS/nvme-quick-reference/index.html">詳細版（主圖和解說）</a></li><li><a href="/nvme/figure-reference/zh-tw/">中文重點版</a></li><li><a href="/nvme/figure-reference/en/">English key points</a></li></ul></section>
-<section><h2>NVMe Persistent Event Log：讀取流程、事件格式與歷史判讀</h2><p>裝置重設後，如何知道之前發生過什麼？Persistent Event Log 保存跨重設的重要事件，將健康快照、韌體更新、電源、namespace 與設定變更放進共同的紀錄格式。本篇先說明如何讀出同一份資料，再學會把時間、對象、參數與結果連起來，同時分辨紀錄能證明什麼、不能證明什麼。</p><ul>
+<section><h2>NVMe Persistent Event Log：讀取流程、事件格式與歷史判讀</h2><p>SSD 的黑盒子：斷電也不會消失的重大事件紀錄。怎麼固定一份來讀、怎麼找到每一筆、每種事件能證明什麼。</p><ul>
 <li><a href="/DOCS/nvme-spec-report/base-persistent-event-log/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
 <li><a href="{% post_url 2026-09-25-nvme-persistent-event-log-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-25-nvme-persistent-event-log-en %}">English overview</a></li>
@@ -33,7 +33,7 @@ nvme_notes: true
 <li><a href="{% post_url 2026-09-21-nvme-read-recovery-level-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-21-nvme-read-recovery-level-en %}">English overview</a></li>
 </ul></section>
-<section><h2>NVMe Command and Feature Lockdown：查詢、限制範圍與持續性</h2><p>Command and Feature Lockdown 處理的是「哪些管理操作，在什麼入口、哪些控制器上不准執行」。理解它需要把能力、目前狀態與修改命令接起來，再分清限制何時解除、斷電後是否保留。本文以一個 FID 的限制與讀回為例，從全貌走到命令欄位、兩種 Log 格式與必要的持續性例外。</p><ul>
+<section><h2>NVMe Command and Feature Lockdown：查詢、限制範圍與持續性</h2><p>把 SSD 的某些命令或設定鎖起來，不讓人更新韌體、清除資料或改設定。鎖什麼、鎖哪個入口、什麼時候失效。</p><ul>
 <li><a href="/DOCS/nvme-spec-report/base-command-feature-lockdown/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
 <li><a href="{% post_url 2026-09-16-nvme-command-feature-lockdown-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-16-nvme-command-feature-lockdown-en %}">English overview</a></li>

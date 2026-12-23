@@ -374,7 +374,7 @@ CRTO | Controller Ready Timeouts | 啟用之後，最多要等多久才會準備
 CRWMT | Controller Ready With Media Timeout | 等到儲存媒體也準備好，最多多久 | the longest wait until the media is ready as well
 CRIMT | Controller Ready Independent of Media Timeout | 只等控制器準備好，不等儲存媒體，最多多久 | the longest wait for the controller alone
 CRIME | Controller Ready Independent of Media Enable | 主機選擇不等儲存媒體，先開始管理命令 | the host chooses not to wait for the media
-CSS | I/O Command Set Selected | 主機在 CC 裡選用哪一種讀寫命令 | the I/O command sets the host selects in CC
+CC.CSS | I/O Command Set Selected | 主機在 CC 裡選用哪一種讀寫命令 | the I/O command sets the host selects in CC
 AMS | Arbitration Mechanism Selected | 主機在 CC 裡選用哪一種輪流方式 | the way of taking turns that the host selects in CC
 MQES | Maximum Queue Entries Supported | 一條佇列最多可以放幾格 | the largest number of slots in a queue
 KATO | Keep Alive Timeout | 主機設定的時間：這麼久沒有消息，就當作對方不在了 | the time without a sign of life after which the other side counts as gone
@@ -405,4 +405,21 @@ OUI | Organizationally Unique Identifier | IEEE 分配給公司的編號 | the n
 EUI64 | IEEE Extended Unique Identifier | 8 bytes 的 namespace 識別碼 | an 8-byte identifier of a namespace
 NGUID | Namespace Globally Unique Identifier | 16 bytes 的 namespace 識別碼 | a 16-byte identifier of a namespace
 NUMCIDS | Number of Controller Identifiers | 清單裡有幾個控制器編號 | how many controllers the list contains
+''')
+
+# Event log and lockdown
+add('''
+Management Endpoint | - | 讓主機板上的管理晶片連進來的入口，和作業系統用的入口分開 | the entrance for a management chip on the board, separate from the one the operating system uses
+CFLS | Command and Feature Lockdown Supported | 支不支援鎖定命令和設定 | whether commands and settings can be locked
+CCFLS | Controller-scoped Command and Feature Lockdown Supported | 能不能只鎖某一個控制器 | whether a single controller can be locked
+CNTTS | Contents | 要查「可以鎖的」還是「現在鎖住的」 | whether to list what can be locked or what is locked
+SCP | Scope | 要處理的是命令，還是設定 | whether commands or settings are meant
+IFC | Interface | 從哪個入口進來的才鎖 | which entrance the lock applies to
+PRHBT | Prohibit | 1 是鎖住，0 是解開 | one locks, zero unlocks
+OFI | Opcode or Feature Identifier | 要鎖的那個命令或設定的編號 | the number of the command or setting to lock
+CSEL | Controller Select | 鎖全部控制器，還是某一個 | whether all controllers or one are locked
+CSS | Controller Select Specific | 指定是哪一個控制器 | which controller is meant
+ELPF | Enhanced Log Page Format | 1 表示要比較詳細的格式 | one asks for the more detailed format
+ACNTL | All Controllers | 1 表示每個控制器都有，0 表示只有一部分 | one means all controllers, zero only some of them
+LDPE | Lockdown Persistence Enable | 1 表示斷電後還要繼續鎖住 | one keeps locks across a power cycle
 ''')
