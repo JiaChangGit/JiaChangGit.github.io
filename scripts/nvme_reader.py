@@ -295,7 +295,10 @@ class Reading:
             out.append(plain['picture'](self.lang))
         out.append('</div>')
         out.append('</section>')
-        if self.id in SERIES_REPORTS:
+        if self.id in SERIES_REPORTS and plain:
+            from scripts.nvme_report_openings import practice
+            out.append(practice(self))
+        elif self.id in SERIES_REPORTS:
             # Replace the generic axis cards with the authored diagram and route.
             self.term_note_counts = {}
             self.begin_section(0)

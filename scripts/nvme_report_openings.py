@@ -2,6 +2,29 @@
 from html import escape as e
 from scripts.nvme_reader_visuals import diagram, box, arrow
 
+def practice(r):
+    """The links from a report to its self-study question and figure exercise."""
+    zh=r.lang=='zh'
+    def bi(a,b):return a if zh else b
+    # Cross-series links point to the matching language, with relative paths in
+    # the standalone tutorial so the published HTML remains usable offline.
+    locale='zh-tw' if zh else 'en'
+    if r.id=='pcie-transport-1.4':
+        q=('../../nvme-question-bank/doorbells.html#q-027' if r.tutorial else '/nvme/question-bank/doorbells/'+locale+'/#q-027')
+        f=('../../nvme-quick-reference/command.html#exercise-command-01' if r.tutorial else '/nvme/figure-reference/command/'+locale+'/#exercise-command-01')
+        links=[(q,bi('自問自答：CQ 繞回後如何用 Phase 辨識新結果？','Self-study: identify new completions after CQ wrap')),
+               (f,bi('圖表情境：CID 相同時，如何配對完成項目？','Figure scenario: match completions with the same CID'))]
+    else:
+        q=('../../nvme-question-bank/data-io.html#q-321' if r.tutorial else '/nvme/question-bank/data-io/'+locale+'/#q-321')
+        f=('../../nvme-quick-reference/io.html#exercise-io-01' if r.tutorial else '/nvme/figure-reference/io/'+locale+'/#exercise-io-01')
+        links=[(q,bi('自問自答：如何檢查 Read／Write 的長度與範圍？','Self-study: validate Read/Write length and range')),
+               (f,bi('圖表情境：正常原子性與斷電原子性有什麼不同？','Figure scenario: normal versus power-fail atomicity'))]
+    out=['<nav class="st-route" aria-label="'+bi('相關教材','Related lessons')+'"><h3>'+bi('接著用情境練習','Continue with worked scenarios')+'</h3>']
+    for url,label in links:
+        out.append('<p><a href="'+e(url,quote=True)+'">'+e(label)+'</a></p>')
+    out.append('</nav>')
+    return '\n'.join(out)
+
 def opening(r):
     zh=r.lang=='zh'
     def bi(a,b):return a if zh else b
@@ -40,23 +63,7 @@ def opening(r):
     for target,title,explanation in items:
         out.append('<h4>'+link(target,title)+'</h4>'+r.paragraph(explanation))
     out.append('</div>')
-    # Cross-series links point to the matching language, with relative paths in
-    # the standalone tutorial so the published HTML remains usable offline.
-    locale='zh-tw' if zh else 'en'
-    if r.id=='pcie-transport-1.4':
-        q=('../../nvme-question-bank/doorbells.html#q-027' if r.tutorial else '/nvme/question-bank/doorbells/'+locale+'/#q-027')
-        f=('../../nvme-quick-reference/command.html#exercise-command-01' if r.tutorial else '/nvme/figure-reference/command/'+locale+'/#exercise-command-01')
-        links=[(q,bi('自問自答：CQ 繞回後如何用 Phase 辨識新結果？','Self-study: identify new completions after CQ wrap')),
-               (f,bi('圖表情境：CID 相同時，如何配對完成項目？','Figure scenario: match completions with the same CID'))]
-    else:
-        q=('../../nvme-question-bank/data-io.html#q-321' if r.tutorial else '/nvme/question-bank/data-io/'+locale+'/#q-321')
-        f=('../../nvme-quick-reference/io.html#exercise-io-01' if r.tutorial else '/nvme/figure-reference/io/'+locale+'/#exercise-io-01')
-        links=[(q,bi('自問自答：如何檢查 Read／Write 的長度與範圍？','Self-study: validate Read/Write length and range')),
-               (f,bi('圖表情境：正常原子性與斷電原子性有什麼不同？','Figure scenario: normal versus power-fail atomicity'))]
-    out.append('<nav class="st-route" aria-label="'+bi('相關教材','Related lessons')+'"><h3>'+bi('接著用情境練習','Continue with worked scenarios')+'</h3>')
-    for url,label in links:
-        out.append('<p><a href="'+e(url,quote=True)+'">'+e(label)+'</a></p>')
-    out.append('</nav>')
+    out.append(practice(r))
     out.append(r.source([r.by_id[k] for k in claims]))
     out.append('</section>')
     return '\n'.join(out)
