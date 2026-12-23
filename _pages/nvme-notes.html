@@ -93,7 +93,7 @@ nvme_notes: true
 <li><a href="{% post_url 2026-09-02-nvme-base-power-thermal-features-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-02-nvme-base-power-thermal-features-en %}">English overview</a></li>
 </ul></section>
-<section><h2>NVMe Base 2.4：Firmware Update 與 LID 03h 驗證</h2><p>韌體更新包含傳送映像、保存至 slot 與切換執行版本。這篇說明 Firmware Image Download、Firmware Commit 和 Firmware Slot Information 如何一起完成這件事，並分清楚每一步改變了什麼狀態。</p><ul>
+<section><h2>NVMe Base 2.4：Firmware Update 與 LID 03h 驗證</h2><p>更新 SSD 韌體：分段傳送、放進位置、換上新版、確認版本。每一步做完代表什麼，不代表什麼。</p><ul>
 <li><a href="/DOCS/nvme-spec-report/base-admin-fw-logs/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
 <li><a href="{% post_url 2026-08-31-nvme-base-firmware-log-admin-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-08-31-nvme-base-firmware-log-admin-en %}">English overview</a></li>
@@ -108,7 +108,7 @@ nvme_notes: true
 <li><a href="{% post_url 2026-08-28-nvme-base-ch3-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-08-28-nvme-base-ch3-en %}">English overview</a></li>
 </ul></section>
-<section><h2>NVMe Base 2.4 第 1、2 章：規格語言、PCIe 佇列與儲存模型</h2><p>NVMe 是主機與儲存控制器之間的介面。本篇先建立整體關係：主機如何送出命令、控制器如何回報結果，以及 namespace、controller、NVM subsystem 各代表什麼。這些概念是閱讀後續命令與欄位的起點。</p><ul>
+<section><h2>NVMe Base 2.4 第 1、2 章：規格語言、PCIe 佇列與儲存模型</h2><p>第一次讀 NVMe 規格的入門：哪一份規格管什麼、命令怎麼來回、儲存空間怎麼分層、數字怎麼讀。</p><ul>
 <li><a href="/DOCS/nvme-spec-report/base-ch1-2/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
 <li><a href="{% post_url 2026-08-28-nvme-base-ch1-2-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-08-28-nvme-base-ch1-2-en %}">English overview</a></li>

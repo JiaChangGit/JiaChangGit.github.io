@@ -314,3 +314,47 @@ Fast Fail | - | 讀不出來就快點放棄，回報失敗 | give up quickly on 
 hysteresis | - | 緩衝：開始和結束用不同的溫度，避免在門檻附近一直反覆 | different values for starting and ending, so that nothing flips back and forth near the limit
 Composite Temperature | - | 綜合溫度，代表整個裝置目前的溫度 | one temperature that stands for the whole device
 ''')
+
+# Firmware update, basic model
+add('''
+FRMW | Firmware Updates | Identify Controller 裡的一個欄位，說明更新韌體的能力 | a field of Identify Controller describing the abilities for firmware updates
+SMUD | Support Multiple Update Detection | 會不會發現有兩個更新流程撞在一起 | whether overlapping updates are detected
+FAWR | Firmware Activation Without Reset | 能不能不重設就換上新韌體 | whether new firmware can start without a reset
+NOFS | Number Of Firmware Slots | 有幾個放韌體的位置，1 到 7 個 | the number of firmware slots, 1 to 7
+FFSRO | First Firmware Slot Read Only | 1 號位置是不是只能讀 | whether slot 1 is read-only
+FWUG | Firmware Update Granularity | 分段傳送時，每一段的大小和起點要對齊多少 | the unit for size and alignment of the parts
+MTFA | Maximum Time for Firmware Activation | 換上新韌體時，最多暫停處理命令多久 | the longest pause while new firmware starts
+MPTFAWR | Maximum Processing Time for Firmware Activation Without Reset | 不重設就換上新韌體的命令，最多要做多久 | the longest time of a command that starts new firmware without a reset
+FS | Firmware Slot | 要用哪一個放韌體的位置 | which firmware slot to use
+FR | Firmware Revision | 現在執行的韌體版本 | the version of the firmware running now
+DID | Domain Identifier | 裝置內部某個部分的編號 | the number of a part of the device
+MUD | Multiple Update Detected | 發現有別的更新流程撞在一起 | another update sequence was found to overlap
+OFST | Offset | 這一段從整份映像檔的哪裡開始，以 4 bytes 為單位 | where this part begins in the image, in units of 4 bytes
+AFI | Active Firmware Info | 紀錄的第一個 byte，說明用的是哪個位置 | the first byte of the log: which slot is used
+CAFS | Current Active Firmware Slot | 現在執行的韌體來自哪個位置 | the slot the running firmware came from
+NAFS | Next Active Firmware Slot | 下次重設之後要用哪個位置，0 表示沒有說 | the slot to be used after the next reset; zero means not stated
+FRS1 | Firmware Revision for Slot 1 | 1 號位置裡的韌體版本 | the version stored in slot 1
+CLR | Controller Level Reset | 重設一個控制器，有好幾種方法可以造成 | a reset of a controller, which several events can cause
+SQID | Submission Queue Identifier | 命令來自哪一條提交佇列 | the submission queue a command came from
+CID | Command Identifier | 命令的編號，由主機指定 | the number the host gives a command
+SGL | Scatter Gather List | 說明資料放在哪幾段記憶體的一種寫法，每段長度可以不同 | a way to describe memory ranges of different lengths
+PF | Physical Function | PCIe 裝置本來的功能 | the original function of a PCIe device
+VF | Virtual Function | 從 PF 分出來、可以給虛擬機用的功能 | a function split from the PF, for example for a virtual machine
+SR-IOV | Single Root I/O Virtualization | 一個 PCIe 裝置假裝成好幾個，分給不同的虛擬機 | one PCIe device appears as several, for different virtual machines
+''')
+add('''
+firmware slot | - | 裝置裡放韌體的位置，最多 7 個，每個放一份 | a place in the device that holds one firmware image; there are up to seven
+domain | - | 裝置內部的一個部分，有自己的電源和狀態；多數 SSD 只有一個 | a part of the device with its own power and state; most SSDs have only one
+doorbell | - | 門鈴暫存器；主機寫它，通知控制器佇列有新進度 | the register a host writes to tell the controller about progress in a queue
+Transport | - | 命令實際怎麼送到裝置，例如經過 PCIe | how commands physically reach the device, for example over PCIe
+multi-path I/O | - | 同一台主機有兩條以上獨立的路，可以到同一個 namespace | one host has two or more independent paths to the same namespace
+namespace sharing | - | 兩台以上的主機，經過不同的控制器使用同一個 namespace | two or more hosts use the same namespace through different controllers
+''')
+add('''
+ULIST | UUID List | 控制器會不會提供 UUID 清單，用來分辨不同廠商定義的內容 | whether the controller provides a list of UUIDs that tell vendor definitions apart
+LSP | Log Specific Parameter | 某些紀錄才用的額外選項 | an extra option that some logs use
+LPOL | Log Page Offset Lower | 從紀錄的哪裡開始讀，低 32 bits | where reading begins in the log, low 32 bits
+LPOU | Log Page Offset Upper | 從紀錄的哪裡開始讀，高 32 bits | where reading begins in the log, high 32 bits
+OT | Offset Type | 上面的起點是幾個 bytes，還是第幾項 | whether the offset counts bytes or entries
+UIDX | UUID Index | 用 UUID 清單裡的第幾個 | which entry of the UUID list is used
+''')
