@@ -4730,7 +4730,7 @@
       "printed_pages": "81",
       "pdf_pages": "107",
       "normative_keyword": "none",
-      "zh_tw": "namespace 位於哪個 Set 內，決定它繼承哪一份 RRL。",
+      "zh_tw": "namespace 在哪一組（NVM Set）裡，就用哪一組的等級。",
       "en": "Figure 67, \"NVM Sets and Associated Namespaces\": The containing NVM Set determines which RRL a namespace inherits.",
       "scope_entry_id": "RRL-BASE-DEPENDENCY",
       "source_keywords": [],
@@ -4761,7 +4761,7 @@
       "printed_pages": "140-142",
       "pdf_pages": "166-168",
       "normative_keyword": "none",
-      "zh_tw": "共同格式先交代欄位位置，FID 12h 再賦予 CDW11／12 專屬含義。",
+      "zh_tw": "每個命令的格子都排在同樣的位置。CDW11 和 CDW12 放什麼，要看是哪一種命令、哪一個設定。",
       "en": "Figure 93, \"Common Command Format\": The common format supplies locations; FID 12h supplies the meanings of CDW11 and CDW12.",
       "scope_entry_id": "RRL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -4796,7 +4796,7 @@
       "printed_pages": "167",
       "pdf_pages": "193",
       "normative_keyword": "none",
-      "zh_tw": "全體範圍重設下，可保存的值回到 saved，沒有 saved 才回 default。",
+      "zh_tw": "等級可以存的裝置，整個 NVM subsystem 一起重設之後，回到存起來的等級；沒有存過，就回到預設。",
       "en": "Figure 126, \"Current Value after Reset with Scope of Entire NVM Subsystem\": A whole-subsystem reset restores a saveable value from saved, or from default when no saved value exists.",
       "scope_entry_id": "RRL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -4821,7 +4821,7 @@
       "printed_pages": "167-168",
       "pdf_pages": "193-194",
       "normative_keyword": "none",
-      "zh_tw": "局部範圍重設下，RRL 所在的 NVM Set／subsystem 欄是維持不變。",
+      "zh_tw": "等級可以存的裝置，只重設一部分的時候，現在的等級不變。",
       "en": "Figure 127, \"Current Value after Reset with Scope of Subset of the NVM Subsystem\": For a subset reset, the NVM Set/subsystem columns retain RRL rather than applying the controller-scope column.",
       "scope_entry_id": "RRL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -4846,7 +4846,7 @@
       "printed_pages": "209",
       "pdf_pages": "235",
       "normative_keyword": "none",
-      "zh_tw": "沒有額外資料結構的 Feature，Get 會忽略 DPTR。",
+      "zh_tw": "讀等級的時候，裝置不看 DPTR，因為沒有另外的資料要放。",
       "en": "Figure 197, \"Get Features – Data Pointer\": Get ignores DPTR when no feature data structure is used; the result can still be in the completion.",
       "scope_entry_id": "RRL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -4883,7 +4883,7 @@
       "printed_pages": "209-210",
       "pdf_pages": "235-236",
       "normative_keyword": "none",
-      "zh_tw": "SEL 讓同一個 FID 分別回答目前、預設、已保存或能力。",
+      "zh_tw": "SEL 選要問哪一個：現在的、預設的、存起來的，或是「能不能改、能不能存」。",
       "en": "Figure 198, \"Get Features – Command Dword 10\": SEL chooses current, default, saved or capability information for the same FID.",
       "scope_entry_id": "RRL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -4920,7 +4920,7 @@
       "printed_pages": "212",
       "pdf_pages": "238",
       "normative_keyword": "none",
-      "zh_tw": "SEL=3 回三個能力 bit，不回等級清單，也不回目前 RRL。",
+      "zh_tw": "SEL 填 3 的時候，回來的是三個「是或不是」，不是等級。",
       "en": "Figure 201, \"Completion Queue Entry Dword 0 when Select is set to 11b\": SEL=3 returns three capability bits, not a level bitmap or the current RRL.",
       "scope_entry_id": "RRL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -4956,7 +4956,7 @@
       "printed_pages": "344-347,371-372",
       "pdf_pages": "370-373,397-398",
       "normative_keyword": "none",
-      "zh_tw": "先讀支援功能的 bit，再用 RRLS 檢查候選等級，最後判斷可用的查詢方式。",
+      "zh_tw": "先問有沒有這個功能，再問支援哪幾級，最後問能不能查預設值、能不能存起來。",
       "en": "Figure 338, \"Identify – Identify Controller Data Structure, I/O Command Set Independent\": Check the feature bit, the candidate level in RRLS, and support for extended Feature selection separately.",
       "scope_entry_id": "RRL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -4993,7 +4993,7 @@
       "printed_pages": "456",
       "pdf_pages": "482",
       "normative_keyword": "none",
-      "zh_tw": "Set Features 的 DPTR 是否有用途，要看該 Feature 有沒有資料結構。",
+      "zh_tw": "DPTR 寫的是「資料放在記憶體哪裡」。要另外附一份資料的設定，才用得到它。",
       "en": "Figure 463, \"Set Features – Data Pointer\": Set Features uses DPTR only when the selected feature requires an attribute data structure.",
       "scope_entry_id": "RRL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -5028,7 +5028,7 @@
       "printed_pages": "457",
       "pdf_pages": "483",
       "normative_keyword": "none",
-      "zh_tw": "FID 與 SV 分別選功能和保存要求，SV 不決定作用範圍。",
+      "zh_tw": "FID 選哪一種設定，SV 選要不要存起來。兩個都不決定影響到誰。",
       "en": "Figure 464, \"Set Features – Command Dword 10\": FID selects the feature and SV requests saving; SV does not select the affected scope.",
       "scope_entry_id": "RRL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -5062,7 +5062,7 @@
       "printed_pages": "458-459",
       "pdf_pages": "484-485",
       "normative_keyword": "none",
-      "zh_tw": "FID 12h 列的 Yes 要連同註腳 2 讀，不能跳過可保存性判斷。",
+      "zh_tw": "FID 12h 這一列寫的 Yes，要連註腳 2 一起讀。",
       "en": "Figure 466, \"Set Features – Feature Identifiers\": The Yes in the FID 12h row is conditional on footnote 2: it applies only to a non-saveable feature.",
       "scope_entry_id": "RRL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -5088,7 +5088,7 @@
       "printed_pages": "473",
       "pdf_pages": "499",
       "normative_keyword": "none",
-      "zh_tw": "CDW11 放目標 Set，不放 namespace 編號，也不放等級。",
+      "zh_tw": "這一格填「要改哪一組」，不是填 namespace，也不是填等級。",
       "en": "Figure 484, \"Read Recovery Level Config – Command Dword 11\": CDW11 identifies the target set, not a namespace or a recovery level.",
       "scope_entry_id": "RRL-BASE-INCLUDE",
       "source_keywords": [
@@ -5119,7 +5119,7 @@
       "printed_pages": "473",
       "pdf_pages": "499",
       "normative_keyword": "none",
-      "zh_tw": "4-bit RRL 是直接的等級代碼；Get 回覆使用同一格式，但位置改在 CQE DW0。",
+      "zh_tw": "這一格直接填等級。讀回來的時候格式一樣，只是放在完成通知裡。",
       "en": "Figure 485, \"Read Recovery Level Config – Command Dword 12\": RRL is a direct four-bit level code; Get reuses its layout in completion DW0.",
       "scope_entry_id": "RRL-BASE-INCLUDE",
       "source_keywords": [
@@ -5150,7 +5150,7 @@
       "printed_pages": "690",
       "pdf_pages": "716",
       "normative_keyword": "none",
-      "zh_tw": "等級增加代表復原量減少，M／O 說明支援要求，不是效能評分。",
+      "zh_tw": "等級數字越大，花在救資料的力氣越少。M 是一定要支援，O 是可以不支援。",
       "en": "Figure 755, \"Read Recovery Level Overview\": Increasing levels mean decreasing recovery; M/O denotes support requirements, not performance scores.",
       "scope_entry_id": "RRL-BASE-INCLUDE",
       "source_keywords": [

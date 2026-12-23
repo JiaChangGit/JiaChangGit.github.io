@@ -150,3 +150,12 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 .nvme-note .route-table tr:target { outline:2px solid var(--accent); outline-offset:-2px; }
 .nvme-note .scope-selection { padding:0 1rem; background:var(--surface); border:1px solid var(--line); border-radius:8px; }
 @media(max-width:900px) { .nvme-note .field-guide { padding:.8rem; } }
+/* On a phone three columns leave a few characters a line: each row becomes a block. */
+@media(max-width:640px) {
+  .nvme-note .field-guide thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .nvme-note .field-guide :is(table,tbody,tr,td) { display:block; width:auto; }
+  .nvme-note .field-guide tr { padding:.75rem .9rem; border-bottom:1px solid var(--line); }
+  .nvme-note .field-guide tr:last-child { border-bottom:0; }
+  .nvme-note .field-guide td, .nvme-note .field-guide td:is(:first-child,:nth-child(2)) { width:auto; padding:.15rem 0; border:0; }
+  .nvme-note .field-guide td:last-child::before { content:attr(data-label) "："; color:var(--accent); font-weight:650; }
+}

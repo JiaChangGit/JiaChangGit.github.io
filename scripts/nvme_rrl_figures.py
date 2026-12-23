@@ -10,7 +10,7 @@ def example(number, takeaway, worked, en):
 
 def group(key, title, relation, numbers, *rows):
     ident = 'rrl-' + key
-    GUIDES[ident] = dict(id=ident, title=title, relation=relation, rows=list(rows))
+    GUIDES[ident] = dict(id=ident, title=title, relation=relation, rows=list(rows), headers=['表裡寫的', '意思', '容易看錯的地方'])
     for number in numbers:
         MEMBERS[number] = ident
 
@@ -23,99 +23,99 @@ def guide(figure):
     return GUIDES[MEMBERS[int(figure['number'])]]
 
 
-example(755, '等級增加代表復原量減少，M／O 說明支援要求，不是效能評分。',
- '若 RRLS=8010h，裝置只支援 4、15；雖然表裡畫了 0～15，不能要求 Level 0。0 提供最多復原的敘述，有「若支援」的前提。',
+example(755, '等級數字越大，花在救資料的力氣越少。M 是一定要支援，O 是可以不支援。',
+ '裝置說自己只支援 4 和 15。表裡雖然畫了 0 到 15，還是不能選 0：「0 最努力」這句話，只有裝置支援 0 的時候才用得上。',
  'Increasing levels mean decreasing recovery; M/O denotes support requirements, not performance scores.')
-group('level-fields', '用支援要求與箭頭，讀懂整張等級總覽',
- '先確認功能受支援，再讀各列的 M／O，最後看復原量的方向。表裡沒有延遲單位或復原次數。', [755],
- ('Level 0～15', '16 個可能等級；數字較高，復原量較少。', '不能把 Level 8 當 8 次重試或 8 ms。'),
- ('O／M', 'O 表示選用；M 表示支援 RRL 時必備。4、15 為 M，其餘為 O。', '即使 Level 0 提供最多復原，也可能沒有實作。'),
- ('Definition：Default／Fast Fail', '4 為預設的一般復原量；15 為最少復原量。', '目前讀回 15 與預設是 4 可以同時成立。'),
- ('向下箭頭：Decreasing Amount of Recovery', '比較的是相對復原量，沒有定義等距、倍數、毫秒或成功率。', '從 4 調到 15，只能說選擇較少復原，不能承諾每次 I/O 快幾倍。'))
+group('level-fields', '從上往下看，就是從盡力救到快點放棄',
+ '先確認裝置有這個功能，再看每一列標的是 M 還是 O，最後看旁邊的箭頭。表裡沒有寫要花多久，也沒有寫會重試幾次。', [755],
+ ('Level 0～15', '十六個等級。數字越大，花的力氣越少。', '8 不是重試 8 次，也不是 8 毫秒。'),
+ ('O 和 M', 'M（mandatory）表示：有這個功能，就一定要支援這一級，只有 4 和 15。其他都是 O（optional），可以不支援。', '0 最努力，但裝置可能沒有這一級。'),
+ ('Default、Fast Fail', '4 是預設，花一般的力氣。15 是快點放棄（Fast Fail），花的力氣最少。', '讀到現在是 15，不表示預設也改了，預設還是 4。'),
+ ('Decreasing Amount of Recovery 的箭頭', '越往下，花的力氣越少。表裡沒有說每一級差多少。', '從 4 改成 15，不能保證每次讀取快幾倍。'))
 
-example(67, 'namespace 位於哪個 Set 內，決定它繼承哪一份 RRL。',
- '原圖的 A1、A2、A3 同在 Set A。若 A 的 RRL 為 15，三者共用 15；Set B 的 B1、B2 不因 A 的設定命令而一起改變。',
+example(67, 'namespace 在哪一組（NVM Set）裡，就用哪一組的等級。',
+ '圖裡的 A1、A2、A3 都在 A 組。A 組設成 15，三個一起用 15；B 組的 B1、B2 不會跟著變。',
  'The containing NVM Set determines which RRL a namespace inherits.')
-group('scope-fields', '從包含關係判斷設定影響',
- '這張圖沒有 bit 欄位；要讀的是外框、namespace 方塊與未配置空間三者的關係。', [67],
- ('NVM Set A／B／C 外框', '各代表一個與其他集合邏輯分開的 NVM 集合；圖上的 A／B／C 是示意名稱。', '實際命令使用 16-bit NVMSETID，不把字母 A 填進命令。'),
- ('NS A1～A3、B1～B2、C1', '每個具有已格式化儲存空間的 namespace 完整位於一個 Set；同 Set 繼承共同屬性。', 'A1 的讀取復原策略與 A2 共用 Set A 的 RRL。'),
- ('Unallocated 區域', '屬於該 Set、但尚未配置給 namespace 的儲存空間。', '之後從 Set A 建立新 namespace，仍繼承 A 的 RRL，不是從灰色區塊取得另一個等級。'))
+group('scope-fields', '看外框，就知道設定會影響誰',
+ '這張圖沒有欄位，看三樣東西就好：外框、框裡的方塊、框裡空著的地方。', [67],
+ ('NVM Set A、B、C 的外框', '一個外框是一組。組和組在邏輯上是分開的。', 'A、B、C 是圖上的名字，命令裡要填的是組的編號（NVM Set Identifier，NVMSETID）。'),
+ ('NS A1～A3、B1～B2、C1', '已經格式化、有儲存空間的 namespace，整個都在同一組裡，並且沿用那一組的設定。', '只想改 A1 做不到，A2、A3 會一起變。'),
+ ('Unallocated', '這一組裡還沒有分給任何 namespace 的空間。', '之後用這塊空間建立新的 namespace，用的還是這一組的等級。'))
 
-example(338, '先讀支援功能的 bit，再用 RRLS 檢查候選等級，最後判斷可用的查詢方式。',
- 'CTRATT 的相關 bits 為 0000000Ch 時，bit 3、2 同為 1，表示有 RRL 與 NVM Sets。RRLS=8011h 可選 0、4、15；ONCS bit 4 若為 0，仍只使用 SEL=0、SV=0。',
+example(338, '先問有沒有這個功能，再問支援哪幾級，最後問能不能查預設值、能不能存起來。',
+ '一顆 SSD 回答：有這個功能，有分組，支援 0、4、15，但不支援進階的讀法。所以可以改成 15，也可以讀回現在的等級，只是不能問它預設值是多少，也不能要求它把設定存起來。',
  'Check the feature bit, the candidate level in RRLS, and support for extended Feature selection separately.')
-group('identify-fields', '同一份 Identify，回答三種不同問題',
- '只讀本篇所需的欄位切片；其他能力 bit 有自己的定義，不能把未在此介紹的 bit 全當保留。位置全部以 Identify Controller 結構起點為準。', [338],
- ('CTRATT bytes 99:96：RRLVLS bit 3', '1 支援 RRL；0 不支援。', '用 (CTRATT >> 3) & 1 判斷，不直接比較整個 CTRATT 是否等於 8。'),
- ('CTRATT：NSETS bit 2', '1 支援 NVM Sets，FID 12h 按 Set 選擇；0 則採 subsystem 範圍。', 'CTRATT=8 的相關 bits 表示有 RRL、沒有 NVM Sets。'),
- ('RRLS bytes 101:100：bits 15:0', '每一 bit 對應同編號等級；支援 RRL 時，bit 4、15 必須為 1。', '11 80 → 8011h；(8011h >> 8) & 1 = 0，Level 8 不受支援。'),
- ('ONCS bytes 521:520：SSFS bit 4', '1 支援非零 SEL／SV；0 不支援這些非零選項。', 'SSFS=1 才繼續用 SEL=3 查本 Feature 的 SVBL；SSFS 本身不等於 SVBL。'))
+group('identify-fields', '一份回覆，回答三個問題',
+ '這幾格都在 Identify Controller 的回覆裡。這裡只列這一篇用得到的，沒有列出來的位元各有自己的意思，不是空的。', [338],
+ ('CTRATT 的 RRLVLS：bytes 99:96，bit 3', '有沒有這個功能。1 是有，0 是沒有。', 'CTRATT 裡還寫著別的能力。只看這一個 bit，不要拿整個數字來比。'),
+ ('CTRATT 的 NSETS：bit 2', '有沒有分組（NVM Set）。1 是有，等級一組一組設；0 是沒有，一個設定管整個 NVM subsystem。', '有等級可以選，不表示一定有分組。'),
+ ('RRLS：bytes 101:100', '支援哪幾級。一共十六個 bit，bit 幾是 1，就支援第幾級。有這個功能的話，bit 4 和 bit 15 一定是 1。', '這是一排開關，不是一個等級的數字。'),
+ ('ONCS 的 SSFS：bytes 521:520，bit 4', '能不能用進階的讀法和存法：查預設值、查存起來的值、查能力，或是要求把設定存起來。0 就都不能用。', '這裡是 1，還不能確定「等級」這個設定可以存，要再用 SEL 填 3 問一次。'))
 
-example(484, 'CDW11 放目標 Set，不放 namespace 編號，也不放等級。',
- 'Set 7 的 CDW11=00000007h；若裝置不支援 NVM Sets，填 0 且本 Feature 忽略此欄，命令影響整個 subsystem。支援 Sets 時 0 是保留識別值，不是全部 Set。',
+example(484, '這一格填「要改哪一組」，不是填 namespace，也不是填等級。',
+ '要改第 7 組，這裡就填 7。裝置沒有分組的話填 0，裝置會忽略這一格，改的是整個 NVM subsystem。有分組的時候，0 是保留的編號，不能拿來代表「全部的組」。',
  'CDW11 identifies the target set, not a namespace or a recovery level.')
-example(485, '4-bit RRL 是直接的等級代碼；Get 回覆使用同一格式，但位置改在 CQE DW0。',
- 'Level 15 在 Set 的 CDW12 填 0000000Fh。成功 Get 且 SEL=0 時，若 CQE DW0 也是 0000000Fh，低 4 bits 表示目前等級 15；這不是 RRLS 的 bit 15 遮罩 8000h。',
+example(485, '這一格直接填等級。讀回來的時候格式一樣，只是放在完成通知裡。',
+ '想要 15 就填 15。成功讀取現在的等級後，看完成通知（Completion Queue Entry，CQE）的第一格，最低的 4 個 bit 是 15，就是第 15 級。不要和「支援哪幾級」的那一排開關搞混。',
  'RRL is a direct four-bit level code; Get reuses its layout in completion DW0.')
-group('target-value-fields', '把目標與新值各自放到正確位置',
- '兩張圖相鄰，但代表兩個不同問題。把 NVMSETID 與 RRL 合在同一個 Dword，會失去正確的欄位語意。', [484,485],
- ('Figure 484：CDW11 bits 15:0', 'NVMSETID 選 Set；bits 31:16 保留。沒有 Set 支援時忽略此欄，主機填 0。', '7 是已存在 Set 的識別碼，不是第 7 個 namespace。'),
- ('Figure 485：Set CDW12 bits 3:0', 'RRL 直接指定 0～15 的某個受支援等級；bits 31:4 保留。', '15 填 Fh；沒有數量減 1 或再加 1 的換算。'),
- ('Figure 485：Get 成功且 SEL≠3', '相同 RRL 格式出現在 CQE DW0；Get 命令的 CDW12 不承載這份回覆。', '讀回值先取 DW0 & Fh，再依查詢的 SEL 說明是目前、預設或已保存。'),
- ('Reserved', '本範例將保留位清 0，不利用它們增加等級範圍或夾帶其他參數。', '0000001Fh 的 bit 4 已落入保留區，不能稱作 Level 31。'))
+group('target-value-fields', '改哪一組、改成幾級，各填一格',
+ '兩張圖排在一起，回答的是不同的問題：一張是對象，一張是新的等級。', [484, 485],
+ ('Figure 484：CDW11 的 NVMSETID，bits 15:0', '要改哪一組。裝置沒有分組的時候填 0，裝置會忽略它。', '這是組的編號，不是 namespace 的編號。'),
+ ('Figure 485：CDW12 的 RRL，bits 3:0', '要改成第幾級。只能填裝置支援的等級。', '15 就填 15，不用加一或減一。'),
+ ('Figure 485：讀取成功時，CQE 的 DW0', '讀回來的等級，格式和上面一樣。SEL 填 3 的時候例外，那時的回答是另一種格式。', '答案在完成通知裡，不在送出去的命令裡。'),
+ ('Reserved', '保留的位元，填 0。', '等級只有 4 個 bit，最大就是 15，不能借旁邊的位元湊出更大的數字。'))
 
-example(93, '共同格式先交代欄位位置，FID 12h 再賦予 CDW11／12 專屬含義。',
- 'CDW11 的 byte offset 為 11×4=44，NVMSETID=7 存在 bytes 45:44；CDW12 從 48 開始，低 4 bits 才是等級。NSID 則在 bytes 7:4，本 Feature 填 0。',
+example(93, '每個命令的格子都排在同樣的位置。CDW11 和 CDW12 放什麼，要看是哪一種命令、哪一個設定。',
+ '改等級的時候，CDW11 填要改哪一組，CDW12 填第幾級。寫 namespace 編號的那一格（NSID）填 0，因為這個設定不屬於單一的 namespace。',
  'The common format supplies locations; FID 12h supplies the meanings of CDW11 and CDW12.')
-example(463, 'Set Features 的 DPTR 是否有用途，要看該 Feature 有沒有資料結構。',
- '本 Feature 的 Set 只要 CDW11 的 Set 編號與 CDW12 的等級，不需要把 Fh 放進一個 buffer 再提供地址。Figure 466 的 FID 12h 列明確標示不使用 data buffer。',
+example(463, 'DPTR 寫的是「資料放在記憶體哪裡」。要另外附一份資料的設定，才用得到它。',
+ '改等級只要兩個數字：哪一組、第幾級，都直接寫在命令裡。所以不用準備記憶體，也不用填位址。Figure 466 也標明，這個設定不用資料緩衝區（data buffer）。',
  'Set Features uses DPTR only when the selected feature requires an attribute data structure.')
-example(464, 'FID 與 SV 分別選功能和保存要求，SV 不決定作用範圍。',
- 'SV=0、FID=12h 得 00000012h；確認可保存後，SV=1 得 80000012h。兩者仍用同一個 CDW11 選 Set，不能藉 SV 改成單一 namespace 設定。',
+example(464, 'FID 選哪一種設定，SV 選要不要存起來。兩個都不決定影響到誰。',
+ '等級這個設定的編號（FID）是 12h。SV 填 1，是請裝置把新的等級另外存一份，前提是裝置支援。影響到的仍然是 CDW11 指定的那一組，不會因為 SV 就變成只管一個 namespace。',
  'FID selects the feature and SV requests saving; SV does not select the affected scope.')
-group('envelope-fields', '命令外框與 FID 12h 參數的接法',
- '本篇只用共同格式中的 NSID、資料指標位置與 CDW10～12；欄位序號不是欄位內的值。', [93,463,464],
- ('NSID：bytes 7:4', '本 Feature 屬 NVM Set 或 subsystem scope，依 §4.4 應填 0；非零會被中止。', '有 A、B 兩個 namespace 共用 Set 7，也仍填 NSID=0、NVMSETID=7。'),
- ('DPTR：bytes 39:24', 'Figure 463 說明 Set 的資料指標；FID 12h 沒有屬性資料結構，因此不用此欄。', '不把等級 Fh 當成記憶體地址。'),
- ('CDW10：bytes 43:40', 'FID bits 7:0；SV bit 31；bits 30:8 保留。', '(1 << 31) | 12h = 80000012h，只在保存條件成立時使用。'),
- ('CDW11／12：bytes 47:44／51:48', '分別放 NVMSETID 與 RRL；其欄位規則見 Figures 484／485 的共同說明。', '相同數值 7 放在 CDW11 是 Set 7，放在 CDW12 則會選 Level 7。'),
- ('SV=1 的必要條件', '需 SSFS 支援及本 Feature 可保存；不可保存時要求 SV=1，回 Feature Identifier Not Saveable。', '收到失敗完成，不能把所要求的 15 當成設定成功的證據。'))
+group('envelope-fields', '命令共同的外框，和這個設定自己的格子',
+ '這一篇只用到外框裡的幾格。CDW（Command Dword）是命令裡 4 個 byte 的一格，後面的數字是第幾格，不是格子裡的值。', [93, 463, 464],
+ ('NSID：bytes 7:4', '寫 namespace 的編號。等級管的是一組或整個 NVM subsystem，所以填 0；填別的值，命令會被中止。', 'A、B 兩個 namespace 都在第 7 組，NSID 還是填 0，7 要填在 CDW11。'),
+ ('DPTR：bytes 39:24', '寫資料放在記憶體的哪裡（Data Pointer）。這個設定沒有另外的資料，所以不用這一格。', '等級不是填在這裡。'),
+ ('CDW10：bytes 43:40', 'FID（bits 7:0）選哪一種設定，SV（bit 31）選要不要存起來，中間的位元保留。', '裝置說可以存，SV 才能填 1。'),
+ ('CDW11、CDW12：bytes 47:44、51:48', '一格填哪一組，一格填第幾級，細節在 Figure 484 和 485。', '同樣是 7，填在 CDW11 是第 7 組，填在 CDW12 就變成第 7 級。'),
+ ('SV 可以填 1 的條件', '兩個都要成立：裝置支援進階的存法（SSFS），而且這個設定可以存。不能存卻要求存，命令會失敗，原因寫著 Feature Identifier Not Saveable。', '命令失敗了，就不能當作等級已經改成 15。'))
 
-example(197, '沒有額外資料結構的 Feature，Get 會忽略 DPTR。',
- '查 RRL 後，主機應讀成功 CQE 的 DW0，不能在一份預先配置但未被使用的 buffer 裡找 Fh。DPTR 沒有資料，不表示 Get 沒有回覆。',
+example(197, '讀等級的時候，裝置不看 DPTR，因為沒有另外的資料要放。',
+ '等級直接寫在完成通知裡。不要去自己準備的記憶體裡找，那裡沒有答案。但那裡沒有資料，不表示裝置沒有回答。',
  'Get ignores DPTR when no feature data structure is used; the result can still be in the completion.')
-example(198, 'SEL 讓同一個 FID 分別回答目前、預設、已保存或能力。',
- 'SSFS=1 時，FID12h 搭配 SEL=0／1／2／3，CDW10 依序是 00000012h、00000112h、00000212h、00000312h。只改這個選擇，就會改變回覆的問題或格式。',
+example(198, 'SEL 選要問哪一個：現在的、預設的、存起來的，或是「能不能改、能不能存」。',
+ '同樣問等級，SEL 填 0 是現在的等級，1 是預設，2 是存起來的，3 是問能力。要填 1 到 3，得先確認裝置支援進階的讀法。',
  'SEL chooses current, default, saved or capability information for the same FID.')
-example(201, 'SEL=3 回三個能力 bit，不回等級清單，也不回目前 RRL。',
- 'DW0=5 時，bit 2、0 為 1：可變更且可保存，NSSPEC=0。把 5 解讀成 Level 5 會用錯格式；讀目前值必須另送 SEL=0。',
+example(201, 'SEL 填 3 的時候，回來的是三個「是或不是」，不是等級。',
+ '裝置回答：可以改、可以存、不是每個 namespace 各自設定。這三個答案合起來的數字剛好是 5，但不是第 5 級。要知道現在是第幾級，得再問一次，SEL 填 0。',
  'SEL=3 returns three capability bits, not a level bitmap or the current RRL.')
-group('readback-fields', '先用 SEL 選格式，再解讀回傳欄位',
- 'Figure 198 是送出的命令；Figure 201 是 SEL=3 的回覆。SEL≠3 的成功回覆則回到 Figure 485 的 RRL 格式。', [197,198,201],
- ('Get CDW10：SEL bits 10:8、FID bits 7:0', 'SEL=0 current、1 default、2 saved、3 capabilities；4～7 保留，高位 31:11 保留。', 'SEL3 的 3 需左移 8 bits，不是把 FID 從 12h 改成 15h。'),
- ('Get CDW11／DPTR', 'CDW11 沿用 NVMSETID 指定目標；DPTR 因無資料結構而忽略。', '同一 Set 的設定與讀回，都使用相同 NVMSETID。'),
- ('能力 DW0：CHANG bit 2', '1 表示有可變更值；0 表示值不可變更。', '它不表示支援 RRL Level 2。'),
- ('能力 DW0：NSSPEC bit 1', '1 表示 namespace scope；0 不能自行推成 controller scope。', '本 Feature 的 Set／subsystem 範圍仍由 NSETS 與主範圍定義決定。'),
- ('能力 DW0：SVBL bit 0；31:3 保留', '1 可保存；0 不可保存。讀 saved 卻沒有 saved 值時，回 default。', '能力值 4 表示可變更但不可保存；current 值 4 才表示 Level 4。'))
+group('readback-fields', '先看問的是什麼，再看回答',
+ 'Figure 198 是送出去的問題，Figure 201 是 SEL 填 3 時的回答。SEL 填其他值的回答，要看 Figure 485。', [197, 198, 201],
+ ('CDW10 的 SEL（bits 10:8）和 FID（bits 7:0）', 'SEL 選要問什麼：0 現在的，1 預設的，2 存起來的，3 能力，4 到 7 保留。FID 選哪一種設定。', '想問別的只改 SEL，FID 不變。'),
+ ('CDW11 和 DPTR', 'CDW11 一樣填哪一組。DPTR 會被忽略。', '改的是第 7 組，讀的時候也要填 7，不然讀到的是別組。'),
+ ('回答裡的 CHANG：bit 2', '1 是這個設定可以改，0 是不能改。', '它的位置是 bit 2，和第 2 級沒有關係。'),
+ ('回答裡的 NSSPEC：bit 1', '1 是每個 namespace 各自設定。0 只表示不是這樣，沒有說是哪一種範圍。', '看到 0，不能就當成是整個 controller。等級管的是一組或整個 NVM subsystem。'),
+ ('回答裡的 SVBL：bit 0', '1 是可以存，0 是不能存。沒有存過，卻去問存起來的值，回來的是預設值。', '問能力得到 4，意思是可以改、不能存；問現在的等級得到 4，才是第 4 級。'))
 
-example(466, 'FID 12h 列的 Yes 要連同註腳 2 讀，不能跳過可保存性判斷。',
- '不可保存的 FID 12h：Yes 表示目前值跨 power cycle 與 reset 保留。可保存的 FID 12h：這一欄不用，改查 current／saved 與適用重設表。',
+example(466, 'FID 12h 這一列寫的 Yes，要連註腳 2 一起讀。',
+ '等級不能存的裝置，Yes 的意思是：斷電或重設之後，現在的等級還在。能存的裝置，這一欄不算數，要看存起來的那一份，再查後面兩張重設的表。',
  'The Yes in the FID 12h row is conditional on footnote 2: it applies only to a non-saveable feature.')
-example(126, '全體範圍重設下，可保存的值回到 saved，沒有 saved 才回 default。',
- '可保存的 RRL 在 Set 7 目前為 15、saved 為 4。若這次重設符合 Figure 126 的整個 subsystem 條件，結果是 current=4，不是維持最後一次 SV=0 的 15。',
+example(126, '等級可以存的裝置，整個 NVM subsystem 一起重設之後，回到存起來的等級；沒有存過，就回到預設。',
+ '第 7 組現在是 15，存起來的是 4。整個 NVM subsystem 一起重設之後，現在的等級變回 4，不會留在 15。',
  'A whole-subsystem reset restores a saveable value from saved, or from default when no saved value exists.')
-example(127, '局部範圍重設下，RRL 所在的 NVM Set／subsystem 欄是維持不變。',
- '可支援多控制器的 subsystem 只對其中一個控制器做 Controller Level Reset，適用本表；current=15 的共用 RRL 維持 15，不因該控制器重設而套用 controller-scope 欄的恢復規則。',
+example(127, '等級可以存的裝置，只重設一部分的時候，現在的等級不變。',
+ '一個 subsystem 裡有兩個 controller，只重設其中一個。第 7 組的等級是共用的，現在是 15，重設後還是 15。不要看成左邊的 controller 欄，那一欄講的是只屬於 controller 的設定。',
  'For a subset reset, the NVM Set/subsystem columns retain RRL rather than applying the controller-scope column.')
-group('reset-fields', '先選能力與重設範圍，再讀交叉儲存格',
- '先看 FID 12h 是否可保存。不可保存的持續性由 Figure 466 與 §4.4 直接決定；可保存者再用 Figures 126／127 的對應欄。', [466,126,127],
- ('Figure 466：Feature Identifier／Uses Data Buffer／Scope', '只取 FID12h 這列：不使用 buffer，範圍為 NVM Set 或 NVM subsystem。', '不能因為 Set 命令經某個控制器送出，就改讀 controller scope。'),
- ('Figure 466：Current Setting Persists／註腳 2', 'Yes 只適用不可保存的 Feature；可保存者不用此欄。', '不可保存且目前為 15，跨 power cycle 與 reset 仍保留 15。'),
- ('Figure 126：Saveable 列', '適用全體範圍重設；所有 Feature scope 的此列都回 saved，無 saved 回 default，除非另有規定。', '目前 15、saved 4 → current 4。'),
- ('Figure 127：Saveable 列 × NVM Set／NVM subsystem 欄', '適用局部範圍重設；這兩欄維持 current，除非另有規定。', '目前 15、saved 4 → current 15；不能誤讀左側 controller 欄。'),
- ('兩張重設表的另一列', 'Non-saveable and non-persistent 同時要求不可保存與不具持續性；FID12h 的不可保存分支具持續性，不符合這一列。', '不可只看到 Non-saveable，就忽略後面 and non-persistent 而套用預設值。'),
- ('表格適用的配置與事件', 'Figure126：單控制器的 Controller Level Reset，或覆蓋整個 subsystem 的適用 NVM Subsystem Reset。Figure127：多控制器的 Controller Level Reset，或多 domain 中未覆蓋全體的 NVM Subsystem Reset。', '先寫出裝置配置與重設覆蓋範圍，再查結果；配置不是重設後的值。'))
+group('reset-fields', '重設之後還在不在：先看能不能存，再看重設多大',
+ '等級不能存的裝置，看 Figure 466。能存的裝置，整個一起重設看 Figure 126，只重設一部分看 Figure 127。', [466, 126, 127],
+ ('Figure 466：Uses Data Buffer 和 Scope', '只看 FID 12h 那一列：不用另外的資料，管的是一組或整個 NVM subsystem。', '命令是送給某個 controller 的，不表示只影響那一個 controller。'),
+ ('Figure 466：Current Setting Persists 和註腳 2', 'Yes 只用在不能存的設定，意思是斷電、重設之後都還在。能存的設定不看這一欄。', '不能存，而且現在是 15：斷電再開，還是 15。'),
+ ('Figure 126：Saveable 那一列', '整個一起重設時用。回到存起來的值，沒有存過就回到預設，除非規格另外有說。', '現在 15，存的是 4：重設後是 4。'),
+ ('Figure 127：Saveable 那一列，NVM Set 和 NVM subsystem 兩欄', '只重設一部分時用。現在的值不變，除非規格另外有說。', '現在 15，存的是 4：重設後還是 15。'),
+ ('兩張表的另一列：Non-saveable and non-persistent', '給「不能存，而且重設後不保留」的設定。等級就算不能存，重設後也會保留，所以不屬於這一列。', '只看到 Non-saveable 就套用這一列，會誤以為等級變回預設。'),
+ ('哪一種重設，看哪一張表', 'Figure 126：只支援一個 controller 時重設它，或是整個 NVM subsystem 一起重設。Figure 127：能支援兩個以上 controller 時的 controller 重設（Controller Level Reset），或是 subsystem 分成好幾個 domain，而重設沒有涵蓋全部。', '先弄清楚能支援幾個 controller、這次重設到哪裡，再翻表。'))
 
 
 # Source slices are deliberately narrower than the surrounding sections.

@@ -161,14 +161,15 @@ class Reading:
         self.used_claims.add(c["id"])
         return f'<!-- claim:{c["id"]} -->\n' + self.paragraph(c[text_key(self.lang)]) + self.source([c])
 
-    def table(self, headers, rows, caption="", labelledby="", terms=True):
+    def table(self, headers, rows, caption="", labelledby="", terms=True, stack=False):
         if not rows:
             return ""
         out = ['<div class="table-wrap"><table'+(' aria-labelledby="'+esc(labelledby)+'"' if labelledby else '')+'>']
         if caption:
             out.append('<caption>' + esc(caption) + '</caption>')
         out += ['<thead><tr>' + ''.join('<th scope="col">' + esc(c) + '</th>' for c in headers) + '</tr></thead><tbody>']
-        out += ['<tr>' + ''.join('<td>' + esc(c) + '</td>' for c in row) + '</tr>' for row in rows]
+        # stack: on a narrow screen each row becomes a block, and the last cell shows its heading again
+        out += ['<tr>' + ''.join('<td' + (' data-label="' + esc(h) + '"' if stack else '') + '>' + esc(c) + '</td>' for h, c in zip(headers, row, strict=True)) + '</tr>' for row in rows]
         out.append('</tbody></table></div>')
         return ''.join(out) + (self.terms(' '.join(' '.join(row) for row in rows)) if terms else '')
 
@@ -206,7 +207,7 @@ class Reading:
         heading_id = 'fields-heading-'+guide['id']
         out = ['<section class="field-guide" id="fields-'+guide['id']+'"><h4 id="'+heading_id+'">'+esc(guide['title'])+'</h4>']
         out.append(self.paragraph(guide['relation']))
-        out.append(self.table(guide.get('headers', ['一起判讀的欄位或標示','如何共同決定操作或結果','帶入情境後怎麼讀']), guide['rows'], labelledby=heading_id))
+        out.append(self.table(guide.get('headers', ['一起判讀的欄位或標示','如何共同決定操作或結果','帶入情境後怎麼讀']), guide['rows'], labelledby=heading_id, stack=True))
         out.append('<nav class="figure-crossrefs" aria-label="對照本組規格圖表">'+''.join('<a href="#figure-'+item['id']+'">'+labels[item['source_id']]+' '+item['number']+'</a>' for item in related)+'</nav>')
         out.append(self.source([self.by_id[item['id']+'-CLAIM'] for item in related]))
         out.append('</section>')
@@ -419,7 +420,7 @@ class Reading:
             return '\n'.join(out)
         out.append('<section id="figure-reading"><h2><span class="section-number">' + str(len(self.modules)+1).zfill(2) + '</span> ' + pair(self.lang, '讀懂本篇的規格圖表', 'Reading the specification figures') + '</h2>')
         out.append(self.paragraph(pair(self.lang,
-            '以下依概念整理規格中的圖表。每組先說明讀取順序與要判斷的問題，接著列出各圖的欄位或行為說明。可以由正文的連結跳到對應組別，也可以用這一節檢查自己能否把欄位連回完整操作。',
+            '前面講的內容，在規格裡分散在好幾張圖表。這一節告訴你每張圖表在回答什麼問題、先看哪裡、哪裡容易看錯。打算自己翻規格的時候再讀，第一次讀可以跳過。',
             'The specification figures below are grouped by concept. Each group explains the reading order and question to resolve, followed by the fields or behavior described by each figure. Follow links from the lessons or use this section to connect fields to complete operations.')))
         for index, module in enumerate(self.modules, 1):
             if not groups[module['id']]:

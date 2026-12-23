@@ -56,9 +56,9 @@ class ReadRecoveryLevelReportTest(unittest.TestCase):
         for sel in range(4):
             cdw10=(sel<<8)|0x12
             self.assertEqual(((cdw10>>8)&7,cdw10&255),(sel,0x12))
-            self.assertIn(f'{cdw10:08X}h',html)
-        save=(1<<31)|0x12
-        self.assertIn(f'{save:08X}h',html)
+        # The figure section gives the positions and the meanings in words, without encoded values.
+        for words in ['SEL（bits 10:8）和 FID（bits 7:0）','0 現在的，1 預設的，2 存起來的，3 能力','SV（bit 31）選要不要存起來']:
+            self.assertIn(words,html)
 
     def test_each_figure_has_unique_teaching_and_a_real_field_home(self):
         from scripts.nvme_rrl_figures import guide,lesson
