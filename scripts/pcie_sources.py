@@ -19,13 +19,14 @@ from scripts.build_pcie_course import chapters
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / '.ai/pcie-course/evidence.json'
-OFFSET = {'B': 0, 'P': 0, 'V': 26}  # PDF page minus printed page
+OFFSET = {'B': 0, 'P': 0, 'V': 26, 'F': 0}  # PDF page minus printed page
 
 
 def registered() -> dict[str, dict]:
     nvme = json.loads((ROOT / '.ai/nvme-report/source-register.json').read_text(encoding='utf-8'))['sources']
     pcie = json.loads((ROOT / '.ai/pcie-course/source-register.json').read_text(encoding='utf-8'))['sources']
-    return {'B': next(source for source in pcie if source['id'] == 'PCIE-BASE-6.0'), 'V': nvme[0], 'P': nvme[2]}
+    by_id = {source['id']: source for source in pcie}
+    return {'B': by_id['PCIE-BASE-6.0'], 'V': nvme[0], 'P': nvme[2], 'F': by_id['PCI-FW-3.3']}
 
 
 def cited() -> dict[str, dict]:
@@ -44,7 +45,7 @@ def find(label: str, item: dict, pages: list[str]) -> str:
     parts = item['section'].split('.')
     names = [item['section']] + (['.'.join(parts[:n]) for n in range(2, len(parts))] if item['doc'] != 'B' else [])
     heading = '|'.join(re.escape(name) for name in names)
-    if not any(re.search(rf'^\W*(?:{heading})\.?\s+[A-Z0-9]', page, re.M) for page in pages[:last]):
+    if not any(re.search(rf'^\W*(?:{heading})\.?\s+[A-Z0-9_]', page, re.M) for page in pages[:last]):
         raise ValueError(f'{label}: no heading of this section up to the cited page')
     return hashlib.sha256(re.sub(r'\s+', ' ', text).strip().encode()).hexdigest()
 

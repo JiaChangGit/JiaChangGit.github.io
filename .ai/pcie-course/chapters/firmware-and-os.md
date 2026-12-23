@@ -31,12 +31,13 @@ caption 圖 1：韌體做完第 1 步並沒有消失。情境裡的錯誤，就�
 === 開機：韌體先做一部分
 通電之後，作業系統還躺在 SSD 裡，沒有人能執行它。所以韌體要先把路走通：訓練連線、找到裝置、分配位址，再用自己的 NVMe 驅動程式把作業系統讀出來。
 
-它只需要做到能開機，不保證每一個裝置都設定好。所以作業系統接手之後，通常會自己再走一遍整棵樹（第 1 章），沒有位址的就補上。
+它只需要做到能開機：主機端的橋、開機和顯示畫面要用的裝置，以及通往它們的路。其他裝置可以先不管。所以作業系統接手之後，不能當作每個裝置都設好了。它可以自己再走一遍整棵樹（第 1 章），把沒有位址的補上，也可以等用到時再設定。怎麼知道韌體設好了沒有？看裝置的位址開關有沒有打開。
 
 這也解釋了一種狀況：韌體的設定畫面看得到 SSD，作業系統卻看不到，或是反過來。兩邊是各找各的，用的驅動程式也不同。
 
 @ B §7.2.2 907 | 韌體要告訴作業系統設定空間在哪
 @ B §5.4.1 624 | 韌體設好的，作業系統可以保留或改掉
+@ F §3.5 34 | 韌體只保證哪些裝置，怎麼看出設好了
 
 === 交接：先給一張地圖
 作業系統不可能自己猜出主機板怎麼接。韌體用一組表格告訴它，其中和 PCIe 有關的有兩件事：
@@ -46,11 +47,14 @@ caption 圖 1：韌體做完第 1 步並沒有消失。情境裡的錯誤，就�
 | 設定空間從哪個位址開始、包括哪些 Bus | 讀寫每個裝置的設定空間（第 3 章） | 某些 Bus 上的裝置全部不見 |
 | 哪些位址可以分給裝置 | 分配 BAR 和橋的視窗（第 3 章） | 有裝置，但是分不到位址 |
 
-這兩個範圍用途不同，不能混用。設定空間的那一段，不能拿來分給裝置當 BAR。
+這兩個範圍用途不同，不能混用。設定空間的那一段要另外保留，不能拿來分給裝置當 BAR。
 
 所以一整群裝置一起不見時，不要先懷疑每個裝置。先看它們是不是在同一段 Bus，再看韌體有沒有更新。
 
 @ B §7.2.2 907 | 大小和起點由誰決定
+@ F §4.1.2 T4-3 42 | 設定空間從哪裡開始、包括哪些 Bus
+@ F §4.1.2 T4-2 41 | 兩段位址為什麼不能混用
+@ F §3.5 35 | 哪些位址可以分給裝置
 
 === 誰管哪個功能，要先談
 熱插拔、錯誤記錄、DPC、省電，都是兩邊都會做的事。兩邊同時做就會打架。例如韌體把錯誤記號清掉了，作業系統來看時什麼都沒有。
@@ -68,24 +72,33 @@ line 590 104 170 128 arrow
 text 380 138 "2 這幾項可以，其他的不行" middle
 line 170 166 590 190 arrow accent
 text 380 162 "3 那我正式接手這幾項" middle accent
-text 158 216 "只碰答應的" end
+text 158 216 "只改答應的" end
 text 602 216 "放手，不再改這幾項"
-caption 圖 2：先試問，再正式接手。沒有答應的，作業系統不能碰。
+caption 圖 2：規格建議先試問，雙方說定了再正式接手。沒有答應的，作業系統不能去改。
 ```
 
-有三點容易誤會：
+有幾點容易誤會：
 
 - 沒有答應，不表示硬體沒有這個功能。暫存器還在，也讀得到，只是輪不到作業系統去改。
 - 答應了，也不表示每個裝置都有。作業系統還是要一個一個查。
 - 有些功能要一起給。例如 DPC 切斷連線的條件，用的是錯誤記錄的設定。韌體留著 DPC，就要連錯誤記錄一起留著。
+- 答應過的，這次開機內不能收回。韌體不能要回去，作業系統也沒有辦法退還。
+- 電腦完全沒有提供 _OSC，不等於隨便用。作業系統要當作全部都不行。
+
+DPC 有例外。韌體管 DPC 時，連線切斷之後，韌體可以通知作業系統一起收拾。從通知開始，到作業系統回報結果為止，作業系統可以清掉那個埠的幾種錯誤記號，韌體這時反而不能動。
 
 每台機器談的結果可能不同，同一台機器更新韌體之後也可能不同。
 
-這一節講 _OSC 的規則，出自 PCI Firmware Specification 3.3，沿用這門課舊版的核對紀錄，這次沒有重新對原文。下面列的是 PCIe 規格裡能對到的部分。
+_OSC 的規則寫在另一份規格，PCI Firmware 3.3。它參考的是 PCIe Base 5.0，比這門課用的 6.0 早一版。
 
 @ B §I.1 1589 | 熱插拔和錯誤記錄都要先問
 @ B §6.7.5 741 | 作業系統會做，韌體就要停手
 @ B §5.4.1 624 | 省電也可能不給
+@ F §4.5.2.1 59 | 先試問，不會動到硬體
+@ F §4.5.2.4 60 | 哪些功能要一起給
+@ F §4.5.2.3 59 | 答應過的不能收回
+@ F §4.5.1 49 | 沒有提供 _OSC 時怎麼辦
+@ F §4.5.1 56 | DPC 的例外
 
 === 韌體先處理：為什麼作業系統不知道
 伺服器常常選擇由韌體先處理錯誤，叫 firmware first。它有好處：韌體知道是主機板上的哪一格，能點亮那一格的燈，也能通知管理畫面，作業系統當掉了也照樣記錄。
@@ -98,6 +111,7 @@ DPC 也可以這樣分。連線切斷之後，埠可以用一種特別的訊息�
 
 @ B §6.2.11.2 698 | DPC 可以先通知韌體
 @ B §6.7.4.2 738 | 熱插拔也可以由韌體先設定
+@ F §4.6.12 85-86 | 韌體管 DPC 時，兩邊各做什麼
 
 === 卡片可以自己帶程式：Expansion ROM
 韌體不可能認識每一種卡。所以卡片可以自己帶一段開機時用的程式，放在 Expansion ROM 裡。韌體把它讀出來執行，就會用這張卡了。一般的 NVMe SSD 不需要，因為現在的韌體大多自己會。
@@ -122,13 +136,14 @@ ROM 是會被執行的程式，所以要問能不能相信。有的裝置會自�
 | 一整群裝置不見 | 地圖有沒有包括那段 Bus | 韌體給的表格 |
 | 更新韌體之後行為變了 | 談的結果是不是不同 | 比較前後兩次的開機紀錄 |
 
-作業系統沒有權限時，不要自己去改暫存器。改了也許暫時有用，但是韌體不知道，下一次處理時就會用錯的狀態。
+作業系統沒有權限時，不要自己去改暫存器。改了也許暫時有用，但是韌體不知道，下一次處理時可能還照舊的狀態做。
 
 @ B §6.7.5 741 | 交接要有明確的方法
 
 --- confuse
 開機完成，韌體就沒事了 | 談好由它管的功能，它會一直管
 讀得到暫存器，就可以改 | 要先談到控制權
+韌體隨時可以把控制權要回去 | 答應過的，這次開機內不能收回
 作業系統沒有錯誤記錄，就是沒有錯 | 可能由韌體處理了，要看兩邊
 韌體的設定畫面看得到 SSD，作業系統就一定看得到 | 兩邊各找各的，驅動程式也不同
 ROM 檢查結果是「內容有效」，就可以信任 | 有效只表示完整，信任要另外檢查
@@ -145,8 +160,9 @@ SSD 在韌體的畫面裡看得到，開機也正常，作業系統裝好之後�
 韌體先把路走通，讓機器能開機；作業系統接手之後，自己再找一遍裝置。
 
 - 交接時，韌體給一張地圖：設定空間在哪裡、哪些位址可以分給裝置。一整群裝置不見，先查地圖。
-- 熱插拔、錯誤記錄、DPC、省電，要先談好誰管。作業系統先問，只碰答應的部分。
-- 沒有答應，不表示硬體沒有；答應了，也不表示每個裝置都有。
+- 熱插拔、錯誤記錄、DPC、省電，要先談好誰管。作業系統先問，只改答應的部分。
+- 沒有答應，不表示硬體沒有；答應了，也不表示每個裝置都有。答應過的，這次開機內不能收回。
+- 電腦完全沒有提供 _OSC，就當作全部都不行。
 - 有些伺服器由韌體先處理錯誤。作業系統的記錄是空的，不等於沒有錯，管理畫面也要看。
 - 卡片可以在 Expansion ROM 裡帶開機用的程式。讀完要關掉。內容完整不等於可以信任。
 
@@ -156,8 +172,9 @@ SSD 在韌體的畫面裡看得到，開機也正常，作業系統裝好之後�
 Firmware clears the way so that the machine can boot. The operating system then takes over and looks for the devices again on its own.
 
 - At the hand-over, firmware provides a map: where configuration space is, and which addresses may be given to devices. When a whole group of devices is missing, check the map first.
-- Hot-plug, error records, DPC and power saving need an agreement on who is in charge. The operating system asks first and touches only what was granted.
-- A refusal does not mean that the hardware lacks the feature. A grant does not mean that every device has it.
+- Hot-plug, error records, DPC and power saving need an agreement on who is in charge. The operating system asks first and changes only what was granted.
+- A refusal does not mean that the hardware lacks the feature. A grant does not mean that every device has it. What was granted cannot be taken back during the same boot.
+- When the computer offers no _OSC at all, treat everything as refused.
 - On some servers firmware handles errors first. An empty record in the operating system does not mean that there was no error; look at the management console too.
 - A card can bring its own boot program in an Expansion ROM. Switch the ROM off after reading it. Complete content is not the same as trusted content.
 

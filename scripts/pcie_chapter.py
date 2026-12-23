@@ -22,13 +22,13 @@ import re
 
 from scripts import nvme_qa_volume as base
 
-SOURCES = {'B': 'PCIe Base 6.0', 'P': 'NVMe over PCIe Transport 1.4', 'V': 'NVMe Base 2.4'}
+SOURCES = {'B': 'PCIe Base 6.0', 'P': 'NVMe over PCIe Transport 1.4', 'V': 'NVMe Base 2.4', 'F': 'PCI Firmware 3.3'}
 E = html.escape
 
 
 def parse_source(line: str) -> dict:
     place, look, *words = (cell.strip() for cell in line[2:].split(' | '))
-    match = re.fullmatch(r'([BPV]) §([0-9A-Z.]+)(?: ([FT])([0-9-]+))? (\d+)(?:-(\d+))?', place)
+    match = re.fullmatch(r'([BPVF]) §([0-9A-Z.]+)(?: ([FT])([0-9-]+))? (\d+)(?:-(\d+))?', place)
     if not match:
         raise ValueError(f'Unreadable source: {line!r}')
     doc, section, kind, number, start, end = match.groups()

@@ -16,7 +16,7 @@ spec_series: "pcie"
 <div class="nvme-quickref nvme-qa spec-teaching qv" data-spec-series="pcie">
 <nav class="qv-top" aria-label="課程與版本"><a href="/DOCS/pcie-course/index.html">課程總覽</a><a href="/DOCS/pcie-course/firmware-and-os.html">詳細版（圖解和規格出處）</a><a href="/pcie/firmware-and-os/en/">English</a></nav>
 <main id="content"><section class="qv-question"><p>韌體先把路走通，讓機器能開機；作業系統接手之後，自己再找一遍裝置。</p>
-<ul><li>交接時，韌體給一張地圖：設定空間在哪裡、哪些位址可以分給裝置。一整群裝置不見，先查地圖。</li><li>熱插拔、錯誤記錄、DPC、省電，要先談好誰管。作業系統先問，只碰答應的部分。</li><li>沒有答應，不表示硬體沒有；答應了，也不表示每個裝置都有。</li><li>有些伺服器由韌體先處理錯誤。作業系統的記錄是空的，不等於沒有錯，管理畫面也要看。</li><li>卡片可以在 Expansion ROM 裡帶開機用的程式。讀完要關掉。內容完整不等於可以信任。</li></ul>
+<ul><li>交接時，韌體給一張地圖：設定空間在哪裡、哪些位址可以分給裝置。一整群裝置不見，先查地圖。</li><li>熱插拔、錯誤記錄、DPC、省電，要先談好誰管。作業系統先問，只改答應的部分。</li><li>沒有答應，不表示硬體沒有；答應了，也不表示每個裝置都有。答應過的，這次開機內不能收回。</li><li>電腦完全沒有提供 _OSC，就當作全部都不行。</li><li>有些伺服器由韌體先處理錯誤。作業系統的記錄是空的，不等於沒有錯，管理畫面也要看。</li><li>卡片可以在 Expansion ROM 裡帶開機用的程式。讀完要關掉。內容完整不等於可以信任。</li></ul>
 <p>更新韌體之後行為變了，先比較前後兩次談的結果。</p></section></main>
 </div>
 <script>
