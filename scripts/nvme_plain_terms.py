@@ -201,3 +201,33 @@ CQID | Completion Queue Identifier | 結果要送到哪一條完成佇列 | the 
 QID | Queue Identifier | 佇列的編號 | the number of the queue
 QSIZE | Queue Size | 佇列有幾格，從 0 算起 | the number of entries, counted from zero
 ''')
+
+# Namespaces and their management
+add('''
+NSZE | Namespace Size | namespace 有多少個區塊可以編號，主機能用的位址就到這裡 | how many blocks can be addressed in a namespace
+NCAP | Namespace Capacity | 最多可以真的占用多少個區塊 | how many blocks can be allocated at most
+NUSE | Namespace Utilization | 現在已經占用多少個區塊 | how many blocks are allocated now
+NSFEAT | Namespace Features | Identify Namespace 裡的一個欄位，列出這個 namespace 有哪些特性 | a field of Identify Namespace listing features of the namespace
+THINP | Thin Provisioning | 精簡配置：可以宣稱的空間比真的準備的還大 | the namespace may appear larger than the space reserved for it
+NMS | Namespace Management Supported | OACS 裡的一個 bit，說支不支援建立和刪除 namespace | a bit in OACS for creating and deleting namespaces
+CSI | Command Set Identifier | 這個 namespace 用哪一套命令，一般讀寫區塊的那一套是 0 | which command set the namespace uses; zero is the ordinary block command set
+DPTR | Data Pointer | 命令裡的欄位，寫著資料在主機記憶體的哪裡 | the field of a command with the place of the data in host memory
+PRP | Physical Region Page | 說明資料在哪幾頁記憶體的一種寫法 | one way to describe which memory pages hold the data
+FLBAS | Formatted LBA Size | 選擇區塊格式，也就是一塊多大、附加資料多少 | selects the block format: how large a block is and how much metadata it has
+DPS | End-to-end Data Protection Type Settings | 要不要在每塊資料旁邊放保護資訊，放哪一種 | whether protection information accompanies every block, and which type
+NMIC | Namespace Multi-path I/O and Namespace Sharing Capabilities | 這個 namespace 能不能給好幾個控制器共用 | whether several controllers may share the namespace
+ANA | Asymmetric Namespace Access | 同一個 namespace 從不同控制器走，速度或可用狀態可以不同 | access to one namespace may differ between controllers
+ANAGRPID | ANA Group Identifier | 這個 namespace 屬於哪一個 ANA 群組 | the ANA group of the namespace
+ENDGID | Endurance Group Identifier | 耐用度群組的編號；一個群組共用磨損和備用空間 | the number of the endurance group, which shares wear and spare space
+LBSTM | Logical Block Storage Tag Mask | 保護資訊裡的標籤，比對時要看哪幾個 bit | which bits of the storage tag are compared
+LBAFEE | LBA Format Extension Enable | 主機說自己認得比較新的區塊格式 | the host says that it knows the extended block formats
+STS | Storage Tag Size | 保護資訊裡的標籤有幾個 bit | the size of the storage tag in bits
+FDP | Flexible Data Placement | 寫入時由主機指定放在一起的資料，減少裝置內部搬移 | the host says which data belongs together, so that the device moves less data
+NPHNDLS | Number of Placement Handles | 建立時附上幾個放置代號（搭配 FDP） | how many placement handles are given at creation, for FDP
+NSG | Namespace Size Granularity | 大小最好是多少 bytes 的倍數 | the size should be a multiple of this many bytes
+NCG | Namespace Capacity Granularity | 容量最好是多少 bytes 的倍數 | the capacity should be a multiple of this many bytes
+MAXDNA | Maximum Domain Namespace Attachments | 一個區域裡，所有控制器加起來最多附加幾次 | the most attachments of all controllers in a domain together
+MAXCNA | Maximum I/O Controller Namespace Attachments | 一個控制器最多附加幾個 namespace | the most namespaces attached to one controller
+RDNCS | Restore Default Namespace Configuration Supported | 支不支援恢復出廠的 namespace 配置 | whether the default namespace configuration can be restored
+DNCS | Default Namespace Configuration Status | 現在是不是出廠的 namespace 配置 | whether the namespaces are in the default configuration
+''')
