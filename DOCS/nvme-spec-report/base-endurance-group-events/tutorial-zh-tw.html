@@ -179,7 +179,7 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>從大到小的三層</h3>
-<h4>為什麼要分群</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="01.02">01.02.</span><span class="paragraph-text">快閃記憶體每寫一次就磨損一點。裝置會把寫入平均分散到各處，讓大家一起變老，這叫 wear leveling。分群之後，這件事在每一群裡各做各的，一個客戶寫得多，不會拖累別人。</span></p>
+<h4>為什麼要分群</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="01.02">01.02.</span><span class="paragraph-text">快閃記憶體每寫一次就磨損一點。裝置會把寫入平均分散到各處，讓大家一起變老，這叫 wear leveling。分群之後，磨損一群一群分開管理、分開計算，哪一群被寫得多，看得出來。</span></p>
 <h4>群組裡有 NVM Set</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="01.03">01.03.</span><span class="paragraph-text">看圖 2。同一群的幾個 NVM Set 一起計算磨損。每個 NVM Set 只屬於一個群組。</span></p>
 <h4>編號要對</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="01.04">01.04.</span><span class="paragraph-text">群組編號（ENDGID）在整顆裝置裡不會重複，0 不能用。三種編號長得都像小數字，拿錯一種，可能讀到別人的資料。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>ENDGID</dt><dd>Endurance Group Identifier。耐用度群組的編號；一個群組共用磨損和備用空間。</dd></div></dl>
 <aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="01.05">01.05.</span><span class="paragraph-text">先說清楚是哪一群，再看數字。</span></p></aside></div>

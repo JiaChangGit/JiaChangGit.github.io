@@ -179,7 +179,7 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>計畫一次更新</h3>
-<h4>有幾個位置</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="01.02">01.02.</span><span class="paragraph-text">最多 7 個，最少 1 個。1 號有時只能讀，放著出廠的版本，當成最後的退路。</span></p>
+<h4>有幾個位置</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="01.02">01.02.</span><span class="paragraph-text">最多 7 個，最少 1 個。1 號有時只能讀，不會被蓋掉；有的裝置放一份基本版本，當成最後的退路。</span></p>
 <h4>誰會一起換</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="01.03">01.03.</span><span class="paragraph-text">同一個部分（domain）裡的控制器共用這些位置。更新一次，它們全部會換。多數 SSD 只有一個 domain，也就是整顆一起換。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>domain</dt><dd>裝置內部的一個部分，有自己的電源和狀態；多數 SSD 只有一個。</dd></div></dl>
 <h4>要停多久</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="01.04">01.04.</span><span class="paragraph-text">換上新韌體時，控制器會暫停處理命令，最長時間寫在 MTFA。0 表示沒有說，不是「不用停」。逾時要照它設，不要寫死。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>MTFA</dt><dd>Maximum Time for Firmware Activation。換上新韌體時，最多暫停處理命令多久。</dd></div></dl>
 <h4>只用一條路送</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="01.05">01.05.</span><span class="paragraph-text">整個流程從同一個控制器送，也不要有兩個更新同時進行，不然結果沒有保證。支援的話（SMUD），裝置會告訴你撞到了。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>SMUD</dt><dd>Support Multiple Update Detection。會不會發現有兩個更新流程撞在一起。</dd></div></dl>
@@ -234,7 +234,7 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <h4>成功也分兩種</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="03.02">03.02.</span><span class="paragraph-text">選「下次重設時換上」，成功只表示放好了、也排好了。選「馬上換上」，成功才表示已經在執行新版。</span></p>
 <h4>「需要重設」不是失敗</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="03.03">03.03.</span><span class="paragraph-text">有三種結果說需要重設：一般的 PCIe 重設（Conventional Reset）、整顆的重設（NVM Subsystem Reset）、控制器重設（Controller Level Reset）。種類不對，還是會繼續用舊版。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>Controller Level Reset</dt><dd>重設一個控制器；裝置不一定斷電。</dd></div></dl>
 <h4>真的失敗的情形</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="03.04">03.04.</span><span class="paragraph-text">位置不存在或只能讀、映像檔無效、裝置不准換成那一版（例如不准降版），這些都要先解決原因。</span></p>
-<h4>換上失敗會退回</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="03.05">03.05.</span><span class="paragraph-text">新版載不起來，控制器必須退回上一次用的位置裡的版本，或是只能讀的出廠版本，並發出 Firmware Image Load Error 通知。</span></p>
+<h4>換上失敗會退回</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="03.05">03.05.</span><span class="paragraph-text">新版載不起來，控制器必須退回上一次用的位置裡的版本，或是只能讀的基本版本（有的話），並發出 Firmware Image Load Error 通知。</span></p>
 <h4>不要覆蓋正在用的</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="03.06">03.06.</span><span class="paragraph-text">只有一個位置時沒得選。有兩個以上，就放到另一個，舊版還在，要退回只要一個命令。</span></p>
 <aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="03.07">03.07.</span><span class="paragraph-text">先看有沒有放好，再看有沒有換上。</span></p></aside></div>
 <details class="source-note"><summary>來源：Base 2.4 §5.2.9</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.9, 文件頁 202-203, PDF 頁 228-229</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.9, 文件頁 203, PDF 頁 229</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.9, 文件頁 204, PDF 頁 230</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.9, 文件頁 204-205, PDF 頁 230-231</p></details>

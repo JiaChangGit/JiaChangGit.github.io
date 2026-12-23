@@ -175,7 +175,7 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 </div>
 </section>
 <section class="lesson" id="module-feature-read-set-loop"><h2 id="heading-feature-read-set-loop"><span class="section-number">01</span> 設定怎麼讀、怎麼改</h2>
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="01.01">01.01.</span><span class="paragraph-text">控制器的每一項設定叫一個 feature，各有編號（FID）。讀用 Get Features，改用 Set Features。同一項可以讀出四種東西，要先選。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>Get Features</dt><dd>把設定讀回來的命令。</dd></div><div><dt>Set Features</dt><dd>改控制器設定的命令。</dd></div><div><dt>FID</dt><dd>Feature Identifier。設定項目的編號。</dd></div></dl>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="01.01">01.01.</span><span class="paragraph-text">控制器的每一項設定叫一個 feature，各有編號（FID）。讀用 Get Features，改用 Set Features。控制器支援的話，同一項可以讀出四種東西，要先選；不支援的只讀得到目前值和預設值。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>Get Features</dt><dd>把設定讀回來的命令。</dd></div><div><dt>Set Features</dt><dd>改控制器設定的命令。</dd></div><div><dt>FID</dt><dd>Feature Identifier。設定項目的編號。</dd></div></dl>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>改一項設定的完整步驟</h3>
@@ -311,7 +311,7 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- claim:BASEPOWER-FID10 -->
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="05.07">05.07.</span><span class="paragraph-text">FID 10h 的 CDW11：bits 31:16（TMT1）是第一個溫度，bits 15:0（TMT2）是第二個，單位都是 Kelvin；填 0 表示不用那一段。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.10</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.10, 文件頁 471-472, PDF 頁 497-498</p></details>
 <!-- claim:BASEPOWER-HCTM -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="05.08">05.08.</span><span class="paragraph-text">兩個溫度不是 0 時，必須在 MNTMT 到 MXTMT 之間，而且 TMT1 必須小於 TMT2，否則以 Invalid Field in Command 中止。到了 TMT1，控制器應該開始降溫，盡量不影響速度；到了 TMT2，必須開始降溫，不管慢多少。恢復的溫度由廠商決定。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.10, 8.1.19.5</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.10, 8.1.19.5, 文件頁 472, 670-671, PDF 頁 498, 696-697</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="05.08">05.08.</span><span class="paragraph-text">兩個溫度各自不是 0 時，那一個就必須在 MNTMT 到 MXTMT 之間；兩個都設了，TMT1 必須小於 TMT2，否則以 Invalid Field in Command 中止。到了 TMT1，控制器應該開始降溫，盡量不影響速度；到了 TMT2，必須開始降溫，不管慢多少。恢復的溫度由廠商決定。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.10, 8.1.19.5</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.10, 8.1.19.5, 文件頁 472, 670-671, PDF 頁 498, 696-697</p></details>
 <!-- claim:BASEPOWER-FID11 -->
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="05.09">05.09.</span><span class="paragraph-text">FID 11h 的 NOPPME＝1，控制器自己的背景工作可以暫時超過休息狀態的耗電上限，但不超過上一個工作狀態的上限。NOPPME＝0 時，這類工作不可以超過休息狀態的上限。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.11</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.11, 文件頁 472-473, PDF 頁 498-499</p></details>
 <!-- claim:BASEPOWER-RTD3 -->

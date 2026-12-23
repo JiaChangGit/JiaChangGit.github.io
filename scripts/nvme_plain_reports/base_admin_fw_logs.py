@@ -70,7 +70,7 @@ REPORT = {
                         'The device has three slots, slot 1 is read-only and slot 2 is running. The new version belongs in slot 3.'),
             'reading': ('先看有哪些能力，再看單位；時間是以 100 毫秒為單位，大小是以 4 KiB 為單位。', 'See which abilities exist, then the units: times count 100 milliseconds, sizes count 4 KiB.'),
             'course': ('計畫一次更新', [
-                ('有幾個位置', '最多 7 個，最少 1 個。1 號有時只能讀，放著出廠的版本，當成最後的退路。'),
+                ('有幾個位置', '最多 7 個，最少 1 個。1 號有時只能讀，不會被蓋掉；有的裝置放一份基本版本，當成最後的退路。'),
                 ('誰會一起換', '同一個部分（domain）裡的控制器共用這些位置。更新一次，它們全部會換。多數 SSD 只有一個 domain，也就是整顆一起換。'),
                 ('要停多久', '換上新韌體時，控制器會暫停處理命令，最長時間寫在 MTFA。0 表示沒有說，不是「不用停」。逾時要照它設，不要寫死。'),
                 ('只用一條路送', '整個流程從同一個控制器送，也不要有兩個更新同時進行，不然結果沒有保證。支援的話（SMUD），裝置會告訴你撞到了。')],
@@ -120,7 +120,7 @@ REPORT = {
                 ('成功也分兩種', '選「下次重設時換上」，成功只表示放好了、也排好了。選「馬上換上」，成功才表示已經在執行新版。'),
                 ('「需要重設」不是失敗', '有三種結果說需要重設：一般的 PCIe 重設（Conventional Reset）、整顆的重設（NVM Subsystem Reset）、控制器重設（Controller Level Reset）。種類不對，還是會繼續用舊版。'),
                 ('真的失敗的情形', '位置不存在或只能讀、映像檔無效、裝置不准換成那一版（例如不准降版），這些都要先解決原因。'),
-                ('換上失敗會退回', '新版載不起來，控制器必須退回上一次用的位置裡的版本，或是只能讀的出廠版本，並發出 Firmware Image Load Error 通知。'),
+                ('換上失敗會退回', '新版載不起來，控制器必須退回上一次用的位置裡的版本，或是只能讀的基本版本（有的話），並發出 Firmware Image Load Error 通知。'),
                 ('不要覆蓋正在用的', '只有一個位置時沒得選。有兩個以上，就放到另一個，舊版還在，要退回只要一個命令。')],
                 '先看有沒有放好，再看有沒有換上。'),
             'names': [('放好和換上的命令 | Firmware Commit | CA 選動作，FS 選位置（0 讓控制器選）', 'The storing command | Firmware Commit | CA selects the action, FS the slot (zero: the controller chooses)'),

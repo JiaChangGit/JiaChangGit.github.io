@@ -133,7 +133,7 @@ REPORT = {
             'course': ('分清楚三個大小', [
                 ('大部分 SSD 前兩個一樣', '沒有 thin provisioning 時，編號有幾格，就能放幾格。'),
                 ('讀取不會占空間', '讀沒寫過的格子，它還是沒有被使用。'),
-                ('全是零，不代表沒有使用', '寫了零也是寫。要看有沒有使用，得看使用量，不是看內容。')],
+                ('全是零，不代表沒有使用', '寫了零也是寫（例外是寫零的時候要求順便釋放）。要看有沒有使用，得看使用量，不是看內容。')],
                 '編號、上限、使用量，分開看。'),
             'names': [('支援 thin provisioning | THINP | 是 1 才可能 NCAP 小於 NSZE', 'Thin provisioning | THINP | Only if 1 may NCAP be less than NSZE'), ('有幾 bytes | NVMCAP | 和前三個單位不同', 'Size in bytes | NVMCAP | A different unit from the others')],
         },
@@ -173,8 +173,8 @@ REPORT = {
         },
         'nvmcs-format': {
             'title': ('換格式，會清掉資料', 'Changing the format erases the data'),
-            'lead': ('要換一格的大小，或打開保護資訊，得重新格式化。做完以後，原來的資料就沒有了。',
-                     'Changing the block size or switching on protection information needs a format. The old data is gone afterwards.'),
+            'lead': ('要換一格的大小，或打開保護資訊，得重新格式化。做完以後，原來的資料就讀不到了。',
+                     'Changing the block size or switching on protection information needs a format. The old data can no longer be read afterwards.'),
             'headers': ('要決定的|選項', 'Decision|Choices'),
             'rows': [('用哪一種格式 | 從支援的清單選', 'Which format | One from the list'), ('保護資訊 | 不用，或三種之一', 'Protection information | None, or one of three types'), ('附加資料放哪裡 | 接在資料後面，或分開放', 'Place of metadata | After the data, or in a separate buffer')],
             'caption': ('格式化要決定的三件事', 'Three decisions'),
@@ -235,7 +235,7 @@ REPORT = {
             'reading': ('錯誤要記下命令、狀態種類、狀態碼三樣。', 'Note the command, the status type, and the status code.'),
             'course': ('支援和狀態', [
                 ('先查再用', '選用命令支不支援，控制器資料裡都有寫。'),
-                ('能不能重試', '回報裡有一個 bit 說「再試一次也一樣」。沒有這個 bit，可以重試。'),
+                ('能不能重試', '回報裡有一個 bit 說「再試一次也一樣」。沒有這個 bit，表示再試一次可能成功。'),
                 ('命令編號的最後兩個 bits', '說資料往哪個方向：主機到 SSD、SSD 到主機，或沒有資料。')],
                 '命令、種類、代碼，三個一起記。'),
             'names': [('支援的選用命令 | ONCS | 每個 bit 一項', 'Optional commands | ONCS | One bit each'), ('狀態 | SCT、SC | 種類和代碼', 'Status | SCT, SC | Type and code'), ('不要重試 | DNR | 1 表示再試也一樣', 'Do not retry | DNR | 1 means another try will not help')],
@@ -550,7 +550,7 @@ REPORT = {
             'reading': ('起點和長度都要對，只對一個沒有用。', 'Both start and length must fit.'),
             'course': ('照建議做', [
                 ('不照做也會成功', '這是效能建議，不是規則。'),
-                ('分割磁碟時最重要', '分割區的起點沒對齊，裡面每一次寫入都對不齊。'),
+                ('分割磁碟時最重要', '分割區的起點沒對齊，裡面照著起點排好的寫入，全部都會對不齊。'),
                 ('有最低和最好兩種', '「至少這樣」比較小，「最好這樣」比較大。能湊成大的更好。')],
                 '起點、長度都是倍數。'),
             'names': [('寫入 | NPWG、NPWA、NOWS | 倍數、起點、最好的大小', 'Writes | NPWG, NPWA, NOWS | Multiple, start, best size'), ('讀取 | NPRG、NPRA、NORS | 同上', 'Reads | NPRG, NPRA, NORS | Likewise'), ('釋放 | NPDG、NPDA | 有比較大的版本 NPDGL、NPDAL', 'Freeing | NPDG, NPDA | Larger versions NPDGL, NPDAL')],
@@ -742,7 +742,7 @@ REPORT = {
             'course': ('讀狀態', [
                 ('設定是現在的值', '不是預設值，也不是範本的值。'),
                 ('後半段長度不一定', '前面固定，後面多長要看它自己寫的長度。'),
-                ('沒有全程暫停', '標示是 0 的話，只能拿來先看看，最後一定要在暫停時再讀一次。')],
+                ('沒有全程暫停', '標示是 0，表示讀的時候控制器沒有全程暫停，內容可能前後對不上。這份只能先看看；真的要用的，等暫停時再讀一次。')],
                 '暫停、讀、確認標示、搬走。'),
             'names': [('狀態 | Reference Exported NVM Subsystem State | 用 Migration Receive 讀', 'The state | Reference Exported NVM Subsystem State | Read with Migration Receive'), ('全程暫停 | CP，Controller Suspended | 1 才能相信', 'Paused throughout | CP, Controller Suspended | Trust it only if 1'), ('後半段多長 | NVMECSS | 以 4 bytes 為單位', 'Length of the second part | NVMECSS | In units of 4 bytes')],
         },

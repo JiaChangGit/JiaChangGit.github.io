@@ -320,7 +320,7 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <h4>一次保證很多筆</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="08.02">08.02.</span><span class="paragraph-text">寫了一百筆，最後送一個 Flush 就好。</span></p>
 <h4>只要一筆</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="08.03">08.03.</span><span class="paragraph-text">在那一筆寫入加上 FUA，效果只管它自己。</span></p>
 <h4>沒有快取的 SSD</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="08.04">08.04.</span><span class="paragraph-text">送了也不會怎樣，照樣成功。</span></p>
-<h4>一次全部的 namespace</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="08.05">08.05.</span><span class="paragraph-text">要看 SSD 有沒有支援，不支援會失敗。</span></p>
+<h4>一次全部的 namespace</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="08.05">08.05.</span><span class="paragraph-text">要看 SSD 怎麼說：說支援才能用，說不支援的會失敗，什麼都沒說的，結果不一定。</span></p>
 <aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="08.06">08.06.</span><span class="paragraph-text">等寫入完成，再送 Flush。</span></p></aside></div>
 <details class="source-note"><summary>來源：Base 2.4 §7, 7.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §7, 7.2, 文件頁 564,567, PDF 頁 590,593</p></details>
 </div>
@@ -340,7 +340,7 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <div class="course-walkthrough">
 <h3>用 Compare</h3>
 <h4>只說那一刻</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="09.02">09.02.</span><span class="paragraph-text">比完之後別人可能又改了。</span></p>
-<h4>要「一樣才改」</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="09.03">09.03.</span><span class="paragraph-text">把 Compare 和 Write 綁成一組，中間沒有人能插進來。</span></p>
+<h4>要「一樣才改」</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="09.03">09.03.</span><span class="paragraph-text">把 Compare 和 Write 綁成一組，中間沒有人能插進來。條件是一次不能太大，也不能跨過 SSD 畫的界線。</span></p>
 <h4>不會說是哪一格不同</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="09.04">09.04.</span><span class="paragraph-text">只知道這一段裡有不一樣。</span></p>
 <aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="09.05">09.05.</span><span class="paragraph-text">比對的是當下。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §3.3.1</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §3.3.1, 文件頁 27-29, PDF 頁 27-29</p></details>
@@ -423,7 +423,7 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 </div>
 <h3>規格的條件，一條一條看（第一次讀可以跳過）</h3>
 <!-- claim:ADMINIO-ZEROES -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="13.06">13.06.</span><span class="paragraph-text">Write Zeroes 讓範圍之後讀到 0，不需要主機送資料。NSZ＝1 要求清除整個 namespace；LBACZ＝1 才表示全部都清成 0。Write Uncorrectable 讓範圍之後讀取失敗，直到重新寫入。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §3.3.7, 3.3.8</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §3.3.7, 3.3.8, 文件頁 56-61, PDF 頁 56-61</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="13.06">13.06.</span><span class="paragraph-text">Write Zeroes 讓範圍之後讀到 0，不需要主機送資料。NSZ＝1 要求清除整個 namespace，必須同時要求釋放（DEAC＝1），SSD 也要支援；LBACZ＝1 才表示全部都清成 0。Write Uncorrectable 讓範圍之後讀取失敗，直到重新寫入。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §3.3.7, 3.3.8</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §3.3.7, 3.3.8, 文件頁 56-61, PDF 頁 56-61</p></details>
 <div class="table-wrap"><table><caption>兩個命令</caption><thead><tr><th scope="col">命令</th><th scope="col">之後讀到</th></tr></thead><tbody><tr><td>Write Zeroes</td><td>0</td></tr><tr><td>Write Uncorrectable</td><td>錯誤</td></tr></tbody></table></div>
 <aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="13.07">13.07.</span><span class="paragraph-text">建立一個 100 GB 的虛擬磁碟，要全部是 0。真的寫 0，要傳 100 GB 過去；用 Write Zeroes，只要送幾個命令。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>整個 namespace</td><td>NSZ=1，要加 DEAC=1</td><td>支援看 NSZS</td></tr><tr><td>真的全部嗎</td><td>LBACZ</td><td>1 是全部</td></tr></tbody></table></div>
@@ -562,7 +562,7 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- claim:ADMINIO-PCIE-FEATURES -->
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="20.07">20.07.</span><span class="paragraph-text">Interrupt Coalescing（FID 08h）用 THR 和 TIME 決定多少個完成項目、過多久才發中斷，只適用於 I/O queue；完成項目仍然照常放進 Completion Queue。Host Memory Buffer（FID 0Dh）把主機記憶體借給控制器；停用命令完成後，主機才能收回。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2, 文件頁 514-519, PDF 頁 540-545</p></details>
 <div class="table-wrap"><table><caption>兩個設定</caption><thead><tr><th scope="col">設定</th><th scope="col">好處</th><th scope="col">代價</th></tr></thead><tbody><tr><td>合併中斷</td><td>主機比較不忙</td><td>晚一點才知道完成</td></tr><tr><td>借記憶體</td><td>便宜的 SSD 變快</td><td>主機少一塊記憶體</td></tr></tbody></table></div>
-<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="20.08">20.08.</span><span class="paragraph-text">每秒有十萬個命令完成，每個都叫一次主機，主機會忙不過來。設成「滿 8 個或過 100 微秒」再叫一次。</span></p></aside>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="20.08">20.08.</span><span class="paragraph-text">每秒有十萬個命令完成，每個都叫一次主機，主機會忙不過來。主機可以建議「滿 8 個或過 100 微秒」再叫一次；這是建議，SSD 早一點或晚一點叫都可以。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>滿幾個、過多久</td><td>THR、TIME</td><td>TIME 以 100 微秒為單位</td></tr><tr><td>借記憶體</td><td>HMB，Host Memory Buffer，FID（Feature Identifier）0Dh</td><td>EHM=1 是打開</td></tr></tbody></table></div>
 <a class="reading-link" href="#reading-adminio-pcie-features">閱讀相關規格圖表 → 中斷，和借用主機記憶體</a>
 </section>

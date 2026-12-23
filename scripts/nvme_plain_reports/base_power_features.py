@@ -68,8 +68,8 @@ REPORT = {
     'modules': {
         'feature-read-set-loop': {
             'title': ('設定怎麼讀、怎麼改', 'Reading and changing a setting'),
-            'lead': ('控制器的每一項設定叫一個 feature，各有編號（FID）。讀用 Get Features，改用 Set Features。同一項可以讀出四種東西，要先選。',
-                     'Every setting of the controller is called a feature and has a number (FID). Get Features reads it, Set Features changes it. Four different things can be read, so choose first.'),
+            'lead': ('控制器的每一項設定叫一個 feature，各有編號（FID）。讀用 Get Features，改用 Set Features。控制器支援的話，同一項可以讀出四種東西，要先選；不支援的只讀得到目前值和預設值。',
+                     'Every setting of the controller is called a feature and has a number (FID). Get Features reads it, Set Features changes it. If the controller supports it, four different things can be read, so choose first; otherwise only the current and the default value.'),
             'headers': ('要讀什麼|回答什麼|容易誤會', 'What to read|What it answers|Easily misread as'),
             'rows': [('目前的值（current） | 現在用的設定 | 一定是主機設的', 'Current | The setting in use | Something the host has set'),
                      ('預設值（default） | 沒人改過時是什麼 | 出廠到現在都沒變', 'Default | What it is when nobody changes it | The value since the factory'),
@@ -242,8 +242,8 @@ REPORT = {
                         'APSTE decides whether the controller changes by itself after idling; NOPPME decides whether its own background work may use more power while resting. The switches are independent, and all four combinations exist.'),
         'FID10': ('FID 10h 的 CDW11：bits 31:16（TMT1）是第一個溫度，bits 15:0（TMT2）是第二個，單位都是 Kelvin；填 0 表示不用那一段。',
                   'In CDW11 of FID 10h, bits 31:16 (TMT1) hold the first temperature and bits 15:0 (TMT2) the second, both in kelvins; zero disables that part.'),
-        'HCTM': ('兩個溫度不是 0 時，必須在 MNTMT 到 MXTMT 之間，而且 TMT1 必須小於 TMT2，否則以 Invalid Field in Command 中止。到了 TMT1，控制器應該開始降溫，盡量不影響速度；到了 TMT2，必須開始降溫，不管慢多少。恢復的溫度由廠商決定。',
-                 'Nonzero temperatures must lie between MNTMT and MXTMT, and TMT1 must be below TMT2; otherwise the command ends with Invalid Field in Command. At TMT1 the controller should start cooling with minimal effect on speed; at TMT2 it must start cooling regardless of speed. The temperature at which this ends is vendor specific.'),
+        'HCTM': ('兩個溫度各自不是 0 時，那一個就必須在 MNTMT 到 MXTMT 之間；兩個都設了，TMT1 必須小於 TMT2，否則以 Invalid Field in Command 中止。到了 TMT1，控制器應該開始降溫，盡量不影響速度；到了 TMT2，必須開始降溫，不管慢多少。恢復的溫度由廠商決定。',
+                 'Each temperature that is not zero must lie between MNTMT and MXTMT, and if both are set, TMT1 must be below TMT2; otherwise the command ends with Invalid Field in Command. At TMT1 the controller should start cooling with minimal effect on speed; at TMT2 it must start cooling regardless of speed. The temperature at which this ends is vendor specific.'),
         'FID11': ('FID 11h 的 NOPPME＝1，控制器自己的背景工作可以暫時超過休息狀態的耗電上限，但不超過上一個工作狀態的上限。NOPPME＝0 時，這類工作不可以超過休息狀態的上限。',
                   'With NOPPME one in FID 11h, the controller’s own background work may briefly exceed the limit of the resting state, up to that of the last operational state. With NOPPME zero it must stay within the limit of the resting state.'),
         'OBSERVE': ('設定完要看實際效果：健康紀錄（SMART／Health Information）有綜合溫度、溫度警告（TTC）、超過警告溫度的時間、兩段降溫的次數和時間，以及各感測器的讀數。再和主機量到的延遲對照。',
