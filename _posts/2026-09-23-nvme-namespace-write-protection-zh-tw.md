@@ -1,5 +1,6 @@
 ---
 permalink: /nvme/namespace-write-protection-zh-tw/
+detail: /DOCS/nvme-spec-report/base-namespace-write-protection/tutorial-zh-tw.html
 layout: post
 read_time: true
 show_date: true
@@ -20,7 +21,7 @@ nvme_notes: true
 
 <div class="nvme-note">
 <section id="topic-overview" class="topic-overview">
-<p class="reader-paragraph opening"><span class="paragraph-number" aria-label="00.01">00.01.</span><span class="paragraph-text">一份已寫好的資料要繼續提供讀取，又要避免後續命令改動它，可以對所在的 namespace 設定寫入保護。Namespace Write Protection 不只是一個開關：它有可解除、直到斷電、永久等不同狀態，並把裝置支援、進入許可與實際保護分開。本篇把這些關係接到 FID 84h，最後說明保護如何改變命令處理。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>Namespace Write Protection</dt><dd>namespace寫入保護；控制一份namespace能否接受受限制的修改操作。</dd></div><div><dt>namespace</dt><dd>namespace，主機透過 controller 存取的一份已格式化非揮發性容量。</dd></div><div><dt>FID</dt><dd>Feature Identifier；指定要讀取或設定哪一項 Feature 的編號。</dd></div></dl>
+<p class="reader-paragraph opening"><span class="paragraph-number" aria-label="00.01">00.01.</span><span class="paragraph-text">一份已寫好的資料要繼續提供讀取，又要避免後續命令改動它，可以對所在的 namespace 設定寫入保護。Namespace Write Protection 不只是一個開關：它有可解除、直到斷電、永久等不同狀態，並把裝置支援、進入許可與實際保護分開。本篇把這些關係接到 FID 84h，最後說明保護如何改變命令處理。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>Namespace Write Protection</dt><dd>namespace寫入保護；控制一份namespace能否接受受限制的修改操作。</dd></div><div><dt>namespace</dt><dd>一塊格式化好的儲存空間，主機透過 controller 讀寫它；在作業系統裡通常顯示成一顆磁碟。</dd></div><div><dt>FID</dt><dd>Feature Identifier；指定要讀取或設定哪一項 Feature 的編號。</dd></div></dl>
 <h2 id="main-ideas">這篇的主軸</h2>
 <div class="topic-map">
 <article><span class="axis-number">01</span><h3>保護的對象與邊界</h3><p class="axis-paragraph"><span class="axis-paragraph-number" aria-label="01-01">01-01</span><span class="paragraph-text">設定跟著 namespace，所有附接它的控制器都要遵守。先分清資料對象與傳送命令的控制器，再看會影響多個 namespace 的操作。</span></p></article>

@@ -1,5 +1,6 @@
 ---
 permalink: /nvme/directives-streams-zh-tw/
+detail: /DOCS/nvme-spec-report/base-directives-streams/tutorial-zh-tw.html
 layout: post
 read_time: true
 show_date: true
@@ -20,7 +21,7 @@ nvme_notes: true
 
 <div class="nvme-note">
 <section id="topic-overview" class="topic-overview">
-<p class="reader-paragraph opening"><span class="paragraph-number" aria-label="00.01">00.01.</span><span class="paragraph-text">這篇說明主機如何把「哪些資料屬於同一組」告訴 SSD。先建立主機、控制器、namespace 與串流的關係，再走過能力查詢、啟用、資源配置、Write 與釋放；最後看相同編號在不同路徑下的含義，以及 SWS／SGS 如何影響資料安排。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>namespace</dt><dd>namespace，主機透過 controller 存取的一份已格式化非揮發性容量。</dd></div><div><dt>SGS</dt><dd>Stream Granularity Size；以 SWS 為單位表示媒體配置的粒度大小。</dd></div><div><dt>SWS</dt><dd>Stream Write Size；在 NVM Command Set 以 logical blocks 表示最佳寫入的對齊與大小單位。</dd></div></dl>
+<p class="reader-paragraph opening"><span class="paragraph-number" aria-label="00.01">00.01.</span><span class="paragraph-text">這篇說明主機如何把「哪些資料屬於同一組」告訴 SSD。先建立主機、控制器、namespace 與串流的關係，再走過能力查詢、啟用、資源配置、Write 與釋放；最後看相同編號在不同路徑下的含義，以及 SWS／SGS 如何影響資料安排。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>namespace</dt><dd>一塊格式化好的儲存空間，主機透過 controller 讀寫它；在作業系統裡通常顯示成一顆磁碟。</dd></div><div><dt>SGS</dt><dd>Stream Granularity Size；以 SWS 為單位表示媒體配置的粒度大小。</dd></div><div><dt>SWS</dt><dd>Stream Write Size；在 NVM Command Set 以 logical blocks 表示最佳寫入的對齊與大小單位。</dd></div></dl>
 <h2 id="main-ideas">這篇的主軸</h2>
 <div class="topic-map">
 <article><span class="axis-number">01</span><h3>資料分組的目的</h3><p class="axis-paragraph"><span class="axis-paragraph-number" aria-label="01-01">01-01</span><span class="paragraph-text">Stream Identifier 為寫入補上資料關聯，LBA 仍決定寫入位置。先理解這個分工，才不會把串流當成另一個 namespace。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>Stream Identifier</dt><dd>串流編號；主機選擇的 16-bit 標記，其意義還取決於 namespace、主機身分與共享設定。</dd></div></dl></article>
@@ -47,7 +48,7 @@ nvme_notes: true
 </section>
 <section class="lesson" id="module-streams-host"><h2 id="heading-streams-host"><span class="section-number">02</span> 先讓控制器知道哪些路徑屬於同一主機</h2>
 <!-- claim:STREAMS-HOST -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="02.01">02.01.</span><span class="paragraph-text">FID 81h 登記 Host Identifier，讓同一 NVM subsystem 內的控制器辨認共同主機。相同非零值可建立共同身分；0h 則表示不與其他控制器建立這種關聯。PCIe 的預設值為 0h，此 Feature 不可保存。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>NVM subsystem</dt><dd>NVM subsystem，包含 controller、port、namespace 與非揮發性儲存資源的 NVMe 系統邊界。</dd></div><div><dt>FID</dt><dd>Feature Identifier；指定要讀取或設定哪一項 Feature 的編號。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.35, 5.2.30.1.35.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.35, 5.2.30.1.35.1, 文件頁 508-510, PDF 頁 534-536</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="02.01">02.01.</span><span class="paragraph-text">FID 81h 登記 Host Identifier，讓同一 NVM subsystem 內的控制器辨認共同主機。相同非零值可建立共同身分；0h 則表示不與其他控制器建立這種關聯。PCIe 的預設值為 0h，此 Feature 不可保存。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>NVM subsystem</dt><dd>主機對面的整個儲存裝置：裡面有 controller 和對外的 port，也可以有 namespace 和存放資料的媒體。</dd></div><div><dt>FID</dt><dd>Feature Identifier；指定要讀取或設定哪一項 Feature 的編號。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.35, 5.2.30.1.35.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.35, 5.2.30.1.35.1, 文件頁 508-510, PDF 頁 534-536</p></details>
 <aside class="worked-example"><h3>說明性範例</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="02.02">02.02.</span><span class="paragraph-text">控制器 C1、C2 都服務主機 A 時，在使用 Streams 前登記相同的非零 Host Identifier。若兩者都保留 0h，即使數值相同，也不能據此當作同一主機。</span></p></aside>
 </section>
 <section class="lesson" id="module-streams-enable"><h2 id="heading-streams-enable"><span class="section-number">03</span> 查支援、登記身分，再啟用 Streams</h2>

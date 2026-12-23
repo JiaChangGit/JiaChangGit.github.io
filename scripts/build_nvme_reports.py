@@ -1413,8 +1413,9 @@ def frontmatter(
     slugs['base-directives-streams'] = 'directives-streams'
     slugs.update({rid:rid.removeprefix('base-') for rid in SPLITS})
     permalink = f"permalink: /nvme/{slugs[report_id]}-{'en' if language == 'en' else 'zh-tw'}/\n" if report_id in slugs else ""
+    detail = '' if language == 'en' else f"detail: /DOCS/nvme-spec-report/{report_id}/tutorial-zh-tw.html\n"
     return f"""---
-{permalink}layout: post
+{permalink}{detail}layout: post
 read_time: true
 show_date: true
 title: "{title}"
@@ -1609,7 +1610,7 @@ def main() -> int:
     # pages with links, so neither pagination nor feeds repeat the old articles.
     from scripts.nvme_reader_context import REPORT_CONTEXT
     hub=['---\nlayout: menu-page\ntitle: NVMe 教學與報告\npermalink: /nvme-notes/\nnvme_notes: true\n---\n<div class="nvme-note">',
-         '<h1>NVMe 教學與報告</h1><p>先用中英文報告理解主軸、流程與案例，再打開 Spec 閱讀精確定義。中文教學 HTML 提供由淺入深的解釋，以及每張範圍內圖表的重點、案例與細節。</p>']
+         '<h1>NVMe 教學與報告</h1><p>第一次讀一個主題，先看詳細版：從頭一步一步解釋，也帶讀每張圖表。重點版給讀過的人複習，或是在打開規格之前先抓住主軸。</p>']
     hub.append('<section><h2>NVMe 自問自答題庫</h2><p>工作時查閱用：可以照情境找（找問題原因、檢查韌體、向別人解釋），也可以搜尋 Status 名稱和欄位。</p><ul><li><a href="/DOCS/nvme-question-bank/index.html">詳細版（圖表和解說）</a></li><li><a href="/nvme/question-bank/zh-tw/">中文重點版</a></li><li><a href="/nvme/question-bank/en/">English question bank</a></li></ul></section>')
     hub.append('<section><h2>NVMe 圖表判讀與情境練習</h2><p>題庫講觀念，這裡練習讀規格的圖表：遇到一個狀況，該翻開哪張圖、看哪個欄位、能得到什麼結論。也可以用圖號或欄位名稱搜尋。</p><ul><li><a href="/DOCS/nvme-quick-reference/index.html">詳細版（主圖和解說）</a></li><li><a href="/nvme/figure-reference/zh-tw/">中文重點版</a></li><li><a href="/nvme/figure-reference/en/">English key points</a></li></ul></section>')
     for rid in order:
@@ -1617,9 +1618,9 @@ def main() -> int:
         hub.append('<section><h2>'+html.escape(REPORTS[rid]['title_zh'])+'</h2><p>'+html.escape(REPORT_CONTEXT[rid]['intro']['zh'])+'</p><ul>')
         for a in editions:
             if a['format']=='html':
-                link='/'+a['path']; label='完整中文教學 HTML（iPad／電腦）'
+                link='/'+a['path']; label='詳細版（圖解，一步一步講）'
             else:
-                link='{% post_url '+Path(a['path']).stem+' %}'; label='English overview' if a['language']=='en' else '中文全局報告'
+                link='{% post_url '+Path(a['path']).stem+' %}'; label='English overview' if a['language']=='en' else '中文重點版'
             hub.append('<li><a href="'+link+'">'+label+'</a></li>')
         hub.append('</ul></section>')
     hub.append('</div>')

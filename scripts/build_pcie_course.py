@@ -161,7 +161,9 @@ def artifacts() -> dict[Path, str]:
             front = {'layout': 'post', 'title': title, 'date': f'{DATE} 00:{minute:02}:00 +0800', 'permalink': url(chapter, lang), 'categories': ['PCIe'],
                      'tags': ['PCIe'], 'lang': 'zh-TW' if lang == 'zh' else 'en', 'description': re.sub(r'[*`]', '', first),
                      'nvme_quickref': True, 'nvme_qa': True, 'spec_teaching': True, 'spec_series': 'pcie'}
-            header = '\n'.join(f'{name}: {value if name in ("layout", "date", "permalink", "lang") else json.dumps(value, ensure_ascii=False)}' for name, value in front.items())
+            if lang == 'zh':
+                front['detail'] = f'/DOCS/pcie-course/{slug}.html'
+            header = '\n'.join(f'{name}: {value if name in ("layout", "date", "permalink", "lang", "detail") else json.dumps(value, ensure_ascii=False)}' for name, value in front.items())
             result[ROOT / '_posts' / f'{DATE}-pcie-{slug}-{"zh-tw" if lang == "zh" else "en"}.md'] = f'---\n{header}\n---\n\n{key(course, number, lang)}\n'
     for old, places in moved(course).items():
         names = {n: (f'第 {n} 章：{course[n]["title"]}', f'Chapter {n}: {course[n]["title-en"]}') for n in places}

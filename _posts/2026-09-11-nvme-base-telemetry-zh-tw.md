@@ -1,5 +1,6 @@
 ---
 permalink: /nvme/telemetry-zh-tw/
+detail: /DOCS/nvme-spec-report/base-telemetry/tutorial-zh-tw.html
 layout: post
 read_time: true
 show_date: true
@@ -41,7 +42,7 @@ nvme_notes: true
 <aside class="worked-example"><h3>說明性範例</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="01.03">01.03.</span><span class="paragraph-text">Last Blocks=65/1000/30000 時，Area 3 payload 為 30000×512=15360000 bytes；包含 header 的 log 為 15360512 bytes。0/1000/1000 則表示 Area 1 空、Area 3 沒有超出 Area 2 的新增內容。</span></p></aside>
 </section>
 <section class="lesson" id="module-telemetry-capture"><h2 id="heading-telemetry-capture"><span class="section-number">02</span> 建立快照、分段讀取與確認完成</h2>
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="02.01">02.01.</span><span class="paragraph-text">07h 的 create 與後續讀取分開；08h 的 capture 由 controller 決定。Host 對兩者都要驗證 generation，並分清事件 acknowledgement 與刪除 payload。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>controller</dt><dd>controller，實作 NVMe 介面、取走 command 並回報 completion 的控制實體。</dd></div><div><dt>Host</dt><dd>主機；執行作業系統並送出 NVMe 命令的一端。</dd></div></dl>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="02.01">02.01.</span><span class="paragraph-text">07h 的 create 與後續讀取分開；08h 的 capture 由 controller 決定。Host 對兩者都要驗證 generation，並分清事件 acknowledgement 與刪除 payload。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>controller</dt><dd>控制器，主機和儲存裝置之間的介面：從佇列取出主機的命令來執行，再回報結果。</dd></div><div><dt>Host</dt><dd>主機；執行作業系統並送出 NVMe 命令的一端。</dd></div></dl>
 <figure><figcaption><strong>讓分段讀取對應同一份資料</strong></figcaption><ol class="flow-steps"><li>讀取 header，記下 generation number。</li><li>依資料範圍分段讀取，沿用同一份快照。</li><li>再次讀取 header，比較 generation number。</li><li>兩次 generation 相符後，才把分段內容視為同一份資料。</li></ol><figcaption>Generation number 用來辨識資料版本；建立新快照與讀取既有快照是不同動作。</figcaption></figure>
 
 <!-- claim:BASETELEMETRY-TEL-CREATE -->

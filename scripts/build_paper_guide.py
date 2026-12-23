@@ -125,7 +125,7 @@ date: {guide["date"]} 22:00:00 +0800
 permalink: /papers/{name}/{'zh-tw' if zh else 'en'}/
 categories: ["{guide["category"]}"]
 tags: ["{guide["category"]}"]
-lang: {'zh-TW' if zh else 'en'}
+lang: {'zh-TW' + chr(10) + 'detail: ' + full if zh else 'en'}
 description: "{top}"
 nvme_quickref: true
 nvme_qa: true

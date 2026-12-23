@@ -5,6 +5,7 @@ date: 2026-12-20 00:00:00 +0800
 categories: [nvme]
 permalink: /nvme/question-bank/reservations/zh-tw/
 lang: zh-TW
+detail: /DOCS/nvme-question-bank/reservations.html
 nvme_quickref: true
 nvme_qa: true
 spec_teaching: true

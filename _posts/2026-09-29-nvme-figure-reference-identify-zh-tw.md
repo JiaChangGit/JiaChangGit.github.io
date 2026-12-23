@@ -5,6 +5,7 @@ date: 2026-09-29 09:00:00 +0800
 categories: [nvme]
 permalink: /nvme/figure-reference/identify/zh-tw/
 lang: zh-TW
+detail: /DOCS/nvme-quick-reference/identify.html
 nvme_quickref: true
 nvme_qa: true
 spec_teaching: true

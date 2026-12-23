@@ -2129,3 +2129,9 @@ a.read-more:hover {
     .page__hero-caption a{color:#000 !important}
     .masthead,.toc,.page__share,.page__related,.pagination,.ads,.page__footer,.page__comments-form,.author__avatar,.author__content,.author__urls-wrapper,.nav__list,.sidebar,.adsbygoogle{display:none !important;height:1px !important}}
 
+/* Above a short edition: which edition to read first */
+.first-read {
+  margin: 0 0 1.4rem;
+  padding: 0 0 .9rem;
+  border-bottom: 1px solid currentColor;
+}

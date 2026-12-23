@@ -1,5 +1,6 @@
 ---
 permalink: /nvme/sq-associations-zh-tw/
+detail: /DOCS/nvme-spec-report/base-sq-associations/tutorial-zh-tw.html
 layout: post
 read_time: true
 show_date: true

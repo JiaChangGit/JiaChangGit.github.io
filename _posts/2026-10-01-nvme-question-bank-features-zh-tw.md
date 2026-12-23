@@ -5,6 +5,7 @@ date: 2026-10-01 00:00:00 +0800
 categories: [nvme]
 permalink: /nvme/question-bank/features/zh-tw/
 lang: zh-TW
+detail: /DOCS/nvme-question-bank/features.html
 nvme_quickref: true
 nvme_qa: true
 spec_teaching: true

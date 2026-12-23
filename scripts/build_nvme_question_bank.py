@@ -217,7 +217,7 @@ def artifacts() -> dict[Path, str]:
             title = (tr('NVMe 自問自答題庫：總索引', 'NVMe Self-Study Bank: Index', lang) if slug == 'index' else
                      tr('NVMe 自問自答題庫 · ', 'NVMe Self-Study Bank · ', lang) + name(slug)[lang == 'en'])
             front = ('---\nlayout: post\ntitle: ' + json.dumps(title, ensure_ascii=False) + f'\ndate: {post_date(slug)} 00:00:00 +0800\ncategories: [nvme]\npermalink: '
-                     + url(slug, lang) + '\nlang: ' + tr('zh-TW', 'en', lang) + '\nnvme_quickref: true\nnvme_qa: true\nspec_teaching: true\nlast_modified_at: 2026-12-20\n---\n\n')
+                     + url(slug, lang) + '\nlang: ' + tr('zh-TW', 'en', lang) + ('' if lang == 'en' or slug == 'index' else f'\ndetail: /DOCS/nvme-question-bank/{slug}.html') + '\nnvme_quickref: true\nnvme_qa: true\nspec_teaching: true\nlast_modified_at: 2026-12-20\n---\n\n')
             result[ROOT / '_posts' / f'{post_date(slug)}-nvme-question-bank-{slug}-{tr("zh-tw", "en", lang)}.md'] = front + page(slug, lang, False) + '\n'
         title = 'NVMe 自問自答題庫' + ('' if slug == 'index' else ' · ' + name(slug)[0])
         result[ROOT / 'DOCS/nvme-question-bank' / f'{slug}.html'] = (

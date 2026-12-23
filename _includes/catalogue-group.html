@@ -28,7 +28,7 @@ One group of the catalogue: every Chinese post of a series with its English vers
     {% for post in sorted %}
     {% assign english = post.url | replace: "zh-tw", "en" %}
     {% assign other = site.posts | where: "url", english | first %}
-    <li><a href="{{ post.url | relative_url }}">{{ post.title | remove_first: include.cut | escape_once }}</a>{% if other %} <a class="catalogue-en" lang="en" href="{{ other.url | relative_url }}">English</a>{% endif %}</li>
+    <li><a href="{{ post.url | relative_url }}">{{ post.title | remove_first: include.cut | escape_once }}</a>{% if post.detail %} <a class="catalogue-en" href="{{ post.detail | relative_url }}">詳細版</a>{% endif %}{% if other %} <a class="catalogue-en" lang="en" href="{{ other.url | relative_url }}">English</a>{% endif %}</li>
     {% endfor %}
   </ul>
 </section>

@@ -1,5 +1,6 @@
 ---
 permalink: /nvme/boot-partitions-zh-tw/
+detail: /DOCS/nvme-spec-report/base-boot-partitions/tutorial-zh-tw.html
 layout: post
 read_time: true
 show_date: true
@@ -32,7 +33,7 @@ nvme_notes: true
 </div>
 </section>
 <section class="lesson" id="module-boot-read"><h2 id="heading-boot-read"><span class="section-number">01</span> Boot 的兩條讀取路徑</h2>
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="01.01">01.01.</span><span class="paragraph-text">先問 controller 是否已建立 Admin command 環境，再選 property 或 LID 15h。兩條路徑讀同一類 Boot 內容，但回傳格式與狀態觀察點不同。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>controller</dt><dd>controller，實作 NVMe 介面、取走 command 並回報 completion 的控制實體。</dd></div><div><dt>Admin</dt><dd>Administrative，建立、設定、查詢或管理 controller 與 queue 的控制路徑。</dd></div><div><dt>LID</dt><dd>Log Page Identifier；指定要讀取哪一種 log page 的編號。</dd></div></dl>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="01.01">01.01.</span><span class="paragraph-text">先問 controller 是否已建立 Admin command 環境，再選 property 或 LID 15h。兩條路徑讀同一類 Boot 內容，但回傳格式與狀態觀察點不同。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>controller</dt><dd>控制器，主機和儲存裝置之間的介面：從佇列取出主機的命令來執行，再回報結果。</dd></div><div><dt>Admin</dt><dd>Administrative，建立、設定、查詢或管理 controller 與 queue 的控制路徑。</dd></div><div><dt>LID</dt><dd>Log Page Identifier；指定要讀取哪一種 log page 的編號。</dd></div></dl>
 <!-- claim:BASEBOOT-BOOT-MODEL -->
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="01.02">01.02.</span><span class="paragraph-text">Boot Partitions 是選用功能；支援時有兩個等大的 partition，ID 為 0h、1h。Host 可在未建立 queues、未啟用 controller 時透過 properties 讀取。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>Host</dt><dd>主機；執行作業系統並送出 NVMe 命令的一端。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §8.1.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §8.1.3, 文件頁 586, PDF 頁 612</p></details>
 <div class="table-wrap"><table><caption>Boot 的兩條讀取路徑</caption><thead><tr><th scope="col">讀取路徑或欄位</th><th scope="col">從哪裡取得資料或狀態</th><th scope="col">操作環境與單位</th></tr></thead><tbody><tr><td>Properties</td><td>BRS 回報讀取狀態</td><td>不要求 CC.EN=1</td></tr><tr><td>LID 15h</td><td>16-byte header + data</td><td>由 Admin command CQE 判斷命令結果</td></tr><tr><td>BPID</td><td>選取讀取 partition</td><td>不等於 active ID</td></tr><tr><td>BPSZ</td><td>每單位 128 KiB</td><td>不是 bytes</td></tr></tbody></table></div><dl class="term-note" aria-label="本段名詞"><div><dt>BPID</dt><dd>Boot Partition Identifier；選取 0 或 1，與目前 active partition 分開。</dd></div><div><dt>BPSZ</dt><dd>Boot Partition Size；每單位 128 KiB。</dd></div><div><dt>BRS</dt><dd>Boot Read Status；00b 未請求、01b 進行中、10b 成功、11b 錯誤。</dd></div><div><dt>CQE</dt><dd>Completion Queue Entry，CQ 中的一筆完成結果資料結構。</dd></div><div><dt>CC</dt><dd>Controller Configuration，host 用來選擇設定並啟用或停用 controller 的 property。</dd></div><div><dt>EN</dt><dd>Enable，CC 中控制 controller enable state 的 bit。</dd></div></dl>

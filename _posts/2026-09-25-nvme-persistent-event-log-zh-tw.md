@@ -1,5 +1,6 @@
 ---
 permalink: /nvme/persistent-event-log-zh-tw/
+detail: /DOCS/nvme-spec-report/base-persistent-event-log/tutorial-zh-tw.html
 layout: post
 read_time: true
 show_date: true
@@ -20,7 +21,7 @@ nvme_notes: true
 
 <div class="nvme-note">
 <section id="topic-overview" class="topic-overview">
-<p class="reader-paragraph opening"><span class="paragraph-number" aria-label="00.01">00.01.</span><span class="paragraph-text">裝置重設後，如何知道之前發生過什麼？Persistent Event Log 保存跨重設的重要事件，將健康快照、韌體更新、電源、namespace 與設定變更放進共同的紀錄格式。本篇先說明如何讀出同一份資料，再學會把時間、對象、參數與結果連起來，同時分辨紀錄能證明什麼、不能證明什麼。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>Persistent Event Log</dt><dd>持久事件紀錄；保存subsystem重要事件的LID 0Dh紀錄。</dd></div><div><dt>namespace</dt><dd>namespace，主機透過 controller 存取的一份已格式化非揮發性容量。</dd></div></dl>
+<p class="reader-paragraph opening"><span class="paragraph-number" aria-label="00.01">00.01.</span><span class="paragraph-text">裝置重設後，如何知道之前發生過什麼？Persistent Event Log 保存跨重設的重要事件，將健康快照、韌體更新、電源、namespace 與設定變更放進共同的紀錄格式。本篇先說明如何讀出同一份資料，再學會把時間、對象、參數與結果連起來，同時分辨紀錄能證明什麼、不能證明什麼。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>Persistent Event Log</dt><dd>持久事件紀錄；保存subsystem重要事件的LID 0Dh紀錄。</dd></div><div><dt>namespace</dt><dd>一塊格式化好的儲存空間，主機透過 controller 讀寫它；在作業系統裡通常顯示成一顆磁碟。</dd></div></dl>
 <h2 id="main-ideas">這篇的主軸</h2>
 <div class="topic-map">
 <article><span class="axis-number">01</span><h3>這份歷史保存什麼</h3><p class="axis-paragraph"><span class="axis-paragraph-number" aria-label="01-01">01-01</span><span class="paragraph-text">事件種類支援、保存上限與實際內容是三件事。先認識 subsystem 範圍、持久性與遺漏的可能性，避免把有限紀錄當作完整流水帳。</span></p></article>
@@ -38,7 +39,7 @@ nvme_notes: true
 </section>
 <section class="lesson" id="module-pel-purpose"><h2 id="heading-pel-purpose"><span class="section-number">01</span> 先分清事件歷史、目前狀態與完整性</h2>
 <!-- claim:PEL-PURPOSE -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="01.01">01.01.</span><span class="paragraph-text">Persistent Event Log（PEL，LID 0Dh）保存 NVM subsystem 的重要事件，跨 power cycle 與 reset 保留。它不是每筆 I/O 的流水帳，也不是永遠不會遺失的完整歷史：容量、同類事件數量、頻率抑制與淘汰策略由廠商決定，Sanitize 也可能移除或修改紀錄。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>NVM subsystem</dt><dd>NVM subsystem，包含 controller、port、namespace 與非揮發性儲存資源的 NVMe 系統邊界。</dd></div><div><dt>power cycle</dt><dd>斷電再上電的電源循環；不等同所有形式的reset。</dd></div><div><dt>I/O</dt><dd>Input/Output，對 namespace 執行資料輸入與輸出的操作類別。</dd></div><div><dt>LID</dt><dd>Log Page Identifier；指定要讀取哪一種 log page 的編號。</dd></div><div><dt>PEL</dt><dd>Persistent Event Log，本篇的持久事件紀錄。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.14</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.14, 文件頁 244-245, PDF 頁 270-271</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="01.01">01.01.</span><span class="paragraph-text">Persistent Event Log（PEL，LID 0Dh）保存 NVM subsystem 的重要事件，跨 power cycle 與 reset 保留。它不是每筆 I/O 的流水帳，也不是永遠不會遺失的完整歷史：容量、同類事件數量、頻率抑制與淘汰策略由廠商決定，Sanitize 也可能移除或修改紀錄。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>NVM subsystem</dt><dd>主機對面的整個儲存裝置：裡面有 controller 和對外的 port，也可以有 namespace 和存放資料的媒體。</dd></div><div><dt>power cycle</dt><dd>斷電再上電的電源循環；不等同所有形式的reset。</dd></div><div><dt>I/O</dt><dd>Input/Output，對 namespace 執行資料輸入與輸出的操作類別。</dd></div><div><dt>LID</dt><dd>Log Page Identifier；指定要讀取哪一種 log page 的編號。</dd></div><div><dt>PEL</dt><dd>Persistent Event Log，本篇的持久事件紀錄。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.14</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.14, 文件頁 244-245, PDF 頁 270-271</p></details>
 <aside class="worked-example"><h3>說明性範例</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="01.02">01.02.</span><span class="paragraph-text">說明性範例：PELS=4 表示最大 256 KiB；本次 TLL=4096、TNEV=9，則只回報 4 KiB、9 筆事件。不能拿最大空間當本次長度，也不能拿 9 當事件種類數。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>PELS</dt><dd>Persistent Event Log Size，最大PEL空間，以64KiB為單位。</dd></div><div><dt>TNEV</dt><dd>Total Number of Events，本次回報實際包含的事件筆數。</dd></div><div><dt>TLL</dt><dd>Total Log Length，這份回報包含header在內的總byte長度。</dd></div></dl></aside>
 </section>
 <section class="lesson" id="module-pel-context"><h2 id="heading-pel-context"><span class="section-number">02</span> 用 reporting context 取得同一份紀錄</h2>
@@ -95,7 +96,7 @@ nvme_notes: true
 </section>
 <section class="lesson" id="module-pel-extensions"><h2 id="heading-pel-extensions"><span class="section-number">10</span> 識別值映射與廠商擴充如何讀到正確邊界</h2>
 <!-- claim:PEL-EXTENSIONS -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="10.01">10.01.</span><span class="paragraph-text">ET10 記錄 Exported NVM Subsystem 的建立、刪除或實體變更；OTYP 決定 EEID／UEID 代表namespace、controller、port或其他對象。ETDE 的 ED 是一串廠商資料描述子，每筆長度為6+VSEDL，依VSEDT選資料型別；廠商事件與任何事件皆可能有的VSI並不是同一層。ETDF的內容格式由TCG保留定義。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>controller</dt><dd>controller，實作 NVMe 介面、取走 command 並回報 completion 的控制實體。</dd></div><div><dt>TCG</dt><dd>Trusted Computing Group；此處Base把特定安全事件內容保留給其定義。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.14.2.16; 5.2.13.1.14.2.17; 5.2.13.1.14.2.18</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.14.2.16; 5.2.13.1.14.2.17; 5.2.13.1.14.2.18, 文件頁 267-270, PDF 頁 293-296</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="10.01">10.01.</span><span class="paragraph-text">ET10 記錄 Exported NVM Subsystem 的建立、刪除或實體變更；OTYP 決定 EEID／UEID 代表namespace、controller、port或其他對象。ETDE 的 ED 是一串廠商資料描述子，每筆長度為6+VSEDL，依VSEDT選資料型別；廠商事件與任何事件皆可能有的VSI並不是同一層。ETDF的內容格式由TCG保留定義。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>controller</dt><dd>控制器，主機和儲存裝置之間的介面：從佇列取出主機的命令來執行，再回報結果。</dd></div><div><dt>TCG</dt><dd>Trusted Computing Group；此處Base把特定安全事件內容保留給其定義。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.14.2.16; 5.2.13.1.14.2.17; 5.2.13.1.14.2.18</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.14.2.16; 5.2.13.1.14.2.17; 5.2.13.1.14.2.18, 文件頁 267-270, PDF 頁 293-296</p></details>
 <aside class="worked-example"><h3>說明性範例</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="10.02">10.02.</span><span class="paragraph-text">廠商ED先放名稱「TEMP」：含結尾零共5 bytes，第一描述子總長11；再放型別4的8-byte整數，第二描述子總長14。ED合計25；若VSIL=0、EHL=21，外層事件總長49 bytes。</span></p></aside>
 </section>
 <section id="spec-reading"><section id="spec-route"><h2>開著 Spec 的順向報告路徑</h2>

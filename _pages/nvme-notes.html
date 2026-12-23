@@ -5,112 +5,112 @@ permalink: /nvme-notes/
 nvme_notes: true
 ---
 <div class="nvme-note">
-<h1>NVMe 教學與報告</h1><p>先用中英文報告理解主軸、流程與案例，再打開 Spec 閱讀精確定義。中文教學 HTML 提供由淺入深的解釋，以及每張範圍內圖表的重點、案例與細節。</p>
+<h1>NVMe 教學與報告</h1><p>第一次讀一個主題，先看詳細版：從頭一步一步解釋，也帶讀每張圖表。重點版給讀過的人複習，或是在打開規格之前先抓住主軸。</p>
 <section><h2>NVMe 自問自答題庫</h2><p>工作時查閱用：可以照情境找（找問題原因、檢查韌體、向別人解釋），也可以搜尋 Status 名稱和欄位。</p><ul><li><a href="/DOCS/nvme-question-bank/index.html">詳細版（圖表和解說）</a></li><li><a href="/nvme/question-bank/zh-tw/">中文重點版</a></li><li><a href="/nvme/question-bank/en/">English question bank</a></li></ul></section>
 <section><h2>NVMe 圖表判讀與情境練習</h2><p>題庫講觀念，這裡練習讀規格的圖表：遇到一個狀況，該翻開哪張圖、看哪個欄位、能得到什麼結論。也可以用圖號或欄位名稱搜尋。</p><ul><li><a href="/DOCS/nvme-quick-reference/index.html">詳細版（主圖和解說）</a></li><li><a href="/nvme/figure-reference/zh-tw/">中文重點版</a></li><li><a href="/nvme/figure-reference/en/">English key points</a></li></ul></section>
 <section><h2>NVMe Persistent Event Log：讀取流程、事件格式與歷史判讀</h2><p>裝置重設後，如何知道之前發生過什麼？Persistent Event Log 保存跨重設的重要事件，將健康快照、韌體更新、電源、namespace 與設定變更放進共同的紀錄格式。本篇先說明如何讀出同一份資料，再學會把時間、對象、參數與結果連起來，同時分辨紀錄能證明什麼、不能證明什麼。</p><ul>
-<li><a href="/DOCS/nvme-spec-report/base-persistent-event-log/tutorial-zh-tw.html">完整中文教學 HTML（iPad／電腦）</a></li>
-<li><a href="{% post_url 2026-09-25-nvme-persistent-event-log-zh-tw %}">中文全局報告</a></li>
+<li><a href="/DOCS/nvme-spec-report/base-persistent-event-log/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
+<li><a href="{% post_url 2026-09-25-nvme-persistent-event-log-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-25-nvme-persistent-event-log-en %}">English overview</a></li>
 </ul></section>
 <section><h2>NVMe Namespace Write Protection：狀態、控制與命令行為</h2><p>一份已寫好的資料要繼續提供讀取，又要避免後續命令改動它，可以對所在的 namespace 設定寫入保護。Namespace Write Protection 不只是一個開關：它有可解除、直到斷電、永久等不同狀態，並把裝置支援、進入許可與實際保護分開。本篇把這些關係接到 FID 84h，最後說明保護如何改變命令處理。</p><ul>
-<li><a href="/DOCS/nvme-spec-report/base-namespace-write-protection/tutorial-zh-tw.html">完整中文教學 HTML（iPad／電腦）</a></li>
-<li><a href="{% post_url 2026-09-23-nvme-namespace-write-protection-zh-tw %}">中文全局報告</a></li>
+<li><a href="/DOCS/nvme-spec-report/base-namespace-write-protection/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
+<li><a href="{% post_url 2026-09-23-nvme-namespace-write-protection-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-23-nvme-namespace-write-protection-en %}">English overview</a></li>
 </ul></section>
 <section><h2>NVMe Endurance Group：健康資訊、事件清單與通知設定</h2><p>同一個儲存裝置裡，不同儲存群組的耐用度與健康狀態可能不同。Endurance Group Information 讓主機查一組的警告、讀寫量與容量；Event Aggregate 則把需要注意的群組列出來。本篇把 FID 18h 的逐組設定接到這兩份 log，說明主機如何從一則通知走到具體資料，又如何確認事件而不誤以為問題已經修復。</p><ul>
-<li><a href="/DOCS/nvme-spec-report/base-endurance-group-events/tutorial-zh-tw.html">完整中文教學 HTML（iPad／電腦）</a></li>
-<li><a href="{% post_url 2026-09-22-nvme-endurance-group-events-zh-tw %}">中文全局報告</a></li>
+<li><a href="/DOCS/nvme-spec-report/base-endurance-group-events/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
+<li><a href="{% post_url 2026-09-22-nvme-endurance-group-events-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-22-nvme-endurance-group-events-en %}">English overview</a></li>
 </ul></section>
 <section><h2>NVMe SQ Associations：從儲存歸屬到 I/O 佇列分流</h2><p>主機知道每筆 I/O 要讀寫哪個 namespace，但控制器也需要知道：這個提交佇列預計服務哪一組儲存空間？SQ Associations 讓主機在建立佇列時提供這項提示。本文把儲存歸屬、佇列配置與命令分流接起來，說明提示何時有幫助，以及為什麼「命令完成」還不足以證明分流正確。</p><ul>
-<li><a href="/DOCS/nvme-spec-report/base-sq-associations/tutorial-zh-tw.html">完整中文教學 HTML（iPad／電腦）</a></li>
-<li><a href="{% post_url 2026-09-22-nvme-sq-associations-zh-tw %}">中文全局報告</a></li>
+<li><a href="/DOCS/nvme-spec-report/base-sq-associations/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
+<li><a href="{% post_url 2026-09-22-nvme-sq-associations-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-22-nvme-sq-associations-en %}">English overview</a></li>
 </ul></section>
 <section><h2>NVMe Read Recovery Level：讀取復原、作用範圍與設定</h2><p>讀取遇到難以復原的資料時，控制器應該再多試一些，還是少做一些復原、讓主機早點取得結果？Read Recovery Level 提供這項取捨。本文從等級與影響範圍開始，再把支援位元、設定命令、讀回格式和重設後的行為接起來，讓每個欄位都對應到一個具體問題。</p><ul>
-<li><a href="/DOCS/nvme-spec-report/base-read-recovery-level/tutorial-zh-tw.html">完整中文教學 HTML（iPad／電腦）</a></li>
-<li><a href="{% post_url 2026-09-21-nvme-read-recovery-level-zh-tw %}">中文全局報告</a></li>
+<li><a href="/DOCS/nvme-spec-report/base-read-recovery-level/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
+<li><a href="{% post_url 2026-09-21-nvme-read-recovery-level-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-21-nvme-read-recovery-level-en %}">English overview</a></li>
 </ul></section>
 <section><h2>NVMe Command and Feature Lockdown：查詢、限制範圍與持續性</h2><p>Command and Feature Lockdown 處理的是「哪些管理操作，在什麼入口、哪些控制器上不准執行」。理解它需要把能力、目前狀態與修改命令接起來，再分清限制何時解除、斷電後是否保留。本文以一個 FID 的限制與讀回為例，從全貌走到命令欄位、兩種 Log 格式與必要的持續性例外。</p><ul>
-<li><a href="/DOCS/nvme-spec-report/base-command-feature-lockdown/tutorial-zh-tw.html">完整中文教學 HTML（iPad／電腦）</a></li>
-<li><a href="{% post_url 2026-09-16-nvme-command-feature-lockdown-zh-tw %}">中文全局報告</a></li>
+<li><a href="/DOCS/nvme-spec-report/base-command-feature-lockdown/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
+<li><a href="{% post_url 2026-09-16-nvme-command-feature-lockdown-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-16-nvme-command-feature-lockdown-en %}">English overview</a></li>
 </ul></section>
 <section><h2>NVMe Flexible Data Placement：資料放置、回收單位與事件觀察</h2><p>FDP 讓主機把資料何時會一起失效的知識，轉成 SSD 可以使用的放置選擇。本文從回收成本開始，連起配置、namespace 映射、Write、RUH 更新，以及能驗證使用結果的狀態、統計與事件。讀完應能解釋一個 PID 如何選到目前的 RU，也能判斷一次操作究竟改了參照、邏輯資料，還是整個群組設定。</p><ul>
-<li><a href="/DOCS/nvme-spec-report/base-flexible-data-placement/tutorial-zh-tw.html">完整中文教學 HTML（iPad／電腦）</a></li>
-<li><a href="{% post_url 2026-09-16-nvme-flexible-data-placement-zh-tw %}">中文全局報告</a></li>
+<li><a href="/DOCS/nvme-spec-report/base-flexible-data-placement/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
+<li><a href="{% post_url 2026-09-16-nvme-flexible-data-placement-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-16-nvme-flexible-data-placement-en %}">English overview</a></li>
 </ul></section>
 <section><h2>NVMe Directives 與 Streams：從主機分組到寫入與資源管理</h2><p>這篇說明主機如何把「哪些資料屬於同一組」告訴 SSD。先建立主機、控制器、namespace 與串流的關係，再走過能力查詢、啟用、資源配置、Write 與釋放；最後看相同編號在不同路徑下的含義，以及 SWS／SGS 如何影響資料安排。</p><ul>
-<li><a href="/DOCS/nvme-spec-report/base-directives-streams/tutorial-zh-tw.html">完整中文教學 HTML（iPad／電腦）</a></li>
-<li><a href="{% post_url 2026-09-15-nvme-directives-streams-zh-tw %}">中文全局報告</a></li>
+<li><a href="/DOCS/nvme-spec-report/base-directives-streams/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
+<li><a href="{% post_url 2026-09-15-nvme-directives-streams-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-15-nvme-directives-streams-en %}">English overview</a></li>
 </ul></section>
 <section><h2>NVMe 管理與資料命令：沿著 Spec 講解</h2><p>這份報告串起主機管理 SSD 與執行資料操作所需的介面：如何確認能力、調整運作方式、接收狀態，再把 Read／Write 等命令的範圍與完成保證講清楚。先看全貌，接著真的打開 Base 與 NVM Command Set，依頁碼往後讀。</p><ul>
-<li><a href="/DOCS/nvme-spec-report/admin-io-spec-walkthrough/tutorial-zh-tw.html">完整中文教學 HTML（iPad／電腦）</a></li>
-<li><a href="{% post_url 2026-09-13-nvme-admin-io-spec-walkthrough-zh-tw %}">中文全局報告</a></li>
+<li><a href="/DOCS/nvme-spec-report/admin-io-spec-walkthrough/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
+<li><a href="{% post_url 2026-09-13-nvme-admin-io-spec-walkthrough-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-13-nvme-admin-io-spec-walkthrough-en %}">English overview</a></li>
 </ul></section>
 <section><h2>NVM Command Set 1.3：邏輯區塊、I/O 命令與資料保護</h2><p>NVM Command Set 說明主機如何以 logical block 為單位讀寫與管理儲存空間。理解它的關鍵，是把資料格式、命令行為、資料完整性與資源管理連起來：同一筆命令，會因 namespace 格式、支援能力與設定不同而有不同的適用條件。</p><ul>
-<li><a href="/DOCS/nvme-spec-report/nvm-command-set-1.3/tutorial-zh-tw.html">完整中文教學 HTML（iPad／電腦）</a></li>
-<li><a href="{% post_url 2026-09-03-nvme-nvm-command-set-1-3-zh-tw %}">中文全局報告</a></li>
+<li><a href="/DOCS/nvme-spec-report/nvm-command-set-1.3/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
+<li><a href="{% post_url 2026-09-03-nvme-nvm-command-set-1-3-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-03-nvme-nvm-command-set-1-3-en %}">English overview</a></li>
 </ul></section>
 <section><h2>NVMe Base 2.4：Boot Partitions：讀取、更新與寫入保護</h2><p>Boot Partitions 提供存放開機映像的空間。這篇從「還沒建立一般 I/O 佇列時，主機如何取到開機資料」開始，再說明映像更新、選擇啟用的分割區與寫入保護。</p><ul>
-<li><a href="/DOCS/nvme-spec-report/base-boot-partitions/tutorial-zh-tw.html">完整中文教學 HTML（iPad／電腦）</a></li>
-<li><a href="{% post_url 2026-09-11-nvme-base-boot-partitions-zh-tw %}">中文全局報告</a></li>
+<li><a href="/DOCS/nvme-spec-report/base-boot-partitions/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
+<li><a href="{% post_url 2026-09-11-nvme-base-boot-partitions-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-11-nvme-base-boot-partitions-en %}">English overview</a></li>
 </ul></section>
 <section><h2>NVMe Base 2.4：Telemetry：資料收集與一致性讀取</h2><p>Telemetry 把裝置收集的內部狀態整理成主機可讀取的紀錄。這篇的重點是取得一份完整且一致的資料：誰建立紀錄、各資料區有多大，以及分段讀取期間紀錄是否已經換成另一份。</p><ul>
-<li><a href="/DOCS/nvme-spec-report/base-telemetry/tutorial-zh-tw.html">完整中文教學 HTML（iPad／電腦）</a></li>
-<li><a href="{% post_url 2026-09-11-nvme-base-telemetry-zh-tw %}">中文全局報告</a></li>
+<li><a href="/DOCS/nvme-spec-report/base-telemetry/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
+<li><a href="{% post_url 2026-09-11-nvme-base-telemetry-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-11-nvme-base-telemetry-en %}">English overview</a></li>
 </ul></section>
 <section><h2>NVMe Base 2.4：Sanitize：清除範圍、方法與完成判斷</h2><p>Sanitize 處理資料清除。理解它需要依序回答：清除哪些資料、使用哪一種方法、控制器目前處於什麼狀態，以及什麼證據能證明清除已完成。命令已被接受，與清除作業已完成，必須分別確認。</p><ul>
-<li><a href="/DOCS/nvme-spec-report/base-sanitize/tutorial-zh-tw.html">完整中文教學 HTML（iPad／電腦）</a></li>
-<li><a href="{% post_url 2026-09-11-nvme-base-sanitize-zh-tw %}">中文全局報告</a></li>
+<li><a href="/DOCS/nvme-spec-report/base-sanitize/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
+<li><a href="{% post_url 2026-09-11-nvme-base-sanitize-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-11-nvme-base-sanitize-en %}">English overview</a></li>
 </ul></section>
 <section><h2>NVMe Base 2.4：Namespace Management：容量、建立與附加</h2><p>Namespace Management 管理主機可使用的儲存空間。建立 namespace 決定容量與格式；附加 namespace 才把它連到指定控制器。因此，存在一份儲存空間，與主機能經由某個控制器使用它，是兩個不同狀態。</p><ul>
-<li><a href="/DOCS/nvme-spec-report/base-namespace-management/tutorial-zh-tw.html">完整中文教學 HTML（iPad／電腦）</a></li>
-<li><a href="{% post_url 2026-09-11-nvme-base-namespace-management-zh-tw %}">中文全局報告</a></li>
+<li><a href="/DOCS/nvme-spec-report/base-namespace-management/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
+<li><a href="{% post_url 2026-09-11-nvme-base-namespace-management-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-11-nvme-base-namespace-management-en %}">English overview</a></li>
 </ul></section>
 <section><h2>NVMe Base 2.4：HMB、Doorbell Emulation 與 Vendor Commands</h2><p>這篇說明主機如何把記憶體提供給控制器，以及如何理解 doorbell 位址與廠商命令長度。共同問題是：哪一方可以使用這塊記憶體、何時可以收回，以及欄位中的數值究竟用什麼單位。</p><ul>
-<li><a href="/DOCS/nvme-spec-report/base-hmb-emulation/tutorial-zh-tw.html">完整中文教學 HTML（iPad／電腦）</a></li>
-<li><a href="{% post_url 2026-09-11-nvme-base-hmb-emulation-zh-tw %}">中文全局報告</a></li>
+<li><a href="/DOCS/nvme-spec-report/base-hmb-emulation/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
+<li><a href="{% post_url 2026-09-11-nvme-base-hmb-emulation-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-11-nvme-base-hmb-emulation-en %}">English overview</a></li>
 </ul></section>
 <section><h2>NVMe Base 2.4：Device Self-test：執行、進度與結果</h2><p>Device Self-test 讓控制器在背景執行內部測試。讀懂這項功能，必須分清「接受測試要求」、「正在測試」與「留下測試結果」三件事；主機收到命令成功完成，並不表示裝置已通過測試。</p><ul>
-<li><a href="/DOCS/nvme-spec-report/base-device-self-test/tutorial-zh-tw.html">完整中文教學 HTML（iPad／電腦）</a></li>
-<li><a href="{% post_url 2026-09-11-nvme-base-device-self-test-zh-tw %}">中文全局報告</a></li>
+<li><a href="/DOCS/nvme-spec-report/base-device-self-test/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
+<li><a href="{% post_url 2026-09-11-nvme-base-device-self-test-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-11-nvme-base-device-self-test-en %}">English overview</a></li>
 </ul></section>
 <section><h2>NVMe Base 2.4：Power／Thermal Features 與 Power Management</h2><p>NVMe 的功耗與溫度管理是在耗電、回應延遲與工作能力之間做取捨。本篇先建立 power state 的意義，再說明主機設定、自動閒置轉移與溫度相關控制如何分工。</p><ul>
-<li><a href="/DOCS/nvme-spec-report/base-power-features/tutorial-zh-tw.html">完整中文教學 HTML（iPad／電腦）</a></li>
-<li><a href="{% post_url 2026-09-02-nvme-base-power-thermal-features-zh-tw %}">中文全局報告</a></li>
+<li><a href="/DOCS/nvme-spec-report/base-power-features/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
+<li><a href="{% post_url 2026-09-02-nvme-base-power-thermal-features-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-02-nvme-base-power-thermal-features-en %}">English overview</a></li>
 </ul></section>
 <section><h2>NVMe Base 2.4：Firmware Update 與 LID 03h 驗證</h2><p>韌體更新包含傳送映像、保存至 slot 與切換執行版本。這篇說明 Firmware Image Download、Firmware Commit 和 Firmware Slot Information 如何一起完成這件事，並分清楚每一步改變了什麼狀態。</p><ul>
-<li><a href="/DOCS/nvme-spec-report/base-admin-fw-logs/tutorial-zh-tw.html">完整中文教學 HTML（iPad／電腦）</a></li>
-<li><a href="{% post_url 2026-08-31-nvme-base-firmware-log-admin-zh-tw %}">中文全局報告</a></li>
+<li><a href="/DOCS/nvme-spec-report/base-admin-fw-logs/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
+<li><a href="{% post_url 2026-08-31-nvme-base-firmware-log-admin-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-08-31-nvme-base-firmware-log-admin-en %}">English overview</a></li>
 </ul></section>
 <section><h2>NVMe Base 2.4 第 4 章：SQE、CQE、Status、PRP 與 SGL</h2><p>一筆 NVMe 命令必須告訴控制器要做什麼、對哪個 namespace 操作，以及資料放在哪裡；完成結果則必須讓主機認出是哪筆命令、結果如何。本篇從這兩個方向拆解 SQE、CQE 與 PRP／SGL。</p><ul>
-<li><a href="/DOCS/nvme-spec-report/base-ch4/tutorial-zh-tw.html">完整中文教學 HTML（iPad／電腦）</a></li>
-<li><a href="{% post_url 2026-08-28-nvme-base-ch4-zh-tw %}">中文全局報告</a></li>
+<li><a href="/DOCS/nvme-spec-report/base-ch4/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
+<li><a href="{% post_url 2026-08-28-nvme-base-ch4-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-08-28-nvme-base-ch4-en %}">English overview</a></li>
 </ul></section>
 <section><h2>NVMe Base 2.4 第 3 章：Controller、Queue、初始化與重設</h2><p>控制器開始處理 I/O 之前，需要先建立可用的介面、佇列與狀態。本篇沿著控制器的運作生命週期，連起能力查詢、初始化、命令處理、記憶體資源，以及關機、重設與韌體啟用。</p><ul>
-<li><a href="/DOCS/nvme-spec-report/base-ch3/tutorial-zh-tw.html">完整中文教學 HTML（iPad／電腦）</a></li>
-<li><a href="{% post_url 2026-08-28-nvme-base-ch3-zh-tw %}">中文全局報告</a></li>
+<li><a href="/DOCS/nvme-spec-report/base-ch3/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
+<li><a href="{% post_url 2026-08-28-nvme-base-ch3-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-08-28-nvme-base-ch3-en %}">English overview</a></li>
 </ul></section>
 <section><h2>NVMe Base 2.4 第 1、2 章：規格語言、PCIe 佇列與儲存模型</h2><p>NVMe 是主機與儲存控制器之間的介面。本篇先建立整體關係：主機如何送出命令、控制器如何回報結果，以及 namespace、controller、NVM subsystem 各代表什麼。這些概念是閱讀後續命令與欄位的起點。</p><ul>
-<li><a href="/DOCS/nvme-spec-report/base-ch1-2/tutorial-zh-tw.html">完整中文教學 HTML（iPad／電腦）</a></li>
-<li><a href="{% post_url 2026-08-28-nvme-base-ch1-2-zh-tw %}">中文全局報告</a></li>
+<li><a href="/DOCS/nvme-spec-report/base-ch1-2/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
+<li><a href="{% post_url 2026-08-28-nvme-base-ch1-2-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-08-28-nvme-base-ch1-2-en %}">English overview</a></li>
 </ul></section>
 </div>

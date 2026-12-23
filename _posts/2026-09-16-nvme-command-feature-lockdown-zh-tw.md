@@ -1,5 +1,6 @@
 ---
 permalink: /nvme/command-feature-lockdown-zh-tw/
+detail: /DOCS/nvme-spec-report/base-command-feature-lockdown/tutorial-zh-tw.html
 layout: post
 read_time: true
 show_date: true
@@ -64,7 +65,7 @@ nvme_notes: true
 </section>
 <section class="lesson" id="module-lockdown-basic"><h2 id="heading-lockdown-basic"><span class="section-number">05</span> 一般格式：一串代碼代表全體共同的項目</h2>
 <figure><figcaption><strong>把 6 個 bytes 分成 header 與有效清單</strong></figcaption><div class="table-wrap"><table><thead><tr><th scope="col">byte offset</th><th scope="col">範例值</th><th scope="col">如何解讀</th></tr></thead><tbody><tr><td>0</td><td>12h</td><td>CS1：Admin 已禁止；SS2：FID</td></tr><tr><td>1～2</td><td>00 00</td><td>保留，不是清單內容</td></tr><tr><td>3</td><td>02h</td><td>LNGTH=2，直接計數</td></tr><tr><td>4～5</td><td>06 07</td><td>2 筆 FID：06h、07h</td></tr><tr><td>6～511</td><td>保留</td><td>不解析為其他 FID</td></tr></tbody></table></div><figcaption>索引 0、offset4、FID06h 是第幾筆、存在哪、代表什麼的三種答案。來源：Base Figure276。</figcaption></figure>
-<dl class="term-note" aria-label="本段名詞"><div><dt>byte offset</dt><dd>以 byte 計算、相對結構起點的距離；索引 2 不一定代表 offset2。</dd></div><div><dt>header</dt><dd>資料結構開頭的固定欄位區，用來說明後方內容的種類、長度或數量。</dd></div><div><dt>offset</dt><dd>offset；從指定起點算出的位移。它回答「離起點多遠」，不等於 index。</dd></div><div><dt>LNGTH</dt><dd>Length；一般格式代碼清單的 byte 數，直接計數，0 表示空清單。</dd></div></dl>
+<dl class="term-note" aria-label="本段名詞"><div><dt>byte offset</dt><dd>以 byte 計算、相對結構起點的距離；索引 2 不一定代表 offset2。</dd></div><div><dt>header</dt><dd>資料結構開頭的固定欄位區，用來說明後方內容的種類、長度或數量。</dd></div><div><dt>offset</dt><dd>位移，從指定的起點往後數多少。它回答「離起點多遠」，不等於 index。</dd></div><div><dt>LNGTH</dt><dd>Length；一般格式代碼清單的 byte 數，直接計數，0 表示空清單。</dd></div></dl>
 <!-- claim:LOCKDOWN-BASIC -->
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="05.01">05.01.</span><span class="paragraph-text">一般 Log 固定 512 bytes，CFILA 回報查詢種類，LNGTH 直接表示後方代碼清單的 byte 數，清單從 byte 4 開始並由小到大排列。對全體控制器的可禁止項目與 Admin Queue 目前禁止項目，不能把一般清單當成任何一台控制器的聯集。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>CFILA</dt><dd>Command and Feature Identifier List Attributes；一般 Log 中描述清單種類的屬性。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.20</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.20, 文件頁 281, PDF 頁 307</p></details>
 <aside class="worked-example"><h3>說明性範例</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="05.02">05.02.</span><span class="paragraph-text">回覆開頭 12 00 00 02 06 07：CFILA=12h 表示 Admin Queue 已禁止 FID；LNGTH=2，後面兩個 FID 是 06h、07h。02h 是長度，不是第三個 FID。</span></p></aside>

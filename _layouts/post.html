@@ -36,6 +36,7 @@ layout: default
         {% include sidebar.html context="post" class="side" id="sidebar" %}
         {% if page.toc %}{% include sidebar-toc.html %}{% endif %}
         {% include github-button.html %}
+        {% if page.detail %}<p class="first-read">這一頁是重點整理，給讀過的人複習。第一次讀這個主題，先看<a href="{{ page.detail | relative_url }}">詳細版</a>，它有圖，從頭一步一步解釋。</p>{% endif %}
         {{page.content | markdownify}}
         {% include sidebar.html context="post" class="inline" id="post-end" %}
         <div class="separator"></div>

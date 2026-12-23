@@ -6,6 +6,7 @@ permalink: /papers/cxlmc/zh-tw/
 categories: ["CXL"]
 tags: ["CXL"]
 lang: zh-TW
+detail: /DOCS/paper-guides/cxlmc.html
 description: "機器當掉時，還沒寫回的資料會消失。CXLMC 實際執行程式，在每一個「當不當機會讀到不同結果」的地方都試一次，找出其他機器會讀到壞資料的錯。"
 nvme_quickref: true
 nvme_qa: true

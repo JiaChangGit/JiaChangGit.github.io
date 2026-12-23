@@ -11,6 +11,7 @@ nvme_quickref: true
 nvme_qa: true
 spec_teaching: true
 spec_series: "pcie"
+detail: /DOCS/pcie-course/read-write-trip.html
 ---
 
 <div class="nvme-quickref nvme-qa spec-teaching qv" data-spec-series="pcie">

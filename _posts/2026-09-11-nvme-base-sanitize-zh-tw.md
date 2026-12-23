@@ -1,5 +1,6 @@
 ---
 permalink: /nvme/sanitize-zh-tw/
+detail: /DOCS/nvme-spec-report/base-sanitize/tutorial-zh-tw.html
 layout: post
 read_time: true
 show_date: true
@@ -35,7 +36,7 @@ nvme_notes: true
 <section class="lesson" id="module-sanitize-scope"><h2 id="heading-sanitize-scope"><span class="section-number">01</span> 清除會涵蓋哪些資料</h2>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="01.01">01.01.</span><span class="paragraph-text">Sanitize scope 不是『磁碟上所有東西』。以 target、資料來源、是否可能含 user data 判斷；Boot 與診斷機制的交叉關係也從這個範圍開始。</span></p>
 <!-- claim:BASESANITIZE-SAN-SCOPE -->
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="01.02">01.02.</span><span class="paragraph-text">Subsystem sanitize 與 namespace sanitize 的資料範圍不同。逐一 sanitize 全部 namespaces 不等同 subsystem sanitize，也不能因此把 subsystem GDE 設為 1。兩者都不影響 Boot Partitions 或 RPMB；含 user data 的 logs/features 則可能必須修改。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>namespace</dt><dd>namespace，主機透過 controller 存取的一份已格式化非揮發性容量。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §8.1.27</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §8.1.27, 文件頁 711-712, PDF 頁 737-738</p></details>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="01.02">01.02.</span><span class="paragraph-text">Subsystem sanitize 與 namespace sanitize 的資料範圍不同。逐一 sanitize 全部 namespaces 不等同 subsystem sanitize，也不能因此把 subsystem GDE 設為 1。兩者都不影響 Boot Partitions 或 RPMB；含 user data 的 logs/features 則可能必須修改。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>namespace</dt><dd>一塊格式化好的儲存空間，主機透過 controller 讀寫它；在作業系統裡通常顯示成一顆磁碟。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §8.1.27</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §8.1.27, 文件頁 711-712, PDF 頁 737-738</p></details>
 <div class="table-wrap"><table><caption>清除會涵蓋哪些資料</caption><thead><tr><th scope="col">清除對象或方法</th><th scope="col">包含或排除哪些資料</th><th scope="col">可據此確認的範圍</th></tr></thead><tbody><tr><td>Boot/RPMB</td><td>不受 sanitize 影響</td><td>另由自身管理機制控制</td></tr><tr><td>Logs/features</td><td>必要時修改 user data</td><td>不能只檢查 namespace media</td></tr><tr><td>All namespace sanitizes</td><td>只完成各 target 的工作</td><td>不能因此宣告 subsystem GDE</td></tr><tr><td>Crypto Erase</td><td>改 key 並處理未加密資料</td><td>舊 key 副本也是重要條件</td></tr></tbody></table></div>
 <aside class="worked-example"><h3>說明性範例</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="01.03">01.03.</span><span class="paragraph-text">即使所有 namespaces 都已 sanitize，CMB 等 subsystem 層級資料仍不能由這個事實證明已完成 subsystem sanitization。相反地，成功 subsystem sanitize 也不會替 Boot Partition 更新或清除開機映像。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>CMB</dt><dd>Controller Memory Buffer，controller 提供、可放置部分 queue 或資料結構的記憶體區域。</dd></div></dl></aside>
 </section>
