@@ -423,3 +423,55 @@ ELPF | Enhanced Log Page Format | 1 表示要比較詳細的格式 | one asks fo
 ACNTL | All Controllers | 1 表示每個控制器都有，0 表示只有一部分 | one means all controllers, zero only some of them
 LDPE | Lockdown Persistence Enable | 1 表示斷電後還要繼續鎖住 | one keeps locks across a power cycle
 ''')
+
+# Directives, Streams, Flexible Data Placement
+add('''
+DIRS | Directives Supported | 說明控制器支不支援 Directives 的一個 bit | the bit that says whether Directives are supported
+DTYPE | Directive Type | 用的是哪一種 Directive | which kind of directive is meant
+DOPER | Directive Operation | 要對這種 Directive 做什麼 | what to do with that directive
+DSPEC | Directive Specific | 附帶的一個數字，意思由種類決定 | an extra number whose meaning depends on the type
+ENDIR | Enable Directive | 1 是啟用，0 是停用 | one enables, zero disables
+SDIRS | Streams Directive Supported | 支不支援 Streams | whether Streams is supported
+SDIRE | Streams Directive Enabled | Streams 現在有沒有啟用 | whether Streams is enabled now
+EXHID | Enable Extended Host Identifier | 主機編號用 128 bits，不是 64 bits | use a host number of 128 bits rather than 64
+MSL | Max Streams Limit | 整顆裝置最多可以同時開幾條 stream | how many streams the whole device can have open
+NSSA | NVM Subsystem Streams Available | 還沒有被誰專用的 stream 名額 | places for streams that nobody has reserved
+NSSO | NVM Subsystem Streams Open | 用公用名額開著的 stream 有幾條 | how many streams are open in unreserved places
+NSSC | NVM Subsystem Stream Capability | 說明 stream 怎麼共用的能力欄位 | the field that says how streams are shared
+SRNZID | Streams Require Non-Zero Host Identifier | 要先登記不是 0 的主機編號，才能啟用 Streams | a nonzero host number is needed before Streams can be enabled
+SSID | Shared Stream Identifiers | 不同主機的同一個 stream 編號，算不算同一條 | whether equal stream numbers of different hosts mean the same stream
+NSR | Namespace Streams Requested | 想要保留幾個名額 | how many places are asked for
+NSA | Namespace Streams Allocated | 這個 namespace 保留到幾個名額 | how many places are reserved for the namespace
+NSO | Namespace Streams Open | 這個 namespace 現在開著幾條 stream | how many streams are open in the namespace
+OSC | Open Stream Count | 清單裡有幾條開著的 stream | how many open streams the list holds
+SWS | Stream Write Size | 建議一次寫多大，以 logical block 計 | the recommended size of a write, in logical blocks
+SGS | Stream Granularity Size | 建議一次清掉多大，以 SWS 為單位 | the recommended size of a deallocation, counted in SWS
+RUH | Reclaim Unit Handle | 指向「現在正在寫的那一塊」的把手 | the handle that refers to the unit being written now
+RUHID | Reclaim Unit Handle Identifier | RUH 的編號 | the number of a reclaim unit handle
+PHNDL | Placement Handle | 一個 namespace 自己的編號，對應到一個 RUH | a namespace’s own number, which refers to a reclaim unit handle
+RGID | Reclaim Group Identifier | 哪一個 Reclaim Group | the number of a reclaim group
+RGIF | Reclaim Group Identifier Format | PID 最前面有幾個 bits 是 RGID | how many of the top bits of the placement identifier are the group number
+FDPS | Flexible Data Placement Support | 說明支不支援 FDP 的一個 bit | the bit that says whether FDP is supported
+FDPE | Flexible Data Placement Enable | 1 是啟用 FDP | one enables FDP
+FDPCIDX | Flexible Data Placement Configuration Index | 選第幾種配置，從 0 開始 | which configuration is chosen, counted from zero
+FDPCV | FDP Configuration Valid | 這種配置現在能不能選 | whether this configuration can be chosen now
+NUMFDPC | Number of FDP Configurations | 有幾種配置；存的數字是實際數量減 1 | how many configurations there are; one less than the real number is stored
+NRG | Number of Reclaim Groups | 有幾個 Reclaim Group | the number of reclaim groups
+NRUH | Number of Reclaim Unit Handles | 有幾個 RUH | the number of reclaim unit handles
+RUHT | Reclaim Unit Handle Type | RUH 是哪一種隔離 | the kind of isolation of a reclaim unit handle
+RUNS | Reclaim Unit Nominal Size | 一塊大約多大，以 bytes 計 | the nominal size of a reclaim unit in bytes
+MAXPIDS | Max Placement Identifiers | 一個更新命令最多帶幾個 PID；存的數字是實際數量減 1 | how many placement identifiers one update may carry; one less is stored
+NPID | Number of Placement Identifiers | 這個命令帶幾個 PID；存的數字是實際數量減 1 | how many placement identifiers the command carries; one less is stored
+EARUTR | Estimated Active Reclaim Unit Time Remaining | 估計還有幾秒，控制器才會自己換一塊 | the estimated seconds until the controller may change the unit by itself
+RUAMW | Reclaim Unit Available Media Writes | 現在這一塊還能寫幾個 logical block | how many logical blocks still fit into the current unit
+RUHA | Reclaim Unit Handle Attributes | 這個 RUH 是誰指定的，或沒有人用 | who chose this handle, or that nobody uses it
+HBMW | Host Bytes with Metadata Written | 主機寫了多少 bytes | the bytes written by the host
+MBMW | Media Bytes with Metadata Written | 實際寫進快閃記憶體多少 bytes，包含控制器自己搬的 | the bytes really written to flash, including what the controller moved
+NOET | Number of FDP Event Types | 有幾種事件 | the number of event types
+ETYP | Event Type | 哪一種事件 | the type of an event
+PIV | Placement Identifier Valid | 這筆紀錄裡的 PID 能不能看 | whether the placement identifier in this record is valid
+NSIDV | NSID Valid | 這筆紀錄裡的 NSID 能不能看 | whether the namespace number in this record is valid
+LBAV | LBA Valid | 這筆紀錄裡的 LBA 能不能看 | whether the LBA in this record is valid
+NLBAM | Number of LBAs Moved | 搬了幾個 logical block | how many logical blocks were moved
+FDPET | FDP Event Type | 選主機事件或控制器事件 | selects host events or controller events
+''')

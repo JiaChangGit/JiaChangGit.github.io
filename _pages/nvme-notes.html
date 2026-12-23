@@ -43,7 +43,7 @@ nvme_notes: true
 <li><a href="{% post_url 2026-09-16-nvme-flexible-data-placement-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-16-nvme-flexible-data-placement-en %}">English overview</a></li>
 </ul></section>
-<section><h2>NVMe Directives 與 Streams：從主機分組到寫入與資源管理</h2><p>這篇說明主機如何把「哪些資料屬於同一組」告訴 SSD。先建立主機、控制器、namespace 與串流的關係，再走過能力查詢、啟用、資源配置、Write 與釋放；最後看相同編號在不同路徑下的含義，以及 SWS／SGS 如何影響資料安排。</p><ul>
+<section><h2>NVMe Directives 與 Streams：從主機分組到寫入與資源管理</h2><p>主機告訴 SSD 哪些資料是同一批的，讓會一起刪掉的資料放在一起。從登記主機、啟用、寫入，到用完。</p><ul>
 <li><a href="/DOCS/nvme-spec-report/base-directives-streams/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
 <li><a href="{% post_url 2026-09-15-nvme-directives-streams-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-15-nvme-directives-streams-en %}">English overview</a></li>
