@@ -68,9 +68,6 @@ def course_illustration(key):
           box(585,230,155,75,['PS0','處理 I/O'],'success'),
           route([(50,340),(710,340)],'恢復處理：轉移最多 500 μs，另加命令處理時間',(380,373))
           ],410)
-    if key in {'boot-protection', 'boot-read'}:
-        from scripts.nvme_boot_visuals import illustration
-        return illustration(key)
     if key == 'selftest-command-state-machine':
         return diagram('Device Self-test 的命令與背景作業使用不同完成點',
           '命令成功回覆代表要求被接受，背景測試仍可能繼續。測試期間看 DSTOS／DSTCS；測試結束後再由結果紀錄判讀 DSTR 與有效旗標。時間軸只表示順序，不按持續時間比例繪製。', [

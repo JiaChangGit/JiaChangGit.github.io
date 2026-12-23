@@ -655,6 +655,8 @@ from scripts.nvme_nwp import install as install_nwp
 install_nwp(REPORTS, CORE_TITLES, REPORT_MODULES, REPORT_GLOSSARIES, POST_IMAGES)
 from scripts.nvme_pel import install as install_pel
 install_pel(REPORTS, CORE_TITLES, REPORT_MODULES, REPORT_GLOSSARIES, POST_IMAGES)
+from scripts.nvme_plain import apply as apply_plain_reports
+apply_plain_reports(REPORTS, REPORT_MODULES)
 # Became chapter 7 of the PCIe course (2026-12-22); build_pcie_course.py leads its addresses there.
 RETIRED = {'pcie-transport-1.4'}
 for new_id, (old_id, *_) in SPLITS.items():

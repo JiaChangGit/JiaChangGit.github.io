@@ -12,9 +12,7 @@ from pathlib import Path
 from scripts.nvme_lessons import LESSONS
 from scripts.spec_teaching import SERIES_REPORTS, specification_badges
 from scripts.nvme_plain_language import chinese
-
-# Reports rewritten in plain words: scenario first, one main picture, codes in a name table.
-PLAIN_REPORTS = {'base-boot-partitions'}
+from scripts.nvme_plain import PLAIN, names as plain_names
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -268,8 +266,8 @@ class Reading:
         self.begin_section(0)
         out = ['<section id="topic-overview" class="topic-overview">']
         out.append(self.paragraph(context['intro'][self.lang], css='opening'))
-        plain = self.id in PLAIN_REPORTS
-        out.append('<h2 id="main-ideas">' + (pair(self.lang, '這篇講三件事', 'Three things to know') if plain else pair(self.lang, '這篇的主軸', 'The main ideas')) + '</h2>')
+        plain = PLAIN.get(self.id)
+        out.append('<h2 id="main-ideas">' + (pair(self.lang, *plain['things']) if plain else pair(self.lang, '這篇的主軸', 'The main ideas')) + '</h2>')
         out.append('<div class="topic-map">')
         for index, (title, explanation) in enumerate(context['axes'][self.lang], 1):
             self.begin_axis(index)
@@ -282,12 +280,11 @@ class Reading:
         if self.tutorial and self.id == 'admin-io-spec-walkthrough':
             from scripts.nvme_admin_io_deep_course import CONNECTIONS
             overview = {'zh':CONNECTIONS}
-        out.append('<div class="overview-connections"><h3>' + (pair(self.lang, '為什麼要留兩塊', 'Why there are two') if plain else pair(self.lang, '把主軸連起來', 'Connecting the main ideas')) + '</h3>')
+        out.append('<div class="overview-connections"><h3>' + (pair(self.lang, *plain['why_heading']) if plain else pair(self.lang, '把主軸連起來', 'Connecting the main ideas')) + '</h3>')
         for passage in overview[self.lang]:
             out.append(self.paragraph(passage))
         if plain:
-            from scripts.nvme_boot_visuals import update_story
-            out.append(update_story(self.lang))
+            out.append(plain['picture'](self.lang))
         out.append('</div>')
         out.append('</section>')
         if self.id in SERIES_REPORTS:
@@ -355,7 +352,11 @@ class Reading:
                     out.append(self.source(sources))
                 out.append('</div>')
             from scripts.nvme_course_visuals import course_illustration
-            illustration = (course_illustration(module['id']) if self.tutorial else '') or module_illustration(self.id, module, self.lang)
+            if plain:
+                draw = plain['modules'][module['id']].get('picture')
+                illustration = draw() if draw and self.tutorial else ''
+            else:
+                illustration = (course_illustration(module['id']) if self.tutorial else '') or module_illustration(self.id, module, self.lang)
             if illustration and not early_illustration:
                 out.append(illustration)
                 out.append(self.terms(re.sub('<[^>]+>', ' ', illustration)))
@@ -369,10 +370,9 @@ class Reading:
             example = module['example'][self.lang]
             if example and not (self.tutorial and course) and not any(similar(module['example'][lang], c[text_key(lang)]) for c in sources for lang in ('zh', 'en')):
                 out.append('<aside class="worked-example"><h3>' + (pair(self.lang, '舉個例子', 'An example') if plain else pair(self.lang, '說明性範例', 'Illustrative example')) + '</h3>' + self.paragraph(example) + '</aside>')
-            if plain:
-                from scripts.nvme_boot_visuals import names_table
+            if plain and plain_names(plain, module['id'], self.lang):
                 out.append(self.table(pair(self.lang, ['這裡的說法', '規格裡的名稱', '補充'], ['Here', 'In the specification', 'Note']),
-                                      names_table(module['id'], self.lang), pair(self.lang, '翻規格時，這些東西叫什麼（第一次讀可以跳過）', 'What the specification calls these things (skip this on a first reading)'), terms=False))
+                                      plain_names(plain, module['id'], self.lang), pair(self.lang, '翻規格時，這些東西叫什麼（第一次讀可以跳過）', 'What the specification calls these things (skip this on a first reading)'), terms=False))
             # Normative exceptions live in the claim; simulated debugging is omitted.
             if groups[module['id']]:
                 out.append('<a class="reading-link" href="#reading-' + module['id'] + '">' + pair(self.lang, '閱讀相關規格圖表 → ', 'Read the related specification figures → ') + esc(module['title'][self.lang]) + '</a>')
