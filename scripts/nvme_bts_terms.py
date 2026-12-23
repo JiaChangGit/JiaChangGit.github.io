@@ -17,7 +17,7 @@ TERMS = {
     "BMBBA": b("Boot Partition Memory Buffer Base Address；BPMBL bits 63:12，低 12 bits 保留。", "Boot Partition Memory Buffer Base Address; BPMBL bits 63:12, with the low 12 bits reserved."),
     "CTHID": b("Create Telemetry Host-Initiated Data；07h 的 capture 要求，後續分段讀同一快照要清為 0。", "Create Telemetry Host-Initiated Data; the 07h capture request, cleared for subsequent reads of that snapshot."),
     "MCDA": b("Maximum Created Data Area；支援且要求 capture 時選擇建立的最大 area。", "Maximum Created Data Area; selects the largest area to create when supported and capture is requested."),
-    "MCDAS": b("Maximum Created Data Area Supported；07h 的 LID Specific Parameter bit 0，宣告 MCDA 支援。", "Maximum Created Data Area Supported; bit 0 of the 07h LID Specific Parameter, advertising MCDA support."),
+    "MCDAS": b("Maximum Created Data Area Support；07h 的 LID Specific Parameter bit 0，宣告 MCDA 支援。", "Maximum Created Data Area Support; bit 0 of the 07h LID Specific Parameter, advertising MCDA support."),
     "ETDAS": b("Extended Telemetry Data Area 4 Supported；Host Behavior Support 中由 host 宣告 Area 4 支援。", "Extended Telemetry Data Area 4 Supported; the host's Area 4 declaration in Host Behavior Support."),
     "TCDA": b("Telemetry Controller-Initiated Data Available；2.4 中表示自上次 RAE=0 acknowledgement 後是否有更新。", "Telemetry Controller-Initiated Data Available; in 2.4, indicates an update since the last RAE=0 acknowledgement."),
     "TCDGN": b("Telemetry Controller-Initiated Data Generation Number；8-bit generation，完成更新最後才遞增。", "Telemetry Controller-Initiated Data Generation Number; an eight-bit generation incremented at the end of an update."),

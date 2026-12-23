@@ -475,3 +475,13 @@ LBAV | LBA Valid | 這筆紀錄裡的 LBA 能不能看 | whether the LBA in this
 NLBAM | Number of LBAs Moved | 搬了幾個 logical block | how many logical blocks were moved
 FDPET | FDP Event Type | 選主機事件或控制器事件 | selects host events or controller events
 ''')
+
+# Common words of the trade: not defined by the two specifications themselves, except LPO and FRS.
+add('''
+SMART | Self-Monitoring, Analysis and Reporting Technology | SSD 自己記錄的健康狀態：溫度、壽命、寫了多少 | the health record that a drive keeps about itself: temperature, wear, data written
+TRIM | deallocate hint | 作業系統告訴 SSD「這些格子不要了」，NVMe 裡是 Dataset Management 的 AD | how an operating system says that blocks are free; in NVMe, AD of Dataset Management
+LPO | Log Page Offset | 從紀錄的第幾個 byte 開始讀 | the byte of the log at which reading starts
+FRS | Firmware Revision for Slot | 每一個韌體 slot 裡放的版本 | the firmware version kept in each slot
+SCSI | Small Computer System Interface | 比 NVMe 更早的硬碟命令標準，有些做法沿用下來 | an older standard for drive commands; NVMe took over some of its methods
+ASCII | American Standard Code for Information Interchange | 用一個 byte 表示一個英文字母、數字或符號 | one byte for each English letter, digit, or symbol
+''')

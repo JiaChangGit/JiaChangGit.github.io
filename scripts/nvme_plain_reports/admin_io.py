@@ -366,8 +366,8 @@ REPORT = {
             'headers': ('想做的|用什麼', 'Goal|Use'),
             'rows': [('告訴 SSD 不要了 | Dataset Management', 'Say that it is free | Dataset Management'), ('一定要讀到 0 | Write Zeroes', 'It must read as zero | Write Zeroes'), ('徹底清除整顆 | Sanitize', 'Erase the whole drive | Sanitize')],
             'caption': ('三個很像的需求', 'Three similar needs'),
-            'example': ('作業系統每週自動做一次 TRIM。沒有做，SSD 會以為刪掉的檔案還要留，越用越慢。',
-                        'Operating systems do this once a week. Without it, the SSD keeps deleted files and gets slower.'),
+            'example': ('很多作業系統會定期自動做，例如每週一次。沒有做，SSD 會以為刪掉的檔案還要留，可能越用越慢。',
+                        'Many operating systems do this regularly, for example once a week. Without it, the SSD keeps deleted files and may get slower.'),
             'reading': ('成功的意思是「知道了」。', 'Success means “understood”.'),
             'course': ('送提示', [
                 ('一次可以好幾段', '每段有起點和長度。'),
@@ -435,8 +435,8 @@ REPORT = {
             'headers': ('命令|之後讀到', 'Command|What a read returns'),
             'rows': [('Write Zeroes | 0', 'Write Zeroes | Zeros'), ('Write Uncorrectable | 錯誤', 'Write Uncorrectable | An error')],
             'caption': ('兩個命令', 'Two commands'),
-            'example': ('建立一個 100 GB 的虛擬磁碟，要全部是 0。用 Write Zeroes 幾秒就好，真的寫 0 要好幾分鐘。',
-                        'A virtual disk of 100 GB must start as zeros. Write Zeroes can take seconds where writing zeros takes minutes.'),
+            'example': ('建立一個 100 GB 的虛擬磁碟，要全部是 0。真的寫 0，要傳 100 GB 過去；用 Write Zeroes，只要送幾個命令。',
+                        'A virtual disk of 100 GB must start as zeros. Writing them means sending 100 GB; Write Zeroes needs only a few commands.'),
             'reading': ('兩個都會改變內容，雖然沒有送資料。', 'Both change the contents although no data is sent.'),
             'course': ('兩個命令', [
                 ('可以一次清整個 namespace', '要 SSD 支援；做完看回報，確認是不是真的全部。'),
@@ -519,8 +519,8 @@ REPORT = {
             'headers': ('編號|例子', 'Number|Example'),
             'rows': [('0 | 512 bytes', '0 | 512 bytes'), ('1 | 4 KiB', '1 | 4 KiB'), ('2 | 4 KiB＋8 bytes', '2 | 4 KiB + 8 bytes')],
             'caption': ('一份清單的例子', 'An example list'),
-            'example': ('很多 SSD 出廠是 512 bytes，也支援 4 KiB，而且比較快。清單會標出哪一種相對比較好。',
-                        'Many SSDs ship with 512 bytes and support 4 KiB, which is faster. The list marks which is relatively better.'),
+            'example': ('很多 SSD 出廠是 512 bytes，也支援 4 KiB，後者通常比較快。清單會標出哪一種相對比較好。',
+                        'Many SSDs ship with 512 bytes and also support 4 KiB, which is usually faster. The list marks which is relatively better.'),
             'reading': ('不要用第 2 種的大小，配第 3 種的保護。', 'Do not combine the size of entry 2 with the protection of entry 3.'),
             'course': ('選格式', [
                 ('大部分共用能力', '前面的格式共用一份保護能力，後面的各有自己的。'),

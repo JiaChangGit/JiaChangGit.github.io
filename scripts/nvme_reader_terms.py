@@ -38,7 +38,7 @@ COMMON = {
  'bit range': b('bit range；欄位占用的位元範圍，例如 bits 7:4 共有 4 bits；不能把 bit 編號直接當成 byte 數。','bit range: the bits occupied by a field, such as bits 7:4 being 4 bits; bit numbers are not byte counts.'),
  'raw value': b('raw value；欄位直接讀出的數值，尚未套用 zero-based、單位或縮放規則；先確認定義再換算。','raw value: the value read directly from a field before applying zero-based, unit, or scaling rules; confirm the definition before converting it.'),
  'NSABP': b('Namespace Atomic Boundary Parameters；表示 namespace 的原子寫入參數是否適用。','Namespace Atomic Boundary Parameters: indicates applicability of namespace atomic-write parameters.'),
- 'DRB': b('Deallocated Read Behavior；指定 deallocated logical block 的資料回傳規則。','Deallocated Read Behavior: selects the data-return behavior for deallocated logical blocks.'),
+ 'DRB': b('Deallocation Read Behavior；指定 deallocated logical block 的資料回傳規則。','Deallocation Read Behavior: selects the data-return behavior for deallocated logical blocks.'),
  'DSM': b('Dataset Management；由 host 提供資料範圍的使用與配置提示。','Dataset Management: host hints about use and allocation of data ranges.'),
  'token bucket': b('權杖桶；以累積的額度限制操作速率，執行操作時扣除所需額度。','A rate-control model that accumulates credits and consumes them when admitting work.'),
  'parser': b('資料解析器；依資料結構的長度、欄位與適用條件讀取輸入。','A data parser: software that reads input using a structure’s lengths, fields, and applicability rules.'),

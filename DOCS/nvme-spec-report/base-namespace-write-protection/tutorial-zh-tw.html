@@ -490,7 +490,7 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <article class="field-note" id="figure-NWP-BASE-FIG-213"><h4>Base Figure 213 · SMART / Health Information Log</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:NWP-BASE-FIG-213-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base213-1">Base213-1</span><span class="paragraph-text">AMRO 是健康警告，不是「有人把 namespace 設成 Write Protect」的通知。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.3, Figure 213, 文件頁 221, PDF 頁 247</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base213-2">Base213-2</span><span class="paragraph-text">namespace7 的 WPS=1 且 SMART Critical Warning bit3=0 並不矛盾。即使所有namespace都用本功能保護，也不能只因此把AMRO設為1。</span></p></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base213-2">Base213-2</span><span class="paragraph-text">namespace7 的 WPS=1 且 SMART Critical Warning bit3=0 並不矛盾。即使所有namespace都用本功能保護，也不能只因此把AMRO設為1。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>SMART</dt><dd>Self-Monitoring, Analysis and Reporting Technology。SSD 自己記錄的健康狀態：溫度、壽命、寫了多少。</dd></div></dl></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-nwp-health">欄位、條件與相關細節：只讀 SMART 的相關位元，不借用它代表設定 →</a></div></article>
 
 <!-- figure-table:NWP-BASE-FIG-554 -->

@@ -679,7 +679,7 @@ REPORT = {
         },
         'nvmcs-key-per-io': {
             'title': ('每筆讀寫用不同的金鑰', 'A different key for each access'),
-            'lead': ('一般加密整顆用同一把金鑰。Key Per I/O 讓每一筆讀寫自己說用哪一把，但位置和長度要對齊。',
+            'lead': ('一般的加密，一整個 namespace 或一段範圍用同一把金鑰。Key Per I/O 讓每一筆讀寫自己說用哪一把，但位置和長度要對齊。',
                      'Encryption usually has one key for a namespace or range. Key Per I/O lets each command name its key, but start and length must be aligned.'),
             'headers': ('檢查|不符合時', 'Check|If it fails'),
             'rows': [('起點對齊 | 命令失敗', 'Start is aligned | The command fails'), ('長度是倍數 | 命令失敗', 'Length is a multiple | The command fails')],

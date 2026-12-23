@@ -317,7 +317,7 @@ for names,zh,en in [
  ('RNLB','LBA Status log 的 Range Number of Logical Blocks；0-based。','Range Number of Logical Blocks in the LBA Status log; zero-based.'),
  ('NLSD','Number of LBA Status Descriptors；實際 descriptor 數量。','Number of LBA Status Descriptors; an actual descriptor count.'),
  ('LBAV,LBARS','LBA Valid 與 LBA Range Status；先驗資料是否有效，再依 Action Type 解讀狀態。','LBA Valid and LBA Range Status; check validity before interpreting status for the Action Type.'),
- ('LBACIR','LBA Change Indication Range；指定 range、整個 namespace 或無 range 的 entry 解讀。','LBA Change Indication Range; selects explicit range, whole namespace, or no-range entry interpretation.'),
+ ('LBACIR','LBA Change Information Attribute；指定 range、整個 namespace 或無 range 的 entry 解讀。','LBA Change Information Attribute; selects explicit range, whole namespace, or no-range entry interpretation.'),
  ('CDQP,DLBA','Controller Data Queue Phase 與 Deallocated LBA 標記；分別判別新 entry 與 deallocation 提示。','Controller Data Queue Phase and Deallocated LBA flag; distinguish new entries and deallocation indications.'),
  ('RECCS,RENSCS','Reference Exported Controller／Namespace Configuration State；分別是 364／48 bytes。','Reference Exported Controller/Namespace Configuration State, 364/48 bytes respectively.'),
  ('NVMECSS','NVMe Controller State Size；單位 dwords，0 時可變 state 欄位不存在。','NVMe Controller State Size in dwords; zero omits the variable state field.'),

@@ -13,7 +13,7 @@ TERMS={
  'LREV':('Log Revision，整份log與共同event header的格式版本。','Log Revision, the outer log and common event-header revision.'),
  'ETSTP':('Event Timestamp，共同header內記錄事件發生時間的欄位。','Event Timestamp, the event time recorded in the common header.'),
  'SANICAP':('Sanitize Capabilities，清除方法、驗證及回報的支援能力。','Sanitize Capabilities, advertising methods, verification and reporting support.'),
- 'SOS':('Status of Sanitize Operation，SSTAT內表示清除操作狀態的代碼。','Status of Sanitize Operation, the state code within SSTAT.'),
+ 'SOS':('Sanitize Operation Status，SSTAT內表示清除操作狀態的代碼。','Sanitize Operation Status, the state code within SSTAT.'),
  'Persistent Event Log':('持久事件紀錄；保存subsystem重要事件的LID 0Dh紀錄。','The LID 0Dh history of significant subsystem events.'),
  'PEL':('Persistent Event Log，本篇的持久事件紀錄。','Persistent Event Log, the history examined in this report.'),
  'reporting context':('一次回報所用的事件集合、資料位置及讀取追蹤資訊；不是整份持久紀錄本身。','The event selection, locations and tracking information for one report, distinct from the underlying persistent history.'),
