@@ -358,3 +358,51 @@ LPOU | Log Page Offset Upper | 從紀錄的哪裡開始讀，高 32 bits | where
 OT | Offset Type | 上面的起點是幾個 bytes，還是第幾項 | whether the offset counts bytes or entries
 UIDX | UUID Index | 用 UUID 清單裡的第幾個 | which entry of the UUID list is used
 ''')
+
+# Controller life cycle and queues
+add('''
+CSTS | Controller Status | 控制器回報自己狀態的暫存器 | the register in which the controller reports its state
+AQA | Admin Queue Attributes | 管理用佇列有多長 | how long the admin queues are
+ASQ | Admin Submission Queue Base Address | 管理用提交佇列放在記憶體哪裡 | where the admin submission queue is in memory
+ACQ | Admin Completion Queue Base Address | 管理用完成佇列放在記憶體哪裡 | where the admin completion queue is in memory
+EN | Enable | CC 裡的開關，設成 1 控制器才開始工作 | the switch in CC that starts the controller
+RDY | Ready | CSTS 裡的一個 bit，1 表示控制器可以處理命令了 | a bit in CSTS: the controller can process commands
+CFS | Controller Fatal Status | CSTS 裡的一個 bit，1 表示控制器遇到嚴重錯誤 | a bit in CSTS: a serious error has occurred
+SHN | Shutdown Notification | CC 裡的欄位，主機用它說「準備關機」 | the field in CC with which the host announces a shutdown
+SHST | Shutdown Status | CSTS 裡的欄位，說明關機準備做到哪裡 | the field in CSTS that shows how far shutdown has got
+CRTO | Controller Ready Timeouts | 啟用之後，最多要等多久才會準備好 | the longest times to wait after enabling
+CRWMT | Controller Ready With Media Timeout | 等到儲存媒體也準備好，最多多久 | the longest wait until the media is ready as well
+CRIMT | Controller Ready Independent of Media Timeout | 只等控制器準備好，不等儲存媒體，最多多久 | the longest wait for the controller alone
+CRIME | Controller Ready Independent of Media Enable | 主機選擇不等儲存媒體，先開始管理命令 | the host chooses not to wait for the media
+CSS | I/O Command Set Selected | 主機在 CC 裡選用哪一種讀寫命令 | the I/O command sets the host selects in CC
+AMS | Arbitration Mechanism Selected | 主機在 CC 裡選用哪一種輪流方式 | the way of taking turns that the host selects in CC
+MQES | Maximum Queue Entries Supported | 一條佇列最多可以放幾格 | the largest number of slots in a queue
+KATO | Keep Alive Timeout | 主機設定的時間：這麼久沒有消息，就當作對方不在了 | the time without a sign of life after which the other side counts as gone
+KATT | Keep Alive Timeout Time | 控制器實際採用的 KATO 時間 | the KATO time in effect on the controller
+KAS | Keep Alive Support | 支不支援 Keep Alive，時間的單位是多少 | whether Keep Alive is supported, and the unit of its time
+NSSR | NVM Subsystem Reset | 重設整顆裝置 | a reset of the whole device
+FLR | Function Level Reset | PCIe 定義的重設，只影響一個功能 | a PCIe reset of one function
+CNTRLTYPE | Controller Type | 控制器是哪一種 | what kind of controller it is
+TNVMCAP | Total NVM Capacity | 裝置總共有多少容量 | the total capacity
+UNVMCAP | Unallocated NVM Capacity | 還沒分配出去的容量 | the capacity not yet allocated
+''')
+# Commands, results and data pointers
+add('''
+CDW0 | Command Dword 0 | 命令的最前面 4 bytes | the first 4 bytes of a command
+OPC | Opcode | 這是哪一種命令，例如讀或寫 | which command it is, for example read or write
+PSDT | PRP or SGL for Data Transfer | 資料位置用 PRP 還是 SGL 寫 | whether the data is described with PRPs or SGLs
+MPTR | Metadata Pointer | 中繼資料放在記憶體哪裡 | where the metadata is in memory
+PRP1 | PRP Entry 1 | 命令裡第一個指向資料的位址 | the first data address in a command
+PRP2 | PRP Entry 2 | 命令裡第二個位址，可能指向資料，也可能指向一張清單 | the second address: either data or a list
+SQHD | SQ Head Pointer | 控制器已經從提交佇列拿到哪裡 | how far the controller has taken commands from the submission queue
+DNR | Do Not Retry | 1 表示重送同樣的命令，預期還是會失敗 | one means that the same command is expected to fail again
+CRD | Command Retry Delay | 重送之前建議等多久 | how long to wait before a retry
+VID | PCI Vendor ID | 做這個裝置的廠商編號，由 PCI-SIG 分配 | the vendor number, assigned by the PCI-SIG
+SSVID | PCI Subsystem Vendor ID | 做成產品的廠商編號 | the number of the vendor of the finished product
+SN | Serial Number | 序號，每一顆不同 | the serial number of one device
+MN | Model Number | 型號 | the model
+OUI | Organizationally Unique Identifier | IEEE 分配給公司的編號 | the number IEEE gives a company
+EUI64 | IEEE Extended Unique Identifier | 8 bytes 的 namespace 識別碼 | an 8-byte identifier of a namespace
+NGUID | Namespace Globally Unique Identifier | 16 bytes 的 namespace 識別碼 | a 16-byte identifier of a namespace
+NUMCIDS | Number of Controller Identifiers | 清單裡有幾個控制器編號 | how many controllers the list contains
+''')

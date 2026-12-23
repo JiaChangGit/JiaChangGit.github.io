@@ -98,12 +98,12 @@ nvme_notes: true
 <li><a href="{% post_url 2026-08-31-nvme-base-firmware-log-admin-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-08-31-nvme-base-firmware-log-admin-en %}">English overview</a></li>
 </ul></section>
-<section><h2>NVMe Base 2.4 第 4 章：SQE、CQE、Status、PRP 與 SGL</h2><p>一筆 NVMe 命令必須告訴控制器要做什麼、對哪個 namespace 操作，以及資料放在哪裡；完成結果則必須讓主機認出是哪筆命令、結果如何。本篇從這兩個方向拆解 SQE、CQE 與 PRP／SGL。</p><ul>
+<section><h2>NVMe Base 2.4 第 4 章：SQE、CQE、Status、PRP 與 SGL</h2><p>NVMe 命令和結果長什麼樣子：64 bytes 的命令、16 bytes 的結果、資料放在哪裡，以及識別碼怎麼看。</p><ul>
 <li><a href="/DOCS/nvme-spec-report/base-ch4/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
 <li><a href="{% post_url 2026-08-28-nvme-base-ch4-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-08-28-nvme-base-ch4-en %}">English overview</a></li>
 </ul></section>
-<section><h2>NVMe Base 2.4 第 3 章：Controller、Queue、初始化與重設</h2><p>控制器開始處理 I/O 之前，需要先建立可用的介面、佇列與狀態。本篇沿著控制器的運作生命週期，連起能力查詢、初始化、命令處理、記憶體資源，以及關機、重設與韌體啟用。</p><ul>
+<section><h2>NVMe Base 2.4 第 3 章：Controller、Queue、初始化與重設</h2><p>NVMe 控制器從開機、工作到關機的過程，加上佇列、重設、容量和 Keep Alive 的基本觀念。</p><ul>
 <li><a href="/DOCS/nvme-spec-report/base-ch3/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
 <li><a href="{% post_url 2026-08-28-nvme-base-ch3-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-08-28-nvme-base-ch3-en %}">English overview</a></li>
