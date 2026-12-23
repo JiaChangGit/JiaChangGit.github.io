@@ -4,6 +4,7 @@ Every file in nvme_plain_reports defines REPORT (see base_telemetry.py). Pairs a
 apply() replaces the opening, cards, module text, walkthroughs, claims and questions of that report;
 the reader then uses the plain headings, the numbered main picture and the name tables.
 """
+import re
 from importlib import import_module
 from pathlib import Path
 
@@ -34,7 +35,17 @@ def split(rows, width, where):
 
 def names(report, module, language):
     rows = report['modules'].get(module, {}).get('names', [])
-    return split(rows, 3, f'{report["id"]} {module} names')[language]
+    from scripts.nvme_plain_terms import TERMS
+    terms = {**TERMS, **report.get('terms', {})}
+
+    def spell_out(cell):
+        def full(match):
+            name = terms.get(match[0], ('',))[0]
+            if not name or name.lower() in cell.lower():
+                return match[0]
+            return f'{match[0]} ({name})' if language == 'en' else f'{match[0]}（{name}）'
+        return re.sub(r'(?<![A-Za-z0-9])[A-Z][A-Z0-9]{1,9}(?![A-Za-z0-9=]| [A-Z][a-z])', full, cell).replace('） ', '）')
+    return [[here, spell_out(name), note] for here, name, note in split(rows, 3, f'{report["id"]} {module} names')[language]]
 
 
 def apply(reports, modules):
@@ -72,7 +83,7 @@ def apply(reports, modules):
             raise ValueError(f'{rid}: claims differ: {sorted(set(claims) ^ set(new["claims"]))}')
         for key, (zh, en) in new['claims'].items():
             claims[key]['zh_tw'], claims[key]['en'] = zh, en
-        bank = {q['id'][len(rid) + 1:]: q for q in BANK[rid]}
+        bank = {q['id'].removeprefix(rid + '-'): q for q in BANK[rid]}
         if set(bank) != set(new['questions']):
             raise ValueError(f'{rid}: questions differ: {sorted(set(bank) ^ set(new["questions"]))}')
         for key, (qz, qe, az, ae) in new['questions'].items():

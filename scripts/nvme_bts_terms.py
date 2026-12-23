@@ -38,23 +38,7 @@ TERMS = {
 }
 
 
-# Plain wording for reports rewritten for first-time readers; values are in the name tables.
-PLAIN = {
-    'base-boot-partitions': {
-        "NVMe": b("主機和 SSD 溝通用的一套標準，全名 Non-Volatile Memory Express。", "Non-Volatile Memory Express, a standard for communication between a host and an SSD."),
-        "CAP": b("Controller Capabilities，控制器用來說明自己支援哪些功能的暫存器。", "Controller Capabilities, the register that tells which functions the controller supports."),
-        "BRS": b("Boot Read Status，開機分割區的讀取狀態。", "Boot Read Status, the state of a Boot Partition read."),
-        "BPID": b("Boot Partition Identifier，指定是 0 號還是 1 號。", "Boot Partition Identifier, which selects partition 0 or 1."),
-        "LID": b("Log Page Identifier，紀錄的編號。", "Log Page Identifier, the number of a log page."),
-        "MDS": b("Multi-Domain Subsystem，說明裝置內部是不是分成幾個各有自己狀態的部分。", "Multi-Domain Subsystem, whether the device consists of parts that each have their own state."),
-        "BPCAP": b("Boot Partition Capabilities，說明支援哪一種鎖的管法。", "Boot Partition Capabilities, which ways of managing the lock are supported."),
-    },
-}
-
-
 def definition(term, report_id, language, fallback):
-    if term in PLAIN.get(report_id, {}):
-        return PLAIN[report_id][term][language]
     if report_id == 'nvm-command-set-1.3':
         try:
             from scripts.nvme_nvmcs_figures import TERMS as nvm_terms

@@ -23,7 +23,7 @@ nvme_notes: true
 <li><a href="{% post_url 2026-09-22-nvme-endurance-group-events-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-22-nvme-endurance-group-events-en %}">English overview</a></li>
 </ul></section>
-<section><h2>NVMe SQ Associations：從儲存歸屬到 I/O 佇列分流</h2><p>主機知道每筆 I/O 要讀寫哪個 namespace，但控制器也需要知道：這個提交佇列預計服務哪一組儲存空間？SQ Associations 讓主機在建立佇列時提供這項提示。本文把儲存歸屬、佇列配置與命令分流接起來，說明提示何時有幫助，以及為什麼「命令完成」還不足以證明分流正確。</p><ul>
+<section><h2>NVMe SQ Associations：從儲存歸屬到 I/O 佇列分流</h2><p>一顆 SSD 給好幾個服務共用時，先告訴控制器哪條佇列給哪一組資料用，速度比較穩定。</p><ul>
 <li><a href="/DOCS/nvme-spec-report/base-sq-associations/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
 <li><a href="{% post_url 2026-09-22-nvme-sq-associations-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-22-nvme-sq-associations-en %}">English overview</a></li>

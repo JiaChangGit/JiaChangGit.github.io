@@ -1,0 +1,203 @@
+"""Keywords of the plain-word reports: abbreviation, full name as the specification writes it, and what it means.
+
+One line each: ABBREVIATION | full name | Chinese explanation | English explanation. The full name is - for a name that is not shortened.
+"""
+TERMS = {}
+
+
+def add(lines):
+    for row in lines.strip().splitlines():
+        short, full, zh, en = (cell.strip() for cell in row.split(' | '))
+        if short in TERMS:
+            raise ValueError('twice: ' + short)
+        TERMS[short] = (full, zh, en)
+
+
+def definitions(language, extra=None):
+    merged = {**TERMS, **(extra or {})}
+    if language == 'en':
+        return {short: (en if full == '-' else f'{full}: {en}') + '.' for short, (full, zh, en) in merged.items()}
+    return {short: (zh if full == '-' else f'{full}。{zh}') + '。' for short, (full, zh, en) in merged.items()}
+
+
+# Shared by every report
+add('''
+NVMe | Non-Volatile Memory Express | 主機和 SSD 溝通用的標準 | the standard for communication between a host and an SSD
+NVM | Non-Volatile Memory | 斷電後內容還在的儲存媒體，例如快閃記憶體 | storage that keeps its contents without power, such as flash
+SQ | Submission Queue | 提交佇列，主機把命令放在這裡，等控制器來拿 | the queue in which the host puts commands for the controller
+CQ | Completion Queue | 完成佇列，控制器把每個命令的結果放在這裡 | the queue in which the controller puts the result of each command
+SQE | Submission Queue Entry | 提交佇列裡的一格，就是一個命令，64 bytes | one entry of a submission queue: one command of 64 bytes
+CQE | Completion Queue Entry | 完成佇列裡的一格，說明一個命令的結果 | one entry of a completion queue: the result of one command
+NSID | Namespace Identifier | namespace 的編號，命令用它說明要找哪一個 | the number a command uses to select a namespace
+LBA | Logical Block Address | 區塊的位址，從 0 開始編號 | the address of a block, counted from zero
+LID | Log Page Identifier | 紀錄的編號，讀紀錄時用它指定要哪一份 | the number that selects a log page
+FID | Feature Identifier | 設定項目的編號 | the number that selects a feature
+CNS | Controller or Namespace Structure | 用 Identify 命令時，說明要哪一種資料 | selects which data an Identify command returns
+CDW10 | Command Dword 10 | 命令的第 10 個欄位，每個欄位 4 bytes；從這裡開始，內容依命令而不同 | field 10 of a command, 4 bytes long; from here on the contents depend on the command
+CDW11 | Command Dword 11 | 命令的第 11 個欄位，內容依命令而不同 | field 11 of a command; its contents depend on the command
+CDW12 | Command Dword 12 | 命令的第 12 個欄位，內容依命令而不同 | field 12 of a command; its contents depend on the command
+CDW13 | Command Dword 13 | 命令的第 13 個欄位，內容依命令而不同 | field 13 of a command; its contents depend on the command
+CDW14 | Command Dword 14 | 命令的第 14 個欄位，內容依命令而不同 | field 14 of a command; its contents depend on the command
+CDW15 | Command Dword 15 | 命令的第 15 個欄位，內容依命令而不同 | field 15 of a command; its contents depend on the command
+DW0 | Dword 0 | 完成項目的第一個欄位，有些命令用它帶回少量結果 | the first field of a completion entry, used by some commands to return a small result
+SEL | Select | 用 Get Features 時，選擇要讀目前的值、預設值、存起來的值，還是支援的能力 | chooses whether Get Features returns the current, default, or saved value or the supported capabilities
+RAE | Retain Asynchronous Event | 讀紀錄時要不要保留通知：1 保留，0 表示已經看過了 | whether reading a log keeps the event: one keeps it, zero says that it has been seen
+NUMD | Number of Dwords | 要讀多長，以 4 bytes 為單位，從 0 算起 | the length to read in units of 4 bytes, counted from zero
+CTRATT | Controller Attributes | Identify Controller 裡的一個欄位，列出控制器有哪些選用能力 | a field of Identify Controller listing optional abilities
+OACS | Optional Admin Command Support | Identify Controller 裡的一個欄位，列出支援哪些選用的管理命令 | a field of Identify Controller listing the optional admin commands supported
+LPA | Log Page Attributes | Identify Controller 裡的一個欄位，說明紀錄方面的能力 | a field of Identify Controller describing abilities related to log pages
+CAP | Controller Capabilities | 控制器用來說明自己能力的暫存器 | the register in which the controller states its capabilities
+CC | Controller Configuration | 主機用來啟用和設定控制器的暫存器 | the register with which the host enables and configures the controller
+MPS | Memory Page Size | 主機記憶體的一頁有多大，由主機在 CC 裡設定 | the size of a host memory page, set by the host in CC
+CMB | Controller Memory Buffer | 控制器裡的一塊記憶體，主機也能存取 | memory inside the controller that the host can access
+HMB | Host Memory Buffer | 主機借給控制器用的記憶體 | host memory lent to the controller
+PMR | Persistent Memory Region | 控制器裡的一塊記憶體，斷電後內容還在 | memory inside the controller that keeps its contents without power
+RPMB | Replay Protected Memory Block | 需要金鑰才能寫入的一小塊安全空間 | a small secure area that can be written only with a key
+''')
+
+# Names that are not shortened
+add('''
+Host | - | 主機，也就是電腦這一邊，負責送命令 | the computer side, which sends the commands
+PCIe | PCI Express | 主機和 SSD 之間的連線 | the link between the host and the SSD
+namespace | - | 一塊格式化好的儲存空間，每塊有編號；在作業系統裡通常顯示成一顆磁碟 | one formatted storage space with its own number; an operating system usually shows it as a disk
+NVM Set | - | SSD 裡分開的一組空間，組和組之間互不影響速度，裡面可以放好幾個 namespace | a separate group of storage inside the SSD; groups do not affect each other’s speed, and each may hold several namespaces
+Predictable Latency Mode | - | 可預測延遲模式，讓讀寫要花多久比較算得準，以 NVM Set 為單位打開 | the mode in which read and write times are predictable, enabled per NVM Set
+Identify Controller | - | 控制器的自我介紹，主機用 Identify 命令讀，上面寫著支援哪些功能 | the controller’s description of itself, read with the Identify command
+Identify Namespace | - | 一個 namespace 的說明，例如多大、用什麼格式 | the description of one namespace, such as its size and format
+Get Log Page | - | 讀紀錄的命令，用編號說明要哪一份 | the command that reads a log page, selected by number
+Set Features | - | 改控制器設定的命令 | the command that changes a setting of the controller
+Get Features | - | 把設定讀回來的命令 | the command that reads a setting back
+Controller Level Reset | - | 重設一個控制器；裝置不一定斷電 | a reset of one controller, not necessarily with a loss of power
+asynchronous event | - | 控制器主動發給主機的通知 | a notice the controller sends on its own
+''')
+
+# Boot Partitions
+add('''
+BPS | Boot Partition Support | CAP 裡的一個 bit，說有沒有開機分割區 | a bit in CAP that says whether Boot Partitions exist
+BPINFO | Boot Partition Information | 一個暫存器，說明每塊多大、使用中的是哪一塊、讀取進行到哪裡 | a register with the size, the active partition, and the state of a read
+ABPID | Active Boot Partition ID | 使用中的是 0 號還是 1 號 | whether partition 0 or 1 is active
+BPSZ | Boot Partition Size | 一塊開機分割區有多大，以 128 KiB 為單位 | the size of a Boot Partition in units of 128 KiB
+BRS | Boot Read Status | 讀取的狀態：還沒讀、進行中、成功、錯誤 | the state of a read: none, in progress, success, or error
+BPRSEL | Boot Partition Read Select | 一個暫存器，寫下要讀哪一塊、從哪裡開始、讀多長；一寫入就開始搬 | the register that selects partition, start, and length; writing it starts the read
+BPID | Boot Partition Identifier | 要讀 0 號還是 1 號 | selects partition 0 or 1
+BPROF | Boot Partition Read Offset | 從哪裡開始讀，以 4 KiB 為單位 | where the read starts, in units of 4 KiB
+BPRSZ | Boot Partition Read Size | 讀多長，以 4 KiB 為單位 | how much is read, in units of 4 KiB
+BPMBL | Boot Partition Memory Buffer Location | 一個暫存器，寫下資料要放到主機記憶體的哪裡 | the register that says where in host memory the data goes
+BMBBA | Boot Partition Memory Buffer Base Address | BPMBL 裡的位址欄位，要對齊 4 KiB | the address field in BPMBL, aligned to 4 KiB
+CA | Commit Action | Firmware Commit 命令要做的動作，例如換掉一塊、改用哪一塊 | what a Firmware Commit command does, such as replacing a partition or choosing the active one
+BP0WPS | Boot Partition 0 Write Protection State | 0 號的鎖現在是什麼狀態 | the state of the lock on partition 0
+BP1WPS | Boot Partition 1 Write Protection State | 1 號的鎖現在是什麼狀態 | the state of the lock on partition 1
+BPCAP | Boot Partition Capabilities | 說明支援哪一種鎖的管法 | which ways of managing the lock are supported
+MDS | Multi-Domain Subsystem | 說明裝置內部是不是分成幾個各有自己狀態的部分 | whether the device consists of parts that each have their own state
+''')
+
+# Telemetry
+add('''
+TS | Telemetry Support | 控制器有沒有快照功能 | whether the controller supports telemetry
+DA4S | Data Area 4 Support | 控制器有沒有第四份資料 | whether the controller supports the fourth area
+ETDAS | Extended Telemetry Data Area 4 Supported | 主機說自己認得第四份資料 | the host says that it knows the fourth area
+CTHID | Create Telemetry Host-Initiated Data | 要求控制器現在就存一份新的快照 | asks the controller to take a new snapshot now
+MCDA | Maximum Created Data Area | 最多存到第幾份 | the largest area to create
+MCDAS | Maximum Created Data Area Support | 控制器認不認得 MCDA 這個選擇 | whether the controller supports MCDA
+THDGN | Telemetry Host-Initiated Data Generation Number | 主機要的那份快照的編號，每存一次加一 | the number of the host’s snapshot, increased with every capture
+TCDGN | Telemetry Controller-Initiated Data Generation Number | 控制器自己存的那份快照的編號，每存一次加一 | the number of the controller’s snapshot, increased with every capture
+TCDA | Telemetry Controller-Initiated Data Available | 控制器那份快照有新資料的記號 | the mark for new data in the controller’s snapshot
+RID | Reason Identifier | 存快照時的狀況代號，由廠商定義 | a vendor-defined code for the situation at capture time
+TLN | Telemetry Log Notices | 控制器有新快照時要不要通知主機 | whether the controller notifies the host of a new snapshot
+''')
+
+# Sanitize
+add('''
+GDE | Global Data Erased | 整顆裝置清除之後，還沒有寫入過新資料 | the whole device was sanitized and nothing has been written since
+NDE | Namespace Data Erased | 這個 namespace 清除之後，還沒有寫入過新資料 | this namespace was sanitized and nothing has been written since
+PDA | Persistent Data Area | 管理介面（NVMe-MI）用來長期存放資料的空間 | an area in which the management interface (NVMe-MI) keeps data
+SANACT | Sanitize Action | 要用哪一種方法清除，或是要放棄失敗、結束檢查 | the method to use, or giving up after a failure, or ending the check
+AUSE | Allow Unrestricted Sanitize Exit | 失敗之後可不可以放棄：0 不可以（嚴格），1 可以（寬鬆） | whether giving up after a failure is allowed: zero is strict, one is lenient
+EMVS | Enter Media Verification State | 清完之後先停下來，讓主機檢查 | stop after erasing so that the host can check
+VERS | Verification Support | 清除整顆時，支不支援先檢查 | whether checking is supported for the whole device
+NVERS | Namespace Verification Support | 清除一個 namespace 時，支不支援先檢查 | whether checking is supported for one namespace
+NDAS | No-Deallocate After Sanitize | 要求清完之後不要把空間標成沒有使用 | asks that the space is not released after the sanitize
+NDI | No-Deallocate Inhibited | 控制器做不到 NDAS 的要求 | the controller cannot honor NDAS
+NODRM | No-Deallocate Response Mode | 做不到 NDAS 時，要拒絕命令還是照樣清除 | whether the command is rejected or carried out when NDAS cannot be honored
+NODMMAS | No-Deallocate Modifies Media After Sanitize | 不釋放空間時，控制器會不會另外修改媒體 | whether the media is additionally modified when the space is kept
+PREQ | Purge Required | 一定要清到連實驗室都還原不了的程度 | the data must be erased beyond recovery even in a laboratory
+SPRRS | Sanitize Purge Request and Reporting Supported | 控制器支不支援 PREQ | whether the controller supports PREQ
+OWPASS | Overwrite Pass Count | 覆寫幾次，填 0 代表 16 次 | the number of overwrite passes; zero means 16
+OVRPAT | Overwrite Pattern | 覆寫時要寫入的內容 | the pattern written by an overwrite
+OIPBP | Overwrite Invert Pattern Between Passes | 每覆寫一次，內容要不要反相 | whether the pattern is inverted with every pass
+SANICAP | Sanitize Capabilities | Identify Controller 裡的一個欄位，列出支援哪些清除方法 | a field of Identify Controller listing the supported methods
+SOS | Sanitize Operation Status | 最近一次清除的結果 | the result of the most recent sanitize
+SSTAT | Sanitize Status | 狀態紀錄裡放結果和記號的欄位 | the field of the status log with the result and the marks
+SSI | Sanitize State Information | 狀態紀錄裡說明目前階段和失敗階段的欄位 | the field of the status log with the current and the failed stage
+SANS | Sanitize State | 現在在哪一個階段 | the current stage
+FAILS | Failure State | 是在哪一個階段失敗的 | the stage in which the operation failed
+SPROG | Sanitize Progress | 目前這個階段做了多少 | how far the current stage has progressed
+SCDW10 | Sanitize Command Dword 10 Information | 留著當時命令的選項，之後可以查 | the options of the command, kept for later
+MVCNCLD | Media Verification Canceled | 檢查被取消了，例如因為重設 | the check was cancelled, for example by a reset
+MNSOIP | Maximum Namespace Sanitize Operations In Progress | 最多可以同時清除幾個 namespace | how many namespaces can be sanitized at the same time
+PRCHK | Protection Information Check | 讀寫時要不要比對保護資訊 | whether protection information is checked during a read or write
+''')
+
+# Device self-test
+add('''
+STC | Self-test Code | 要做哪一種檢測，或是要取消 | the kind of test, or a request to abort
+DSTS | Device Self-test Supported | OACS 裡的一個 bit，說支不支援自我檢測；檢測結果裡同名的欄位則是 Device Self-test Status | a bit in OACS for self-test support; in a result entry the same letters mean Device Self-test Status
+EDSTT | Extended Device Self-test Time | 完整檢測大約要幾分鐘 | the nominal time of the extended test in minutes
+DSTO | Device Self-test Options | 說明自我檢測有哪些選項 | the options of the self-test
+SDSO | Single Device Self-test Operation | 同時間是整顆裝置只能有一個檢測，還是每個控制器各一個 | whether one test may run in the whole device or one per controller
+DSTP | Device Self-test Parameter | 廠商自訂檢測的參數 | the parameter of a vendor-specific test
+DSTOS | Device Self-test Operation Status | 現在在做哪一種檢測，0 是沒有 | the test in progress; zero means none
+DSTCS | Device Self-test Completion Status | 目前檢測完成的百分比 | the percentage of the current test that is done
+RDS1 | Result Data Structure 1 | 最近一次的檢測結果 | the most recent result
+DSTC | Self-test Code | 檢測結果裡的欄位，記著當初要求的是哪一種 | the field of a result that keeps the kind of test requested
+DSTR | Device Self-test Result | 這次檢測是怎麼結束的 | how the test ended
+SEGN | Segment Number | 第一個失敗的是哪一段 | the first segment that failed
+NSIDVLD | NSID Valid | namespace 編號那一格能不能用 | whether the namespace number is valid
+FVLD | FLBA Valid | 失敗位置那一格能不能用 | whether the failing location is valid
+SCTVLD | SCT Valid | 錯誤碼類型那一格能不能用 | whether the status code type is valid
+SCVLD | SC Valid | 錯誤碼那一格能不能用 | whether the status code is valid
+FLBA | Failing LBA | 其中一個失敗的區塊位址 | the address of one failing block
+POH | Power On Hours | 檢測結束時，累計通電了幾小時 | the power-on hours when the test ended
+''')
+
+# Host Memory Buffer
+add('''
+HMPRE | Host Memory Buffer Preferred Size | 控制器想借多少，0 表示不支援 | how much the controller would like; zero means not supported
+HMMIN | Host Memory Buffer Minimum Size | 控制器最少要借多少 | how much the controller needs at least
+EHM | Enable Host Memory | 1 是借出去，0 是停用 | one lends the memory, zero disables it
+HMDL | Host Memory Descriptor List | 清單，寫著借出去的每一段在哪裡、多長 | the list with the place and length of every lent range
+HMDLEC | Host Memory Descriptor List Entry Count | 清單有幾項 | the number of items in the list
+HSIZE | Host Memory Buffer Size | 總共借了多少，以記憶體頁為單位 | the total size lent, in memory pages
+BADD | Buffer Address | 一段從哪裡開始 | where a range starts
+BSIZE | Buffer Size | 一段有多長，以記憶體頁為單位 | how long a range is, in memory pages
+HMMINDS | Host Memory Buffer Minimum Descriptor Entry Size | 一段至少要多大，控制器才用得上 | the smallest range the controller can use
+HMMAXD | Host Memory Maximum Descriptors Entries | 清單最多用到幾項 | the largest number of items used
+MR | Memory Return | 1 是還原來那一塊，0 是給新的 | one returns the earlier memory, zero gives new memory
+HMNARE | Host Memory Non-operational Access Restriction Enable | 設定：主機讓裝置進入省電狀態後，不要碰借來的記憶體 | the setting that keeps the controller off the lent memory after the host selects a low power state
+HMNAR | Host Memory Non-operational Access Restricted | 現況：現在是不是正在限制 | whether the restriction is in effect right now
+HMBR | HMB Restrict Non-Operational Power State Access | 控制器支不支援上面這種限制 | whether the controller supports this restriction
+RTD3 | Runtime D3 | 主機還在運作，先把裝置的電源關掉 | the device is powered off while the host keeps running
+NOPPME | Non-Operational Power State Permissive Mode Enable | 另一項省電設定，和 HMB 的限制無關 | another low-power setting, unrelated to the restriction on HMB
+DSTRD | Doorbell Stride | 兩個門鈴之間隔多遠 | the distance between two doorbells
+NDT | Number of Dwords in Data Transfer | 廠商命令的資料有幾個 4 bytes | the data length of a vendor command in 4-byte units
+NDM | Number of Dwords in Metadata Transfer | 廠商命令的附加資料有幾個 4 bytes | the metadata length of a vendor command in 4-byte units
+AVSCC | Admin Vendor Specific Command Configuration | 說明管理類的廠商命令用什麼格式 | describes the format of vendor-specific admin commands
+VSCF | Vendor Specific Command Format | AVSCC 裡的一個 bit：是不是照標準格式 | a bit in AVSCC: whether the standard format is used
+ICSVSCC | I/O Command Set Vendor Specific Command Configuration | 說明讀寫類的廠商命令用什麼格式 | describes the format of vendor-specific I/O commands
+SNVSCF | Same NVM Vendor Specific Command Format | ICSVSCC 裡的一個 bit：是不是照標準格式 | a bit in ICSVSCC: whether the standard format is used
+''')
+
+# SQ Associations
+add('''
+SQA | SQ Associations | 建立提交佇列時，說明它給哪一組用 | naming the group a submission queue serves when it is created
+NSETS | NVM Sets | 支不支援把裝置分成幾組 | whether the device can be divided into groups
+PLM | Predictable Latency Mode | 可預測延遲模式，讓讀寫時間比較算得準 | the mode in which read and write times are predictable
+DTWIN | Deterministic Window | 速度穩定的時段 | the period with steady speed
+NDWIN | Non-Deterministic Window | 裝置做背景整理、速度不保證的時段 | the period in which the device tidies up and promises nothing
+NSETID | NVM Set Identifier | 組號，在組的清單裡這樣寫 | the group number, as written in the list of groups
+NVMSETID | NVM Set Identifier | 組號，在 namespace 的說明和建立佇列的命令裡這樣寫 | the group number, as written in the namespace data and in the command that creates a queue
+NUMENT | Number of Entries | 清單有幾項 | the number of items in the list
+CQID | Completion Queue Identifier | 結果要送到哪一條完成佇列 | the completion queue that receives the results
+QID | Queue Identifier | 佇列的編號 | the number of the queue
+QSIZE | Queue Size | 佇列有幾格，從 0 算起 | the number of entries, counted from zero
+''')

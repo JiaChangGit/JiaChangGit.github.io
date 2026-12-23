@@ -75,6 +75,9 @@ class Reading:
 
         from scripts.nvme_reader_terms import definitions
         self.definitions.update(definitions(report_id, language))
+        if report_id in PLAIN:
+            from scripts.nvme_plain_terms import definitions as plain_definitions
+            self.definitions.update(plain_definitions(language, PLAIN[report_id].get('terms')))
 
     def terms(self, value, extra=()):
         candidates = dict(self.definitions)
@@ -168,6 +171,10 @@ class Reading:
         out += ['<tr>' + ''.join('<td>' + esc(c) + '</td>' for c in row) + '</tr>' for row in rows]
         out.append('</tbody></table></div>')
         return ''.join(out) + (self.terms(' '.join(' '.join(row) for row in rows)) if terms else '')
+
+    def route(self, name):
+        from importlib import import_module
+        return import_module('scripts.nvme_' + name).render_route(self)
 
     def figure(self, f):
         if f['id'] in self.used_figures:
@@ -267,6 +274,7 @@ class Reading:
         out = ['<section id="topic-overview" class="topic-overview">']
         out.append(self.paragraph(context['intro'][self.lang], css='opening'))
         plain = PLAIN.get(self.id)
+        claims_first = not plain and (self.id == 'admin-io-spec-walkthrough' or self.report.get('course_claim_first'))
         out.append('<h2 id="main-ideas">' + (pair(self.lang, *plain['things']) if plain else pair(self.lang, '這篇的主軸', 'The main ideas')) + '</h2>')
         out.append('<div class="topic-map">')
         for index, (title, explanation) in enumerate(context['axes'][self.lang], 1):
@@ -296,18 +304,12 @@ class Reading:
         if self.id == 'admin-io-spec-walkthrough' and not self.tutorial:
             from scripts.nvme_admin_io import render_route
             out.append(render_route(self))
-        if self.id == 'base-read-recovery-level' and not self.tutorial:
-            from scripts.nvme_rrl import render_route
-            out.append(render_route(self))
-        if self.id == 'base-command-feature-lockdown' and not self.tutorial:
-            from scripts.nvme_lockdown import render_route
-            out.append(render_route(self))
-        if self.id == 'base-flexible-data-placement' and not self.tutorial:
-            from scripts.nvme_fdp import render_route
-            out.append(render_route(self))
-        if self.id == 'base-directives-streams' and not self.tutorial:
-            from scripts.nvme_directives import render_route
-            out.append(render_route(self))
+        early_routes = {'base-read-recovery-level': 'rrl', 'base-command-feature-lockdown': 'lockdown', 'base-flexible-data-placement': 'fdp', 'base-directives-streams': 'directives'}
+        late_routes = {'base-sq-associations': 'sqa', 'base-endurance-group-events': 'endurance', 'base-namespace-write-protection': 'nwp', 'base-persistent-event-log': 'pel'}
+        if plain:  # the reading order for the specification comes after the lessons
+            early_routes, late_routes = {}, {**early_routes, **late_routes}
+        if self.id in early_routes and not self.tutorial:
+            out.append(self.route(early_routes[self.id]))
         groups, remainder = self.assigned_figures() if self.tutorial else ({m['id']:[] for m in self.modules}, [])
         for index, module in enumerate(self.modules, 1):
             lesson = LESSONS[module['id']]
@@ -323,11 +325,11 @@ class Reading:
             lead = module['lead'][self.lang]
             if not self.tutorial and not any(similar(module['lead'][lang], c[text_key(lang)]) for c in fresh for lang in ('zh', 'en')):
                 out.append(self.paragraph(lead))
-            if self.tutorial and (self.id == 'admin-io-spec-walkthrough' or self.report.get('course_claim_first')):
+            if self.tutorial and claims_first:
                 out.extend(self.claim(c) for c in fresh)
                 fresh = []
             early_illustration = ''
-            if self.tutorial and (self.id == 'admin-io-spec-walkthrough' or self.report.get('course_claim_first')):
+            if self.tutorial and claims_first:
                 from scripts.nvme_course_visuals import course_illustration
                 early_illustration = course_illustration(module['id'])
             if self.tutorial:
@@ -348,7 +350,7 @@ class Reading:
                     out.append('<aside class="course-outcome">'+self.paragraph(course['outcome'])+'</aside></div>')
                 else:
                     out.extend(self.paragraph(p) for p in lesson['teaching'])
-                if self.id != 'admin-io-spec-walkthrough' and not self.report.get('course_claim_first'):
+                if not claims_first:
                     out.append(self.source(sources))
                 out.append('</div>')
             from scripts.nvme_course_visuals import course_illustration
@@ -371,8 +373,8 @@ class Reading:
             if example and not (self.tutorial and course) and not any(similar(module['example'][lang], c[text_key(lang)]) for c in sources for lang in ('zh', 'en')):
                 out.append('<aside class="worked-example"><h3>' + (pair(self.lang, '舉個例子', 'An example') if plain else pair(self.lang, '說明性範例', 'Illustrative example')) + '</h3>' + self.paragraph(example) + '</aside>')
             if plain and plain_names(plain, module['id'], self.lang):
-                out.append(self.table(pair(self.lang, ['這裡的說法', '規格裡的名稱', '補充'], ['Here', 'In the specification', 'Note']),
-                                      plain_names(plain, module['id'], self.lang), pair(self.lang, '翻規格時，這些東西叫什麼（第一次讀可以跳過）', 'What the specification calls these things (skip this on a first reading)'), terms=False))
+                out.append(self.table(pair(self.lang, ['這裡的說法', '英文和縮寫', '補充'], ['Here', 'Name and abbreviation', 'Note']),
+                                      plain_names(plain, module['id'], self.lang), pair(self.lang, '關鍵字整理：規格裡的英文和縮寫', 'Keywords: names and abbreviations in the specification'), terms=False))
             # Normative exceptions live in the claim; simulated debugging is omitted.
             if groups[module['id']]:
                 out.append('<a class="reading-link" href="#reading-' + module['id'] + '">' + pair(self.lang, '閱讀相關規格圖表 → ', 'Read the related specification figures → ') + esc(module['title'][self.lang]) + '</a>')
@@ -381,16 +383,11 @@ class Reading:
         if remainder:
             raise ValueError(f'{self.id}: figures lack a teaching home: {[f["id"] for f in remainder]}')
         self.begin_section(len(self.modules) + 1)
-        if not self.tutorial and self.id in {'base-sq-associations', 'base-endurance-group-events', 'base-namespace-write-protection', 'base-persistent-event-log'}:
-            if self.id == 'base-persistent-event-log':
-                from scripts.nvme_pel import render_route
-            elif self.id == 'base-namespace-write-protection':
-                from scripts.nvme_nwp import render_route
-            elif self.id == 'base-endurance-group-events':
-                from scripts.nvme_endurance import render_route
-            else:
-                from scripts.nvme_sqa import render_route
-            out.append('<section id="spec-reading">'+render_route(self)+'</section>')
+        if not self.tutorial and self.id in late_routes:
+            route = self.route(late_routes[self.id])
+            if plain:
+                route = re.sub('<h2>.*?</h2>', lambda _: '<h2>' + pair(self.lang, '想看規格原文，照這個順序翻（第一次讀可以跳過）', 'Reading the specification itself, page by page (skip this on a first reading)') + '</h2>', route, count=1, flags=re.S)
+            out.append('<section id="spec-reading">'+route+'</section>')
             out.append('<a class="reading-link" href="/DOCS/nvme-spec-report/'+self.id+'/tutorial-zh-tw.html">'+pair(self.lang,'開啟完整中文教學與逐圖解釋 →','Open the complete Chinese tutorial and figure explanations →')+'</a>')
             self.begin_section(len(self.modules)+2)
             out.append(self.api.render_questions(self.id,self.all_modules,self.claims,self.lang,'html',len(self.modules)+2))
