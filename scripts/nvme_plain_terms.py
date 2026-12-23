@@ -270,3 +270,47 @@ power cycle | - | 斷電之後再上電；只重設控制器不算 | switching t
 garbage collection | - | 裝置在背景搬移資料、騰出可以重新寫入的空間 | the device moves data in the background to make space writable again
 write amplification | - | 寫入放大：主機寫一份，媒體實際寫了更多份 | the media is written more than the host asked for
 ''')
+
+# Power, temperature, read recovery
+add('''
+NPSS | Number of Power States Supported | 裝置有幾種電源狀態 | how many power states the device has
+PSD | Power State Descriptor | 一種電源狀態的說明：耗多少電、進出要多久、快慢如何 | the description of one power state: power, entry and exit times, relative speed
+PS | Power State | 電源狀態的編號，0 最耗電 | the number of a power state; state 0 uses the most power
+MP | Maximum Power | 這個狀態持續耗電的上限 | the sustained power limit of the state
+IDLP | Idle Power | 閒著的時候通常耗多少電 | the typical power when idle
+ACTP | Active Power | 照指定的工作量讀寫時，平均耗多少電 | the average power under a stated workload
+ENLAT | Entry Latency | 進入這個狀態最多要多久 | the longest time to enter the state
+EXLAT | Exit Latency | 離開這個狀態最多要多久 | the longest time to leave the state
+NOPS | Non-Operational State | 這個狀態不處理讀寫命令 | the state does not process I/O commands
+WH | Workload Hint | 主機先告訴裝置，接下來大概是哪一種工作 | tells the device which kind of work to expect
+RTD3E | RTD3 Entry Latency | 關掉主電源之前，要準備多久 | the time to prepare for removing main power
+RTD3R | RTD3 Resume Latency | 重新供電後，要多久才能處理讀寫 | the time from power on until I/O works again
+APST | Autonomous Power State Transition | 閒置一段時間後，控制器自己換到更省電的狀態 | after some idle time the controller moves to a lower power state by itself
+APSTE | Autonomous Power State Transition Enable | 打開 APST 的開關 | the switch for APST
+ITPT | Idle Time Prior to Transition | 閒置多久才換，單位是毫秒 | the idle time before moving, in milliseconds
+ITPS | Idle Transition Power State | 要換到哪一個狀態 | the state to move to
+TTC | Temperature Threshold Condition | 健康紀錄裡的警告：溫度超過或低於門檻 | the health warning that a temperature has crossed its threshold
+TMPTH | Temperature Threshold | 溫度門檻 | the temperature limit
+TMPTHH | Temperature Threshold Hysteresis | 緩衝值：溫度要再退回多少，才算事情結束 | how far the temperature must move back before the event ends
+TMPSEL | Threshold Temperature Select | 選哪一個溫度：綜合溫度或某個感測器 | selects the composite temperature or one sensor
+THSEL | Threshold Type Select | 選「太熱」還是「太冷」的門檻 | selects the upper or the lower limit
+HCTM | Host Controlled Thermal Management | 主機給兩個溫度，控制器到了就自己降速降溫 | the host gives two temperatures at which the controller slows itself down
+TMT1 | Thermal Management Temperature 1 | 第一個溫度：開始輕微降速 | the first temperature, where light slowing begins
+TMT2 | Thermal Management Temperature 2 | 第二個溫度：不管慢多少，先降溫再說 | the second temperature, where cooling comes before speed
+MNTMT | Minimum Thermal Management Temperature | 這兩個溫度最低可以設多少 | the lowest value allowed for the two temperatures
+MXTMT | Maximum Thermal Management Temperature | 這兩個溫度最高可以設多少 | the highest value allowed for the two temperatures
+UUID | Universally Unique Identifier | 不會重複的識別碼 | an identifier that is never repeated
+SCT | Status Code Type | 錯誤碼的類型，要和 SC 一起看 | the type of a status code, read together with SC
+SC | Status Code | 錯誤碼 | the status code
+RRL | Read Recovery Level | 讀取遇到困難時，要花多少力氣復原，0 最多，15 最少 | how much effort goes into recovering a difficult read; 0 is the most, 15 the least
+RRLVLS | Read Recovery Levels | CTRATT 裡的一個 bit，說支不支援這個功能 | a bit in CTRATT for support of this feature
+RRLS | Read Recovery Levels Supported | 一共 16 個 bit，每個等級一個，說支援哪幾級 | sixteen bits, one per level, listing the levels supported
+SSFS | Save and Select Feature Support | 支不支援存設定，以及讀預設值、保存值、能力 | support for saving settings and for reading default, saved, and capability values
+LR | Limited Retry | 讀寫命令裡的 bit，請裝置少試幾次就好 | a bit in I/O commands asking for fewer retries
+''')
+add('''
+Runtime D3 | - | 主機還在運作，先把裝置的主電源關掉 | the main power of the device is removed while the host keeps running
+Fast Fail | - | 讀不出來就快點放棄，回報失敗 | give up quickly on a difficult read and report the failure
+hysteresis | - | 緩衝：開始和結束用不同的溫度，避免在門檻附近一直反覆 | different values for starting and ending, so that nothing flips back and forth near the limit
+Composite Temperature | - | 綜合溫度，代表整個裝置目前的溫度 | one temperature that stands for the whole device
+''')

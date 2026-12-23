@@ -28,7 +28,7 @@ nvme_notes: true
 <li><a href="{% post_url 2026-09-22-nvme-sq-associations-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-22-nvme-sq-associations-en %}">English overview</a></li>
 </ul></section>
-<section><h2>NVMe Read Recovery Level：讀取復原、作用範圍與設定</h2><p>讀取遇到難以復原的資料時，控制器應該再多試一些，還是少做一些復原、讓主機早點取得結果？Read Recovery Level 提供這項取捨。本文從等級與影響範圍開始，再把支援位元、設定命令、讀回格式和重設後的行為接起來，讓每個欄位都對應到一個具體問題。</p><ul>
+<section><h2>NVMe Read Recovery Level：讀取復原、作用範圍與設定</h2><p>讀不出來時，SSD 該努力救多久？有備份的服務寧可它快點放棄。等級怎麼選、影響到誰、重設後還在不在。</p><ul>
 <li><a href="/DOCS/nvme-spec-report/base-read-recovery-level/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
 <li><a href="{% post_url 2026-09-21-nvme-read-recovery-level-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-21-nvme-read-recovery-level-en %}">English overview</a></li>
@@ -88,7 +88,7 @@ nvme_notes: true
 <li><a href="{% post_url 2026-09-11-nvme-base-device-self-test-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-11-nvme-base-device-self-test-en %}">English overview</a></li>
 </ul></section>
-<section><h2>NVMe Base 2.4：Power／Thermal Features 與 Power Management</h2><p>NVMe 的功耗與溫度管理是在耗電、回應延遲與工作能力之間做取捨。本篇先建立 power state 的意義，再說明主機設定、自動閒置轉移與溫度相關控制如何分工。</p><ul>
+<section><h2>NVMe Base 2.4：Power／Thermal Features 與 Power Management</h2><p>SSD 怎麼省電、閒置多久自己休息、太熱時怎麼通知和降速，以及這些設定怎麼讀、怎麼改。</p><ul>
 <li><a href="/DOCS/nvme-spec-report/base-power-features/tutorial-zh-tw.html">詳細版（圖解，一步一步講）</a></li>
 <li><a href="{% post_url 2026-09-02-nvme-base-power-thermal-features-zh-tw %}">中文重點版</a></li>
 <li><a href="{% post_url 2026-09-02-nvme-base-power-thermal-features-en %}">English overview</a></li>
