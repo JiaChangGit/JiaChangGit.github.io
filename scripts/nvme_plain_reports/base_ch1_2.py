@@ -33,7 +33,7 @@ def containers():
         rect(6, 10, 408, 208), text(210, 32, 'NVM subsystem：整顆裝置', size=14, weight=700),
         rect(20, 44, 380, 164, 'decision'), text(210, 65, 'domain：有自己電源和狀態的部分', size=14, weight=700),
         rect(34, 76, 352, 122, 'object'), text(210, 97, 'Endurance Group：一起計算磨損', size=14, weight=700),
-        rect(48, 108, 324, 80, 'command'), text(210, 129, 'NVM Set：互不影響速度', size=14, weight=700),
+        rect(48, 108, 324, 80, 'command'), text(210, 129, 'NVM Set：彼此分開的一塊', size=14, weight=700),
         rect(62, 140, 140, 38, 'success'), text(132, 164, 'namespace 1', size=13), rect(218, 140, 140, 38, 'success'), text(288, 164, 'namespace 2', size=13)], 230)
 
 
@@ -93,7 +93,7 @@ REPORT = {
             'reading': ('看圖時把「包含」和「通往」分開：分層圖講誰裝在誰裡面，路徑圖講從哪裡走進去。', 'Separate “contains” from “leads to”: one kind of figure shows layers, the other shows paths.'),
             'picture': containers,
             'course': ('認識這幾個名詞', [
-                ('從外到內', '看圖 3。NVM subsystem 是整顆裝置。domain 是有自己電源和狀態的部分。Endurance Group 一起計算磨損。NVM Set 之間互不影響速度。最裡面是 namespace。'),
+                ('從外到內', '看圖 3。NVM subsystem 是整顆裝置。domain 是有自己電源和狀態的部分。Endurance Group 一起計算磨損。NVM Set 是裡面彼此分開的一塊。最裡面是 namespace。'),
                 ('多數 SSD 很單純', '一般 SSD 每一層只有一個，不支援分層的裝置甚至不會提到它們。先知道有這些名詞就好。'),
                 ('namespace 編號只是代號', '命令裡用編號（NSID）指名 namespace。編號不是 namespace 本身，就像門牌不是房子。共用的 namespace，在每個控制器上的編號必須一樣。'),
                 ('兩條路不等於兩份', '多路徑和共用都需要至少兩個控制器，但資料只有一份。'),

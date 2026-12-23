@@ -372,7 +372,7 @@ REPORT = {
             'course': ('送提示', [
                 ('一次可以好幾段', '每段有起點和長度。'),
                 ('長度不用減 1', '和讀寫不同，8 格就填 8。'),
-                ('釋放後讀到什麼', '看 SSD：0、全是 1，或回報錯誤。')],
+                ('釋放後讀到什麼', '看 SSD：全是 0，或全是 1。主機也可以設定成回報錯誤。')],
                 '提示、清零、清除，是三件事。'),
             'names': [('不要了 | AD | Attribute Deallocate', 'Free | AD | Attribute Deallocate'), ('兩段，4 格和 6 格（自己算的例子） | NR=1 | LLB 填 4 和 6', 'Two ranges of 4 and 6 (worked example) | NR=1 | LLB is 4 and 6')],
         },

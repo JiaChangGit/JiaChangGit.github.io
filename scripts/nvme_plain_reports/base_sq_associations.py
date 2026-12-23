@@ -64,7 +64,7 @@ REPORT = {
                      'When a command arrives, the controller sees which queue it comes from. If the host has said which group each queue serves, the controller can arrange its resources in advance.'),
             'headers': ('名詞|是什麼|打個比方', 'Name|What it is|Like'),
             'rows': [('提交佇列 | 主機放命令的地方，可以有很多條 | 排隊的隊伍', 'Submission queue | Where the host puts commands; there can be many | A line of people waiting'),
-                     ('組（NVM Set） | SSD 裡分開的一塊，組和組互不影響速度 | 不同的廚房', 'Group (NVM Set) | A separate part of the SSD; groups do not affect each other’s speed | Separate kitchens'),
+                     ('組（NVM Set） | SSD 裡分開的一塊；打開可預測延遲模式後，組和組互不影響速度 | 不同的廚房', 'Group (NVM Set) | A separate part of the SSD; with Predictable Latency Mode enabled, groups do not affect each other’s speed | Separate kitchens'),
                      ('關聯 | 說好這條佇列只送某一組的命令 | 隊伍前面掛的牌子', 'Association | The agreement that a queue carries commands for one group | The sign in front of the line')],
             'caption': ('三個名詞', 'Three names'),
             'example': ('第 7 組放訂單用的兩個 namespace，第 9 組放備份用的一個。主機開三條佇列：兩條掛第 7 組的牌子，一條掛第 9 組的。同一組可以有很多條佇列，一條佇列只能掛一個牌子。',
@@ -94,7 +94,7 @@ REPORT = {
             'picture': windows,
             'course': ('從「做得到」到「現在真的穩定」', [
                 ('三種能力一起看', '支援佇列關聯的控制器，規格要求它同時支援分組和可預測延遲模式。控制器的自我介紹（Identify Controller）裡，CTRATT 這一欄各有一個記號：SQA、NSETS、PLM，三個都要亮。'),
-                ('穩定的速度是輪流出現的', '看圖 2。快閃記憶體需要定期整理，整理時速度就不穩。可預測延遲模式把整理集中到固定的時段（NDWIN），其他時段（DTWIN）就能說得準。'),
+                ('穩定的速度是輪流出現的', '看圖 2。快閃記憶體需要定期整理，整理時速度就不穩。可預測延遲模式分成兩種時段：整理可以留到其中一種（NDWIN）做，另一種（DTWIN）的速度就能說得準。'),
                 ('主機也要守規則', '穩定時段裡，讀多少、寫多少、待多久都有上限。超過了，裝置可能自己切換到整理的時段。偶爾發生緊急狀況時，也會切換。'),
                 ('保證的範圍只到 SSD 裡面', '穩定指的是裝置內部，不包括 PCIe 或網路這一段路。所以在主機量到的時間，仍然可能有起伏。')],
                 '支援不等於打開，打開不等於現在就是穩定的時段。'),

@@ -77,7 +77,7 @@ REPORT = {
                         'The host is short of memory and wants the lent part back. If it gives the memory to another program right after sending the disable command, the controller may still be writing and will damage that program’s data. Wait for the disable command to complete.'),
             'reading': ('看時間軸時，先找兩個完成回報：借出去的完成、停用的完成。中間那一段，主機都不能動。', 'On the time line, find two completions: of lending and of disabling. Between them the host must not touch the memory.'),
             'course': ('從借出到收回', [
-                ('控制器先開口', '控制器的自我介紹（Identify Controller）裡寫著想借多少（HMPRE）、最少要多少（HMMIN）。數字是 0，表示它不用借。主機看自己有多少餘裕，決定借不借。'),
+                ('控制器先開口', '控制器的自我介紹（Identify Controller）裡寫著想借多少（HMPRE）、最少要多少（HMMIN）。HMPRE 是 0，表示它不支援借記憶體；HMMIN 是 0，表示沒有最少的要求。主機看自己有多少餘裕，決定借不借。'),
                 ('借出去之後不能寫', '借出去用的是 Set Features 命令，裡面的 EHM 設為 1。命令一完成，那塊記憶體和清單就由控制器專用。不只是「最好不要動」，規格直接禁止主機寫入。控制器自己負責把內容準備好，主機不用先清空。'),
                 ('不能重複借', '已經借出去了，再送一次借出的命令會被拒絕。想換大小，要先停用，再重新借。反過來，本來就沒借，送停用的命令會成功，但什麼事也沒發生。'),
                 ('收回要等回報', '停用是同一個命令，EHM 設為 0。送出後，控制器可能還有重要的東西放在裡面，要先拿走。它回報完成，才是告訴主機「可以動了」。'),

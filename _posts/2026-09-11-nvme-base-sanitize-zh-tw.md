@@ -63,7 +63,7 @@ nvme_notes: true
 <!-- claim:BASESANITIZE-SAN-RESTRICT -->
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="04.02">04.02.</span><span class="paragraph-text">清整顆期間，哪些管理命令和紀錄可以用，以 Figure 144 為準：Boot Partition 紀錄可以，Telemetry 的兩份（07h、08h）不行；不在清單裡的，回報 Sanitize In Progress。只清一個 namespace 時，改看 Figures 145、146，並依 namespace 判斷。等主機檢查時，讀取有特別的例外。</span></p><details class="source-note"><summary>來源：Base 2.4 §8.1.27.5; 5.1.1-5.1.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §8.1.27.5; 5.1.1-5.1.2, 文件頁 178-181,730-732, PDF 頁 204-207,756-758</p></details>
 <div class="table-wrap"><table><caption>檢查時讀到的各種回答</caption><thead><tr><th scope="col">檢查時的情況</th><th scope="col">裝置怎麼回答</th><th scope="col">代表什麼</th></tr></thead><tbody><tr><td>讀得出來</td><td>回傳實際內容，用一個專門的狀態碼</td><td>拿來和預期的結果比對</td></tr><tr><td>讀不出來</td><td>回報讀取錯誤</td><td>不會編一份假資料給你</td></tr><tr><td>要求比對保護資訊</td><td>命令被拒絕</td><td>檢查碼本來就可能壞了，不能要求比對</td></tr><tr><td>讀到已釋放的空間</td><td>照一般「沒有資料」的規則回答</td><td>看不出原本的媒體有沒有清</td></tr></tbody></table></div>
-<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="04.03">04.03.</span><span class="paragraph-text">清完之後讀到的不是零，不代表失敗。抹除之後讀到什麼由廠商決定，換金鑰之後是一堆沒有意義的內容，覆寫才會是你指定的內容。</span></p></aside>
+<aside class="worked-example"><h3>舉個例子</h3><p class="reader-paragraph"><span class="paragraph-number" aria-label="04.03">04.03.</span><span class="paragraph-text">清完之後讀到的不是零，不代表失敗。抹除之後讀到什麼由廠商決定，換金鑰之後是不確定的內容，覆寫才會是你指定的內容。</span></p></aside>
 <div class="table-wrap"><table><caption>關鍵字整理：規格裡的英文和縮寫</caption><thead><tr><th scope="col">這裡的說法</th><th scope="col">英文和縮寫</th><th scope="col">補充</th></tr></thead><tbody><tr><td>專門的狀態碼</td><td>Successful Media Verification Read</td><td>只在檢查那一站出現</td></tr><tr><td>要求比對保護資訊</td><td>PRCHK（Protection Information Check）、STC（Self-test Code）</td><td>檢查時兩個都要是 0</td></tr><tr><td>讀不出來</td><td>Unrecovered Read Error</td><td>媒體真的讀不到</td></tr><tr><td>清除中，拒絕命令</td><td>Sanitize In Progress</td><td>清整顆時的狀態碼</td></tr></tbody></table></div>
 </section>
 <section id="spec-reading"><h2>想看規格原文，從哪裡找</h2>
@@ -81,7 +81,7 @@ nvme_notes: true
 </details></details>
 <!-- qa:base-sanitize-2 -->
 <details class="review-question" id="qa-base-sanitize-2"><summary>2. 清完之後讀到的不是全部都是零，是不是沒清乾淨？</summary>
-<div data-qa-answer="base-sanitize-2"><p class="reader-paragraph review-answer"><span class="paragraph-number" aria-label="06.02">06.02.</span><span class="paragraph-text">不一定。抹除之後的內容由廠商決定，換金鑰之後是沒有意義的內容，覆寫才是你指定的。空間釋放之後，讀到的又是另一套規則。成不成功要看狀態紀錄。</span></p></div>
+<div data-qa-answer="base-sanitize-2"><p class="reader-paragraph review-answer"><span class="paragraph-number" aria-label="06.02">06.02.</span><span class="paragraph-text">不一定。抹除之後的內容由廠商決定，換金鑰之後的內容不確定，覆寫才是你指定的。空間釋放之後，讀到的又是另一套規則。成不成功要看狀態紀錄。</span></p></div>
 <details class="source-note"><summary>來源</summary>
 <p>來源：NVME-BASE-2.4, Rev. 2.4, §8.1.27.2-8.1.27.3, 文件頁 714-717, PDF 頁 740-743</p>
 <p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §5.12, 文件頁 174, PDF 頁 174</p>

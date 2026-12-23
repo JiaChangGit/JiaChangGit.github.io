@@ -26,7 +26,7 @@ nvme_notes: true
 <div class="topic-map">
 <article><span class="axis-number">01</span><h3>先固定一份再讀</h3><p class="axis-paragraph"><span class="axis-paragraph-number" aria-label="01-01">01-01</span><span class="paragraph-text">紀錄隨時會增加。先請控制器固定一份，讀到一半才不會前後對不起來。</span></p></article>
 <article><span class="axis-number">02</span><h3>每一筆長度不同</h3><p class="axis-paragraph"><span class="axis-paragraph-number" aria-label="02-01">02-01</span><span class="paragraph-text">要照每一筆開頭寫的長度往下走，不能假設每筆一樣大。</span></p></article>
-<article><span class="axis-number">03</span><h3>沒有紀錄，不等於沒發生</h3><p class="axis-paragraph"><span class="axis-paragraph-number" aria-label="03-01">03-01</span><span class="paragraph-text">空間有限，舊的會被淘汰；同樣的事太常發生，也可能不再記。</span></p></article>
+<article><span class="axis-number">03</span><h3>沒有紀錄，不等於沒發生</h3><p class="axis-paragraph"><span class="axis-paragraph-number" aria-label="03-01">03-01</span><span class="paragraph-text">空間有限，滿了就要淘汰一些，淘汰哪些由廠商決定；同樣的事太常發生，也可能不再記。</span></p></article>
 </div>
 <div class="overview-connections"><h3>怎麼讀這本紀錄</h3>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="00.02">00.02.</span><span class="paragraph-text">看圖 1。這本紀錄可能要分好幾次才讀得完，中間又可能發生新的事。所以①先請控制器固定一份，規格叫 reporting context。②之後發生的事照樣記下來，只是不會出現在這一份。③讀完放掉，下次才能固定新的一份。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>reporting context</dt><dd>一次回報所用的事件集合、資料位置及讀取追蹤資訊；不是整份持久紀錄本身。</dd></div><div><dt>context</dt><dd>本次讀取使用的回報內容與追蹤資訊；建立後新增的事件不加入其中。</dd></div></dl>
@@ -35,7 +35,7 @@ nvme_notes: true
 </div>
 </section>
 <section class="lesson" id="module-pel-purpose"><h2 id="heading-pel-purpose"><span class="section-number">01</span> 這本紀錄記什麼，不記什麼</h2>
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="01.01">01.01.</span><span class="paragraph-text">它只記重大事件，不記每一次讀寫。斷電、重設之後都還在，但空間有限，舊的會被淘汰。</span></p>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="01.01">01.01.</span><span class="paragraph-text">它只記重大事件，不記每一次讀寫。斷電、重設之後都還在，但空間有限，滿了就要淘汰一些，重要的可能留比較久。</span></p>
 <!-- claim:PEL-PURPOSE -->
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="01.02">01.02.</span><span class="paragraph-text">Persistent Event Log（LID 0Dh）記錄整個 NVM subsystem 的重大事件，斷電和重設之後必須保留。它不記每一筆讀寫，也不保證完整：支援幾筆、滿了刪哪些、太頻繁時少記，都由廠商決定；Sanitize 也可能刪改內容。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>NVM subsystem</dt><dd>主機對面的整個儲存裝置：裡面有 controller 和對外的 port，也可以有 namespace 和存放資料的媒體。</dd></div><div><dt>LID</dt><dd>Log Page Identifier。紀錄的編號，讀紀錄時用它指定要哪一份。</dd></div><div><dt>NVM</dt><dd>Non-Volatile Memory。斷電後內容還在的儲存媒體，例如快閃記憶體。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.14</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.14, 文件頁 244-245, PDF 頁 270-271</p></details>
 <div class="table-wrap"><table><caption>先看這本紀錄的範圍</caption><thead><tr><th scope="col">想知道</th><th scope="col">看哪裡</th><th scope="col">小心什麼</th></tr></thead><tbody><tr><td>有沒有這本紀錄</td><td>Identify Controller</td><td>沒有就讀不到</td></tr><tr><td>最多能多大</td><td>PELS</td><td>是上限，不是這次的長度</td></tr><tr><td>這一份多長、幾筆</td><td>紀錄的開頭</td><td>每次固定都可能不同</td></tr><tr><td>會記哪些種類</td><td>紀錄開頭的清單（SEB）</td><td>支援不代表發生過</td></tr></tbody></table></div><dl class="term-note" aria-label="本段名詞"><div><dt>Identify Controller</dt><dd>控制器的自我介紹，主機用 Identify 命令讀，上面寫著支援哪些功能。</dd></div><div><dt>PELS</dt><dd>Persistent Event Log Size。這本紀錄最多可以多大。</dd></div><div><dt>SEB</dt><dd>Supported Events Bitmap。支援哪些種類的事件。</dd></div></dl>

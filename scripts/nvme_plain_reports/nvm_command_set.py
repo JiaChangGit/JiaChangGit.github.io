@@ -533,7 +533,7 @@ REPORT = {
             'course': ('清除和檢查', [
                 ('清除時還能做什麼', '只有少數命令能用。錯誤紀錄可以讀，但 LBA 會回 0，不洩漏資料。'),
                 ('專門用來檢查的階段', '有的 SSD 清完會停在檢查階段，讓你讀讀看裡面剩下什麼。'),
-                ('檢查階段的讀取很特別', '內容有錯也會照給，每次讀到的還可能不同。這是為了檢查，不是一般使用。'),
+                ('檢查階段的讀取很特別', '讀取時沒有要求檢查保護資訊的話，內容有錯也會照給，每次讀到的還可能不同。這是為了檢查，不是一般使用。'),
                 ('細節另有一篇', '整個流程在「Sanitize」那篇報告。')],
                 '證明看狀態紀錄，不是看內容。'),
             'names': [('進度和結果 | Sanitize Status，LID 81h | 命令結束後持續更新', 'Progress and result | Sanitize Status, LID 81h | Updated after the command ends'), ('檢查階段 | Media Verification | 讀取回 Successful Media Verification Read', 'The checking stage | Media Verification | Reads return Successful Media Verification Read')],
@@ -601,7 +601,7 @@ REPORT = {
             'reading': ('上限不是保證：SSD 自己在忙時，也可能達不到。', 'A limit is no promise; when the SSD is busy with itself, you may get less.'),
             'picture': limits,
             'course': ('兩種模式', [
-                ('要穩定，用 Hard', '每個人每天感覺都一樣，但會浪費空閒的頻寬。'),
+                ('要穩定，用 Hard', '不管忙不忙，上限都不放寬，所以每天的差別比較小；代價是空閒的頻寬用不到。'),
                 ('要用滿，用 Soft', '平常比較快，忙的時候會慢下來。'),
                 ('加起來超過整顆的能力', '可以設，但大家都忙時誰都達不到，只能照比例分。'),
                 ('規格附的做法只是範例', '附錄用水桶來說明（token bucket）：桶子定時加水，每次讀寫舀走一些。SSD 不一定這樣做。')],

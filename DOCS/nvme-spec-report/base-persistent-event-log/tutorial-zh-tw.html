@@ -166,7 +166,7 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <div class="topic-map">
 <article><span class="axis-number">01</span><h3>先固定一份再讀</h3><p class="axis-paragraph"><span class="axis-paragraph-number" aria-label="01-01">01-01</span><span class="paragraph-text">紀錄隨時會增加。先請控制器固定一份，讀到一半才不會前後對不起來。</span></p></article>
 <article><span class="axis-number">02</span><h3>每一筆長度不同</h3><p class="axis-paragraph"><span class="axis-paragraph-number" aria-label="02-01">02-01</span><span class="paragraph-text">要照每一筆開頭寫的長度往下走，不能假設每筆一樣大。</span></p></article>
-<article><span class="axis-number">03</span><h3>沒有紀錄，不等於沒發生</h3><p class="axis-paragraph"><span class="axis-paragraph-number" aria-label="03-01">03-01</span><span class="paragraph-text">空間有限，舊的會被淘汰；同樣的事太常發生，也可能不再記。</span></p></article>
+<article><span class="axis-number">03</span><h3>沒有紀錄，不等於沒發生</h3><p class="axis-paragraph"><span class="axis-paragraph-number" aria-label="03-01">03-01</span><span class="paragraph-text">空間有限，滿了就要淘汰一些，淘汰哪些由廠商決定；同樣的事太常發生，也可能不再記。</span></p></article>
 </div>
 <div class="overview-connections"><h3>怎麼讀這本紀錄</h3>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="00.02">00.02.</span><span class="paragraph-text">看圖 1。這本紀錄可能要分好幾次才讀得完，中間又可能發生新的事。所以①先請控制器固定一份，規格叫 reporting context。②之後發生的事照樣記下來，只是不會出現在這一份。③讀完放掉，下次才能固定新的一份。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>reporting context</dt><dd>一次回報所用的事件集合、資料位置及讀取追蹤資訊；不是整份持久紀錄本身。</dd></div><div><dt>context</dt><dd>本次讀取使用的回報內容與追蹤資訊；建立後新增的事件不加入其中。</dd></div></dl>
@@ -175,7 +175,7 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 </div>
 </section>
 <section class="lesson" id="module-pel-purpose"><h2 id="heading-pel-purpose"><span class="section-number">01</span> 這本紀錄記什麼，不記什麼</h2>
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="01.01">01.01.</span><span class="paragraph-text">它只記重大事件，不記每一次讀寫。斷電、重設之後都還在，但空間有限，舊的會被淘汰。</span></p>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="01.01">01.01.</span><span class="paragraph-text">它只記重大事件，不記每一次讀寫。斷電、重設之後都還在，但空間有限，滿了就要淘汰一些，重要的可能留比較久。</span></p>
 <div class="lesson-explanation">
 <div class="course-walkthrough">
 <h3>這本紀錄的脾氣</h3>
@@ -206,7 +206,7 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <h4>別人可能已經固定了</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="02.03">02.03.</span><span class="paragraph-text">開頭的 RCE 是 1，表示在你之前就有一份。那可能是別的程式留下的，內容不是現在的。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>RCE</dt><dd>Reporting Context Exists。1 表示在這個命令之前就已經固定了一份。</dd></div></dl>
 <h4>分段讀</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="02.04">02.04.</span><span class="paragraph-text">一段一段往下讀，全部都來自同一份。</span></p>
 <h4>再看一次編號</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="02.05">02.05.</span><span class="paragraph-text">一樣才算完整。固定的那一份可能因為重設而消失，之後別人又固定了新的。</span></p>
-<h4>記得放掉</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="02.06">02.06.</span><span class="paragraph-text">不放掉，下一個想固定的人就會失敗，讀到的也一直是舊的。</span></p>
+<h4>記得放掉</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="02.06">02.06.</span><span class="paragraph-text">不放掉，在它自己消失之前，下一個想固定的人都會失敗，讀到的也是同一份舊的。</span></p>
 <aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="02.07">02.07.</span><span class="paragraph-text">開頭、分段讀、核對編號、放掉。</span></p></aside></div>
 <details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.14 · Base 2.4 §5.2.13; 5.2.13.1.14</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.14, 文件頁 245-246,251, PDF 頁 271-272,277</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.14, 文件頁 245-248, PDF 頁 271-274</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13; 5.2.13.1.14, 文件頁 213-217,246, PDF 頁 239-243,272</p></details>
 </div>
@@ -273,7 +273,7 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <div class="course-walkthrough">
 <h3>把三種事件串起來</h3>
 <h4>要求換韌體</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="05.02">05.02.</span><span class="paragraph-text">記下舊版、要求的新版、放進哪個位置，還有命令的結果。</span></p>
-<h4>重新開機</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="05.03">05.03.</span><span class="paragraph-text">說明生效的版本，每個控制器有一段：這次有沒有換韌體、成功還是失敗、已經開機幾次。</span></p>
+<h4>重新開機</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="05.03">05.03.</span><span class="paragraph-text">說明生效的版本，每個控制器有一段（裝置有虛擬化管理時，只有 primary controller 才有）：這次有沒有換韌體、成功還是失敗、已經開機幾次。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>controller</dt><dd>控制器，主機和儲存裝置之間的介面：從佇列取出主機的命令來執行，再回報結果。</dd></div></dl>
 <h4>時鐘改變</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="05.04">05.04.</span><span class="paragraph-text">事件開頭的時間是改之後的，內容裡是改之前的。兩個相減就是跳了多少。</span></p>
 <h4>時間可能是從開機算起</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="05.05">05.05.</span><span class="paragraph-text">主機如果沒有設定時鐘，時間就是從重設開始算，不是幾月幾日。</span></p>
 <aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="05.06">05.06.</span><span class="paragraph-text">要求、結果、生效版本，三個都對上才算更新成功。</span></p></aside></div>
@@ -293,8 +293,8 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <div class="course-walkthrough">
 <h3>讀這三種事件</h3>
 <h4>建立和刪除</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="06.02">06.02.</span><span class="paragraph-text">記下當時的命令、大小、格式和 namespace 編號。刪除全部時，編號是「全部」，大小和格式的欄位沒有意義。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>namespace</dt><dd>一塊格式化好的儲存空間，每塊有編號；在作業系統裡通常顯示成一顆磁碟。</dd></div></dl>
-<h4>格式化的開始和結束</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="06.03">06.03.</span><span class="paragraph-text">兩筆成對。開始那筆寫著命令要求什麼，結束那筆寫著成功還是失敗。</span></p>
-<h4>失敗但已經動過資料</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="06.04">06.04.</span><span class="paragraph-text">結束事件有兩個 bit：一個說失敗，一個說「資料已經改了一部分」。後者是 1，資料就不能用了。</span></p>
+<h4>格式化的開始和結束</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="06.03">06.03.</span><span class="paragraph-text">開始那筆寫著命令要求什麼，結束那筆寫著成功還是失敗。命令如果沒有動到資料，可能只有開始那一筆。</span></p>
+<h4>失敗但已經動過資料</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="06.04">06.04.</span><span class="paragraph-text">結束事件有兩個 bit：一個說失敗，一個說「資料已經改了一部分」。後者是 1，表示格式化沒有做完，但資料已經被改過，不能再當成原本的內容。</span></p>
 <h4>格式的編號不是大小</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="06.05">06.05.</span><span class="paragraph-text">記錄裡的格式欄位是「第幾種格式」，要查那顆裝置的格式表，才知道一個區塊多大。</span></p>
 <aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="06.06">06.06.</span><span class="paragraph-text">開始、結束、成敗，三個一起看。</span></p></aside></div>
 <details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.4.4 · Base 2.4 §5.2.13.1.14.2.6; 5.2.13.1.14.2.7; 5.2.13.1.14.2.8 · NVM Command Set 1.3 §4.1.5.1; 4.1.6</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.4.4, 文件頁 76-77, PDF 頁 76-77</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.14.2.6; 5.2.13.1.14.2.7; 5.2.13.1.14.2.8, 文件頁 258-261, PDF 頁 284-287</p><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.5.1; 4.1.6, 文件頁 85-87,112-113, PDF 頁 85-87,112-113</p></details>
@@ -383,7 +383,7 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <div class="course-walkthrough">
 <h3>讀不認識的事件</h3>
 <h4>外面和裡面是兩層</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="10.02">10.02.</span><span class="paragraph-text">外層的長度告訴你下一筆在哪裡；裡面的小段又各有自己的長度。</span></p>
-<h4>小段說明自己是什麼</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="10.03">10.03.</span><span class="paragraph-text">可能是名稱、文字、二進位資料或整數。名稱一定放第一段。</span></p>
+<h4>小段說明自己是什麼</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="10.03">10.03.</span><span class="paragraph-text">可能是名稱、文字、二進位資料或整數。有名稱的話，一定放第一段。</span></p>
 <h4>不要猜意思</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="10.04">10.04.</span><span class="paragraph-text">沒有廠商的說明，保留原始資料，標明「不認識」。</span></p>
 <h4>共用裝置的對照事件</h4><p class="reader-paragraph"><span class="paragraph-number" aria-label="10.05">10.05.</span><span class="paragraph-text">有一種事件記錄「對外的編號對應到裡面哪一個」，用在一顆裝置分給好幾個使用者的時候。</span></p>
 <aside class="course-outcome"><p class="reader-paragraph"><span class="paragraph-number" aria-label="10.06">10.06.</span><span class="paragraph-text">不認識的事件，跳過但保留。</span></p></aside></div>
@@ -657,7 +657,7 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <div class="figure-detail"><a class="reading-link" href="#fields-pel-firmware">欄位、條件與相關細節：韌體提交的要求與結果 →</a></div></article>
 <section class="field-guide" id="fields-pel-timestamps"><h4 id="fields-heading-pel-timestamps">把數值、起點和是否連續計時分開</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="11.18">11.18.</span><span class="paragraph-text">Figure239只存前一時間與MSR；事件後時間在共同header。Figure480同時解釋TSTMP、ETSTP、PTSTP與CTSTP。</span></p>
-<div class="table-wrap"><table aria-labelledby="fields-heading-pel-timestamps"><thead><tr><th scope="col">欄位或表中分類</th><th scope="col">位置、數值與成立條件</th><th scope="col">帶入例子後怎麼讀</th></tr></thead><tbody><tr><td>Timestamp bytes5:0</td><td>48-bit毫秒值，計數回捲依2^48範圍；不能只讀低32bits。</td><td>5000ms=5秒；換算成日期前必須知道時間起點。</td></tr><tr><td>byte6 bits3:1：Origin</td><td>0從controller reset後的起點；1主機曾設定；其他值保留。</td><td>Origin1表示來源方式，不是時鐘校準保證。</td></tr><tr><td>byte6 bit0：SYNC</td><td>0計時連續；1可能有暫停計時區間。bits7:4及byte7保留。</td><td>SYNC1的兩筆差1000ms，不一定等於真實世界剛好過1秒。</td></tr><tr><td>Figure239 PTSTP7:0、MSR15:8</td><td>PTSTP用上述8-byte格式；MSR是距Controller Level Reset的毫秒數，不是另一份Timestamp結構。</td><td>MSR的高byte不能按Origin／SYNC讀。</td></tr></tbody></table></div><dl class="term-note" aria-label="本段名詞"><div><dt>controller</dt><dd>控制器，主機和儲存裝置之間的介面：從佇列取出主機的命令來執行，再回報結果。</dd></div></dl>
+<div class="table-wrap"><table aria-labelledby="fields-heading-pel-timestamps"><thead><tr><th scope="col">欄位或表中分類</th><th scope="col">位置、數值與成立條件</th><th scope="col">帶入例子後怎麼讀</th></tr></thead><tbody><tr><td>Timestamp bytes5:0</td><td>48-bit毫秒值，計數回捲依2^48範圍；不能只讀低32bits。</td><td>5000ms=5秒；換算成日期前必須知道時間起點。</td></tr><tr><td>byte6 bits3:1：Origin</td><td>0從controller reset後的起點；1主機曾設定；其他值保留。</td><td>Origin1表示來源方式，不是時鐘校準保證。</td></tr><tr><td>byte6 bit0：SYNC</td><td>0計時連續；1可能有暫停計時區間。bits7:4及byte7保留。</td><td>SYNC1的兩筆差1000ms，不一定等於真實世界剛好過1秒。</td></tr><tr><td>Figure239 PTSTP7:0、MSR15:8</td><td>PTSTP用上述8-byte格式；MSR是距Controller Level Reset的毫秒數，不是另一份Timestamp結構。</td><td>MSR的高byte不能按Origin／SYNC讀。</td></tr></tbody></table></div>
 <nav class="figure-crossrefs" aria-label="對照本組規格圖表"><a href="#figure-PEL-BASE-FIG-239">Base 239</a><a href="#figure-PEL-BASE-FIG-480">Base 480</a></nav>
 <details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.14.2.3 · Base 2.4 §5.2.30.1.8</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.14.2.3, Figure 239, 文件頁 253, PDF 頁 279</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.8, Figure 480, 文件頁 470-471, PDF 頁 496-497</p></details>
 </section>
