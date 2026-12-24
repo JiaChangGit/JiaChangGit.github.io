@@ -5422,7 +5422,7 @@
       "printed_pages": "280",
       "pdf_pages": "306",
       "normative_keyword": "none",
-      "zh_tw": "LSP 同時選查詢種類與格式，不是只有一個「查 Lockdown」的開關。",
+      "zh_tw": "查鎖定清單時，要一次選好三件事：用哪種格式、問哪種清單、看哪一類編號。",
       "en": "Figure 274, \"Command and Feature Lockdown Log Specific Parameter Field\": LSP selects both the list meaning and its format.",
       "scope_entry_id": "LOCKDOWN-BASE-INCLUDE",
       "source_keywords": [
@@ -5458,7 +5458,7 @@
       "printed_pages": "280",
       "pdf_pages": "306",
       "normative_keyword": "none",
-      "zh_tw": "只有 ELPF=1 時，LSI 才被本 Log 解讀為 CNTLID。",
+      "zh_tw": "用增強格式時，可以指定只看哪一個控制器，也可以看全部。",
       "en": "Figure 275, \"Controller Identifier - Log Specific Identifier\": The log interprets LSI as CNTLID only in enhanced format.",
       "scope_entry_id": "LOCKDOWN-BASE-INCLUDE",
       "source_keywords": [
@@ -5494,7 +5494,7 @@
       "printed_pages": "281",
       "pdf_pages": "307",
       "normative_keyword": "none",
-      "zh_tw": "一般 Log 以 byte 長度限制代碼清單，不能掃到保留區。",
+      "zh_tw": "一般格式：先看長度，再讀那麼多個代碼。後面的內容不要讀。",
       "en": "Figure 276, \"Command and Feature Lockdown Log Page\": The basic log uses a byte count to delimit its code list.",
       "scope_entry_id": "LOCKDOWN-BASE-INCLUDE",
       "source_keywords": [
@@ -5525,7 +5525,7 @@
       "printed_pages": "282-283",
       "pdf_pages": "308-309",
       "normative_keyword": "none",
-      "zh_tw": "增強 header 分開提供總長度、項目數與每筆步距。",
+      "zh_tw": "增強格式的開頭寫三個數字：整份多大、有幾筆、每一筆多長。",
       "en": "Figure 277, \"Command and Feature Lockdown Log Page – Enhanced\": The enhanced header separates total size, item count and descriptor stride.",
       "scope_entry_id": "LOCKDOWN-BASE-INCLUDE",
       "source_keywords": [
@@ -5559,7 +5559,7 @@
       "printed_pages": "283",
       "pdf_pages": "309",
       "normative_keyword": "none",
-      "zh_tw": "ACNTL=0 仍是一筆有控制器回報的項目，只是不是全部都有。",
+      "zh_tw": "每一筆說兩件事：是哪個代碼，還有是不是每個控制器都這樣。",
       "en": "Figure 278, \"Command and Feature Identifier Descriptor\": ACNTL=0 means at least one but not all controllers report the entry.",
       "scope_entry_id": "LOCKDOWN-BASE-INCLUDE",
       "source_keywords": [
@@ -5593,7 +5593,7 @@
       "printed_pages": "405-406",
       "pdf_pages": "431-432",
       "normative_keyword": "none",
-      "zh_tw": "CDW10 的五個選擇共同決定限制，PRHBT 自己不能表達完整意圖。",
+      "zh_tw": "下鎖的命令要同時說清楚：鎖誰、鎖什麼、從哪裡來的才擋、是要鎖還是要解開。",
       "en": "Figure 365, \"Lockdown – Command Dword 10\": Five CDW10 selectors jointly define the restriction; PRHBT alone is insufficient.",
       "scope_entry_id": "LOCKDOWN-BASE-INCLUDE",
       "source_keywords": [
@@ -5629,7 +5629,7 @@
       "printed_pages": "407",
       "pdf_pages": "433",
       "normative_keyword": "none",
-      "zh_tw": "CSS 的意義由 CSEL 決定，UIDX 則是另一層廠商定義選擇。",
+      "zh_tw": "前半段補充要鎖的是哪一個控制器，後半段選廠商自己的定義。",
       "en": "Figure 366, \"Lockdown – Command Dword 14\": CSEL determines the meaning of CSS; UIDX separately selects a vendor definition.",
       "scope_entry_id": "LOCKDOWN-BASE-INCLUDE",
       "source_keywords": [
@@ -5665,7 +5665,7 @@
       "printed_pages": "408",
       "pdf_pages": "434",
       "normative_keyword": "none",
-      "zh_tw": "Lockdown 的 1Fh／28h 描述設定命令失敗，不是後續操作受限制的 23h。",
+      "zh_tw": "這兩種原因說的是「鎖沒有設成」，不是「被鎖擋住」。",
       "en": "Figure 367, \"Lockdown – Command Specific Status Values\": Lockdown-specific 1Fh/28h describe failed configuration, not the later prohibited-command status.",
       "scope_entry_id": "LOCKDOWN-BASE-INCLUDE",
       "source_keywords": [
@@ -5697,7 +5697,7 @@
       "printed_pages": "45-46",
       "pdf_pages": "71-72",
       "normative_keyword": "none",
-      "zh_tw": "Lockdown 是獨立的 Admin 命令，OFI 是它要管理的目標。",
+      "zh_tw": "每種管理命令有自己的代碼。Lockdown 也是其中一種，它要鎖的目標另外填。",
       "en": "Figure 28, \"Admin Command Support Requirements\": Lockdown has its own Admin opcode; OFI identifies its target.",
       "scope_entry_id": "LOCKDOWN-BASE-DEPENDENCY",
       "source_keywords": [
@@ -5729,7 +5729,7 @@
       "printed_pages": "140-142",
       "pdf_pages": "166-168",
       "normative_keyword": "none",
-      "zh_tw": "命令外框、目標操作與回傳 buffer 屬於不同層次。",
+      "zh_tw": "命令的共同外框裡，有命令代碼、命令編號，還有資料要放哪裡。",
       "en": "Figure 93, \"Common Command Format\": The command envelope, target operation and returned data buffer are separate layers.",
       "scope_entry_id": "LOCKDOWN-BASE-DEPENDENCY",
       "source_keywords": [
@@ -5761,7 +5761,7 @@
       "printed_pages": "145",
       "pdf_pages": "171",
       "normative_keyword": "none",
-      "zh_tw": "CQE DW3 先將命令身分與狀態分開，避免把兩次操作的完成結果配錯。",
+      "zh_tw": "一個完成通知裡，先找這是哪個命令的結果，再看成功還是失敗。",
       "en": "Figure 99, \"Completion Queue Entry: DW 3\": CQE DW3 separates command identity from status so completions can be matched correctly.",
       "scope_entry_id": "LOCKDOWN-BASE-DEPENDENCY",
       "source_keywords": [
@@ -5794,7 +5794,7 @@
       "printed_pages": "145-146",
       "pdf_pages": "171-172",
       "normative_keyword": "none",
-      "zh_tw": "SC 要搭 SCT 判斷，不能只看一個十六進位錯誤碼。",
+      "zh_tw": "失敗原因有兩個數字：哪一類，以及那一類裡的第幾個。兩個都要看。",
       "en": "Figure 101, \"Completion Queue Entry: Status Field\": Interpret SC together with SCT; the phase tag is not part of the status code.",
       "scope_entry_id": "LOCKDOWN-BASE-DEPENDENCY",
       "source_keywords": [
@@ -5828,7 +5828,7 @@
       "printed_pages": "147,149",
       "pdf_pages": "173,175",
       "normative_keyword": "none",
-      "zh_tw": "通用 SC=23h 指出命令因現有 Lockdown 限制而中止。",
+      "zh_tw": "「被鎖擋住」是另一個原因，在一般錯誤的表裡。",
       "en": "Figure 103, \"Status Code – Generic Command Status Values\": Generic SC=23h reports a command rejected by an existing Lockdown prohibition.",
       "scope_entry_id": "LOCKDOWN-BASE-DEPENDENCY",
       "source_keywords": [
@@ -5862,7 +5862,7 @@
       "printed_pages": "213",
       "pdf_pages": "239",
       "normative_keyword": "none",
-      "zh_tw": "Log 資料經 DPTR 回主機記憶體，CQE 回的是完成結果。",
+      "zh_tw": "DPTR 告訴裝置：清單要寫到主機記憶體的哪裡。",
       "en": "Figure 203, \"Get Log Page – Data Pointer\": DPTR identifies the host buffer receiving the log; the CQE reports completion.",
       "scope_entry_id": "LOCKDOWN-BASE-DEPENDENCY",
       "source_keywords": [
@@ -5904,7 +5904,7 @@
       "printed_pages": "213",
       "pdf_pages": "239",
       "normative_keyword": "none",
-      "zh_tw": "NUMDL 計 Dword 數減 1，LSP 另決定 Log 的問題。",
+      "zh_tw": "這一格說要查哪一種紀錄、問哪種清單，還有要讀多長的前半部分數字。",
       "en": "Figure 204, \"Get Log Page – Command Dword 10\": NUMDL encodes Dword count minus one while LSP selects the log query.",
       "scope_entry_id": "LOCKDOWN-BASE-DEPENDENCY",
       "source_keywords": [
@@ -5946,7 +5946,7 @@
       "printed_pages": "214",
       "pdf_pages": "240",
       "normative_keyword": "none",
-      "zh_tw": "LSI 與 NUMDU 共用 CDW11，但不是同一個長度欄位。",
+      "zh_tw": "前半段是要看哪個控制器，後半段是長度的另一半。",
       "en": "Figure 205, \"Get Log Page – Command Dword 11\": CDW11 combines a log-specific identifier with the high portion of the transfer count.",
       "scope_entry_id": "LOCKDOWN-BASE-DEPENDENCY",
       "source_keywords": [
@@ -5988,7 +5988,7 @@
       "printed_pages": "214",
       "pdf_pages": "240",
       "normative_keyword": "none",
-      "zh_tw": "LPOL 選起讀位置，不能代替清單的項目數。",
+      "zh_tw": "這一格說從紀錄的哪裡開始讀，不是要讀幾筆。",
       "en": "Figure 206, \"Get Log Page – Command Dword 12\": LPOL specifies where reading starts, independently of item counts.",
       "scope_entry_id": "LOCKDOWN-BASE-DEPENDENCY",
       "source_keywords": [
@@ -6030,7 +6030,7 @@
       "printed_pages": "214",
       "pdf_pages": "240",
       "normative_keyword": "none",
-      "zh_tw": "LPOU 是同一個 64-bit 起點的高位，不是第二段 buffer 的起點。",
+      "zh_tw": "起點的數字很大時，一格放不下，剩下的放在這裡。",
       "en": "Figure 207, \"Get Log Page – Command Dword 13\": LPOU extends the same 64-bit starting offset rather than selecting another buffer.",
       "scope_entry_id": "LOCKDOWN-BASE-DEPENDENCY",
       "source_keywords": [
@@ -6072,7 +6072,7 @@
       "printed_pages": "214-215",
       "pdf_pages": "240-241",
       "normative_keyword": "none",
-      "zh_tw": "OT 選 offset 單位，UIDX 選廠商定義，兩者不能混用。",
+      "zh_tw": "這一格選起點的算法，另外也選廠商的定義。兩件事互不影響。",
       "en": "Figure 208, \"Get Log Page – Command Dword 14\": OT chooses offset units; UIDX independently selects a vendor definition.",
       "scope_entry_id": "LOCKDOWN-BASE-DEPENDENCY",
       "source_keywords": [
@@ -6114,7 +6114,7 @@
       "printed_pages": "291-293",
       "pdf_pages": "317-319",
       "normative_keyword": "none",
-      "zh_tw": "Personality Properties 的 AUS 說明能否認證解凍，MRSTT 說明設定所需的 reset 條件。",
+      "zh_tw": "裝置先說好：這種設定改了之後，要做哪一種重設才會生效，還有凍結之後能不能解開。",
       "en": "Figure 292, \"Personality Properties Data Structure\": AUS describes authenticated unfreeze support and MRSTT describes the reset required for a change.",
       "scope_entry_id": "LOCKDOWN-BASE-DEPENDENCY",
       "source_keywords": [
@@ -6154,7 +6154,7 @@
       "printed_pages": "352",
       "pdf_pages": "378",
       "normative_keyword": "none",
-      "zh_tw": "OACS 的兩個能力位元分別保證基本範圍與控制器擴充範圍。",
+      "zh_tw": "兩個 bit 分別說：能不能鎖，還有能不能只鎖某個控制器。",
       "en": "Figure 338, \"Identify – Identify Controller Data Structure, I/O Command Set Independent\": OACS distinguishes basic Lockdown from controller-scoped support.",
       "scope_entry_id": "LOCKDOWN-BASE-DEPENDENCY",
       "source_keywords": [
@@ -6185,7 +6185,7 @@
       "printed_pages": "396",
       "pdf_pages": "422",
       "normative_keyword": "none",
-      "zh_tw": "UUID List 從索引 1 開始，前 32bytes 保留，不能把 offset0 當第一項。",
+      "zh_tw": "清單從第 1 項開始算，最前面空一格的位置不用。",
       "en": "Figure 347, \"UUID List\": The UUID List starts at index one after a reserved 32-byte region.",
       "scope_entry_id": "LOCKDOWN-BASE-DEPENDENCY",
       "source_keywords": [
@@ -6212,7 +6212,7 @@
       "printed_pages": "396",
       "pdf_pages": "422",
       "normative_keyword": "none",
-      "zh_tw": "一個 32-byte entry 裡，UUID 本體只占後 16bytes。",
+      "zh_tw": "一項的前半是說明，後半才是真正的識別碼。",
       "en": "Figure 348, \"UUID List Entry\": The UUID occupies the final sixteen bytes of each thirty-two-byte entry.",
       "scope_entry_id": "LOCKDOWN-BASE-DEPENDENCY",
       "source_keywords": [
@@ -6239,7 +6239,7 @@
       "printed_pages": "485",
       "pdf_pages": "511",
       "normative_keyword": "none",
-      "zh_tw": "PERID02h 是 FID22h 裡的一種 personality，不是 FID02h。",
+      "zh_tw": "這種設定底下還分好幾種，各有一個編號。斷電後要不要留住鎖，是第 2 種。",
       "en": "Figure 512, \"Personality Identifier List\": PERID02h selects a personality within FID22h, not Feature02h.",
       "scope_entry_id": "LOCKDOWN-BASE-DEPENDENCY",
       "source_keywords": [
@@ -6280,7 +6280,7 @@
       "printed_pages": "485-486",
       "pdf_pages": "511-512",
       "normative_keyword": "none",
-      "zh_tw": "改設定與凍結是獨立位元，PERID 選擇它們操作的對象。",
+      "zh_tw": "改設定和凍結是兩個分開的開關，要對哪一種做，另外填。",
       "en": "Figure 513, \"Configurable Device Personality - Command Dword 13\": CHPS changes settings, PERFS requests freezing and PERID chooses the personality.",
       "scope_entry_id": "LOCKDOWN-BASE-DEPENDENCY",
       "source_keywords": [
@@ -6321,7 +6321,7 @@
       "printed_pages": "486-487",
       "pdf_pages": "512-513",
       "normative_keyword": "none",
-      "zh_tw": "DW0 回待生效與凍結狀態，不能只讀 DW1 的 LDPS 就省略它。",
+      "zh_tw": "除了開或關，還要看兩件事：有沒有還沒生效的改變，有沒有凍結。",
       "en": "Figure 514, \"Configurable Device Personality – Get Features Completion Queue Entry Dword 0\": DW0 reports pending and freeze state separately from the persistence value in DW1.",
       "scope_entry_id": "LOCKDOWN-BASE-DEPENDENCY",
       "source_keywords": [
@@ -6361,7 +6361,7 @@
       "printed_pages": "493",
       "pdf_pages": "519",
       "normative_keyword": "none",
-      "zh_tw": "LDPE 是全體限制的跨 power-cycle 設定，不是立即禁止某個 OFI。",
+      "zh_tw": "打開之後，對全部控制器下的鎖，斷電再開還在。它自己不會鎖任何東西。",
       "en": "Figure 518, \"Lockdown Persistence Personality – Command Dword 11\": LDPE enables persistence for all-controller prohibitions; it does not select an OFI.",
       "scope_entry_id": "LOCKDOWN-BASE-DEPENDENCY",
       "source_keywords": [
@@ -6400,7 +6400,7 @@
       "printed_pages": "494",
       "pdf_pages": "520",
       "normative_keyword": "none",
-      "zh_tw": "LDPS 回在 CQE DW1，顯示目前持續性狀態。",
+      "zh_tw": "問它現在有沒有打開，答案寫在完成通知裡。",
       "en": "Figure 519, \"Lockdown Persistence Personality – Completion Queue Entry Dword 1\": LDPS in CQE DW1 reports current persistence state, not a prohibited-item count.",
       "scope_entry_id": "LOCKDOWN-BASE-DEPENDENCY",
       "source_keywords": [
@@ -6439,7 +6439,7 @@
       "printed_pages": "738",
       "pdf_pages": "764",
       "normative_keyword": "none",
-      "zh_tw": "UIDX 只指定 UUID 清單位置，0 代表不指定。",
+      "zh_tw": "填的是「廠商識別碼清單的第幾項」，0 是不選。",
       "en": "Figure 782, \"UUID Index Field\": UIDX selects a UUID List position, with zero meaning no UUID selected.",
       "scope_entry_id": "LOCKDOWN-BASE-DEPENDENCY",
       "source_keywords": [
