@@ -308,8 +308,8 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASEFWLOG-FIG-337 -->
 <article class="field-note" id="figure-BASEFWLOG-FIG-337"><h4>Base Figure 337 · Command Set Identifiers</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEFWLOG-FIG-337-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base337-1">Base337-1</span><span class="paragraph-text">CSI 指定 namespace 使用哪一套 I/O Command Set。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>I/O</dt><dd>Input/Output，對 namespace 執行資料輸入與輸出的操作類別。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §5.2.14.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.14.1, Figure 337, 文件頁 340, PDF 頁 366</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base337-2">Base337-2</span><span class="paragraph-text">CSI＝00h 對應 NVM Command Set；這個數值不是 NSID，也不是某個 Read 操作碼。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base337-1">Base337-1</span><span class="paragraph-text">這張表說每一種命令集的編號。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.14.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.14.1, Figure 337, 文件頁 340, PDF 頁 366</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base337-2">Base337-2</span><span class="paragraph-text">0 是 NVM 命令集，也就是一般的 SSD。它不是 namespace 編號。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：辨認識別碼的格式、有效範圍與用途 →</a></div></article>
 <section class="field-guide" id="fields-base-firmware-capability"><h4 id="fields-heading-base-firmware-capability">把更新策略連到裝置實際提供的能力</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="05.04">05.04.</span><span class="paragraph-text">規劃更新時要一起查可用 slot、更新粒度與啟用方式。版本字串只描述目前回報的版本，不能代替能力檢查。</span></p>
@@ -320,8 +320,8 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASEFWLOG-FIG-338 -->
 <article class="field-note" id="figure-BASEFWLOG-FIG-338"><h4>Base Figure 338 · Identify – Identify Controller Data Structure, I/O Command Set Independent</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEFWLOG-FIG-338-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base338-1">Base338-1</span><span class="paragraph-text">Identify Controller 先告知能力與限制，主機再決定可使用的操作。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.14.2.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.14.2.1, Figure 338, 文件頁 340-364, PDF 頁 366-390</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base338-2">Base338-2</span><span class="paragraph-text">規格列出某選用命令時，先查相應支援欄位再發出要求；「命令有定義」與「這台控制器支援」是不同證據。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base338-1">Base338-1</span><span class="paragraph-text">控制器的自我介紹，說它有什麼能力、限制是多少。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.14.2.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.14.2.1, Figure 338, 文件頁 340-364, PDF 頁 366-390</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base338-2">Base338-2</span><span class="paragraph-text">規格裡有的命令，要先看這裡有沒有說支援，才能用。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-firmware-capability">欄位、條件與相關細節：把更新策略連到裝置實際提供的能力 →</a></div></article>
 </details>
 <details open class="figure-reading-group" id="reading-fw-download-geometry"><summary>圖表組 02 · 把映像檔分段送進去 · 5 張圖表</summary>
@@ -336,29 +336,29 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASEFWLOG-FIG-190 -->
 <article class="field-note" id="figure-BASEFWLOG-FIG-190"><h4>Base Figure 190 · Firmware Image Download – Data Pointer</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEFWLOG-FIG-190-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base190-1">Base190-1</span><span class="paragraph-text">Firmware Image Download 的 DPTR 指向此次傳入的映像區段。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.10</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.10, Figure 190, 文件頁 205, PDF 頁 231</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base190-2">Base190-2</span><span class="paragraph-text">分兩次傳映像時，第二次 DPTR 可以指另一段主機 buffer；映像內的目的偏移另由 OFST 指定。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base190-1">Base190-1</span><span class="paragraph-text">這一格說韌體的這一段，放在主機記憶體的哪裡。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.10</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.10, Figure 190, 文件頁 205, PDF 頁 231</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base190-2">Base190-2</span><span class="paragraph-text">韌體很大，要分好幾次傳。每次位址都可以不同，至於是韌體的第幾段，寫在另一格（OFST）。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-firmware">欄位、條件與相關細節：位移、傳輸長度、儲存位置與啟用時機 →</a></div></article>
 
 <!-- figure-table:BASEFWLOG-FIG-191 -->
 <article class="field-note" id="figure-BASEFWLOG-FIG-191"><h4>Base Figure 191 · Firmware Image Download – Command Dword 10</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEFWLOG-FIG-191-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base191-1">Base191-1</span><span class="paragraph-text">Firmware Download 的 NUMD 以 Dwords 且從零起算表示長度。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.10</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.10, Figure 191, 文件頁 205, PDF 頁 231</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base191-2">Base191-2</span><span class="paragraph-text">傳入 4096 bytes 時共有 1024 Dwords，NUMD＝1023；若直接填 4096，單位及編碼都會錯。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base191-1">Base191-1</span><span class="paragraph-text">這一段有多長，算的是有幾個 4-byte，再減 1。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.10</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.10, Figure 191, 文件頁 205, PDF 頁 231</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base191-2">Base191-2</span><span class="paragraph-text">傳 4096 bytes，是 1024 個 4-byte，填 1023。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-firmware">欄位、條件與相關細節：位移、傳輸長度、儲存位置與啟用時機 →</a></div></article>
 
 <!-- figure-table:BASEFWLOG-FIG-192 -->
 <article class="field-note" id="figure-BASEFWLOG-FIG-192"><h4>Base Figure 192 · Firmware Image Download – Command Dword 11</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEFWLOG-FIG-192-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base192-1">Base192-1</span><span class="paragraph-text">Firmware Download 的 OFST 指定映像中的 Dword 偏移。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.10</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.10, Figure 192, 文件頁 206, PDF 頁 232</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base192-2">Base192-2</span><span class="paragraph-text">接續前面 4096 bytes 的區段，OFST＝1024；它不是主機記憶體位址，也不是接續區段的 byte 長度。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base192-1">Base192-1</span><span class="paragraph-text">這一段是韌體的第幾個位置，單位也是 4 bytes。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.10</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.10, Figure 192, 文件頁 206, PDF 頁 232</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base192-2">Base192-2</span><span class="paragraph-text">第一段傳了 4096 bytes，第二段這裡就填 1024。它不是主機記憶體的位址。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-firmware">欄位、條件與相關細節：位移、傳輸長度、儲存位置與啟用時機 →</a></div></article>
 
 <!-- figure-table:BASEFWLOG-FIG-193 -->
 <article class="field-note" id="figure-BASEFWLOG-FIG-193"><h4>Base Figure 193 · Firmware Image Download – Command Specific Status Values</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEFWLOG-FIG-193-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base193-1">Base193-1</span><span class="paragraph-text">Overlapping Range 狀態指出傳入的映像區段發生不允許的重疊。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.10</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.10, Figure 193, 文件頁 206, PDF 頁 232</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base193-2">Base193-2</span><span class="paragraph-text">第一段覆蓋前 4096 bytes，第二段卻又從 byte 2048 開始時，需要按下載規則檢查重疊，不能只核對兩個 buffer 各自長度。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base193-1">Base193-1</span><span class="paragraph-text">這個錯誤是「這一段和前面傳過的重疊了」。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.10</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.10, Figure 193, 文件頁 206, PDF 頁 232</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base193-2">Base193-2</span><span class="paragraph-text">第一段傳了前 4096 bytes，第二段又從 2048 開始，就重疊了。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-firmware">欄位、條件與相關細節：位移、傳輸長度、儲存位置與啟用時機 →</a></div></article>
 <section class="field-guide" id="fields-base-sqe"><h4 id="fields-heading-base-sqe">同一筆命令的身分、對象與資料方向</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="05.07">05.07.</span><span class="paragraph-text">CDW0 先選操作與資料指標格式；NSID 選操作對象；DPTR／MPTR 再指向資料。命令專屬 Dwords 的含義由 OPC 與命令集決定。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>CDW0</dt><dd>Command Dword 0。命令的最前面 4 bytes。</dd></div><div><dt>MPTR</dt><dd>Metadata Pointer。中繼資料放在記憶體哪裡。</dd></div><div><dt>OPC</dt><dd>Opcode。這是哪一種命令，例如讀或寫。</dd></div></dl>
@@ -369,8 +369,8 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASEFWLOG-FIG-093 -->
 <article class="field-note" id="figure-BASEFWLOG-FIG-093"><h4>Base Figure 93 · Common Command Format</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEFWLOG-FIG-093-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base93-1">Base93-1</span><span class="paragraph-text">共通 SQE 固定各命令共用欄位的位置。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>SQE</dt><dd>Submission Queue Entry。提交佇列裡的一格，就是一個命令，64 bytes。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §4.1.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.1.1, Figure 93, 文件頁 140-142, PDF 頁 166-168</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base93-2">Base93-2</span><span class="paragraph-text">同樣在 CDW10，Read 與管理命令可以有完全不同含義；先依 OPC 選命令，再查專屬欄位表。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base93-1">Base93-1</span><span class="paragraph-text">每個命令都是 64 bytes，共用的欄位放在固定的位置。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.1.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.1.1, Figure 93, 文件頁 140-142, PDF 頁 166-168</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base93-2">Base93-2</span><span class="paragraph-text">後面幾格每種命令意思不同。同樣是 CDW10，在讀取命令和管理命令裡是兩件事。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-sqe">欄位、條件與相關細節：同一筆命令的身分、對象與資料方向 →</a></div></article>
 </details>
 <details open class="figure-reading-group" id="reading-fw-commit-state"><summary>圖表組 03 · 放好，和換上 · 3 張圖表</summary>
@@ -380,22 +380,22 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASEFWLOG-FIG-187 -->
 <article class="field-note" id="figure-BASEFWLOG-FIG-187"><h4>Base Figure 187 · Firmware Commit – Command Dword 10</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEFWLOG-FIG-187-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base187-1">Base187-1</span><span class="paragraph-text">Firmware Commit 的 CA 選動作，FS 或 BPID 指相關目標。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.9</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.9, Figure 187, 文件頁 203, PDF 頁 229</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base187-2">Base187-2</span><span class="paragraph-text">更新 Boot Partition 時先按 CA 選替換或啟用相關動作，再看 BPID；不要把一般 firmware slot 的 FS 當成 boot partition 編號。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base187-1">Base187-1</span><span class="paragraph-text">這一格選換韌體的動作，和要放在哪一格。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.9</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.9, Figure 187, 文件頁 203, PDF 頁 229</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base187-2">Base187-2</span><span class="paragraph-text">換一般韌體，看 FS 是第幾格。換開機分割區，看 BPID 是 0 號還是 1 號。兩個不是同一種編號。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-firmware">欄位、條件與相關細節：位移、傳輸長度、儲存位置與啟用時機 →</a></div></article>
 
 <!-- figure-table:BASEFWLOG-FIG-188 -->
 <article class="field-note" id="figure-BASEFWLOG-FIG-188"><h4>Base Figure 188 · Firmware Commit – Completion Queue Entry Dword 0</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEFWLOG-FIG-188-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base188-1">Base188-1</span><span class="paragraph-text">Firmware Commit 回覆中的旗標描述特定更新偵測結果。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.9.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.9.1, Figure 188, 文件頁 204, PDF 頁 230</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base188-2">Base188-2</span><span class="paragraph-text">命令完成後，仍應逐個解讀 MUD 等回覆位元；不能用一個非零 DW0 直接推論「韌體版本已切換」。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base188-1">Base188-1</span><span class="paragraph-text">命令做完，這裡會說剛才的更新有沒有和別人撞在一起。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.9.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.9.1, Figure 188, 文件頁 204, PDF 頁 230</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base188-2">Base188-2</span><span class="paragraph-text">不是 0，不代表換好了，而是「可能有兩個人同時在更新」，要回去檢查。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-firmware">欄位、條件與相關細節：位移、傳輸長度、儲存位置與啟用時機 →</a></div></article>
 
 <!-- figure-table:BASEFWLOG-FIG-189 -->
 <article class="field-note" id="figure-BASEFWLOG-FIG-189"><h4>Base Figure 189 · Firmware Commit – Command Specific Status Values</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEFWLOG-FIG-189-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base189-1">Base189-1</span><span class="paragraph-text">Firmware Commit 狀態區分映像、slot 與需要重設等條件。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.9.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.9.1, Figure 189, 文件頁 204-205, PDF 頁 230-231</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base189-2">Base189-2</span><span class="paragraph-text">回覆需要 reset 的啟用條件，與 Invalid Firmware Image 是不同結果；前者需要安排流程，後者先檢查映像。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base189-1">Base189-1</span><span class="paragraph-text">換韌體失敗的原因，各有自己的代碼。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.9.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.9.1, Figure 189, 文件頁 204-205, PDF 頁 230-231</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base189-2">Base189-2</span><span class="paragraph-text">「要重設才會生效」和「韌體檔不對」差很多。前面安排重設就好，後面要換一個檔。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-firmware">欄位、條件與相關細節：位移、傳輸長度、儲存位置與啟用時機 →</a></div></article>
 </details>
 <details open class="figure-reading-group" id="reading-fw-lid03-proof"><summary>圖表組 04 · 確認現在執行的是哪一版 · 12 張圖表</summary>
@@ -410,57 +410,57 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASEFWLOG-FIG-203 -->
 <article class="field-note" id="figure-BASEFWLOG-FIG-203"><h4>Base Figure 203 · Get Log Page – Data Pointer</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEFWLOG-FIG-203-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base203-1">Base203-1</span><span class="paragraph-text">Get Log Page 的 DPTR 指向主機接收 log 資料的空間。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>Get Log Page</dt><dd>讀紀錄的命令，用編號說明要哪一份。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 203, 文件頁 213, PDF 頁 239</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base203-2">Base203-2</span><span class="paragraph-text">同樣是 512-byte buffer，LID 不同會得到不同結構；DPTR 只提供位置，不會決定 log 類型。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base203-1">Base203-1</span><span class="paragraph-text">這一格說紀錄要放到主機記憶體的哪裡。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 203, 文件頁 213, PDF 頁 239</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base203-2">Base203-2</span><span class="paragraph-text">準備 512 bytes，要讀哪一種紀錄是另一格決定的，這裡只說位置。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-get-log">欄位、條件與相關細節：同一筆 Get Log Page 的目標、範圍與資料位置 →</a></div></article>
 
 <!-- figure-table:BASEFWLOG-FIG-204 -->
 <article class="field-note" id="figure-BASEFWLOG-FIG-204"><h4>Base Figure 204 · Get Log Page – Command Dword 10</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEFWLOG-FIG-204-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base204-1">Base204-1</span><span class="paragraph-text">Get Log Page 的 CDW10 選擇 log、低位長度及相關控制參數。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 204, 文件頁 213, PDF 頁 239</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base204-2">Base204-2</span><span class="paragraph-text">讀取 512 bytes 共 128 Dwords，長度原始值為 127；同時填正確 LID，才能知道回來的是哪一份紀錄。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base204-1">Base204-1</span><span class="paragraph-text">這一格選哪一種紀錄、讀多長。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 204, 文件頁 213, PDF 頁 239</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base204-2">Base204-2</span><span class="paragraph-text">讀 512 bytes，是 128 個 4-byte，減 1 填 127。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-get-log">欄位、條件與相關細節：同一筆 Get Log Page 的目標、範圍與資料位置 →</a></div></article>
 
 <!-- figure-table:BASEFWLOG-FIG-205 -->
 <article class="field-note" id="figure-BASEFWLOG-FIG-205"><h4>Base Figure 205 · Get Log Page – Command Dword 11</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEFWLOG-FIG-205-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base205-1">Base205-1</span><span class="paragraph-text">CDW11 提供長度高位與 log 特定識別資訊。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>CDW11</dt><dd>Command Dword 11。命令的第 11 個欄位，內容依命令而不同。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 205, 文件頁 214, PDF 頁 240</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base205-2">Base205-2</span><span class="paragraph-text">NUMDU 非零時總長度需與 NUMDL 合併後再加 1；不能把兩個長度欄位各加 1 再相加。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base205-1">Base205-1</span><span class="paragraph-text">長度的前半部分在這裡，還有一段是給某些紀錄選對象用的。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 205, 文件頁 214, PDF 頁 240</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base205-2">Base205-2</span><span class="paragraph-text">長度分在兩格，要先接起來再加 1，不是各加 1。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-get-log">欄位、條件與相關細節：同一筆 Get Log Page 的目標、範圍與資料位置 →</a></div></article>
 
 <!-- figure-table:BASEFWLOG-FIG-206 -->
 <article class="field-note" id="figure-BASEFWLOG-FIG-206"><h4>Base Figure 206 · Get Log Page – Command Dword 12</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEFWLOG-FIG-206-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base206-1">Base206-1</span><span class="paragraph-text">LPOL 是 log offset 的低 32 bits，單位還要看 offset 模式。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 206, 文件頁 214, PDF 頁 240</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base206-2">Base206-2</span><span class="paragraph-text">byte-offset 模式下讀下一段 512 bytes，LPOL 設 512；index-offset 模式則以項目索引解釋，數字 512 不再表示相同位置。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>index-offset</dt><dd>index-offset 對比；index 選取項目，offset 計算位置。例如從 0 起算的 Format Index=2 選第 3 個格式，而 OFST=256 表示從 image 起點位移 256 個 Dwords。</dd></div></dl></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base206-1">Base206-1</span><span class="paragraph-text">從哪裡開始讀。單位可能是 byte，也可能是第幾筆。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 206, 文件頁 214, PDF 頁 240</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base206-2">Base206-2</span><span class="paragraph-text">用 byte 算，填 512 是從第 512 個 byte。用第幾筆算，填 512 就是第 512 筆。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-get-log">欄位、條件與相關細節：同一筆 Get Log Page 的目標、範圍與資料位置 →</a></div></article>
 
 <!-- figure-table:BASEFWLOG-FIG-207 -->
 <article class="field-note" id="figure-BASEFWLOG-FIG-207"><h4>Base Figure 207 · Get Log Page – Command Dword 13</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEFWLOG-FIG-207-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base207-1">Base207-1</span><span class="paragraph-text">LPOU 補齊較大 log offset 的高 32 bits。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 207, 文件頁 214, PDF 頁 240</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base207-2">Base207-2</span><span class="paragraph-text">完整 offset＝00000001_00000000h 時，LPOU＝1、LPOL＝0；只讀 LPOL 會誤以為從開頭開始。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base207-1">Base207-1</span><span class="paragraph-text">起點的前半部分，紀錄超過 4 GiB 才用得到。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 207, 文件頁 214, PDF 頁 240</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base207-2">Base207-2</span><span class="paragraph-text">小的紀錄都填 0。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-get-log">欄位、條件與相關細節：同一筆 Get Log Page 的目標、範圍與資料位置 →</a></div></article>
 
 <!-- figure-table:BASEFWLOG-FIG-208 -->
 <article class="field-note" id="figure-BASEFWLOG-FIG-208"><h4>Base Figure 208 · Get Log Page – Command Dword 14</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEFWLOG-FIG-208-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base208-1">Base208-1</span><span class="paragraph-text">CDW14 的 CSI、OT、UIDX 決定命令集、offset 模式與相關選擇。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>CDW14</dt><dd>Command Dword 14。命令的第 14 個欄位，內容依命令而不同。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 208, 文件頁 214-215, PDF 頁 240-241</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base208-2">Base208-2</span><span class="paragraph-text">相同 LPOL＝4，在 byte-offset 與 index-offset 下表示不同事物；先看 OT 才能正確解讀位置。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base208-1">Base208-1</span><span class="paragraph-text">這一格選起點用什麼單位，還有用哪一套命令集。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 208, 文件頁 214-215, PDF 頁 240-241</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base208-2">Base208-2</span><span class="paragraph-text">同樣填 4，用 byte 算和用筆數算，讀到的地方不同。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-get-log">欄位、條件與相關細節：同一筆 Get Log Page 的目標、範圍與資料位置 →</a></div></article>
 
 <!-- figure-table:BASEFWLOG-FIG-209 -->
 <article class="field-note" id="figure-BASEFWLOG-FIG-209"><h4>Base Figure 209 · Get Log Page – Log Page Identifiers</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEFWLOG-FIG-209-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base209-1">Base209-1</span><span class="paragraph-text">LID 清單把紀錄編號與其命令集、範圍連在一起。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 209, 文件頁 215-216, PDF 頁 241-242</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base209-2">Base209-2</span><span class="paragraph-text">先依本篇所需的紀錄選取清單中的對應列，再看 CSI 與作用範圍；編號只選紀錄種類，完整欄位排列仍到該 log 的結構表閱讀。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base209-1">Base209-1</span><span class="paragraph-text">這張表列出每一種紀錄的編號，和它說的是誰的事。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 209, 文件頁 215-216, PDF 頁 241-242</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base209-2">Base209-2</span><span class="paragraph-text">有的紀錄說整顆裝置，有的只說一個控制器。看懂之後，再去找那種紀錄自己的表。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-get-log">欄位、條件與相關細節：同一筆 Get Log Page 的目標、範圍與資料位置 →</a></div></article>
 
 <!-- figure-table:BASEFWLOG-FIG-215 -->
 <article class="field-note" id="figure-BASEFWLOG-FIG-215"><h4>Base Figure 215 · Firmware Slot Information Log Page</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEFWLOG-FIG-215-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base215-1">Base215-1</span><span class="paragraph-text">Firmware Slot log 以啟用資訊連到各 slot 的韌體版本。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.4, Figure 215, 文件頁 226, PDF 頁 252</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base215-2">Base215-2</span><span class="paragraph-text">先讀 AFI 所指 slot，再讀對應 FRS；其他 slot 存有映像，不代表它目前已在執行。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>FRS</dt><dd>Firmware Revision for Slot。每一個韌體 slot 裡放的版本。</dd></div></dl></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base215-1">Base215-1</span><span class="paragraph-text">這份紀錄說每一格放了哪一版韌體，現在用的是哪一格。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.4, Figure 215, 文件頁 226, PDF 頁 252</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base215-2">Base215-2</span><span class="paragraph-text">第 2 格放了新版，但是現在用的是第 1 格，那執行的還是舊版。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-firmware">欄位、條件與相關細節：位移、傳輸長度、儲存位置與啟用時機 →</a></div></article>
 <section class="field-guide" id="fields-base-firmware-notice"><h4 id="fields-heading-base-firmware-notice">啟用通知提醒主機觀察版本切換</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="05.11">05.11.</span><span class="paragraph-text">FID 0Bh 的 Firmware Activation Notices 控制對應通知，事件代表韌體啟用正在開始；目前 active slot 與版本仍需由 LID 03h 重新確認。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>FID</dt><dd>Feature Identifier。設定項目的編號。</dd></div></dl>
@@ -471,8 +471,8 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASEFWLOG-FIG-155 -->
 <article class="field-note" id="figure-BASEFWLOG-FIG-155"><h4>Base Figure 155 · Asynchronous Event Information – Notice</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEFWLOG-FIG-155-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base155-1">Base155-1</span><span class="paragraph-text">Notice 類事件告知主機有狀態或配置變更。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.2.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.2.1, Figure 155, 文件頁 186, PDF 頁 212</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base155-2">Base155-2</span><span class="paragraph-text">收到 Firmware Activation Starting 通知，表示切換流程開始；要確認目前韌體仍須讀對應狀態及 log，而非把通知當完成證明。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base155-1">Base155-1</span><span class="paragraph-text">這類通知說「有東西改變了」。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.2.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.2.1, Figure 155, 文件頁 186, PDF 頁 212</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base155-2">Base155-2</span><span class="paragraph-text">收到「開始換韌體」，只是開始。換好了沒，要再去查。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-firmware-notice">欄位、條件與相關細節：啟用通知提醒主機觀察版本切換 →</a></div></article>
 <section class="field-guide" id="fields-base-firmware-uuid"><h4 id="fields-heading-base-firmware-uuid">查詢 log 時，UUID 的清單位置與值分開</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="05.12">05.12.</span><span class="paragraph-text">需要 UUID 選擇的命令，以 UIDX 選 Identify 回傳的清單項目；UUID List 與其中的 Entry 結構共同定義這個對應。</span></p>
@@ -483,22 +483,22 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASEFWLOG-FIG-347 -->
 <article class="field-note" id="figure-BASEFWLOG-FIG-347"><h4>Base Figure 347 · UUID List</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEFWLOG-FIG-347-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base347-1">Base347-1</span><span class="paragraph-text">UUID List 用索引連到完整 UUID。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.14.2.14</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.14.2.14, Figure 347, 文件頁 396, PDF 頁 422</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base347-2">Base347-2</span><span class="paragraph-text">命令 UIDX＝2 時，先查第 2 個有效項目；數字 2 不是 UUID 本身，也不是 namespace 編號。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base347-1">Base347-1</span><span class="paragraph-text">一份清單，每一項是一個很長的識別碼。命令裡只要寫第幾個。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.14.2.14</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.14.2.14, Figure 347, 文件頁 396, PDF 頁 422</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base347-2">Base347-2</span><span class="paragraph-text">命令寫 2，就是用清單的第 2 個。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-firmware-uuid">欄位、條件與相關細節：查詢 log 時，UUID 的清單位置與值分開 →</a></div></article>
 
 <!-- figure-table:BASEFWLOG-FIG-348 -->
 <article class="field-note" id="figure-BASEFWLOG-FIG-348"><h4>Base Figure 348 · UUID List Entry</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEFWLOG-FIG-348-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base348-1">Base348-1</span><span class="paragraph-text">UUID List Entry 包含 UUID 與其關聯資訊。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.14.2.14</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.14.2.14, Figure 348, 文件頁 396, PDF 頁 422</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base348-2">Base348-2</span><span class="paragraph-text">兩個項目即使位元長度相同，仍要讀 IDASSOC 才知道與誰關聯，不直接以出現順序猜用途。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base348-1">Base348-1</span><span class="paragraph-text">清單的每一項，有識別碼，還有它和誰有關。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.14.2.14</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.14.2.14, Figure 348, 文件頁 396, PDF 頁 422</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base348-2">Base348-2</span><span class="paragraph-text">只看識別碼不知道是誰的，要連前面那個說明一起看。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-firmware-uuid">欄位、條件與相關細節：查詢 log 時，UUID 的清單位置與值分開 →</a></div></article>
 
 <!-- figure-table:BASEFWLOG-FIG-474 -->
 <article class="field-note" id="figure-BASEFWLOG-FIG-474"><h4>Base Figure 474 · Asynchronous Event Configuration – Command Dword 11</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEFWLOG-FIG-474-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base474-1">Base474-1</span><span class="paragraph-text">Asynchronous Event Configuration 各 bit 選擇對應的通知類別。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.6, Figure 474, 文件頁 466-468, PDF 頁 492-494</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base474-2">Base474-2</span><span class="paragraph-text">主機啟用本篇需要的通知時，只設定對應的事件 bit；一種通知已啟用，不會自動啟用其他通知。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base474-1">Base474-1</span><span class="paragraph-text">每個 bit 是一種通知，1 是要，0 是不要。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.6, Figure 474, 文件頁 466-468, PDF 頁 492-494</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base474-2">Base474-2</span><span class="paragraph-text">只打開需要的。打開一種，其他的不會跟著打開。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-firmware-notice">欄位、條件與相關細節：啟用通知提醒主機觀察版本切換 →</a></div></article>
 </details>
 <!-- claim:BASEFWLOG-MODEL-DOMAIN -->

@@ -301,22 +301,22 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASEHMB-FIG-545 -->
 <article class="field-note" id="figure-BASEHMB-FIG-545"><h4>Base Figure 545 · Host Memory Buffer - Command Dword 11</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEHMB-FIG-545-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base545-1">Base545-1</span><span class="paragraph-text">HMB 控制欄位分別表示啟用、記憶體返回及相關要求。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 545, 文件頁 516-517, PDF 頁 542-543</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base545-2">Base545-2</span><span class="paragraph-text">EHM 啟用 HMB，MR 涉及先前記憶體返回的情境；兩個 bit 不是「新記憶體地址」與「舊地址」的編碼。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base545-1">Base545-1</span><span class="paragraph-text">借記憶體給裝置用的開關，還有是不是還回同一塊。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 545, 文件頁 516-517, PDF 頁 542-543</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base545-2">Base545-2</span><span class="paragraph-text">EHM 是開或關。MR 是說「這塊你以前用過，內容沒有動」。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-hmb">欄位、條件與相關細節：描述記憶體清單與交接使用權 →</a></div></article>
 
 <!-- figure-table:BASEHMB-FIG-552 -->
 <article class="field-note" id="figure-BASEHMB-FIG-552"><h4>Base Figure 552 · Host Memory Buffer - Completion Queue Entry Dword 0</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEHMB-FIG-552-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base552-1">Base552-1</span><span class="paragraph-text">HMB 完成回覆中的 HMNAR 要連回此次要求的條件。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 552, 文件頁 518-519, PDF 頁 544-545</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base552-2">Base552-2</span><span class="paragraph-text">收到非零回覆前先確認 HMNARE 與 EHM 的設定；不能把任意 DW0 值都當成實際配置頁數。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base552-1">Base552-1</span><span class="paragraph-text">結果裡這一格，要看當初怎麼要求，才知道有沒有意義。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 552, 文件頁 518-519, PDF 頁 544-545</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base552-2">Base552-2</span><span class="paragraph-text">不是 0，不代表是借了幾頁。先回去看命令怎麼下的。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-hmb">欄位、條件與相關細節：描述記憶體清單與交接使用權 →</a></div></article>
 
 <!-- figure-table:BASEHMB-FIG-553 -->
 <article class="field-note" id="figure-BASEHMB-FIG-553"><h4>Base Figure 553 · Host Memory Buffer - Attributes Data Structure</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEHMB-FIG-553-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base553-1">Base553-1</span><span class="paragraph-text">HMB Attributes 回報目前採用的大小及描述子清單資訊。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 553, 文件頁 519, PDF 頁 545</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base553-2">Base553-2</span><span class="paragraph-text">讀回 HSIZE、HMDLAL／HMDLAU、HMDLEC 後，可與先前設定分別對照；成功設定命令的 CQE 不包含這份完整屬性表。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>CQE</dt><dd>Completion Queue Entry。完成佇列裡的一格，說明一個命令的結果。</dd></div></dl></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base553-1">Base553-1</span><span class="paragraph-text">去問現在借了多少，會回來這份資料。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 553, 文件頁 519, PDF 頁 545</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base553-2">Base553-2</span><span class="paragraph-text">可以拿它和自己當初的設定比對。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-hmb">欄位、條件與相關細節：描述記憶體清單與交接使用權 →</a></div></article>
 <section class="field-guide" id="fields-base-hmb-capability"><h4 id="fields-heading-base-hmb-capability">記憶體建議、最小要求與描述子限制</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="05.04">05.04.</span><span class="paragraph-text">Identify 提供主機規劃 HMB 所需的大小與描述子限制；AVSCC 與 ICSVSCC 則是本篇另一主題的廠商命令格式能力，不能當成 HMB 啟用條件。</span></p>
@@ -327,8 +327,8 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASEHMB-FIG-338 -->
 <article class="field-note" id="figure-BASEHMB-FIG-338"><h4>Base Figure 338 · Identify Controller Data Structure</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEHMB-FIG-338-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base338-1">Base338-1</span><span class="paragraph-text">Identify Controller 先告知能力與限制，主機再決定可使用的操作。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.14.2.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.14.2.1, Figure 338, 文件頁 340-364, PDF 頁 366-390</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base338-2">Base338-2</span><span class="paragraph-text">規格列出某選用命令時，先查相應支援欄位再發出要求；「命令有定義」與「這台控制器支援」是不同證據。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base338-1">Base338-1</span><span class="paragraph-text">控制器的自我介紹，說它有什麼能力、限制是多少。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.14.2.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.14.2.1, Figure 338, 文件頁 340-364, PDF 頁 366-390</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base338-2">Base338-2</span><span class="paragraph-text">規格裡有的命令，要先看這裡有沒有說支援，才能用。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-hmb-capability">欄位、條件與相關細節：記憶體建議、最小要求與描述子限制 →</a></div></article>
 </details>
 <details open class="figure-reading-group" id="reading-hmb-command-math"><summary>圖表組 02 · 用清單說明借了哪幾段 · 12 張圖表</summary>
@@ -338,90 +338,90 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASEHMB-FIG-546 -->
 <article class="field-note" id="figure-BASEHMB-FIG-546"><h4>Base Figure 546 · Host Memory Buffer - Command Dword 12</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEHMB-FIG-546-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base546-1">Base546-1</span><span class="paragraph-text">HMB 的 HSIZE 以控制器設定的記憶體頁大小計算。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 546, 文件頁 517, PDF 頁 543</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base546-2">Base546-2</span><span class="paragraph-text">CC.MPS 對應 4096 bytes、HSIZE＝16 時，提供 65536 bytes；HSIZE 不是描述子數量。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base546-1">Base546-1</span><span class="paragraph-text">借多少，用記憶體頁來算。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 546, 文件頁 517, PDF 頁 543</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base546-2">Base546-2</span><span class="paragraph-text">一頁 4096 bytes，填 16 就是 64 KiB。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-hmb">欄位、條件與相關細節：描述記憶體清單與交接使用權 →</a></div></article>
 
 <!-- figure-table:BASEHMB-FIG-547 -->
 <article class="field-note" id="figure-BASEHMB-FIG-547"><h4>Base Figure 547 · Host Memory Buffer - Command Dword 13</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEHMB-FIG-547-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base547-1">Base547-1</span><span class="paragraph-text">HMDLLA 提供 HMB 描述子清單位址的低部。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 547, 文件頁 517, PDF 頁 543</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base547-2">Base547-2</span><span class="paragraph-text">16-byte 對齊的清單位址，其低 4 bits 必為零；這是清單的對齊，不代表每個資料 buffer 只需 16-byte 對齊。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base547-1">Base547-1</span><span class="paragraph-text">借出去的記憶體列成一張清單。這一格是清單位址的後半部分。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 547, 文件頁 517, PDF 頁 543</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base547-2">Base547-2</span><span class="paragraph-text">清單的位址要是 16 的倍數，所以最後 4 個 bit 一定是 0。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-hmb">欄位、條件與相關細節：描述記憶體清單與交接使用權 →</a></div></article>
 
 <!-- figure-table:BASEHMB-FIG-548 -->
 <article class="field-note" id="figure-BASEHMB-FIG-548"><h4>Base Figure 548 · Host Memory Buffer - Command Dword 14</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEHMB-FIG-548-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base548-1">Base548-1</span><span class="paragraph-text">HMDLUA 補齊描述子清單位址的高部。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 548, 文件頁 517, PDF 頁 543</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base548-2">Base548-2</span><span class="paragraph-text">清單位址＝00000001_00001000h 時，高部為 1、低部為 1000h；只設定低部會指到不同記憶體。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base548-1">Base548-1</span><span class="paragraph-text">清單位址的前半部分。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 548, 文件頁 517, PDF 頁 543</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base548-2">Base548-2</span><span class="paragraph-text">清單放在 4 GiB 以上的位置，才會不是 0。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-hmb">欄位、條件與相關細節：描述記憶體清單與交接使用權 →</a></div></article>
 
 <!-- figure-table:BASEHMB-FIG-549 -->
 <article class="field-note" id="figure-BASEHMB-FIG-549"><h4>Base Figure 549 · Host Memory Buffer - Command Dword 15</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEHMB-FIG-549-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base549-1">Base549-1</span><span class="paragraph-text">HMDLEC 指定 HMB 描述子清單包含多少項目。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 549, 文件頁 518, PDF 頁 544</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base549-2">Base549-2</span><span class="paragraph-text">HMDLEC＝2 表示清單有 2 個 entries；它不直接表示只有 2 個資料頁，因每個 entry 可以描述多頁。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base549-1">Base549-1</span><span class="paragraph-text">清單有幾項。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 549, 文件頁 518, PDF 頁 544</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base549-2">Base549-2</span><span class="paragraph-text">填 2 是兩段記憶體。每一段可以有很多頁，所以不是只借兩頁。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-hmb">欄位、條件與相關細節：描述記憶體清單與交接使用權 →</a></div></article>
 
 <!-- figure-table:BASEHMB-FIG-550 -->
 <article class="field-note" id="figure-BASEHMB-FIG-550"><h4>Base Figure 550 · Host Memory Buffer - Host Memory Descriptor List</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEHMB-FIG-550-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base550-1">Base550-1</span><span class="paragraph-text">HMB Descriptor List 由固定大小 entries 組成。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 550, 文件頁 518, PDF 頁 544</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base550-2">Base550-2</span><span class="paragraph-text">2 個 16-byte entries 共占 32 bytes；清單本身的大小與它們描述的 HMB 總容量是不同數量。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base550-1">Base550-1</span><span class="paragraph-text">清單的樣子：一項接一項，每項 16 bytes。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 550, 文件頁 518, PDF 頁 544</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base550-2">Base550-2</span><span class="paragraph-text">兩項，清單就是 32 bytes。借出去的記憶體有多大，是另外一回事。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-hmb">欄位、條件與相關細節：描述記憶體清單與交接使用權 →</a></div></article>
 
 <!-- figure-table:BASEHMB-FIG-551 -->
 <article class="field-note" id="figure-BASEHMB-FIG-551"><h4>Base Figure 551 · Host Memory Buffer - Host Memory Buffer Descriptor Entry</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEHMB-FIG-551-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base551-1">Base551-1</span><span class="paragraph-text">每個 HMB 描述子用基底位址和頁數描述一段記憶體。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 551, 文件頁 518, PDF 頁 544</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base551-2">Base551-2</span><span class="paragraph-text">BSIZE＝8、頁大小 4 KiB 時，該項描述 32 KiB；BADD 指起點，不能把 BSIZE 當成 byte 長度。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base551-1">Base551-1</span><span class="paragraph-text">每一項說一段記憶體：從哪裡開始、有幾頁。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 551, 文件頁 518, PDF 頁 544</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base551-2">Base551-2</span><span class="paragraph-text">填 8 頁，一頁 4 KiB，這一段就是 32 KiB。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-hmb">欄位、條件與相關細節：描述記憶體清單與交接使用權 →</a></div></article>
 <section class="field-guide" id="fields-base-features"><h4 id="fields-heading-base-features">查能力、讀取值與寫入值的區別</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="05.06">05.06.</span><span class="paragraph-text">FID 指功能，Get 的 SEL 指要查哪一種資訊，Set 的 SV 指是否要求保存。支援能力回覆的 bits 與功能值是不同結構。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>FID</dt><dd>Feature Identifier。設定項目的編號。</dd></div><div><dt>SV</dt><dd>Save。改設定時，要求連斷電後都保留。</dd></div></dl>
-<div class="table-wrap"><table aria-labelledby="fields-heading-base-features"><thead><tr><th scope="col">一起判讀的欄位或標示</th><th scope="col">如何共同決定操作或結果</th><th scope="col">帶入情境後怎麼讀</th></tr></thead><tbody><tr><td data-label="一起判讀的欄位或標示">FID／UIDX／DPTR</td><td data-label="如何共同決定操作或結果">FID 選功能，必要時 UIDX 協助選 UUID，DPTR 傳輸該功能所需的資料結構。</td><td data-label="帶入情境後怎麼讀">不是每個 Feature 都只靠 CQE DW0 回覆；有 buffer 的功能還需讀其資料格式。</td></tr><tr><td data-label="一起判讀的欄位或標示">SEL=000b／001b／010b／011b</td><td data-label="如何共同決定操作或結果">分別要求目前值、預設值、保存值、支援能力。</td><td data-label="帶入情境後怎麼讀">要確認裝置現在採用什麼值，應讀目前值；保存值不等於正在使用的值。</td></tr><tr><td data-label="一起判讀的欄位或標示">CHANG／NSSPEC／SVBL → SV</td><td data-label="如何共同決定操作或結果">能力分別指出可變更、是否與 namespace 有關、可否保存；SV 是主機的保存要求。</td><td data-label="帶入情境後怎麼讀">SVBL=0 時提出保存要求可能被拒絕；Set 成功也不能一律推論跨 power cycle 保留。</td></tr></tbody></table></div><dl class="term-note" aria-label="本段名詞"><div><dt>power cycle</dt><dd>斷電之後再上電；只重設控制器不算。</dd></div><div><dt>namespace</dt><dd>一塊格式化好的儲存空間，每塊有編號；在作業系統裡通常顯示成一顆磁碟。</dd></div><div><dt>NSSPEC</dt><dd>NS Specific。這個設定項目以 namespace 為單位。</dd></div><div><dt>CHANG</dt><dd>Changeable。這個設定項目可以改。</dd></div><div><dt>DPTR</dt><dd>Data Pointer。命令裡的欄位，寫著資料在主機記憶體的哪裡。</dd></div><div><dt>SVBL</dt><dd>Saveable。這個設定項目可以存起來。</dd></div><div><dt>UIDX</dt><dd>UUID Index。用 UUID 清單裡的第幾個。</dd></div><div><dt>UUID</dt><dd>Universally Unique Identifier。不會重複的識別碼。</dd></div></dl>
+<div class="table-wrap"><table aria-labelledby="fields-heading-base-features"><thead><tr><th scope="col">一起判讀的欄位或標示</th><th scope="col">如何共同決定操作或結果</th><th scope="col">帶入情境後怎麼讀</th></tr></thead><tbody><tr><td data-label="一起判讀的欄位或標示">FID／UIDX／DPTR</td><td data-label="如何共同決定操作或結果">FID 選功能，必要時 UIDX 協助選 UUID，DPTR 傳輸該功能所需的資料結構。</td><td data-label="帶入情境後怎麼讀">不是每個 Feature 都只靠 CQE DW0 回覆；有 buffer 的功能還需讀其資料格式。</td></tr><tr><td data-label="一起判讀的欄位或標示">SEL=000b／001b／010b／011b</td><td data-label="如何共同決定操作或結果">分別要求目前值、預設值、保存值、支援能力。</td><td data-label="帶入情境後怎麼讀">要確認裝置現在採用什麼值，應讀目前值；保存值不等於正在使用的值。</td></tr><tr><td data-label="一起判讀的欄位或標示">CHANG／NSSPEC／SVBL → SV</td><td data-label="如何共同決定操作或結果">能力分別指出可變更、是否與 namespace 有關、可否保存；SV 是主機的保存要求。</td><td data-label="帶入情境後怎麼讀">SVBL=0 時提出保存要求可能被拒絕；Set 成功也不能一律推論跨 power cycle 保留。</td></tr></tbody></table></div><dl class="term-note" aria-label="本段名詞"><div><dt>power cycle</dt><dd>斷電之後再上電；只重設控制器不算。</dd></div><div><dt>namespace</dt><dd>一塊格式化好的儲存空間，每塊有編號；在作業系統裡通常顯示成一顆磁碟。</dd></div><div><dt>NSSPEC</dt><dd>NS Specific。這個設定項目以 namespace 為單位。</dd></div><div><dt>CHANG</dt><dd>Changeable。這個設定項目可以改。</dd></div><div><dt>DPTR</dt><dd>Data Pointer。命令裡的欄位，寫著資料在主機記憶體的哪裡。</dd></div><div><dt>SVBL</dt><dd>Saveable。這個設定項目可以存起來。</dd></div><div><dt>UIDX</dt><dd>UUID Index。用 UUID 清單裡的第幾個。</dd></div><div><dt>UUID</dt><dd>Universally Unique Identifier。不會重複的識別碼。</dd></div><div><dt>CQE</dt><dd>Completion Queue Entry。完成佇列裡的一格，說明一個命令的結果。</dd></div></dl>
 <nav class="figure-crossrefs" aria-label="對照本組規格圖表"><a href="#figure-BASEHMB-FIG-197">Base 197</a><a href="#figure-BASEHMB-FIG-198">Base 198</a><a href="#figure-BASEHMB-FIG-200">Base 200</a><a href="#figure-BASEHMB-FIG-463">Base 463</a><a href="#figure-BASEHMB-FIG-464">Base 464</a><a href="#figure-BASEHMB-FIG-466">Base 466</a></nav>
 <details class="source-note"><summary>來源：Base 2.4 §5.2.12 · Base 2.4 §5.2.30</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12, Figure 197, 文件頁 209, PDF 頁 235</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12, Figure 198, 文件頁 209-210, PDF 頁 235-236</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12, Figure 200, 文件頁 210-211, PDF 頁 236-237</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30, Figure 463, 文件頁 456, PDF 頁 482</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30, Figure 464, 文件頁 457, PDF 頁 483</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30, Figure 466, 文件頁 457-459, PDF 頁 483-485</p></details>
 </section>
 <!-- figure-table:BASEHMB-FIG-197 -->
 <article class="field-note" id="figure-BASEHMB-FIG-197"><h4>Base Figure 197 · Get Features - Data Pointer</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEHMB-FIG-197-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base197-1">Base197-1</span><span class="paragraph-text">Get Features 的 DPTR 是需要資料結構時的回傳位置。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.12</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12, Figure 197, 文件頁 209, PDF 頁 235</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base197-2">Base197-2</span><span class="paragraph-text">查詢一個會回傳資料 buffer 的 Feature，先準備相應大小的目的空間；不是每個 Feature 都只靠 CQE DW0 回傳全部內容。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base197-1">Base197-1</span><span class="paragraph-text">有些設定的答案很長，會放到這一格指的主機記憶體。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.12</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12, Figure 197, 文件頁 209, PDF 頁 235</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base197-2">Base197-2</span><span class="paragraph-text">只有一個數字的設定，答案直接放在結果裡，不用這一格。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-features">欄位、條件與相關細節：查能力、讀取值與寫入值的區別 →</a></div></article>
 
 <!-- figure-table:BASEHMB-FIG-198 -->
 <article class="field-note" id="figure-BASEHMB-FIG-198"><h4>Base Figure 198 · Get Features - Command Dword 10</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEHMB-FIG-198-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base198-1">Base198-1</span><span class="paragraph-text">Get Features 的 FID 選功能，SEL 選要查目前值、預設值等資訊。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.12</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12, Figure 198, 文件頁 209-210, PDF 頁 235-236</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base198-2">Base198-2</span><span class="paragraph-text">查 current 與查 saved 可以回不同內容；兩次 FID 相同不表示查詢完全相同。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base198-1">Base198-1</span><span class="paragraph-text">選要問哪一個設定，還有要問現在的、預設的、存過的，或是能力。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.12</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12, Figure 198, 文件頁 209-210, PDF 頁 235-236</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base198-2">Base198-2</span><span class="paragraph-text">同一個設定，「現在的」和「存過的」可以不同。問哪一個要先想好。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-features">欄位、條件與相關細節：查能力、讀取值與寫入值的區別 →</a></div></article>
 
 <!-- figure-table:BASEHMB-FIG-200 -->
 <article class="field-note" id="figure-BASEHMB-FIG-200"><h4>Base Figure 200 · Feature Identifiers for Get Features</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEHMB-FIG-200-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base200-1">Base200-1</span><span class="paragraph-text">Get Features 清單列出 FID 與該功能回傳形式。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.12</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12, Figure 200, 文件頁 210-211, PDF 頁 236-237</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base200-2">Base200-2</span><span class="paragraph-text">先由想查的功能找到 FID，再看需要 CQE 結果還是資料結構；不能用上一個 Feature 的接收格式讀下一個。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base200-1">Base200-1</span><span class="paragraph-text">這張表列出有哪些設定，答案放在哪裡。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.12</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12, Figure 200, 文件頁 210-211, PDF 頁 236-237</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base200-2">Base200-2</span><span class="paragraph-text">有的答案在結果裡，有的在主機記憶體。先查這張表，才知道去哪裡看。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-features">欄位、條件與相關細節：查能力、讀取值與寫入值的區別 →</a></div></article>
 
 <!-- figure-table:BASEHMB-FIG-463 -->
 <article class="field-note" id="figure-BASEHMB-FIG-463"><h4>Base Figure 463 · Set Features - Data Pointer</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEHMB-FIG-463-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base463-1">Base463-1</span><span class="paragraph-text">Set Features 的 DPTR 提供需要傳入的功能資料。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30, Figure 463, 文件頁 456, PDF 頁 482</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base463-2">Base463-2</span><span class="paragraph-text">設定 HMB 時傳入描述子相關資料，與單純只在 CDW11 放一個開關不同；先看該 Feature 是否使用資料 buffer。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base463-1">Base463-1</span><span class="paragraph-text">有些設定要附上一份資料，這一格說資料在主機記憶體的哪裡。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30, Figure 463, 文件頁 456, PDF 頁 482</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base463-2">Base463-2</span><span class="paragraph-text">只有一個數字的設定，不用這一格。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-features">欄位、條件與相關細節：查能力、讀取值與寫入值的區別 →</a></div></article>
 
 <!-- figure-table:BASEHMB-FIG-464 -->
 <article class="field-note" id="figure-BASEHMB-FIG-464"><h4>Base Figure 464 · Set Features - Command Dword 10</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEHMB-FIG-464-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base464-1">Base464-1</span><span class="paragraph-text">Set Features 的 FID 選功能，SV 表示是否要求保存。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30, Figure 464, 文件頁 457, PDF 頁 483</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base464-2">Base464-2</span><span class="paragraph-text">主機要求 SV＝1 前先確認 Feature 可保存；設定成功與重設後仍保留，是需要分別核對的行為。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base464-1">Base464-1</span><span class="paragraph-text">選要改哪一個設定，還有要不要存起來。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30, Figure 464, 文件頁 457, PDF 頁 483</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base464-2">Base464-2</span><span class="paragraph-text">想關機後還留著，要先看這個設定能不能存。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-features">欄位、條件與相關細節：查能力、讀取值與寫入值的區別 →</a></div></article>
 
 <!-- figure-table:BASEHMB-FIG-466 -->
 <article class="field-note" id="figure-BASEHMB-FIG-466"><h4>Base Figure 466 · Feature Identifiers for Set Features</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEHMB-FIG-466-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base466-1">Base466-1</span><span class="paragraph-text">Set Features 的識別碼清單指引每種功能的專屬欄位。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30, Figure 466, 文件頁 457-459, PDF 頁 483-485</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base466-2">Base466-2</span><span class="paragraph-text">FID 02h 的 CDW11 是 Power Management，FID 0Ch 的相同位置是 APST；欄位位置相同不表示內容相同。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>APST</dt><dd>Autonomous Power State Transition。閒置一段時間後，控制器自己換到更省電的狀態。</dd></div></dl></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base466-1">Base466-1</span><span class="paragraph-text">這張表列出全部的設定，和各自的編號。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30, Figure 466, 文件頁 457-459, PDF 頁 483-485</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base466-2">Base466-2</span><span class="paragraph-text">後面那格（CDW11）每種設定意思都不同，不能互相套用。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-features">欄位、條件與相關細節：查能力、讀取值與寫入值的區別 →</a></div></article>
 </details>
 <details open class="figure-reading-group" id="reading-encoded-boundary-safety"><summary>圖表組 04 · 另外兩個小功能：門鈴間距和廠商命令 · 3 張圖表</summary>
@@ -436,8 +436,8 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASEHMB-FIG-036 -->
 <article class="field-note" id="figure-BASEHMB-FIG-036"><h4>Base Figure 36 · Offset 0h: CAP - Controller Capabilities</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEHMB-FIG-036-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base36-1">Base36-1</span><span class="paragraph-text">CAP 描述控制器能力，主機設定必須落在其支援範圍。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.1, Figure 36, 文件頁 55-58, PDF 頁 81-84</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base36-2">Base36-2</span><span class="paragraph-text">設定記憶體頁大小前，先比對 MPSMIN 與 MPSMAX；主機偏好的頁大小不一定就是控制器接受的大小。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base36-1">Base36-1</span><span class="paragraph-text">CAP 說控制器能做什麼。主機的設定不能超過這個範圍。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.1, Figure 36, 文件頁 55-58, PDF 頁 81-84</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base36-2">Base36-2</span><span class="paragraph-text">主機想用 64 KiB 的記憶體頁，但 CAP 說最大只到 4 KiB，那就只能用 4 KiB。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-initialization">欄位、條件與相關細節：能力、主機設定與控制器狀態的往返 →</a></div></article>
 <section class="field-guide" id="fields-base-sqe"><h4 id="fields-heading-base-sqe">同一筆命令的身分、對象與資料方向</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="05.09">05.09.</span><span class="paragraph-text">CDW0 先選操作與資料指標格式；NSID 選操作對象；DPTR／MPTR 再指向資料。命令專屬 Dwords 的含義由 OPC 與命令集決定。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>CDW0</dt><dd>Command Dword 0。命令的最前面 4 bytes。</dd></div><div><dt>MPTR</dt><dd>Metadata Pointer。中繼資料放在記憶體哪裡。</dd></div><div><dt>OPC</dt><dd>Opcode。這是哪一種命令，例如讀或寫。</dd></div></dl>
@@ -448,15 +448,15 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASEHMB-FIG-093 -->
 <article class="field-note" id="figure-BASEHMB-FIG-093"><h4>Base Figure 93 · Common Command Format</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEHMB-FIG-093-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base93-1">Base93-1</span><span class="paragraph-text">共通 SQE 固定各命令共用欄位的位置。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>SQE</dt><dd>Submission Queue Entry。提交佇列裡的一格，就是一個命令，64 bytes。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §4.1.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.1.1, Figure 93, 文件頁 140-142, PDF 頁 166-168</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base93-2">Base93-2</span><span class="paragraph-text">同樣在 CDW10，Read 與管理命令可以有完全不同含義；先依 OPC 選命令，再查專屬欄位表。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base93-1">Base93-1</span><span class="paragraph-text">每個命令都是 64 bytes，共用的欄位放在固定的位置。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.1.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.1.1, Figure 93, 文件頁 140-142, PDF 頁 166-168</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base93-2">Base93-2</span><span class="paragraph-text">後面幾格每種命令意思不同。同樣是 CDW10，在讀取命令和管理命令裡是兩件事。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-sqe">欄位、條件與相關細節：同一筆命令的身分、對象與資料方向 →</a></div></article>
 
 <!-- figure-table:BASEHMB-FIG-094 -->
 <article class="field-note" id="figure-BASEHMB-FIG-094"><h4>Base Figure 94 · Common Command Format - Vendor Specific Commands (Optional)</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEHMB-FIG-094-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base94-1">Base94-1</span><span class="paragraph-text">廠商命令格式另以 NDT、NDM 表達傳輸長度資訊。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.1.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.1.1, Figure 94, 文件頁 143, PDF 頁 169</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base94-2">Base94-2</span><span class="paragraph-text">若依欄位定義 NDT＝16 個 Dwords，資料長度為 64 bytes；此值不能套用別的命令從零起算的加 1 規則。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base94-1">Base94-1</span><span class="paragraph-text">廠商自己的命令，可以用這種格式寫資料有多長。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.1.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.1.1, Figure 94, 文件頁 143, PDF 頁 169</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base94-2">Base94-2</span><span class="paragraph-text">這裡填 16，就是 16 個 4-byte，一共 64 bytes。其他命令常要減 1，這裡不用。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-sqe">欄位、條件與相關細節：同一筆命令的身分、對象與資料方向 →</a></div></article>
 </details>
 </section>

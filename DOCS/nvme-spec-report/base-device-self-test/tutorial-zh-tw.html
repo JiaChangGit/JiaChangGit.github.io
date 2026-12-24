@@ -261,36 +261,36 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASESELFTEST-FIG-176 -->
 <article class="field-note" id="figure-BASESELFTEST-FIG-176"><h4>Base Figure 176 · Device Self-test Namespace Test Action</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASESELFTEST-FIG-176-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base176-1">Base176-1</span><span class="paragraph-text">Self-test 的 NSID 選擇測試對象，invalid 與 inactive 分別表示不同問題。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.6, Figure 176, 文件頁 199, PDF 頁 225</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base176-2">Base176-2</span><span class="paragraph-text">假設 NN＝8，NSID 9 無效；NSID 3 若尚未配置或未附加到此控制器，則為 inactive。0h 在此命令特別表示只測控制器，Host-Initiated Refresh 忽略 NSID。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base176-1">Base176-1</span><span class="paragraph-text">做自我測試時，NSID 說要測哪些 namespace。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.6, Figure 176, 文件頁 199, PDF 頁 225</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base176-2">Base176-2</span><span class="paragraph-text">填 0 是只測控制器。填 9，但裝置最多到 8 號，是無效。填 3，但 3 號沒有接上，是另一種錯誤。如果選的是 Host-Initiated Refresh，就不看 NSID。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-selftest-request">欄位、條件與相關細節：依目前作業與新要求，逐步判斷接受或中止 →</a></div></article>
 
 <!-- figure-table:BASESELFTEST-FIG-177 -->
 <article class="field-note" id="figure-BASESELFTEST-FIG-177"><h4>Base Figure 177 · Device Self-test - Command Dword 10</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASESELFTEST-FIG-177-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base177-1">Base177-1</span><span class="paragraph-text">STC 選擇短測試、延伸測試、Refresh、廠商測試或中止。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.6, Figure 177, 文件頁 199, PDF 頁 225</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base177-2">Base177-2</span><span class="paragraph-text">想執行短測試填 1h，想中止正在執行的測試填 Fh；這個選擇器不是測試目前完成百分比。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base177-1">Base177-1</span><span class="paragraph-text">這一格選要做哪一種自我測試，或是停掉。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.6, Figure 177, 文件頁 199, PDF 頁 225</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base177-2">Base177-2</span><span class="paragraph-text">填 1 是短的，填 2 是長的，填 Fh 是停掉正在做的。它不是進度。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-selftest-request">欄位、條件與相關細節：依目前作業與新要求，逐步判斷接受或中止 →</a></div></article>
 
 <!-- figure-table:BASESELFTEST-FIG-178 -->
 <article class="field-note" id="figure-BASESELFTEST-FIG-178"><h4>Base Figure 178 · Device Self-test - Command Dword 15</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASESELFTEST-FIG-178-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base178-1">Base178-1</span><span class="paragraph-text">DSTP 只在廠商自訂 Self-test 情境提供參數。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.6, Figure 178, 文件頁 200, PDF 頁 226</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base178-2">Base178-2</span><span class="paragraph-text">STC＝Eh 時依廠商定義解釋 DSTP；短測試時不能把 DSTP 當成主機指定的測試秒數。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base178-1">Base178-1</span><span class="paragraph-text">這一格是給廠商自己的測試用的補充設定。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.6, Figure 178, 文件頁 200, PDF 頁 226</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base178-2">Base178-2</span><span class="paragraph-text">選廠商的測試時，照廠商的說明填。做一般的短測試，這裡不是「要測幾秒」。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-selftest-request">欄位、條件與相關細節：依目前作業與新要求，逐步判斷接受或中止 →</a></div></article>
 
 <!-- figure-table:BASESELFTEST-FIG-179 -->
 <article class="field-note" id="figure-BASESELFTEST-FIG-179"><h4>Base Figure 179 · Device Self-test - Command Processing</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASESELFTEST-FIG-179-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base179-1">Base179-1</span><span class="paragraph-text">Self-test 命令處理取決於是否已有測試在執行。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.6, Figure 179, 文件頁 200, PDF 頁 226</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base179-2">Base179-2</span><span class="paragraph-text">沒有測試時送 Abort 可以成功但不新增測試結果；有測試時送 Abort 則會中止並記錄結果，兩種成功有不同效果。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base179-1">Base179-1</span><span class="paragraph-text">這張表說：有測試在做、和沒有測試在做時，命令會怎樣。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.6, Figure 179, 文件頁 200, PDF 頁 226</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base179-2">Base179-2</span><span class="paragraph-text">沒有在測試，卻送「停掉」，也算成功，只是什麼都沒發生。真的停掉一個測試，才會留下一筆結果。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-selftest-request">欄位、條件與相關細節：依目前作業與新要求，逐步判斷接受或中止 →</a></div></article>
 
 <!-- figure-table:BASESELFTEST-FIG-180 -->
 <article class="field-note" id="figure-BASESELFTEST-FIG-180"><h4>Base Figure 180 · Device Self-test - Command Specific Status Values</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASESELFTEST-FIG-180-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base180-1">Base180-1</span><span class="paragraph-text">Device Self-test in Progress 表示已有測試，新的要求未能開始。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.6, Figure 180, 文件頁 201, PDF 頁 227</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base180-2">Base180-2</span><span class="paragraph-text">收到此狀態後，先讀目前測試資訊；它不是新測試的通過結果，也不是說裝置的資料一定壞掉。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base180-1">Base180-1</span><span class="paragraph-text">這個錯誤是「已經有測試在做」，新的沒有開始。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.6, Figure 180, 文件頁 201, PDF 頁 227</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base180-2">Base180-2</span><span class="paragraph-text">看到它，先去看目前做到哪裡。它不是測試沒通過，也不表示資料壞掉。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-selftest-request">欄位、條件與相關細節：依目前作業與新要求，逐步判斷接受或中止 →</a></div></article>
 <section class="field-guide" id="fields-base-sqe"><h4 id="fields-heading-base-sqe">同一筆命令的身分、對象與資料方向</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="03.04">03.04.</span><span class="paragraph-text">CDW0 先選操作與資料指標格式；NSID 選操作對象；DPTR／MPTR 再指向資料。命令專屬 Dwords 的含義由 OPC 與命令集決定。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>CDW0</dt><dd>Command Dword 0。命令的最前面 4 bytes。</dd></div><div><dt>DPTR</dt><dd>Data Pointer。命令裡的欄位，寫著資料在主機記憶體的哪裡。</dd></div><div><dt>MPTR</dt><dd>Metadata Pointer。中繼資料放在記憶體哪裡。</dd></div><div><dt>OPC</dt><dd>Opcode。這是哪一種命令，例如讀或寫。</dd></div></dl>
@@ -301,8 +301,8 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASESELFTEST-FIG-093 -->
 <article class="field-note" id="figure-BASESELFTEST-FIG-093"><h4>Base Figure 93 · Common Command Format</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASESELFTEST-FIG-093-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base93-1">Base93-1</span><span class="paragraph-text">共通 SQE 固定各命令共用欄位的位置。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>SQE</dt><dd>Submission Queue Entry。提交佇列裡的一格，就是一個命令，64 bytes。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §4.1.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.1.1, Figure 93, 文件頁 140-142, PDF 頁 166-168</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base93-2">Base93-2</span><span class="paragraph-text">同樣在 CDW10，Read 與管理命令可以有完全不同含義；先依 OPC 選命令，再查專屬欄位表。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base93-1">Base93-1</span><span class="paragraph-text">每個命令都是 64 bytes，共用的欄位放在固定的位置。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.1.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.1.1, Figure 93, 文件頁 140-142, PDF 頁 166-168</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base93-2">Base93-2</span><span class="paragraph-text">後面幾格每種命令意思不同。同樣是 CDW10，在讀取命令和管理命令裡是兩件事。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-sqe">欄位、條件與相關細節：同一筆命令的身分、對象與資料方向 →</a></div></article>
 <section class="field-guide" id="fields-base-selftest-capability"><h4 id="fields-heading-base-selftest-capability">從支援能力決定測試計畫</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="03.05">03.05.</span><span class="paragraph-text">這份 Identify Controller 結構很長，本篇需要的是測試支援、同時執行限制與延伸測試時間；其他功能欄位不參與這次判讀。</span></p>
@@ -313,8 +313,8 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASESELFTEST-FIG-338 -->
 <article class="field-note" id="figure-BASESELFTEST-FIG-338"><h4>Base Figure 338 · Identify Controller Data Structure</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASESELFTEST-FIG-338-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base338-1">Base338-1</span><span class="paragraph-text">Identify Controller 先告知能力與限制，主機再決定可使用的操作。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.14.2.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.14.2.1, Figure 338, 文件頁 340-364, PDF 頁 366-390</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base338-2">Base338-2</span><span class="paragraph-text">規格列出某選用命令時，先查相應支援欄位再發出要求；「命令有定義」與「這台控制器支援」是不同證據。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base338-1">Base338-1</span><span class="paragraph-text">控制器的自我介紹，說它有什麼能力、限制是多少。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.14.2.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.14.2.1, Figure 338, 文件頁 340-364, PDF 頁 366-390</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base338-2">Base338-2</span><span class="paragraph-text">規格裡有的命令，要先看這裡有沒有說支援，才能用。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-selftest-capability">欄位、條件與相關細節：從支援能力決定測試計畫 →</a></div></article>
 </details>
 <details open class="figure-reading-group" id="reading-selftest-observe-results"><summary>圖表組 02 · 看進度，讀結果 · 12 張圖表</summary>
@@ -341,15 +341,15 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASESELFTEST-FIG-218 -->
 <article class="field-note" id="figure-BASESELFTEST-FIG-218"><h4>Base Figure 218 · Device Self-test Log Page</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASESELFTEST-FIG-218-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base218-1">Base218-1</span><span class="paragraph-text">Self-test log 同時保存目前作業狀態與歷史結果。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.7</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.7, Figure 218, 文件頁 230, PDF 頁 256</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base218-2">Base218-2</span><span class="paragraph-text">目前進度 50% 表示正在執行的測試；最前面的歷史結果可能屬於前一次已結束測試，兩者不要混成同一次結果。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base218-1">Base218-1</span><span class="paragraph-text">自我測試的紀錄：現在做到哪裡，和以前做過的結果。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.7</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.7, Figure 218, 文件頁 230, PDF 頁 256</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base218-2">Base218-2</span><span class="paragraph-text">上面寫 50%，是現在這次。下面第一筆寫「通過」，是上一次。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-selftest-result">欄位、條件與相關細節：目前進度與歷史結果使用不同欄位 →</a></div></article>
 
 <!-- figure-table:BASESELFTEST-FIG-219 -->
 <article class="field-note" id="figure-BASESELFTEST-FIG-219"><h4>Base Figure 219 · Self-test Result Data Structure</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASESELFTEST-FIG-219-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base219-1">Base219-1</span><span class="paragraph-text">Self-test Result 的有效標記決定哪些失敗欄位可以解讀。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.7</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.7, Figure 219, 文件頁 231-232, PDF 頁 257-258</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base219-2">Base219-2</span><span class="paragraph-text">先看 VDINFO，再決定 NSID、FLBA 或狀態欄位是否有效；欄位有非零內容不代表它在這次結果中有效。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base219-1">Base219-1</span><span class="paragraph-text">一筆測試結果，會先說哪些欄位可以看。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.7</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.7, Figure 219, 文件頁 231-232, PDF 頁 257-258</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base219-2">Base219-2</span><span class="paragraph-text">「失敗的位置」有數字，但是前面說這一格無效，那個數字就不用理它。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-selftest-result">欄位、條件與相關細節：目前進度與歷史結果使用不同欄位 →</a></div></article>
 <section class="field-guide" id="fields-base-selftest-interactions"><h4 id="fields-heading-base-selftest-interactions">測試區段與 Format 影響範圍如何一起判斷</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="03.09">03.09.</span><span class="paragraph-text">Figure 700 是測試切分的說明性範例；Figure 701 則是 Format 對測試的中止條件表。前者不要求所有廠商使用相同區段，後者要依 SES 選擇 FNS 或 SENS 分支。</span></p>
@@ -360,15 +360,15 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASESELFTEST-FIG-700 -->
 <article class="field-note" id="figure-BASESELFTEST-FIG-700"><h4>Base Figure 700 · Example Device Self-test Operation (Informative)</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASESELFTEST-FIG-700-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base700-1">Base700-1</span><span class="paragraph-text">Self-test 範例示意分段測試與失敗判斷的關係。</span></p><details class="source-note"><summary>來源：Base 2.4 §8.1.8</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §8.1.8, Figure 700, 文件頁 615, PDF 頁 641</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base700-2">Base700-2</span><span class="paragraph-text">沿某一 segment 看測試內容與失敗條件，再看結果如何記錄；此圖是說明性例子，不要求每家控制器都用相同內部測試順序。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base700-1">Base700-1</span><span class="paragraph-text">這是一個例子，說自我測試可以分成哪幾段。</span></p><details class="source-note"><summary>來源：Base 2.4 §8.1.8</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §8.1.8, Figure 700, 文件頁 615, PDF 頁 641</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base700-2">Base700-2</span><span class="paragraph-text">每家可以有自己的順序和內容，不一定和圖上一樣。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-selftest-interactions">欄位、條件與相關細節：測試區段與 Format 影響範圍如何一起判斷 →</a></div></article>
 
 <!-- figure-table:BASESELFTEST-FIG-701 -->
 <article class="field-note" id="figure-BASESELFTEST-FIG-701"><h4>Base Figure 701 · Format NVM command Aborting a Device Self-Test Operation</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASESELFTEST-FIG-701-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base701-1">Base701-1</span><span class="paragraph-text">Format NVM 是否中止 Self-test 取決於作用範圍與格式化條件。</span></p><details class="source-note"><summary>來源：Base 2.4 §8.1.8.1-8.1.8.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §8.1.8.1-8.1.8.2, Figure 701, 文件頁 616, PDF 頁 642</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base701-2">Base701-2</span><span class="paragraph-text">格式化另一個不在測試範圍內的 namespace，不能只憑「有 Format 命令」就推論測試必須中止；按 NSID、SES 等條件交叉查表。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base701-1">Base701-1</span><span class="paragraph-text">這張表說，格式化會不會讓正在做的自我測試停下來。</span></p><details class="source-note"><summary>來源：Base 2.4 §8.1.8.1-8.1.8.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §8.1.8.1-8.1.8.2, Figure 701, 文件頁 616, PDF 頁 642</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base701-2">Base701-2</span><span class="paragraph-text">正在測 1 號，去格式化 2 號，不一定會停。要照表看兩邊各選了誰。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-selftest-interactions">欄位、條件與相關細節：測試區段與 Format 影響範圍如何一起判斷 →</a></div></article>
 <section class="field-guide" id="fields-base-get-log"><h4 id="fields-heading-base-get-log">同一筆 Get Log Page 的目標、範圍與資料位置</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="03.10">03.10.</span><span class="paragraph-text">讀 log 先選 LID 與命令集，再解讀該 log 的 LSP／LSI；NUMD 決定本次量，LPO 決定本次起點，DPTR 決定主機接收位置。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>LPO</dt><dd>Log Page Offset。從紀錄的第幾個 byte 開始讀。</dd></div><div><dt>LSI</dt><dd>Log Specific Identifier。讀紀錄時另外指定的編號，例如要看哪一個群組。</dd></div><div><dt>LSP</dt><dd>Log Specific Parameter。某些紀錄才用的額外選項。</dd></div></dl>
@@ -379,50 +379,50 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASESELFTEST-FIG-203 -->
 <article class="field-note" id="figure-BASESELFTEST-FIG-203"><h4>Base Figure 203 · Get Log Page - Data Pointer</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASESELFTEST-FIG-203-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base203-1">Base203-1</span><span class="paragraph-text">Get Log Page 的 DPTR 指向主機接收 log 資料的空間。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 203, 文件頁 213, PDF 頁 239</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base203-2">Base203-2</span><span class="paragraph-text">同樣是 512-byte buffer，LID 不同會得到不同結構；DPTR 只提供位置，不會決定 log 類型。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base203-1">Base203-1</span><span class="paragraph-text">這一格說紀錄要放到主機記憶體的哪裡。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 203, 文件頁 213, PDF 頁 239</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base203-2">Base203-2</span><span class="paragraph-text">準備 512 bytes，要讀哪一種紀錄是另一格決定的，這裡只說位置。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-get-log">欄位、條件與相關細節：同一筆 Get Log Page 的目標、範圍與資料位置 →</a></div></article>
 
 <!-- figure-table:BASESELFTEST-FIG-204 -->
 <article class="field-note" id="figure-BASESELFTEST-FIG-204"><h4>Base Figure 204 · Get Log Page - Command Dword 10</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASESELFTEST-FIG-204-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base204-1">Base204-1</span><span class="paragraph-text">Get Log Page 的 CDW10 選擇 log、低位長度及相關控制參數。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 204, 文件頁 213, PDF 頁 239</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base204-2">Base204-2</span><span class="paragraph-text">讀取 512 bytes 共 128 Dwords，長度原始值為 127；同時填正確 LID，才能知道回來的是哪一份紀錄。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base204-1">Base204-1</span><span class="paragraph-text">這一格選哪一種紀錄、讀多長。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 204, 文件頁 213, PDF 頁 239</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base204-2">Base204-2</span><span class="paragraph-text">讀 512 bytes，是 128 個 4-byte，減 1 填 127。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-get-log">欄位、條件與相關細節：同一筆 Get Log Page 的目標、範圍與資料位置 →</a></div></article>
 
 <!-- figure-table:BASESELFTEST-FIG-205 -->
 <article class="field-note" id="figure-BASESELFTEST-FIG-205"><h4>Base Figure 205 · Get Log Page - Command Dword 11</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASESELFTEST-FIG-205-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base205-1">Base205-1</span><span class="paragraph-text">CDW11 提供長度高位與 log 特定識別資訊。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>CDW11</dt><dd>Command Dword 11。命令的第 11 個欄位，內容依命令而不同。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 205, 文件頁 214, PDF 頁 240</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base205-2">Base205-2</span><span class="paragraph-text">NUMDU 非零時總長度需與 NUMDL 合併後再加 1；不能把兩個長度欄位各加 1 再相加。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base205-1">Base205-1</span><span class="paragraph-text">長度的前半部分在這裡，還有一段是給某些紀錄選對象用的。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 205, 文件頁 214, PDF 頁 240</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base205-2">Base205-2</span><span class="paragraph-text">長度分在兩格，要先接起來再加 1，不是各加 1。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-get-log">欄位、條件與相關細節：同一筆 Get Log Page 的目標、範圍與資料位置 →</a></div></article>
 
 <!-- figure-table:BASESELFTEST-FIG-206 -->
 <article class="field-note" id="figure-BASESELFTEST-FIG-206"><h4>Base Figure 206 · Get Log Page - Command Dword 12</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASESELFTEST-FIG-206-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base206-1">Base206-1</span><span class="paragraph-text">LPOL 是 log offset 的低 32 bits，單位還要看 offset 模式。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 206, 文件頁 214, PDF 頁 240</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base206-2">Base206-2</span><span class="paragraph-text">byte-offset 模式下讀下一段 512 bytes，LPOL 設 512；index-offset 模式則以項目索引解釋，數字 512 不再表示相同位置。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>index-offset</dt><dd>index-offset 對比；index 選取項目，offset 計算位置。例如從 0 起算的 Format Index=2 選第 3 個格式，而 OFST=256 表示從 image 起點位移 256 個 Dwords。</dd></div></dl></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base206-1">Base206-1</span><span class="paragraph-text">從哪裡開始讀。單位可能是 byte，也可能是第幾筆。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 206, 文件頁 214, PDF 頁 240</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base206-2">Base206-2</span><span class="paragraph-text">用 byte 算，填 512 是從第 512 個 byte。用第幾筆算，填 512 就是第 512 筆。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-get-log">欄位、條件與相關細節：同一筆 Get Log Page 的目標、範圍與資料位置 →</a></div></article>
 
 <!-- figure-table:BASESELFTEST-FIG-207 -->
 <article class="field-note" id="figure-BASESELFTEST-FIG-207"><h4>Base Figure 207 · Get Log Page - Command Dword 13</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASESELFTEST-FIG-207-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base207-1">Base207-1</span><span class="paragraph-text">LPOU 補齊較大 log offset 的高 32 bits。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 207, 文件頁 214, PDF 頁 240</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base207-2">Base207-2</span><span class="paragraph-text">完整 offset＝00000001_00000000h 時，LPOU＝1、LPOL＝0；只讀 LPOL 會誤以為從開頭開始。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base207-1">Base207-1</span><span class="paragraph-text">起點的前半部分，紀錄超過 4 GiB 才用得到。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 207, 文件頁 214, PDF 頁 240</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base207-2">Base207-2</span><span class="paragraph-text">小的紀錄都填 0。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-get-log">欄位、條件與相關細節：同一筆 Get Log Page 的目標、範圍與資料位置 →</a></div></article>
 
 <!-- figure-table:BASESELFTEST-FIG-208 -->
 <article class="field-note" id="figure-BASESELFTEST-FIG-208"><h4>Base Figure 208 · Get Log Page - Command Dword 14</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASESELFTEST-FIG-208-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base208-1">Base208-1</span><span class="paragraph-text">CDW14 的 CSI、OT、UIDX 決定命令集、offset 模式與相關選擇。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>CDW14</dt><dd>Command Dword 14。命令的第 14 個欄位，內容依命令而不同。</dd></div><div><dt>UIDX</dt><dd>UUID Index。用 UUID 清單裡的第幾個。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 208, 文件頁 214-215, PDF 頁 240-241</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base208-2">Base208-2</span><span class="paragraph-text">相同 LPOL＝4，在 byte-offset 與 index-offset 下表示不同事物；先看 OT 才能正確解讀位置。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base208-1">Base208-1</span><span class="paragraph-text">這一格選起點用什麼單位，還有用哪一套命令集。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 208, 文件頁 214-215, PDF 頁 240-241</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base208-2">Base208-2</span><span class="paragraph-text">同樣填 4，用 byte 算和用筆數算，讀到的地方不同。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-get-log">欄位、條件與相關細節：同一筆 Get Log Page 的目標、範圍與資料位置 →</a></div></article>
 
 <!-- figure-table:BASESELFTEST-FIG-209 -->
 <article class="field-note" id="figure-BASESELFTEST-FIG-209"><h4>Base Figure 209 · Get Log Page - Log Page Identifiers</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASESELFTEST-FIG-209-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base209-1">Base209-1</span><span class="paragraph-text">LID 清單把紀錄編號與其命令集、範圍連在一起。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 209, 文件頁 215-216, PDF 頁 241-242</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base209-2">Base209-2</span><span class="paragraph-text">先依本篇所需的紀錄選取清單中的對應列，再看 CSI 與作用範圍；編號只選紀錄種類，完整欄位排列仍到該 log 的結構表閱讀。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base209-1">Base209-1</span><span class="paragraph-text">這張表列出每一種紀錄的編號，和它說的是誰的事。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 209, 文件頁 215-216, PDF 頁 241-242</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base209-2">Base209-2</span><span class="paragraph-text">有的紀錄說整顆裝置，有的只說一個控制器。看懂之後，再去找那種紀錄自己的表。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-get-log">欄位、條件與相關細節：同一筆 Get Log Page 的目標、範圍與資料位置 →</a></div></article>
 </details>
 <!-- claim:BASESELFTEST-SELFTEST-BACKGROUND -->

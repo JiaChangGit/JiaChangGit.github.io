@@ -346,71 +346,71 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASEPOWER-FIG-197 -->
 <article class="field-note" id="figure-BASEPOWER-FIG-197"><h4>Base Figure 197 · Get Features – Data Pointer</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEPOWER-FIG-197-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base197-1">Base197-1</span><span class="paragraph-text">Get Features 的 DPTR 是需要資料結構時的回傳位置。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.12</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12, Figure 197, 文件頁 209, PDF 頁 235</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base197-2">Base197-2</span><span class="paragraph-text">查詢一個會回傳資料 buffer 的 Feature，先準備相應大小的目的空間；不是每個 Feature 都只靠 CQE DW0 回傳全部內容。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base197-1">Base197-1</span><span class="paragraph-text">有些設定的答案很長，會放到這一格指的主機記憶體。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.12</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12, Figure 197, 文件頁 209, PDF 頁 235</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base197-2">Base197-2</span><span class="paragraph-text">只有一個數字的設定，答案直接放在結果裡，不用這一格。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-features">欄位、條件與相關細節：查能力、讀取值與寫入值的區別 →</a></div></article>
 
 <!-- figure-table:BASEPOWER-FIG-198 -->
 <article class="field-note" id="figure-BASEPOWER-FIG-198"><h4>Base Figure 198 · Get Features – Command Dword 10</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEPOWER-FIG-198-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base198-1">Base198-1</span><span class="paragraph-text">Get Features 的 FID 選功能，SEL 選要查目前值、預設值等資訊。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.12</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12, Figure 198, 文件頁 209-210, PDF 頁 235-236</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base198-2">Base198-2</span><span class="paragraph-text">查 current 與查 saved 可以回不同內容；兩次 FID 相同不表示查詢完全相同。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base198-1">Base198-1</span><span class="paragraph-text">選要問哪一個設定，還有要問現在的、預設的、存過的，或是能力。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.12</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12, Figure 198, 文件頁 209-210, PDF 頁 235-236</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base198-2">Base198-2</span><span class="paragraph-text">同一個設定，「現在的」和「存過的」可以不同。問哪一個要先想好。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-features">欄位、條件與相關細節：查能力、讀取值與寫入值的區別 →</a></div></article>
 
 <!-- figure-table:BASEPOWER-FIG-199 -->
 <article class="field-note" id="figure-BASEPOWER-FIG-199"><h4>Base Figure 199 · Get Features – Command Dword 14</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEPOWER-FIG-199-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base199-1">Base199-1</span><span class="paragraph-text">Get Features 的 UIDX 在使用 UUID 選擇時提供索引。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.12</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12, Figure 199, 文件頁 210, PDF 頁 236</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base199-2">Base199-2</span><span class="paragraph-text">UIDX 是 UUID List 中的位置，不是把 128-bit UUID 直接塞進命令欄位；使用前先確認該索引對應誰。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base199-1">Base199-1</span><span class="paragraph-text">用來選廠商的哪一套定義，填的是清單裡的第幾個。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.12</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12, Figure 199, 文件頁 210, PDF 頁 236</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base199-2">Base199-2</span><span class="paragraph-text">填 2，是清單的第 2 個。它不是那一長串識別碼。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-features">欄位、條件與相關細節：查能力、讀取值與寫入值的區別 →</a></div></article>
 
 <!-- figure-table:BASEPOWER-FIG-200 -->
 <article class="field-note" id="figure-BASEPOWER-FIG-200"><h4>Base Figure 200 · Feature Identifiers for Get Features</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEPOWER-FIG-200-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base200-1">Base200-1</span><span class="paragraph-text">Get Features 清單列出 FID 與該功能回傳形式。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.12</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12, Figure 200, 文件頁 210-211, PDF 頁 236-237</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base200-2">Base200-2</span><span class="paragraph-text">先由想查的功能找到 FID，再看需要 CQE 結果還是資料結構；不能用上一個 Feature 的接收格式讀下一個。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base200-1">Base200-1</span><span class="paragraph-text">這張表列出有哪些設定，答案放在哪裡。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.12</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12, Figure 200, 文件頁 210-211, PDF 頁 236-237</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base200-2">Base200-2</span><span class="paragraph-text">有的答案在結果裡，有的在主機記憶體。先查這張表，才知道去哪裡看。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-features">欄位、條件與相關細節：查能力、讀取值與寫入值的區別 →</a></div></article>
 
 <!-- figure-table:BASEPOWER-FIG-201 -->
 <article class="field-note" id="figure-BASEPOWER-FIG-201"><h4>Base Figure 201 · Get Features – Select Supported Capabilities</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEPOWER-FIG-201-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base201-1">Base201-1</span><span class="paragraph-text">Supported Capabilities 回覆把可修改、namespace 範圍與可保存能力分開。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.12.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12.2, Figure 201, 文件頁 212, PDF 頁 238</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base201-2">Base201-2</span><span class="paragraph-text">CHANG 表示可修改，SVBL 表示可保存；支援其中一項，不代表另一項也成立。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base201-1">Base201-1</span><span class="paragraph-text">問能力時，回來三個「是或不是」：能不能改、是不是每個 namespace 各自設定、能不能存。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.12.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12.2, Figure 201, 文件頁 212, PDF 頁 238</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base201-2">Base201-2</span><span class="paragraph-text">可以改，不代表可以存。關機後會不會留著，要看另一個 bit。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-features">欄位、條件與相關細節：查能力、讀取值與寫入值的區別 →</a></div></article>
 
 <!-- figure-table:BASEPOWER-FIG-202 -->
 <article class="field-note" id="figure-BASEPOWER-FIG-202"><h4>Base Figure 202 · Get Features – Command Specific Status Values</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEPOWER-FIG-202-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base202-1">Base202-1</span><span class="paragraph-text">Get Features 的命令專屬錯誤指出查詢目標等要求不成立。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.12.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12.2, Figure 202, 文件頁 212, PDF 頁 238</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base202-2">Base202-2</span><span class="paragraph-text">回覆 Invalid Controller Identifier 時，應確認指定控制器識別碼，不把它解釋成 Feature 數值本身超出範圍。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base202-1">Base202-1</span><span class="paragraph-text">問設定時可能遇到的錯誤。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.12.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12.2, Figure 202, 文件頁 212, PDF 頁 238</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base202-2">Base202-2</span><span class="paragraph-text">「控制器編號不對」，是你指定的控制器有問題，不是設定的數字填錯。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-features">欄位、條件與相關細節：查能力、讀取值與寫入值的區別 →</a></div></article>
 
 <!-- figure-table:BASEPOWER-FIG-463 -->
 <article class="field-note" id="figure-BASEPOWER-FIG-463"><h4>Base Figure 463 · Set Features – Data Pointer</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEPOWER-FIG-463-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base463-1">Base463-1</span><span class="paragraph-text">Set Features 的 DPTR 提供需要傳入的功能資料。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30, Figure 463, 文件頁 456, PDF 頁 482</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base463-2">Base463-2</span><span class="paragraph-text">設定 HMB 時傳入描述子相關資料，與單純只在 CDW11 放一個開關不同；先看該 Feature 是否使用資料 buffer。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>HMB</dt><dd>Host Memory Buffer。主機借給控制器用的記憶體。</dd></div></dl></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base463-1">Base463-1</span><span class="paragraph-text">有些設定要附上一份資料，這一格說資料在主機記憶體的哪裡。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30, Figure 463, 文件頁 456, PDF 頁 482</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base463-2">Base463-2</span><span class="paragraph-text">只有一個數字的設定，不用這一格。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-features">欄位、條件與相關細節：查能力、讀取值與寫入值的區別 →</a></div></article>
 
 <!-- figure-table:BASEPOWER-FIG-464 -->
 <article class="field-note" id="figure-BASEPOWER-FIG-464"><h4>Base Figure 464 · Set Features – Command Dword 10</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEPOWER-FIG-464-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base464-1">Base464-1</span><span class="paragraph-text">Set Features 的 FID 選功能，SV 表示是否要求保存。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30, Figure 464, 文件頁 457, PDF 頁 483</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base464-2">Base464-2</span><span class="paragraph-text">主機要求 SV＝1 前先確認 Feature 可保存；設定成功與重設後仍保留，是需要分別核對的行為。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base464-1">Base464-1</span><span class="paragraph-text">選要改哪一個設定，還有要不要存起來。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30, Figure 464, 文件頁 457, PDF 頁 483</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base464-2">Base464-2</span><span class="paragraph-text">想關機後還留著，要先看這個設定能不能存。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-features">欄位、條件與相關細節：查能力、讀取值與寫入值的區別 →</a></div></article>
 
 <!-- figure-table:BASEPOWER-FIG-465 -->
 <article class="field-note" id="figure-BASEPOWER-FIG-465"><h4>Base Figure 465 · Set Features – Command Dword 14</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEPOWER-FIG-465-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base465-1">Base465-1</span><span class="paragraph-text">Set Features 的 UIDX 用於相應 UUID 關聯的選擇。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30, Figure 465, 文件頁 457, PDF 頁 483</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base465-2">Base465-2</span><span class="paragraph-text">若使用 UUID List 的某一項，先確認索引對應與適用規則；UIDX 不是 Set Features 的新 FID。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base465-1">Base465-1</span><span class="paragraph-text">選用廠商的哪一套定義。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30, Figure 465, 文件頁 457, PDF 頁 483</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base465-2">Base465-2</span><span class="paragraph-text">一般的設定填 0。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-features">欄位、條件與相關細節：查能力、讀取值與寫入值的區別 →</a></div></article>
 
 <!-- figure-table:BASEPOWER-FIG-466 -->
 <article class="field-note" id="figure-BASEPOWER-FIG-466"><h4>Base Figure 466 · Feature Identifiers for Set Features</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEPOWER-FIG-466-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base466-1">Base466-1</span><span class="paragraph-text">Set Features 的識別碼清單指引每種功能的專屬欄位。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30, Figure 466, 文件頁 457-459, PDF 頁 483-485</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base466-2">Base466-2</span><span class="paragraph-text">FID 02h 的 CDW11 是 Power Management，FID 0Ch 的相同位置是 APST；欄位位置相同不表示內容相同。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base466-1">Base466-1</span><span class="paragraph-text">這張表列出全部的設定，和各自的編號。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30, Figure 466, 文件頁 457-459, PDF 頁 483-485</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base466-2">Base466-2</span><span class="paragraph-text">後面那格（CDW11）每種設定意思都不同，不能互相套用。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-features">欄位、條件與相關細節：查能力、讀取值與寫入值的區別 →</a></div></article>
 <section class="field-guide" id="fields-base-sqe"><h4 id="fields-heading-base-sqe">同一筆命令的身分、對象與資料方向</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="06.04">06.04.</span><span class="paragraph-text">CDW0 先選操作與資料指標格式；NSID 選操作對象；DPTR／MPTR 再指向資料。命令專屬 Dwords 的含義由 OPC 與命令集決定。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>CDW0</dt><dd>Command Dword 0。命令的最前面 4 bytes。</dd></div><div><dt>MPTR</dt><dd>Metadata Pointer。中繼資料放在記憶體哪裡。</dd></div><div><dt>NSID</dt><dd>Namespace Identifier。namespace 的編號，命令用它說明要找哪一個。</dd></div><div><dt>OPC</dt><dd>Opcode。這是哪一種命令，例如讀或寫。</dd></div></dl>
@@ -421,8 +421,8 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASEPOWER-FIG-093 -->
 <article class="field-note" id="figure-BASEPOWER-FIG-093"><h4>Base Figure 93 · Common Command Format</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEPOWER-FIG-093-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base93-1">Base93-1</span><span class="paragraph-text">共通 SQE 固定各命令共用欄位的位置。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>SQE</dt><dd>Submission Queue Entry。提交佇列裡的一格，就是一個命令，64 bytes。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §4.1.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.1.1, Figure 93, 文件頁 140-142, PDF 頁 166-168</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base93-2">Base93-2</span><span class="paragraph-text">同樣在 CDW10，Read 與管理命令可以有完全不同含義；先依 OPC 選命令，再查專屬欄位表。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base93-1">Base93-1</span><span class="paragraph-text">每個命令都是 64 bytes，共用的欄位放在固定的位置。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.1.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.1.1, Figure 93, 文件頁 140-142, PDF 頁 166-168</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base93-2">Base93-2</span><span class="paragraph-text">後面幾格每種命令意思不同。同樣是 CDW10，在讀取命令和管理命令裡是兩件事。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-sqe">欄位、條件與相關細節：同一筆命令的身分、對象與資料方向 →</a></div></article>
 </details>
 <details open class="figure-reading-group" id="reading-power-state-mental-model"><summary>圖表組 02 · 電源狀態：耗多少電，換來什麼 · 6 張圖表</summary>
@@ -437,29 +437,29 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASEPOWER-FIG-468 -->
 <article class="field-note" id="figure-BASEPOWER-FIG-468"><h4>Base Figure 468 · Power Management – Command Dword 11</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEPOWER-FIG-468-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base468-1">Base468-1</span><span class="paragraph-text">Power Management 的 PS 選狀態，WH 提供工作負載提示。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.2, Figure 468, 文件頁 461, PDF 頁 487</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base468-2">Base468-2</span><span class="paragraph-text">選 PS 3 前先確認該 power state 存在；WH 描述負載特性，不會替控制器新增一個 PS 3。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base468-1">Base468-1</span><span class="paragraph-text">這一格選要進哪一種省電狀態，還可以告訴裝置工作的特性。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.2, Figure 468, 文件頁 461, PDF 頁 487</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base468-2">Base468-2</span><span class="paragraph-text">填 3 之前，先看裝置有沒有第 3 種。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-power-state">欄位、條件與相關細節：先確認狀態用途，再比較功率與延遲 →</a></div></article>
 
 <!-- figure-table:BASEPOWER-FIG-738 -->
 <article class="field-note" id="figure-BASEPOWER-FIG-738"><h4>Base Figure 738 · Power Management Overview</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEPOWER-FIG-738-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base738-1">Base738-1</span><span class="paragraph-text">Power Management 總覽區分主機直接選擇與自動轉換。</span></p><details class="source-note"><summary>來源：Base 2.4 §8.1.19</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §8.1.19, Figure 738, 文件頁 666, PDF 頁 692</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base738-2">Base738-2</span><span class="paragraph-text">工作負載降低時，主機可直接要求 state，或設定 APST 讓閒置條件觸發；兩條路徑需要不同的設定資訊。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base738-1">Base738-1</span><span class="paragraph-text">省電有兩種方法：主機叫它省電，或是閒置久了自己省電。</span></p><details class="source-note"><summary>來源：Base 2.4 §8.1.19</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §8.1.19, Figure 738, 文件頁 666, PDF 頁 692</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base738-2">Base738-2</span><span class="paragraph-text">主機可以直接指定狀態，也可以先給一張規則表，讓裝置自己決定。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-power-state">欄位、條件與相關細節：先確認狀態用途，再比較功率與延遲 →</a></div></article>
 
 <!-- figure-table:BASEPOWER-FIG-739 -->
 <article class="field-note" id="figure-BASEPOWER-FIG-739"><h4>Base Figure 739 · Power State Characteristics</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEPOWER-FIG-739-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base739-1">Base739-1</span><span class="paragraph-text">功耗數值與轉換延遲共同描述 power state 特性。</span></p><details class="source-note"><summary>來源：Base 2.4 §8.1.19</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §8.1.19, Figure 739, 文件頁 667, PDF 頁 693</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base739-2">Base739-2</span><span class="paragraph-text">比較 PS1 與 PS2 時，較省電的狀態若離開延遲更長，下一筆 I/O 的等待成本也要納入說明。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>I/O</dt><dd>Input/Output，對 namespace 執行資料輸入與輸出的操作類別。</dd></div></dl></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base739-1">Base739-1</span><span class="paragraph-text">這是一個例子，列出幾種狀態各耗多少電、醒來要多久。</span></p><details class="source-note"><summary>來源：Base 2.4 §8.1.19</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §8.1.19, Figure 739, 文件頁 667, PDF 頁 693</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base739-2">Base739-2</span><span class="paragraph-text">越省電的，醒來越慢。常常要讀寫的時候，太省電反而不划算。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-power-state">欄位、條件與相關細節：先確認狀態用途，再比較功率與延遲 →</a></div></article>
 
 <!-- figure-table:BASEPOWER-FIG-740 -->
 <article class="field-note" id="figure-BASEPOWER-FIG-740"><h4>Base Figure 740 · Workload Hints</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEPOWER-FIG-740-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base740-1">Base740-1</span><span class="paragraph-text">Workload Hint 告訴控制器預期負載，並非指定命令排程順序。</span></p><details class="source-note"><summary>來源：Base 2.4 §8.1.19.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §8.1.19.3, Figure 740, 文件頁 669, PDF 頁 695</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base740-2">Base740-2</span><span class="paragraph-text">WH＝001b 與另一個允許值用來描述不同負載特性；不能把 WH 當成 SQ priority 或保證吞吐量。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>SQ</dt><dd>Submission Queue。提交佇列，主機把命令放在這裡，等控制器來拿。</dd></div></dl></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base740-1">Base740-1</span><span class="paragraph-text">主機可以先告訴裝置，接下來的工作大概是什麼樣子。</span></p><details class="source-note"><summary>來源：Base 2.4 §8.1.19.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §8.1.19.3, Figure 740, 文件頁 669, PDF 頁 695</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base740-2">Base740-2</span><span class="paragraph-text">例如很久才來一筆，或是一直連續來。這只是提示，不保證速度。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-power-state">欄位、條件與相關細節：先確認狀態用途，再比較功率與延遲 →</a></div></article>
 <section class="field-guide" id="fields-base-power-capability"><h4 id="fields-heading-base-power-capability">從可選狀態數到可設定的熱管理範圍</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="06.07">06.07.</span><span class="paragraph-text">讀 Power State Descriptor 前，先由 Identify 確認狀態數、自動轉移支援與熱管理能力；這些欄位負責告訴主機後面哪些設定有意義。</span></p>
@@ -470,22 +470,22 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASEPOWER-FIG-338 -->
 <article class="field-note" id="figure-BASEPOWER-FIG-338"><h4>Base Figure 338 · Identify Controller Data Structure</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEPOWER-FIG-338-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base338-1">Base338-1</span><span class="paragraph-text">Identify Controller 先告知能力與限制，主機再決定可使用的操作。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>Identify Controller</dt><dd>控制器的自我介紹，主機用 Identify 命令讀，上面寫著支援哪些功能。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §5.2.14.2.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.14.2.1, Figure 338, 文件頁 340-364, PDF 頁 366-390</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base338-2">Base338-2</span><span class="paragraph-text">規格列出某選用命令時，先查相應支援欄位再發出要求；「命令有定義」與「這台控制器支援」是不同證據。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base338-1">Base338-1</span><span class="paragraph-text">控制器的自我介紹，說它有什麼能力、限制是多少。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.14.2.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.14.2.1, Figure 338, 文件頁 340-364, PDF 頁 366-390</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base338-2">Base338-2</span><span class="paragraph-text">規格裡有的命令，要先看這裡有沒有說支援，才能用。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-power-capability">欄位、條件與相關細節：從可選狀態數到可設定的熱管理範圍 →</a></div></article>
 
 <!-- figure-table:BASEPOWER-FIG-340 -->
 <article class="field-note" id="figure-BASEPOWER-FIG-340"><h4>Base Figure 340 · Power State Descriptor Data Structure</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEPOWER-FIG-340-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base340-1">Base340-1</span><span class="paragraph-text">Power State Descriptor 同時描述功率、性能特性及進出延遲。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.14.2.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.14.2.2, Figure 340, 文件頁 383-386, PDF 頁 409-412</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base340-2">Base340-2</span><span class="paragraph-text">低功率狀態可能有較長 EXLAT；挑選省電狀態時，不能只比較 MP 而忽略下一次 I/O 等待多久。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base340-1">Base340-1</span><span class="paragraph-text">每一種省電狀態的說明：最多耗多少電、進去和出來要多久。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.14.2.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.14.2.2, Figure 340, 文件頁 383-386, PDF 頁 409-412</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base340-2">Base340-2</span><span class="paragraph-text">越省電，醒來通常越慢。只看耗電，下一次讀取可能要等很久。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-power-state">欄位、條件與相關細節：先確認狀態用途，再比較功率與延遲 →</a></div></article>
 </details>
 <details open class="figure-reading-group" id="reading-apst-state-machine"><summary>圖表組 03 · 閒置久了，自己休息 · 5 張圖表</summary>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="06.08">06.08.</span><span class="paragraph-text">先看現在在哪一種狀態，再找那一種狀態的規則，不要看成目標狀態的規則。</span></p>
 <a class="reading-link" href="#module-apst-state-machine">回到本節的解釋與範例</a>
 <section class="field-guide" id="fields-base-apst"><h4 id="fields-heading-base-apst">一個 APST entry 對應目前狀態的閒置規則</h4>
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="06.09">06.09.</span><span class="paragraph-text">先確認 APST 支援與 APSTE，再以目前 power state 的編號找到該 entry；ITPT 給等待條件，ITPS 給目標 non-operational state。I/O 到達與背景工作另依規則處理。</span></p>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="06.09">06.09.</span><span class="paragraph-text">先確認 APST 支援與 APSTE，再以目前 power state 的編號找到該 entry；ITPT 給等待條件，ITPS 給目標 non-operational state。I/O 到達與背景工作另依規則處理。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>I/O</dt><dd>Input/Output，對 namespace 執行資料輸入與輸出的操作類別。</dd></div></dl>
 <div class="table-wrap"><table aria-labelledby="fields-heading-base-apst"><thead><tr><th scope="col">一起判讀的欄位或標示</th><th scope="col">如何共同決定操作或結果</th><th scope="col">帶入情境後怎麼讀</th></tr></thead><tbody><tr><td data-label="一起判讀的欄位或標示">APSTE／32 entries／256 bytes</td><td data-label="如何共同決定操作或結果">APSTE 控制自動轉換是否啟用；每筆 entry 8 bytes，由 power-state index 選取。</td><td data-label="帶入情境後怎麼讀">PS0 的 entry 存在，不代表控制器只會使用第一筆；目前狀態決定適用項目。</td></tr><tr><td data-label="一起判讀的欄位或標示">ITPT bits 31:8／ITPS bits 7:3</td><td data-label="如何共同決定操作或結果">ITPT 以 ms 表示閒置時間；ITPS 是狀態編號。ITPT=0 停用該 entry。</td><td data-label="帶入情境後怎麼讀">2000 ms、目標 PS3 的低 Dword=(2000&lt;&lt;8)|(3&lt;&lt;3)=0007D018h。</td></tr><tr><td data-label="一起判讀的欄位或標示">NOPPME／APSTE</td><td data-label="如何共同決定操作或結果">NOPPME 影響 non-operational 狀態內的背景工作功率行為，APSTE 影響自動進入狀態。</td><td data-label="帶入情境後怎麼讀">允許背景工作並不等於把 APST 關閉；要分別判斷進入條件和進入後行為。</td></tr><tr><td data-label="一起判讀的欄位或標示">進出延遲與目前 I/O</td><td data-label="如何共同決定操作或結果">恢復處理需要走回適用 operational state，並計入轉換延遲。</td><td data-label="帶入情境後怎麼讀">閒置時省下的功率，要與下一次 I/O 的等待成本一起評估。</td></tr></tbody></table></div><dl class="term-note" aria-label="本段名詞"><div><dt>Dword</dt><dd>Dword（Double word）；32 bits，也就是 4 bytes。對比 word=16 bits；例如 zero-based dword count=3 代表 4 個 Dwords，也就是 16 bytes。</dd></div><div><dt>index</dt><dd>編號，用來選清單裡的哪一項或哪一種格式。它回答「選哪一項」，不是「離起點多遠」。</dd></div></dl>
 <nav class="figure-crossrefs" aria-label="對照本組規格圖表"><a href="#figure-BASEPOWER-FIG-475">Base 475</a><a href="#figure-BASEPOWER-FIG-476">Base 476</a><a href="#figure-BASEPOWER-FIG-477">Base 477</a><a href="#figure-BASEPOWER-FIG-478">Base 478</a><a href="#figure-BASEPOWER-FIG-483">Base 483</a></nav>
 <details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.7 · Base 2.4 §5.2.30.1.11</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.7, Figure 475, 文件頁 468, PDF 頁 494</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.7, Figure 476, 文件頁 469, PDF 頁 495</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.7, Figure 477, 文件頁 469, PDF 頁 495</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.7, Figure 478, 文件頁 469, PDF 頁 495</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.11, Figure 483, 文件頁 472-473, PDF 頁 498-499</p></details>
@@ -493,36 +493,36 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASEPOWER-FIG-475 -->
 <article class="field-note" id="figure-BASEPOWER-FIG-475"><h4>Base Figure 475 · Autonomous Power State Transition – Command Dword 11</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEPOWER-FIG-475-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base475-1">Base475-1</span><span class="paragraph-text">APSTE 控制是否啟用自動 power state 轉換。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.7</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.7, Figure 475, 文件頁 468, PDF 頁 494</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base475-2">Base475-2</span><span class="paragraph-text">主機準備好 APST 表之後才啟用 APSTE；開關本身不包含「閒置多久、轉去哪個 state」的完整策略。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base475-1">Base475-1</span><span class="paragraph-text">自動省電的總開關。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.7</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.7, Figure 475, 文件頁 468, PDF 頁 494</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base475-2">Base475-2</span><span class="paragraph-text">這裡只有開和關。閒置多久、進哪一種省電狀態，寫在下一張表。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-apst">欄位、條件與相關細節：一個 APST entry 對應目前狀態的閒置規則 →</a></div></article>
 
 <!-- figure-table:BASEPOWER-FIG-476 -->
 <article class="field-note" id="figure-BASEPOWER-FIG-476"><h4>Base Figure 476 · Autonomous Power State Transition Data Structure</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEPOWER-FIG-476-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base476-1">Base476-1</span><span class="paragraph-text">APST 表按目前 power state 索引到各自的轉換項目。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.7</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.7, Figure 476, 文件頁 469, PDF 頁 495</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base476-2">Base476-2</span><span class="paragraph-text">有 32 個 entries、每個 8 bytes，共 256 bytes；第 3 個 state 的 entry 不等於「下一個一定轉去 state 3」。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base476-1">Base476-1</span><span class="paragraph-text">自動省電的規則表。每一種狀態一筆，說接下來要去哪裡。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.7</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.7, Figure 476, 文件頁 469, PDF 頁 495</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base476-2">Base476-2</span><span class="paragraph-text">一共 32 筆，每筆 8 bytes。第 3 筆是「現在在狀態 3 的話怎麼辦」，不是「去狀態 3」。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-apst">欄位、條件與相關細節：一個 APST entry 對應目前狀態的閒置規則 →</a></div></article>
 
 <!-- figure-table:BASEPOWER-FIG-477 -->
 <article class="field-note" id="figure-BASEPOWER-FIG-477"><h4>Base Figure 477 · Autonomous Power State Transition Entry</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEPOWER-FIG-477-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base477-1">Base477-1</span><span class="paragraph-text">APST entry 把閒置等待時間 ITPT 與目標 state ITPS 分開編碼。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.7</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.7, Figure 477, 文件頁 469, PDF 頁 495</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base477-2">Base477-2</span><span class="paragraph-text">ITPT＝2000 ms、ITPS＝3 時，低 Dword 為 (2000&lt;&lt;8)＋(3&lt;&lt;3)＝0007D018h；時間在 bits 31:8，state 在 bits 7:3。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base477-1">Base477-1</span><span class="paragraph-text">每一筆寫兩件事：閒置多久、進哪一種狀態。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.7</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.7, Figure 477, 文件頁 469, PDF 頁 495</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base477-2">Base477-2</span><span class="paragraph-text">閒置 2 秒，就進狀態 3。時間的單位是千分之一秒，填 2000。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-apst">欄位、條件與相關細節：一個 APST entry 對應目前狀態的閒置規則 →</a></div></article>
 
 <!-- figure-table:BASEPOWER-FIG-478 -->
 <article class="field-note" id="figure-BASEPOWER-FIG-478"><h4>Base Figure 478 · APST and NOPPME Interaction</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEPOWER-FIG-478-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base478-1">Base478-1</span><span class="paragraph-text">APST 與 NOPPME 的互動取決於進入狀態的方式。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.7</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.7, Figure 478, 文件頁 469, PDF 頁 495</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base478-2">Base478-2</span><span class="paragraph-text">主機直接指定非操作狀態，與 APST timer 自動進入同名狀態，可能有不同背景處理規則；按表中進入方式讀對应列。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base478-1">Base478-1</span><span class="paragraph-text">進入省電狀態的方式不同，裝置可以在背後做的事也不同。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.7</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.7, Figure 478, 文件頁 469, PDF 頁 495</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base478-2">Base478-2</span><span class="paragraph-text">主機叫它進去，和它自己閒置進去，規則不一樣，要照表看是哪一種。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-apst">欄位、條件與相關細節：一個 APST entry 對應目前狀態的閒置規則 →</a></div></article>
 
 <!-- figure-table:BASEPOWER-FIG-483 -->
 <article class="field-note" id="figure-BASEPOWER-FIG-483"><h4>Base Figure 483 · Non-Operational Power State Configuration – Command Dword 11</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEPOWER-FIG-483-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base483-1">Base483-1</span><span class="paragraph-text">NOPPME 控制非操作 power state 下的相應行為許可。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.11</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.11, Figure 483, 文件頁 472-473, PDF 頁 498-499</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base483-2">Base483-2</span><span class="paragraph-text">允許某些背景行為，不代表該狀態因此變成一般可處理 I/O 的操作狀態；仍要看 power state 定義。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base483-1">Base483-1</span><span class="paragraph-text">省電的時候，裝置能不能偶爾多用一點電做自己的事。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.11</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.11, Figure 483, 文件頁 472-473, PDF 頁 498-499</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base483-2">Base483-2</span><span class="paragraph-text">允許，也不表示它在省電時可以處理讀寫。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-apst">欄位、條件與相關細節：一個 APST entry 對應目前狀態的閒置規則 →</a></div></article>
 </details>
 <details open class="figure-reading-group" id="reading-temperature-event-loop"><summary>圖表組 04 · 太熱或太冷，通知主機 · 3 張圖表</summary>
@@ -537,15 +537,15 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASEPOWER-FIG-470 -->
 <article class="field-note" id="figure-BASEPOWER-FIG-470"><h4>Base Figure 470 · Temperature Threshold – Command Dword 11</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEPOWER-FIG-470-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base470-1">Base470-1</span><span class="paragraph-text">溫度門檻要同時指定感測器、方向、門檻值與遲滯。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.3.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.3.1, Figure 470, 文件頁 463-464, PDF 頁 489-490</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base470-2">Base470-2</span><span class="paragraph-text">對同一感測器設定高溫門檻與低溫門檻時，THSEL 不同；不能只用一個 TMPTH 數值描述兩種觸發條件。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base470-1">Base470-1</span><span class="paragraph-text">設定溫度警告：哪個感測器、太熱還是太冷、幾度、要降多少才算恢復。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.3.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.3.1, Figure 470, 文件頁 463-464, PDF 頁 489-490</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base470-2">Base470-2</span><span class="paragraph-text">太熱和太冷是兩個設定，要分兩次做。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-thermal">欄位、條件與相關細節：溫度觀察、事件門檻與熱管理控制 →</a></div></article>
 
 <!-- figure-table:BASEPOWER-FIG-213 -->
 <article class="field-note" id="figure-BASEPOWER-FIG-213"><h4>Base Figure 213 · SMART / Health Information Log</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEPOWER-FIG-213-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base213-1">Base213-1</span><span class="paragraph-text">SMART／Health log 把溫度、健康狀態與累計統計分開回報。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.3, Figure 213, 文件頁 220-225, PDF 頁 246-251</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base213-2">Base213-2</span><span class="paragraph-text">Composite Temperature 與個別感測器溫度不同，HCTM 累計計數又是另一種單位；不能把整張表全部當成即時溫度。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base213-1">Base213-1</span><span class="paragraph-text">健康紀錄：溫度、壽命、讀寫了多少、有沒有警告。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.3, Figure 213, 文件頁 220-225, PDF 頁 246-251</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base213-2">Base213-2</span><span class="paragraph-text">有的是現在的，例如溫度。有的是從第一天累積到現在的，例如寫了多少。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-thermal">欄位、條件與相關細節：溫度觀察、事件門檻與熱管理控制 →</a></div></article>
 <section class="field-guide" id="fields-base-events"><h4 id="fields-heading-base-events">事件通知指出要重新讀哪份狀態</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="06.12">06.12.</span><span class="paragraph-text">先依功能設定允許的事件通知，再由 AER 完成項目辨認事件類型、資訊與相應 log。通知、log 內容及事件確認是流程中的不同步驟。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>AER</dt><dd>Asynchronous Event Request。主機先送來放著的命令，控制器有事要通知時才用它回報。</dd></div></dl>
@@ -556,8 +556,8 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASEPOWER-FIG-474 -->
 <article class="field-note" id="figure-BASEPOWER-FIG-474"><h4>Base Figure 474 · Asynchronous Event Configuration – Command Dword 11</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEPOWER-FIG-474-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base474-1">Base474-1</span><span class="paragraph-text">Asynchronous Event Configuration 各 bit 選擇對應的通知類別。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.6, Figure 474, 文件頁 466-468, PDF 頁 492-494</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base474-2">Base474-2</span><span class="paragraph-text">主機啟用本篇需要的通知時，只設定對應的事件 bit；一種通知已啟用，不會自動啟用其他通知。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base474-1">Base474-1</span><span class="paragraph-text">每個 bit 是一種通知，1 是要，0 是不要。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.6, Figure 474, 文件頁 466-468, PDF 頁 492-494</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base474-2">Base474-2</span><span class="paragraph-text">只打開需要的。打開一種，其他的不會跟著打開。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-events">欄位、條件與相關細節：事件通知指出要重新讀哪份狀態 →</a></div></article>
 </details>
 <details open class="figure-reading-group" id="reading-hctm-control-loop"><summary>圖表組 05 · 太熱時，讓裝置自己降速 · 2 張圖表</summary>
@@ -567,15 +567,15 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASEPOWER-FIG-482 -->
 <article class="field-note" id="figure-BASEPOWER-FIG-482"><h4>Base Figure 482 · Host Controlled Thermal Management – Command Dword 11</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEPOWER-FIG-482-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base482-1">Base482-1</span><span class="paragraph-text">HCTM 用 TMT1 與 TMT2 指定兩個熱管理門檻。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.10</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.10, Figure 482, 文件頁 472, PDF 頁 498</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base482-2">Base482-2</span><span class="paragraph-text">先標出兩個門檻在溫度軸上的順序，再看進入與解除條件；不能把 TMT2 當成第二個感測器編號。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base482-1">Base482-1</span><span class="paragraph-text">兩個溫度：到第一個開始放慢，到第二個放得更慢。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.10</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.10, Figure 482, 文件頁 472, PDF 頁 498</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base482-2">Base482-2</span><span class="paragraph-text">第二個不是第二個感測器，是比較高的那條線。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-thermal">欄位、條件與相關細節：溫度觀察、事件門檻與熱管理控制 →</a></div></article>
 
 <!-- figure-table:BASEPOWER-FIG-741 -->
 <article class="field-note" id="figure-BASEPOWER-FIG-741"><h4>Base Figure 741 · Host Controlled Thermal Management</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASEPOWER-FIG-741-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base741-1">Base741-1</span><span class="paragraph-text">熱管理圖用溫度門檻與遲滯解釋限速的進出。</span></p><details class="source-note"><summary>來源：Base 2.4 §8.1.19.5</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §8.1.19.5, Figure 741, 文件頁 671, PDF 頁 697</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base741-2">Base741-2</span><span class="paragraph-text">溫度剛從門檻上方降回附近時，不一定立刻解除限制；沿遲滯區間讀圖可理解為何狀態不反覆抖動。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base741-1">Base741-1</span><span class="paragraph-text">溫度升高就放慢，降下來才恢復。恢復的溫度比較低，才不會一直切換。</span></p><details class="source-note"><summary>來源：Base 2.4 §8.1.19.5</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §8.1.19.5, Figure 741, 文件頁 671, PDF 頁 697</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base741-2">Base741-2</span><span class="paragraph-text">超過門檻開始放慢。降到剛好在門檻，不會馬上恢復，要再低一點。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-thermal">欄位、條件與相關細節：溫度觀察、事件門檻與熱管理控制 →</a></div></article>
 </details>
 <!-- claim:BASEPOWER-GET-SAVED -->

@@ -319,36 +319,36 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASE3-FIG-023 -->
 <article class="field-note" id="figure-BASE3-FIG-023"><h4>Base Figure 23 · Controller Types</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-023-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base23-1">Base23-1</span><span class="paragraph-text">控制器類型決定它以資料 I/O 或管理為主要角色。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.3, Figure 23, 文件頁 39, PDF 頁 65</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base23-2">Base23-2</span><span class="paragraph-text">I/O controller 可以處理 namespace 資料命令；Administrative controller 有管理用途，但不能因此推論也可執行一般 Read。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base23-1">Base23-1</span><span class="paragraph-text">控制器有好幾種，有的處理讀寫，有的只做管理。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.3, Figure 23, 文件頁 39, PDF 頁 65</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base23-2">Base23-2</span><span class="paragraph-text">只做管理的控制器，不能用它讀寫資料。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-objects">欄位、條件與相關細節：識別物件與識別存取路徑 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-024 -->
 <article class="field-note" id="figure-BASE3-FIG-024"><h4>Base Figure 24 · NVM Subsystem with Three I/O Controllers</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-024-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base24-1">Base24-1</span><span class="paragraph-text">多個 I/O controllers 讓同一 subsystem 提供多個資料介面。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.3.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.3.1, Figure 24, 文件頁 41, PDF 頁 67</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base24-2">Base24-2</span><span class="paragraph-text">對圖中的某個 namespace，分別追查每個控制器是否附加它；控制器都屬於同一 subsystem，仍可能有不同可存取範圍。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base24-1">Base24-1</span><span class="paragraph-text">一個裝置可以有好幾個處理讀寫的控制器。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.3.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.3.1, Figure 24, 文件頁 41, PDF 頁 67</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base24-2">Base24-2</span><span class="paragraph-text">兩個控制器在同一個裝置裡，但是一個看得到某個 namespace，另一個可能看不到。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-objects">欄位、條件與相關細節：識別物件與識別存取路徑 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-025 -->
 <article class="field-note" id="figure-BASE3-FIG-025"><h4>Base Figure 25 · NVM Subsystem with One Administrative and Two I/O Controllers</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-025-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base25-1">Base25-1</span><span class="paragraph-text">管理控制器與 I/O controllers 可以分工共存。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.3.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.3.2, Figure 25, 文件頁 42, PDF 頁 68</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base25-2">Base25-2</span><span class="paragraph-text">管理程式使用 Administrative controller 取得管理資訊，資料路徑則使用 I/O controller；先說明角色，再介紹各自命令。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base25-1">Base25-1</span><span class="paragraph-text">做管理的控制器，可以和處理讀寫的一起存在。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.3.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.3.2, Figure 25, 文件頁 42, PDF 頁 68</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base25-2">Base25-2</span><span class="paragraph-text">管理程式走管理的那個，一般讀寫走另一個，互不佔用。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-objects">欄位、條件與相關細節：識別物件與識別存取路徑 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-026 -->
 <article class="field-note" id="figure-BASE3-FIG-026"><h4>Base Figure 26 · NVM Subsystem with One Administrative Controller</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-026-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base26-1">Base26-1</span><span class="paragraph-text">只有 Administrative controller 的配置仍是管理介面。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.3.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.3.2, Figure 26, 文件頁 42, PDF 頁 68</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base26-2">Base26-2</span><span class="paragraph-text">即使主機能送出 Admin command，也不能推論這個介面已提供一般 namespace Read／Write 路徑。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>Admin</dt><dd>Administrative，建立、設定、查詢或管理 controller 與 queue 的控制路徑。</dd></div></dl></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base26-1">Base26-1</span><span class="paragraph-text">有的裝置只提供做管理的控制器。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.3.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.3.2, Figure 26, 文件頁 42, PDF 頁 68</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base26-2">Base26-2</span><span class="paragraph-text">送管理命令可以成功，不代表能從這裡讀寫資料。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-objects">欄位、條件與相關細節：識別物件與識別存取路徑 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-027 -->
 <article class="field-note" id="figure-BASE3-FIG-027"><h4>Base Figure 27 · Controller IDs FFF0h to FFFFh</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-027-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base27-1">Base27-1</span><span class="paragraph-text">部分 Controller ID 值有特殊用途，不能視為普通控制器編號。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.3.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.3.3, Figure 27, 文件頁 44, PDF 頁 70</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base27-2">Base27-2</span><span class="paragraph-text">在控制器清單看到接近 FFFFh 的值時，先依這張表查用途；不要直接把它當成裝置上真的有第 65535 個控制器。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base27-1">Base27-1</span><span class="paragraph-text">控制器編號裡，有幾個很大的數字是特別用途。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.3.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.3.3, Figure 27, 文件頁 44, PDF 頁 70</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base27-2">Base27-2</span><span class="paragraph-text">清單上看到 FFFFh，不是真的有第 65,535 個控制器，要查這張表看它代表什麼。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-objects">欄位、條件與相關細節：識別物件與識別存取路徑 →</a></div></article>
 <section class="field-guide" id="fields-base-support"><h4 id="fields-heading-base-support">支援表的列、欄與註腳必須一起讀</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="06.04">06.04.</span><span class="paragraph-text">表格先以命令、log 或 Feature 選一列，再以控制器類型或目前狀態選一欄。M／O 等標記及數字註腳說明支援要求與條件，不能將抽出的 O8、M3 當成另一個 NVMe 欄位。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>NVMe</dt><dd>Non-Volatile Memory Express。主機和 SSD 溝通用的標準。</dd></div></dl>
@@ -359,36 +359,36 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASE3-FIG-028 -->
 <article class="field-note" id="figure-BASE3-FIG-028"><h4>Base Figure 28 · Admin Command Support Requirements</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-028-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base28-1">Base28-1</span><span class="paragraph-text">Admin 命令支援要求需要連同表格註腳閱讀。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.3.3.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.3.3.3, Figure 28, 文件頁 45-47, PDF 頁 71-73</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base28-2">Base28-2</span><span class="paragraph-text">某列為 optional 且帶條件註記時，先確認條件是否成立，再查 Identify 能力；表內列出命令並不表示裝置已實作。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base28-1">Base28-1</span><span class="paragraph-text">這張表說每個管理命令是一定要支援、還是選用。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.3.3.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.3.3.3, Figure 28, 文件頁 45-47, PDF 頁 71-73</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base28-2">Base28-2</span><span class="paragraph-text">表上列了一個命令，還寫著「選用」。能不能用，要去問裝置，不能只看表。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-support">欄位、條件與相關細節：支援表的列、欄與註腳必須一起讀 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-030 -->
 <article class="field-note" id="figure-BASE3-FIG-030"><h4>Base Figure 30 · Common I/O Command Support Requirements</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-030-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base30-1">Base30-1</span><span class="paragraph-text">共通 I/O 命令的要求與個別命令集能力一起決定可用操作。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.3.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.3.4, Figure 30, 文件頁 47-48, PDF 頁 73-74</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base30-2">Base30-2</span><span class="paragraph-text">使用與資料放置有關的操作前，先看支援要求，再查相應功能是否存在，不以操作碼表取代能力判斷。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base30-1">Base30-1</span><span class="paragraph-text">這張表說讀寫類的命令，哪些要支援。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.3.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.3.4, Figure 30, 文件頁 47-48, PDF 頁 73-74</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base30-2">Base30-2</span><span class="paragraph-text">想用和資料放置有關的命令，除了這張表，還要看裝置有沒有那個功能。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-support">欄位、條件與相關細節：支援表的列、欄與註腳必須一起讀 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-031 -->
 <article class="field-note" id="figure-BASE3-FIG-031"><h4>Base Figure 31 · Log Page Support Requirements</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-031-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base31-1">Base31-1</span><span class="paragraph-text">Log Page 支援表描述哪些紀錄在何種條件下需要提供。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.3.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.3.4, Figure 31, 文件頁 48-50, PDF 頁 74-76</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base31-2">Base31-2</span><span class="paragraph-text">一個健康狀態 log 與一個選用功能 log，可能有不同支援要求；先看列與註腳，再選要讀的 LID。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base31-1">Base31-1</span><span class="paragraph-text">這張表說每一種紀錄，什麼情況下一定要有。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.3.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.3.4, Figure 31, 文件頁 48-50, PDF 頁 74-76</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base31-2">Base31-2</span><span class="paragraph-text">健康紀錄和某個選用功能的紀錄，規定不一樣。先看表和註腳，再決定能不能讀。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-support">欄位、條件與相關細節：支援表的列、欄與註腳必須一起讀 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-032 -->
 <article class="field-note" id="figure-BASE3-FIG-032"><h4>Base Figure 32 · Feature Support Requirements</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-032-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base32-1">Base32-1</span><span class="paragraph-text">Feature 支援表區分功能存在、控制器類型與附加條件。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.3.5</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.3.5, Figure 32, 文件頁 50-52, PDF 頁 76-78</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base32-2">Base32-2</span><span class="paragraph-text">某 Feature 在 I/O controller 有條件支援，並不代表在管理控制器也有相同作用範圍。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base32-1">Base32-1</span><span class="paragraph-text">這張表說每一種設定，哪種控制器要支援。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.3.5</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.3.5, Figure 32, 文件頁 50-52, PDF 頁 76-78</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base32-2">Base32-2</span><span class="paragraph-text">同一個設定，處理讀寫的控制器要有，做管理的控制器可能不用有。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-support">欄位、條件與相關細節：支援表的列、欄與註腳必須一起讀 →</a></div></article>
 </details>
 <details open class="figure-reading-group" id="reading-properties-init"><summary>圖表組 02 · 開機：從設定到準備好 · 16 張圖表</summary>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="06.05">06.05.</span><span class="paragraph-text">照時間讀：先讀 CAP，再寫 AQA、ASQ、ACQ 和 CC，最後看 CSTS。</span></p>
 <a class="reading-link" href="#module-properties-init">回到本節的解釋與範例</a>
 <section class="field-guide" id="fields-base-initialization"><h4 id="fields-heading-base-initialization">能力、主機設定與控制器狀態的往返</h4>
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="06.06">06.06.</span><span class="paragraph-text">主機先讀 CAP 選合法設定，建立 Admin 佇列，再寫 CC 啟用；控制器以 CSTS 回報結果。CAP 是可選範圍，CC 是要求值，CSTS 是實際狀態，三者不能互相代替。</span></p>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="06.06">06.06.</span><span class="paragraph-text">主機先讀 CAP 選合法設定，建立 Admin 佇列，再寫 CC 啟用；控制器以 CSTS 回報結果。CAP 是可選範圍，CC 是要求值，CSTS 是實際狀態，三者不能互相代替。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>Admin</dt><dd>Administrative，建立、設定、查詢或管理 controller 與 queue 的控制路徑。</dd></div></dl>
 <div class="table-wrap"><table aria-labelledby="fields-heading-base-initialization"><thead><tr><th scope="col">一起判讀的欄位或標示</th><th scope="col">如何共同決定操作或結果</th><th scope="col">帶入情境後怎麼讀</th></tr></thead><tbody><tr><td data-label="一起判讀的欄位或標示">CAP.MPSMIN／MPSMAX → CC.MPS</td><td data-label="如何共同決定操作或結果">能力給可支援的記憶體 page 範圍，主機選其中一個 page 大小。</td><td data-label="帶入情境後怎麼讀">後續 ASQ、ACQ 與資料指標的對齊都要使用選定的 page 大小。</td></tr><tr><td data-label="一起判讀的欄位或標示">AQA.ASQS／ACQS → ASQ.ASQB／ACQ.ACQB</td><td data-label="如何共同決定操作或結果">AQA 設定兩個 Admin 佇列的大小；ASQ、ACQ 給它們在主機記憶體的位置。</td><td data-label="帶入情境後怎麼讀">大小編碼與基底位址分別設定，不能只配置 buffer 就認為控制器已知道位置。</td></tr><tr><td data-label="一起判讀的欄位或標示">CC.EN／CSS／AMS → CSTS.RDY／CFS</td><td data-label="如何共同決定操作或結果">主機選命令集、仲裁方式並要求啟用，控制器回報就緒或致命狀態。</td><td data-label="帶入情境後怎麼讀">CC.EN=1 是要求，仍需等待符合規則的 RDY，才能進入下一階段。</td></tr><tr><td data-label="一起判讀的欄位或標示">CRMS／CRIME／CRTO；SHN／SHST</td><td data-label="如何共同決定操作或結果">前一組連接就緒模式與逾時；後一組連接關機要求與進度。</td><td data-label="帶入情境後怎麼讀">寫入關機要求後依 SHST 確認處理，不能把要求值当作完成結果。</td></tr><tr><td data-label="一起判讀的欄位或標示">CAP.BPS／DSTRD／CMBS／PMRS；NSSR／NSSD</td><td data-label="如何共同決定操作或結果">分別用於 Boot 支援、doorbell 間距、記憶體能力與 subsystem 層級控制。</td><td data-label="帶入情境後怎麼讀">Doorbell 間距由 DSTRD 推算；不使用 doorbell 的教學步驟無須把它當成前提。</td></tr></tbody></table></div><dl class="term-note" aria-label="本段名詞"><div><dt>CRIME</dt><dd>Controller Ready Independent of Media Enable。主機選擇不等儲存媒體，先開始管理命令。</dd></div><div><dt>DSTRD</dt><dd>Doorbell Stride。兩個門鈴之間隔多遠。</dd></div><div><dt>NSSD</dt><dd>NVM Subsystem Shutdown，控制較大範圍 subsystem shutdown 的 property。</dd></div><div><dt>NSSR</dt><dd>NVM Subsystem Reset。重設整顆裝置。</dd></div><div><dt>AMS</dt><dd>Arbitration Mechanism Selected。主機在 CC 裡選用哪一種輪流方式。</dd></div><div><dt>BPS</dt><dd>Boot Partition Support。CAP 裡的一個 bit，說有沒有開機分割區。</dd></div><div><dt>CSS</dt><dd>Controller Select Specific。指定是哪一個控制器。</dd></div><div><dt>MPS</dt><dd>Memory Page Size。主機記憶體的一頁有多大，由主機在 CC 裡設定。</dd></div></dl>
 <nav class="figure-crossrefs" aria-label="對照本組規格圖表"><a href="#figure-BASE3-FIG-033">Base 33</a><a href="#figure-BASE3-FIG-034">Base 34</a><a href="#figure-BASE3-FIG-036">Base 36</a><a href="#figure-BASE3-FIG-041">Base 41</a><a href="#figure-BASE3-FIG-042">Base 42</a><a href="#figure-BASE3-FIG-043">Base 43</a><a href="#figure-BASE3-FIG-044">Base 44</a><a href="#figure-BASE3-FIG-045">Base 45</a><a href="#figure-BASE3-FIG-046">Base 46</a><a href="#figure-BASE3-FIG-056">Base 56</a><a href="#figure-BASE3-FIG-057">Base 57</a></nav>
 <details class="source-note"><summary>來源：Base 2.4 §3.1.4 · Base 2.4 §3.1.4.1 · Base 2.4 §3.1.4.5 · Base 2.4 §3.1.4.6 · Base 2.4 §3.1.4.9 · Base 2.4 §3.1.4.19 · Base 2.4 §3.1.4.21</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4, Figure 33, 文件頁 52-53, PDF 頁 78-79</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4, Figure 34, 文件頁 54, PDF 頁 80</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.1, Figure 36, 文件頁 55-58, PDF 頁 81-84</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.5, Figure 41, 文件頁 60-63, PDF 頁 86-89</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.5, Figure 42, 文件頁 63-65, PDF 頁 89-91</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.6, Figure 43, 文件頁 66, PDF 頁 92</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.6, Figure 44, 文件頁 66, PDF 頁 92</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.6, Figure 45, 文件頁 66, PDF 頁 92</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.9, Figure 46, 文件頁 67, PDF 頁 93</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.19, Figure 56, 文件頁 72, PDF 頁 98</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.21, Figure 57, 文件頁 73, PDF 頁 99</p></details>
@@ -396,22 +396,22 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASE3-FIG-033 -->
 <article class="field-note" id="figure-BASE3-FIG-033"><h4>Base Figure 33 · Property Definition</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-033-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base33-1">Base33-1</span><span class="paragraph-text">Property 總表提供各暫存器的位置與存取概要。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4, Figure 33, 文件頁 52-53, PDF 頁 78-79</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base33-2">Base33-2</span><span class="paragraph-text">要讀 CSTS，先在總表找到 offset，再到 CSTS 欄位表解釋 RDY；總表與欄位表回答不同層次的問題。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>offset</dt><dd>位移，從指定的起點往後數多少。它回答「離起點多遠」，不等於 index。</dd></div></dl></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base33-1">Base33-1</span><span class="paragraph-text">這張總表列出控制器的暫存器各在什麼位置。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4, Figure 33, 文件頁 52-53, PDF 頁 78-79</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base33-2">Base33-2</span><span class="paragraph-text">想看控制器好了沒，先在這裡找到 CSTS 在哪裡，再去 CSTS 那張表看每個 bit。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-initialization">欄位、條件與相關細節：能力、主機設定與控制器狀態的往返 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-034 -->
 <article class="field-note" id="figure-BASE3-FIG-034"><h4>Base Figure 34 · Memory-Based Property Definition</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-034-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base34-1">Base34-1</span><span class="paragraph-text">記憶體介面的 property 空間也包含依 stride 排列的 doorbells。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4, Figure 34, 文件頁 54, PDF 頁 80</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base34-2">Base34-2</span><span class="paragraph-text">QID 改變時，doorbell offset 依 CAP.DSTRD 推進；不能把所有佇列都寫入同一個固定暫存器位置。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>QID</dt><dd>Queue Identifier。佇列的編號。</dd></div></dl></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base34-1">Base34-1</span><span class="paragraph-text">除了一般的暫存器，還有一排通知用的 doorbell，每條 queue 各有自己的。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4, Figure 34, 文件頁 54, PDF 頁 80</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base34-2">Base34-2</span><span class="paragraph-text">queue 的編號加 1，doorbell 的位置就往後移固定的距離。全部寫到同一個位置，會通知錯 queue。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-initialization">欄位、條件與相關細節：能力、主機設定與控制器狀態的往返 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-036 -->
 <article class="field-note" id="figure-BASE3-FIG-036"><h4>Base Figure 36 · Offset 0h: CAP - Controller Capabilities</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-036-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base36-1">Base36-1</span><span class="paragraph-text">CAP 描述控制器能力，主機設定必須落在其支援範圍。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.1, Figure 36, 文件頁 55-58, PDF 頁 81-84</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base36-2">Base36-2</span><span class="paragraph-text">設定記憶體頁大小前，先比對 MPSMIN 與 MPSMAX；主機偏好的頁大小不一定就是控制器接受的大小。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base36-1">Base36-1</span><span class="paragraph-text">CAP 說控制器能做什麼。主機的設定不能超過這個範圍。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.1, Figure 36, 文件頁 55-58, PDF 頁 81-84</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base36-2">Base36-2</span><span class="paragraph-text">主機想用 64 KiB 的記憶體頁，但 CAP 說最大只到 4 KiB，那就只能用 4 KiB。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-initialization">欄位、條件與相關細節：能力、主機設定與控制器狀態的往返 →</a></div></article>
 <section class="field-guide" id="fields-base-version"><h4 id="fields-heading-base-version">版本的三個部分是一個識別值</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="06.07">06.07.</span><span class="paragraph-text">版本欄位由 MJR、MNR、TER 組成，分別表示主版本、次版本與修訂部分。查支援規則時應使用完整版本，不把其中一段當成十進位小數。</span></p>
@@ -422,57 +422,57 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASE3-FIG-037 -->
 <article class="field-note" id="figure-BASE3-FIG-037"><h4>Base Figure 37 · Specification Version Descriptor</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-037-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base37-1">Base37-1</span><span class="paragraph-text">版本描述子由主版、次版與修訂版組成。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.1, Figure 37, 文件頁 58, PDF 頁 84</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base37-2">Base37-2</span><span class="paragraph-text">MJR＝2、MNR＝4、TER＝0 組成版本 2.4.0；三個欄位不應當成單一十進位流水號。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base37-1">Base37-1</span><span class="paragraph-text">版本號碼分成三段：主要、次要、修訂。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.1, Figure 37, 文件頁 58, PDF 頁 84</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base37-2">Base37-2</span><span class="paragraph-text">2.4.0 就是 2、4、0 三個數字，各放一段。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-version">欄位、條件與相關細節：版本的三個部分是一個識別值 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-038 -->
 <article class="field-note" id="figure-BASE3-FIG-038"><h4>Base Figure 38 · NVM Express Base Specification Version Property Reset Values</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-038-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base38-1">Base38-1</span><span class="paragraph-text">版本 property 的 reset 值對應規格版本的編碼方式。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.1, Figure 38, 文件頁 58-59, PDF 頁 84-85</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base38-2">Base38-2</span><span class="paragraph-text">對照 Version property 與版本描述表時，先拆開各欄位再比較，不能只比字串長度。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base38-1">Base38-1</span><span class="paragraph-text">這個暫存器說裝置照哪一版規格做。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.1, Figure 38, 文件頁 58-59, PDF 頁 84-85</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base38-2">Base38-2</span><span class="paragraph-text">拿出來的數字要先拆成三段，才能和「2.4」比較。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-version">欄位、條件與相關細節：版本的三個部分是一個識別值 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-041 -->
 <article class="field-note" id="figure-BASE3-FIG-041"><h4>Base Figure 41 · Offset 14h: CC - Controller Configuration</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-041-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base41-1">Base41-1</span><span class="paragraph-text">CC 是主機選擇控制器運作設定的地方。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.5</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.5, Figure 41, 文件頁 60-63, PDF 頁 86-89</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base41-2">Base41-2</span><span class="paragraph-text">完成佇列與格式設定後設 EN＝1；是否已能正常使用，還要到 CSTS 看 RDY，不能只讀回 EN。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base41-1">Base41-1</span><span class="paragraph-text">CC 是主機對控制器下設定的地方，包含「啟用」。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.5</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.5, Figure 41, 文件頁 60-63, PDF 頁 86-89</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base41-2">Base41-2</span><span class="paragraph-text">設好 queue 之後，把 EN 寫成 1。這只是要求，好了沒要看下一張圖的 CSTS。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-initialization">欄位、條件與相關細節：能力、主機設定與控制器狀態的往返 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-042 -->
 <article class="field-note" id="figure-BASE3-FIG-042"><h4>Base Figure 42 · Offset 1Ch: CSTS - Controller Status</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-042-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base42-1">Base42-1</span><span class="paragraph-text">CSTS 回報控制器目前狀態，不是主機的設定要求。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.5</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.5, Figure 42, 文件頁 63-65, PDF 頁 89-91</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base42-2">Base42-2</span><span class="paragraph-text">CC.EN 已是 1、CSTS.RDY 仍是 0，表示主機已要求啟用但控制器尚未回報 ready；兩者並不矛盾。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base42-1">Base42-1</span><span class="paragraph-text">CSTS 是控制器回報自己狀態的地方。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.5</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.5, Figure 42, 文件頁 63-65, PDF 頁 89-91</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base42-2">Base42-2</span><span class="paragraph-text">主機已經要求啟用，這裡還寫「沒好」。兩個不衝突，控制器還在準備，要再等。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-initialization">欄位、條件與相關細節：能力、主機設定與控制器狀態的往返 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-044 -->
 <article class="field-note" id="figure-BASE3-FIG-044"><h4>Base Figure 44 · Offset 24h: AQA - Admin Queue Attributes</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-044-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base44-1">Base44-1</span><span class="paragraph-text">AQA 分別設定 Admin SQ 與 CQ 的項目數。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>CQ</dt><dd>Completion Queue。完成佇列，控制器把每個命令的結果放在這裡。</dd></div><div><dt>SQ</dt><dd>Submission Queue。提交佇列，主機把命令放在這裡，等控制器來拿。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §3.1.4.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.6, Figure 44, 文件頁 66, PDF 頁 92</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base44-2">Base44-2</span><span class="paragraph-text">ASQS＝63 表示 64 個 SQ entries；ACQS 有自己的欄位，不能直接以 SQ 長度取代 CQ 長度。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base44-1">Base44-1</span><span class="paragraph-text">AQA 說管理用的兩條 queue 各有幾格。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.6, Figure 44, 文件頁 66, PDF 頁 92</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base44-2">Base44-2</span><span class="paragraph-text">填 63 就是 64 格，因為要減 1。送命令的和收結果的，各有自己的數字。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-initialization">欄位、條件與相關細節：能力、主機設定與控制器狀態的往返 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-045 -->
 <article class="field-note" id="figure-BASE3-FIG-045"><h4>Base Figure 45 · Offset 28h: ASQ - Admin Submission Queue Base Address</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-045-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base45-1">Base45-1</span><span class="paragraph-text">ASQ 保存 Admin Submission Queue 的主機記憶體基底位址。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.6, Figure 45, 文件頁 66, PDF 頁 92</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base45-2">Base45-2</span><span class="paragraph-text">命令從這個位址開始按 entry 大小排列；ASQ 不是下一筆命令的 CID，也不會隨每次提交而改成 tail 值。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>CID</dt><dd>Command Identifier。命令的編號，由主機指定。</dd></div></dl></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base45-1">Base45-1</span><span class="paragraph-text">ASQ 說管理用、送命令的那條 queue，放在主機記憶體的哪裡。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.6, Figure 45, 文件頁 66, PDF 頁 92</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base45-2">Base45-2</span><span class="paragraph-text">寫的是整條的開頭，設定一次就好。每次送命令，不會改這個位址。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-initialization">欄位、條件與相關細節：能力、主機設定與控制器狀態的往返 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-046 -->
 <article class="field-note" id="figure-BASE3-FIG-046"><h4>Base Figure 46 · Offset 30h: ACQ - Admin Completion Queue Base Address</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-046-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base46-1">Base46-1</span><span class="paragraph-text">ACQ 保存 Admin Completion Queue 的主機記憶體基底位址。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.9</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.9, Figure 46, 文件頁 67, PDF 頁 93</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base46-2">Base46-2</span><span class="paragraph-text">主機讀完成項目時，在 ACQ 所指環形空間依 head 前進；更新 head 不等於修改 ACQ 基底。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base46-1">Base46-1</span><span class="paragraph-text">ACQ 說管理用、收結果的那條 queue，放在主機記憶體的哪裡。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.9</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.9, Figure 46, 文件頁 67, PDF 頁 93</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base46-2">Base46-2</span><span class="paragraph-text">主機讀完一筆結果，會往下一格走，但是整條的開頭不變。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-initialization">欄位、條件與相關細節：能力、主機設定與控制器狀態的往返 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-057 -->
 <article class="field-note" id="figure-BASE3-FIG-057"><h4>Base Figure 57 · Offset 68h: CRTO - Controller Ready Timeouts</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-057-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base57-1">Base57-1</span><span class="paragraph-text">CRTO 為不同 ready 模式提供等待時間資訊。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.21</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.21, Figure 57, 文件頁 73, PDF 頁 99</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base57-2">Base57-2</span><span class="paragraph-text">若選擇不同 CC.CRIME 模式，主機需配合對應 timeout；不能永遠只用一個固定等待時間。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base57-1">Base57-1</span><span class="paragraph-text">CRTO 說控制器啟用後，最多要等多久。有兩種等法，各有自己的時間。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.21</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.21, Figure 57, 文件頁 73, PDF 頁 99</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base57-2">Base57-2</span><span class="paragraph-text">選了「控制器好了就算」的等法，就看那一個時間。用錯，可能太早放棄。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-initialization">欄位、條件與相關細節：能力、主機設定與控制器狀態的往返 →</a></div></article>
 <section class="field-guide" id="fields-base-interrupt-mask"><h4 id="fields-heading-base-interrupt-mask">設定與清除遮罩是對同一組位元操作</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="06.08">06.08.</span><span class="paragraph-text">INTMS 與 INTMC 都對應中斷遮罩，但寫入 1 的效果相反；主機寫的是要修改哪些位元，不是完整的新遮罩值。</span></p>
@@ -483,48 +483,48 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASE3-FIG-039 -->
 <article class="field-note" id="figure-BASE3-FIG-039"><h4>Base Figure 39 · Offset Ch: INTMS - Interrupt Mask Set</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-039-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base39-1">Base39-1</span><span class="paragraph-text">INTMS 以寫入位元來設定中斷遮罩。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.2, Figure 39, 文件頁 59, PDF 頁 85</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base39-2">Base39-2</span><span class="paragraph-text">要遮罩某個向量，寫入它對應的 bit；讀寫這種 set 寄存器的語意，不等同把整個遮罩暫存器覆寫成相同數值。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base39-1">Base39-1</span><span class="paragraph-text">INTMS 用來關掉某一個中斷。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.2, Figure 39, 文件頁 59, PDF 頁 85</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base39-2">Base39-2</span><span class="paragraph-text">想關第 3 個，就只寫第 3 個 bit。寫 0 的地方不會改變，所以不用先讀出來。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-interrupt-mask">欄位、條件與相關細節：設定與清除遮罩是對同一組位元操作 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-040 -->
 <article class="field-note" id="figure-BASE3-FIG-040"><h4>Base Figure 40 · Offset 10h: INTMC - Interrupt Mask Clear</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-040-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base40-1">Base40-1</span><span class="paragraph-text">INTMC 用來清除對應中斷遮罩位元。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.2, Figure 40, 文件頁 59, PDF 頁 85</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base40-2">Base40-2</span><span class="paragraph-text">解除上一張圖所設定的遮罩時，使用 clear 語意的位元；不能因名稱相近就將 INTMS 的寫入當成解除操作。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base40-1">Base40-1</span><span class="paragraph-text">INTMC 用來把關掉的中斷再打開。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.2, Figure 40, 文件頁 59, PDF 頁 85</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base40-2">Base40-2</span><span class="paragraph-text">關和開是兩個不同的暫存器，名字只差一個字母。寫錯邊，就變成關掉。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-interrupt-mask">欄位、條件與相關細節：設定與清除遮罩是對同一組位元操作 →</a></div></article>
 <section class="field-guide" id="fields-base-boot-read"><h4 id="fields-heading-base-boot-read">同時標出映像座標與主機記憶體座標</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="06.09">06.09.</span><span class="paragraph-text">Properties 路徑與 LID 15h 路徑都讀 Boot Partition，但要求與完成證據不同；兩條路徑的位移起點也應分別標示。</span></p>
-<div class="table-wrap"><table aria-labelledby="fields-heading-base-boot-read"><thead><tr><th scope="col">一起判讀的欄位或標示</th><th scope="col">如何共同決定操作或結果</th><th scope="col">帶入情境後怎麼讀</th></tr></thead><tbody><tr><td data-label="一起判讀的欄位或標示">ABPID／BPSZ／BRS</td><td data-label="如何共同決定操作或結果">分別給 active partition、以 128 KiB 為單位的分割區大小及 Properties 讀取狀態；ABPID 不等於本次目標 BPID。</td><td data-label="帶入情境後怎麼讀">目前 active 是 BP0 時，主機仍可能指定讀取 BP1。</td></tr><tr><td data-label="一起判讀的欄位或標示">BPID／BPROF／BPRSZ</td><td data-label="如何共同決定操作或結果">BPID 選目標分割區；BPROF 與 BPRSZ 分別以 4 KiB 為單位指定起點與讀取量。</td><td data-label="帶入情境後怎麼讀">先用起點加長度檢查未超出 BPSZ，再提供主機接收位置。</td></tr><tr><td data-label="一起判讀的欄位或標示">BMBBA</td><td data-label="如何共同決定操作或結果">指向接收開機資料的主機記憶體；與 HMB Feature 借給控制器的記憶體用途不同。</td><td data-label="帶入情境後怎麼讀">圖上標為 Host Memory Buffer 的接收區，不代表必須先啟用 Host Memory Buffer Feature。</td></tr><tr><td data-label="一起判讀的欄位或標示">LID 15h 的 BPID／BPINFO／BPD</td><td data-label="如何共同決定操作或結果">log 先有表頭，再有 Boot Partition Data；Get Log Page 的 offset 從 log 起點計算。</td><td data-label="帶入情境後怎麼讀">讀映像 offset 0 的資料時，需考慮它在 log 內位於表頭之後，不能直接把兩種 offset 畫在同一起點。</td></tr></tbody></table></div><dl class="term-note" aria-label="本段名詞"><div><dt>BPINFO</dt><dd>Boot Partition Information。一個暫存器，說明每塊多大、使用中的是哪一塊、讀取進行到哪裡。</dd></div><div><dt>ABPID</dt><dd>Active Boot Partition ID。使用中的是 0 號還是 1 號。</dd></div><div><dt>BMBBA</dt><dd>Boot Partition Memory Buffer Base Address。BPMBL 裡的位址欄位，要對齊 4 KiB。</dd></div><div><dt>BPROF</dt><dd>Boot Partition Read Offset。從哪裡開始讀，以 4 KiB 為單位。</dd></div><div><dt>BPRSZ</dt><dd>Boot Partition Read Size。讀多長，以 4 KiB 為單位。</dd></div><div><dt>BPID</dt><dd>Boot Partition Identifier。要讀 0 號還是 1 號。</dd></div><div><dt>BPSZ</dt><dd>Boot Partition Size。一塊開機分割區有多大，以 128 KiB 為單位。</dd></div><div><dt>Host</dt><dd>主機，也就是電腦這一邊，負責送命令。</dd></div><div><dt>BRS</dt><dd>Boot Read Status。讀取的狀態：還沒讀、進行中、成功、錯誤。</dd></div><div><dt>HMB</dt><dd>Host Memory Buffer。主機借給控制器用的記憶體。</dd></div></dl>
+<div class="table-wrap"><table aria-labelledby="fields-heading-base-boot-read"><thead><tr><th scope="col">一起判讀的欄位或標示</th><th scope="col">如何共同決定操作或結果</th><th scope="col">帶入情境後怎麼讀</th></tr></thead><tbody><tr><td data-label="一起判讀的欄位或標示">ABPID／BPSZ／BRS</td><td data-label="如何共同決定操作或結果">分別給 active partition、以 128 KiB 為單位的分割區大小及 Properties 讀取狀態；ABPID 不等於本次目標 BPID。</td><td data-label="帶入情境後怎麼讀">目前 active 是 BP0 時，主機仍可能指定讀取 BP1。</td></tr><tr><td data-label="一起判讀的欄位或標示">BPID／BPROF／BPRSZ</td><td data-label="如何共同決定操作或結果">BPID 選目標分割區；BPROF 與 BPRSZ 分別以 4 KiB 為單位指定起點與讀取量。</td><td data-label="帶入情境後怎麼讀">先用起點加長度檢查未超出 BPSZ，再提供主機接收位置。</td></tr><tr><td data-label="一起判讀的欄位或標示">BMBBA</td><td data-label="如何共同決定操作或結果">指向接收開機資料的主機記憶體；與 HMB Feature 借給控制器的記憶體用途不同。</td><td data-label="帶入情境後怎麼讀">圖上標為 Host Memory Buffer 的接收區，不代表必須先啟用 Host Memory Buffer Feature。</td></tr><tr><td data-label="一起判讀的欄位或標示">LID 15h 的 BPID／BPINFO／BPD</td><td data-label="如何共同決定操作或結果">log 先有表頭，再有 Boot Partition Data；Get Log Page 的 offset 從 log 起點計算。</td><td data-label="帶入情境後怎麼讀">讀映像 offset 0 的資料時，需考慮它在 log 內位於表頭之後，不能直接把兩種 offset 畫在同一起點。</td></tr></tbody></table></div><dl class="term-note" aria-label="本段名詞"><div><dt>BPINFO</dt><dd>Boot Partition Information。一個暫存器，說明每塊多大、使用中的是哪一塊、讀取進行到哪裡。</dd></div><div><dt>offset</dt><dd>位移，從指定的起點往後數多少。它回答「離起點多遠」，不等於 index。</dd></div><div><dt>ABPID</dt><dd>Active Boot Partition ID。使用中的是 0 號還是 1 號。</dd></div><div><dt>BMBBA</dt><dd>Boot Partition Memory Buffer Base Address。BPMBL 裡的位址欄位，要對齊 4 KiB。</dd></div><div><dt>BPROF</dt><dd>Boot Partition Read Offset。從哪裡開始讀，以 4 KiB 為單位。</dd></div><div><dt>BPRSZ</dt><dd>Boot Partition Read Size。讀多長，以 4 KiB 為單位。</dd></div><div><dt>BPID</dt><dd>Boot Partition Identifier。要讀 0 號還是 1 號。</dd></div><div><dt>BPSZ</dt><dd>Boot Partition Size。一塊開機分割區有多大，以 128 KiB 為單位。</dd></div><div><dt>Host</dt><dd>主機，也就是電腦這一邊，負責送命令。</dd></div><div><dt>BRS</dt><dd>Boot Read Status。讀取的狀態：還沒讀、進行中、成功、錯誤。</dd></div><div><dt>HMB</dt><dd>Host Memory Buffer。主機借給控制器用的記憶體。</dd></div></dl>
 <nav class="figure-crossrefs" aria-label="對照本組規格圖表"><a href="#figure-BASE3-FIG-049">Base 49</a><a href="#figure-BASE3-FIG-050">Base 50</a><a href="#figure-BASE3-FIG-051">Base 51</a></nav>
 <details class="source-note"><summary>來源：Base 2.4 §3.1.4.12 · Base 2.4 §3.1.4.14</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.12, Figure 49, 文件頁 69, PDF 頁 95</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.12, Figure 50, 文件頁 69-70, PDF 頁 95-96</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.14, Figure 51, 文件頁 70, PDF 頁 96</p></details>
 </section>
 <!-- figure-table:BASE3-FIG-049 -->
 <article class="field-note" id="figure-BASE3-FIG-049"><h4>Base Figure 49 · Offset 40h: BPINFO - Boot Partition Information</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-049-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base49-1">Base49-1</span><span class="paragraph-text">BPINFO 把啟用分割區、讀取狀態與大小放在一起回報。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.12</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.12, Figure 49, 文件頁 69, PDF 頁 95</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base49-2">Base49-2</span><span class="paragraph-text">主機要求讀 Partition 1 後，BRS 用來觀察讀取狀態；ABPID 仍是啟用分割區資訊，不能拿它替代此次讀取選擇。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base49-1">Base49-1</span><span class="paragraph-text">BPINFO 說開機用的是哪一塊、讀到哪裡了、一塊有多大。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.12</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.12, Figure 49, 文件頁 69, PDF 頁 95</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base49-2">Base49-2</span><span class="paragraph-text">正在用的是 0 號，主機要求讀 1 號。讀取的進度看 BRS，ABPID 還是寫 0，兩個不要混在一起。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-boot-read">欄位、條件與相關細節：同時標出映像座標與主機記憶體座標 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-050 -->
 <article class="field-note" id="figure-BASE3-FIG-050"><h4>Base Figure 50 · Offset 44h: BPRSEL - Boot Partition Read Select</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-050-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base50-1">Base50-1</span><span class="paragraph-text">BPRSEL 指定 Boot Partition 讀取的目標、起点與長度。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>BPRSEL</dt><dd>Boot Partition Read Select。一個暫存器，寫下要讀哪一塊、從哪裡開始、讀多長；一寫入就開始搬。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §3.1.4.12</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.12, Figure 50, 文件頁 69-70, PDF 頁 95-96</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base50-2">Base50-2</span><span class="paragraph-text">要讀 Partition 1 的一段資料，BPID 選 1，BPROF 與 BPRSZ 按欄位單位設定；三者合起來才是一個完整讀取範圍。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base50-1">Base50-1</span><span class="paragraph-text">BPRSEL 說要讀開機分割區的哪一塊、從哪裡、讀多長。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>BPRSEL</dt><dd>Boot Partition Read Select。一個暫存器，寫下要讀哪一塊、從哪裡開始、讀多長；一寫入就開始搬。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §3.1.4.12</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.12, Figure 50, 文件頁 69-70, PDF 頁 95-96</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base50-2">Base50-2</span><span class="paragraph-text">想讀 1 號的其中一段，要填三個數字：第幾塊、從哪裡開始、多長。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-boot-read">欄位、條件與相關細節：同時標出映像座標與主機記憶體座標 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-051 -->
 <article class="field-note" id="figure-BASE3-FIG-051"><h4>Base Figure 51 · Offset 48h: BPMBL - Boot Partition Memory Buffer Location</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-051-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base51-1">Base51-1</span><span class="paragraph-text">BPMBL 提供接收 Boot Partition 資料的主機記憶體位置。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>BPMBL</dt><dd>Boot Partition Memory Buffer Location。一個暫存器，寫下資料要放到主機記憶體的哪裡。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §3.1.4.14</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.14, Figure 51, 文件頁 70, PDF 頁 96</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base51-2">Base51-2</span><span class="paragraph-text">BPRSEL 選的是裝置上的來源區段，BPMBL 選的是主機目的 buffer；相同的數字在兩處代表不同位址空間。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base51-1">Base51-1</span><span class="paragraph-text">BPMBL 說讀出來的開機資料要放到主機記憶體的哪裡。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>BPMBL</dt><dd>Boot Partition Memory Buffer Location。一個暫存器，寫下資料要放到主機記憶體的哪裡。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §3.1.4.14</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.14, Figure 51, 文件頁 70, PDF 頁 96</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base51-2">Base51-2</span><span class="paragraph-text">前一張是「從裝置的哪裡讀」，這張是「放到主機的哪裡」。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-boot-read">欄位、條件與相關細節：同時標出映像座標與主機記憶體座標 →</a></div></article>
 </details>
 <details open class="figure-reading-group" id="reading-queue-arbitration"><summary>圖表組 03 · 排隊：佇列怎麼用，誰先做 · 4 張圖表</summary>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="06.10">06.10.</span><span class="paragraph-text">看佇列的圖，先找頭和尾；看輪流的圖，先找誰的優先權最高。</span></p>
 <a class="reading-link" href="#module-queue-arbitration">回到本節的解釋與範例</a>
 <section class="field-guide" id="fields-base-queues"><h4 id="fields-heading-base-queues">把佇列位置與命令身分分開</h4>
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="06.11">06.11.</span><span class="paragraph-text">SQ 保存待處理命令，CQ 保存完成項目。Head 與 Tail 描述位置，CID 描述命令身分；多個 SQ 可以把完成結果送到同一 CQ，因此結果還需要 SQID。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>SQID</dt><dd>Submission Queue Identifier。命令來自哪一條提交佇列。</dd></div></dl>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="06.11">06.11.</span><span class="paragraph-text">SQ 保存待處理命令，CQ 保存完成項目。Head 與 Tail 描述位置，CID 描述命令身分；多個 SQ 可以把完成結果送到同一 CQ，因此結果還需要 SQID。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>SQID</dt><dd>Submission Queue Identifier。命令來自哪一條提交佇列。</dd></div><div><dt>CID</dt><dd>Command Identifier。命令的編號，由主機指定。</dd></div><div><dt>CQ</dt><dd>Completion Queue。完成佇列，控制器把每個命令的結果放在這裡。</dd></div><div><dt>SQ</dt><dd>Submission Queue。提交佇列，主機把命令放在這裡，等控制器來拿。</dd></div></dl>
 <div class="table-wrap"><table aria-labelledby="fields-heading-base-queues"><thead><tr><th scope="col">一起判讀的欄位或標示</th><th scope="col">如何共同決定操作或結果</th><th scope="col">帶入情境後怎麼讀</th></tr></thead><tbody><tr><td data-label="一起判讀的欄位或標示">SQ Head／SQ Tail</td><td data-label="如何共同決定操作或結果">比較已取走與已提交的位置以辨認空、滿及可用空間；位置到達佇列末端會回繞。</td><td data-label="帶入情境後怎麼讀">深度為 8 時，index 7 的下一個位置是 0；不能用普通整數大小判斷新舊。</td></tr><tr><td data-label="一起判讀的欄位或標示">CQ Head／Phase Tag／SQID＋CID</td><td data-label="如何共同決定操作或結果">主機交回已讀取的 CQ 位置；Phase Tag 協助辨認新完成項目，SQID 與 CID 找回原要求。</td><td data-label="帶入情境後怎麼讀">兩個 SQ 可以都使用 CID=3；回覆必須同時保留 SQID 才不會配錯。</td></tr></tbody></table></div><dl class="term-note" aria-label="本段名詞"><div><dt>index</dt><dd>編號，用來選清單裡的哪一項或哪一種格式。它回答「選哪一項」，不是「離起點多遠」。</dd></div></dl>
 <nav class="figure-crossrefs" aria-label="對照本組規格圖表"><a href="#figure-BASE3-FIG-073">Base 73</a><a href="#figure-BASE3-FIG-074">Base 74</a></nav>
 <details class="source-note"><summary>來源：Base 2.4 §3.3.1.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.3.1.4, Figure 73, 文件頁 91, PDF 頁 117</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.3.1.4, Figure 74, 文件頁 91, PDF 頁 117</p></details>
@@ -532,15 +532,15 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASE3-FIG-073 -->
 <article class="field-note" id="figure-BASE3-FIG-073"><h4>Base Figure 73 · Empty Queue Definition</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-073-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base73-1">Base73-1</span><span class="paragraph-text">環形佇列的空狀態由 head 與 tail 的關係判斷。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.3.1.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.3.1.4, Figure 73, 文件頁 91, PDF 頁 117</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base73-2">Base73-2</span><span class="paragraph-text">主機尚未提交新命令時 head 與 tail 相等；相等代表沒有待處理項目，不是表示 buffer 的所有 bytes 都是零。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base73-1">Base73-1</span><span class="paragraph-text">queue 是一圈格子。兩個位置指在同一格，就是空的。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.3.1.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.3.1.4, Figure 73, 文件頁 91, PDF 頁 117</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base73-2">Base73-2</span><span class="paragraph-text">主機沒有送新命令，讀的位置和寫的位置就一樣。格子裡可能還留著舊資料，不用管。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-queues">欄位、條件與相關細節：把佇列位置與命令身分分開 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-074 -->
 <article class="field-note" id="figure-BASE3-FIG-074"><h4>Base Figure 74 · Full Queue Definition</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-074-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base74-1">Base74-1</span><span class="paragraph-text">環形佇列的滿狀態需要保留可辨識空、滿的配置。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.3.1.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.3.1.4, Figure 74, 文件頁 91, PDF 頁 117</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base74-2">Base74-2</span><span class="paragraph-text">在只能容納下一筆之前檢查 tail 再前進是否追上 head；不能因實體 buffer 還有某些舊資料就認為仍有空位。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base74-1">Base74-1</span><span class="paragraph-text">再放一筆就會追上讀的位置，就是滿了。所以永遠留一格不用。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.3.1.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.3.1.4, Figure 74, 文件頁 91, PDF 頁 117</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base74-2">Base74-2</span><span class="paragraph-text">有 64 格的 queue，最多只放 63 筆。不然「滿」和「空」看起來會一樣。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-queues">欄位、條件與相關細節：把佇列位置與命令身分分開 →</a></div></article>
 <section class="field-guide" id="fields-base-arbitration"><h4 id="fields-heading-base-arbitration">仲裁決定下一個取用機會</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="06.12">06.12.</span><span class="paragraph-text">仲裁圖上的箭頭表示控制器選取 Submission Queue 的順序或資格，不表示每筆命令執行所需的時間，也不保證不同 queue 的完成順序。</span></p>
@@ -551,15 +551,15 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASE3-FIG-080 -->
 <article class="field-note" id="figure-BASE3-FIG-080"><h4>Base Figure 80 · Round Robin Arbitration</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-080-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base80-1">Base80-1</span><span class="paragraph-text">Round Robin 仲裁輪流給各 SQ 取得服務的機會。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.4.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.4.4, Figure 80, 文件頁 103, PDF 頁 129</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base80-2">Base80-2</span><span class="paragraph-text">SQ1 持續有命令、SQ2 只有少量命令時，按圖追每次輪到哪個 queue；仲裁選擇與命令完成先後仍是不同事情。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base80-1">Base80-1</span><span class="paragraph-text">輪流：每條 queue 照順序，一條一條輪。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.4.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.4.4, Figure 80, 文件頁 103, PDF 頁 129</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base80-2">Base80-2</span><span class="paragraph-text">一條 queue 很忙，一條只有幾個命令。輪流的話，不忙的那條不用等很久。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-arbitration">欄位、條件與相關細節：仲裁決定下一個取用機會 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-081 -->
 <article class="field-note" id="figure-BASE3-FIG-081"><h4>Base Figure 81 · Weighted Round Robin with Urgent Priority Class Arbitration</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-081-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base81-1">Base81-1</span><span class="paragraph-text">Weighted Round Robin 依優先類別與權重分配服務機會。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.4.4.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.4.4.2, Figure 81, 文件頁 104, PDF 頁 130</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base81-2">Base81-2</span><span class="paragraph-text">提高某類 queue 權重會影響仲裁分配，但不能把它解釋成每一筆命令都有獨立 priority 欄位。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base81-1">Base81-1</span><span class="paragraph-text">有輕重的輪流：重要的 queue，輪到的次數比較多。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.4.4.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.4.4.2, Figure 81, 文件頁 104, PDF 頁 130</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base81-2">Base81-2</span><span class="paragraph-text">想讓某些命令先處理，就把它們放進比較重要的 queue。不能只替一個命令插隊。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-arbitration">欄位、條件與相關細節：仲裁決定下一個取用機會 →</a></div></article>
 </details>
 <details open class="figure-reading-group" id="reading-memory-capacity"><summary>圖表組 04 · 控制器裡的記憶體，不是儲存容量 · 24 張圖表</summary>
@@ -574,92 +574,92 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASE3-FIG-047 -->
 <article class="field-note" id="figure-BASE3-FIG-047"><h4>Base Figure 47 · Offset 38h: CMBLOC - Controller Memory Buffer Location</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-047-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base47-1">Base47-1</span><span class="paragraph-text">CMBLOC 說明控制器記憶體 buffer 映射到哪個 BAR 及位置。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.9</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.9, Figure 47, 文件頁 67-68, PDF 頁 93-94</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base47-2">Base47-2</span><span class="paragraph-text">主機必須先找到該 BAR 的實際位址，再按 CMBLOC 定位；欄位中的 BAR 編號不是主機可直接讀寫的實體位址。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base47-1">Base47-1</span><span class="paragraph-text">控制器自己有一塊記憶體可以給主機用，叫 CMB。CMBLOC 說它在哪裡。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.9</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.9, Figure 47, 文件頁 67-68, PDF 頁 93-94</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base47-2">Base47-2</span><span class="paragraph-text">這裡寫的是「第幾個 BAR、往後多少」。先查那個 BAR 的位址，加起來才是真正的位置。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-memory">欄位、條件與相關細節：記憶體區域的位置、用途與可用狀態 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-048 -->
 <article class="field-note" id="figure-BASE3-FIG-048"><h4>Base Figure 48 · Offset 3Ch: CMBSZ - Controller Memory Buffer Size</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-048-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base48-1">Base48-1</span><span class="paragraph-text">CMBSZ 同時描述 CMB 大小與允許用途。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.11</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.11, Figure 48, 文件頁 68-69, PDF 頁 94-95</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base48-2">Base48-2</span><span class="paragraph-text">看到 CMB 有足夠容量，仍要查 SQS、CQS 等用途 bits；大小足夠不代表可以任意把 SQ、CQ 或資料都放進去。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base48-1">Base48-1</span><span class="paragraph-text">CMBSZ 說這塊記憶體有多大，可以放什麼。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.11</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.11, Figure 48, 文件頁 68-69, PDF 頁 94-95</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base48-2">Base48-2</span><span class="paragraph-text">大小夠放一條 queue，但是用途那幾個 bit 說不能放 queue，那就不能放。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-memory">欄位、條件與相關細節：記憶體區域的位置、用途與可用狀態 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-052 -->
 <article class="field-note" id="figure-BASE3-FIG-052"><h4>Base Figure 52 · Offset 50h: CMBMSC - Controller Memory Buffer Memory Space Control</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-052-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base52-1">Base52-1</span><span class="paragraph-text">CMBMSC 控制 CMB 記憶體空間的映射與啟用。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.14</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.14, Figure 52, 文件頁 70-71, PDF 頁 96-97</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base52-2">Base52-2</span><span class="paragraph-text">選好 CBA 後，仍要依 CRE、CMSE 的規則啟用；提供一個非零位址不等於控制器已接受映射。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base52-1">Base52-1</span><span class="paragraph-text">CMBMSC 讓主機把 CMB 打開，並且決定它在哪個位址。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.14</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.14, Figure 52, 文件頁 70-71, PDF 頁 96-97</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base52-2">Base52-2</span><span class="paragraph-text">只寫了位址，還沒打開，那塊記憶體還是不能用。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-memory">欄位、條件與相關細節：記憶體區域的位置、用途與可用狀態 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-053 -->
 <article class="field-note" id="figure-BASE3-FIG-053"><h4>Base Figure 53 · Offset 58h: CMBSTS - Controller Memory Buffer Status</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-053-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base53-1">Base53-1</span><span class="paragraph-text">CMBSTS 回報 CMB 位址設定是否被判為無效。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.16</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.16, Figure 53, 文件頁 71, PDF 頁 97</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base53-2">Base53-2</span><span class="paragraph-text">設定 CMBMSC 後若 CBAI 表示位址不合法，就不能只因 CBA 已寫入而認定這塊記憶體可用。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base53-1">Base53-1</span><span class="paragraph-text">CMBSTS 說剛才選的位址能不能用。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.16</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.16, Figure 53, 文件頁 71, PDF 頁 97</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base53-2">Base53-2</span><span class="paragraph-text">主機寫了位址，這裡卻說無效。那就不能用，要換一個。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-memory">欄位、條件與相關細節：記憶體區域的位置、用途與可用狀態 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-054 -->
 <article class="field-note" id="figure-BASE3-FIG-054"><h4>Base Figure 54 · Offset 5Ch: CMBEBS - Controller Memory Buffer Elasticity Buffer Size</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-054-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base54-1">Base54-1</span><span class="paragraph-text">CMBEBS 用大小與單位描述彈性緩衝能力。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.16</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.16, Figure 54, 文件頁 71, PDF 頁 97</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base54-2">Base54-2</span><span class="paragraph-text">兩個裝置報同樣數值、卻使用不同 CMBSZU 時，實際 bytes 不同；先換算再比較可吸收的資料量。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base54-1">Base54-1</span><span class="paragraph-text">CMBEBS 說寫進 CMB 時，有多大的緩衝可以先接住。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.16</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.16, Figure 54, 文件頁 71, PDF 頁 97</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base54-2">Base54-2</span><span class="paragraph-text">一個寫 4、單位是 KiB，一個寫 4、單位是 MiB，差了一千倍。要連單位一起看。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-memory">欄位、條件與相關細節：記憶體區域的位置、用途與可用狀態 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-055 -->
 <article class="field-note" id="figure-BASE3-FIG-055"><h4>Base Figure 55 · Offset 60h: CMBSWTP - Controller Memory Buffer Sustained Write Throughput</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-055-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base55-1">Base55-1</span><span class="paragraph-text">CMBSWTP 描述 CMB 可持續接收寫入的能力。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.19</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.19, Figure 55, 文件頁 72, PDF 頁 98</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base55-2">Base55-2</span><span class="paragraph-text">短時間寫入能被 buffer 吸收，不代表長時間速率也相同；將這張表的 sustained throughput 與前一張 buffer 大小分開理解。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base55-1">Base55-1</span><span class="paragraph-text">CMBSWTP 說長時間一直寫，CMB 能維持多快。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.19</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.19, Figure 55, 文件頁 72, PDF 頁 98</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base55-2">Base55-2</span><span class="paragraph-text">前面幾秒很快，是因為緩衝接住了。緩衝滿了以後，就只剩這裡寫的速度。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-memory">欄位、條件與相關細節：記憶體區域的位置、用途與可用狀態 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-058 -->
 <article class="field-note" id="figure-BASE3-FIG-058"><h4>Base Figure 58 · Offset E00h: PMRCAP - Persistent Memory Region Capabilities</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-058-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base58-1">Base58-1</span><span class="paragraph-text">PMRCAP 描述 Persistent Memory Region 的支援、映射與時間參數。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.21</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.21, Figure 58, 文件頁 73-74, PDF 頁 99-100</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base58-2">Base58-2</span><span class="paragraph-text">打算使用 PMR 前，先確認支援的讀寫與記憶體映射方式，再解 timeout 單位，不從暫存器存在推論所有能力皆可用。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base58-1">Base58-1</span><span class="paragraph-text">PMR 是斷電也不會消失的一塊記憶體。PMRCAP 說裝置有沒有支援、怎麼用。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.21</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.21, Figure 58, 文件頁 73-74, PDF 頁 99-100</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base58-2">Base58-2</span><span class="paragraph-text">用之前先看能不能讀、能不能寫，還有要等多久。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-memory">欄位、條件與相關細節：記憶體區域的位置、用途與可用狀態 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-059 -->
 <article class="field-note" id="figure-BASE3-FIG-059"><h4>Base Figure 59 · Offset E04h: PMRCTL - Persistent Memory Region Control</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-059-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base59-1">Base59-1</span><span class="paragraph-text">PMRCTL 的 EN 是啟用 PMR 的要求。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.22</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.22, Figure 59, 文件頁 74, PDF 頁 100</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base59-2">Base59-2</span><span class="paragraph-text">設 EN＝1 後，仍需觀察 PMRSTS.NRDY；與控制器啟用相同，提出要求與可用狀態分別由不同欄位表達。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base59-1">Base59-1</span><span class="paragraph-text">PMRCTL 是主機要求打開 PMR 的地方。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.22</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.22, Figure 59, 文件頁 74, PDF 頁 100</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base59-2">Base59-2</span><span class="paragraph-text">寫了打開，還要到 PMRSTS 看好了沒。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-memory">欄位、條件與相關細節：記憶體區域的位置、用途與可用狀態 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-060 -->
 <article class="field-note" id="figure-BASE3-FIG-060"><h4>Base Figure 60 · Offset E08h: PMRSTS - Persistent Memory Region Status</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-060-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base60-1">Base60-1</span><span class="paragraph-text">PMRSTS 回報 PMR 是否 ready 及是否有錯誤。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.23</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.23, Figure 60, 文件頁 75, PDF 頁 101</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base60-2">Base60-2</span><span class="paragraph-text">NRDY 尚未清除時，主機不能把已設定 EN 當成可正常使用的唯一依據。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base60-1">Base60-1</span><span class="paragraph-text">PMRSTS 說 PMR 好了沒，有沒有錯。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.23</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.23, Figure 60, 文件頁 75, PDF 頁 101</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base60-2">Base60-2</span><span class="paragraph-text">寫著「還沒好」的時候，不能開始用，就算已經要求打開。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-memory">欄位、條件與相關細節：記憶體區域的位置、用途與可用狀態 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-061 -->
 <article class="field-note" id="figure-BASE3-FIG-061"><h4>Base Figure 61 · Offset E0Ch: PMREBS - Persistent Memory Region Elasticity Buffer Size</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-061-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base61-1">Base61-1</span><span class="paragraph-text">PMREBS 描述 PMR 彈性緩衝大小。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.24</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.24, Figure 61, 文件頁 76, PDF 頁 102</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base61-2">Base61-2</span><span class="paragraph-text">換算 PMRSZU 與大小值後得到可緩衝 bytes，再與預計的突發資料量比較；它不是持續頻寬數值。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base61-1">Base61-1</span><span class="paragraph-text">PMREBS 說寫進 PMR 時，有多大的緩衝可以先接住。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.24</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.24, Figure 61, 文件頁 76, PDF 頁 102</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base61-2">Base61-2</span><span class="paragraph-text">這是容量，不是速度。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-memory">欄位、條件與相關細節：記憶體區域的位置、用途與可用狀態 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-062 -->
 <article class="field-note" id="figure-BASE3-FIG-062"><h4>Base Figure 62 · Offset E10h: PMRSWTP - Persistent Memory Region Sustained Write Throughput</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-062-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base62-1">Base62-1</span><span class="paragraph-text">PMRSWTP 描述 PMR 持續寫入吞吐量。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.24</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.24, Figure 62, 文件頁 76, PDF 頁 102</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base62-2">Base62-2</span><span class="paragraph-text">相同 buffer 大小的兩個 PMR，若持續吞吐量不同，在長時間寫入下仍會有不同表現。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base62-1">Base62-1</span><span class="paragraph-text">PMRSWTP 說長時間一直寫，PMR 能維持多快。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.24</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.24, Figure 62, 文件頁 76, PDF 頁 102</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base62-2">Base62-2</span><span class="paragraph-text">兩顆 SSD 的緩衝一樣大，但一直寫下去，快慢可能差很多，就是看這個數字。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-memory">欄位、條件與相關細節：記憶體區域的位置、用途與可用狀態 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-063 -->
 <article class="field-note" id="figure-BASE3-FIG-063"><h4>Base Figure 63 · Offset E14h: PMRMSCL - Persistent Memory Region Memory Space Control Lower</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-063-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base63-1">Base63-1</span><span class="paragraph-text">PMRMSCL 保存 PMR 映射位址的低部與控制欄位。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.26</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.26, Figure 63, 文件頁 77, PDF 頁 103</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base63-2">Base63-2</span><span class="paragraph-text">組合 CBA 時要把控制 bits 與位址 bits 分開；不能把整個暫存器原值直接當成完整實體位址。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base63-1">Base63-1</span><span class="paragraph-text">PMRMSCL 放 PMR 位址的後半部分，還有打開的開關。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.26</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.26, Figure 63, 文件頁 77, PDF 頁 103</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base63-2">Base63-2</span><span class="paragraph-text">這一格有些 bit 是開關，不是位址。要先拿掉，才是真正的位址。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-memory">欄位、條件與相關細節：記憶體區域的位置、用途與可用狀態 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-064 -->
 <article class="field-note" id="figure-BASE3-FIG-064"><h4>Base Figure 64 · Offset E18h: PMRMSCU - Persistent Memory Region Memory Space Control Upper</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-064-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base64-1">Base64-1</span><span class="paragraph-text">PMRMSCU 補齊 PMR 映射位址的高部。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.26</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.26, Figure 64, 文件頁 77, PDF 頁 103</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base64-2">Base64-2</span><span class="paragraph-text">主機位址超過低 32-bit 可表示範圍時，必須連同高部合併；只讀低部會指向另一個位置。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base64-1">Base64-1</span><span class="paragraph-text">PMRMSCU 放 PMR 位址的前半部分。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.26</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.26, Figure 64, 文件頁 77, PDF 頁 103</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base64-2">Base64-2</span><span class="paragraph-text">位址超過 4 GiB 時才需要。漏掉它，會指到別的地方。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-memory">欄位、條件與相關細節：記憶體區域的位置、用途與可用狀態 →</a></div></article>
 <section class="field-guide" id="fields-base-storage"><h4 id="fields-heading-base-storage">從邏輯空間連到實際容量組織</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="06.15">06.15.</span><span class="paragraph-text">Namespace 提供主機可定址的資料空間；NVM Set、Endurance Group 與 Reclaim Group 描述不同的儲存組織關係。圖上的包含關係需沿父子層次閱讀，不能由圖形大小推論容量。</span></p>
@@ -670,78 +670,78 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASE3-FIG-086 -->
 <article class="field-note" id="figure-BASE3-FIG-086"><h4>Base Figure 86 · Simple NVM Subsystem</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-086-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base86-1">Base86-1</span><span class="paragraph-text">簡單 subsystem 範例提供容量模型的起始配置。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.8.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.8.2, Figure 86, 文件頁 126, PDF 頁 152</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base86-2">Base86-2</span><span class="paragraph-text">先固定只有圖中這些元件，再閱讀容量數字；後面更複雜的配置會增加層級，不能沿用一個總量代表每層。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base86-1">Base86-1</span><span class="paragraph-text">最簡單的一顆：一個控制器、一份容量。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.8.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.8.2, Figure 86, 文件頁 126, PDF 頁 152</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base86-2">Base86-2</span><span class="paragraph-text">先看懂這張，後面幾張都是在這上面多加東西。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-storage">欄位、條件與相關細節：從邏輯空間連到實際容量組織 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-087 -->
 <article class="field-note" id="figure-BASE3-FIG-087"><h4>Base Figure 87 · Vertically-Organized NVM Subsystem</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-087-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base87-1">Base87-1</span><span class="paragraph-text">垂直組織的範例強調沿層級追蹤容量。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.8.2.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.8.2.2, Figure 87, 文件頁 127, PDF 頁 153</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base87-2">Base87-2</span><span class="paragraph-text">從 namespace 向上追到集合和 subsystem，逐層確認數值代表配置量還是可用量，不直接把不同層的欄位相減。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base87-1">Base87-1</span><span class="paragraph-text">容量一層包一層：整顆、一群、一個 Set、一個 namespace。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.8.2.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.8.2.2, Figure 87, 文件頁 127, PDF 頁 153</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base87-2">Base87-2</span><span class="paragraph-text">從 namespace 往外看，每一層的「還剩多少」都不同，不能拿來互相加減。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-storage">欄位、條件與相關細節：從邏輯空間連到實際容量組織 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-088 -->
 <article class="field-note" id="figure-BASE3-FIG-088"><h4>Base Figure 88 · Horizontally-Organized Dual NAND NVM Subsystem</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-088-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base88-1">Base88-1</span><span class="paragraph-text">雙 NAND 配置展示不同儲存資源如何組成 subsystem。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.8.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.8.2.3, Figure 88, 文件頁 128, PDF 頁 154</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base88-2">Base88-2</span><span class="paragraph-text">圖中有兩組 NAND，不代表對主機一定呈現兩個相同大小的 namespace；先追實際對應關係。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base88-1">Base88-1</span><span class="paragraph-text">兩組儲存晶片，可以有不同的分法。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.8.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.8.2.3, Figure 88, 文件頁 128, PDF 頁 154</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base88-2">Base88-2</span><span class="paragraph-text">裡面有兩組，主機看到的不一定是兩顆，要看怎麼設定。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-storage">欄位、條件與相關細節：從邏輯空間連到實際容量組織 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-089 -->
 <article class="field-note" id="figure-BASE3-FIG-089"><h4>Base Figure 89 · Capacity Information Field Usage</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-089-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base89-1">Base89-1</span><span class="paragraph-text">容量欄位的意義取決於 subsystem 或 Endurance Group 層級。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.8.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.8.3, Figure 89, 文件頁 129, PDF 頁 155</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base89-2">Base89-2</span><span class="paragraph-text">TNVMCAP 與 UNVMCAP 描述整體容量及未配置量；要比較某個 Endurance Group，則使用相應群組欄位。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base89-1">Base89-1</span><span class="paragraph-text">容量有好幾格，有的說整顆，有的說其中一群。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.8.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.8.3, Figure 89, 文件頁 129, PDF 頁 155</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base89-2">Base89-2</span><span class="paragraph-text">整顆還剩 1 TB，但是你要用的那一群可能已經滿了。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-storage">欄位、條件與相關細節：從邏輯空間連到實際容量組織 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-065 -->
 <article class="field-note" id="figure-BASE3-FIG-065"><h4>Base Figure 65 · NSID Types and Relationship to Namespace</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-065-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base65-1">Base65-1</span><span class="paragraph-text">有效 NSID 還要區分是否已配置及是否附加到控制器。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.2.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.2.1, Figure 65, 文件頁 78-79, PDF 頁 104-105</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base65-2">Base65-2</span><span class="paragraph-text">NSID 3 在有效範圍內卻尚未建立 namespace 時屬 unallocated；已建立但未附加到控制器 A 時，對 A 仍是 inactive。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base65-1">Base65-1</span><span class="paragraph-text">一個 namespace 編號有幾種狀態：不可能有、還沒建立、建立了但沒接上、可以用。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.2.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.2.1, Figure 65, 文件頁 78-79, PDF 頁 104-105</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base65-2">Base65-2</span><span class="paragraph-text">編號 3 在範圍內，但還沒建立。編號 4 建立了，可是沒接到這個控制器。兩個都不能讀寫，原因不同。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-objects">欄位、條件與相關細節：識別物件與識別存取路徑 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-066 -->
 <article class="field-note" id="figure-BASE3-FIG-066"><h4>Base Figure 66 · NSID Types</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-066-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base66-1">Base66-1</span><span class="paragraph-text">NSID 分類圖把數值範圍、配置狀態與附加關係分成不同層。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.2.1.5</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.2.1.5, Figure 66, 文件頁 79, PDF 頁 105</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base66-2">Base66-2</span><span class="paragraph-text">若 NN＝8，NSID 9 屬 invalid；NSID 3 可能 valid 但 inactive。兩者都不能直接作正常資料存取，原因卻不同。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base66-1">Base66-1</span><span class="paragraph-text">這張圖把編號的狀態畫成幾個圈圈，一層包一層。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.2.1.5</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.2.1.5, Figure 66, 文件頁 79, PDF 頁 105</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base66-2">Base66-2</span><span class="paragraph-text">裝置最多到 8 號。填 9 是「不可能有」，填 3 可能是「有這個編號，但現在用不到」。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-objects">欄位、條件與相關細節：識別物件與識別存取路徑 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-067 -->
 <article class="field-note" id="figure-BASE3-FIG-067"><h4>Base Figure 67 · NVM Sets and Associated Namespaces</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-067-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base67-1">Base67-1</span><span class="paragraph-text">namespace 與 NVM Set 的對應說明容量集合的歸屬。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.2.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.2.2, Figure 67, 文件頁 81, PDF 頁 107</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base67-2">Base67-2</span><span class="paragraph-text">選一個 namespace 沿圖找到 NVM Set，再看相鄰 namespace 是否同屬該集合，不能只用 NSID 相近推論關係。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base67-1">Base67-1</span><span class="paragraph-text">這張圖說每個 namespace 放在哪個 Set 裡。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.2.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.2.2, Figure 67, 文件頁 81, PDF 頁 107</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base67-2">Base67-2</span><span class="paragraph-text">編號 1 和 2 相鄰，不表示在同一個 Set。照線找才知道。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-storage">欄位、條件與相關細節：從邏輯空間連到實際容量組織 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-068 -->
 <article class="field-note" id="figure-BASE3-FIG-068"><h4>Base Figure 68 · NVM Set Aware Admin Commands</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-068-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base68-1">Base68-1</span><span class="paragraph-text">NVM Set aware 命令需要理解其集合層級作用範圍。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.2.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.2.2, Figure 68, 文件頁 81, PDF 頁 107</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base68-2">Base68-2</span><span class="paragraph-text">命令作用於某個 NVM Set 時，先辨識該集合包含的 namespace；不要以單一 NSID 的效果代表全部集合。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base68-1">Base68-1</span><span class="paragraph-text">有些命令是對一整個 Set，不是對一個 namespace。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.2.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.2.2, Figure 68, 文件頁 81, PDF 頁 107</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base68-2">Base68-2</span><span class="paragraph-text">對一個 Set 下命令，裡面的每個 namespace 都會受影響。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-storage">欄位、條件與相關細節：從邏輯空間連到實際容量組織 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-069 -->
 <article class="field-note" id="figure-BASE3-FIG-069"><h4>Base Figure 69 · NVM Sets and Associated Namespaces</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-069-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base69-1">Base69-1</span><span class="paragraph-text">另一種 NVM Set 配置用來比較 namespace 如何分布。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.2.3, Figure 69, 文件頁 83, PDF 頁 109</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base69-2">Base69-2</span><span class="paragraph-text">把 Figure 67 與這張圖的 namespace 歸屬並排看，重點是關係改變，而不是方塊畫得比較大就有較多容量。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base69-1">Base69-1</span><span class="paragraph-text">另一種安排：同樣的 namespace，分到不同的 Set。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.2.3, Figure 69, 文件頁 83, PDF 頁 109</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base69-2">Base69-2</span><span class="paragraph-text">和 Figure 67 並排看，改變的是誰在哪裡。格子畫得大，不表示容量大。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-storage">欄位、條件與相關細節：從邏輯空間連到實際容量組織 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-070 -->
 <article class="field-note" id="figure-BASE3-FIG-070"><h4>Base Figure 70 · Flexible Data Placement Logical View of Non-Volatile Storage</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-070-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base70-1">Base70-1</span><span class="paragraph-text">FDP 邏輯視圖把資料放置與回收資源分開表達。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>FDP</dt><dd>Flexible Data Placement。寫入時由主機指定放在一起的資料，減少裝置內部搬移。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §3.2.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.2.4, Figure 70, 文件頁 85, PDF 頁 111</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base70-2">Base70-2</span><span class="paragraph-text">主機選擇放置識別碼後，沿圖追到對應回收群組和資源；namespace 的 LBA 不會因此直接變成 NAND 實體位址。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base70-1">Base70-1</span><span class="paragraph-text">主機說資料要和誰放在一起，裝置決定真正放在哪一塊。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.2.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.2.4, Figure 70, 文件頁 85, PDF 頁 111</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base70-2">Base70-2</span><span class="paragraph-text">主機選了一種放法，namespace 裡的位置不會變，也看不到晶片上真正的位置。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-storage">欄位、條件與相關細節：從邏輯空間連到實際容量組織 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-071 -->
 <article class="field-note" id="figure-BASE3-FIG-071"><h4>Base Figure 71 · Example 1 Domain Structure</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-071-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base71-1">Base71-1</span><span class="paragraph-text">Domain 圖說明 subsystem 內可分開考慮的範圍。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.2.5.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.2.5.1, Figure 71, 文件頁 86, PDF 頁 112</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base71-2">Base71-2</span><span class="paragraph-text">某個 domain 的事件或資源資訊，不能直接當成其他 domain 同步發生；先沿圖確認物件所屬。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base71-1">Base71-1</span><span class="paragraph-text">大的裝置可以分成幾個區域，叫 domain，各有自己的資源。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.2.5.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.2.5.1, Figure 71, 文件頁 86, PDF 頁 112</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base71-2">Base71-2</span><span class="paragraph-text">一個 domain 出事，不代表其他的也出事。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-objects">欄位、條件與相關細節：識別物件與識別存取路徑 →</a></div></article>
 </details>
 <details open class="figure-reading-group" id="reading-lifecycle"><summary>圖表組 05 · 關機、重設，和「你還在嗎」 · 6 張圖表</summary>
@@ -751,22 +751,22 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASE3-FIG-043 -->
 <article class="field-note" id="figure-BASE3-FIG-043"><h4>Base Figure 43 · Offset 20h: NSSR - NVM Subsystem Reset</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-043-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base43-1">Base43-1</span><span class="paragraph-text">NSSR 觸發的是 subsystem 層級重設。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.6, Figure 43, 文件頁 66, PDF 頁 92</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base43-2">Base43-2</span><span class="paragraph-text">若多個控制器屬於同一 subsystem，評估 NSSR 時要考慮整體影響，不能把它當成單一 I/O queue 的重設。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base43-1">Base43-1</span><span class="paragraph-text">NSSR 是重設整個裝置，不是只重設一個控制器。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.6, Figure 43, 文件頁 66, PDF 頁 92</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base43-2">Base43-2</span><span class="paragraph-text">同一個裝置有兩台主機在用。一台按下去，另一台也會受影響。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-initialization">欄位、條件與相關細節：能力、主機設定與控制器狀態的往返 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-056 -->
 <article class="field-note" id="figure-BASE3-FIG-056"><h4>Base Figure 56 · Offset 64h: NSSD - NVM Subsystem Shutdown</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-056-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base56-1">Base56-1</span><span class="paragraph-text">NSSD 用於要求 NVM subsystem shutdown。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.19</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.19, Figure 56, 文件頁 72, PDF 頁 98</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base56-2">Base56-2</span><span class="paragraph-text">單一控制器的 CC.SHN 與 subsystem 的 NSSD 影響對象不同；先決定要關閉哪一層，再使用相應機制。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base56-1">Base56-1</span><span class="paragraph-text">NSSD 是要求整個裝置關機。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.1.4.19</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.1.4.19, Figure 56, 文件頁 72, PDF 頁 98</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base56-2">Base56-2</span><span class="paragraph-text">CC 裡的關機只關一個控制器，這個關的是全部。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-initialization">欄位、條件與相關細節：能力、主機設定與控制器狀態的往返 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-084 -->
 <article class="field-note" id="figure-BASE3-FIG-084"><h4>Base Figure 84 · Admin Commands Permitted to Return a Status Code of Admin Command Media Not</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-084-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base84-1">Base84-1</span><span class="paragraph-text">部分 Admin 命令在媒體尚未 ready 時有特定回覆規則。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.5.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.5.3, Figure 84, 文件頁 110-111, PDF 頁 136-137</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base84-2">Base84-2</span><span class="paragraph-text">控制器介面 ready 與媒體能處理某種命令可能是不同階段；先看 ready 模式，再查這張表對該命令的規定。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base84-1">Base84-1</span><span class="paragraph-text">控制器好了，但存資料的部分還沒好的時候，有些命令會先被拒絕。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.5.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.5.3, Figure 84, 文件頁 110-111, PDF 頁 136-137</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base84-2">Base84-2</span><span class="paragraph-text">剛開機就讀韌體紀錄，可能得到「媒體還沒好」。等一下再送就好。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-support">欄位、條件與相關細節：支援表的列、欄與註腳必須一起讀 →</a></div></article>
 <section class="field-guide" id="fields-base-lifetime"><h4 id="fields-heading-base-lifetime">先界定事件影響的範圍，再看狀態如何保留</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="06.17">06.17.</span><span class="paragraph-text">Reset、shutdown、power cycle 與逾時偵測是不同事件。圖中的前後狀態要配合受影響的控制器或 subsystem 範圍閱讀。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>power cycle</dt><dd>斷電之後再上電；只重設控制器不算。</dd></div></dl>
@@ -777,22 +777,22 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASE3-FIG-085 -->
 <article class="field-note" id="figure-BASE3-FIG-085"><h4>Base Figure 85 · Shutdown Processing Interactions</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-085-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base85-1">Base85-1</span><span class="paragraph-text">Shutdown 圖把主機要求與控制器處理的互動串起來。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.6, Figure 85, 文件頁 113, PDF 頁 139</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base85-2">Base85-2</span><span class="paragraph-text">主機提出 shutdown 後，沿狀態回報等待完成，不能把「已送出要求」當成「可以立刻切斷電源」。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base85-1">Base85-1</span><span class="paragraph-text">關機要一來一往：主機要求，控制器做完回報，才能斷電。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.6, Figure 85, 文件頁 113, PDF 頁 139</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base85-2">Base85-2</span><span class="paragraph-text">主機說要關機，馬上切斷電源，還在快取裡的資料可能就不見了。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-lifetime">欄位、條件與相關細節：先界定事件影響的範圍，再看狀態如何保留 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-090 -->
 <article class="field-note" id="figure-BASE3-FIG-090"><h4>Base Figure 90 · Detecting Timeout Takes up to 2 * KATT</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-090-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base90-1">Base90-1</span><span class="paragraph-text">Keep Alive timeout 的偵測延遲受計時觀察時點影響。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.9.4.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.9.4.1, Figure 90, 文件頁 133, PDF 頁 159</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base90-2">Base90-2</span><span class="paragraph-text">一次更新剛好落在計時檢查前後，可能造成不同的偵測時刻；圖說明為何不能把 KATT 直接當成精確偵測時間。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base90-1">Base90-1</span><span class="paragraph-text">主機要定期報平安。裝置發現主機不見，會比設定的時間晚一點。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.9.4.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.9.4.1, Figure 90, 文件頁 133, PDF 頁 159</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base90-2">Base90-2</span><span class="paragraph-text">設定 10 秒，主機剛報完平安就斷線。裝置可能要接近 20 秒才發現，因為它隔一段時間才檢查一次。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-lifetime">欄位、條件與相關細節：先界定事件影響的範圍，再看狀態如何保留 →</a></div></article>
 
 <!-- figure-table:BASE3-FIG-091 -->
 <article class="field-note" id="figure-BASE3-FIG-091"><h4>Base Figure 91 · Example Privileged Action Admin Commands</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE3-FIG-091-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base91-1">Base91-1</span><span class="paragraph-text">Privileged action 可能影響其他控制器或主機使用的狀態。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.10</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.10, Figure 91, 文件頁 135, PDF 頁 161</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base91-2">Base91-2</span><span class="paragraph-text">韌體切換或 namespace 配置變更不一定只影響送出命令的程序；先確認作用範圍，再談協調需求。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base91-1">Base91-1</span><span class="paragraph-text">有些動作會影響別的主機，不是只影響自己。</span></p><details class="source-note"><summary>來源：Base 2.4 §3.10</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §3.10, Figure 91, 文件頁 135, PDF 頁 161</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base91-2">Base91-2</span><span class="paragraph-text">更新韌體、刪掉 namespace，別的主機也會受影響，要先講好。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-support">欄位、條件與相關細節：支援表的列、欄與註腳必須一起讀 →</a></div></article>
 </details>
 <!-- claim:BASE3-NAMESPACE -->

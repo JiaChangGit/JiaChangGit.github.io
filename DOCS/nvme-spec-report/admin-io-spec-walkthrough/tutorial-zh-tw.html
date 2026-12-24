@@ -848,8 +848,8 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:ADMINIO-BASE-FIG-337 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-337"><h4>Base Figure 337 · Command Set Identifiers</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-337-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base337-1">Base337-1</span><span class="paragraph-text">CSI 指定 namespace 使用哪一套 I/O Command Set。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.14.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.14.1, Figure 337, 文件頁 340, PDF 頁 366</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base337-2">Base337-2</span><span class="paragraph-text">CSI＝00h 對應 NVM Command Set；這個數值不是 NSID，也不是某個 Read 操作碼。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base337-1">Base337-1</span><span class="paragraph-text">這張表說每一種命令集的編號。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.14.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.14.1, Figure 337, 文件頁 340, PDF 頁 366</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base337-2">Base337-2</span><span class="paragraph-text">0 是 NVM 命令集，也就是一般的 SSD。它不是 namespace 編號。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-identify-request">欄位、條件與相關細節：Identify 的結構選擇與目標選擇 →</a></div></article>
 <section class="field-guide" id="fields-adminio-controller"><h4 id="fields-heading-adminio-controller">把 Identify Controller 的長表分成能力群組</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="31.06">31.06.</span><span class="paragraph-text">同一個 4096-byte 結構包含多種能力，按要完成的工作分組看；能力和當前設定分開，保留欄位不當成支援證據。</span></p>
@@ -874,8 +874,8 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:ADMINIO-BASE-FIG-340 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-340"><h4>Base Figure 340 · Identify – Power State Descriptor Data Structure</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-340-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base340-1">Base340-1</span><span class="paragraph-text">Power State Descriptor 同時描述功率、性能特性及進出延遲。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.14.2.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.14.2.1, Figure 340, 文件頁 384-386, PDF 頁 410-412</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base340-2">Base340-2</span><span class="paragraph-text">低功率狀態可能有較長 EXLAT；挑選省電狀態時，不能只比較 MP 而忽略下一次 I/O 等待多久。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base340-1">Base340-1</span><span class="paragraph-text">每一種省電狀態的說明：最多耗多少電、進去和出來要多久。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.14.2.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.14.2.1, Figure 340, 文件頁 384-386, PDF 頁 410-412</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base340-2">Base340-2</span><span class="paragraph-text">越省電，醒來通常越慢。只看耗電，下一次讀取可能要等很久。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-controller">欄位、條件與相關細節：把 Identify Controller 的長表分成能力群組 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-341 -->
@@ -921,8 +921,8 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:ADMINIO-BASE-FIG-346 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-346"><h4>Base Figure 346 · Identify – I/O Command Set Independent Identify Namespace Data Structure</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-346-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base346-1">Base346-1</span><span class="paragraph-text">與命令集無關的 Identify Namespace 提供共享、屬性與路徑相關資訊。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.14.2.8</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.14.2.8, Figure 346, 文件頁 391-394, PDF 頁 417-420</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base346-2">Base346-2</span><span class="paragraph-text">先知道某 NSID 對應的 namespace 是否共享，再解釋控制器間的存取關係；LBA 資料大小則仍需命令集專屬格式資訊。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base346-1">Base346-1</span><span class="paragraph-text">namespace 的共通資料：能不能共用、放在哪一群空間。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.14.2.8</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.14.2.8, Figure 346, 文件頁 391-394, PDF 頁 417-420</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base346-2">Base346-2</span><span class="paragraph-text">想知道每個 block 多大，不在這裡，要看命令集自己的那一份。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-identify-lists">欄位、條件與相關細節：識別描述子、資源清單與格式清單有不同形狀 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-349 -->
@@ -1786,43 +1786,43 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:ADMINIO-BASE-FIG-442 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-442"><h4>Base Figure 442 · Namespace Attachment – Data Pointer</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-442-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base442-1">Base442-1</span><span class="paragraph-text">Attachment 的 DPTR 指向要附加或分離的控制器清單。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.24</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.24, Figure 442, 文件頁 445, PDF 頁 471</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base442-2">Base442-2</span><span class="paragraph-text">NSID＝3、清單只有控制器 A，表示改變 namespace 3 與 A 的關係，不是建立新的 namespace 3。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base442-1">Base442-1</span><span class="paragraph-text">這一格指出一份控制器的清單，說要把 namespace 接到誰。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.24</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.24, Figure 442, 文件頁 445, PDF 頁 471</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base442-2">Base442-2</span><span class="paragraph-text">選 3 號 namespace，清單寫控制器 A。意思是把 3 號接到 A，不是建立 3 號。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-base-namespace">欄位、條件與相關細節：建立資料物件與建立存取關係 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-443 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-443"><h4>Base Figure 443 · Namespace Attachment – Command Dword 10</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-443-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base443-1">Base443-1</span><span class="paragraph-text">Attachment 的 SEL 選擇 Attach 或 Detach。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.24</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.24, Figure 443, 文件頁 445, PDF 頁 471</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base443-2">Base443-2</span><span class="paragraph-text">SEL＝0h 建立附加關係，SEL＝1h 移除關係；Detach 不會像 Delete 一樣刪除 namespace 物件。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base443-1">Base443-1</span><span class="paragraph-text">0 是接上，1 是拿掉。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.24</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.24, Figure 443, 文件頁 445, PDF 頁 471</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base443-2">Base443-2</span><span class="paragraph-text">拿掉之後，namespace 和資料都還在，只是這個控制器看不到了。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-base-namespace">欄位、條件與相關細節：建立資料物件與建立存取關係 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-444 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-444"><h4>Base Figure 444 · Namespace Attachment – Command Specific Status Values</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-444-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base444-1">Base444-1</span><span class="paragraph-text">Attachment 狀態描述附加關係、控制器清單與限制是否成立。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.24.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.24.1, Figure 444, 文件頁 445, PDF 頁 471</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base444-2">Base444-2</span><span class="paragraph-text">「已經附加」與「清單中的控制器不合法」是不同問題；先看是哪一個關係或輸入不符合要求。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base444-1">Base444-1</span><span class="paragraph-text">接上或拿掉時可能遇到的錯誤。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.24.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.24.1, Figure 444, 文件頁 445, PDF 頁 471</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base444-2">Base444-2</span><span class="paragraph-text">「已經接上了」和「沒有這個控制器」都會失敗，但是要改的地方不同。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-base-namespace">欄位、條件與相關細節：建立資料物件與建立存取關係 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-445 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-445"><h4>Base Figure 445 · Namespace Management – Data Pointer</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-445-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base445-1">Base445-1</span><span class="paragraph-text">Namespace Create 的 DPTR 指向 4096-byte 建立資料。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.25</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.25, Figure 445, 文件頁 446, PDF 頁 472</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base445-2">Base445-2</span><span class="paragraph-text">主機想建立新 namespace，將容量和格式放在 payload，DPTR 只提供 payload 的位置；不是提供未來 namespace 的資料位址。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base445-1">Base445-1</span><span class="paragraph-text">建立 namespace 的要求放在主機記憶體，這一格說在哪裡。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.25</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.25, Figure 445, 文件頁 446, PDF 頁 472</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base445-2">Base445-2</span><span class="paragraph-text">容量、格式都寫在那 4096 bytes 裡，不是寫在命令裡。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-base-namespace">欄位、條件與相關細節：建立資料物件與建立存取關係 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-446 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-446"><h4>Base Figure 446 · Namespace Management – Command Dword 10</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-446-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base446-1">Base446-1</span><span class="paragraph-text">CDW10 的 SEL 選擇建立、刪除或還原預設 namespace 配置。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.25</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.25, Figure 446, 文件頁 446-447, PDF 頁 472-473</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base446-2">Base446-2</span><span class="paragraph-text">Create 用 SEL＝0h，Delete 用 1h，Restore Default 用 2h；bits 3:0 放選擇值，bits 31:4 保留。Delete 的目標另由 NSID 指定。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base446-1">Base446-1</span><span class="paragraph-text">這一格選建立、刪除，或是恢復成出廠的安排。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.25</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.25, Figure 446, 文件頁 446-447, PDF 頁 472-473</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base446-2">Base446-2</span><span class="paragraph-text">0 是建立，1 是刪除，2 是恢復。要刪哪一個，寫在 NSID，不是這裡。bits 31:4 保留。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-base-namespace">欄位、條件與相關細節：建立資料物件與建立存取關係 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-447 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-447"><h4>Base Figure 447 · Namespace Management – Command Dword 11</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-447-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base447-1">Base447-1</span><span class="paragraph-text">CDW11 的 CSI 只在 Create 時指定新 namespace 的命令集。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.25</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.25, Figure 447, 文件頁 447, PDF 頁 473</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base447-2">Base447-2</span><span class="paragraph-text">建立 NVM namespace 時，SEL＝0h 且 CSI＝00h；CSI 位於 bits 31:24。Delete 或 Restore 時此欄位保留，不能用來指定 namespace 編號。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base447-1">Base447-1</span><span class="paragraph-text">建立的時候，選新的 namespace 用哪一套命令集。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.25</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.25, Figure 447, 文件頁 447, PDF 頁 473</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base447-2">Base447-2</span><span class="paragraph-text">一般的 SSD 填 0。刪除或恢復的時候，這一格保留。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-base-namespace">欄位、條件與相關細節：建立資料物件與建立存取關係 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-448 -->
@@ -1835,15 +1835,15 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:ADMINIO-BASE-FIG-449 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-449"><h4>Base Figure 449 · Namespace Management – Command Specific Status Values</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-449-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base449-1">Base449-1</span><span class="paragraph-text">Create 失敗原因可能是格式、容量或識別碼資源，而非同一種空間不足。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.25.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.25.2, Figure 449, 文件頁 448, PDF 頁 474</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base449-2">Base449-2</span><span class="paragraph-text">還有未配置 bytes，卻已用完允許的 namespace 數量時，仍可能無法建立；NSID Unavailable 與 Insufficient Capacity 要分開。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base449-1">Base449-1</span><span class="paragraph-text">建立失敗有好幾種原因，不一定是空間不夠。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.25.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.25.2, Figure 449, 文件頁 448, PDF 頁 474</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base449-2">Base449-2</span><span class="paragraph-text">空間還有，但是個數已經到上限，一樣建立不了。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-base-namespace">欄位、條件與相關細節：建立資料物件與建立存取關係 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-450 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-450"><h4>Base Figure 450 · Namespace Management – Completion Queue Entry Dword 0</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-450-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base450-1">Base450-1</span><span class="paragraph-text">Create 成功後 CQE DW0 回傳控制器分配的新 NSID。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.25.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.25.2, Figure 450, 文件頁 448, PDF 頁 474</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base450-2">Base450-2</span><span class="paragraph-text">回傳 NSID＝3 表示 namespace 3 已建立，主機還要透過 Attachment 附加到控制器，才能依該控制器的存取路徑使用它。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base450-1">Base450-1</span><span class="paragraph-text">建立成功，新的編號會寫在結果裡。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.25.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.25.2, Figure 450, 文件頁 448, PDF 頁 474</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base450-2">Base450-2</span><span class="paragraph-text">結果寫 3，就是建立了 3 號。還要把它接到控制器，才能用。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-base-namespace">欄位、條件與相關細節：建立資料物件與建立存取關係 →</a></div></article>
 <section class="field-guide" id="fields-adminio-nvm-namespace-payload"><h4 id="fields-heading-adminio-nvm-namespace-payload">把建立資料、格式能力與資源配置逐項配對</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="31.35">31.35.</span><span class="paragraph-text">NVM Figure 134 列出主機在 Create 時提出的設定；Figure 123 與 Figure 127 提供欄位語意及格式能力。這些結構需要對照閱讀，但不是三份可以相加的建立 buffer。</span></p>
@@ -1928,22 +1928,22 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:ADMINIO-BASE-FIG-197 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-197"><h4>Base Figure 197 · Get Features – Data Pointer</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-197-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base197-1">Base197-1</span><span class="paragraph-text">Get Features 的 DPTR 是需要資料結構時的回傳位置。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.12</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12, Figure 197, 文件頁 209, PDF 頁 235</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base197-2">Base197-2</span><span class="paragraph-text">查詢一個會回傳資料 buffer 的 Feature，先準備相應大小的目的空間；不是每個 Feature 都只靠 CQE DW0 回傳全部內容。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base197-1">Base197-1</span><span class="paragraph-text">有些設定的答案很長，會放到這一格指的主機記憶體。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.12</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12, Figure 197, 文件頁 209, PDF 頁 235</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base197-2">Base197-2</span><span class="paragraph-text">只有一個數字的設定，答案直接放在結果裡，不用這一格。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-features">欄位、條件與相關細節：查能力、讀取值與寫入值的區別 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-198 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-198"><h4>Base Figure 198 · Get Features – Command Dword 10</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-198-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base198-1">Base198-1</span><span class="paragraph-text">Get Features 的 FID 選功能，SEL 選要查目前值、預設值等資訊。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.12</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12, Figure 198, 文件頁 209-210, PDF 頁 235-236</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base198-2">Base198-2</span><span class="paragraph-text">查 current 與查 saved 可以回不同內容；兩次 FID 相同不表示查詢完全相同。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base198-1">Base198-1</span><span class="paragraph-text">選要問哪一個設定，還有要問現在的、預設的、存過的，或是能力。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.12</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12, Figure 198, 文件頁 209-210, PDF 頁 235-236</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base198-2">Base198-2</span><span class="paragraph-text">同一個設定，「現在的」和「存過的」可以不同。問哪一個要先想好。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-features">欄位、條件與相關細節：查能力、讀取值與寫入值的區別 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-199 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-199"><h4>Base Figure 199 · Get Features – Command Dword 14</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-199-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base199-1">Base199-1</span><span class="paragraph-text">Get Features 的 UIDX 在使用 UUID 選擇時提供索引。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.12</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12, Figure 199, 文件頁 210, PDF 頁 236</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base199-2">Base199-2</span><span class="paragraph-text">UIDX 是 UUID List 中的位置，不是把 128-bit UUID 直接塞進命令欄位；使用前先確認該索引對應誰。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base199-1">Base199-1</span><span class="paragraph-text">用來選廠商的哪一套定義，填的是清單裡的第幾個。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.12</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12, Figure 199, 文件頁 210, PDF 頁 236</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base199-2">Base199-2</span><span class="paragraph-text">填 2，是清單的第 2 個。它不是那一長串識別碼。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-features">欄位、條件與相關細節：查能力、讀取值與寫入值的區別 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-200 -->
@@ -1956,15 +1956,15 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:ADMINIO-BASE-FIG-201 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-201"><h4>Base Figure 201 · Completion Queue Entry Dword 0 when Select is set to 11b</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-201-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base201-1">Base201-1</span><span class="paragraph-text">Supported Capabilities 回覆把可修改、namespace 範圍與可保存能力分開。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.12.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12.2, Figure 201, 文件頁 212, PDF 頁 238</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base201-2">Base201-2</span><span class="paragraph-text">CHANG 表示可修改，SVBL 表示可保存；支援其中一項，不代表另一項也成立。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base201-1">Base201-1</span><span class="paragraph-text">問能力時，回來三個「是或不是」：能不能改、是不是每個 namespace 各自設定、能不能存。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.12.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12.2, Figure 201, 文件頁 212, PDF 頁 238</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base201-2">Base201-2</span><span class="paragraph-text">可以改，不代表可以存。關機後會不會留著，要看另一個 bit。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-features">欄位、條件與相關細節：查能力、讀取值與寫入值的區別 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-202 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-202"><h4>Base Figure 202 · Get Features – Command Specific Status Values</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-202-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base202-1">Base202-1</span><span class="paragraph-text">Get Features 的命令專屬錯誤指出查詢目標等要求不成立。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.12.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12.2, Figure 202, 文件頁 212, PDF 頁 238</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base202-2">Base202-2</span><span class="paragraph-text">回覆 Invalid Controller Identifier 時，應確認指定控制器識別碼，不把它解釋成 Feature 數值本身超出範圍。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base202-1">Base202-1</span><span class="paragraph-text">問設定時可能遇到的錯誤。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.12.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.12.2, Figure 202, 文件頁 212, PDF 頁 238</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base202-2">Base202-2</span><span class="paragraph-text">「控制器編號不對」，是你指定的控制器有問題，不是設定的數字填錯。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-features">欄位、條件與相關細節：查能力、讀取值與寫入值的區別 →</a></div></article>
 </details>
 <details open class="figure-reading-group" id="reading-adminio-features"><summary>圖表組 18 · 改設定 · 24 張圖表</summary>
@@ -1979,22 +1979,22 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:ADMINIO-BASE-FIG-463 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-463"><h4>Base Figure 463 · Set Features – Data Pointer</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-463-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base463-1">Base463-1</span><span class="paragraph-text">Set Features 的 DPTR 提供需要傳入的功能資料。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30, Figure 463, 文件頁 456, PDF 頁 482</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base463-2">Base463-2</span><span class="paragraph-text">設定 HMB 時傳入描述子相關資料，與單純只在 CDW11 放一個開關不同；先看該 Feature 是否使用資料 buffer。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base463-1">Base463-1</span><span class="paragraph-text">有些設定要附上一份資料，這一格說資料在主機記憶體的哪裡。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30, Figure 463, 文件頁 456, PDF 頁 482</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base463-2">Base463-2</span><span class="paragraph-text">只有一個數字的設定，不用這一格。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-features">欄位、條件與相關細節：保留的共同 Feature：控制哪一個行為 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-464 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-464"><h4>Base Figure 464 · Set Features – Command Dword 10</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-464-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base464-1">Base464-1</span><span class="paragraph-text">Set Features 的 FID 選功能，SV 表示是否要求保存。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30, Figure 464, 文件頁 457, PDF 頁 483</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base464-2">Base464-2</span><span class="paragraph-text">主機要求 SV＝1 前先確認 Feature 可保存；設定成功與重設後仍保留，是需要分別核對的行為。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base464-1">Base464-1</span><span class="paragraph-text">選要改哪一個設定，還有要不要存起來。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30, Figure 464, 文件頁 457, PDF 頁 483</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base464-2">Base464-2</span><span class="paragraph-text">想關機後還留著，要先看這個設定能不能存。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-features">欄位、條件與相關細節：保留的共同 Feature：控制哪一個行為 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-465 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-465"><h4>Base Figure 465 · Set Features – Command Dword 14</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-465-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base465-1">Base465-1</span><span class="paragraph-text">Set Features 的 UIDX 用於相應 UUID 關聯的選擇。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30, Figure 465, 文件頁 457, PDF 頁 483</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base465-2">Base465-2</span><span class="paragraph-text">若使用 UUID List 的某一項，先確認索引對應與適用規則；UIDX 不是 Set Features 的新 FID。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base465-1">Base465-1</span><span class="paragraph-text">選用廠商的哪一套定義。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30, Figure 465, 文件頁 457, PDF 頁 483</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base465-2">Base465-2</span><span class="paragraph-text">一般的設定填 0。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-features">欄位、條件與相關細節：保留的共同 Feature：控制哪一個行為 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-466 -->
@@ -2014,8 +2014,8 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:ADMINIO-BASE-FIG-468 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-468"><h4>Base Figure 468 · Power Management – Command Dword 11</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-468-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base468-1">Base468-1</span><span class="paragraph-text">Power Management 的 PS 選狀態，WH 提供工作負載提示。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.2, Figure 468, 文件頁 461, PDF 頁 487</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base468-2">Base468-2</span><span class="paragraph-text">選 PS 3 前先確認該 power state 存在；WH 描述負載特性，不會替控制器新增一個 PS 3。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base468-1">Base468-1</span><span class="paragraph-text">這一格選要進哪一種省電狀態，還可以告訴裝置工作的特性。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.2, Figure 468, 文件頁 461, PDF 頁 487</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base468-2">Base468-2</span><span class="paragraph-text">填 3 之前，先看裝置有沒有第 3 種。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-features">欄位、條件與相關細節：保留的共同 Feature：控制哪一個行為 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-469 -->
@@ -2028,8 +2028,8 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:ADMINIO-BASE-FIG-470 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-470"><h4>Base Figure 470 · Temperature Threshold – Command Dword 11</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-470-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base470-1">Base470-1</span><span class="paragraph-text">溫度門檻要同時指定感測器、方向、門檻值與遲滯。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.3.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.3.1, Figure 470, 文件頁 463-464, PDF 頁 489-490</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base470-2">Base470-2</span><span class="paragraph-text">對同一感測器設定高溫門檻與低溫門檻時，THSEL 不同；不能只用一個 TMPTH 數值描述兩種觸發條件。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base470-1">Base470-1</span><span class="paragraph-text">設定溫度警告：哪個感測器、太熱還是太冷、幾度、要降多少才算恢復。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.3.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.3.1, Figure 470, 文件頁 463-464, PDF 頁 489-490</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base470-2">Base470-2</span><span class="paragraph-text">太熱和太冷是兩個設定，要分兩次做。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-features">欄位、條件與相關細節：保留的共同 Feature：控制哪一個行為 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-471 -->
@@ -2056,36 +2056,36 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:ADMINIO-BASE-FIG-474 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-474"><h4>Base Figure 474 · Asynchronous Event Configuration – Command Dword 11</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-474-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base474-1">Base474-1</span><span class="paragraph-text">Asynchronous Event Configuration 各 bit 選擇對應的通知類別。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.6, Figure 474, 文件頁 466-468, PDF 頁 492-494</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base474-2">Base474-2</span><span class="paragraph-text">主機啟用本篇需要的通知時，只設定對應的事件 bit；一種通知已啟用，不會自動啟用其他通知。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base474-1">Base474-1</span><span class="paragraph-text">每個 bit 是一種通知，1 是要，0 是不要。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.6, Figure 474, 文件頁 466-468, PDF 頁 492-494</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base474-2">Base474-2</span><span class="paragraph-text">只打開需要的。打開一種，其他的不會跟著打開。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-features">欄位、條件與相關細節：保留的共同 Feature：控制哪一個行為 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-475 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-475"><h4>Base Figure 475 · Autonomous Power State Transition – Command Dword 11</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-475-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base475-1">Base475-1</span><span class="paragraph-text">APSTE 控制是否啟用自動 power state 轉換。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.7</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.7, Figure 475, 文件頁 468, PDF 頁 494</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base475-2">Base475-2</span><span class="paragraph-text">主機準備好 APST 表之後才啟用 APSTE；開關本身不包含「閒置多久、轉去哪個 state」的完整策略。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base475-1">Base475-1</span><span class="paragraph-text">自動省電的總開關。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.7</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.7, Figure 475, 文件頁 468, PDF 頁 494</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base475-2">Base475-2</span><span class="paragraph-text">這裡只有開和關。閒置多久、進哪一種省電狀態，寫在下一張表。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-features">欄位、條件與相關細節：保留的共同 Feature：控制哪一個行為 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-476 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-476"><h4>Base Figure 476 · Autonomous Power State Transition Data Structure</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-476-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base476-1">Base476-1</span><span class="paragraph-text">APST 表按目前 power state 索引到各自的轉換項目。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.7</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.7, Figure 476, 文件頁 469, PDF 頁 495</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base476-2">Base476-2</span><span class="paragraph-text">有 32 個 entries、每個 8 bytes，共 256 bytes；第 3 個 state 的 entry 不等於「下一個一定轉去 state 3」。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base476-1">Base476-1</span><span class="paragraph-text">自動省電的規則表。每一種狀態一筆，說接下來要去哪裡。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.7</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.7, Figure 476, 文件頁 469, PDF 頁 495</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base476-2">Base476-2</span><span class="paragraph-text">一共 32 筆，每筆 8 bytes。第 3 筆是「現在在狀態 3 的話怎麼辦」，不是「去狀態 3」。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-features">欄位、條件與相關細節：保留的共同 Feature：控制哪一個行為 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-477 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-477"><h4>Base Figure 477 · Autonomous Power State Transition Data Structure Entry</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-477-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base477-1">Base477-1</span><span class="paragraph-text">APST entry 把閒置等待時間 ITPT 與目標 state ITPS 分開編碼。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.7</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.7, Figure 477, 文件頁 469, PDF 頁 495</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base477-2">Base477-2</span><span class="paragraph-text">ITPT＝2000 ms、ITPS＝3 時，低 Dword 為 (2000&lt;&lt;8)＋(3&lt;&lt;3)＝0007D018h；時間在 bits 31:8，state 在 bits 7:3。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base477-1">Base477-1</span><span class="paragraph-text">每一筆寫兩件事：閒置多久、進哪一種狀態。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.7</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.7, Figure 477, 文件頁 469, PDF 頁 495</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base477-2">Base477-2</span><span class="paragraph-text">閒置 2 秒，就進狀態 3。時間的單位是千分之一秒，填 2000。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-features">欄位、條件與相關細節：保留的共同 Feature：控制哪一個行為 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-478 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-478"><h4>Base Figure 478 · Interactions between APSTE and NOPPME</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-478-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base478-1">Base478-1</span><span class="paragraph-text">APST 與 NOPPME 的互動取決於進入狀態的方式。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.7</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.7, Figure 478, 文件頁 469, PDF 頁 495</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base478-2">Base478-2</span><span class="paragraph-text">主機直接指定非操作狀態，與 APST timer 自動進入同名狀態，可能有不同背景處理規則；按表中進入方式讀對应列。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base478-1">Base478-1</span><span class="paragraph-text">進入省電狀態的方式不同，裝置可以在背後做的事也不同。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.7</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.7, Figure 478, 文件頁 469, PDF 頁 495</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base478-2">Base478-2</span><span class="paragraph-text">主機叫它進去，和它自己閒置進去，規則不一樣，要照表看是哪一種。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-features">欄位、條件與相關細節：保留的共同 Feature：控制哪一個行為 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-479 -->
@@ -2105,15 +2105,15 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:ADMINIO-BASE-FIG-482 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-482"><h4>Base Figure 482 · HCTM – Command Dword 11</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-482-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base482-1">Base482-1</span><span class="paragraph-text">HCTM 用 TMT1 與 TMT2 指定兩個熱管理門檻。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>HCTM</dt><dd>Host Controlled Thermal Management。主機給兩個溫度，控制器到了就自己降速降溫。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.10</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.10, Figure 482, 文件頁 472, PDF 頁 498</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base482-2">Base482-2</span><span class="paragraph-text">先標出兩個門檻在溫度軸上的順序，再看進入與解除條件；不能把 TMT2 當成第二個感測器編號。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base482-1">Base482-1</span><span class="paragraph-text">兩個溫度：到第一個開始放慢，到第二個放得更慢。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.10</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.10, Figure 482, 文件頁 472, PDF 頁 498</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base482-2">Base482-2</span><span class="paragraph-text">第二個不是第二個感測器，是比較高的那條線。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-features">欄位、條件與相關細節：保留的共同 Feature：控制哪一個行為 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-483 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-483"><h4>Base Figure 483 · Non-Operational Power State Config – Command Dword 11</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-483-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base483-1">Base483-1</span><span class="paragraph-text">NOPPME 控制非操作 power state 下的相應行為許可。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.11</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.11, Figure 483, 文件頁 472-473, PDF 頁 498-499</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base483-2">Base483-2</span><span class="paragraph-text">允許某些背景行為，不代表該狀態因此變成一般可處理 I/O 的操作狀態；仍要看 power state 定義。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base483-1">Base483-1</span><span class="paragraph-text">省電的時候，裝置能不能偶爾多用一點電做自己的事。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.11</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.11, Figure 483, 文件頁 472-473, PDF 頁 498-499</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base483-2">Base483-2</span><span class="paragraph-text">允許，也不表示它在省電時可以處理讀寫。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-features">欄位、條件與相關細節：保留的共同 Feature：控制哪一個行為 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-494 -->
@@ -2217,64 +2217,64 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:ADMINIO-BASE-FIG-545 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-545"><h4>Base Figure 545 · Host Memory Buffer – Command Dword 11</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-545-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base545-1">Base545-1</span><span class="paragraph-text">HMB 控制欄位分別表示啟用、記憶體返回及相關要求。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 545, 文件頁 516-517, PDF 頁 542-543</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base545-2">Base545-2</span><span class="paragraph-text">EHM 啟用 HMB，MR 涉及先前記憶體返回的情境；兩個 bit 不是「新記憶體地址」與「舊地址」的編碼。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base545-1">Base545-1</span><span class="paragraph-text">借記憶體給裝置用的開關，還有是不是還回同一塊。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 545, 文件頁 516-517, PDF 頁 542-543</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base545-2">Base545-2</span><span class="paragraph-text">EHM 是開或關。MR 是說「這塊你以前用過，內容沒有動」。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-hmb">欄位、條件與相關細節：描述記憶體清單與交接使用權 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-546 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-546"><h4>Base Figure 546 · Host Memory Buffer – Command Dword 12</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-546-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base546-1">Base546-1</span><span class="paragraph-text">HMB 的 HSIZE 以控制器設定的記憶體頁大小計算。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 546, 文件頁 517, PDF 頁 543</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base546-2">Base546-2</span><span class="paragraph-text">CC.MPS 對應 4096 bytes、HSIZE＝16 時，提供 65536 bytes；HSIZE 不是描述子數量。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base546-1">Base546-1</span><span class="paragraph-text">借多少，用記憶體頁來算。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 546, 文件頁 517, PDF 頁 543</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base546-2">Base546-2</span><span class="paragraph-text">一頁 4096 bytes，填 16 就是 64 KiB。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-hmb">欄位、條件與相關細節：描述記憶體清單與交接使用權 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-547 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-547"><h4>Base Figure 547 · Host Memory Buffer– Command Dword 13</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-547-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base547-1">Base547-1</span><span class="paragraph-text">HMDLLA 提供 HMB 描述子清單位址的低部。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 547, 文件頁 517, PDF 頁 543</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base547-2">Base547-2</span><span class="paragraph-text">16-byte 對齊的清單位址，其低 4 bits 必為零；這是清單的對齊，不代表每個資料 buffer 只需 16-byte 對齊。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base547-1">Base547-1</span><span class="paragraph-text">借出去的記憶體列成一張清單。這一格是清單位址的後半部分。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 547, 文件頁 517, PDF 頁 543</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base547-2">Base547-2</span><span class="paragraph-text">清單的位址要是 16 的倍數，所以最後 4 個 bit 一定是 0。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-hmb">欄位、條件與相關細節：描述記憶體清單與交接使用權 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-548 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-548"><h4>Base Figure 548 · Host Memory Buffer – Command Dword 14</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-548-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base548-1">Base548-1</span><span class="paragraph-text">HMDLUA 補齊描述子清單位址的高部。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 548, 文件頁 517, PDF 頁 543</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base548-2">Base548-2</span><span class="paragraph-text">清單位址＝00000001_00001000h 時，高部為 1、低部為 1000h；只設定低部會指到不同記憶體。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base548-1">Base548-1</span><span class="paragraph-text">清單位址的前半部分。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 548, 文件頁 517, PDF 頁 543</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base548-2">Base548-2</span><span class="paragraph-text">清單放在 4 GiB 以上的位置，才會不是 0。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-hmb">欄位、條件與相關細節：描述記憶體清單與交接使用權 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-549 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-549"><h4>Base Figure 549 · Host Memory Buffer – Command Dword 15</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-549-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base549-1">Base549-1</span><span class="paragraph-text">HMDLEC 指定 HMB 描述子清單包含多少項目。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 549, 文件頁 518, PDF 頁 544</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base549-2">Base549-2</span><span class="paragraph-text">HMDLEC＝2 表示清單有 2 個 entries；它不直接表示只有 2 個資料頁，因每個 entry 可以描述多頁。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base549-1">Base549-1</span><span class="paragraph-text">清單有幾項。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 549, 文件頁 518, PDF 頁 544</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base549-2">Base549-2</span><span class="paragraph-text">填 2 是兩段記憶體。每一段可以有很多頁，所以不是只借兩頁。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-hmb">欄位、條件與相關細節：描述記憶體清單與交接使用權 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-550 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-550"><h4>Base Figure 550 · Host Memory Buffer – Host Memory Descriptor List</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-550-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base550-1">Base550-1</span><span class="paragraph-text">HMB Descriptor List 由固定大小 entries 組成。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 550, 文件頁 518, PDF 頁 544</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base550-2">Base550-2</span><span class="paragraph-text">2 個 16-byte entries 共占 32 bytes；清單本身的大小與它們描述的 HMB 總容量是不同數量。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base550-1">Base550-1</span><span class="paragraph-text">清單的樣子：一項接一項，每項 16 bytes。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 550, 文件頁 518, PDF 頁 544</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base550-2">Base550-2</span><span class="paragraph-text">兩項，清單就是 32 bytes。借出去的記憶體有多大，是另外一回事。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-hmb">欄位、條件與相關細節：描述記憶體清單與交接使用權 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-551 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-551"><h4>Base Figure 551 · Host Memory Buffer – Host Memory Buffer Descriptor Entry</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-551-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base551-1">Base551-1</span><span class="paragraph-text">每個 HMB 描述子用基底位址和頁數描述一段記憶體。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 551, 文件頁 518, PDF 頁 544</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base551-2">Base551-2</span><span class="paragraph-text">BSIZE＝8、頁大小 4 KiB 時，該項描述 32 KiB；BADD 指起點，不能把 BSIZE 當成 byte 長度。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base551-1">Base551-1</span><span class="paragraph-text">每一項說一段記憶體：從哪裡開始、有幾頁。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 551, 文件頁 518, PDF 頁 544</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base551-2">Base551-2</span><span class="paragraph-text">填 8 頁，一頁 4 KiB，這一段就是 32 KiB。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-hmb">欄位、條件與相關細節：描述記憶體清單與交接使用權 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-552 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-552"><h4>Base Figure 552 · Host Memory Buffer – Completion Queue Entry Dword 0</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-552-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base552-1">Base552-1</span><span class="paragraph-text">HMB 完成回覆中的 HMNAR 要連回此次要求的條件。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 552, 文件頁 518-519, PDF 頁 544-545</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base552-2">Base552-2</span><span class="paragraph-text">收到非零回覆前先確認 HMNARE 與 EHM 的設定；不能把任意 DW0 值都當成實際配置頁數。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base552-1">Base552-1</span><span class="paragraph-text">結果裡這一格，要看當初怎麼要求，才知道有沒有意義。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 552, 文件頁 518-519, PDF 頁 544-545</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base552-2">Base552-2</span><span class="paragraph-text">不是 0，不代表是借了幾頁。先回去看命令怎麼下的。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-hmb">欄位、條件與相關細節：描述記憶體清單與交接使用權 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-553 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-553"><h4>Base Figure 553 · Host Memory Buffer – Attributes Data Structure</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-553-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base553-1">Base553-1</span><span class="paragraph-text">HMB Attributes 回報目前採用的大小及描述子清單資訊。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 553, 文件頁 519, PDF 頁 545</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base553-2">Base553-2</span><span class="paragraph-text">讀回 HSIZE、HMDLAL／HMDLAU、HMDLEC 後，可與先前設定分別對照；成功設定命令的 CQE 不包含這份完整屬性表。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base553-1">Base553-1</span><span class="paragraph-text">去問現在借了多少，會回來這份資料。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.2.3, Figure 553, 文件頁 519, PDF 頁 545</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base553-2">Base553-2</span><span class="paragraph-text">可以拿它和自己當初的設定比對。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-hmb">欄位、條件與相關細節：描述記憶體清單與交接使用權 →</a></div></article>
 </details>
 <details open class="figure-reading-group" id="reading-adminio-abort"><summary>圖表組 21 · 請某個命令停下來 · 3 張圖表</summary>
@@ -2412,43 +2412,43 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:ADMINIO-BASE-FIG-203 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-203"><h4>Base Figure 203 · Get Log Page – Data Pointer</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-203-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base203-1">Base203-1</span><span class="paragraph-text">Get Log Page 的 DPTR 指向主機接收 log 資料的空間。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 203, 文件頁 213, PDF 頁 239</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base203-2">Base203-2</span><span class="paragraph-text">同樣是 512-byte buffer，LID 不同會得到不同結構；DPTR 只提供位置，不會決定 log 類型。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base203-1">Base203-1</span><span class="paragraph-text">這一格說紀錄要放到主機記憶體的哪裡。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 203, 文件頁 213, PDF 頁 239</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base203-2">Base203-2</span><span class="paragraph-text">準備 512 bytes，要讀哪一種紀錄是另一格決定的，這裡只說位置。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-get-log">欄位、條件與相關細節：一次 Log 讀取的目標、位置、長度與事件處理 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-204 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-204"><h4>Base Figure 204 · Get Log Page – Command Dword 10</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-204-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base204-1">Base204-1</span><span class="paragraph-text">Get Log Page 的 CDW10 選擇 log、低位長度及相關控制參數。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 204, 文件頁 213, PDF 頁 239</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base204-2">Base204-2</span><span class="paragraph-text">讀取 512 bytes 共 128 Dwords，長度原始值為 127；同時填正確 LID，才能知道回來的是哪一份紀錄。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base204-1">Base204-1</span><span class="paragraph-text">這一格選哪一種紀錄、讀多長。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 204, 文件頁 213, PDF 頁 239</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base204-2">Base204-2</span><span class="paragraph-text">讀 512 bytes，是 128 個 4-byte，減 1 填 127。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-get-log">欄位、條件與相關細節：一次 Log 讀取的目標、位置、長度與事件處理 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-205 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-205"><h4>Base Figure 205 · Get Log Page – Command Dword 11</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-205-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base205-1">Base205-1</span><span class="paragraph-text">CDW11 提供長度高位與 log 特定識別資訊。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 205, 文件頁 214, PDF 頁 240</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base205-2">Base205-2</span><span class="paragraph-text">NUMDU 非零時總長度需與 NUMDL 合併後再加 1；不能把兩個長度欄位各加 1 再相加。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base205-1">Base205-1</span><span class="paragraph-text">長度的前半部分在這裡，還有一段是給某些紀錄選對象用的。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 205, 文件頁 214, PDF 頁 240</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base205-2">Base205-2</span><span class="paragraph-text">長度分在兩格，要先接起來再加 1，不是各加 1。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-get-log">欄位、條件與相關細節：一次 Log 讀取的目標、位置、長度與事件處理 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-206 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-206"><h4>Base Figure 206 · Get Log Page – Command Dword 12</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-206-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base206-1">Base206-1</span><span class="paragraph-text">LPOL 是 log offset 的低 32 bits，單位還要看 offset 模式。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 206, 文件頁 214, PDF 頁 240</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base206-2">Base206-2</span><span class="paragraph-text">byte-offset 模式下讀下一段 512 bytes，LPOL 設 512；index-offset 模式則以項目索引解釋，數字 512 不再表示相同位置。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>index-offset</dt><dd>index-offset 對比；index 選取項目，offset 計算位置。例如從 0 起算的 Format Index=2 選第 3 個格式，而 OFST=256 表示從 image 起點位移 256 個 Dwords。</dd></div></dl></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base206-1">Base206-1</span><span class="paragraph-text">從哪裡開始讀。單位可能是 byte，也可能是第幾筆。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 206, 文件頁 214, PDF 頁 240</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base206-2">Base206-2</span><span class="paragraph-text">用 byte 算，填 512 是從第 512 個 byte。用第幾筆算，填 512 就是第 512 筆。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-get-log">欄位、條件與相關細節：一次 Log 讀取的目標、位置、長度與事件處理 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-207 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-207"><h4>Base Figure 207 · Get Log Page – Command Dword 13</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-207-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base207-1">Base207-1</span><span class="paragraph-text">LPOU 補齊較大 log offset 的高 32 bits。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 207, 文件頁 214, PDF 頁 240</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base207-2">Base207-2</span><span class="paragraph-text">完整 offset＝00000001_00000000h 時，LPOU＝1、LPOL＝0；只讀 LPOL 會誤以為從開頭開始。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base207-1">Base207-1</span><span class="paragraph-text">起點的前半部分，紀錄超過 4 GiB 才用得到。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 207, 文件頁 214, PDF 頁 240</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base207-2">Base207-2</span><span class="paragraph-text">小的紀錄都填 0。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-get-log">欄位、條件與相關細節：一次 Log 讀取的目標、位置、長度與事件處理 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-208 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-208"><h4>Base Figure 208 · Get Log Page – Command Dword 14</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-208-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base208-1">Base208-1</span><span class="paragraph-text">CDW14 的 CSI、OT、UIDX 決定命令集、offset 模式與相關選擇。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 208, 文件頁 214-215, PDF 頁 240-241</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base208-2">Base208-2</span><span class="paragraph-text">相同 LPOL＝4，在 byte-offset 與 index-offset 下表示不同事物；先看 OT 才能正確解讀位置。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base208-1">Base208-1</span><span class="paragraph-text">這一格選起點用什麼單位，還有用哪一套命令集。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13, Figure 208, 文件頁 214-215, PDF 頁 240-241</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base208-2">Base208-2</span><span class="paragraph-text">同樣填 4，用 byte 算和用筆數算，讀到的地方不同。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-get-log">欄位、條件與相關細節：一次 Log 讀取的目標、位置、長度與事件處理 →</a></div></article>
 <section class="field-guide" id="fields-base-get-log"><h4 id="fields-heading-base-get-log">同一筆 Get Log Page 的目標、範圍與資料位置</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="31.57">31.57.</span><span class="paragraph-text">讀 log 先選 LID 與命令集，再解讀該 log 的 LSP／LSI；NUMD 決定本次量，LPO 決定本次起點，DPTR 決定主機接收位置。</span></p>
@@ -2466,15 +2466,15 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:ADMINIO-BASE-FIG-210 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-210"><h4>Base Figure 210 · Supported Log Pages Log Page</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-210-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base210-1">Base210-1</span><span class="paragraph-text">Supported Log Pages 列出裝置實際支援哪些紀錄。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.1, Figure 210, 文件頁 217, PDF 頁 243</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base210-2">Base210-2</span><span class="paragraph-text">規格定義某個 LID，但裝置沒有支援時，不能把表中定義當成裝置能力；先查支援清單。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base210-1">Base210-1</span><span class="paragraph-text">這份清單說裝置真的支援哪些紀錄。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.1, Figure 210, 文件頁 217, PDF 頁 243</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base210-2">Base210-2</span><span class="paragraph-text">規格裡有的紀錄，你的裝置不一定有。先查這份清單，再去讀。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-get-log">欄位、條件與相關細節：一次 Log 讀取的目標、位置、長度與事件處理 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-211 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-211"><h4>Base Figure 211 · LID Supported and Effects Data Structure</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-211-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base211-1">Base211-1</span><span class="paragraph-text">每個 LID 的支援與效果描述子補上紀錄特性。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.1, Figure 211, 文件頁 217-218, PDF 頁 243-244</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base211-2">Base211-2</span><span class="paragraph-text">LSUPP 表示是否支援，LID-specific parameter 另描述相應特性；不能只看一個 bit 就推論全部參數可用。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base211-1">Base211-1</span><span class="paragraph-text">清單的每一項，說有沒有支援，和一些額外的能力。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.1, Figure 211, 文件頁 217-218, PDF 頁 243-244</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base211-2">Base211-2</span><span class="paragraph-text">先看有沒有支援。沒有的話，其他 bit 不用看。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-get-log">欄位、條件與相關細節：一次 Log 讀取的目標、位置、長度與事件處理 →</a></div></article>
 <section class="field-guide" id="fields-adminio-log-records"><h4 id="fields-heading-adminio-log-records">八種 Log 的內容，分別能證明什麼</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="31.58">31.58.</span><span class="paragraph-text">共同傳輸格式不重講；這一組直接把每個保留 Log 的欄位連到有效範圍、單位和後續判斷。</span></p>
@@ -2492,8 +2492,8 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:ADMINIO-BASE-FIG-213 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-213"><h4>Base Figure 213 · SMART / Health Information Log Page</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-213-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base213-1">Base213-1</span><span class="paragraph-text">SMART／Health log 把溫度、健康狀態與累計統計分開回報。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.3, Figure 213, 文件頁 221-225, PDF 頁 247-251</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base213-2">Base213-2</span><span class="paragraph-text">Composite Temperature 與個別感測器溫度不同，HCTM 累計計數又是另一種單位；不能把整張表全部當成即時溫度。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base213-1">Base213-1</span><span class="paragraph-text">健康紀錄：溫度、壽命、讀寫了多少、有沒有警告。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.3, Figure 213, 文件頁 221-225, PDF 頁 247-251</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base213-2">Base213-2</span><span class="paragraph-text">有的是現在的，例如溫度。有的是從第一天累積到現在的，例如寫了多少。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-log-records">欄位、條件與相關細節：八種 Log 的內容，分別能證明什麼 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-214 -->
@@ -2506,8 +2506,8 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:ADMINIO-BASE-FIG-215 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-215"><h4>Base Figure 215 · Firmware Slot Information Log Page</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-215-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base215-1">Base215-1</span><span class="paragraph-text">Firmware Slot log 以啟用資訊連到各 slot 的韌體版本。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.4, Figure 215, 文件頁 226, PDF 頁 252</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base215-2">Base215-2</span><span class="paragraph-text">先讀 AFI 所指 slot，再讀對應 FRS；其他 slot 存有映像，不代表它目前已在執行。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>FRS</dt><dd>Firmware Revision for Slot。每一個韌體 slot 裡放的版本。</dd></div></dl></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base215-1">Base215-1</span><span class="paragraph-text">這份紀錄說每一格放了哪一版韌體，現在用的是哪一格。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.4, Figure 215, 文件頁 226, PDF 頁 252</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base215-2">Base215-2</span><span class="paragraph-text">第 2 格放了新版，但是現在用的是第 1 格，那執行的還是舊版。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-log-records">欄位、條件與相關細節：八種 Log 的內容，分別能證明什麼 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-216 -->
@@ -2587,29 +2587,29 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:ADMINIO-BASE-FIG-177 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-177"><h4>Base Figure 177 · Device Self-test – Command Dword 10</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-177-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base177-1">Base177-1</span><span class="paragraph-text">STC 選擇短測試、延伸測試、Refresh、廠商測試或中止。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.6, Figure 177, 文件頁 199, PDF 頁 225</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base177-2">Base177-2</span><span class="paragraph-text">想執行短測試填 1h，想中止正在執行的測試填 Fh；這個選擇器不是測試目前完成百分比。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base177-1">Base177-1</span><span class="paragraph-text">這一格選要做哪一種自我測試，或是停掉。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.6, Figure 177, 文件頁 199, PDF 頁 225</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base177-2">Base177-2</span><span class="paragraph-text">填 1 是短的，填 2 是長的，填 Fh 是停掉正在做的。它不是進度。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-base-selftest-command">欄位、條件與相關細節：測試種類、範圍與目前作業共同決定處理方式 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-178 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-178"><h4>Base Figure 178 · Device Self-test – Command Dword 15</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-178-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base178-1">Base178-1</span><span class="paragraph-text">DSTP 只在廠商自訂 Self-test 情境提供參數。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.6, Figure 178, 文件頁 200, PDF 頁 226</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base178-2">Base178-2</span><span class="paragraph-text">STC＝Eh 時依廠商定義解釋 DSTP；短測試時不能把 DSTP 當成主機指定的測試秒數。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base178-1">Base178-1</span><span class="paragraph-text">這一格是給廠商自己的測試用的補充設定。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.6, Figure 178, 文件頁 200, PDF 頁 226</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base178-2">Base178-2</span><span class="paragraph-text">選廠商的測試時，照廠商的說明填。做一般的短測試，這裡不是「要測幾秒」。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-base-selftest-command">欄位、條件與相關細節：測試種類、範圍與目前作業共同決定處理方式 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-179 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-179"><h4>Base Figure 179 · Device Self-test – Command Processing</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-179-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base179-1">Base179-1</span><span class="paragraph-text">Self-test 命令處理取決於是否已有測試在執行。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.6, Figure 179, 文件頁 200, PDF 頁 226</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base179-2">Base179-2</span><span class="paragraph-text">沒有測試時送 Abort 可以成功但不新增測試結果；有測試時送 Abort 則會中止並記錄結果，兩種成功有不同效果。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base179-1">Base179-1</span><span class="paragraph-text">這張表說：有測試在做、和沒有測試在做時，命令會怎樣。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.6</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.6, Figure 179, 文件頁 200, PDF 頁 226</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base179-2">Base179-2</span><span class="paragraph-text">沒有在測試，卻送「停掉」，也算成功，只是什麼都沒發生。真的停掉一個測試，才會留下一筆結果。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-base-selftest-command">欄位、條件與相關細節：測試種類、範圍與目前作業共同決定處理方式 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-180 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-180"><h4>Base Figure 180 · Device Self-test – Command Specific Status Values</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-180-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base180-1">Base180-1</span><span class="paragraph-text">Device Self-test in Progress 表示已有測試，新的要求未能開始。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.6.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.6.1, Figure 180, 文件頁 201, PDF 頁 227</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base180-2">Base180-2</span><span class="paragraph-text">收到此狀態後，先讀目前測試資訊；它不是新測試的通過結果，也不是說裝置的資料一定壞掉。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base180-1">Base180-1</span><span class="paragraph-text">這個錯誤是「已經有測試在做」，新的沒有開始。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.6.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.6.1, Figure 180, 文件頁 201, PDF 頁 227</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base180-2">Base180-2</span><span class="paragraph-text">看到它，先去看目前做到哪裡。它不是測試沒通過，也不表示資料壞掉。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-base-selftest-command">欄位、條件與相關細節：測試種類、範圍與目前作業共同決定處理方式 →</a></div></article>
 <section class="field-guide" id="fields-adminio-base-selftest-result"><h4 id="fields-heading-adminio-base-selftest-result">目前進度與歷史結果使用不同欄位</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="31.63">31.63.</span><span class="paragraph-text">先由 log header 讀目前作業，再選一筆結果紀錄。紀錄內先看測試種類與結果，再按有效性旗標讀失敗欄位。</span></p>
@@ -2620,15 +2620,15 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:ADMINIO-BASE-FIG-218 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-218"><h4>Base Figure 218 · Device Self-test Log Page</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-218-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base218-1">Base218-1</span><span class="paragraph-text">Self-test log 同時保存目前作業狀態與歷史結果。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.7</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.7, Figure 218, 文件頁 230, PDF 頁 256</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base218-2">Base218-2</span><span class="paragraph-text">目前進度 50% 表示正在執行的測試；最前面的歷史結果可能屬於前一次已結束測試，兩者不要混成同一次結果。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base218-1">Base218-1</span><span class="paragraph-text">自我測試的紀錄：現在做到哪裡，和以前做過的結果。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.7</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.7, Figure 218, 文件頁 230, PDF 頁 256</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base218-2">Base218-2</span><span class="paragraph-text">上面寫 50%，是現在這次。下面第一筆寫「通過」，是上一次。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-base-selftest-result">欄位、條件與相關細節：目前進度與歷史結果使用不同欄位 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-219 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-219"><h4>Base Figure 219 · Self-test Result Data Structure</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-219-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base219-1">Base219-1</span><span class="paragraph-text">Self-test Result 的有效標記決定哪些失敗欄位可以解讀。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.7</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.7, Figure 219, 文件頁 231-232, PDF 頁 257-258</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base219-2">Base219-2</span><span class="paragraph-text">先看 VDINFO，再決定 NSID、FLBA 或狀態欄位是否有效；欄位有非零內容不代表它在這次結果中有效。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base219-1">Base219-1</span><span class="paragraph-text">一筆測試結果，會先說哪些欄位可以看。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.7</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.7, Figure 219, 文件頁 231-232, PDF 頁 257-258</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base219-2">Base219-2</span><span class="paragraph-text">「失敗的位置」有數字，但是前面說這一格無效，那個數字就不用理它。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-base-selftest-result">欄位、條件與相關細節：目前進度與歷史結果使用不同欄位 →</a></div></article>
 </details>
 <details open class="figure-reading-group" id="reading-adminio-firmware"><summary>圖表組 26 · 更新韌體 · 7 張圖表</summary>
@@ -2636,7 +2636,7 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <a class="reading-link" href="#module-adminio-firmware">回到本節的解釋與範例</a>
 <section class="field-guide" id="fields-adminio-firmware"><h4 id="fields-heading-adminio-firmware">把映像的傳送位置接到保存與啟用時機</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="31.65">31.65.</span><span class="paragraph-text">先看 Commit 的選擇，再看 Download 的欄位；實際更新仍先傳送完整映像，接著執行適用的保存及啟用動作。</span></p>
-<div class="table-wrap"><table aria-labelledby="fields-heading-adminio-firmware"><thead><tr><th scope="col">一起判讀的欄位或標示</th><th scope="col">如何共同決定操作或結果</th><th scope="col">帶入情境後怎麼讀</th></tr></thead><tbody><tr><td data-label="一起判讀的欄位或標示">CA／FS</td><td data-label="如何共同決定操作或結果">只讀一般 firmware 動作：CA=0 保存已下載映像但不啟用；1 保存並安排下次 Controller Level Reset 啟用；2 對既有 slot 安排下次 Controller Level Reset 啟用；3 保存新映像後立即啟用，若沒有新下載則啟用 slot 的既有映像。各項仍須符合其支援條件。</td><td data-label="帶入情境後怎麼讀">CA=0 成功只證明映像已保存；之後仍要選所需的啟用動作。</td></tr><tr><td data-label="一起判讀的欄位或標示">FRMW／FS／CA=3</td><td data-label="如何共同決定操作或結果">slot 數、slot 1 唯讀及不經 reset 啟用的支援各自確認；FS=0 依規格由控制器選擇適用 slot。</td><td data-label="帶入情境後怎麼讀">裝置支援多個 slot，不代表每個 slot 都能覆寫，也不代表能立即啟用。</td></tr><tr><td data-label="一起判讀的欄位或標示">MUD／MEFWO／ASQFWO</td><td data-label="如何共同決定操作或結果">偵測多個更新序列的情況，與單筆 Download 片段重疊是不同層次。</td><td data-label="帶入情境後怎麼讀">先確認是否支援該回覆，再判斷更新序列是否受其他更新影響。</td></tr><tr><td data-label="一起判讀的欄位或標示">DPTR／NUMD／OFST／FWUG</td><td data-label="如何共同決定操作或結果">DPTR 給映像片段位置；NUMD 是 Dword 數減 1，OFST 是 Dword 位移；FWUG 約束粒度與對齊。</td><td data-label="帶入情境後怎麼讀">第二個 4096-byte 片段：NUMD=1023、OFST=1024，不把 OFST 也減 1。</td></tr><tr><td data-label="一起判讀的欄位或標示">completion status／AFI.CAFS／NAFS／FRS</td><td data-label="如何共同決定操作或結果">status 可能指出啟用所需 reset；LID 03h 分開檢查目前 slot、下次 slot 與版本字串。</td><td data-label="帶入情境後怎麼讀">NAFS=2 而 CAFS=1，表示目前仍執行 slot 1；不能用 slot 2 已有版本字串證明已切換。</td></tr></tbody></table></div><dl class="term-note" aria-label="本段名詞"><div><dt>OFST</dt><dd>Offset。這一段從整份映像檔的哪裡開始，以 4 bytes 為單位。</dd></div><div><dt>MUD</dt><dd>Multiple Update Detected。發現有別的更新流程撞在一起。</dd></div></dl>
+<div class="table-wrap"><table aria-labelledby="fields-heading-adminio-firmware"><thead><tr><th scope="col">一起判讀的欄位或標示</th><th scope="col">如何共同決定操作或結果</th><th scope="col">帶入情境後怎麼讀</th></tr></thead><tbody><tr><td data-label="一起判讀的欄位或標示">CA／FS</td><td data-label="如何共同決定操作或結果">只讀一般 firmware 動作：CA=0 保存已下載映像但不啟用；1 保存並安排下次 Controller Level Reset 啟用；2 對既有 slot 安排下次 Controller Level Reset 啟用；3 保存新映像後立即啟用，若沒有新下載則啟用 slot 的既有映像。各項仍須符合其支援條件。</td><td data-label="帶入情境後怎麼讀">CA=0 成功只證明映像已保存；之後仍要選所需的啟用動作。</td></tr><tr><td data-label="一起判讀的欄位或標示">FRMW／FS／CA=3</td><td data-label="如何共同決定操作或結果">slot 數、slot 1 唯讀及不經 reset 啟用的支援各自確認；FS=0 依規格由控制器選擇適用 slot。</td><td data-label="帶入情境後怎麼讀">裝置支援多個 slot，不代表每個 slot 都能覆寫，也不代表能立即啟用。</td></tr><tr><td data-label="一起判讀的欄位或標示">MUD／MEFWO／ASQFWO</td><td data-label="如何共同決定操作或結果">偵測多個更新序列的情況，與單筆 Download 片段重疊是不同層次。</td><td data-label="帶入情境後怎麼讀">先確認是否支援該回覆，再判斷更新序列是否受其他更新影響。</td></tr><tr><td data-label="一起判讀的欄位或標示">DPTR／NUMD／OFST／FWUG</td><td data-label="如何共同決定操作或結果">DPTR 給映像片段位置；NUMD 是 Dword 數減 1，OFST 是 Dword 位移；FWUG 約束粒度與對齊。</td><td data-label="帶入情境後怎麼讀">第二個 4096-byte 片段：NUMD=1023、OFST=1024，不把 OFST 也減 1。</td></tr><tr><td data-label="一起判讀的欄位或標示">completion status／AFI.CAFS／NAFS／FRS</td><td data-label="如何共同決定操作或結果">status 可能指出啟用所需 reset；LID 03h 分開檢查目前 slot、下次 slot 與版本字串。</td><td data-label="帶入情境後怎麼讀">NAFS=2 而 CAFS=1，表示目前仍執行 slot 1；不能用 slot 2 已有版本字串證明已切換。</td></tr></tbody></table></div><dl class="term-note" aria-label="本段名詞"><div><dt>OFST</dt><dd>Offset。這一段從整份映像檔的哪裡開始，以 4 bytes 為單位。</dd></div><div><dt>FRS</dt><dd>Firmware Revision for Slot。每一個韌體 slot 裡放的版本。</dd></div><div><dt>MUD</dt><dd>Multiple Update Detected。發現有別的更新流程撞在一起。</dd></div></dl>
 <nav class="figure-crossrefs" aria-label="對照本組規格圖表"><a href="#figure-ADMINIO-BASE-FIG-187">Base 187</a><a href="#figure-ADMINIO-BASE-FIG-188">Base 188</a><a href="#figure-ADMINIO-BASE-FIG-189">Base 189</a><a href="#figure-ADMINIO-BASE-FIG-190">Base 190</a><a href="#figure-ADMINIO-BASE-FIG-191">Base 191</a><a href="#figure-ADMINIO-BASE-FIG-192">Base 192</a><a href="#figure-ADMINIO-BASE-FIG-193">Base 193</a></nav>
 <details class="source-note"><summary>來源：Base 2.4 §5.2.9 · Base 2.4 §5.2.9.1 · Base 2.4 §5.2.10 · Base 2.4 §5.2.10.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.9, Figure 187, 文件頁 203, PDF 頁 229</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.9.1, Figure 188, 文件頁 204, PDF 頁 230</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.9.1, Figure 189, 文件頁 204-205, PDF 頁 230-231</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.10, Figure 190, 文件頁 205, PDF 頁 231</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.10, Figure 191, 文件頁 205, PDF 頁 231</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.10, Figure 192, 文件頁 206, PDF 頁 232</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.10.1, Figure 193, 文件頁 206, PDF 頁 232</p></details>
 </section>
@@ -2650,43 +2650,43 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:ADMINIO-BASE-FIG-188 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-188"><h4>Base Figure 188 · Firmware Commit – Completion Queue Entry Dword 0</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-188-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base188-1">Base188-1</span><span class="paragraph-text">Firmware Commit 回覆中的旗標描述特定更新偵測結果。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.9.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.9.1, Figure 188, 文件頁 204, PDF 頁 230</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base188-2">Base188-2</span><span class="paragraph-text">命令完成後，仍應逐個解讀 MUD 等回覆位元；不能用一個非零 DW0 直接推論「韌體版本已切換」。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base188-1">Base188-1</span><span class="paragraph-text">命令做完，這裡會說剛才的更新有沒有和別人撞在一起。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.9.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.9.1, Figure 188, 文件頁 204, PDF 頁 230</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base188-2">Base188-2</span><span class="paragraph-text">不是 0，不代表換好了，而是「可能有兩個人同時在更新」，要回去檢查。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-firmware">欄位、條件與相關細節：把映像的傳送位置接到保存與啟用時機 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-189 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-189"><h4>Base Figure 189 · Firmware Commit – Command Specific Status Values</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-189-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base189-1">Base189-1</span><span class="paragraph-text">Firmware Commit 狀態區分映像、slot 與需要重設等條件。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.9.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.9.1, Figure 189, 文件頁 204-205, PDF 頁 230-231</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base189-2">Base189-2</span><span class="paragraph-text">回覆需要 reset 的啟用條件，與 Invalid Firmware Image 是不同結果；前者需要安排流程，後者先檢查映像。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base189-1">Base189-1</span><span class="paragraph-text">換韌體失敗的原因，各有自己的代碼。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.9.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.9.1, Figure 189, 文件頁 204-205, PDF 頁 230-231</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base189-2">Base189-2</span><span class="paragraph-text">「要重設才會生效」和「韌體檔不對」差很多。前面安排重設就好，後面要換一個檔。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-firmware">欄位、條件與相關細節：把映像的傳送位置接到保存與啟用時機 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-190 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-190"><h4>Base Figure 190 · Firmware Image Download – Data Pointer</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-190-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base190-1">Base190-1</span><span class="paragraph-text">Firmware Image Download 的 DPTR 指向此次傳入的映像區段。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.10</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.10, Figure 190, 文件頁 205, PDF 頁 231</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base190-2">Base190-2</span><span class="paragraph-text">分兩次傳映像時，第二次 DPTR 可以指另一段主機 buffer；映像內的目的偏移另由 OFST 指定。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base190-1">Base190-1</span><span class="paragraph-text">這一格說韌體的這一段，放在主機記憶體的哪裡。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.10</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.10, Figure 190, 文件頁 205, PDF 頁 231</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base190-2">Base190-2</span><span class="paragraph-text">韌體很大，要分好幾次傳。每次位址都可以不同，至於是韌體的第幾段，寫在另一格（OFST）。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-firmware">欄位、條件與相關細節：把映像的傳送位置接到保存與啟用時機 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-191 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-191"><h4>Base Figure 191 · Firmware Image Download – Command Dword 10</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-191-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base191-1">Base191-1</span><span class="paragraph-text">Firmware Download 的 NUMD 以 Dwords 且從零起算表示長度。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.10</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.10, Figure 191, 文件頁 205, PDF 頁 231</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base191-2">Base191-2</span><span class="paragraph-text">傳入 4096 bytes 時共有 1024 Dwords，NUMD＝1023；若直接填 4096，單位及編碼都會錯。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base191-1">Base191-1</span><span class="paragraph-text">這一段有多長，算的是有幾個 4-byte，再減 1。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.10</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.10, Figure 191, 文件頁 205, PDF 頁 231</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base191-2">Base191-2</span><span class="paragraph-text">傳 4096 bytes，是 1024 個 4-byte，填 1023。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-firmware">欄位、條件與相關細節：把映像的傳送位置接到保存與啟用時機 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-192 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-192"><h4>Base Figure 192 · Firmware Image Download – Command Dword 11</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-192-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base192-1">Base192-1</span><span class="paragraph-text">Firmware Download 的 OFST 指定映像中的 Dword 偏移。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.10</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.10, Figure 192, 文件頁 206, PDF 頁 232</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base192-2">Base192-2</span><span class="paragraph-text">接續前面 4096 bytes 的區段，OFST＝1024；它不是主機記憶體位址，也不是接續區段的 byte 長度。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base192-1">Base192-1</span><span class="paragraph-text">這一段是韌體的第幾個位置，單位也是 4 bytes。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.10</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.10, Figure 192, 文件頁 206, PDF 頁 232</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base192-2">Base192-2</span><span class="paragraph-text">第一段傳了 4096 bytes，第二段這裡就填 1024。它不是主機記憶體的位址。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-firmware">欄位、條件與相關細節：把映像的傳送位置接到保存與啟用時機 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-193 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-193"><h4>Base Figure 193 · Firmware Image Download – Command Specific Status Values</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-193-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base193-1">Base193-1</span><span class="paragraph-text">Overlapping Range 狀態指出傳入的映像區段發生不允許的重疊。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.10.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.10.1, Figure 193, 文件頁 206, PDF 頁 232</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base193-2">Base193-2</span><span class="paragraph-text">第一段覆蓋前 4096 bytes，第二段卻又從 byte 2048 開始時，需要按下載規則檢查重疊，不能只核對兩個 buffer 各自長度。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base193-1">Base193-1</span><span class="paragraph-text">這個錯誤是「這一段和前面傳過的重疊了」。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.10.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.10.1, Figure 193, 文件頁 206, PDF 頁 232</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base193-2">Base193-2</span><span class="paragraph-text">第一段傳了前 4096 bytes，第二段又從 2048 開始，就重疊了。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-firmware">欄位、條件與相關細節：把映像的傳送位置接到保存與啟用時機 →</a></div></article>
 </details>
 <details open class="figure-reading-group" id="reading-adminio-boot"><summary>圖表組 27 · 開機用的小區域 · 3 張圖表</summary>
@@ -2701,15 +2701,15 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:ADMINIO-BASE-FIG-279 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-279"><h4>Base Figure 279 · Boot Partition Log Specific Parameter Field</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-279-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base279-1">Base279-1</span><span class="paragraph-text">Boot Partition log 的參數用 BPID 選要讀的分割區。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.21</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.21, Figure 279, 文件頁 283, PDF 頁 309</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base279-2">Base279-2</span><span class="paragraph-text">同一 LID 配 BPID＝0 或 1 會選到不同 partition；LID 指紀錄種類，BPID 才指此次目標。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base279-1">Base279-1</span><span class="paragraph-text">讀開機分割區的紀錄時，這一格選 0 號還是 1 號。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.21</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.21, Figure 279, 文件頁 283, PDF 頁 309</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base279-2">Base279-2</span><span class="paragraph-text">紀錄的編號一樣，差在這個 bit。填錯，會讀到另一塊。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-base-boot-read">欄位、條件與相關細節：同時標出映像座標與主機記憶體座標 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-280 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-280"><h4>Base Figure 280 · Boot Partition Log Page</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-280-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base280-1">Base280-1</span><span class="paragraph-text">Boot Partition log 先回報 header，再提供分割區資料。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.21</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.21, Figure 280, 文件頁 284, PDF 頁 310</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base280-2">Base280-2</span><span class="paragraph-text">讀回 buffer 後先找 BPD 的開始位置；不能把 header 內容當成開機映像的第一段 bytes。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base280-1">Base280-1</span><span class="paragraph-text">先是 16 bytes 的開頭，後面才是開機分割區真正的內容。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.21</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.21, Figure 280, 文件頁 284, PDF 頁 310</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base280-2">Base280-2</span><span class="paragraph-text">把讀到的東西直接存成檔案，會多出前面 16 bytes，要先拿掉。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-base-boot-read">欄位、條件與相關細節：同時標出映像座標與主機記憶體座標 →</a></div></article>
 <section class="field-guide" id="fields-adminio-base-boot-protect"><h4 id="fields-heading-adminio-base-boot-protect">把保護機制、分割區狀態與操作結果分開</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="31.68">31.68.</span><span class="paragraph-text">先判斷目前由 Set Features 或 RPMB 控制，再選 BP0 或 BP1。讀值、要求變更、重設後保留與驗證操作分別有自己的規則。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>RPMB</dt><dd>Replay Protected Memory Block。需要金鑰才能寫入的一小塊安全空間。</dd></div></dl>
@@ -2720,8 +2720,8 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:ADMINIO-BASE-FIG-542 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-542"><h4>Base Figure 542 · Boot Partition Write Protection Config - Command Dword 11</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-542-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base542-1">Base542-1</span><span class="paragraph-text">Boot Partition Write Protection Config 分別設定兩個分割區的保護狀態。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.39</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.39, Figure 542, 文件頁 513-514, PDF 頁 539-540</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base542-2">Base542-2</span><span class="paragraph-text">Partition 0 鎖定而 Partition 1 未鎖定是可分別描述的配置；不能只用一個「Boot 已鎖」句子忽略目標分割區。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base542-1">Base542-1</span><span class="paragraph-text">兩塊開機分割區，各自設定鎖不鎖。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.30.1.39</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.30.1.39, Figure 542, 文件頁 513-514, PDF 頁 539-540</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base542-2">Base542-2</span><span class="paragraph-text">0 號鎖著，1 號沒鎖，是可以的。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-base-boot-protect">欄位、條件與相關細節：把保護機制、分割區狀態與操作結果分開 →</a></div></article>
 </details>
 <details open class="figure-reading-group" id="reading-adminio-telemetry"><summary>圖表組 28 · 給廠商看的診斷資料 · 4 張圖表</summary>
@@ -2736,29 +2736,29 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:ADMINIO-BASE-FIG-220 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-220"><h4>Base Figure 220 · Telemetry Host-Initiated Log Specific Parameter Field</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-220-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base220-1">Base220-1</span><span class="paragraph-text">Host-Initiated Telemetry 的參數選擇是否建立新資料及收集範圍。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.8</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.8, Figure 220, 文件頁 232-233, PDF 頁 258-259</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base220-2">Base220-2</span><span class="paragraph-text">想分段讀同一份紀錄時，不應每段都要求重新建立，否則可能把不同時間的資料接在一起。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base220-1">Base220-1</span><span class="paragraph-text">這一格選要不要重新收集除錯資料，和收集多少。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.8</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.8, Figure 220, 文件頁 232-233, PDF 頁 258-259</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base220-2">Base220-2</span><span class="paragraph-text">資料很長，要分好幾次讀。只有第一次要重新收集，不然後面接到的是另一份。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-telemetry">欄位、條件與相關細節：用建立選項、累積範圍與紀錄版本取回同一次 Telemetry →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-221 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-221"><h4>Base Figure 221 · Telemetry Host-Initiated Log Page</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-221-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base221-1">Base221-1</span><span class="paragraph-text">Host-Initiated Telemetry header 給出各資料區終點與紀錄版本。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.8</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.8, Figure 221, 文件頁 234-235, PDF 頁 260-261</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base221-2">Base221-2</span><span class="paragraph-text">讀完第一段後若 generation 資訊改變，就要重新確認是否仍為同一份紀錄，不能僅按 byte offset 繼續串接。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base221-1">Base221-1</span><span class="paragraph-text">開頭說資料分成幾個範圍、各到哪裡，還有是第幾次收集的。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.8</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.8, Figure 221, 文件頁 234-235, PDF 頁 260-261</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base221-2">Base221-2</span><span class="paragraph-text">讀完再看一次「第幾次」。變了，表示中間又收集過，前面讀的不能接在一起。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-telemetry">欄位、條件與相關細節：用建立選項、累積範圍與紀錄版本取回同一次 Telemetry →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-222 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-222"><h4>Base Figure 222 · Telemetry Host-Initiated Log Page - LID Specific Parameter Field</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-222-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base222-1">Base222-1</span><span class="paragraph-text">MCDAS 回報主機發起 Telemetry 支援的收集資料區能力。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.8.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.8.1, Figure 222, 文件頁 235, PDF 頁 261</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base222-2">Base222-2</span><span class="paragraph-text">打算要求較大的資料區前，先查支援能力，再設 MCDA；要求欄位與支援欄位不能互相取代。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base222-1">Base222-1</span><span class="paragraph-text">裝置能不能讓主機選「收集多少」。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.8.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.8.1, Figure 222, 文件頁 235, PDF 頁 261</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base222-2">Base222-2</span><span class="paragraph-text">這是能力。沒有支援，就不能在命令裡選。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-telemetry">欄位、條件與相關細節：用建立選項、累積範圍與紀錄版本取回同一次 Telemetry →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-223 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-223"><h4>Base Figure 223 · Telemetry Controller-Initiated Log Page</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-223-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base223-1">Base223-1</span><span class="paragraph-text">Controller-Initiated Telemetry 由控制器建立並回報可讀取狀態。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.9</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.9, Figure 223, 文件頁 236-237, PDF 頁 262-263</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base223-2">Base223-2</span><span class="paragraph-text">TCDA 表示有相應資料可供取得時，主機還要依 TCDGN 等資訊讀完同一份紀錄並遵守確認規則。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base223-1">Base223-1</span><span class="paragraph-text">控制器自己收集的除錯資料，開頭長得和前面那種很像。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.9</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.9, Figure 223, 文件頁 236-237, PDF 頁 262-263</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base223-2">Base223-2</span><span class="paragraph-text">TCDA 是 1，表示有新的資料，主機還沒有確認過。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-telemetry">欄位、條件與相關細節：用建立選項、累積範圍與紀錄版本取回同一次 Telemetry →</a></div></article>
 </details>
 <details open class="figure-reading-group" id="reading-adminio-sanitize"><summary>圖表組 29 · 把整顆清乾淨 · 5 張圖表</summary>
@@ -2773,8 +2773,8 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:ADMINIO-BASE-FIG-312 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-312"><h4>Base Figure 312 · Sanitize Status Log Page</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-312-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base312-1">Base312-1</span><span class="paragraph-text">Sanitize Status 將進度、狀態與啟動命令資訊放在同一份紀錄。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.38</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.38, Figure 312, 文件頁 314-319, PDF 頁 340-345</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base312-2">Base312-2</span><span class="paragraph-text">SPROG 看起來很接近完成時，仍須讀 SSTAT 判斷成功、失敗或其他狀態；不能只以百分比作完成證明。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base312-1">Base312-1</span><span class="paragraph-text">安全清除的紀錄：做到哪裡、結果如何、當初下了什麼命令。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.13.1.38</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.13.1.38, Figure 312, 文件頁 314-319, PDF 頁 340-345</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base312-2">Base312-2</span><span class="paragraph-text">進度很接近 100%，不代表成功。要看狀態那一格。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-base-sanitize-status">欄位、條件與相關細節：把作業狀態、要求參數與時間估計接起來 →</a></div></article>
 <section class="field-guide" id="fields-adminio-base-sanitize-options"><h4 id="fields-heading-adminio-base-sanitize-options">每個選項會在哪一階段改變結果</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="31.73">31.73.</span><span class="paragraph-text">SANACT 先決定方法或控制動作，再判斷各選項是否適用；Sanitize Status 把要求與背景作業結果接起來。</span></p>
@@ -2785,22 +2785,22 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:ADMINIO-BASE-FIG-451 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-451"><h4>Base Figure 451 · Sanitize – Command Dword 10</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-451-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base451-1">Base451-1</span><span class="paragraph-text">Sanitize 的 SANACT 決定方法，其他參數依方法才有意義。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.26</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.26, Figure 451, 文件頁 450-451, PDF 頁 476-477</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base451-2">Base451-2</span><span class="paragraph-text">選 Overwrite 後才解 OWPASS、OIPBP；OWPASS＝0 特別表示 16 輪，不是零輪。換成 Crypto Erase 時不能照搬 overwrite 參數。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base451-1">Base451-1</span><span class="paragraph-text">這一格選安全清除的方法，後面的設定有些只給其中一種用。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.26</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.26, Figure 451, 文件頁 450-451, PDF 頁 476-477</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base451-2">Base451-2</span><span class="paragraph-text">選覆寫，次數填 0 是 16 次。選丟掉金鑰，次數就不用看。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-base-sanitize-options">欄位、條件與相關細節：每個選項會在哪一階段改變結果 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-452 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-452"><h4>Base Figure 452 · Sanitize – Command Dword 11</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-452-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base452-1">Base452-1</span><span class="paragraph-text">OVRPAT 指定 Overwrite 使用的 32-bit pattern。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.26</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.26, Figure 452, 文件頁 451, PDF 頁 477</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base452-2">Base452-2</span><span class="paragraph-text">OVRPAT＝A5A5A5A5h 時，還要配合 OIPBP 與輪數判斷各輪是否反相；它不是進度或清除後資料量。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base452-1">Base452-1</span><span class="paragraph-text">覆寫的時候，要一直重複寫的內容。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.26</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.26, Figure 452, 文件頁 451, PDF 頁 477</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base452-2">Base452-2</span><span class="paragraph-text">填 A5A5A5A5h，就是用這個樣子寫滿。有設定的話，下一次會反過來寫。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-base-sanitize-options">欄位、條件與相關細節：每個選項會在哪一階段改變結果 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-453 -->
 <article class="field-note" id="figure-ADMINIO-BASE-FIG-453"><h4>Base Figure 453 · Sanitize – Command Specific Status Values</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:ADMINIO-BASE-FIG-453-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base453-1">Base453-1</span><span class="paragraph-text">啟動 Sanitize 的命令失敗與背景清除失敗是不同階段。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.26.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.26.1, Figure 453, 文件頁 451, PDF 頁 477</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base453-2">Base453-2</span><span class="paragraph-text">命令因 PMR Enabled 被拒絕時，清除可能尚未開始；背景作業稍後失敗則要讀 Sanitize Status，不能只看啟動 CQE。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base453-1">Base453-1</span><span class="paragraph-text">這些錯誤是「清除根本沒有開始」。</span></p><details class="source-note"><summary>來源：Base 2.4 §5.2.26.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §5.2.26.1, Figure 453, 文件頁 451, PDF 頁 477</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base453-2">Base453-2</span><span class="paragraph-text">因為持久記憶區開著，命令被拒絕，資料沒有動過。如果是開始之後才失敗，要去看清除的紀錄。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-adminio-base-sanitize-options">欄位、條件與相關細節：每個選項會在哪一階段改變結果 →</a></div></article>
 
 <!-- figure-table:ADMINIO-BASE-FIG-492 -->
