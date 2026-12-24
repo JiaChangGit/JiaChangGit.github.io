@@ -309,9 +309,9 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <details open class="figure-reading-group" id="reading-sqe"><summary>圖表組 01 · 命令的格式 · 3 張圖表</summary>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="06.02">06.02.</span><span class="paragraph-text">先找共同欄位的位置，再去看那個命令自己的那一頁。</span></p>
 <a class="reading-link" href="#module-sqe">回到本節的解釋與範例</a>
-<section class="field-guide" id="fields-base-sqe"><h4 id="fields-heading-base-sqe">同一筆命令的身分、對象與資料方向</h4>
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="06.03">06.03.</span><span class="paragraph-text">CDW0 先選操作與資料指標格式；NSID 選操作對象；DPTR／MPTR 再指向資料。命令專屬 Dwords 的含義由 OPC 與命令集決定。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>MPTR</dt><dd>Metadata Pointer。中繼資料放在記憶體哪裡。</dd></div></dl>
-<div class="table-wrap"><table aria-labelledby="fields-heading-base-sqe"><thead><tr><th scope="col">一起判讀的欄位或標示</th><th scope="col">如何共同決定操作或結果</th><th scope="col">帶入情境後怎麼讀</th></tr></thead><tbody><tr><td data-label="一起判讀的欄位或標示">OPC／FUSE／CID</td><td data-label="如何共同決定操作或結果">OPC 選操作，FUSE 說明融合操作角色，CID 讓完成項目找回原命令。</td><td data-label="帶入情境後怎麼讀">相同的 CDW10 數值放在 Read 與 Set Features 中，可能完全不是同一種意思。</td></tr><tr><td data-label="一起判讀的欄位或標示">PSDT → DPTR／MPTR</td><td data-label="如何共同決定操作或結果">PSDT 決定指標依 PRP 或 SGL 等格式解讀；指標內的數值不可在未選格式時直接當成長度。</td><td data-label="帶入情境後怎麼讀">主機先選指標格式，再按該格式準備 buffer 描述，最後由命令語意判斷資料方向。</td></tr><tr><td data-label="一起判讀的欄位或標示">NSID／CDW2–CDW15</td><td data-label="如何共同決定操作或結果">NSID 與命令專屬欄位共同決定對象、範圍及選項。</td><td data-label="帶入情境後怎麼讀">Create 的 DPTR 指向建立參數；它不是新 namespace 的實體儲存位址。</td></tr><tr><td data-label="一起判讀的欄位或標示">NDT／NDM／MDPTR</td><td data-label="如何共同決定操作或結果">廠商命令使用共同格式時，資料與 metadata 長度各有自己的欄位及指標。</td><td data-label="帶入情境後怎麼讀">先看廠商命令格式支援宣告，再依長度定義換算，不能把欄位上限直接加 1 後存回同寬整數。</td></tr></tbody></table></div><dl class="term-note" aria-label="本段名詞"><div><dt>Set Features</dt><dd>改控制器設定的命令。</dd></div><div><dt>metadata</dt><dd>隨 logical block 儲存的附加資料，可包含資料保護資訊，也可有其他用途。</dd></div><div><dt>NDM</dt><dd>Number of Dwords in Metadata Transfer。廠商命令的附加資料有幾個 4 bytes。</dd></div><div><dt>NDT</dt><dd>Number of Dwords in Data Transfer。廠商命令的資料有幾個 4 bytes。</dd></div></dl>
+<section class="field-guide" id="fields-base-sqe"><h4 id="fields-heading-base-sqe">一個命令裡面寫了什麼</h4>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="06.03">06.03.</span><span class="paragraph-text">每個命令 64 bytes。先說要做什麼，再說對誰做，然後說資料在哪裡，最後是這種命令自己的設定。</span></p>
+<div class="table-wrap"><table aria-labelledby="fields-heading-base-sqe"><thead><tr><th scope="col">表裡寫的</th><th scope="col">意思</th><th scope="col">容易看錯的地方</th></tr></thead><tbody><tr><td data-label="表裡寫的">OPC／FUSE／CID</td><td data-label="意思">要做什麼、有沒有和另一個命令綁在一起、這個命令的編號。</td><td data-label="容易看錯的地方">後面同一格填同樣的數字，在讀取和改設定裡，意思完全不同。</td></tr><tr><td data-label="表裡寫的">PSDT → DPTR／MPTR</td><td data-label="意思">先選用哪一種方法說資料在哪裡，後面的位址才看得懂。</td><td data-label="容易看錯的地方">兩種方法排法不同。選錯了，長度會被當成位址。</td></tr><tr><td data-label="表裡寫的">NSID／CDW2–CDW15</td><td data-label="意思">對哪個 namespace，還有這種命令自己的設定。</td><td data-label="容易看錯的地方">建立 namespace 時，資料那一格指的是「要求單」在主機的哪裡，不是新的 namespace 在哪裡。</td></tr><tr><td data-label="表裡寫的">NDT／NDM／MDPTR</td><td data-label="意思">廠商自己的命令，用這幾格說資料有多長、metadata 有多長、在哪裡。</td><td data-label="容易看錯的地方">先確認裝置支援這種寫法。這兩個長度直接寫，不用減 1。</td></tr></tbody></table></div><dl class="term-note" aria-label="本段名詞"><div><dt>metadata</dt><dd>隨 logical block 儲存的附加資料，可包含資料保護資訊，也可有其他用途。</dd></div><div><dt>MPTR</dt><dd>Metadata Pointer。中繼資料放在記憶體哪裡。</dd></div><div><dt>NDM</dt><dd>Number of Dwords in Metadata Transfer。廠商命令的附加資料有幾個 4 bytes。</dd></div><div><dt>NDT</dt><dd>Number of Dwords in Data Transfer。廠商命令的資料有幾個 4 bytes。</dd></div></dl>
 <nav class="figure-crossrefs" aria-label="對照本組規格圖表"><a href="#figure-BASE4-FIG-092">Base 92</a><a href="#figure-BASE4-FIG-093">Base 93</a><a href="#figure-BASE4-FIG-094">Base 94</a></nav>
 <details class="source-note"><summary>來源：Base 2.4 §4.1.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.1.1, Figure 92, 文件頁 139-140, PDF 頁 165-166</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.1.1, Figure 93, 文件頁 140-142, PDF 頁 166-168</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.1.1, Figure 94, 文件頁 143, PDF 頁 169</p></details>
 </section>
@@ -320,28 +320,28 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-092-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base92-1">Base92-1</span><span class="paragraph-text">每個命令的第一格，寫著是什麼命令、資料怎麼給、命令的編號。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.1.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.1.1, Figure 92, 文件頁 139-140, PDF 頁 165-166</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base92-2">Base92-2</span><span class="paragraph-text">兩筆都是讀取，編號不同。編號是用來對答案的，不是命令的種類。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-sqe">欄位、條件與相關細節：同一筆命令的身分、對象與資料方向 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-sqe">欄位、條件與相關細節：一個命令裡面寫了什麼 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-093 -->
 <article class="field-note" id="figure-BASE4-FIG-093"><h4>Base Figure 93 · Common Command Format</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-093-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base93-1">Base93-1</span><span class="paragraph-text">每個命令都是 64 bytes，共用的欄位放在固定的位置。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.1.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.1.1, Figure 93, 文件頁 140-142, PDF 頁 166-168</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base93-2">Base93-2</span><span class="paragraph-text">後面幾格每種命令意思不同。同樣是 CDW10，在讀取命令和管理命令裡是兩件事。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-sqe">欄位、條件與相關細節：同一筆命令的身分、對象與資料方向 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-sqe">欄位、條件與相關細節：一個命令裡面寫了什麼 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-094 -->
 <article class="field-note" id="figure-BASE4-FIG-094"><h4>Base Figure 94 · Common Command Format - Vendor Specific Commands (Optional)</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-094-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base94-1">Base94-1</span><span class="paragraph-text">廠商自己的命令，可以用這種格式寫資料有多長。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.1.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.1.1, Figure 94, 文件頁 143, PDF 頁 169</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base94-2">Base94-2</span><span class="paragraph-text">這裡填 16，就是 16 個 4-byte，一共 64 bytes。其他命令常要減 1，這裡不用。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-sqe">欄位、條件與相關細節：同一筆命令的身分、對象與資料方向 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-sqe">欄位、條件與相關細節：一個命令裡面寫了什麼 →</a></div></article>
 </details>
 <details open class="figure-reading-group" id="reading-cqe-status"><summary>圖表組 02 · 結果的格式：先認新舊，再看成敗 · 11 張圖表</summary>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="06.04">06.04.</span><span class="paragraph-text">錯誤代碼要兩個一起讀：先查 SCT 是哪一張表，再到那張表查 SC。</span></p>
 <a class="reading-link" href="#module-cqe-status">回到本節的解釋與範例</a>
-<section class="field-guide" id="fields-base-cqe"><h4 id="fields-heading-base-cqe">把完成結果對回命令，再解釋狀態</h4>
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="06.05">06.05.</span><span class="paragraph-text">先以 Phase Tag 辨認新完成項目，再用 SQID 與 CID 對回要求。SCT 決定 SC 所屬表格，DNR 與 CRD 補充重試資訊；SQHD 表示提交佇列進度，不能當成這筆命令的資料長度。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>SQHD</dt><dd>SQ Head Pointer。控制器已經從提交佇列拿到哪裡。</dd></div></dl>
-<div class="table-wrap"><table aria-labelledby="fields-heading-base-cqe"><thead><tr><th scope="col">一起判讀的欄位或標示</th><th scope="col">如何共同決定操作或結果</th><th scope="col">帶入情境後怎麼讀</th></tr></thead><tbody><tr><td data-label="一起判讀的欄位或標示">SQID／CID／SQHD</td><td data-label="如何共同決定操作或結果">前兩者辨認命令，SQHD 告知控制器的 SQ Head。</td><td data-label="帶入情境後怎麼讀">一個 CQ 收到多個 SQ 的完成項目時，即使 CID 相同也可由 SQID 區分。</td></tr><tr><td data-label="一起判讀的欄位或標示">SCT → SC</td><td data-label="如何共同決定操作或結果">先選 Generic、Command Specific、Media 或 Path 等類別，再查具體碼值。</td><td data-label="帶入情境後怎麼讀">SC=某個值不能單獨命名錯誤；必須保留它搭配的 SCT。</td></tr><tr><td data-label="一起判讀的欄位或標示">DNR／CRD／CRDT</td><td data-label="如何共同決定操作或結果">DNR 與重試延遲資訊影響如何理解重新提交；不能把它們當成原命令已成功。</td><td data-label="帶入情境後怎麼讀">重試前仍要確認原操作的狀態與副作用，不能只看延遲已經過。</td></tr><tr><td data-label="一起判讀的欄位或標示">DW0／DW1／Phase Tag</td><td data-label="如何共同決定操作或結果">前兩個 Dwords 的內容依命令解釋；Phase Tag 隨 CQ 回繞而變化。</td><td data-label="帶入情境後怎麼讀">Create 成功時 DW0 可回 NSID；同一位置在另一種命令不一定有這種意義。</td></tr></tbody></table></div><dl class="term-note" aria-label="本段名詞"><div><dt>DW0</dt><dd>Dword 0。完成項目的第一個欄位，有些命令用它帶回少量結果。</dd></div><div><dt>CQ</dt><dd>Completion Queue。完成佇列，控制器把每個命令的結果放在這裡。</dd></div><div><dt>SQ</dt><dd>Submission Queue。提交佇列，主機把命令放在這裡，等控制器來拿。</dd></div></dl>
+<section class="field-guide" id="fields-base-cqe"><h4 id="fields-heading-base-cqe">結果回來了，怎麼看</h4>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="06.05">06.05.</span><span class="paragraph-text">先看是不是新的，再看是哪個命令的，最後看成不成功。</span></p>
+<div class="table-wrap"><table aria-labelledby="fields-heading-base-cqe"><thead><tr><th scope="col">表裡寫的</th><th scope="col">意思</th><th scope="col">容易看錯的地方</th></tr></thead><tbody><tr><td data-label="表裡寫的">SQID／CID／SQHD</td><td data-label="意思">前兩個合起來說是哪個命令，第三個說裝置已經從 queue 拿走到哪裡。</td><td data-label="容易看錯的地方">兩條 queue 都有編號 3，靠 queue 的編號分出來。</td></tr><tr><td data-label="表裡寫的">SCT → SC</td><td data-label="意思">先看是哪一類，再看是那一類的第幾個。</td><td data-label="容易看錯的地方">同一個數字，類別不同，就是不同的錯誤。</td></tr><tr><td data-label="表裡寫的">DNR／CRD／CRDT</td><td data-label="意思">還要不要再試，還有要等多久再試。</td><td data-label="容易看錯的地方">等夠了時間也不一定可以重送，要先確定前一次有沒有做到一半。</td></tr><tr><td data-label="表裡寫的">DW0／DW1／Phase Tag</td><td data-label="意思">前兩格是這個命令要告訴你的事，第三個用來分辨新舊。</td><td data-label="容易看錯的地方">建立 namespace 成功，第一格會寫新的編號。換成別的命令，同一格就是別的意思。</td></tr></tbody></table></div><dl class="term-note" aria-label="本段名詞"><div><dt>SQHD</dt><dd>SQ Head Pointer。控制器已經從提交佇列拿到哪裡。</dd></div><div><dt>DW0</dt><dd>Dword 0。完成項目的第一個欄位，有些命令用它帶回少量結果。</dd></div></dl>
 <nav class="figure-crossrefs" aria-label="對照本組規格圖表"><a href="#figure-BASE4-FIG-097">Base 97</a><a href="#figure-BASE4-FIG-098">Base 98</a><a href="#figure-BASE4-FIG-099">Base 99</a><a href="#figure-BASE4-FIG-101">Base 101</a><a href="#figure-BASE4-FIG-102">Base 102</a><a href="#figure-BASE4-FIG-103">Base 103</a><a href="#figure-BASE4-FIG-104">Base 104</a><a href="#figure-BASE4-FIG-105">Base 105</a><a href="#figure-BASE4-FIG-107">Base 107</a><a href="#figure-BASE4-FIG-108">Base 108</a><a href="#figure-BASE4-FIG-109">Base 109</a></nav>
 <details class="source-note"><summary>來源：Base 2.4 §4.2.1 · Base 2.4 §4.2.3 · Base 2.4 §4.2.3.2 · Base 2.4 §4.2.3.3 · Base 2.4 §4.2.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.2.1, Figure 97, 文件頁 144, PDF 頁 170</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.2.1, Figure 98, 文件頁 144, PDF 頁 170</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.2.1, Figure 99, 文件頁 145, PDF 頁 171</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.2.3, Figure 101, 文件頁 145-146, PDF 頁 171-172</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.2.3, Figure 102, 文件頁 146, PDF 頁 172</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.2.3, Figure 103, 文件頁 147-150, PDF 頁 173-176</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.2.3.2, Figure 104, 文件頁 151-152, PDF 頁 177-178</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.2.3.2, Figure 105, 文件頁 152-153, PDF 頁 178-179</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.2.3.2, Figure 107, 文件頁 154-155, PDF 頁 180-181</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.2.3.3, Figure 108, 文件頁 155, PDF 頁 181</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.2.4, Figure 109, 文件頁 156-157, PDF 頁 182-183</p></details>
 </section>
@@ -350,84 +350,84 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-097-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base97-1">Base97-1</span><span class="paragraph-text">命令做完，會回一筆 16 bytes 的結果。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.2.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.2.1, Figure 97, 文件頁 144, PDF 頁 170</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base97-2">Base97-2</span><span class="paragraph-text">先看編號，知道是哪個命令，再看成不成功。第一格的意思，每種命令不同。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-cqe">欄位、條件與相關細節：把完成結果對回命令，再解釋狀態 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-cqe">欄位、條件與相關細節：結果回來了，怎麼看 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-098 -->
 <article class="field-note" id="figure-BASE4-FIG-098"><h4>Base Figure 98 · Completion Queue Entry: DW 2</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-098-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base98-1">Base98-1</span><span class="paragraph-text">這一格說命令是從哪條 queue 來的，裝置已經拿走到哪裡。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.2.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.2.1, Figure 98, 文件頁 144, PDF 頁 170</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base98-2">Base98-2</span><span class="paragraph-text">裝置拿走 8 個，不表示 8 個都做完了。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-cqe">欄位、條件與相關細節：把完成結果對回命令，再解釋狀態 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-cqe">欄位、條件與相關細節：結果回來了，怎麼看 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-099 -->
 <article class="field-note" id="figure-BASE4-FIG-099"><h4>Base Figure 99 · Completion Queue Entry: DW 3</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-099-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base99-1">Base99-1</span><span class="paragraph-text">這一格有命令的編號，還有成不成功。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.2.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.2.1, Figure 99, 文件頁 145, PDF 頁 171</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base99-2">Base99-2</span><span class="paragraph-text">找到編號 7，只表示有結果了。成功還是失敗，要再看後面的狀態。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-cqe">欄位、條件與相關細節：把完成結果對回命令，再解釋狀態 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-cqe">欄位、條件與相關細節：結果回來了，怎麼看 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-101 -->
 <article class="field-note" id="figure-BASE4-FIG-101"><h4>Base Figure 101 · Completion Queue Entry: Status Field</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-101-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base101-1">Base101-1</span><span class="paragraph-text">狀態要一起看：哪一類、哪一個，還有要不要再試。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.2.3, Figure 101, 文件頁 145-146, PDF 頁 171-172</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base101-2">Base101-2</span><span class="paragraph-text">同樣是 80h，類別不同就是不同的錯。DNR 是 1，再送一次也不會成功。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-cqe">欄位、條件與相關細節：把完成結果對回命令，再解釋狀態 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-cqe">欄位、條件與相關細節：結果回來了，怎麼看 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-102 -->
 <article class="field-note" id="figure-BASE4-FIG-102"><h4>Base Figure 102 · Status Code - Status Code Type Values</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-102-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base102-1">Base102-1</span><span class="paragraph-text">先看是哪一類錯誤。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.2.3, Figure 102, 文件頁 146, PDF 頁 172</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base102-2">Base102-2</span><span class="paragraph-text">類別寫 1，是這種命令自己的錯誤。直接去查共用的表，會查到不相干的原因。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-cqe">欄位、條件與相關細節：把完成結果對回命令，再解釋狀態 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-cqe">欄位、條件與相關細節：結果回來了，怎麼看 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-103 -->
 <article class="field-note" id="figure-BASE4-FIG-103"><h4>Base Figure 103 · Status Code - Generic Command Status Values</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-103-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base103-1">Base103-1</span><span class="paragraph-text">這張表是每種命令都可能遇到的錯誤。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.2.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.2.3, Figure 103, 文件頁 147-150, PDF 頁 173-176</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base103-2">Base103-2</span><span class="paragraph-text">「命令裡有一格填錯」是最常見的一種。它不會說是哪一格，要自己回去檢查。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-cqe">欄位、條件與相關細節：把完成結果對回命令，再解釋狀態 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-cqe">欄位、條件與相關細節：結果回來了，怎麼看 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-104 -->
 <article class="field-note" id="figure-BASE4-FIG-104"><h4>Base Figure 104 · Status Code - Command Specific Status Values</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-104-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base104-1">Base104-1</span><span class="paragraph-text">這張表是某些命令才有的錯誤，要連命令一起看。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.2.3.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.2.3.2, Figure 104, 文件頁 151-152, PDF 頁 177-178</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base104-2">Base104-2</span><span class="paragraph-text">「容量不夠」是建立 namespace 的時候會遇到的，不是讀資料時的錯誤。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-cqe">欄位、條件與相關細節：把完成結果對回命令，再解釋狀態 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-cqe">欄位、條件與相關細節：結果回來了，怎麼看 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-105 -->
 <article class="field-note" id="figure-BASE4-FIG-105"><h4>Base Figure 105 · Status Code - Command Specific Status Values, I/O Command Set Specific</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-105-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base105-1">Base105-1</span><span class="paragraph-text">讀寫資料的錯誤，細節寫在另一本規格。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.2.3.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.2.3.2, Figure 105, 文件頁 152-153, PDF 頁 178-179</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base105-2">Base105-2</span><span class="paragraph-text">這裡只說代碼屬於哪一類，真正的意思要看 NVM Command Set。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>NVM</dt><dd>Non-Volatile Memory。斷電後內容還在的儲存媒體，例如快閃記憶體。</dd></div></dl></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-cqe">欄位、條件與相關細節：把完成結果對回命令，再解釋狀態 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-cqe">欄位、條件與相關細節：結果回來了，怎麼看 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-107 -->
 <article class="field-note" id="figure-BASE4-FIG-107"><h4>Base Figure 107 · Status Code - Media and Data Integrity Error Values</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-107-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base107-1">Base107-1</span><span class="paragraph-text">這張表是資料本身有問題的錯誤。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.2.3.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.2.3.2, Figure 107, 文件頁 154-155, PDF 頁 180-181</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base107-2">Base107-2</span><span class="paragraph-text">「保護碼不對」是資料可能壞了。「比對不同」是資料好好的，只是和你給的不一樣。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-cqe">欄位、條件與相關細節：把完成結果對回命令，再解釋狀態 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-cqe">欄位、條件與相關細節：結果回來了，怎麼看 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-108 -->
 <article class="field-note" id="figure-BASE4-FIG-108"><h4>Base Figure 108 · Status Code - Path Related Status Values</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-108-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base108-1">Base108-1</span><span class="paragraph-text">這張表是「這條路走不通」，資料可能沒事。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.2.3.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.2.3.3, Figure 108, 文件頁 155, PDF 頁 181</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base108-2">Base108-2</span><span class="paragraph-text">從這個控制器讀不到，換另一條路也許就讀得到。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-cqe">欄位、條件與相關細節：把完成結果對回命令，再解釋狀態 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-cqe">欄位、條件與相關細節：結果回來了，怎麼看 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-109 -->
 <article class="field-note" id="figure-BASE4-FIG-109"><h4>Base Figure 109 · Phase Tag bit Transition Example</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-109-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base109-1">Base109-1</span><span class="paragraph-text">結果裡有一個 bit 會隨著每一圈反過來，用來分辨是不是新的。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.2.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.2.4, Figure 109, 文件頁 156-157, PDF 頁 182-183</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base109-2">Base109-2</span><span class="paragraph-text">主機走完一圈回到第一格。舊的結果還在，但是那個 bit 沒有反過來，就知道還沒有新的。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-cqe">欄位、條件與相關細節：把完成結果對回命令，再解釋狀態 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-cqe">欄位、條件與相關細節：結果回來了，怎麼看 →</a></div></article>
 </details>
 <details open class="figure-reading-group" id="reading-prp"><summary>圖表組 03 · PRP：一頁一頁寫 · 4 張圖表</summary>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="06.06">06.06.</span><span class="paragraph-text">先算第一頁能放多少，再決定 PRP2 是位址還是清單。</span></p>
 <a class="reading-link" href="#module-prp">回到本節的解釋與範例</a>
-<section class="field-guide" id="fields-base-prp"><h4 id="fields-heading-base-prp">從第一個 page 的剩餘空間開始計算</h4>
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="06.07">06.07.</span><span class="paragraph-text">PRP1 的 page offset 決定第一頁還能容納多少資料，總長度再決定 PRP2 是下一頁位址還是 PRP List 位址。指標串接與資料是否實體連續是兩個問題。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>page offset</dt><dd>page offset；資料在第一個記憶體 page 內的起始位移；跨過 page boundary 後，位置由下一個 page pointer 決定。</dd></div><div><dt>offset</dt><dd>位移，從指定的起點往後數多少。它回答「離起點多遠」，不等於 index。</dd></div></dl>
-<div class="table-wrap"><table aria-labelledby="fields-heading-base-prp"><thead><tr><th scope="col">一起判讀的欄位或標示</th><th scope="col">如何共同決定操作或結果</th><th scope="col">帶入情境後怎麼讀</th></tr></thead><tbody><tr><td data-label="一起判讀的欄位或標示">Page Base Address／Offset</td><td data-label="如何共同決定操作或結果">將位址拆為 page 基底與頁內位移；page 大小以主機所選記憶體 page 設定解讀。</td><td data-label="帶入情境後怎麼讀">page 為 4096 bytes、offset=3072，第一頁只剩 1024 bytes 可放資料。</td></tr><tr><td data-label="一起判讀的欄位或標示">PRP2／PRP List entries</td><td data-label="如何共同決定操作或結果">先扣掉第一頁已涵蓋的長度，再依剩餘量判斷直接指下一頁或使用清單。</td><td data-label="帶入情境後怎麼讀">傳輸 8192 bytes 且第一頁只剩 1024 bytes 時，還需涵蓋後續 7168 bytes，不能只給一個下一頁。</td></tr><tr><td data-label="一起判讀的欄位或標示">清單串接與對齊</td><td data-label="如何共同決定操作或結果">清單中的頁位址及下一段清單各有對齊與最後項目的使用規則。</td><td data-label="帶入情境後怎麼讀">不能把作為下一張清單指標的位置，又當成一頁實際資料。</td></tr></tbody></table></div>
+<section class="field-guide" id="fields-base-prp"><h4 id="fields-heading-base-prp">用 PRP 說資料在哪裡</h4>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="06.07">06.07.</span><span class="paragraph-text">PRP 一次指一頁。第一頁可以從中間開始，所以先算第一頁還剩多少，再決定後面要一個位址，還是一張清單。</span></p>
+<div class="table-wrap"><table aria-labelledby="fields-heading-base-prp"><thead><tr><th scope="col">表裡寫的</th><th scope="col">意思</th><th scope="col">容易看錯的地方</th></tr></thead><tbody><tr><td data-label="表裡寫的">Page Base Address／Offset</td><td data-label="意思">是哪一頁，還有從這一頁的哪裡開始。</td><td data-label="容易看錯的地方">一頁 4096 bytes，從 3072 開始，第一頁就只剩 1024 bytes。</td></tr><tr><td data-label="表裡寫的">PRP2／PRP List entries</td><td data-label="意思">剩下的資料一頁放得下，就直接指那一頁；放不下，就指一張清單。</td><td data-label="容易看錯的地方">要傳 8192 bytes，第一頁放了 1024，還有 7168，一頁放不下，所以要用清單。</td></tr><tr><td data-label="表裡寫的">清單寫不下的時候</td><td data-label="意思">清單一頁寫不完，最後一格會改成指向下一張清單。</td><td data-label="容易看錯的地方">最後一格是「下一張清單在哪裡」，不要當成資料的位址。</td></tr></tbody></table></div><dl class="term-note" aria-label="本段名詞"><div><dt>offset</dt><dd>位移，從指定的起點往後數多少。它回答「離起點多遠」，不等於 index。</dd></div></dl>
 <nav class="figure-crossrefs" aria-label="對照本組規格圖表"><a href="#figure-BASE4-FIG-110">Base 110</a><a href="#figure-BASE4-FIG-111">Base 111</a><a href="#figure-BASE4-FIG-112">Base 112</a><a href="#figure-BASE4-FIG-113">Base 113</a></nav>
 <details class="source-note"><summary>來源：Base 2.4 §4.3.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.3.1, Figure 110, 文件頁 158, PDF 頁 184</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.3.1, Figure 111, 文件頁 158, PDF 頁 184</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.3.1, Figure 112, 文件頁 159, PDF 頁 185</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.3.1, Figure 113, 文件頁 159, PDF 頁 185</p></details>
 </section>
@@ -436,35 +436,35 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-110-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base110-1">Base110-1</span><span class="paragraph-text">PRP 是一個 64-bit 的位址，指向一頁記憶體。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.3.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.3.1, Figure 110, 文件頁 158, PDF 頁 184</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base110-2">Base110-2</span><span class="paragraph-text">它只說在哪裡，不說多長。長度由命令決定。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-prp">欄位、條件與相關細節：從第一個 page 的剩餘空間開始計算 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-prp">欄位、條件與相關細節：用 PRP 說資料在哪裡 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-111 -->
 <article class="field-note" id="figure-BASE4-FIG-111"><h4>Base Figure 111 · PRP Entry - Page Base Address and Offset</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-111-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base111-1">Base111-1</span><span class="paragraph-text">第一個 PRP 可以從一頁的中間開始，後面的都要從頁的開頭。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.3.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.3.1, Figure 111, 文件頁 158, PDF 頁 184</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base111-2">Base111-2</span><span class="paragraph-text">一頁 4096 bytes，從第 128 個 byte 開始，第一頁就只剩 3968 bytes 可以用。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-prp">欄位、條件與相關細節：從第一個 page 的剩餘空間開始計算 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-prp">欄位、條件與相關細節：用 PRP 說資料在哪裡 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-112 -->
 <article class="field-note" id="figure-BASE4-FIG-112"><h4>Base Figure 112 · PRP List Layout for Physically Contiguous Memory Pages</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-112-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base112-1">Base112-1</span><span class="paragraph-text">資料很長時，用一張清單，一頁一頁列出來。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.3.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.3.1, Figure 112, 文件頁 159, PDF 頁 185</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base112-2">Base112-2</span><span class="paragraph-text">三頁剛好連在一起，還是要寫三項，不能合成一項。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-prp">欄位、條件與相關細節：從第一個 page 的剩餘空間開始計算 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-prp">欄位、條件與相關細節：用 PRP 說資料在哪裡 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-113 -->
 <article class="field-note" id="figure-BASE4-FIG-113"><h4>Base Figure 113 · PRP List Layout for Physically Non-Contiguous Memory Pages</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-113-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base113-1">Base113-1</span><span class="paragraph-text">清單上的每一頁，可以散在記憶體的各個地方。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.3.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.3.1, Figure 113, 文件頁 159, PDF 頁 185</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base113-2">Base113-2</span><span class="paragraph-text">資料的順序看清單的順序，不看位址。第二頁的位址比第一頁小也沒關係。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-prp">欄位、條件與相關細節：從第一個 page 的剩餘空間開始計算 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-prp">欄位、條件與相關細節：用 PRP 說資料在哪裡 →</a></div></article>
 </details>
 <details open class="figure-reading-group" id="reading-sgl"><summary>圖表組 04 · SGL：一段一段寫 · 10 張圖表</summary>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="06.08">06.08.</span><span class="paragraph-text">先看這一項是哪一種，再看位址；不然會把清單當成資料。</span></p>
 <a class="reading-link" href="#module-sgl">回到本節的解釋與範例</a>
-<section class="field-guide" id="fields-base-sgl"><h4 id="fields-heading-base-sgl">描述子先選類型，再解釋位址與長度</h4>
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="06.09">06.09.</span><span class="paragraph-text">SGL 的型別與子型別決定描述子是在描述資料、下一段描述子，或其他受支援行為。LEN 的單位雖然是長度，所指的內容仍由型別決定。</span></p>
-<div class="table-wrap"><table aria-labelledby="fields-heading-base-sgl"><thead><tr><th scope="col">一起判讀的欄位或標示</th><th scope="col">如何共同決定操作或結果</th><th scope="col">帶入情境後怎麼讀</th></tr></thead><tbody><tr><td data-label="一起判讀的欄位或標示">SGLID／SGLDT／SGLDST</td><td data-label="如何共同決定操作或結果">型別與子型別決定此描述子的結構及合法組合。</td><td data-label="帶入情境後怎麼讀">Data Block 的 ADDR 指向資料；Segment 的 ADDR 指向更多描述子，兩者不能當成相同 buffer。</td></tr><tr><td data-label="一起判讀的欄位或標示">ADDR／LEN</td><td data-label="如何共同決定操作或結果">一起描述一段範圍；主機還需檢查總涵蓋長度與命令要求相符。</td><td data-label="帶入情境後怎麼讀">前段 1024 bytes、後段 3072 bytes 可涵蓋 4096 bytes，但每個描述子仍需符合自身規則。</td></tr><tr><td data-label="一起判讀的欄位或標示">Segment／Last Segment／Bit Bucket</td><td data-label="如何共同決定操作或結果">Segment 與 Last Segment 表達清單串接，Bit Bucket 表達特定資料處理方式。</td><td data-label="帶入情境後怎麼讀">遇到 Last Segment 就按最後一段的規則處理，不再假定有下一段指標。</td></tr></tbody></table></div>
+<section class="field-guide" id="fields-base-sgl"><h4 id="fields-heading-base-sgl">用 SGL 說資料在哪裡</h4>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="06.09">06.09.</span><span class="paragraph-text">SGL 每一段都寫位址和長度。先看是哪一種，才知道位址指的是資料，還是下一段說明。</span></p>
+<div class="table-wrap"><table aria-labelledby="fields-heading-base-sgl"><thead><tr><th scope="col">表裡寫的</th><th scope="col">意思</th><th scope="col">容易看錯的地方</th></tr></thead><tbody><tr><td data-label="表裡寫的">SGLID／SGLDT／SGLDST</td><td data-label="意思">這一項是哪一大類、哪一小類。</td><td data-label="容易看錯的地方">一種指向資料，一種指向更多的說明，兩種不能弄混。</td></tr><tr><td data-label="表裡寫的">ADDR／LEN</td><td data-label="意思">從哪裡開始、有多長。</td><td data-label="容易看錯的地方">第一段 1024、第二段 3072，加起來是 4096，剛好夠。每一段也要各自符合規定。</td></tr><tr><td data-label="表裡寫的">Segment／Last Segment／Bit Bucket</td><td data-label="意思">後面還有一段、後面是最後一段、這一段資料不要。</td><td data-label="容易看錯的地方">看到「最後一段」，做完就停，不要再往下找。</td></tr></tbody></table></div>
 <nav class="figure-crossrefs" aria-label="對照本組規格圖表"><a href="#figure-BASE4-FIG-114">Base 114</a><a href="#figure-BASE4-FIG-115">Base 115</a><a href="#figure-BASE4-FIG-116">Base 116</a><a href="#figure-BASE4-FIG-117">Base 117</a><a href="#figure-BASE4-FIG-118">Base 118</a><a href="#figure-BASE4-FIG-119">Base 119</a><a href="#figure-BASE4-FIG-120">Base 120</a><a href="#figure-BASE4-FIG-121">Base 121</a><a href="#figure-BASE4-FIG-122">Base 122</a><a href="#figure-BASE4-FIG-125">Base 125</a></nav>
 <details class="source-note"><summary>來源：Base 2.4 §4.3.2 · Base 2.4 §4.3.2.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.3.2, Figure 114, 文件頁 161, PDF 頁 187</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.3.2, Figure 115, 文件頁 161, PDF 頁 187</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.3.2, Figure 116, 文件頁 161, PDF 頁 187</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.3.2, Figure 117, 文件頁 161-162, PDF 頁 187-188</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.3.2, Figure 118, 文件頁 162, PDF 頁 188</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.3.2, Figure 119, 文件頁 162-163, PDF 頁 188-189</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.3.2, Figure 120, 文件頁 163, PDF 頁 189</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.3.2, Figure 121, 文件頁 163, PDF 頁 189</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.3.2, Figure 122, 文件頁 164, PDF 頁 190</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.3.2.1, Figure 125, 文件頁 166, PDF 頁 192</p></details>
 </section>
@@ -473,77 +473,77 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-114-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base114-1">Base114-1</span><span class="paragraph-text">SGL 寫錯時，有好幾種錯誤。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.3.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.3.2, Figure 114, 文件頁 161, PDF 頁 187</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base114-2">Base114-2</span><span class="paragraph-text">型別不支援是一種，長度加起來不夠是另一種。要看是哪一種，才知道改哪裡。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-sgl">欄位、條件與相關細節：描述子先選類型，再解釋位址與長度 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-sgl">欄位、條件與相關細節：用 SGL 說資料在哪裡 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-115 -->
 <article class="field-note" id="figure-BASE4-FIG-115"><h4>Base Figure 115 · SGL Segment</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-115-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base115-1">Base115-1</span><span class="paragraph-text">SGL 用一段一段的說明，告訴裝置資料在哪裡。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.3.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.3.2, Figure 115, 文件頁 161, PDF 頁 187</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base115-2">Base115-2</span><span class="paragraph-text">一段裡有好幾項說明。這段有多長，說的是說明有多長，不是資料。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-sgl">欄位、條件與相關細節：描述子先選類型，再解釋位址與長度 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-sgl">欄位、條件與相關細節：用 SGL 說資料在哪裡 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-116 -->
 <article class="field-note" id="figure-BASE4-FIG-116"><h4>Base Figure 116 · Generic SGL Descriptor Format</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-116-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base116-1">Base116-1</span><span class="paragraph-text">每一項說明都是 16 bytes，最後一個 byte 說是哪一種。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.3.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.3.2, Figure 116, 文件頁 161, PDF 頁 187</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base116-2">Base116-2</span><span class="paragraph-text">先看最後一個 byte，才知道前面的位址指的是資料，還是下一段說明。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-sgl">欄位、條件與相關細節：描述子先選類型，再解釋位址與長度 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-sgl">欄位、條件與相關細節：用 SGL 說資料在哪裡 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-117 -->
 <article class="field-note" id="figure-BASE4-FIG-117"><h4>Base Figure 117 · SGL Descriptor Type</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-117-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base117-1">Base117-1</span><span class="paragraph-text">這張表列出有哪幾種說明。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.3.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.3.2, Figure 117, 文件頁 161-162, PDF 頁 187-188</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base117-2">Base117-2</span><span class="paragraph-text">一種指向資料，一種指向「更多的說明」。弄錯，會把說明當成資料送出去。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-sgl">欄位、條件與相關細節：描述子先選類型，再解釋位址與長度 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-sgl">欄位、條件與相關細節：用 SGL 說資料在哪裡 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-118 -->
 <article class="field-note" id="figure-BASE4-FIG-118"><h4>Base Figure 118 · SGL Descriptor Sub Type Values</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-118-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base118-1">Base118-1</span><span class="paragraph-text">同一種說明，還可以再分小類。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.3.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.3.2, Figure 118, 文件頁 162, PDF 頁 188</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base118-2">Base118-2</span><span class="paragraph-text">大類對了，小類不支援，一樣會失敗。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-sgl">欄位、條件與相關細節：描述子先選類型，再解釋位址與長度 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-sgl">欄位、條件與相關細節：用 SGL 說資料在哪裡 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-119 -->
 <article class="field-note" id="figure-BASE4-FIG-119"><h4>Base Figure 119 · SGL Data Block descriptor</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-119-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base119-1">Base119-1</span><span class="paragraph-text">最常用的一種：資料在哪裡，有多長。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.3.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.3.2, Figure 119, 文件頁 162-163, PDF 頁 188-189</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base119-2">Base119-2</span><span class="paragraph-text">寫位址和 4096，就是這段有 4096 bytes。PRP 不寫長度，這是兩種方法最大的不同。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-sgl">欄位、條件與相關細節：描述子先選類型，再解釋位址與長度 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-sgl">欄位、條件與相關細節：用 SGL 說資料在哪裡 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-120 -->
 <article class="field-note" id="figure-BASE4-FIG-120"><h4>Base Figure 120 · SGL Bit Bucket descriptor</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-120-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base120-1">Base120-1</span><span class="paragraph-text">有一種說明叫 Bit Bucket，意思是「這一段不要」。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.3.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.3.2, Figure 120, 文件頁 163, PDF 頁 189</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base120-2">Base120-2</span><span class="paragraph-text">讀 8 KiB，只想要後面 4 KiB。前面用這種說明，資料就不會寫進記憶體，但是長度還是要算。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-sgl">欄位、條件與相關細節：描述子先選類型，再解釋位址與長度 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-sgl">欄位、條件與相關細節：用 SGL 說資料在哪裡 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-121 -->
 <article class="field-note" id="figure-BASE4-FIG-121"><h4>Base Figure 121 · SGL Segment descriptor</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-121-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base121-1">Base121-1</span><span class="paragraph-text">這種說明指向下一段，後面還有。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.3.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.3.2, Figure 121, 文件頁 163, PDF 頁 189</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base121-2">Base121-2</span><span class="paragraph-text">寫的長度是下一段說明有多長，不是資料多長。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-sgl">欄位、條件與相關細節：描述子先選類型，再解釋位址與長度 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-sgl">欄位、條件與相關細節：用 SGL 說資料在哪裡 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-122 -->
 <article class="field-note" id="figure-BASE4-FIG-122"><h4>Base Figure 122 · SGL Last Segment descriptor</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-122-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base122-1">Base122-1</span><span class="paragraph-text">這種說明指向最後一段，之後沒有了。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.3.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.3.2, Figure 122, 文件頁 164, PDF 頁 190</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base122-2">Base122-2</span><span class="paragraph-text">走到這一段的最後一項，就停下來。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-sgl">欄位、條件與相關細節：描述子先選類型，再解釋位址與長度 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-sgl">欄位、條件與相關細節：用 SGL 說資料在哪裡 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-125 -->
 <article class="field-note" id="figure-BASE4-FIG-125"><h4>Base Figure 125 · SGL Read Example</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-125-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base125-1">Base125-1</span><span class="paragraph-text">一個例子：讀一筆資料，分散放到記憶體的好幾個地方。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.3.2.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.3.2.1, Figure 125, 文件頁 166, PDF 頁 192</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base125-2">Base125-2</span><span class="paragraph-text">照箭頭走。遇到資料，就把長度加起來；遇到「下一段」，就跳過去繼續看。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-sgl">欄位、條件與相關細節：描述子先選類型，再解釋位址與長度 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-sgl">欄位、條件與相關細節：用 SGL 說資料在哪裡 →</a></div></article>
 </details>
 <details open class="figure-reading-group" id="reading-identity-text"><summary>圖表組 05 · 設定值、識別碼和清單 · 16 張圖表</summary>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="06.10">06.10.</span><span class="paragraph-text">看識別碼先問：在多大的範圍裡不會重複？</span></p>
 <a class="reading-link" href="#module-identity-text">回到本節的解釋與範例</a>
-<section class="field-guide" id="fields-base-lifetime"><h4 id="fields-heading-base-lifetime">先界定事件影響的範圍，再看狀態如何保留</h4>
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="06.11">06.11.</span><span class="paragraph-text">Reset、shutdown、power cycle 與逾時偵測是不同事件。圖中的前後狀態要配合受影響的控制器或 subsystem 範圍閱讀。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>power cycle</dt><dd>斷電之後再上電；只重設控制器不算。</dd></div></dl>
-<div class="table-wrap"><table aria-labelledby="fields-heading-base-lifetime"><thead><tr><th scope="col">一起判讀的欄位或標示</th><th scope="col">如何共同決定操作或結果</th><th scope="col">帶入情境後怎麼讀</th></tr></thead><tbody><tr><td data-label="一起判讀的欄位或標示">Current／Saved／Default</td><td data-label="如何共同決定操作或結果">目前生效值、保存值與預設值有不同用途；事件發生後以適用的恢復規則決定 current。</td><td data-label="帶入情境後怎麼讀">保存過某個值，仍需確認此次 reset 的範圍及功能規則，才能知道它是否成為目前值。</td></tr><tr><td data-label="一起判讀的欄位或標示">KATT／偵測時間</td><td data-label="如何共同決定操作或結果">Keep Alive 的計時與檢查時點共同決定何時察覺逾時。</td><td data-label="帶入情境後怎麼讀">在兩次檢查之間錯過一次更新，實際偵測時間可能超過單一 KATT。</td></tr></tbody></table></div><dl class="term-note" aria-label="本段名詞"><div><dt>KATT</dt><dd>Keep Alive Timeout Time。控制器實際採用的 KATO 時間。</dd></div></dl>
+<section class="field-guide" id="fields-base-lifetime"><h4 id="fields-heading-base-lifetime">重設之後，什麼會留下來</h4>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="06.11">06.11.</span><span class="paragraph-text">重設、關機、斷電是不同的事，影響的範圍也不同。先看影響到誰，再看設定會變成什麼。</span></p>
+<div class="table-wrap"><table aria-labelledby="fields-heading-base-lifetime"><thead><tr><th scope="col">表裡寫的</th><th scope="col">意思</th><th scope="col">容易看錯的地方</th></tr></thead><tbody><tr><td data-label="表裡寫的">Current／Saved／Default</td><td data-label="意思">現在用的值、存起來的值、出廠的值。</td><td data-label="容易看錯的地方">存過了，也要看這次重設有沒有影響到它，才知道會不會換成存的值。</td></tr><tr><td data-label="表裡寫的">KATT／偵測時間</td><td data-label="意思">主機要多久報一次平安，和裝置多久才會發現主機不見了。</td><td data-label="容易看錯的地方">裝置隔一段時間才檢查一次，所以真正發現的時間，會比設定的長。</td></tr></tbody></table></div><dl class="term-note" aria-label="本段名詞"><div><dt>KATT</dt><dd>Keep Alive Timeout Time。控制器實際採用的 KATO 時間。</dd></div></dl>
 <nav class="figure-crossrefs" aria-label="對照本組規格圖表"><a href="#figure-BASE4-FIG-126">Base 126</a><a href="#figure-BASE4-FIG-127">Base 127</a></nav>
 <details class="source-note"><summary>來源：Base 2.4 §4.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.4, Figure 126, 文件頁 167, PDF 頁 193</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.4, Figure 127, 文件頁 168, PDF 頁 194</p></details>
 </section>
@@ -552,17 +552,17 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-126-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base126-1">Base126-1</span><span class="paragraph-text">整個裝置重設後，每個設定回到哪個值：存過的，或是預設的。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.4, Figure 126, 文件頁 167, PDF 頁 193</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base126-2">Base126-2</span><span class="paragraph-text">改了設定，但沒有要求存起來。重設之後，改過的值就不見了。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-lifetime">欄位、條件與相關細節：先界定事件影響的範圍，再看狀態如何保留 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-lifetime">欄位、條件與相關細節：重設之後，什麼會留下來 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-127 -->
 <article class="field-note" id="figure-BASE4-FIG-127"><h4>Base Figure 127 · Current Value after Reset with Scope of Subset of the NVM Subsystem</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-127-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base127-1">Base127-1</span><span class="paragraph-text">只重設一部分時，有些設定會留著。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.4, Figure 127, 文件頁 168, PDF 頁 194</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base127-2">Base127-2</span><span class="paragraph-text">只重設一個控制器。如果那個設定是整顆共用，而且別的控制器還在用，就不會變。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-lifetime">欄位、條件與相關細節：先界定事件影響的範圍，再看狀態如何保留 →</a></div></article>
-<section class="field-guide" id="fields-base-identifiers"><h4 id="fields-heading-base-identifiers">辨認識別碼的格式、有效範圍與用途</h4>
-<p class="reader-paragraph"><span class="paragraph-number" aria-label="06.12">06.12.</span><span class="paragraph-text">識別碼、文字欄位與清單索引需要不同解讀方式。先讀來源定義的長度與編碼，再決定要比較整個值、拆出廠商部分，或沿清單尋找指定物件。</span></p>
-<div class="table-wrap"><table aria-labelledby="fields-heading-base-identifiers"><thead><tr><th scope="col">一起判讀的欄位或標示</th><th scope="col">如何共同決定操作或結果</th><th scope="col">帶入情境後怎麼讀</th></tr></thead><tbody><tr><td data-label="一起判讀的欄位或標示">VID／SSVID／SN／MN</td><td data-label="如何共同決定操作或結果">前兩者識別廠商與子系統廠商，後兩者是序號與型號文字；不能套用相同的數值或字串規則。</td><td data-label="帶入情境後怎麼讀">文字欄位的 padding 與編碼要按定義處理，不將固定長度緩衝區一概當成以零結尾的字串。</td></tr><tr><td data-label="一起判讀的欄位或標示">OUI／EUI64／NGUID／UUID</td><td data-label="如何共同決定操作或結果">有各自的長度與組成規則；識別物件時保留完整值。</td><td data-label="帶入情境後怎麼讀">僅有相同 OUI 只能說明共同的組成部分，不代表兩個 namespace 相同。</td></tr><tr><td data-label="一起判讀的欄位或標示">NUMCIDS／Controller List／Namespace List</td><td data-label="如何共同決定操作或結果">數量欄位或清單終止規則決定有效項目；識別碼的合法性另行判斷。</td><td data-label="帶入情境後怎麼讀">NUMCIDS=2 表示讀取兩個有效控制器項目，並非最高控制器識別碼是 2。</td></tr><tr><td data-label="一起判讀的欄位或標示">UIDX／UUID List Entry／IDASSOC</td><td data-label="如何共同決定操作或結果">UIDX 選清單項目，項目的識別關聯再決定 UUID 如何使用。</td><td data-label="帶入情境後怎麼讀">UIDX=2 是選位置，不是把值 2 當成 128-bit UUID。</td></tr></tbody></table></div><dl class="term-note" aria-label="本段名詞"><div><dt>UIDX</dt><dd>UUID Index。用 UUID 清單裡的第幾個。</dd></div></dl>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-lifetime">欄位、條件與相關細節：重設之後，什麼會留下來 →</a></div></article>
+<section class="field-guide" id="fields-base-identifiers"><h4 id="fields-heading-base-identifiers">名字和編號有很多種，看法不同</h4>
+<p class="reader-paragraph"><span class="paragraph-number" aria-label="06.12">06.12.</span><span class="paragraph-text">有的是文字，有的是數字，有的只是「清單的第幾個」。先看是哪一種，再決定怎麼比。</span></p>
+<div class="table-wrap"><table aria-labelledby="fields-heading-base-identifiers"><thead><tr><th scope="col">表裡寫的</th><th scope="col">意思</th><th scope="col">容易看錯的地方</th></tr></thead><tbody><tr><td data-label="表裡寫的">VID／SSVID／SN／MN</td><td data-label="意思">做晶片的廠商、做成產品的廠商、序號、型號。後面兩個是文字。</td><td data-label="容易看錯的地方">文字不夠長會補空白，後面沒有結尾的 0，不能當成一般的字串來讀。</td></tr><tr><td data-label="表裡寫的">OUI／EUI64／NGUID／UUID</td><td data-label="意思">公司代號，和三種識別碼，長度各不相同。</td><td data-label="容易看錯的地方">公司代號一樣，只表示同一家做的，不表示是同一個 namespace。</td></tr><tr><td data-label="表裡寫的">NUMCIDS／Controller List／Namespace List</td><td data-label="意思">控制器清單先寫有幾個，後面才是編號。namespace 清單只有編號，看到 0 就是沒有了。</td><td data-label="容易看錯的地方">控制器清單寫 2，是有兩個，不是最大的編號是 2。</td></tr><tr><td data-label="表裡寫的">UIDX／UUID List Entry／IDASSOC</td><td data-label="意思">用清單的第幾個、那一項的內容、它和誰有關。</td><td data-label="容易看錯的地方">填 2，是用第 2 個，不是識別碼等於 2。</td></tr></tbody></table></div><dl class="term-note" aria-label="本段名詞"><div><dt>UIDX</dt><dd>UUID Index。用 UUID 清單裡的第幾個。</dd></div></dl>
 <nav class="figure-crossrefs" aria-label="對照本組規格圖表"><a href="#figure-BASE4-FIG-128">Base 128</a><a href="#figure-BASE4-FIG-129">Base 129</a><a href="#figure-BASE4-FIG-130">Base 130</a><a href="#figure-BASE4-FIG-131">Base 131</a><a href="#figure-BASE4-FIG-132">Base 132</a><a href="#figure-BASE4-FIG-133">Base 133</a><a href="#figure-BASE4-FIG-134">Base 134</a><a href="#figure-BASE4-FIG-135">Base 135</a><a href="#figure-BASE4-FIG-136">Base 136</a><a href="#figure-BASE4-FIG-137">Base 137</a><a href="#figure-BASE4-FIG-138">Base 138</a><a href="#figure-BASE4-FIG-139">Base 139</a><a href="#figure-BASE4-FIG-140">Base 140</a><a href="#figure-BASE4-FIG-142">Base 142</a></nav>
 <details class="source-note"><summary>來源：Base 2.4 §4.5.1 · Base 2.4 §4.5.2 · Base 2.4 §4.5.3 · Base 2.4 §4.5.4 · Base 2.4 §4.5.5 · Base 2.4 §4.6.1 · Base 2.4 §4.6.2 · Base 2.4 §4.8</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.5.1, Figure 128, 文件頁 169, PDF 頁 195</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.5.2, Figure 129, 文件頁 170, PDF 頁 196</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.5.3, Figure 130, 文件頁 170, PDF 頁 196</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.5.4, Figure 131, 文件頁 170, PDF 頁 196</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.5.4, Figure 132, 文件頁 170, PDF 頁 196</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.5.4, Figure 133, 文件頁 170-171, PDF 頁 196-197</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.5.4, Figure 134, 文件頁 171, PDF 頁 197</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.5.5, Figure 135, 文件頁 171, PDF 頁 197</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.5.5, Figure 136, 文件頁 171, PDF 頁 197</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.5.5, Figure 137, 文件頁 171, PDF 頁 197</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.5.5, Figure 138, 文件頁 171, PDF 頁 197</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.6.1, Figure 139, 文件頁 172, PDF 頁 198</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.6.2, Figure 140, 文件頁 172, PDF 頁 198</p><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.8, Figure 142, 文件頁 175, PDF 頁 201</p></details>
 </section>
@@ -571,98 +571,98 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-128-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base128-1">Base128-1</span><span class="paragraph-text">VID 是哪一家做的晶片，SSVID 是哪一家做的產品。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.5.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.5.1, Figure 128, 文件頁 169, PDF 頁 195</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base128-2">Base128-2</span><span class="paragraph-text">兩顆 SSD 的 VID 一樣，可能是不同品牌用了同一家的晶片。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：辨認識別碼的格式、有效範圍與用途 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：名字和編號有很多種，看法不同 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-129 -->
 <article class="field-note" id="figure-BASE4-FIG-129"><h4>Base Figure 129 · Serial Number (SN) and Model Number (MN)</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-129-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base129-1">Base129-1</span><span class="paragraph-text">序號和型號是固定長度的文字。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.5.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.5.2, Figure 129, 文件頁 170, PDF 頁 196</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base129-2">Base129-2</span><span class="paragraph-text">型號不夠長時，後面會補空白。顯示的時候要把空白去掉。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：辨認識別碼的格式、有效範圍與用途 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：名字和編號有很多種，看法不同 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-130 -->
 <article class="field-note" id="figure-BASE4-FIG-130"><h4>Base Figure 130 · IEEE OUI Identifier (IEEE)</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-130-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base130-1">Base130-1</span><span class="paragraph-text">IEEE OUI 是一家公司的代號。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.5.3</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.5.3, Figure 130, 文件頁 170, PDF 頁 196</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base130-2">Base130-2</span><span class="paragraph-text">兩顆 SSD 的代號一樣，只表示同一家公司，不是同一顆。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：辨認識別碼的格式、有效範圍與用途 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：名字和編號有很多種，看法不同 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-131 -->
 <article class="field-note" id="figure-BASE4-FIG-131"><h4>Base Figure 131 · IEEE Extended Unique Identifier (EUI64), MA-L Format</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-131-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base131-1">Base131-1</span><span class="paragraph-text">EUI64 是一個 64-bit 的識別碼，前半是公司，後半是公司自己編的。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.5.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.5.4, Figure 131, 文件頁 170, PDF 頁 196</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base131-2">Base131-2</span><span class="paragraph-text">只看一半，會把不同的當成同一個。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：辨認識別碼的格式、有效範圍與用途 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：名字和編號有很多種，看法不同 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-132 -->
 <article class="field-note" id="figure-BASE4-FIG-132"><h4>Base Figure 132 · IEEE Extended Unique Identifier (EUI64), OUI Identifier</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-132-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base132-1">Base132-1</span><span class="paragraph-text">公司代號放在 EUI64 的開頭 3 bytes。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.5.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.5.4, Figure 132, 文件頁 170, PDF 頁 196</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base132-2">Base132-2</span><span class="paragraph-text">開頭一樣，表示是同一家，不表示是同一個 namespace。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：辨認識別碼的格式、有效範圍與用途 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：名字和編號有很多種，看法不同 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-133 -->
 <article class="field-note" id="figure-BASE4-FIG-133"><h4>Base Figure 133 · IEEE Extended Unique Identifier (EUI64), Ext. ID (cont)</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-133-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base133-1">Base133-1</span><span class="paragraph-text">後半由公司自己編，用來分出每一個。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.5.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.5.4, Figure 133, 文件頁 170-171, PDF 頁 196-197</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base133-2">Base133-2</span><span class="paragraph-text">兩個識別碼只有最後一個數字不同，就是兩個不同的 namespace。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：辨認識別碼的格式、有效範圍與用途 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：名字和編號有很多種，看法不同 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-134 -->
 <article class="field-note" id="figure-BASE4-FIG-134"><h4>Base Figure 134 · MA-L similarity to WWN</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-134-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base134-1">Base134-1</span><span class="paragraph-text">EUI64 和另一種識別碼 WWN 排列很像，但不能互換。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>WWN</dt><dd>World Wide Name，用於儲存與網路裝置識別的全域名稱格式。</dd></div></dl><details class="source-note"><summary>來源：Base 2.4 §4.5.4</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.5.4, Figure 134, 文件頁 171, PDF 頁 197</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base134-2">Base134-2</span><span class="paragraph-text">長得像，開頭的規則不同。要先知道是哪一種。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：辨認識別碼的格式、有效範圍與用途 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：名字和編號有很多種，看法不同 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-135 -->
 <article class="field-note" id="figure-BASE4-FIG-135"><h4>Base Figure 135 · Namespace Globally Unique Identifier (NGUID)</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-135-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base135-1">Base135-1</span><span class="paragraph-text">NGUID 是 namespace 的識別碼，128 bits，全世界不重複。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.5.5</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.5.5, Figure 135, 文件頁 171, PDF 頁 197</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base135-2">Base135-2</span><span class="paragraph-text">編號 1 可能今天是這個，明天是那個。要認是不是同一個 namespace，看 NGUID。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：辨認識別碼的格式、有效範圍與用途 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：名字和編號有很多種，看法不同 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-136 -->
 <article class="field-note" id="figure-BASE4-FIG-136"><h4>Base Figure 136 · Namespace Globally Unique Identifier (NGUID), OUI</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-136-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base136-1">Base136-1</span><span class="paragraph-text">NGUID 裡也有公司代號，放在自己固定的位置。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.5.5</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.5.5, Figure 136, 文件頁 171, PDF 頁 197</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base136-2">Base136-2</span><span class="paragraph-text">要拿來當唯一的名字，得用全部 128 bits，不能只用公司代號。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：辨認識別碼的格式、有效範圍與用途 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：名字和編號有很多種，看法不同 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-137 -->
 <article class="field-note" id="figure-BASE4-FIG-137"><h4>Base Figure 137 · Namespace Globally Unique Identifier</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-137-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base137-1">Base137-1</span><span class="paragraph-text">這張圖說 NGUID 的每一段放在哪裡。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.5.5</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.5.5, Figure 137, 文件頁 171, PDF 頁 197</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base137-2">Base137-2</span><span class="paragraph-text">讀出來的順序不要自己調換。調換過，就和別的工具顯示的不一樣了。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：辨認識別碼的格式、有效範圍與用途 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：名字和編號有很多種，看法不同 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-138 -->
 <article class="field-note" id="figure-BASE4-FIG-138"><h4>Base Figure 138 · Namespace Globally Unique Identifier (NGUID), NGUID similarity to WWN</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-138-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base138-1">Base138-1</span><span class="paragraph-text">NGUID 和 WWN 並排，看哪裡像、哪裡不同。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.5.5</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.5.5, Figure 138, 文件頁 171, PDF 頁 197</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base138-2">Base138-2</span><span class="paragraph-text">相似的部分可以幫忙找位置，但是不能用 WWN 的規則去解釋 NGUID。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：辨認識別碼的格式、有效範圍與用途 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：名字和編號有很多種，看法不同 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-139 -->
 <article class="field-note" id="figure-BASE4-FIG-139"><h4>Base Figure 139 · Controller List Format</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-139-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base139-1">Base139-1</span><span class="paragraph-text">控制器清單：先寫有幾個，再一個一個列編號。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.6.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.6.1, Figure 139, 文件頁 172, PDF 頁 198</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base139-2">Base139-2</span><span class="paragraph-text">想把 namespace 接到兩個控制器，清單寫 2，後面列兩個編號。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：辨認識別碼的格式、有效範圍與用途 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：名字和編號有很多種，看法不同 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-140 -->
 <article class="field-note" id="figure-BASE4-FIG-140"><h4>Base Figure 140 · Namespace List Format</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-140-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base140-1">Base140-1</span><span class="paragraph-text">namespace 清單：只有編號，沒有其他資料。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.6.2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.6.2, Figure 140, 文件頁 172, PDF 頁 198</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base140-2">Base140-2</span><span class="paragraph-text">清單上有 3 號。想知道它多大，要再問一次。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：辨認識別碼的格式、有效範圍與用途 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：名字和編號有很多種，看法不同 →</a></div></article>
 
 <!-- figure-table:BASE4-FIG-142 -->
 <article class="field-note" id="figure-BASE4-FIG-142"><h4>Base Figure 142 · UTF-8 Input Processing</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE4-FIG-142-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base142-1">Base142-1</span><span class="paragraph-text">UTF-8 是文字的編法，一個字可能用好幾個 bytes。</span></p><details class="source-note"><summary>來源：Base 2.4 §4.8</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §4.8, Figure 142, 文件頁 175, PDF 頁 201</p></details></div>
 <div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base142-2">Base142-2</span><span class="paragraph-text">欄位有 32 bytes，不是可以寫 32 個中文字。一個中文字常常要 3 bytes，也不能切一半。</span></p></div>
-<div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：辨認識別碼的格式、有效範圍與用途 →</a></div></article>
+<div class="figure-detail"><a class="reading-link" href="#fields-base-identifiers">欄位、條件與相關細節：名字和編號有很多種，看法不同 →</a></div></article>
 </details>
 </section>
 <section id="knowledge-check"><h2 id="review-questions">學完後想一想</h2>

@@ -13421,7 +13421,7 @@
       "printed_pages": "204-205",
       "pdf_pages": "230-231",
       "normative_keyword": "none",
-      "zh_tw": "換韌體失敗的原因，各有自己的代碼。",
+      "zh_tw": "換韌體的結果，各有自己的代碼，不全是失敗。",
       "en": "Figure 189, \"Firmware Commit – Command Specific Status Values\": Firmware Commit CA selects storage/activation behavior, FS selects a slot, and completion fields report results and overlapping-update information. Pair the selected activation method with capabilities and reset-required statuses.",
       "scope_entry_id": "ADMINIO-BASE-INCLUDE",
       "source_keywords": [
@@ -16785,7 +16785,7 @@
       "printed_pages": "518-519",
       "pdf_pages": "544-545",
       "normative_keyword": "none",
-      "zh_tw": "結果裡這一格，要看當初怎麼要求，才知道有沒有意義。",
+      "zh_tw": "查詢時，結果裡這一格說：現在有沒有打開，還有是不是因為省電暫時不能用。",
       "en": "Figure 552, \"Host Memory Buffer – Completion Queue Entry Dword 0\": HMNAR in HMB completion reports the current restriction state; Attributes reports supplied size and list information. Configured HMNARE may differ from current HMNAR. Equal sizes do not establish identical addresses and contents.",
       "scope_entry_id": "ADMINIO-BASE-INCLUDE",
       "source_keywords": [
@@ -24721,7 +24721,7 @@
       "printed_pages": "204-205",
       "pdf_pages": "230-231",
       "normative_keyword": "none",
-      "zh_tw": "換韌體失敗的原因，各有自己的代碼。",
+      "zh_tw": "換韌體的結果，各有自己的代碼，不全是失敗。",
       "en": "Figure 189, \"Firmware Commit - Command Specific Status Values\": Boot Partition Write Prohibited points to protection state; Invalid Firmware Image points to image/sequence validation. Classify status before choosing a retry step.",
       "scope_entry_id": "BASE-BTS-DEPENDENCY-INCLUDE",
       "source_keywords": [
@@ -29017,7 +29017,7 @@
       "printed_pages": "518-519",
       "pdf_pages": "544-545",
       "normative_keyword": "none",
-      "zh_tw": "結果裡這一格，要看當初怎麼要求，才知道有沒有意義。",
+      "zh_tw": "查詢時，結果裡這一格說：現在有沒有打開，還有是不是因為省電暫時不能用。",
       "en": "Figure 552, \"Host Memory Buffer - Completion Queue Entry Dword 0\": HMNAR in HMB completion reports the current restriction state; Attributes reports supplied size and list information. Configured HMNARE may differ from current HMNAR. Equal sizes do not establish identical addresses and contents.",
       "scope_entry_id": "BASE-DIAGMEM-INCLUDE",
       "source_keywords": [
@@ -32061,7 +32061,7 @@
       "printed_pages": "204-205",
       "pdf_pages": "230-231",
       "normative_keyword": "none",
-      "zh_tw": "換韌體失敗的原因，各有自己的代碼。",
+      "zh_tw": "換韌體的結果，各有自己的代碼，不全是失敗。",
       "en": "Figure 189, \"Firmware Commit – Command Specific Status Values\": Firmware Commit CA selects storage/activation behavior, FS selects a slot, and completion fields report results and overlapping-update information. Pair the selected activation method with capabilities and reset-required statuses.",
       "scope_entry_id": "BASE-FWLOG-INCLUDE",
       "source_keywords": [

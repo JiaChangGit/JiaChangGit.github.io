@@ -207,7 +207,7 @@ class Reading:
         heading_id = 'fields-heading-'+guide['id']
         out = ['<section class="field-guide" id="fields-'+guide['id']+'"><h4 id="'+heading_id+'">'+esc(guide['title'])+'</h4>']
         out.append(self.paragraph(guide['relation']))
-        out.append(self.table(guide.get('headers', ['一起判讀的欄位或標示','如何共同決定操作或結果','帶入情境後怎麼讀']), guide['rows'], labelledby=heading_id, stack=True))
+        out.append(self.table(guide.get('headers', ['表裡寫的','意思','容易看錯的地方']), guide['rows'], labelledby=heading_id, stack=True))
         out.append('<nav class="figure-crossrefs" aria-label="對照本組規格圖表">'+''.join('<a href="#figure-'+item['id']+'">'+labels[item['source_id']]+' '+item['number']+'</a>' for item in related)+'</nav>')
         out.append(self.source([self.by_id[item['id']+'-CLAIM'] for item in related]))
         out.append('</section>')
