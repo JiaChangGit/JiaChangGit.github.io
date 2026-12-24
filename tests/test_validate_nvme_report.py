@@ -31,10 +31,11 @@ class NvmeReportContractTest(unittest.TestCase):
         # BIR 1 and 2 are n/a and 3, 6 and 7 are reserved.
         for figure, field in [(45, 'TBIR'), (46, 'PBIR')]:
             example = LESSONS[figure]['example']
-            selected = re.findall(rf'{field}=(\d+)', example)
-            self.assertTrue(selected, f'Figure {figure} needs an explicit example')
+            selected = re.findall(r'BAR(\d+)', example)
+            self.assertTrue(selected, f'Figure {figure} ({field}) needs an explicit example')
             self.assertTrue(all(int(value) in {0, 4, 5} for value in selected))
-        self.assertIn('直接以 PCIe 連接', LESSONS[45]['example'])
+            self.assertIn('只能寫 0、4 或 5', example)
+            self.assertIn('直接接在 PCIe 上', example)
 
     def test_pcie_transport_doorbell_example_wraps_queue_head(self):
         from scripts.nvme_figure_examples_pcie import LESSONS
@@ -42,8 +43,8 @@ class NvmeReportContractTest(unittest.TestCase):
         size, old_head, new_head = 8, 6, 1
         released = (new_head - old_head) % size
         self.assertEqual(released, 3)
-        self.assertIn('項目 6、7、0', LESSONS[6]['example'])
-        self.assertIn(f'{released} 個位置', LESSONS[6]['example'])
+        self.assertIn('第 6、7、0 格就寫 1', LESSONS[6]['example'])
+        self.assertIn(f'這 {released} 格', LESSONS[6]['example'])
 
     def test_admin_io_overloaded_terms_use_command_context(self):
         from scripts.nvme_reader_terms import definitions
@@ -106,9 +107,9 @@ class NvmeReportContractTest(unittest.TestCase):
         self.assertIn(f'LLB={blocks}',str(units['dataset']))
         common_raw,unique_count=2,2
         total=(common_raw+1)+unique_count
-        self.assertIn(f'3+2={total}',NVM_EXAMPLES[192]['example'])
-        self.assertIn(f'index={total-1}',str(NVM_GUIDES[192]))
-        self.assertIn('Get 不使用請求中的 NUM',str(NVM_GUIDES[94]))
+        self.assertIn(f'{common_raw+1} 個加 {unique_count} 個，一共 {total} 個',NVM_EXAMPLES[192]['example'])
+        self.assertIn(f'最後一種是第 {total-1}（從 0 數）',str(NVM_GUIDES[192]))
+        self.assertIn('查的時候看回答，不用填',str(NVM_GUIDES[94]))
 
     def test_admin_io_tutorial_has_its_own_sequence_and_no_pdf_route(self):
         text=(ROOT/'DOCS/nvme-spec-report/admin-io-spec-walkthrough/tutorial-zh-tw.html').read_text()
@@ -148,7 +149,8 @@ class NvmeReportContractTest(unittest.TestCase):
         self.assertEqual((encoded >> 8) & 0xffffff, 2000)
         self.assertEqual((encoded >> 3) & 31, 3)
         from scripts.nvme_figure_examples_base import LESSONS
-        self.assertIn(f'{encoded:08X}h',LESSONS[477]['example'])
+        # the plain sentence names the two values; the encoded Dword stands in the report's own table
+        self.assertIn('閒置 2 秒，就進狀態 3',LESSONS[477]['example']);self.assertIn('填 2000',LESSONS[477]['example'])
         text=(ROOT/'DOCS/nvme-spec-report/base-power-features/tutorial-zh-tw.html').read_text()
         self.assertIn(f'{encoded:08X}h',text)
         self.assertNotIn('07D00018h',text)
@@ -415,16 +417,12 @@ class NvmeReportContractTest(unittest.TestCase):
         rows=OVERRIDES[('base-sanitize','base',771)]['rows']
         checked=0
         for _,_,example in rows:
-            match=re.search(r'OVRPAT=([0-9A-F]{8})h、(\d+) passes：user data 為 (.*?)；PI byte 為 (.*?)。',example)
+            match=re.search(r'指定 0、寫 (\d+) 次：(.*?)。保護資訊(?:是|先) ?(.*?)。',example)
             if not match:
                 continue
-            pattern,count,data,pi=match.groups();count=int(count);pattern=int(pattern,16)
-            first=pattern if count%2 else pattern^0xffffffff
-            first_pi=0xff if count%2 else 0
-            self.assertEqual([int(x.rstrip('h'),16) for x in data.split('→')],
-                             [first^(0xffffffff if i%2 else 0) for i in range(count)])
-            self.assertEqual([int(x.rstrip('h'),16) for x in pi.split('→')],
-                             [first_pi^(0xff if i%2 else 0) for i in range(count)])
+            count=int(match[1]);first=0 if count%2 else 1;first_pi=0xff if count%2 else 0
+            self.assertEqual([int(x) for x in re.findall(r'[01]',match[2])],[first^(i%2) for i in range(count)])
+            self.assertEqual([int(x,16) for x in re.findall(r'([0F]{2})h',match[3])],[first_pi^(0xff if i%2 else 0) for i in range(count)])
             checked+=1
         self.assertEqual(checked,2)
 
@@ -580,7 +578,7 @@ class NvmeReportContractTest(unittest.TestCase):
 
     def test_namespace_lifecycle_keeps_complete_figure_teaching(self):
         text=(ROOT/'DOCS/nvme-spec-report/base-namespace-management/tutorial-zh-tw.html').read_text()
-        for term in ('NSZE','NCAP','NUSE','Controller List','DNCS','bits 31:24','bits 3:0'):
+        for term in ('NSZE','NCAP','NUSE','Controller List','DNCS','CNS 10h','CNS 02h','CSI','SEL'):
             self.assertIn(term,text)
         self.assertNotIn('SELFTEST-',text)
         figures=VALIDATOR.load_json('figure-table-register.json')['entries']

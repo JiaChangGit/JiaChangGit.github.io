@@ -2,112 +2,114 @@
 EXAMPLES={}
 GUIDES={}
 NVM_EXAMPLES={
- 94:dict(takeaway='LBA Range Type 的 NUM 指示這次提供的項目數。',example='NUM 原始值為 1 時要按該欄位的從零起算規則準備 2 個項目，不是只配置 1 個描述子。'),
- 95:dict(takeaway='完成回覆中的 NUM 要在回覆語境中解釋。',example='把要求的 range 數與回覆欄位分開記錄，才能知道控制器實際回報多少項；兩個欄位名稱相同不代表傳輸方向相同。'),
- 90:dict(takeaway='NVM 的 Notice 表補充命令集特定事件，仍使用 Base AER 的 AET／AEI 格式。',example='事件值只指出需要關注哪種 NVM 狀態，不是一般 Read 的完成結果；相關但未納入的 Log 不在本次展開。'),
- 110:dict(takeaway='Error Information 的 NVM User Data 欄位在適用時指出發生錯誤的最低編號 LBA。',example='若本次可回報錯誤範圍包含 LBA 100 與 108，這個欄位依定義取最低的 100；不把其他 Log 的位置保證套到這裡。'),
- 132:dict(takeaway='Namespace Granularity List 用 GDM 決定格式到粒度描述子的對應，ND 表示零起算的描述子數量。',example='ND=1 表示兩筆描述子；要知道 Format Index 1 用哪一筆，還需先讀 GDM 的對應規則。'),
- 133:dict(takeaway='每筆粒度描述子的 NSG 與 NCG 分別給 namespace 大小和容量的建議 byte 粒度。',example='250 個 4096-byte blocks 是 1000 KiB；若建議粒度為 1 MiB，必須先統一 bytes 才能比較，不能把 250 直接和 1048576 比。'),
+ 88:dict(takeaway='清成 0 之後，回答裡有一個 bit 說是不是整個 namespace 都清了。',example='1 是整個都清了，0 是只保證你指定的範圍。它不是個數。'),
+ 90:dict(takeaway='NVM 命令集自己的通知：namespace 有變、有些 block 可能讀不回來、速度上限有變。',example='用掉的空間一直增加，這件事不會通知。'),
+ 94:dict(takeaway='一次要設定幾段範圍（少寫 1）。',example='填 1 是 2 段。'),
+ 95:dict(takeaway='查的時候，回答裡寫有幾段（也是少寫 1）。',example='以回答的為準。'),
+ 110:dict(takeaway='讀寫出錯時，錯誤紀錄會寫是哪個 block。有好幾個，就寫編號最小的。',example='100 和 108 都有錯，就寫 100。別的紀錄不一定是這個規則。'),
+ 132:dict(takeaway='做成多大比較不浪費，每種格式可能不同。開頭說有幾筆（少寫 1），還有怎麼對到格式。',example='寫 1 是 2 筆。第 1 種格式要看哪一筆，要先看開頭的說明。'),
+ 133:dict(takeaway='每一筆說建議的大小和建議的容量，是多少 bytes 的倍數。',example='250 個 4096 bytes 是 1000 KiB。建議是 1 MiB 的話，就不是整數倍。要先換成一樣的單位再比。'),
+ 192:dict(takeaway='格式分兩群：大家都一樣的，和各自不同的。前一個數字少寫 1，後一個不用。',example='兩個都寫 2，就是 3 個加 2 個，一共 5 個。'),
+ 193:dict(takeaway='前幾種查詢只看得到第一群。要看第二群，用後面兩種查詢。',example='第 3 種格式在第二群的話，就用 CNS 09h 和 0Ah 查。'),
 }
 NVM_GUIDES={}
-NVM_EXAMPLES.update({
- 192:dict(takeaway='NLBAF 用零起算表示共用能力的格式數，NULBAF 直接表示另外的非共用格式數；先換算個數再讀分組。',example='NLBAF=2、NULBAF=2 表示 3+2=5 個格式，索引 0–2 屬共用能力群，3–4 屬非共用群；原始值 2+2 會少算 1 個。'),
- 193:dict(takeaway='CNS 00h／05h／08h 只讀 NLBAF 群；CNS 09h／0Ah 可依 Format Index 查兩群的能力。',example='若 index 3 屬 NULBAF 群，先用 CNS 09h 查其 NVM Namespace 格式資料，再用 0Ah 查命令集專屬資料，不以共用的 broadcast 查詢結果代替。'),
-})
 
 
 def example(n, takeaway, worked):
     EXAMPLES[n]=dict(takeaway=takeaway, example=worked)
 
 
-example(143,'Opcode 必須連同 Admin 命令集、傳輸方向與 NSID 用法判讀；本篇只讀保留命令的列。','Admin 02h 讀 Log，I/O 02h 讀資料；兩者數值相同，但所屬命令集不同。')
-example(144,'本篇使用 Format 欄判斷進行格式化時仍可處理哪些管理要求及其限制。','Format 進行期間，Error Information 的 LBA 欄依表要求回 0h，不能把這個值當成 LBA 0 發生媒體錯誤。')
-example(147,'Abort 的 CDW10 同時指定原命令的 SQID 和 CID。','SQID=3、CID=7 形成 CDW10=00070003h；SQ 4 上的 CID 7 不在這筆要求的目標內。')
-example(148,'IANP 只回答是否執行了立即中止，不能單獨證明原命令的最終結果。','IANP=1 時，原命令可能稍後才以 Command Abort Requested 完成，也可能早已正常完成；必須再讀原 CQE。')
-example(149,'Abort Command Limit Exceeded 指尚未完成的 Abort 太多，不是原 SQ 的命令數超限。','若目前已達 ACL 所允許的並行數，再送一筆 Abort 可能回 03h；增加原 SQ 的記憶體深度不能解除這個限制。')
-example(150,'AER 的命令專屬 status 05h 表示同時尚未完成的事件要求超過上限。','AERL 的編碼換算成允許的要求數後再安排 AER；不要把長時間等待事件誤當作要求已失效而一直補送。')
-example(151,'AER 的 DW0 用 AET 選事件表，再以 AEI 與 LID 指出事件內容及相應紀錄。','AET=001b、AEI=01h 是溫度門檻事件；AEI=01h 若出現在其他 AET 下，必須換到那張表解讀。')
-example(152,'EVNTSP 的含義由特定事件決定，沒有定義時就是該事件的保留欄位。','收到電壓事件才用電壓事件的感測器與量測格式；不能把另一事件的 DW1 也解成相同 bit 欄位。')
-example(153,'Error Status 的事件資訊區分不存在的 doorbell、無效寫入值及控制器內部錯誤。','寫一個未建立的 queue doorbell 是 00h；已存在的 queue 卻寫出非法 pointer 值是 01h，兩者不是同一條件。')
-example(154,'SMART／Health 事件分成可靠度、溫度門檻與 spare 低於門檻三類。','AEI=01h 要再確認是哪個感測器與上下限條件；它不等於所有感測器都過熱。')
-example(155,'Notice 的 AEI 指定狀態變動的類別；本篇以 namespace 清單變動與 firmware 啟用通知連到保留的 Log。','收到 namespace 變動通知後讀 LID 04h，再重新 Identify 受影響對象；通知不是一份完整的 namespace 清單。')
-example(156,'I/O Command Specific Status 的 AEI 必須在其專屬 AET 分支解讀；這張表不提供一般 Read／Write 的 CQE status 對照。','AER 是事件通知；某一筆 Read 的成功或失敗仍從那筆 Read 的 CQE 判斷。本表的專題事件流程不在本篇重講。')
-example(157,'Immediate 事件有自己的處理方式，包括正常 subsystem shutdown 與溫度遲滯恢復。','Temperature Threshold Hysteresis Recovery 表示遲滯事件結束；它不是重新發出同一個過溫事件。')
-example(158,'One Shot 的 AEI 指出單次通知種類，再由相應 EVNTSP 格式補充目標或量測。','One Shot 的 03h 先選到電壓事件，再讀 Figure 159；不能只拿 03h 到 Error Status 表找定義。')
-example(159,'電壓事件用 VSENT 選感測器、VTHT 分超壓或欠壓、IVM 配合 VOLSS 換算電壓。','相同 IVM 數字若配到不同 VOLSS，代表的伏特數不同；先確認 VSENT 指到哪一筆 Identify 感測器資料。')
-example(160,'功率事件把 PMT 的量測類別與 IPV／IPS 的數值及倍率分開儲存。','收到一個功率數值時，先以 IPS 換算成 Watts，再和同一 PMT 的情境比較；本篇不進入功率 Feature 的配置。')
-example(161,'這個事件的 EVNTSP 回報 CDQID，而不是把 tail pointer 的位移直接放進 DW1。','DW1 低 16 bits=3 表示事件屬於資料佇列 3；不能把它當作 tail 已前進 3 bytes 或 3 entries。')
-example(187,'本篇讀 firmware 的 CA 與 FS：先選保存或啟用動作，再指定 slot，Boot 專用 CA 不展開。','映像存入 slot 2 後，是否會立即執行取決於 CA 與支援能力；FS=2 本身不保證立即切換。')
-example(194,'Format 的範圍先由 SES 決定使用 FNS 或 SENS，再由 scope bit 與 NSID 選出影響對象。','SES=000b、FNS=1 時，即使 NSID=3，也不能只按 namespace 3 解讀影響範圍。')
-example(195,'Format CDW10 把 Format Index、secure erase 與命令集專屬格式設定放在不同欄位。','Format Index=18（12h）需要 LBAFU=1、LBAFL=2，並滿足延伸格式的前提；SES 與這個索引是獨立選擇。')
-example(196,'Invalid Format 不只表示格式編號不存在，也可能表示 metadata 空間或目前配置不允許所選格式。','所選 PI 需要的 metadata 大於格式提供的空間時，不能只檢查 Format Index 有在清單中就認為要求有效。')
-example(200,'Get Features 的 FID 表是共同入口；本篇只讀保留 FID 的列，再到各功能定義解讀回覆。','FID=07h 回覆的是佇列數量相關資訊，不用 FID=02h 的 Power State 欄位解讀同一個 DW0。')
-example(209,'LID 表指出 Log 的名稱、scope 與是否使用 CSI；本篇保留八種 Log，不把整張清單當成報告範圍。','LID 03h 與 LID 02h 的作用範圍及欄位不同；即使都由 Get Log Page 讀取，也不是同一種紀錄。')
-example(212,'Error Entry 先用 ECNT 判定紀錄，再用 SQID／CID、STS、PEL、NSID 及有效的專屬資訊描述錯誤。','PEL 的 BYTLOC=40、BITLOC=0 指 SQE 的第 40 byte 中 bit 0，不是 LBA 40，也不是第 40 個 Dword。')
-example(214,'每個 Temperature Sensor 項目以 Kelvin 儲存溫度；0h 表示沒有實作該感測器。','TST=300 表示約 26.85 °C；TST=0 不能翻成裝置溫度為 −273.15 °C。')
-example(216,'Commands Supported and Effects 依 Admin 與 I/O 分成兩張固定位置的 opcode 索引表。','Admin Opcode 02h 的項目在 byte 8；I/O Opcode 02h 的項目在 byte 1032。相同 opcode 要先選對清單。')
-example(217,'每個命令項目分別回報支援、資料或能力變動、執行限制與作用範圍。','CSUPP=1 只回答支援；若 NCC 表示可能改變 namespace 能力，完成後還應重新 Identify，而非直接沿用舊格式資料。')
-example(270,'Feature Identifiers Effects Log 以 FID 為索引，每筆項目描述 Set Features 對該功能的影響。','FID 07h 的項目從 byte 7×4=28 開始；這是 Log 內的 byte offset，不是 Get Features 的回覆值。')
-example(271,'FID 項目分別回報支援、scope、UUID 選擇支援及可能造成的內容或能力變動；保存與變更能力另由 Get Features 查詢。','FSP=0 表示未回報 scope，不是「完全不影響任何對象」；非零 FSP 按規格只設一個 scope bit。')
-example(304,'MDCSV 選資料結構版本，MDCS 的三個旗標分別描述不同層次的預設配置狀態。','DNCS=0 可能是目前不同於預設，也可能是控制器不支援對應能力；先看相應 support bit，不能直接宣稱配置已被改過。')
-example(331,'Get Log Page 的 status 分清 LID、controller identifier 與命令集不受支援三類問題。','9h 的 Invalid Log Page 不等於 1Fh 的 Invalid Controller Identifier；後者應對照 LSI 中選到的 controller。')
-example(332,'Identify 的 DPTR 指向固定大小的結果 buffer；使用 PRP 時本節不允許以 PRP List 取代該指標。','4096-byte 結構最多跨一個 page boundary；不能因為其他命令支援 PRP List，就把同一種配置直接套用到 Identify。')
-example(333,'CNS 決定回傳結構種類，CNTID 只在指定的 Identify 操作中用來選 controller。','查不使用 CNTID 的 CNS 時，主機依規格將 CNTID 清為 0，而不是把 namespace 的 NSID 填到那裡。')
-example(334,'CSI 選命令集，CNSSID 的意義則由 CNS 決定；兩個欄位不能互換。','查 CNS=04h 時，低 16 bits 用作 NVM Set 清單的起始識別碼；不能把那個值解成 CSI。')
-example(335,'UIDX 是 Identify 的 UUID 選擇欄位，不是回傳結構中的 namespace ID。','一般標準結構的查詢不應隨意填入一個 UUID Index；本篇不展開已排除的 UUID List。')
-example(336,'CNS 表同時說明回傳哪一種結構及哪些目標欄位參與查詢；只使用本篇保留的入口。','CNS=05h 要配合命令集選擇；CNS=02h 回傳目前可存取的 NSID 清單，不能把前者的結構套在後者。')
-example(338,'這張長表以裝置身分、命令限制、功能能力與電源描述子建立控制器全貌；各能力只對其對應操作成立。','ACL、AERL、MDTS 分別限制 Abort 數量、AER 數量及資料傳輸量；把三者都當成 queue depth 會做出錯誤配置。')
-example(339,'Voltage Sensor 結構同時描述採樣間隔、量測倍率與感測器對應的供電輸入。','IVMSR 用 VSRV 與 VSRS 算時間；IVM 另用 VOLSS 算 Volts，不能拿時間倍率去換算電壓。')
-example(341,'Time Scale 表把編碼對應到時間單位，必須與使用它的數值欄位一起換算。','原始數值 10 若配不同 scale，實際時間不同；先選這張表的時間單位，再乘以該欄位數值。')
-example(342,'Namespace Identification Descriptor 以 NIDT 選資料型別，NIDL 給 payload 長度，再讀 NID。','一筆 16-byte 識別資料不代表整筆描述子只有 16 bytes；前面還有 descriptor header，下一筆要從完整長度之後開始。')
-example(343,'CNS=04h 的 CNSSID 用 NVMSETID 決定 NVM Set 清單起點。','要繼續列舉時，應依這一節的起點條件選下一個識別碼；不要把它當成資料 buffer 的 byte offset。')
-example(344,'NVM Set List 先給 NUMENT，再列出各組 NVM Set Attributes Entry。','NUMENT=2 時先讀兩筆有效 entry；4096-byte 回覆中剩下的空間不能都當成另一些 NVM Sets。')
-example(345,'每筆 NVM Set 項目把 set 與 endurance group 識別、效能提示及總量／未配置容量連在一起。','OWS 用 bytes；TNVMSC 與 UNVMSC 也用規定的容量單位。不能把 OWS 當成這個 NVM Set 裡的 namespace 數量。')
-example(349,'CNS=18h 用 DID 指定 Domain List 的起始 domain。','DID 是資源識別碼，不是第幾個 4 KiB 區塊；分段列舉需按本節對起始值的規則前進。')
-example(350,'Domain List 用 NUMENT 界定後續有效的 Domain Attributes Entry 數量。','NUMENT=1 表示只解一筆 domain 資料，不能把回覆尾端零值視為第二個 domain。')
-example(351,'Domain 項目以 DID 配對總容量、未配置容量與單一 Endurance Group 可用上限。','TDC 與 UDC 是同一 domain 的總量和剩餘量；MEGDC 則是另一個配置上限，不能拿它取代 UDC。')
-example(352,'CNS=19h 的 ENGGID 選 Endurance Group 清單起點。','ENGGID 是 Endurance Group ID；雖然同樣放在 CDW11 低位元，也不是 CNS=18h 的 Domain ID。')
-example(353,'Endurance Group List 用 NEGIDS 說明後面有多少個有效的 group identifiers。','清單回報三個 ID，意思是三個可列舉的 Endurance Groups，不是總容量 3 blocks。')
-example(354,'Identify I/O Command Set 結構列出可選的命令集組合，每個 IOCSC 是一個 vector。','IOCSCI=2 選第 3 個組合；組合裡可以有多個命令集位元，不能把組合索引當成 CSI。')
-example(355,'I/O Command Set Vector 的各 bit 表示某命令集是否在組合中選用。','NVMCS=1 表示該組合包含 NVM Command Set；它不保證每個選用 NVM 命令都受到支援。')
-example(356,'Underlying Namespace List 的 GENCTR 辨識清單版本，NUMENT 界定有效的對應項目數。','分段查詢前後 GENCTR 改變，不能直接把兩段當成同一版對應關係；本篇只讀結構，不教 export 流程。')
-example(357,'每筆 Underlying Namespace 項目把底層 namespace 的 NSID 與 controller 對應連起來。','兩個不同底層儲存對象都可能使用 NSID=1；必須保留其所屬對象及 controller context，不能只用數字 1 合併紀錄。')
-example(358,'Supported Controller State Formats 分開列出 NVMe state format 版本與廠商格式 UUID。','NV 與 NUUID 是兩組項目的個數，不能把 NV=2 當成「目前控制器正在使用版本 2」。')
-example(456,'Security Receive 的 DPTR 指向主機接收協定回覆的 buffer。','主機預留的接收空間要配合 AL；DPTR 只給位置，不表示已經收到一份成功的安全協定結果。')
-example(457,'Security Receive 的 SECP、SPSP 與適用的 NSSF 共同選出所要讀取的協定回覆。','SPSP1=12h、SPSP0=34h 合成 1234h；低 8 bits 的 NSSF 不是 SPSP 的第三個 byte。')
-example(458,'AL 使用 Security Protocol In 的配置長度規則，不是零起算的 Dword 數。','512-byte 接收長度不套用 NUMD=127 的 Get Log Page 編碼；先按安全協定長度定義提供 AL。')
-example(459,'在 SECP=EAh 下，SPSP 再選協定用途，NSSF 的含義也跟著該用途改變。','SPSP=0001h 與 0002h 是不同用途；只能依選中的那一列解讀 NSSF，不能跨列混合。')
-example(460,'Security Send 的 DPTR 指向待送出的安全協定資料。','主機 buffer 存的是協定訊息；它不是 namespace 的一般 Write user-data buffer。')
-example(461,'Security Send 的選擇欄位格式與 Receive 配合，但這筆操作負責把資料送入控制器。','相同 SECP／SPSP 可出現在請求與回覆階段，仍須依協定配對，不能只靠欄位值相同就視為同一次交易。')
-example(462,'TL 表示 Security Protocol Out 的傳輸長度，與 Receive 的 AL 分別描述傳出資料和接收配置。','傳出 256 bytes、預留接收 512 bytes 是合理的不同數量；不必為了讓 TL 等於 AL 而補送無關資料。')
-example(466,'Set Features 的 FID 表是設定入口；本篇只讀保留項目與其 scope、保存和變更規則。','FID=06h 設定 write cache，FID=07h 協商 queue 數量；同樣使用 CDW11 不代表兩者有同樣位元含義。')
-example(467,'仲裁設定用 HPW／MPW／LPW 控制權重，AB 控制一次仲裁的 burst 上限。','某個 weight 欄位填 3 表示對應的 4 個命令單位；AB 則依 2 的次方或特殊值解讀，不能全部加 1。')
-example(469,'Power Management 的 Get 回覆同時給目前 PS、WH 和 IIELL。','IIELL=20 以 100 μs 為單位是 2 ms；PS=3 是狀態編號，不是 3 ms。')
-example(471,'WCE 控制 volatile write cache 是否啟用，不能單獨代替資料已持久保存的證據。','WCE=1 時，普通 Write 成功不自動等同已提交至非揮發性媒體；還要看 FUA 或後續 Flush。')
-example(472,'Number of Queues 的 NCQR／NSQR 分開表達主機要求的 CQ 與 SQ 數量。','各要求 4 條時都填 3；需要 4 條 SQ 並不代表一定需要 4 條 CQ，因多條 SQ 可共用 CQ。')
-example(473,'NCQA／NSQA 回報實際配置數量，主機必須依回覆決定後續能建立多少佇列。','請求值是 3，但回覆 NCQA=1，代表分配 2 條 CQ，不能照請求自行建立 4 條。')
-example(479,'Set Timestamp 的 TSTMP 是自 UTC epoch 起算的毫秒值。','1000 表示 epoch 後 1 秒，不是 1000 秒；結構中未定義的 bytes 按 reserved 規則處理。')
-example(480,'Get Timestamp 除了時間值，還回報時間來源及計時是否可能停止的屬性。','如果 SYNC 表示計數可能曾停止，就不能把與主機時鐘的差值全部解釋成傳輸延遲。')
-example(494,'IOCSCI 選擇 Identify I/O Command Set 清單中的組合索引。','IOCSCI=1 選第 2 個支援組合，不是直接設定 CSI=1，也不會替 namespace 變更資料格式。')
-example(495,'Get I/O Command Set Profile 回傳目前選定的組合索引。','回覆 IOCSCI=2 後，要讀先前取得的第 3 個 vector 才知道含有哪些命令集。')
-example(536,'PBSLC 是主機提供的 pre-boot software load count，並非控制器自行估算的工作完成百分比。','PBSLC=3 不能呈現為「已完成 3%」；它是在這個 Feature 定義下的載入計數。')
-example(543,'TIME 與 THR 是中斷聚合的時間及完成項目門檻，兩者的編碼方式不同。','TIME=10 對應 1 ms；THR=7 對應 8 個完成項目的門檻。0 值另有停用規則，不能一律解成正常的最小門檻。')
-example(544,'CD 對指定 IV 停用中斷聚合，而不是停用這條 CQ 的所有中斷。','IV=2、CD=1 讓 vector 2 不採用 aggregation；CQ 是否啟用中斷仍由建立 CQ 時的 IEN 決定。')
-example(554,'Set Features 的命令專屬錯誤分辨不可保存、不可變更、作用對象及支援條件。','Feature Not Saveable 和 Feature Not Changeable 是不同結果；把 SV 清零不能自動解決不可變更的值。')
-example(571,'Create CQ 的 PRP1 要配合 PC 解讀為連續記憶體基址或所需的 PRP 配置。','PC=1 時，PRP1 是新 CQ 的對齊基址；不能填入另一條 SQ 的位址或一般資料 buffer。')
-example(572,'CQ 的 QID 與 QSIZE 分別選新佇列識別碼和零起算深度，Admin Queue ID 不可當成新 I/O CQ ID。','建立 QID=2、深度 64 的 CQ，QSIZE=63；QSIZE=0 被本節禁止，不代表可以建立單一 entry 的 I/O CQ。')
-example(573,'CQ 的 IV、IEN 與 PC 分別指定中斷路徑、是否啟用中斷及記憶體是否實體連續。','IEN=0 時主機可用輪詢讀 CQE；這不表示 CQ 不會收到完成項目。')
-example(574,'Create CQ 的 status 將佇列 ID、深度與中斷 vector 的錯誤分開回報。','Invalid Interrupt Vector 應檢查 IV 的可用範圍，不應把 QSIZE 改大來嘗試解決。')
-example(575,'Create SQ 的 PRP1 配合 PC 指向 Submission Queue 的記憶體配置。','即使 SQ 和 CQ 深度相同，兩者是不同的 buffer；SQ 的 PRP1 不應直接沿用 CQ 的基址。')
-example(576,'SQ 的 QID 與 QSIZE 定義提交端的識別與深度，並受控制器最大 queue entries 限制。','深度 128 的 SQ 以 QSIZE=127 編碼；SQ ID 可以與另一個 CQ ID 數值相同，因兩種 ID 有不同名稱空間。')
-example(577,'CQID 建立 SQ 到 CQ 的引用，QPRIO 選仲裁優先類別，PC 描述 SQ 的記憶體配置。','SQ 3、SQ 4 都可填 CQID=2；CQID 不是中斷 vector，也不是下一筆 command 的 CID。')
-example(578,'NVMSETID 指定 SQ 關聯的 NVM Set，與 SQ 的 QID 及資料命令的 NSID 不同。','QID=3、NVMSETID=5 表示「SQ 3 關聯 set 5」，不能改寫成 namespace 5 或 CQ 5。')
-example(579,'Create SQ 的 status 除 ID 和深度外，也檢查要引用的 CQ 是否有效。','在 CQ 2 尚未建立時建立 SQ 指向 CQ 2，應看 Invalid Completion Queue，而非以為 SQ 的 PRP 記憶體太小。')
-example(580,'Delete CQ 以 QID 指定要移除的完成佇列，且須滿足沒有 SQ 仍引用它的條件。','若 SQ 3 還指向 CQ 2，先刪除 SQ 3 再刪 CQ 2；不能因 CQ 暫時沒有新完成項目就直接移除。')
-example(581,'Delete CQ 區分 ID 無效與目前不允許刪除的完成佇列。','QID 根本不存在與仍被 SQ 引用是不同情境；前者查 ID，後者查引用關係。')
-example(582,'Delete SQ 用 QID 指定要移除的提交佇列，不是用 CID 中止其中某一筆命令。','QID=3 刪除整條 SQ 3；若只想指定 SQ 3 裡 CID 7 的要求，那是前面 Abort 的目標格式。')
-example(583,'Delete SQ 的命令專屬錯誤指出提交佇列識別碼無效。','已刪除 SQ 3 後又用同一 QID 要求刪除，不應把失敗回覆當成原先資料命令的執行結果。')
-example(645,'本篇從 I/O Opcode 表只取 Flush 列，與後面的 NVM 命令 opcode 一起辨識命令集。','Flush 是 I/O 命令，不因為作用是持久保存，就放到 Admin Submission Queue。')
+example(143,'這張表列出管理命令的編號。同一個編號，在管理命令和讀寫命令裡是不同的命令。','編號 02h 在管理命令是「讀紀錄」，在讀寫命令是「讀資料」。')
+example(144,'格式化或安全清除正在做的時候，有些命令不能用。這張表說哪些可以。','先看現在在做哪一種，選那一欄，再看你的命令。裝置平常支援這個命令，不代表現在可以用。')
+example(147,'要取消一個命令，得說它在哪一條 queue、是第幾號。','第 3 條 queue 的 7 號，就填 00070003h。第 4 條的 7 號不會被取消。')
+example(148,'回答只說「有沒有當場取消」。原來的命令最後怎樣，要看它自己的結果。','這個 bit 是 1，是沒有當場取消。原來的命令可能晚一點才被取消，也可能早就做完了。')
+example(149,'這個錯誤是「同時有太多取消的要求」，和 queue 有多長無關。','最多可以同時 4 個，送第 5 個就可能看到這個錯誤。等前面的回來再送。')
+example(150,'「有事再通知我」的命令，同時不能放太多個。這個錯誤就是放太多了。','通知很久沒來是正常的，不要一直補送。')
+example(151,'通知回來時，先看是哪一類，再看是哪一件事，還有要讀哪份紀錄。','同樣是 1，在「健康」那一類是溫度過了門檻，在別的類別是另一件事。')
+example(152,'通知的第二格是補充資料，每種事件意思不同。沒有規定的就是保留。','電壓的通知，這一格寫哪個感測器、多少電壓。別的通知不能這樣看。')
+example(153,'「錯誤」這一類：寫了不存在的 doorbell、寫了不對的值，還有控制器自己的錯誤。','queue 還沒建立就去通知它，是 0。queue 有了，但寫的位置不對，是 1。')
+example(154,'「健康」這一類有三種：可靠度有問題、溫度過了門檻、備用空間太少。','溫度過了門檻，還要看是哪個感測器、太熱還是太冷。')
+example(155,'「有東西改變了」這一類。這一篇會用到的是 namespace 變了，和開始換韌體。','收到 namespace 變了，先讀 LID 04h 看是哪幾個，再重新問那幾個的資料。')
+example(156,'命令集自己的通知，要在自己的那一類裡看。','這是通知，不是某一筆讀取的結果。讀取成不成功，看那筆命令自己的回答。')
+example(157,'「馬上通知」這一類，像是整個裝置開始正常關機，或是溫度已經降回來。','「溫度降回來」是前面那件事結束了，不是又過熱一次。')
+example(158,'「只說一次」這一類。先看是哪一種，再看補充的那一格。','寫 3 是電壓的事件，細節在下一張圖。')
+example(159,'電壓的通知：哪個感測器、太高還是太低、多少電壓。','數字一樣，倍率不同，電壓就不同。倍率在那個感測器自己的說明裡。')
+example(160,'功率的通知：量的是哪一種、數字、倍率。','數字要乘上倍率才是幾瓦，再和同一種量法的比。')
+example(161,'這個通知只說是哪一條資料 queue。','寫 3 是第 3 條，不是前進了 3 格。')
+example(176,'做自我測試時，NSID 說要測誰：只測控制器、測一個 namespace，或是測全部。','編號根本不可能有，回 Invalid Namespace or Format。編號可以有、但沒有接上，回 Invalid Field in Command。')
+example(187,'換韌體的命令：要做什麼，還有用哪一格。更新開機分割區也是用它，那時候選的是哪一塊。','填 1，是換掉某一格，下次重設再用它。填 6，是寫進開機分割區的某一塊。')
+example(194,'要格式化哪些 namespace：先看有沒有要求清除，選對那個 bit，再看填的編號。','沒有要求清除，而且那個 bit 是 1，就算你填 3 號，還是全部都會被格式化。')
+example(195,'格式的編號分成兩段填，旁邊還有要不要清除，和保護資訊的設定。','用第 18 種格式：前一段填 1，後一段填 2，合起來是 12h。主機要先說看得懂新格式，才能這樣填。')
+example(196,'「格式不行」不只是沒有那個編號，也可能是那種格式放不下你要的保護資訊。','格式有，但是 metadata 的空間比保護資訊小，一樣會失敗。')
+example(200,'這張表說每一種設定的編號。這一篇只講其中幾種。','7 是 queue 的數量，2 是省電狀態。兩個的回答格式不同，不能混著看。')
+example(209,'這張表說每一種紀錄的編號，還有它說的是誰。這一篇只講其中幾種。','3 是韌體的紀錄，2 是健康的紀錄，內容不同。')
+example(212,'一筆錯誤紀錄：第幾個錯、是哪個命令、錯誤代碼、命令裡哪個位置有問題。','位置寫第 40 個 byte，是命令裡的第 40 個 byte，不是磁碟上的位置。')
+example(214,'感測器的溫度，單位是 K。寫 0 是沒有這個感測器。','300 大約是攝氏 27 度（我算的：300 減 273.15）。0 不是零下 273 度。')
+example(216,'這份紀錄把每個命令列成一張表，管理命令放前面，讀寫命令放後面。','編號 2 的管理命令從第 8 個 byte 開始，編號 2 的讀寫命令從第 1032 個 byte 開始。')
+example(217,'每個命令有一格，說支不支援、會不會改到資料或能力、能不能和別的一起做。','支援是一件事。如果寫著「會改變 namespace 的能力」，做完要重新問一次它的資料。')
+example(270,'這份紀錄說，改每一種設定會影響什麼。一種設定一格。','第 7 種設定從第 28 個 byte 開始（7 乘 4）。這是紀錄裡的位置，不是設定的值。')
+example(271,'每一格說：支不支援、會影響誰、會不會改到資料或能力。','影響範圍寫 0，是沒有說，不是「完全沒有影響」。')
+example(304,'這份紀錄說，現在的安排和出廠時一不一樣，分三個層次。','寫 0 有兩種可能：和出廠時不同，或是裝置沒有這個功能。要先看支不支援。')
+example(331,'讀紀錄失敗的原因：沒有這份紀錄、控制器的編號不對、不支援那個命令集。','9 是沒有這份紀錄，1Fh 是控制器編號不對。後一種要檢查 LSI 填的是誰。')
+example(332,'查詢的結果固定是 4096 bytes，這裡填放到主機的哪裡。','用 PRP 的話，最多跨過一個頁的邊界，所以這裡不能用清單的方式。')
+example(333,'這一格選要查什麼。旁邊的控制器編號，只有幾種查詢會用到。','用不到控制器編號時要填 0，不要把 namespace 的編號填進去。')
+example(334,'選哪一套命令集，還有一個意思會變的格子，要看你查的是什麼。','查 NVM Set 的清單時，那一格是「從第幾號開始」。')
+example(335,'指定用 UUID 清單的第幾個。','查標準的資料用不到，不要亂填一個數字。')
+example(336,'這張表說每一種查詢會回什麼，還有要填哪些格子。','5 要說是哪一套命令集。2 是問「有哪些 namespace」。兩種回來的內容完全不同。')
+example(338,'這是控制器的自我介紹，很長。需要哪個能力，就看哪一格。','可以同時取消幾個、同時等幾個通知、一次傳多少，是三個不同的上限，都不是 queue 的長度。')
+example(339,'電壓感測器的說明：多久量一次、數字的倍率、量的是哪個電源。','時間有時間的倍率，電壓有電壓的倍率，不能混用。')
+example(341,'時間的單位表。數字要配上單位，才知道是多久。','同樣寫 10，單位不同，時間就差很多。')
+example(342,'namespace 的識別碼有好幾種，一筆一筆排。每一筆先說是哪一種、有多長。','識別碼是 16 bytes，加上前面 4 bytes 的開頭，一共 20 bytes。下一筆接在這 20 bytes 後面。')
+example(343,'查 NVM Set 的清單時，從第幾號開始列。','要繼續往下列，就填下一個編號，不是填 byte 的位置。')
+example(344,'先說有幾個 Set，後面一個一個列。','寫 2，就只看前兩筆，後面空的不要看。')
+example(345,'每個 Set 屬於哪一群、一次寫多大最好、多大、還剩多少沒有分配。','「一次寫多大最好」的單位是 bytes，不是 namespace 的個數。')
+example(349,'查 domain 的清單時，從第幾號開始列。','這是 domain 的編號，不是第幾塊資料。')
+example(350,'先說有幾個 domain，後面一個一個列。','寫 1，就只看第一筆。')
+example(351,'每個 domain 多大、還剩多少、裡面一個群組最大可以多大。','最後一個是上限，不是現在剩下多少。寫 0 是沒有說。')
+example(352,'查 Endurance Group 的清單時，從第幾號開始列。','這是群組的編號。和查 domain 時用的是同一個位置，意思不同。')
+example(353,'先說有幾個群組，後面列出編號。','寫 3 是有 3 個群組，不是容量。')
+example(354,'裝置可以同時用哪幾套命令集，列成幾種組合。','選 2，是用第 3 種組合（從 0 開始數），一種組合裡可以有好幾套。')
+example(355,'一種組合裡，每個 bit 代表一套命令集有沒有在裡面。','NVM 的 bit 是 1，是有包含 NVM 這一套，不代表它的每個命令都支援。')
+example(356,'清單太長時要分幾次讀。開頭有一個版本數字，用來確定每次讀到的是同一份。','有 15 個：第一次從 0 開始拿 12 個，第二次從 12 開始拿 3 個。兩次的版本數字不同，就要重讀。')
+example(357,'每一筆固定 320 bytes，說是哪個 namespace、排在清單的第幾個。','排第 7 是第 8 筆（從 0 開始數），不是 7 號 namespace。用 PCIe 連接時，控制器編號那一格要是 0，主機不看它。')
+example(358,'裝置說它看得懂哪幾種版本的狀態格式，還有廠商自己的幾種。','寫 2，是有兩種版本，不是「第 2 版」。這兩種可能是第 1 版和第 3 版。')
+example(448,'建立 namespace 的要求單，中間有一段由命令集決定。','用 NVM 命令集時，要看 NVM 那本的 Figure 134，不能只看這一張。')
+example(456,'安全協定的回答要放到主機的哪裡。','位置準備好了，不代表已經有成功的回答。')
+example(457,'選哪一種安全協定、裡面的哪一種用途。','用途分兩格填：12h 和 34h，合起來是 1234h。')
+example(458,'準備了多大的空間來收回答。這裡直接寫 bytes，不用少寫 1。','512 bytes 就填 512。讀紀錄的命令是用 4 bytes 算，而且少寫 1，所以 512 bytes 要填 127。')
+example(459,'選了協定 EAh 之後，再選用途，旁邊那一格的意思也跟著變。','用途 1 和用途 2 不同，要看對那一列。')
+example(460,'要送出的安全協定訊息放在哪裡。','這是協定的訊息，不是一般要寫進去的資料。')
+example(461,'送出去的命令，選協定的方法和收回答的一樣，只是方向相反。','送和收填一樣的協定，不代表一定是同一次對話，要照協定的規定配對。')
+example(462,'要送多少 bytes。收回答時準備多大，是另外一個數字。','送 256 bytes、準備 512 bytes 來收，是正常的。')
+example(466,'這張表說每一種設定的編號、會影響誰、能不能存起來。','6 是寫入快取，7 是 queue 的數量。兩種都用同一格填，但意思完全不同。')
+example(467,'queue 有高、中、低三種輕重，各可以拿幾個命令，還有一次最多連續拿幾個。','輕重那幾格要少寫 1，填 3 是 4 個。最後一格是 2 的幾次方，填 3 是 8 個。')
+example(469,'查省電狀態時，會回現在是第幾種、主機說的工作樣子，還有閒置後再開始讀寫，最多可以慢多久。','最後一格寫 20，單位是 0.1 毫秒，就是 2 毫秒。')
+example(471,'要不要打開寫入快取。打開之後，寫入回答成功，資料可能還在快取裡。','要確定已經寫進去，寫的時候加上 FUA，或是之後送 Flush。')
+example(472,'主機說想要幾條 queue：送命令的和收結果的，分開說。','各要 4 條，都填 3。好幾條送命令的可以共用一條收結果的，所以兩個數字可以不同。')
+example(473,'裝置回答實際給了幾條。以這個為準。','想要 4 條，回答寫 1，就是只有 2 條，不能照原來想的去建立。')
+example(479,'設定時間：從 1970 年 1 月 1 日開始，過了幾毫秒。','寫 1000 是過了 1 秒，不是 1000 秒。')
+example(480,'查時間時，還會說這個時間是怎麼來的、中間有沒有可能停過。','如果可能停過，時間不準就不一定是傳輸慢了。')
+example(492,'要求「清完不要還給裝置」但做不到時，要拒絕，還是照做但給警告。','裝置做得到的話，這個設定就沒有影響。')
+example(494,'選用哪一種命令集的組合。填的是第幾種組合。','填 1 是第 2 種組合（從 0 開始數），不是選命令集 1。')
+example(495,'查現在用的是哪一種組合。','回答 2，要去看清單的第 3 種，才知道裡面有哪幾套。')
+example(536,'主機自己記的數字：開機前的軟體載入過幾次。','寫 3 是 3 次，不是完成 3%。')
+example(543,'結果要累積幾個、或等多久，才通知一次。','時間填 10 是 1 毫秒，個數填 7 是 8 個。其中一個填 0，就不累積。')
+example(544,'某一個中斷不要累積，馬上通知。','第 2 號中斷設成 1，它就不累積，還是會通知。要完全不通知，是建立 queue 時決定的。')
+example(554,'改設定失敗的原因：不能存、不能改、不是對一個 namespace 設定的，還有其他條件。','「不能存」的話，不要求存就好。「不能改」的話，怎麼填都一樣。')
+example(571,'建立收結果的 queue 時，說它放在記憶體的哪裡。','如果說是連續的一塊，這裡就填那一塊的開頭，而且要對齊。')
+example(572,'這條 queue 的編號，和有幾格（少寫 1）。','64 格就填 63。不能填 0，所以最少要 2 格。')
+example(573,'用哪一個中斷、要不要中斷、記憶體是不是連續的一塊。','不要中斷也可以，主機自己一直去看就好，結果一樣會放進來。')
+example(574,'失敗的原因：編號不對、格數不對、中斷的編號不對。','中斷編號不對，就改中斷的編號，把 queue 變長沒有用。')
+example(575,'建立送命令的 queue 時，說它放在記憶體的哪裡。','送命令的和收結果的是兩塊不同的記憶體，不能填一樣。')
+example(576,'這條 queue 的編號，和有幾格（少寫 1），不能超過控制器的上限。','128 格就填 127。編號可以和收結果的一樣，兩種編號是分開算的。')
+example(577,'結果要放到哪一條、有多重要、記憶體是不是連續的一塊。','第 3 條和第 4 條，都可以把結果放到第 2 條。')
+example(578,'這條 queue 主要是給哪一個 NVM Set 用的。','第 3 條填 5，是給 5 號 Set 用，不是 5 號 namespace。')
+example(579,'失敗的原因：編號不對、格數不對，還有收結果的那條不存在。','要先建立收結果的，才能建立送命令的。')
+example(580,'要刪掉哪一條收結果的 queue。還有人把結果放在這裡，就不能刪。','先刪送命令的，再刪收結果的。')
+example(581,'刪除失敗的原因：沒有這個編號，或是現在還不能刪。','前一種是編號填錯，後一種是還有別條在用它。')
+example(582,'刪掉送命令的 queue。回答成功之後，裡面的舊命令都算結束了，不會再有結果回來。','10 號已經成功，11、12 號還沒回來。刪除成功後，這兩個就當作被取消，不用再等。')
+example(583,'刪除失敗的原因：編號不對。','已經刪掉了又刪一次，就會看到這個錯誤，和以前的讀寫成不成功無關。')
+example(645,'這張表列出讀寫類的共同命令。這一篇只用 Flush。','Flush 是把快取裡的資料寫進去。它是讀寫類的命令，不能送到管理用的 queue。')
 
 
 def fields(numbers,key,title,relation,*rows):
@@ -115,130 +117,131 @@ def fields(numbers,key,title,relation,*rows):
     for n in numbers:GUIDES[n]=guide
 
 
-fields([143,144,645],'command-map','命令集、方向與狀態是三次判斷',
- '先選 Admin 或 I/O，再看本篇保留的 opcode 列；支援與目前狀態允許的操作分開檢查。',
- ('Opcode function／Data Transfer／NSID Used','Opcode 低位元描述傳輸型態，但仍需看完整 opcode 和所屬命令集；NSID 的使用由該命令定義。','Admin 02h 與 I/O 02h 同值不同義；Flush 沒有一般 user-data payload。'),
- ('Format 進行中的允許命令列','讀 Figure 144 的 Format 欄及本篇保留命令的額外限制；正文保留 may／should 的要求強度。','Format 與其他 namespace 操作衝突時，要按是否已在執行及回覆條件分別解釋。'))
-fields([147,148,149],'abort','目標命令、立即中止與最終完成',
- 'Abort 自己的 CQE 和原命令的 CQE 分別提供不同證據；立即中止還有不得再造成後續效果的界線。',
- ('SQID／CID','CDW10 低 16 bits 是 SQID，高 16 bits 是原命令 CID；一起辨識目標。','SQID=3、CID=7 → 00070003h。'),
- ('IANP／原命令 status','IANP=0 表示立即中止已執行；=1 只表示未立即中止，最後結果看原 CQE。','Abort status 成功、IANP=1，不足以證明原資料 transfer 已停止。'),
- ('ACL／Abort Command Limit Exceeded','ACL 是從 0 起算的並行 Abort 限制；不要與 SQ depth 混用。','ACL=3 表示最多 4 筆 outstanding Abort；超過可能回 03h。'))
-fields(list(range(187,194)),'firmware','把映像的傳送位置接到保存與啟用時機',
- '先看 Commit 的選擇，再看 Download 的欄位；實際更新仍先傳送完整映像，接著執行適用的保存及啟用動作。',
- ('CA／FS','只讀一般 firmware 動作：CA=0 保存已下載映像但不啟用；1 保存並安排下次 Controller Level Reset 啟用；2 對既有 slot 安排下次 Controller Level Reset 啟用；3 保存新映像後立即啟用，若沒有新下載則啟用 slot 的既有映像。各項仍須符合其支援條件。','CA=0 成功只證明映像已保存；之後仍要選所需的啟用動作。'),
- ('FRMW／FS／CA=3','slot 數、slot 1 唯讀及不經 reset 啟用的支援各自確認；FS=0 依規格由控制器選擇適用 slot。','裝置支援多個 slot，不代表每個 slot 都能覆寫，也不代表能立即啟用。'),
- ('MUD／MEFWO／ASQFWO','偵測多個更新序列的情況，與單筆 Download 片段重疊是不同層次。','先確認是否支援該回覆，再判斷更新序列是否受其他更新影響。'),
- ('DPTR／NUMD／OFST／FWUG','DPTR 給映像片段位置；NUMD 是 Dword 數減 1，OFST 是 Dword 位移；FWUG 約束粒度與對齊。','第二個 4096-byte 片段：NUMD=1023、OFST=1024，不把 OFST 也減 1。'),
- ('completion status／AFI.CAFS／NAFS／FRS','status 可能指出啟用所需 reset；LID 03h 分開檢查目前 slot、下次 slot 與版本字串。','NAFS=2 而 CAFS=1，表示目前仍執行 slot 1；不能用 slot 2 已有版本字串證明已切換。'))
-fields([203,204,205,206,207,208,210,211],'get-log','一次 Log 讀取的目標、位置、長度與事件處理',
- '先依所選 LID 解讀 LSP／LSI，再設定要傳回主機的區段；所有欄位都有效，才構成可解讀的一次讀取。',
- ('LID／CSI／LSP／LSI','LID 選紀錄，CSI 在適用時選命令集；LSP／LSI 的定義由該 Log 指定。','同樣填 LSI=1，必須先知道該 Log 是否把它用作 controller identifier；不能任意當成 entry 1。'),
- ('NUMDU／NUMDL','合成 NUMD=(NUMDU<<16)|NUMDL，再以 (NUMD+1)×4 計算 bytes；只對合成值加 1。','512 bytes 使用 NUMDU=0、NUMDL=127。'),
- ('LPOU／LPOL／OT／IOS','合成 64-bit LPO；OT=0 使用 byte offset，OT=1 使用該 Log 的索引規則，後者先確認 IOS 支援。','位移 512 bytes 填 LPO=512；entry index 7 表示項目位置，不能未讀布局就換成 7 bytes。'),
- ('DPTR／RAE','DPTR 指接收記憶體；RAE=1 保留相應事件，RAE=0 在成功讀取時依事件規則清除。','讀取失敗不清除事件；事件處理與 NUMD 指定的 buffer 大小是兩個獨立條件。'),
- ('LSUPP／IOS／LID Specific Parameter','LID 00h 先確認 Log 與其進階選項的支援；每個 LID 的專屬參數仍依該紀錄解讀。','控制器支援 Get Log Page，不表示所有 LID 或 index 模式都可用。'))
-fields(list(range(150,162)),'events','先解事件型別，再決定 DW1 和後續讀取',
- 'AER 的格式是共同入口，後續事件表才定義 AEI 和 EVNTSP。這裡解釋收到的事件，不加入已排除功能的設定流程。',
- ('AET bits 2:0／AEI bits 15:8／LID bits 23:16','AET 選 Error、SMART、Notice、Immediate、One Shot 或命令集分支；AEI 再在分支內解碼。','AET=1、AEI=1 連到溫度門檻，不能直接把 AEI=1 當成所有事件共通定義。'),
- ('EVNTSP DW1','事件定義決定這 32 bits 的格式；未定義時為 reserved。','讀不屬該事件的位元表會把 ID 誤算成量測數值。'),
- ('AERL／status 05h','AERL 為零起算的 outstanding AER 上限，超限可能回 05h。','AERL=3 表示允許 4 筆，而不是 3 筆。'),
- ('一般事件／RAE','一般事件回報後遮蔽同類事件，依該事件規則成功讀取相應 Log 並清除才解除；RAE=1 保留。','正在分次讀取事件紀錄時先保留事件，讀取失敗也不應視為已清除。'),
- ('Immediate／One Shot','Immediate 只在事件當下已有 outstanding AER 時回報，沒有則不補報；One Shot 只回報一次，回報時由控制器清除，pending 事件的清除按各事件定義。','不要為了清除 Immediate 事件而任意讀一個無關 Log。'),
- ('Error／SMART／Notice 各表的 AEI','Error 指介面或內部錯誤；SMART 指健康條件；Notice 指狀態變化。','不存在的 doorbell 與 spare 低於門檻要進不同事件分支。'),
- ('VSENT／VTHT／IVM／VOLSS','VSENT 指向感測器，VTHT 分超壓或欠壓，IVM 乘該感測器的 VOLSS 換算 Volts。','先在 Identify 選同一感測器的倍率，再換算量測，不能只由原始 IVM 比較不同感測器。'),
- ('PMT／IPS／IPV','PMT 指量測類別，IPS 的倍率乘 IPV 得到 Watts；IPM 是含倍率和數值的欄位組合。','報告功率值時同時帶出類別、單位與這是 interval measurement 的背景。'),
- ('CDQID bits 15:0','Controller Data Queue 事件的 DW1 指出資料佇列 ID，本表沒有把 tail pointer 位置直接放入此欄。','CDQID=3 不等於 tail offset=3。'))
-fields([194,195,196],'format','範圍與格式是互相獨立的兩組選擇',
- '先選影響哪些 namespaces，再選它們的新格式和 erase 設定；兩組條件都滿足才是一筆有效的 Format。',
- ('SES／FNS／SENS／NSID','SES=0 看 FNS，secure erase 看 SENS；所選 scope bit 與 NSID 一起決定範圍。','NSID=3、SES=0、FNS=1 仍影響規格定義的所有 namespaces。'),
- ('FNVMBS','這個 bit=1 時不支援 NSID=FFFFFFFFh 的 Format broadcast 用法，會回 Invalid Field in Command。','不能只看欄位名稱裡有 Support 就把 1 理解為支援。'),
- ('LBAFU bits 13:12／LBAFL bits 3:0','符合延伸格式前提時，Format Index=(LBAFU<<4)|LBAFL；格式須在可用清單中。','LBAFU=1、LBAFL=2 → Format Index 18，而非 12 bytes。'),
- ('SES bits 11:9','0 不要求 secure erase；1 User Data Erase，2 Cryptographic Erase；其餘值保留。','User Data Erase 完成後內容不指定為全零，不能拿零值讀回當成唯一成功條件。'),
- ('PIL／PI／MSET','這三個共同位置的 NVM 意義由 NVM Figure 91 補充，需與 metadata 空間和能力配合。','不能在沒有足夠 metadata 的格式上僅靠 PI 非零啟用保護。'),
- ('CQE／Invalid Format','Format CQE 在格式化完成時回報；Invalid Format 包含不支援格式或設定不相容等情況。','成功後重新 Identify 取得新格式，再計算後續 Read／Write buffer。'))
-fields([212,213,214,215,216,217,270,271,304,331],'log-records','八種 Log 的內容，分別能證明什麼',
- '共同傳輸格式不重講；這一組直接把每個保留 Log 的欄位連到有效範圍、單位和後續判斷。',
- ('ECNT／SQID／CID／STS／PEL','ECNT=0 是無效 entry；非命令專屬錯誤的 SQID／CID 可為 FFFFh。PEL 分 byte 和 bit，STS 按 status 格式解讀。','BYTLOC=40、BITLOC=0 指向 SQE 第 40 byte 的 bit 0；不是 LBA。'),
- ('NSID／LBA／VSIA／CSI／opcode／命令專屬資訊','先確認欄位在該錯誤下有效，再回到對應 namespace、命令集和來源命令；VSIA=0 表示沒有額外廠商 Log。','錯誤紀錄中的值不足以定位特定命令時，不能憑 FFFFh 猜測最後一筆命令。'),
- ('Critical Warning／Available Spare／Percentage Used','分別表示警示位元、可用 spare 百分比與耐久度估計使用量，不能當成相同的剩餘容量。','Percentage Used 不是檔案系統已使用的磁碟空間比例。'),
- ('Composite Temperature／TST／Sensor entries','溫度用 Kelvin，感測器 entry 的 0 表示未實作；實際量測位置由實作決定。','300 K 約為 26.85 °C；未實作的 0 值不轉換成攝氏。'),
- ('Data Units／Host Commands／Media Errors／Error Entries','流量、命令次數、資料錯誤數與錯誤紀錄數是不同統計；NVM 計數補充集中在後面的 §4.1.4.1–.2。','同一筆大 Write 與小 Write 都可增加一筆命令，但流量不同。'),
- ('Power Cycles／Power On Hours／Unsafe Shutdowns／Busy Time／Thermal counters','各計數有自己的單位與累計條件，時間欄位不能全部當秒數。','Controller Busy Time 以分鐘、Power On Hours 以小時呈現，直接比較原始數字沒有意義。'),
- ('AFI.CAFS／NAFS／FRS1–FRS7','分清目前啟用 slot、下次啟用 slot 與各 slot 的 revision；revision 是 ASCII 字串。','slot 2 已保存新版且 NAFS=2，不等於 CAFS 已經變成 2。'),
- ('Changed Attached Namespace List','回報變動的 NSID；特殊全 FFFFFFFFh 值表示須依規則重新取得完整資訊。','不能把 changed 清單當成所有 active namespaces 的完整清單。'),
- ('ACS／IOCS／CSUPP／LBCC／NCC／NIC／CCC','先選 Admin 或 I/O 表，再看支援及可能改變的內容／能力；每項有獨立含義。','Admin opcode 2 在 byte 8；I/O opcode 2 在 byte 1032。NCC 提醒之後重新確認 namespace 能力。'),
- ('CSE／CSER／CSP','CSER 有有效且主機支援的值時按其優先規則判讀，CSE 描述相應提交與執行限制；CSP=0 是未回報範圍。','支援某命令不代表可與任何其他 namespace 命令並行。'),
- ('FIS／FSUPP／UDCC／NCC／NIC／CCC／FSP','LID 12h 每筆以 FID 索引；FSUPP 表支援，其餘 bits 區分 user data、namespace 能力、inventory 與 controller 能力變動。FSP 非零時只選一個範圍，0 是未回報。','FID 07h 在 byte 28；不把 scope=0 解成沒有影響。'),
- ('MDCSV／MDCS.DCCS、DNCS、DSCS','版本為 0；三個 default status bits 各須配對相應支援能力。不支援時值為 0 且主機應忽略。','DNCS=0 不能單獨證明 namespace 配置曾被修改。'),
- ('Log command status','Invalid Log Page、Invalid Controller Identifier 與 I/O Command Set Not Supported 分別定位不同選擇錯誤。','LID 對但 LSI 指到無效 controller，不能簡化為該 Log 不存在。'))
-fields([332,333,334,335,336,337],'identify-request','Identify 的結構選擇與目標選擇',
- '把主機的一句查詢拆成 CNS、CSI、NSID／CNTID／CNSSID，再確認 4096-byte 回覆用哪張表解讀。',
- ('DPTR／4096-byte buffer','Identify 結構大小固定；使用 PRP 時本節不允許把 DPTR 當 PRP List。','能放 4096 bytes 不等於地址與跨 page 配置一定符合要求。'),
- ('CNS／CNTID','CNS 決定結構；只有相應操作使用 CNTID，不使用時 host 清為 0。','CNS=02h 讀 active NSID list，不把 NSID 填成 CNTID。'),
- ('CSI／CNSSID','CSI 選命令集，CNSSID 是 CNS 專用識別碼。未使用欄位按該處規則處理。','NVM Command Set 的 CSI=00h；NVM Set ID 與 CSI 不同。'),
- ('UIDX','指定 UUID 選擇機制的索引，並非 namespace ID。本篇不展開排除的 UUID List。','標準格式的查詢不任意選一個非零 UIDX。'),
- ('CNS applicability／scope','依保留 CNS 列確認哪些選擇欄位有效；未使用回覆空間按規格清零。','4096 bytes 的尾端零值不自動構成更多有效 entries。'))
-fields([338,339,340,341],'controller','把 Identify Controller 的長表分成能力群組',
- '同一個 4096-byte 結構包含多種獨立能力，依這份報告使用的命令分組閱讀；不展開專題與傳輸排除欄位。',
- ('VID／SSVID／SN／MN／FR／VER','裝置身分、型號、firmware revision 與規格版本是不同識別資料；FR 是 ASCII revision。','兩台同型號裝置仍有不同 SN；VER 也不是 firmware slot 編號。'),
- ('OACS／ONCS／LPA／OAES','分別查 Admin 能力、NVM 選用命令、Log 能力及事件能力；只看使用的位元。','支援 Compare 不保證也支援 Copy，LPA 的 offset 支援不保證所有 Log 都支援 index offset。'),
- ('ACL／AERL／ELPE','Abort、AER 與 Error Log entry 上限各自使用零起算編碼。','原值 3 分別代表該類資源 4 筆，不代表三種資源可互相共用。'),
- ('MDTS／memory page 基準／SQES／CQES','MDTS 非零時以最小 memory page 大小乘 2^MDTS 限制傳輸；SQES／CQES 以指數描述 entry 大小。','最小 page 4096 bytes、MDTS=5 → 128 KiB；這不是 128 個 LBA。'),
- ('NN／MNAN／CNTLID／NSETIDMAX／ENDGIDMAX','數量、identifier 上限與目前控制器識別不同；配合各清單確認實際存在的對象。','NN 非零不代表每個 1 到 NN 的 NSID 都 active。'),
- ('FRMW.NOFS／FFSRO／FAWR／SMUD／FWUG／MTFA／MPTFAWR','分別回答 slot 數、唯讀、無 reset 啟用、重疊偵測、片段粒度及時間限制。','FWUG 處理片段大小與對齊，不是 slot 容量；MTFA 與 MPTFAWR 的觀察時間不同。'),
- ('FNA.FNS／SENS／CES／FNVMBS','範圍、erase 能力與 broadcast 限制分別用在 Format 判斷。','FNVMBS=1 禁止 Format 使用 FFFFFFFFh；CES 則回答 crypto erase 支援。'),
- ('HMPRE／HMMIN／HMMINDS／HMMAXD／HMB capabilities','偏好量、最小量、描述子大小與數量限制是不同條件，單位按欄位定義換算。','主機提供足夠總 bytes，仍可能因單筆描述子太小而不符合要求。'),
- ('NPSS／PSD.MP、MPS／ENLAT／EXLAT／NOPS','NPSS 是零起算的電源狀態數；MP 配 MPS 得到功率，進入／退出延遲與能否處理 I/O 分開。','5 個狀態的 NPSS=4；狀態 4 不代表 4 W。'),
- ('RRT／RRL／RWT／RWL／IDLP、IPS／ACTP、APW、APS','relative 指標只能比較相對表現；idle／active power 配自己的倍率與工作負載條件。','RRL 的相對排名不能直接轉成 μs 延遲，APW 也不是 watts 數值。'),
- ('MTFA 等 time values／Time Scale','先確認數值欄位使用的單位或 scale，再換算時間。','不能把一個使用 100 ms 的欄位與另一個使用 μs 的原值直接比較。'),
- ('HCTMA／MNTMT／MXTMT／WCTEMP／CCTEMP／temperature sensors','熱管理能力、允許的管理範圍、警告／臨界條件及感測器資料各自使用。','TMT1／TMT2 不能超過對應允許範圍，也不能把 warning temperature 當成 PS 編號。'),
- ('IVMSR.VSRV、VSRS／VOLSS／PIT／PISL／PISV','感測器採樣間隔、量測倍率和供電輸入身分分開讀；僅用來解本篇保留的事件參數。','VSRS 算時間，VOLSS 算電壓；PISL 辨別供電輸入，不是量測數值。'))
-fields([342,343,344,345,346,349,350,351,352,353,354,355,356,357,358],'identify-lists','識別描述子、資源清單與格式清單有不同形狀',
- '清單先找個數與起始 ID，描述子先找型別與長度；各入口回報不同對象，不能共用同一個 parser 假設。',
- ('NIDT／NIDL／NID','4-byte 描述子 header 後接 NIDL bytes 的 NID；NIDT 決定其型別，CSI 型別也有自己的長度。','16-byte NID 加 4-byte header，共占 20 bytes，下一筆從其後開始。'),
- ('NVMSETID／NUMENT／NSETID／ENDGID','CNS=04h 用起點選清單，NUMENT 指 entry 數；entry 把 NVM Set 連到 Endurance Group。','ID 是識別碼，不是配置容量；相鄰數值不代表相鄰媒體。'),
- ('R4KRT／OWS／TNVMSC／UNVMSC','典型讀取時間、最佳寫入 bytes、總容量與未配置容量各有自己的單位和含義。','效能提示不保證每次都達到該延遲，也不改變命令最大傳輸限制。'),
- ('CNS=08h 的 NSFEAT.VWCNP／NMIC／FPI／NSATTR／NSTAT／NVMSETID／ENDGID','VWCNP 表示該 namespace 沒有 volatile cache；NMIC 表共享能力；FPI 先確認支援再讀剩餘 Format 百分比；NSATTR 表目前保護狀態；NSTAT 分 I/O 影響與 ready。資源 ID 補歸屬，資料大小在 NVM 結構補充。','看到共通特性位元不能直接推出每個 LBA 有 4096 bytes。'),
- ('DID／NUMENT／TDC／UDC／MEGDC','Domain 清單起點、項目數、總量、未配置量及單一 group 配置上限分開讀。','MEGDC 不等於目前 UDC；兩者同是容量也不能互換。'),
- ('ENGGID／NEGIDS／Endurance Group IDs','CNS=19h 的起點與回覆數量界定有效 group identifiers。','NEGIDS=2 是兩個 group IDs，不是兩個 namespaces。'),
- ('IOCSC0…511／I/O Command Set Vector／IOCSCI','清單列命令集組合，vector 的位元表示包含哪些命令集，Feature 用索引選組合。','IOCSCI=2 指第 3 個 vector，NVMCS=1 才表示該 vector 包含 NVM。'),
- ('GENCTR／NUMENT／底層 NSID 與 CNTLID／IDX','底層對應清單先確認版本，再解 entry 的所在儲存對象、namespace 與 controller；IDX 是清單索引。','IDX=7 指第 8 個可回報項目；不是 byte offset 7。本篇不展開遠端傳輸識別格式。'),
- ('NV／NUUID／兩類 state format entries','支援的 NVMe 版本項目與廠商格式項目分別計數，不等於目前運行狀態。','NV=2 表示有兩個版本 entries；不在此進行 controller migration。'))
-fields(list(range(456,463)),'security','協定選擇、資料方向與兩種長度',
- 'Security 命令提供傳輸外層；回覆內容是否成功，還需要依所選安全協定判斷。',
- ('SECP／SPSP1／SPSP0','SECP 選 protocol，SPSP=(SPSP1<<8)|SPSP0；各協定定義相應子選項。','12h 與 34h 組成 1234h，而非兩個不同 protocols。'),
- ('NSSF','在 SECP=EAh 時按所選用途解讀；其他協定為 reserved。','不能在未知協定上沿用 RPMB target 的解讀方式。'),
- ('DPTR／AL／TL','Receive 的 AL 是接收配置長度，Send 的 TL 是輸出傳輸長度；採指定的安全協定長度規則。','256-byte 請求配 512-byte 回覆空間，不必讓 TL=AL。'),
- ('SECP=00h／EAh／結果資料','00h Receive 可獨立查支援協定；EAh 再按 SPSP 分用途，其他交易的配對由協定定義。','Receive 不一定對應緊接在前的某一筆 Send；需要讀協定結果狀態。'))
-fields([463,464,465,466,467,468,469,470,471,472,473,474,475,476,477,478,479,480,482,483,494,495,536,554],'features','保留的共同 Feature：控制哪一個行為',
- '先看共同 FID／SV，再按功能分支讀欄位；同一個 CDW11 在不同 FID 下不是同一種值。',
- ('FID／SV／DPTR／UIDX','FID 選功能，SV 要求保存；資料結構與 UUID 選擇依該功能定義，不能推論全部支援。','SV=1 不可用於不支援保存的功能；與值能否變更是兩個問題。'),
- ('HPW／MPW／LPW／AB','權重採零起算數量，AB 以 2^AB 或特殊值表示一次仲裁最多服務的命令數。','weight=3 → 4；AB=3 → 8。適用於所選仲裁機制，並非每命令 priority。'),
- ('PS／WH／IIELL','狀態、工作負載提示與 Idle I/O Exit Latency Limit 分開；IIELL 單位為 100 μs。','IIELL=20 → 2 ms；PS=3 只是狀態索引。'),
- ('TMPSEL／THSEL／TMPTH／TMPTHH','選感測器、上／下門檻、Kelvin 門檻值與遲滯；恢復事件需要按照遲滯規則判斷。','溫度剛越過上限後小幅下降，不必然立刻發出恢復事件。'),
- ('WCE／FUA／Flush','WCE 控制 volatile cache；FUA 和 Flush 另建立資料提交條件。','完成通知的時間不等於一般 Write 已持久保存。'),
- ('NCQR／NSQR／NCQA／NSQA','請求與回覆皆是零起算數量；實際配置不得由請求值代替。','requested=3、allocated=1 → 要求 4，實得 2。'),
- ('Asynchronous Event Configuration','各位元選擇所支援事件是否可回報，不是事件歷史；只配置本篇保留的功能分支。','開啟溫度事件回報，不表示現在已經過溫。'),
- ('APSTE／ITPT／ITPS','啟用 APST 後，以目前狀態對應的 entry 選 idle 超過 ITPT 時要進入的非 operational state。','ITPT=2000 ms、ITPS=3 → entry 低 Dword 0007D018h；有 I/O 時按規則回到先前 operational 狀態。'),
- ('APSTE／NOPPME／互動表','APST 控制自動狀態轉移，NOPPME 控制非 operational 狀態中的背景活動電力行為。','兩個 bit 的四種組合不是四個 Power State IDs。'),
- ('TSTMP／TSTMPO／SYNC','TSTMP 用毫秒；Get 的來源及同步屬性説明計數來源與是否可能停止。','1000 是 1 秒；某些 SYNC 狀態下不能把時間差全當 drift。'),
- ('TMT1／TMT2／HCTMA／MNTMT／MXTMT','熱管理界線需符合支援能力及規格允許範圍，TMT1／TMT2 彼此也有關係。','給出一個很高的值不代表能要求控制器越過安全或支援範圍工作。'),
- ('IOCSCI／Get 回覆','Set 選支援的命令集組合；Get 回目前組合索引。','IOCSCI=1 不是 CSI=1，也不是 namespace 1。'),
- ('PBSLC','Software Progress Marker 的 pre-boot software load count 由主機設定，依規格回報。','不能把 PBSLC=3 畫成 3% 進度條。'),
- ('Feature Not Saveable／Not Changeable／Not Namespace Specific','錯誤分別表示保存、變更與指定 namespace 的使用方式有問題。','清 SV 只處理保存要求，不能改變功能的 scope 或不可變更條件。'))
-fields([543,544],'interrupts','中斷聚合和單一 vector 的例外',
- 'CQE 的寫入與中斷送達可以不同時；聚合設定影響通知次數及延遲，不改變完成項目的內容。',
- ('TIME／THR','TIME 用 100 μs 為單位，THR 是零起算 entry 門檻；任一欄為 0 時依本節停用聚合。','TIME=10、THR=7 分別是 1 ms 與 8 entries；THR=0 另有特殊意義。'),
- ('IV／CD／CQ.IEN','CD 停用指定 vector 的 coalescing，IEN 則在建立 CQ 時決定是否啟用中斷。','CD=1 不等於 IEN=0；主機仍可能收到不聚合的中斷。'))
-fields(list(range(571,584)),'queues','佇列欄位與引用關係決定建立及刪除順序',
- 'CQ 先存在，SQ 才能透過 CQID 引用；刪除時先拆 SQ 的引用。對數量、深度及記憶體各做一次檢查。',
- ('Number of Queues／QID／QSIZE','Feature 協商可建立數量，QID 指一條 I/O 佇列，QSIZE 指該條深度。QSIZE=0 被禁止。','4 條深度 64 的 SQ：數量編碼 3，各 QSIZE=63；不是 QSIZE=3。'),
- ('PRP1／PC／CAP.CQR','PC=1 用連續配置；PC=0 按清單配置規則，還需確認 controller 是否要求實體連續。','支援一般資料 PRP List 不自動表示可建立不連續 queue。'),
- ('CQ.IV／IEN','IV 選中斷 vector，IEN 決定這條 CQ 是否啟用中斷。','IEN=0 可輪詢 CQ；它不是停用 CQE 寫入。'),
- ('SQ.CQID／QPRIO／NVMSETID','SQ 引用已建立 CQ；priority 依仲裁模式使用，NVMSETID 補上資源關聯。','SQ 3 和 SQ 4 共用 CQ 2，兩者仍可有各自的 priority。'),
- ('Delete SQ QID／Delete CQ QID','先移除所有引用該 CQ 的 SQ，再刪 CQ；原命令完成與 memory lifetime 依相應條件確認。','CQ 暫時為空並不能取代「已無 SQ 引用」的條件。'),
- ('Invalid Queue Identifier／Queue Size／Completion Queue／Interrupt Vector','分開指出 ID、深度、引用或中斷選擇的問題。','目標 CQ 不存在時，不要以改小 SQ depth 代替建立該 CQ。'))
+fields([143,144,645],'command-map','同一個編號，先看是哪一類命令',
+      '管理命令和讀寫命令各有自己的編號表。找到命令之後，再看現在的狀況能不能用。',
+      ('Opcode function／Data Transfer／NSID Used', '做什麼、資料往哪邊傳、要不要填 namespace 的編號。', '02h 在管理命令是讀紀錄，在讀寫命令是讀資料。Flush 不用傳資料。'),
+      ('Format 進行中的允許命令列', '格式化還沒做完時，哪些命令可以用，旁邊的註記也要看。', '表上寫「可以」和「應該」是不同的，前者不一定會做。'))
+fields([147,148,149],'abort','取消一個命令，要看兩個回答',
+      '取消的命令有自己的回答，原來的命令也有自己的結果。兩個都要看。',
+      ('SQID／CID', '在哪一條 queue、是第幾號。', '第 3 條的 7 號，填 00070003h。'),
+      ('IANP／原命令 status', '0 是當場就取消了，1 是沒有當場取消。1 的話，要看原來那個命令的結果。', '取消的命令回答成功、這個 bit 是 1，不能說原來的傳輸已經停了。'),
+      ('ACL／Abort Command Limit Exceeded', '最多可以同時有幾個取消的要求（少寫 1）。', '寫 3 是 4 個，再多就可能回錯誤。'))
+fields(list(range(187,194)),'firmware','換韌體：先傳、再存、最後才換',
+      '先把整份檔案一段一段傳過去，再下一個命令說要存在哪一格、什麼時候開始用。',
+      ('CA／FS', '要做什麼、用哪一格。0 是只存起來；1 是存起來，下次控制器重設再用；2 是不傳新的，下次重設改用那一格；3 是馬上用，沒有新傳的就用那一格原來的。裝置不一定每種都支援。', '填 0 成功，只是存好了，還沒有換。'),
+      ('FRMW／FS／CA=3', '有幾格、第一格能不能蓋掉、能不能不重設就換，要分開看。格子填 0 是讓控制器自己選。', '有好幾格，不代表每一格都可以蓋掉。'),
+      ('MUD／MEFWO／ASQFWO', '裝置發現有兩邊同時在更新：一種是從管理的連線來的，一種是從管理 queue 來的。', '這是「有人同時在更新」，不是同一份檔案有兩段重疊。'),
+      ('DPTR／NUMD／OFST／FWUG', '這一段在主機的哪裡、多長（少寫 1）、是整份的哪個位置、一段要是多大的倍數。長度和位置都是 4 bytes 算 1。', '傳第二段 4096 bytes：長度填 1023，位置填 1024。只有長度少寫 1。'),
+      ('completion status／AFI.CAFS／NAFS／FRS', '結果可能說「還要重設」。之後去看韌體的紀錄：現在用哪一格、下次用哪一格、每一格是哪一版。', '現在是 1、下次是 2，就是還在用舊的。'))
+fields([203,204,205,206,207,208,210,211],'get-log','讀一份紀錄，要填哪些',
+      '先選哪一份紀錄，再說從哪裡讀、讀多少、放到哪裡。',
+      ('LID／CSI／LSP／LSI', '哪一份紀錄、哪一套命令集，後面兩格的意思由那份紀錄決定。', '最後一格填 1，在有的紀錄是控制器的編號，不是第 1 筆。'),
+      ('NUMDU／NUMDL', '要讀多少，分成高低兩段。合起來以後，4 bytes 算 1，而且少寫 1。', '512 bytes 是 128 個，填 127。高的那段填 0。'),
+      ('LPOU／LPOL／OT／IOS', '從哪裡開始讀，也分高低兩段。可以用 byte 的位置，支援的話也可以用「第幾筆」。', '從第 512 個 byte 開始就填 512，不用除。'),
+      ('DPTR／RAE', '放到主機的哪裡，還有讀完要不要把通知清掉。填 1 是先留著。', '沒有讀成功，通知就不會清掉。'),
+      ('LSUPP／IOS／LID Specific Parameter', '這份紀錄支不支援、能不能用「第幾筆」、還有它自己的說明。', '支援「讀紀錄」這個命令，不代表每一份紀錄都有。'))
+fields(list(range(150,162)),'events','通知回來了，照順序看',
+      '先看是哪一類，再看是哪一件事，最後看補充資料和該讀的紀錄。',
+      ('AET bits 2:0／AEI bits 15:8／LID bits 23:16', '哪一類（錯誤、健康、有東西改變、馬上通知、只說一次、命令集自己的）、哪一件事、讀哪份紀錄。', '健康類的 1 是溫度過了門檻。別的類別的 1，是別的事。'),
+      ('EVNTSP DW1', '補充資料，格式由那件事決定。沒有規定就是保留。', '看錯表，會把編號當成溫度或電壓。'),
+      ('AERL／status 05h', '最多可以同時放幾個「有事再通知我」（少寫 1），超過可能回錯誤 05h。', '寫 3 是 4 個。'),
+      ('一般事件／RAE', '通知過一次，同一類就先不再通知。讀了那份紀錄、讀成功、而且說要清掉，才會再通知。', '紀錄要分好幾次讀，前面幾次先說「留著」，最後一次再清掉。'),
+      ('Immediate／One Shot', '「馬上通知」只有當時已經放著等通知的命令，才收得到，之後不會補。「只說一次」說完，控制器自己就清掉。', '這兩種不用去讀一份不相關的紀錄來清掉。'),
+      ('Error／SMART／Notice 各表的 AEI', '錯誤類是出了問題，健康類是溫度或備用空間之類，通知類是有東西改變了。', '寫錯 doorbell 是第一類，備用空間太少是第二類。'),
+      ('VSENT／VTHT／IVM／VOLSS', '哪個電壓感測器、太高還是太低、數字、倍率。', '倍率寫在控制器的自我介紹裡，要找同一個感測器的。'),
+      ('PMT／IPS／IPV', '功率是怎麼量的、倍率、數字。兩個相乘是幾瓦。', '量法不同的，不要直接比。'),
+      ('CDQID bits 15:0', '哪一條資料 queue。', '寫 3 是第 3 條，不是前進到第 3 格。'))
+fields([194,195,196],'format','格式化：誰要做，做成什麼樣子',
+      '兩件事分開選：影響哪些 namespace，還有用哪一種格式、要不要清除。',
+      ('SES／FNS／SENS／NSID', '不清除，看 FNS；要清除，看 SENS。那個 bit 和你填的編號，一起決定影響誰。', '填 3 號、不清除，但是 FNS 是 1，全部 namespace 都會被格式化。'),
+      ('FNVMBS', '這個 bit 是 1，就不能用「全部」（FFFFFFFFh）這個編號，會回 Invalid Field in Command。', '名字裡有「支援」，但 1 是不支援，要小心。'),
+      ('LBAFU bits 13:12／LBAFL bits 3:0', '第幾種格式，分成兩段填。主機要先說看得懂新格式，前一段才有用。', '前面填 1、後面填 2，是第 18 種。'),
+      ('SES bits 11:9', '0 是不要求清除，1 是清掉使用者資料，2 是丟掉金鑰。其他的保留。', '選 1 清完，讀出來不一定是 0。'),
+      ('PIL／PI／MSET', '保護資訊放在 metadata 的前面還是後面、用哪一種、metadata 怎麼傳。NVM 那本的 Figure 91 有說明。', 'metadata 的空間不夠，就不能打開保護資訊。'),
+      ('CQE／Invalid Format', '格式化做完才會回答。「格式不行」是沒有這種格式，或是設定搭不起來。', '成功之後要重新問一次，因為一個 block 的大小可能變了。'))
+fields([212,213,214,215,216,217,270,271,304,331],'log-records','八份紀錄，各能告訴你什麼',
+      '讀的方法都一樣，內容不同。這裡說每一份的重點。',
+      ('ECNT／SQID／CID／STS／PEL', '第幾個錯（0 是這筆沒有用）、是哪個命令、錯誤代碼、命令裡哪個位置。不是某個命令造成的，編號是 FFFFh。', '位置寫第 40 個 byte、第 0 個 bit，說的是命令本身。'),
+      ('NSID／LBA／VSIA／CSI／opcode／命令專屬資訊', '哪個 namespace、哪個 block、廠商有沒有另外的紀錄、哪一套命令集、哪一個命令。', '看不出是哪個命令，就不要猜是最後一個。'),
+      ('Critical Warning／Available Spare／Percentage Used', '有沒有嚴重的警告、備用空間剩幾 %、壽命用了幾 %。', '最後一個是壽命，不是硬碟用了多少空間。'),
+      ('Composite Temperature／TST／Sensor entries', '整體的溫度，和每個感測器的溫度，單位是 K。感測器寫 0，是沒有這個感測器。', '300 大約是攝氏 27 度。'),
+      ('Data Units／Host Commands／Media Errors／Error Entries', '讀寫了多少資料、下了幾個命令、資料錯了幾次、錯誤紀錄有幾筆。', '一次寫很多和一次寫一點，都只算 1 個命令。'),
+      ('Power Cycles／Power On Hours／Unsafe Shutdowns／Busy Time／Thermal counters', '開關機幾次、開機多久、突然斷電幾次、忙了多久、因為太熱放慢幾次和多久。', '開機的時間用小時，忙的時間用分鐘，不能直接比。'),
+      ('AFI.CAFS／NAFS／FRS1–FRS7', '現在用哪一格韌體、下次用哪一格、每一格是哪一版。', '下次是第 2 格，不代表現在已經是。'),
+      ('Changed Attached Namespace List', '有哪些 namespace 變了。太多寫不下時，第一個會寫 FFFFFFFFh，要自己全部重查。', '這只列有變的，不是全部的 namespace。'),
+      ('ACS／IOCS／CSUPP／LBCC／NCC／NIC／CCC', '管理命令一張表、讀寫命令一張表。每個命令說：支不支援、會不會改到資料、改到 namespace 的能力、改到有哪些 namespace、改到控制器的能力。', '寫著「會改到 namespace 的能力」，做完就要重新問。'),
+      ('CSE／CSER／CSP', '能不能和別的命令一起做、比較寬鬆的新規則、影響範圍。主機看得懂新規則就用新的，看不懂就用舊的。', '影響範圍寫 0，是沒有說。'),
+      ('FIS／FSUPP／UDCC／NCC／NIC／CCC／FSP', '每一種設定一格：支不支援、改了會影響什麼、影響誰。', '第 7 種設定從第 28 個 byte 開始。影響範圍寫 0，是沒有說，不是沒有影響。'),
+      ('MDCSV／MDCS.DCCS、DNCS、DSCS', '控制器、namespace、整顆，各自是不是和出廠時一樣。裝置不支援的那一項是 0，不要看。', '看到 0，先查支不支援，不能馬上說被改過。'),
+      ('Log command status', '沒有這份紀錄、控制器編號不對、不支援那套命令集，是三種不同的錯誤。', '紀錄的編號對了，控制器的編號填錯，也會失敗。'))
+fields([332,333,334,335,336,337],'identify-request','要查裝置的資料，先說要查什麼',
+      '選一種查詢，再說是哪一套命令集、問誰。回來的一定是 4096 bytes。',
+      ('DPTR／4096-byte buffer', '放到主機的哪裡。用 PRP 的話，不能用清單。', '空間夠大還不夠，位置也要照規定對齊。'),
+      ('CNS／CNTID', '查什麼，還有控制器的編號。用不到就填 0。', '查「有哪些 namespace」時，不用填控制器的編號。'),
+      ('CSI／CNSSID', '哪一套命令集，還有一個意思會變的格子。', '查 NVM Set 時，後一格是「從第幾號開始」。'),
+      ('UIDX', '用 UUID 清單的第幾個。', '查標準的資料用不到。'),
+      ('CNS applicability／scope', '這種查詢會用到哪些格子。回來的資料，沒有用到的地方是 0。', '後面一大片 0，不是還有很多筆。'))
+fields([338,339,340,341],'controller','控制器的自我介紹，分成幾組來看',
+      '很長，不用從頭看。要做什麼事，就看那一組。「會這個功能」和「現在有打開」是兩回事。',
+      ('VID／SSVID／SN／MN／FR／VER', '哪一家的、序號、型號、韌體是哪一版、照哪一版的規格。', '韌體的版本和規格的版本，是兩個不同的東西。'),
+      ('OACS／ONCS／LPA／OAES', '會哪些管理命令、會哪些讀寫命令、紀錄有哪些功能、會通知哪些事。', '會 Compare，不代表會 Copy。'),
+      ('ACL／AERL／ELPE', '最多同時取消幾個、最多放幾個等通知的、錯誤紀錄最多幾筆。都少寫 1。', '都寫 3，就是各 4 個，不能互相借用。'),
+      ('MDTS／memory page 基準／SQES／CQES', '一次最多傳多少，用最小的記憶體頁來算；還有命令和結果各多大。都是 2 的幾次方。', '最小頁 4096 bytes，寫 5，就是 128 KiB（我算的），不是 128 個 block。'),
+      ('NN／MNAN／CNTLID／NSETIDMAX／ENDGIDMAX', 'namespace 的編號最大到多少、最多可以有幾個、這個控制器的編號、Set 和群組的編號最大到多少。', '最大到 100，不代表真的有 100 個。'),
+      ('FRMW.NOFS／FFSRO／FAWR／SMUD／FWUG／MTFA／MPTFAWR', '韌體有幾格、第一格是不是只能讀、可不可以不重設、會不會發現有人同時更新、一段多大、最久停多久、整個命令大概最久多久。', '後面兩個時間不同：一個是控制器停下來的時間，一個是整個命令做完的時間。'),
+      ('FNA.FNS／SENS／CES／FNVMBS', '格式化會不會影響全部、清除會不會影響全部、會不會丟金鑰、能不能用「全部」這個編號。', '最後一個是 1，是不能用。'),
+      ('HMPRE／HMMIN／HMMINDS／HMMAXD／HMB capabilities', '希望借多少記憶體、最少多少、一段至少多大、最多幾段，還有其他能力。', '總共夠了，但是切太碎，還是不行。'),
+      ('NPSS／PSD.MP、MPS／ENLAT／EXLAT／NOPS', '有幾種省電狀態（少寫 1）、最多耗多少電和倍率、進去和出來要多久、那時候能不能讀寫。', '第 4 種省電狀態，不是 4 瓦。'),
+      ('RRT／RRL／RWT／RWL／IDLP、IPS／ACTP、APW、APS', '讀寫快慢的排名、閒著時耗多少電、忙的時候耗多少電，和量的時候在做什麼工作。', '排名只能互相比，不能換成幾微秒。'),
+      ('MTFA 等 time values／Time Scale', '時間的數字，要先看單位。', '有的是 0.1 秒，有的是百萬分之一秒，不能直接比。'),
+      ('HCTMA／MNTMT／MXTMT／WCTEMP／CCTEMP／temperature sensors', '能不能設定放慢的溫度、可以設的範圍、裝置覺得太熱和危險的溫度、感測器。', '太熱的溫度是裝置說的，放慢的溫度是主機設的。'),
+      ('IVMSR.VSRV、VSRS／VOLSS／PIT／PISL／PISV', '電壓多久量一次、數字的倍率、量的是哪一個電源。', '前面是時間，中間是電壓的倍率，後面是電源的名字，各看各的。'),
+      ('OACS.Device Self-test／DSTO.SDSO／EDSTT', '會不會自我測試、是不是整顆一次只能做一個、長測試大概幾分鐘。', '有兩個控制器，也可能一次只能測一個。'),
+      ('SANICAP／NDI／NODMMAS／SPRRS', '會哪幾種清除、能不能清完不還給裝置、那樣會不會多動一次媒體、能不能回報達到 Purge。', '會丟金鑰，不代表會覆寫。'))
+fields([342,343,344,345,346,349,350,351,352,353,354,355,356,357,358],'identify-lists','各種清單，怎麼一筆一筆讀',
+      '有的開頭寫幾筆，有的每一筆自己寫多長。先看清楚是哪一種。',
+      ('NIDT／NIDL／NID', '哪一種識別碼、多長、內容。前面還有 4 bytes 的開頭。', '內容 16 bytes，一筆就是 20 bytes。'),
+      ('NVMSETID／NUMENT／NSETID／ENDGID', '從第幾號開始列、有幾筆、Set 的編號、屬於哪一群。', '編號連在一起，不代表放在一起。'),
+      ('R4KRT／OWS／TNVMSC／UNVMSC', '讀 4 KiB 通常多久、一次寫多大最好、多大、還剩多少沒有分配。', '通常多久，是在一次只做一個命令的特別狀況下量的，不是保證。'),
+      ('CNS=08h 的 NSFEAT.VWCNP／NMIC／FPI／NSATTR／NSTAT／NVMSETID／ENDGID', '這個 namespace 有沒有寫入快取、能不能共用、格式化還剩幾 %、有沒有被保護、好了沒有、屬於哪一組。', '這裡沒有寫一個 block 多大，要看 NVM 命令集那一份。'),
+      ('DID／NUMENT／TDC／UDC／MEGDC', 'domain 的編號、有幾筆、多大、還剩多少、一個群組最大多大。', '最後一個是上限，不是剩下的。'),
+      ('ENGGID／NEGIDS／Endurance Group IDs', '從第幾號開始列、有幾個群組、編號是哪些。', '寫 2 是 2 個群組，不是 2 個 namespace。'),
+      ('IOCSC0…511／I/O Command Set Vector／IOCSCI', '可以選的命令集組合、每種組合裡有哪幾套、現在用第幾種。', '第 2 種是清單的第 3 個，從 0 開始數。'))
+fields(list(range(456,463)),'security','安全協定的兩個命令：送出去、收回來',
+      '這兩個命令只負責傳。協定有沒有成功，要看傳回來的內容。',
+      ('SECP／SPSP1／SPSP0', '哪一種協定、哪一種用途。用途分兩格填。', '12h 和 34h 合起來是 1234h，不是兩種協定。'),
+      ('NSSF', '協定是 EAh 時才有用，意思看你選的用途。其他協定是保留的。', '別的協定不能照這個意思看。'),
+      ('DPTR／AL／TL', '放在哪裡、準備多大來收、要送多少。', '送 256 bytes、準備 512 bytes 來收，兩個不用一樣。'),
+      ('SECP=00h／EAh／結果資料', '00h 是問「支援哪些協定」，可以單獨問。EAh 是 NVMe 用的，要再選用途。', '收回來的，不一定是回答剛才送的那一筆。'),
+      ('Receive 回覆的保留時間', '送完之後斷線，或控制器重設了，回答可能就不見了。', '送完還沒收，中間重設過，就要從頭再來。'))
+fields([463,464,465,466,467,468,469,470,471,472,473,474,475,476,477,478,479,480,482,483,494,495,536,554],'features','這一篇用到的設定，一個一個看',
+      '都用同樣的命令來改，但是每一種設定，填的內容意思不同。',
+      ('FID／SV／DPTR／UIDX', '哪一種設定、要不要存起來、有沒有另外的資料、用 UUID 清單的第幾個。', '有的設定可以改，但不能存。'),
+      ('HPW／MPW／LPW／AB', '重要、普通、不急的 queue，各可以拿幾個（少寫 1）；一次最多連續拿幾個，是 2 的幾次方，全部是 1 就是沒有限制。', '前面填 3 是 4 個，最後填 3 是 8 個。'),
+      ('PS／WH／IIELL', '用第幾種省電狀態、接下來是什麼樣的工作、閒置後再開始讀寫，最多可以慢多久。', '最後一個填 20 是 2 毫秒。填 0 是不限制。'),
+      ('TMPSEL／THSEL／TMPTH／TMPTHH', '哪個感測器、看太熱還是太冷、幾度、要降多少才算恢復。', '剛剛超過，又低一點點，不一定馬上算恢復。'),
+      ('WCE／FUA／Flush', '有沒有打開寫入快取；後面兩個是確定寫進去的方法。', '快取打開時，寫入成功，資料可能還在快取。'),
+      ('NCQR／NSQR／NCQA／NSQA', '想要幾條、實際給幾條，都少寫 1。', '想要 4 條填 3，回答 1，就只有 2 條。'),
+      ('Asynchronous Event Configuration', '哪些事要通知，每一件事一個 bit。', '打開溫度的通知，不代表現在太熱。'),
+      ('APSTE／ITPT／ITPS', '要不要自動省電、閒置幾毫秒、變成第幾種。', '2000 毫秒變成第 3 種。開始讀寫，就會照規定回來。'),
+      ('APSTE／NOPPME／互動表', '要不要自動省電，還有省電時，裝置自己的工作能不能暫時多用一點電。', '兩個 bit 有四種組合，不是四種省電狀態。'),
+      ('TSTMP／TSTMPO／SYNC', '時間（毫秒）、時間是怎麼來的、中間有沒有可能停過。', '可能停過的話，差幾秒不一定是走得不準。'),
+      ('TMT1／TMT2／HCTMA／MNTMT／MXTMT', '兩個放慢的溫度、支不支援、可以設的範圍。第一個要比第二個低。', '設得太高或太低，超過範圍，就不行。'),
+      ('IOCSCI／Get 回覆', '選第幾種命令集的組合，查的時候也回第幾種。', '填 1 是第 2 種組合，不是命令集 1。'),
+      ('PBSLC', '主機記的「開機前的軟體載入過幾次」。', '3 是 3 次，不是 3%。'),
+      ('Feature Not Saveable／Not Changeable／Not Namespace Specific', '不能存、不能改、不是對一個 namespace 設定的。', '不能存的話，不要求存就好。另外兩種沒辦法這樣解決。'))
+fields([543,544],'interrupts','要不要累積幾個結果，再通知一次',
+      '結果早就放好了，只是通知晚一點，可以少打擾主機幾次。',
+      ('TIME／THR', '最多等多久（單位 0.1 毫秒），或累積幾個（少寫 1）。其中一個填 0，就是不累積。', '10 和 7，是 1 毫秒或 8 個。'),
+      ('IV／CD／CQ.IEN', '哪一個中斷、這一個不要累積、這條 queue 要不要中斷。', '不累積，還是會通知。'))
+fields(list(range(571,584)),'queues','建立和刪除 queue 的順序',
+      '先建立收結果的，再建立送命令的。刪除時反過來。',
+      ('Number of Queues／QID／QSIZE', '可以有幾條、這是第幾條、有幾格。條數和格數都少寫 1，格數不能填 0。', '4 條、每條 64 格：條數填 3，格數填 63。'),
+      ('PRP1／PC／CAP.CQR', '放在記憶體的哪裡、是不是連續的一塊、控制器是不是一定要連續。', '一般資料可以分散，queue 不一定可以。'),
+      ('CQ.IV／IEN', '用哪一個中斷，要不要中斷。', '不要中斷，結果還是會放進來，主機自己去看。'),
+      ('SQ.CQID／QPRIO／NVMSETID', '結果放到哪一條、有多重要、給哪一個 Set 用。', '第 3 條和第 4 條可以共用第 2 條，重要程度可以不同。'),
+      ('Delete SQ 完成／Delete CQ 前提', '刪掉送命令的，回答成功之後，還沒回來的命令都算被取消，不會再回來。沒有人用了，才能刪收結果的。', '10 號已經成功就是成功，11 號還沒回來，就算取消了。'),
+      ('Invalid Queue Identifier／Queue Size／Completion Queue／Interrupt Vector', '編號不對、格數不對、收結果的那條不存在、中斷編號不對。', '收結果的不存在，就先去建立它，改格數沒有用。'))
 
 
 def lesson(figure):
@@ -259,52 +262,52 @@ def nvm_fields(numbers,key,title,relation,*rows):
     for n in numbers:NVM_GUIDES[n]=g
 
 
-nvm_fields([31,43,49,59,66,76,80,89],'results','把完成 status 放回該命令的問題',
- '同一個狀態數字必須配合 SCT 與命令種類解讀；每張表說明該操作的特定失敗條件。',
- ('SCT／SC／命令 Opcode','先選命令與 status 類別，再到該表找原因，不能用一張表通解所有命令。','Compare Failure 指內容不同；Read 無法取回資料是不同問題。'),
- ('範圍／格式／能力／命令選項','命令可能因範圍無效、格式不相容或所要求的選項不可用而失敗；回到對應欄位檢查。','Fast Copy Not Possible 不等於所有 Copy 都不受支援。'),
- ('部分處理／回覆的命令專屬資訊','是否已處理部分範圍及其單位由該命令規定，不用一般的全有或全無假設取代。','Copy 的來源範圍與 Write Zeroes 的已處理資訊不能共用同一個解碼公式。'))
-nvm_fields([90,110],'log-additions','事件分支與錯誤位置的 NVM 定義',
- '這兩張圖分別補 Base AER 與 Error Information，並沒有新增一種共同 Log 格式。',
- ('AER.AET／AEI／Notice','NVM Notice 值放在既有事件型別下解讀；其對應狀態流程若不在範圍內，僅辨識通知意義。','不能把事件的 AEI 數字當成某筆 Read 的 status。'),
- ('Error Entry bytes 23:16／LBA','在適用的錯誤情境下，回報發生錯誤的最低編號 LBA。','錯誤涉及 LBA 100 與 108 時，這個欄位取 100；不代表已列出所有錯誤位置。'),
- ('Data Units Read／Written 的 NVM 補充','當 logical block 大小不是 512 bytes，先把資料量轉成 512-byte units，再依 Base 的統計格式回報。','4096-byte data 對應 8 個 512-byte units；還需套用 Base 的千單位計數和進位規則。'))
-nvm_fields([91],'format','PIL、PI 與 MSET 補上 NVM 的格式選擇',
- 'Base 決定範圍與 Format Index，本表把其中的命令集專屬 bits 對回 metadata 與 PI 的配置。',
- ('PIL／PI','PI 選保護資訊類型或停用，PIL 指定 PI 在 metadata 的位置；須具備對應能力與空間。','metadata 不夠時，不能只填 PI 非零就使該格式合法。'),
- ('MSET／metadata 傳輸','MSET 分開選 metadata 以延伸 LBA 或單獨 buffer 傳輸，需和格式的支援能力相符。','每 block 4096+8 bytes 的 metadata 若分離，8 blocks 的 data 與 metadata 分別是 32768、64 bytes。'))
-nvm_fields([94,95,96],'range-type','LBA Range Type 的個數、用途與範圍',
- '一筆 entry 描述一段既有 LBA 空間的用途；它不建立新的 namespace 或檔案系統。',
- ('Set CDW11.NUM／Get CQE.NUM','兩者都是描述子數減 1；Get 不使用請求中的 NUM，回覆 NUM 才表示有效筆數。','NUM=1 對應兩筆 entries；不能只提供第一筆的 buffer。'),
- ('Type／Attributes／SLBA／NLB／GUID','Type 表用途，Attributes 補覆寫與可見性，SLBA 指起點，NLB 為 block 數減 1，GUID 辨識用途實體。','Type 與 GUID 並不改變 LBADS，範圍大小仍要按目前 LBA 格式換算。'))
-nvm_fields([98],'normal-atomicity','DN 控制正常條件的要求，不代替持久保存',
- 'Write Atomicity Normal 與掉電原子性、FUA／Flush 分別回答不同問題。',
- ('DN／AWUN／NAWUN','依 DN 的定義決定正常操作下的原子性要求；單位選擇仍要依 namespace 能力。','正常原子單位有 8 blocks，不表示任意長度或跨邊界 Write 都保證整筆原子。'),
- ('AWUPF／NAWUPF／FUA／Flush','前兩者對應掉電條件，後兩者對應資料持久保存，不能用 DN 統一替代。','FUA 不會放大 atomic write unit，Flush 不會把已跨原子邊界的 Write 改成整筆原子。'))
-nvm_fields([122,123,125,126,127,128,129,130,131],'identify','從指定 namespace 或格式取得一組一致的能力',
- '先用 CNS／CSI 與目標選擇回覆，再用同一個 Format Index 配對容量、LBA Format、延伸資料與命令限制。',
- ('CNS／CSI／NSID／FIDX／CNTID','各 CNS 定義哪個目標欄位有效；Format Index 查詢與已存在 namespace 的查詢不同。','FIDX=2 不是 NSID=2；需依該 CNS 的入口選擇。'),
- ('NSZE／NCAP／NUSE','分清可定址大小、可配置容量及已使用量，再按目前 data block 大小換算。','NSZE=1000、LBADS=12 → 可定址 data 容量 4000 KiB，不是 1000 KiB。'),
- ('NLBAF／FLBAS／LBAF／NULBAF','清單個數與當前格式索引各有編碼；沿同一索引讀基礎及適用的延伸項目。','FLBAS 選 index 2，不把其 data 大小與 index 3 的 PI 格式混用。'),
- ('LBADS／MS／RP','LBADS 是以 2 為底的資料 byte 大小指數，MS 是 metadata bytes，RP 是相對效能。','LBADS=0Ch、MS=8 → 4096+8 bytes；RP 不直接換成 IOPS。'),
- ('MC／DPC／DPS／PIC／PIF／QPIF／STS','metadata 傳輸能力、PI 能力、目前設定與延伸格式分開確認；STS 分配 tag bits。','有 PI 能力不代表目前已啟用；要按同一格式檢查 tag 寬度與位置。'),
- ('NSFEAT／DLFEAT／NUSE','特性與解除配置後行為需要一起讀；使用量不能定位哪些連續 LBA 已配置。','NUSE=600 不代表只有 LBA 0–599 有資料。'),
- ('AWUN／AWUPF／ACWU／namespace 對應欄位','正常、掉電與融合操作有各自上限；namespace 欄位是否取代 controller 值依能力判讀。','正常 8-block 保證不能直接推論掉電也有 8 blocks。'),
- ('NABSN／NABSPF／NABO','原子邊界大小與起點偏移需與整段 Write 一起判斷。','長度小於單位但跨到下一個邊界，仍可能沒有整筆原子保證。'),
- ('ONCS／VWC／NWPC 等命令集能力','逐一查使用命令的能力；volatile cache presence 與其 Flush 行為不是同一個 bit。','Copy 不能只因 Compare 受支援就直接使用。'),
- ('MSSRL／MCL／MSRC／Copy format capabilities','單一來源長度、總複製長度、來源描述子數和格式能力各自限制 Copy。','兩段都未超 MSSRL，總和仍可能超 MCL。'),
- ('VSL／WZSL／WUSL／WZDSL／DMRL／DMRSL／DMSL','各命令的限制依其欄位單位與 0 值規則解讀；DSM 三項分別限制範圍數、單段與總量。','DMRL=2 只處理 range numbers 小於 2 的相關屬性；不表示每段只能有 2 blocks。'),
- ('IOCS specific version／PIC／Extended LBA Format','命令集版本與能力支援需一起確認，再讀該格式中的保護資訊。','PIC.QPIFS=0 時，不能把不受支援的 QPIF 當成有效格式選項。'))
-nvm_fields([132,133],'granularity','只讀粒度資料，分清對應關係與單位',
- '這裡保留的是 Identify 的 Namespace Granularity List；不加入 Namespace Management 的建立或附加流程。',
- ('NGA.GDM／ND／NGD','GDM 決定 Format Index 如何對應描述子，ND 是描述子數減 1，NGD 是各筆描述子。','ND=1 表示兩筆，但格式 1 使用哪一筆仍需先看 GDM。'),
- ('NSG／NCG','兩者以 bytes 表示大小和容量建議粒度；與 LBA 數比較前先按相應格式換算。','250×4096 bytes=1000 KiB，與 1 MiB 粒度不同；不要把效率提示提高為所有命令的硬性拒絕條件。'))
-nvm_fields([192,193],'format-list','格式清單的分組、個數與查詢入口',
- '兩張圖一起回答：有多少格式、需要的格式屬哪一群、用哪個 CNS 取得它自己的能力。',
- ('NLBAF／NULBAF／Format Index','實際共用格式數為 NLBAF+1，非共用格式數為 NULBAF；索引須小於兩群實際個數總和。','NLBAF=2、NULBAF=2 → 共 5 個；最大有效 index=4。'),
- ('CNS 00h／05h／08h 與 09h／0Ah','前三者只涉及共用能力群；後兩者可查兩群，以指定 Format Index 取得需要的結構。','index 3 屬非共用群時，選 09h／0Ah；不要以 NSID=FFFFFFFFh 的共用資料代替。'),
- ('LBADS／格式目前可用性','支援但目前不可用的格式以 LBADS=0h 表示；先確認有效，才以 2 的次方計算大小。','LBADS=0Ch 可表示 4096 bytes；不可把此處 LBADS=0h 解成可用的 1 byte。'),
- ('LBAFEE／最大格式數','主機未啟用格式延伸時至多 16 個，啟用時至多 64 個；本篇只交代引用前提。','索引在 0–63 之內仍不充分，還必須小於該裝置實際格式總數。'))
+nvm_fields([31,43,49,59,66,76,80,89],'results','命令失敗了，要看是哪一個命令',
+      '同樣的錯誤代碼，在不同命令是不同的意思。先看命令，再找它自己的表。',
+      ('SCT／SC／命令 Opcode', '哪一類錯誤、哪一種、是哪個命令。', '「比對不同」和「讀不出來」是兩件事。'),
+      ('範圍／格式／能力／命令選項', '可能是範圍太大、格式不合、裝置不會、選項不能用。', '「不能用快速的方法複製」，不代表不能複製。'),
+      ('部分處理／回覆的命令專屬資訊', '失敗的時候，可能已經做了一部分。做了多少，每個命令的說法不同。', '複製說的是第幾段，清零說的是另一種，不能用同一種方法看。'))
+nvm_fields([90,110],'log-additions','NVM 命令集補充的兩件事',
+      '一個是通知，一個是錯誤紀錄裡的 block 編號。都是填在原來的格式裡。',
+      ('AER.AET／AEI／Notice', 'NVM 的事件，放在「有東西改變了」這一類。', '事件的編號，不是讀取的錯誤代碼。'),
+      ('Error Entry bytes 23:16／LBA', '哪個 block 出錯。有好幾個，就寫編號最小的。', '100 和 108 都錯，寫 100。'),
+      ('Data Units Read／Written 的 NVM 補充', '一個 block 不是 512 bytes 的時候，先換成 512 bytes 的個數，再照健康紀錄的方法算。', '4096 bytes 算 8 個。健康紀錄又是 1000 個算 1，有零頭就進位。'))
+nvm_fields([91],'format','格式化時，保護資訊的三個選擇',
+      '用不用保護資訊、放在哪裡、metadata 怎麼傳。',
+      ('PIL／PI', '保護資訊放在 metadata 的前面還是後面；用哪一種，0 是不用。', 'metadata 的空間不夠，就不能用。'),
+      ('MSET／metadata 傳輸', 'metadata 和資料接在一起傳，還是分開傳。', '8 個 block、每個 4096 加 8 bytes。分開傳的話，資料 32768 bytes，metadata 64 bytes（我算的例子）。'))
+nvm_fields([94,95,96],'range-type','告訴別人這一段是拿來做什麼的',
+      '這是主機寫下來的說明，不會多出一個 namespace，也不會改變資料。',
+      ('Set CDW11.NUM／Get CQE.NUM', '有幾段，都少寫 1。查的時候看回答，不用填。', '寫 1 是 2 段，要準備 2 段的內容。'),
+      ('Type／Attributes／SLBA／NLB／GUID', '做什麼用、能不能蓋掉和要不要藏起來、從哪裡開始、有幾個 block（少寫 1）、識別碼。', '這不會改變一個 block 的大小。'))
+nvm_fields([98],'normal-atomicity','平常不要求「不被切開」，斷電時還是要',
+      '有些情況主機不需要這個保證，可以先說，裝置就比較好做事。',
+      ('DN／AWUN／NAWUN', '填 1，平常寫入時，就不用保證整筆一起出現。', '平常保證 8 個、斷電保證 1 個。填 1 之後，只剩斷電的那 1 個。'),
+      ('AWUPF／NAWUPF／FUA／Flush', '前兩個是斷電時的保證，不受影響；後兩個是確定寫進去的方法，是另一回事。', '加上 FUA，不會讓「不被切開」的範圍變大。'))
+nvm_fields([122,123,125,126,127,128,129,130,131],'identify','要讀寫之前，先弄清楚這個 namespace',
+      '多大、一個 block 多大、有沒有保護、每種命令的上限。要看同一種格式的資料，不要混著看。',
+      ('CNS／CSI／NSID／FIDX／CNTID', '查什麼、哪一套命令集，再來是問哪個 namespace、哪種格式或哪個控制器。', '查「第 2 種格式」，和查「2 號 namespace」是不同的查法。'),
+      ('NSZE／NCAP／NUSE', '編號到哪裡、最多能用多少、現在用了多少，都是 block 的個數。', '1000 個、一個 4096 bytes，是 4000 KiB。'),
+      ('NLBAF／FLBAS／LBAF／NULBAF', '有幾種格式、現在用第幾種、每一種的內容、另外一群有幾種。', '用第 2 種，就只看第 2 種的內容。'),
+      ('LBADS／MS／RP', '一個 block 多大（2 的幾次方）、metadata 幾個 bytes、快慢的排名。', '12 是 4096 bytes。排名不能換成一秒幾次。'),
+      ('MC／DPC／DPS／PIC／PIF／QPIF／STS', 'metadata 可以怎麼傳、會哪些保護、現在用哪一種、檢查碼多長、標籤怎麼分。', '會保護，不代表現在有打開。'),
+      ('NSFEAT／DLFEAT／NUSE', '有哪些特性、還給裝置的 block 讀起來是什麼、用了多少。', '用了 600 個，不代表是第 0 到第 599 個。'),
+      ('AWUN／AWUPF／ACWU／namespace 對應欄位', '平常、斷電、比對加寫入，各自最多幾個 block 不會被切開。namespace 可以有自己的數字。', '平常 8 個，斷電時不一定也是 8 個。'),
+      ('NABSN／NABSPF／NABO', '不會被切開的界線，每隔多少一條、第一條從哪裡開始。', '長度沒有超過，但是跨過界線，還是可能被切開。'),
+      ('ONCS／VWC／NWPC 等命令集能力', '會哪些選用的命令、有沒有寫入快取、會不會寫入保護。', '會 Compare，不代表會 Copy。'),
+      ('MSSRL／MCL／MSRC／Copy format capabilities', '複製時，一段最多多長、全部最多多長、最多幾段、會哪幾種格式。', '每段都沒超過，加起來還是可能超過。'),
+      ('VSL／WZSL／WUSL／WZDSL／DMRL／DMRSL／DMSL', '驗證、清零、標成壞掉、清零又還給裝置，各自的上限；後三個是 Dataset Management 的段數、每段和總共的上限。', '段數上限寫 2，是最多處理 2 段，不是一段 2 個 block。'),
+      ('IOCS specific version／PIC／Extended LBA Format', '命令集是哪一版、會哪些保護的功能、新格式的內容。', '裝置沒有說支援的那一格，就不要看。'))
+nvm_fields([132,133],'granularity','做成多大的 namespace 比較不浪費',
+      '裝置會說它喜歡的倍數，單位是 bytes。要先把 block 的個數換成 bytes 再比。',
+      ('NGA.GDM／ND／NGD', '每種格式怎麼對到說明、一共有幾筆（少寫 1）、每一筆的內容。', '寫 1 是 2 筆。'),
+      ('NSG／NCG', '建議的大小和建議的容量，是幾 bytes 的倍數。', '250 個 4096 bytes 是 1000 KiB，不是 1 MiB 的倍數。這是建議，不是不能做。'))
+nvm_fields([192,193],'format-list','格式分兩群，查的方法不同',
+      '有些能力是大家都一樣的，有些格式各自不同。先看你要的格式在哪一群。',
+      ('NLBAF／NULBAF／Format Index', '第一群有幾種（少寫 1）、第二群有幾種（寫多少就是多少）、第幾種。', '都寫 2，是 3 種加 2 種，一共 5 種，最後一種是第 4（從 0 數）。'),
+      ('CNS 00h／05h／08h 與 09h／0Ah', '前三種查詢只看第一群，後兩種兩群都可以，要說是第幾種格式。', '第 3 種在第二群，就用後兩種查。'),
+      ('LBADS／格式目前可用性', '一個 block 多大，2 的幾次方。寫 0 是這種格式現在不能用。', '12 是 4096 bytes。0 不是 1 byte。'),
+      ('LBAFEE／最大格式數', '主機說看得懂新格式，最多 64 種；沒有說，最多 16 種。', '還是要看裝置真的有幾種。'))
 
 from scripts.nvme_admin_io_figure_revision import apply
-apply(EXAMPLES, GUIDES, NVM_EXAMPLES, NVM_GUIDES)
+apply(GUIDES, NVM_GUIDES)

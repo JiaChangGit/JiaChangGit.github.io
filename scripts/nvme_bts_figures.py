@@ -1,4 +1,4 @@
-"""Specific teaching 部分內容s, not source-table reproductions."""
+"""Specific teaching excerpts, not source-table reproductions."""
 
 def f(keys, zh, en, claim):
     return dict(key_items=keys.split(","), zh=zh, en=en, claim=claim)
@@ -14,7 +14,7 @@ BASE_FIGURES = {
     146: f("Attached Namespace,Admin command restrictions", "這張表補充有 attached sanitizing namespace 的 controllers；不能把所有 controller 與只有 attached controller 的限制混為一談。", "This table adds restrictions for controllers with an attached namespace being sanitized. Do not conflate all-controller restrictions with attached-controller restrictions.", "SAN-RESTRICT"),
     151: f("LID,AEI,AET", "CQE DW0[23:16] 是 LID、[15:8] 是 AEI、[2:0] 是 AET；Sanitize 用 LID 81h/AET 110b，Telemetry 使用 Notice 類型。", "CQE DW0[23:16] is LID, [15:8] AEI, and [2:0] AET. Sanitize uses LID 81h/AET 110b; Telemetry uses the Notice type.", "SAN-EVENT"),
     152: f("EVNTSP", "AER DW1 是 event-specific parameter；Sanitize 以 0h 指 subsystem，以 NSID 指 namespace，不能把它讀成進度。", "AER DW1 is the event-specific parameter. Sanitize uses zero for a subsystem and NSID for a namespace; it is not progress.", "SAN-EVENT"),
-    155: f("Telemetry Log Changed", "只取 Telemetry Log Changed Notice：用事件找出 08h，再讀 log；事件不包含診斷 payload。", "Use the Telemetry Log Changed Notice 部分內容: find 08h from the event and read the log; the event does not contain the diagnostic payload.", "TEL-EVENT"),
+    155: f("Telemetry Log Changed", "只取 Telemetry Log Changed Notice：用事件找出 08h，再讀 log；事件不包含診斷 payload。", "Use the Telemetry Log Changed Notice entry: find 08h from the event and read the log; the event does not contain the diagnostic payload.", "TEL-EVENT"),
     156: f("Sanitize Operation Completed,Unexpected Deallocation,Entered Media Verification", "01h/02h/03h 三種 Sanitize AEI 必須與 SOS/SANS 一起看；Entered Media Verification 不是 operation 全部完成。", "Read Sanitize AEI 01h/02h/03h with SOS/SANS. Entered Media Verification is not completion of the entire operation.", "SAN-EVENT"),
     187: f("BPID,CA", "Boot 更新只取 BPID 與 CA=110b/111b：前者替換 partition 內容，後者更新 active ID；兩個動作分開。", "For Boot, use BPID and CA=110b/111b: the former replaces partition contents and the latter changes the active ID. They are separate actions.", "BOOT-UPDATE"),
     188: f("MUD", "MUD 是重疊更新偵測的 completion 證據；仍需遵守單一 image sequence 的 controller/endpoint 邊界。", "MUD supplies completion evidence for overlapping updates; the single-controller/endpoint image-sequence boundary still applies.", "BOOT-SEQUENCE"),
@@ -108,7 +108,7 @@ def expanded_guide(figure, language, fallback):
     claim_id = 'BASEBTS-' + data['claim']
     module = next(m for m in MODULES if claim_id in m['sources'])
     english = language == 'en'
-    # The figure's field 部分內容, supporting mechanism, and worked scenario are
+    # The figure's field excerpt, supporting mechanism, and worked scenario are
     # separate; field names alone cannot choose a generic state-machine lesson.
     kind = 'state' if int(figure['number']) in range(680, 685) or int(figure['number']) in range(772, 780) else 'layout'
     context = data[language]
