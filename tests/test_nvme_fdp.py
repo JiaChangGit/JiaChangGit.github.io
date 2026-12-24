@@ -72,8 +72,8 @@ class FDPReportTest(unittest.TestCase):
         self.assertEqual((status,status//4-1),(272,67))
         self.assertEqual((4096-64)//64,63)
         self.assertEqual(struct.calcsize('<BBH8sI16sHH4s24s'),64)
-        self.assertIn('NVMDSMSV=0',html)
-        self.assertIn('0表示不支持命令',html)
+        self.assertIn('NVMDSMSV=1 是沒有回報這個上限',html)
+        self.assertIn('NVMDSMSV=0 是不支援這個命令',html)
         self.assertIn('不是範圍起點',html)
 
     def test_post_parity_and_forward_route(self):

@@ -6751,7 +6751,7 @@
       "printed_pages": "26",
       "pdf_pages": "26",
       "normative_keyword": "none",
-      "zh_tw": "NVM Status 描述器把 PID 映射、剩餘秒數與可寫 blocks 放在各自欄位。",
+      "zh_tw": "每一筆說：這個編號對到哪個把手、大約還能寫多久、還能寫多少。",
       "en": "Figure 21, \"Reclaim Unit Handle Status Descriptor\": NVM status separates PID mapping, remaining seconds, and writable logical blocks.",
       "scope_entry_id": "FDP-NVM-INCLUDE",
       "source_keywords": [
@@ -6785,7 +6785,7 @@
       "printed_pages": "85",
       "pdf_pages": "111",
       "normative_keyword": "none",
-      "zh_tw": "RUH 在每個 Reclaim Group 各參照一個 RU，不是一個 RUH 只有一塊全域媒體。",
+      "zh_tw": "一個把手（Reclaim Unit Handle，RUH）在每一組空間裡，各指著一塊正在寫的。",
       "en": "Figure 70, \"Flexible Data Placement Logical View of Non-Volatile Storage\": Each RUH references one RU per Reclaim Group, not one global media unit.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -6822,7 +6822,7 @@
       "printed_pages": "79",
       "pdf_pages": "79",
       "normative_keyword": "none",
-      "zh_tw": "Media Reallocated 的 NLBAM 是搬移量，LBA 是其中一個位置而不是範圍起點。",
+      "zh_tw": "控制器搬資料的事件，補充說明搬了多少，還有其中一個位置。",
       "en": "Figure 116, \"Media Reallocated - Event Type Specific Data Structure\": Media Reallocated reports a moved count and one example LBA, not a contiguous range.",
       "scope_entry_id": "FDP-NVM-INCLUDE",
       "source_keywords": [
@@ -6854,7 +6854,7 @@
       "printed_pages": "293",
       "pdf_pages": "319",
       "normative_keyword": "none",
-      "zh_tw": "配置清單先給整份長度，索引從第 0 筆開始，每筆長度另由 DSZE 決定。",
+      "zh_tw": "一份清單，列出這群空間可以用哪幾種配置。每一種的長度可能不一樣。",
       "en": "Figure 293, \"FDP Configurations Log Page\": The configuration list has a total size, zero-based count encoding, and variable-sized indexed descriptors.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -6903,7 +6903,7 @@
       "printed_pages": "293-295",
       "pdf_pages": "319-321",
       "normative_keyword": "none",
-      "zh_tw": "一筆配置把可用性、PID 格式、資源數量與大小分開提供。",
+      "zh_tw": "一種配置，說明能不能用、分幾組、有幾個把手、一塊多大。",
       "en": "Figure 294, \"FDP Configuration Descriptor\": A configuration separates availability, PID layout, resource counts, and nominal sizes.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -6953,7 +6953,7 @@
       "printed_pages": "295",
       "pdf_pages": "321",
       "normative_keyword": "none",
-      "zh_tw": "RUHT 決定內部搬移後的隔離要求，並非決定 PID 的位元格式。",
+      "zh_tw": "每個把手都寫著自己是哪一種。",
       "en": "Figure 295, \"Reclaim Unit Handle Descriptor\": RUHT controls isolation after relocation, not the PID bit layout.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -6983,7 +6983,7 @@
       "printed_pages": "295",
       "pdf_pages": "321",
       "normative_keyword": "none",
-      "zh_tw": "RGIF=0 且只有一個 RG 時，PID 的 16 bits 全部是 PHNDL。",
+      "zh_tw": "只有一組，而且沒有留位置給「第幾組」時，整個編號就是「表的第幾項」。",
       "en": "Figure 296, \"Placement Identifier Format without Reclaim Group Identifier\": With one RG and RGIF=0, all sixteen PID bits encode PHNDL.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -7013,7 +7013,7 @@
       "printed_pages": "296",
       "pdf_pages": "322",
       "normative_keyword": "none",
-      "zh_tw": "RGIF 指定 PID 高位 RGID 的寬度，低位餘下部分是 PHNDL。",
+      "zh_tw": "分成好幾組時，編號前面幾個 bit 是第幾組，後面是表的第幾項。",
       "en": "Figure 297, \"Placement Identifier Format with a non-zero RGIF\": RGIF selects the width of the high RGID bits; the remaining low bits encode PHNDL.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -7043,7 +7043,7 @@
       "printed_pages": "296",
       "pdf_pages": "322",
       "normative_keyword": "none",
-      "zh_tw": "Usage 的項目索引就是 RUHID，每筆 8 bytes。",
+      "zh_tw": "一份清單，第幾筆就是幾號把手。",
       "en": "Figure 298, \"Reclaim Unit Handle Usage Log Page\": Usage entries are indexed by RUHID and are eight bytes each.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -7076,7 +7076,7 @@
       "printed_pages": "296-297",
       "pdf_pages": "322-323",
       "normative_keyword": "none",
-      "zh_tw": "RUHA 0／1／2 是配置來源分類，不是 namespace 個數。",
+      "zh_tw": "每一筆只說這個把手是誰選的：沒人用、主機選的、控制器選的。",
       "en": "Figure 299, \"Reclaim Unit Handle Usage Descriptor\": RUHA values classify allocation origin rather than count namespaces.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -7109,7 +7109,7 @@
       "printed_pages": "297",
       "pdf_pages": "323",
       "normative_keyword": "none",
-      "zh_tw": "FDP Statistics 的三個 128-bit 計數分別記主機寫入、全部媒體寫入與擦除。",
+      "zh_tw": "三個累積的數字：主機寫了多少、真正寫進媒體多少、清掉多少。",
       "en": "Figure 300, \"FDP Statistics Log Page\": Three 128-bit counters separately track host writes, all media writes, and erasures.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -7139,7 +7139,7 @@
       "printed_pages": "298",
       "pdf_pages": "324",
       "normative_keyword": "none",
-      "zh_tw": "Log 請求的 FDPET bit 選 host 或 controller events，與事件記錄的 ETYP 不同。",
+      "zh_tw": "讀事件時，先選要看哪一類：主機造成的，或是控制器造成的。",
       "en": "Figure 301, \"Command Dword 10 – Log Specific Field\": The request FDPET bit selects host versus controller events, not a particular ETYP.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -7182,7 +7182,7 @@
       "printed_pages": "298",
       "pdf_pages": "324",
       "normative_keyword": "none",
-      "zh_tw": "FDP Events 是 64-byte header 加 64-byte 記錄，依發生先後排列。",
+      "zh_tw": "開頭寫有幾筆，後面照發生的先後列出。",
       "en": "Figure 302, \"FDP Events Log Page\": FDP Events has a sixty-four-byte header and records in occurrence order.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -7225,7 +7225,7 @@
       "printed_pages": "299-300",
       "pdf_pages": "325-326",
       "normative_keyword": "none",
-      "zh_tw": "事件識別欄位只有在對應有效位成立時才有報告意義。",
+      "zh_tw": "每一筆先說發生什麼事，再說哪些欄位可以信。",
       "en": "Figure 303, \"FDP Event\": Event identifier fields are meaningful only under their associated validity flags.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -7269,7 +7269,7 @@
       "printed_pages": "480",
       "pdf_pages": "506",
       "normative_keyword": "none",
-      "zh_tw": "FID 1Dh 的 CDW11 指定 ENDGID，不是 NSID 或配置索引。",
+      "zh_tw": "打開這個功能時，先說是哪一群空間。",
       "en": "Figure 499, \"Flexible Data Placement – Command Dword 11\": FID 1Dh CDW11 selects ENDGID, not NSID or the configuration index.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -7304,7 +7304,7 @@
       "printed_pages": "480-481",
       "pdf_pages": "506-507",
       "normative_keyword": "none",
-      "zh_tw": "FDPE 與 FDPCIDX 決定要保存的 FDP 狀態，Save 位元另在通用 CDW10。",
+      "zh_tw": "這一格選用哪一種配置，還有開或關。",
       "en": "Figure 500, \"Flexible Data Placement – Command Dword 12\": FDPE and FDPCIDX select FDP state; the Save bit is in common CDW10.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -7341,7 +7341,7 @@
       "printed_pages": "481",
       "pdf_pages": "507",
       "normative_keyword": "none",
-      "zh_tw": "Get FDP Events 的 CQE DW0.NOET 是 buffer 回傳項目數。",
+      "zh_tw": "問「支援哪些事件」，完成通知會說答案有幾項。",
       "en": "Figure 501, \"FDP Events – Completion Queue Entry Dword 0\": Get FDP Events CQE NOET counts returned supported-type descriptors.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -7380,7 +7380,7 @@
       "printed_pages": "481-482",
       "pdf_pages": "507-508",
       "normative_keyword": "none",
-      "zh_tw": "CDW11 用 PHNDL 選 RUH，Set 時 NOET 再告訴控制器有幾個事件類型。",
+      "zh_tw": "這一格選要設定哪個把手，還有清單裡有幾種事件。",
       "en": "Figure 502, \"FDP Events – Command Dword 11\": CDW11 selects PHNDL and, on Set, the number of event types.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -7419,7 +7419,7 @@
       "printed_pages": "482",
       "pdf_pages": "508",
       "normative_keyword": "none",
-      "zh_tw": "FDPEE 是此次 Set 清單的共同開關，不是啟用 FDP 的 FDPE。",
+      "zh_tw": "一個開關，管這次清單裡的全部事件。",
       "en": "Figure 503, \"Flexible Data Placement – Command Dword 12\": FDPEE controls the supplied event-type list, not FDP configuration enablement.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -7456,7 +7456,7 @@
       "printed_pages": "482",
       "pdf_pages": "508",
       "normative_keyword": "none",
-      "zh_tw": "Set buffer 每個 byte 只列一個事件類型。",
+      "zh_tw": "設定的時候，清單每個 byte 是一種事件。",
       "en": "Figure 504, \"FDP Events – Set Feature Data Structure\": Set uses one byte per event type rather than Get’s two-byte descriptors.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -7493,7 +7493,7 @@
       "printed_pages": "482",
       "pdf_pages": "508",
       "normative_keyword": "none",
-      "zh_tw": "Get buffer 每個支持項目有事件值與屬性，依事件值遞增。",
+      "zh_tw": "查詢的答案，每種事件用 2 bytes，照事件編號從小到大。",
       "en": "Figure 505, \"FDP Events – Get Feature Data Structure\": Get returns sorted two-byte supported-type entries containing a type and attributes.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -7530,7 +7530,7 @@
       "printed_pages": "482-483",
       "pdf_pages": "508-509",
       "normative_keyword": "none",
-      "zh_tw": "每個 supported descriptor 的 FDPEE 只回答該事件目前是否啟用。",
+      "zh_tw": "每一種的第二個 byte，說現在有沒有打開。",
       "en": "Figure 506, \"Supported FDP Event Descriptor\": A supported descriptor’s FDPEE reports enablement of that specific event type.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -7568,7 +7568,7 @@
       "printed_pages": "568",
       "pdf_pages": "594",
       "normative_keyword": "none",
-      "zh_tw": "Receive 的 DPTR 指向主機接收狀態的 buffer。",
+      "zh_tw": "查詢狀態時，這一格寫「放到主機記憶體的哪裡」。",
       "en": "Figure 650, \"I/O Management Receive – Data Pointer\": Receive DPTR points to the host buffer that receives status.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -7606,7 +7606,7 @@
       "printed_pages": "568",
       "pdf_pages": "594",
       "normative_keyword": "none",
-      "zh_tw": "Receive 的 MO=01h 要每個 PHNDL 在每個 RG 的狀態。",
+      "zh_tw": "這一格選要查什麼。1 是查這個 namespace 每一項、每一組的狀態。",
       "en": "Figure 651, \"I/O Management Receive – Command Dword 10\": Receive MO=01h requests each namespace PHNDL across all RGs.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -7644,7 +7644,7 @@
       "printed_pages": "568",
       "pdf_pages": "594",
       "normative_keyword": "none",
-      "zh_tw": "Receive 的 NUMD 是 4-byte 傳輸單位數減 1。",
+      "zh_tw": "這一格寫要拿多長的資料，算的是有幾個 4-byte，再減 1。",
       "en": "Figure 652, \"I/O Management Receive – Command Dword 11\": Receive NUMD encodes four-byte transfer units minus one.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -7682,7 +7682,7 @@
       "printed_pages": "569",
       "pdf_pages": "595",
       "normative_keyword": "none",
-      "zh_tw": "RUH Status header 的 NRUHSD 計描述器，每筆內容由 NVM 規格定義。",
+      "zh_tw": "答案的開頭寫有幾筆，後面每 32 bytes 是一筆。",
       "en": "Figure 653, \"Reclaim Unit Handle Status\": RUH Status has a descriptor count and a sixteen-byte header; NVM defines each descriptor.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -7719,7 +7719,7 @@
       "printed_pages": "569",
       "pdf_pages": "595",
       "normative_keyword": "none",
-      "zh_tw": "Send 的 DPTR 指向主機提供的 PID 清單，資料方向與 Receive 相反。",
+      "zh_tw": "更新的時候，這一格寫「清單在主機記憶體的哪裡」。",
       "en": "Figure 654, \"I/O Management Send – Data Pointer\": Send DPTR points to the host-supplied PID list, reversing Receive’s direction.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -7754,7 +7754,7 @@
       "printed_pages": "569-570",
       "pdf_pages": "595-596",
       "normative_keyword": "none",
-      "zh_tw": "Send 的 MO=01h 選 Update，與 Receive 的相同 MO 數值代表不同動作。",
+      "zh_tw": "這一格的 1 是「更新」：讓把手換到新的一塊。",
       "en": "Figure 655, \"I/O Management Send – Command Dword 10\": Send MO=01h means Update, whereas Receive MO=01h means Status.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -7790,7 +7790,7 @@
       "printed_pages": "570",
       "pdf_pages": "596",
       "normative_keyword": "none",
-      "zh_tw": "Update 的 NPID 是 MOS 內的數量減 1，上限來自目前配置。",
+      "zh_tw": "一次要更新幾個編號，寫在這裡，要減 1。",
       "en": "Figure 656, \"Management Operation Specific – Reclaim Unit Handle Update Operation\": Update NPID is the zero-based count inside MOS, bounded by the active configuration.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -7826,7 +7826,7 @@
       "printed_pages": "571",
       "pdf_pages": "597",
       "normative_keyword": "none",
-      "zh_tw": "Update buffer 每 2 bytes 是一個 PID，清單內容不含 RUH Status 描述器。",
+      "zh_tw": "清單很單純，一個接一個，每個編號 2 bytes。",
       "en": "Figure 657, \"Reclaim Unit Handle Update – Data Buffer\": Each two-byte Update entry is a PID; it is not a status descriptor.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -7862,7 +7862,7 @@
       "printed_pages": "649",
       "pdf_pages": "675",
       "normative_keyword": "none",
-      "zh_tw": "NSID 選映射表，PID 選 RGID 與 PHNDL，再由 PHNDL 查到 RUH。",
+      "zh_tw": "主機給的編號裡有兩個數字：第幾組，和表的第幾項。查表之後，才知道是哪個把手。",
       "en": "Figure 730, \"Flexible Data Placement Model\": NSID chooses the mapping, PID supplies RGID and PHNDL, and PHNDL selects the RUH.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -7900,7 +7900,7 @@
       "printed_pages": "650",
       "pdf_pages": "676",
       "normative_keyword": "none",
-      "zh_tw": "Initially Isolated 的不同 RUH，搬移後可以在同一 RG 合併資料。",
+      "zh_tw": "第一種把手：剛寫的時候分開，之後控制器搬資料，可以把不同把手的資料放到同一塊。",
       "en": "Figure 731, \"Initially Isolated Reclaim Unit Handles\": Initially Isolated data from different RUHs may be combined during relocation within one RG.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -7930,7 +7930,7 @@
       "printed_pages": "650",
       "pdf_pages": "676",
       "normative_keyword": "none",
-      "zh_tw": "Persistently Isolated 允許搬移，但搬移目的 RU 必須維持 RUH 來源分離。",
+      "zh_tw": "第二種把手：連搬資料的時候，也只能和同一個把手的資料放在一起。",
       "en": "Figure 732, \"Persistently Isolated Reclaim Unit Handle\": Persistently Isolated data may move, but destination RUs preserve separation by originating RUH.",
       "scope_entry_id": "FDP-BASE-INCLUDE",
       "source_keywords": [
@@ -7960,7 +7960,7 @@
       "printed_pages": "44",
       "pdf_pages": "44",
       "normative_keyword": "none",
-      "zh_tw": "DSM 的 NR 計16-byte範圍項目數減1。",
+      "zh_tw": "告訴裝置「這些資料不用了」時，先寫有幾段，要減 1。",
       "en": "Figure 45, \"Dataset Management – Command Dword 10\": DSM NR encodes the number of sixteen-byte ranges minus one.",
       "scope_entry_id": "FDP-NVM-DEPENDENCY",
       "source_keywords": [
@@ -7998,7 +7998,7 @@
       "printed_pages": "44-45",
       "pdf_pages": "44-45",
       "normative_keyword": "none",
-      "zh_tw": "DSM 的 AD 位表示可解除配置的資料範圍，不是切換RUH。",
+      "zh_tw": "這一格的一個 bit，表示「這些範圍可以還給裝置」。",
       "en": "Figure 46, \"Dataset Management – Command Dword 11\": DSM AD marks deallocation ranges rather than switching an RUH.",
       "scope_entry_id": "FDP-NVM-DEPENDENCY",
       "source_keywords": [
@@ -8036,7 +8036,7 @@
       "printed_pages": "45",
       "pdf_pages": "45",
       "normative_keyword": "none",
-      "zh_tw": "DSM 的每個範圍需要自己的SLBA與直接計數長度。",
+      "zh_tw": "每一段各寫自己的起點和長度。",
       "en": "Figure 47, \"Dataset Management – Range Definition\": Each DSM range has its own SLBA and directly encoded block length.",
       "scope_entry_id": "FDP-NVM-DEPENDENCY",
       "source_keywords": [
@@ -8073,7 +8073,7 @@
       "printed_pages": "54",
       "pdf_pages": "54",
       "normative_keyword": "none",
-      "zh_tw": "Write 的 SLBA 是64-bit邏輯起點，跟PID的RGID無關。",
+      "zh_tw": "寫入的位置，和放在哪一塊，是分開的兩件事。",
       "en": "Figure 70, \"Write – Command Dword 10 and Command Dword 11\": Write SLBA is the logical starting address, independent of PID RGID.",
       "scope_entry_id": "FDP-NVM-DEPENDENCY",
       "source_keywords": [
@@ -8108,7 +8108,7 @@
       "printed_pages": "54",
       "pdf_pages": "54",
       "normative_keyword": "none",
-      "zh_tw": "Write CDW12分別承載NLB、CETYPE與DTYPE，各有自己的bits。",
+      "zh_tw": "這一格寫幾個 block，還有用的是哪一種 Directive。",
       "en": "Figure 71, \"Write – Command Dword 12\": Write CDW12 separately encodes NLB, CETYPE and DTYPE.",
       "scope_entry_id": "FDP-NVM-DEPENDENCY",
       "source_keywords": [
@@ -8143,7 +8143,7 @@
       "printed_pages": "54-55",
       "pdf_pages": "54-55",
       "normative_keyword": "none",
-      "zh_tw": "CETYPE=0時，Write CDW13的高16bits才是DSPEC。",
+      "zh_tw": "編號（PID）放在這一格的前半段。",
       "en": "Figure 72, \"Write – Command Dword 13 if CETYPE is cleared to 0h\": For CETYPE=0, Write CDW13 carries DSPEC in its high sixteen bits.",
       "scope_entry_id": "FDP-NVM-DEPENDENCY",
       "source_keywords": [
@@ -8178,7 +8178,7 @@
       "printed_pages": "140-142",
       "pdf_pages": "166-168",
       "normative_keyword": "none",
-      "zh_tw": "命令欄位與主機 buffer 是兩個位置，DPTR 只是把它們連起來。",
+      "zh_tw": "命令是命令，資料是資料，放在不同的地方。DPTR 說資料在哪裡。",
       "en": "Figure 93, \"Common Command Format\": Command fields and the host buffer are separate; DPTR connects them.",
       "scope_entry_id": "FDP-BASE-DEPENDENCY",
       "source_keywords": [
@@ -8212,7 +8212,7 @@
       "printed_pages": "104-105",
       "pdf_pages": "104-105",
       "normative_keyword": "none",
-      "zh_tw": "DSM 三個限制分別管範圍數、單一範圍長度與整個命令長度。",
+      "zh_tw": "一次可以說多少，有三個上限：幾段、一段多長、總共多長。",
       "en": "Figure 129, \"I/O Command Set Specific Identify Controller Data Structure for the NVM Command Set\": DSM limits independently bound range count, per-range size and total command size.",
       "scope_entry_id": "FDP-NVM-DEPENDENCY",
       "source_keywords": [
@@ -8248,7 +8248,7 @@
       "printed_pages": "112-113",
       "pdf_pages": "112-113",
       "normative_keyword": "none",
-      "zh_tw": "Namespace 的 PHNDL 是清單索引，該位置的2-byte值才是RUHID。",
+      "zh_tw": "建立 namespace 時，給它一張表：第 0 項是哪個把手、第 1 項是哪個把手。",
       "en": "Figure 134, \"Namespace Management – Host Specified Fields\": Namespace PHNDLs are list indices whose two-byte values are RUHIDs.",
       "scope_entry_id": "FDP-NVM-DEPENDENCY",
       "source_keywords": [
@@ -8277,7 +8277,7 @@
       "printed_pages": "202",
       "pdf_pages": "228",
       "normative_keyword": "none",
-      "zh_tw": "Directive Send 外層由 DTYPE／DOPER 選管理操作，目標類型另在 CDW12。",
+      "zh_tw": "打開 FDP 之後，每個 namespace 還要打開 Directive，寫入時才能附上編號。",
       "en": "Figure 186, \"Directive Send – Command Dword 11\": Directive Send CDW11 selects the outer operation; CDW12 separately selects the enable target.",
       "scope_entry_id": "FDP-BASE-DEPENDENCY",
       "source_keywords": [
@@ -8309,7 +8309,7 @@
       "printed_pages": "209-210",
       "pdf_pages": "235-236",
       "normative_keyword": "none",
-      "zh_tw": "Get Features 的 SEL 選目前值、預設值、保存值或支援能力。",
+      "zh_tw": "讀設定時，選要問現在的、預設的、存起來的，或是能力。",
       "en": "Figure 198, \"Get Features – Command Dword 10\": Get Features SEL distinguishes current, default, saved values and supported capabilities.",
       "scope_entry_id": "FDP-BASE-DEPENDENCY",
       "source_keywords": [
@@ -8340,7 +8340,7 @@
       "printed_pages": "212",
       "pdf_pages": "238",
       "normative_keyword": "none",
-      "zh_tw": "SEL=3 的 CQE 描述 saveable 等能力，不是某個 Feature 的實際設定值。",
+      "zh_tw": "問能力的答案，是三個「是或不是」。",
       "en": "Figure 201, \"Completion Queue Entry Dword 0 when Select is set to 11b\": SEL=3 CQE reports capabilities such as saveability, not the feature’s active value.",
       "scope_entry_id": "FDP-BASE-DEPENDENCY",
       "source_keywords": [
@@ -8370,7 +8370,7 @@
       "printed_pages": "213",
       "pdf_pages": "239",
       "normative_keyword": "none",
-      "zh_tw": "Get Log Page CDW10 同時選 LID、特定選項與傳輸長度低位。",
+      "zh_tw": "讀紀錄時，這一格選哪一種紀錄、看哪一類事件、讀多長。",
       "en": "Figure 204, \"Get Log Page – Command Dword 10\": Get Log Page CDW10 selects LID, log-specific options, and the low transfer count.",
       "scope_entry_id": "FDP-BASE-DEPENDENCY",
       "source_keywords": [
@@ -8416,7 +8416,7 @@
       "printed_pages": "214",
       "pdf_pages": "240",
       "normative_keyword": "none",
-      "zh_tw": "Get Log Page CDW11 的高16 bits 是 LSI，低16 bits 是 NUMDU。",
+      "zh_tw": "這一格的前半段選哪一群空間，後半段是長度的一部分。",
       "en": "Figure 205, \"Get Log Page – Command Dword 11\": Get Log Page CDW11 places LSI above NUMDU.",
       "scope_entry_id": "FDP-BASE-DEPENDENCY",
       "source_keywords": [
@@ -8462,7 +8462,7 @@
       "printed_pages": "214",
       "pdf_pages": "240",
       "normative_keyword": "none",
-      "zh_tw": "LPOL 提供 log 起讀 offset 的低32 bits，與配置清單索引不同。",
+      "zh_tw": "從第幾個 byte 開始讀。",
       "en": "Figure 206, \"Get Log Page – Command Dword 12\": LPOL is the low offset word, distinct from a configuration-list index.",
       "scope_entry_id": "FDP-BASE-DEPENDENCY",
       "source_keywords": [
@@ -8508,7 +8508,7 @@
       "printed_pages": "214",
       "pdf_pages": "240",
       "normative_keyword": "none",
-      "zh_tw": "LPOU 是同一個64-bit offset 的高32 bits，不是另一段長度。",
+      "zh_tw": "起點的另一半，數字很大時才用到。",
       "en": "Figure 207, \"Get Log Page – Command Dword 13\": LPOU is the high word of the same offset, not another length.",
       "scope_entry_id": "FDP-BASE-DEPENDENCY",
       "source_keywords": [
@@ -8554,7 +8554,7 @@
       "printed_pages": "214-215",
       "pdf_pages": "240-241",
       "normative_keyword": "none",
-      "zh_tw": "OT 決定 offset 類型；本篇 byte offset 範例固定 OT=0。",
+      "zh_tw": "選起點用 byte 算，還是用第幾筆算。",
       "en": "Figure 208, \"Get Log Page – Command Dword 14\": OT selects the offset type; this report’s byte-offset examples use OT=0.",
       "scope_entry_id": "FDP-BASE-DEPENDENCY",
       "source_keywords": [
@@ -8600,7 +8600,7 @@
       "printed_pages": "237",
       "pdf_pages": "263",
       "normative_keyword": "none",
-      "zh_tw": "FDP 四份 log 以 LSI 的 ENDGID 選群組。",
+      "zh_tw": "FDP 的四種紀錄，都用這一格選要看哪一群空間。",
       "en": "Figure 224, \"Endurance Group Identifier - Log Specific Identifier\": The four FDP logs use LSI.ENDGID to select their Endurance Group.",
       "scope_entry_id": "FDP-BASE-DEPENDENCY",
       "source_keywords": [
@@ -8647,7 +8647,7 @@
       "printed_pages": "276",
       "pdf_pages": "302",
       "normative_keyword": "none",
-      "zh_tw": "FID Effects log 用 FID×4 找對應項目，支援能力與作用範圍各自回報。",
+      "zh_tw": "一張表列出每個設定有沒有支援、會影響誰。用設定的編號找位置。",
       "en": "Figure 270, \"Feature Identifiers Effects Log Page\": FID Effects entries sit at FID×4 and separately report support and effects.",
       "scope_entry_id": "FDP-BASE-DEPENDENCY",
       "source_keywords": [
@@ -8676,7 +8676,7 @@
       "printed_pages": "277-278",
       "pdf_pages": "303-304",
       "normative_keyword": "none",
-      "zh_tw": "Feature 的作用範圍能指向 Endurance Group 或 RUH，而非一律是 namespace。",
+      "zh_tw": "每個設定會影響的範圍不一樣，這一格說是哪一種範圍。",
       "en": "Figure 271, \"FID Supported and Effects Data Structure\": Feature scope can identify an Endurance Group or RUH instead of a namespace.",
       "scope_entry_id": "FDP-BASE-DEPENDENCY",
       "source_keywords": [
@@ -8705,7 +8705,7 @@
       "printed_pages": "342, 345, 370-372, 374, 378",
       "pdf_pages": "368, 371, 396-398, 400, 404",
       "normative_keyword": "none",
-      "zh_tw": "FDPS、SSFS、VWCP 與 namespace 上限各回答不同能力問題。",
+      "zh_tw": "一張很長的能力表，FDP 只用到其中幾格。",
       "en": "Figure 338, \"Identify – Identify Controller Data Structure, I/O Command Set Independent\": FDPS, SSFS, VWCP and namespace limits answer different capability questions.",
       "scope_entry_id": "FDP-BASE-DEPENDENCY",
       "source_keywords": [
@@ -8742,7 +8742,7 @@
       "printed_pages": "391",
       "pdf_pages": "417",
       "normative_keyword": "none",
-      "zh_tw": "VWCNP 讓主機知道特定 namespace 沒有 volatile write cache。",
+      "zh_tw": "一個 namespace 可以說：我沒有揮發性的寫入快取。",
       "en": "Figure 346, \"Identify – I/O Command Set Independent Identify Namespace Data Structure\": VWCNP identifies a namespace without a volatile write cache despite controller-level advertising.",
       "scope_entry_id": "FDP-BASE-DEPENDENCY",
       "source_keywords": [
@@ -8772,7 +8772,7 @@
       "printed_pages": "457",
       "pdf_pages": "483",
       "normative_keyword": "none",
-      "zh_tw": "Set Features 的 SV 在 CDW10 bit31，與 FID 的低8 bits 分開。",
+      "zh_tw": "改設定時，選要改哪一種，還有要不要存起來。",
       "en": "Figure 464, \"Set Features – Command Dword 10\": Set Features puts SV in CDW10 bit31, separate from the low-byte FID.",
       "scope_entry_id": "FDP-BASE-DEPENDENCY",
       "source_keywords": [
@@ -8802,7 +8802,7 @@
       "printed_pages": "470-471",
       "pdf_pages": "496-497",
       "normative_keyword": "none",
-      "zh_tw": "事件的8-byte時間包含時間值和時鐘來源，不能只拿整個值排序。",
+      "zh_tw": "時間有兩個部分：數字，和這個數字從哪裡開始算。",
       "en": "Figure 480, \"Timestamp – Data Structure for Get Features\": The eight-byte event timestamp includes a value and origin attributes, not one sortable integer.",
       "scope_entry_id": "FDP-BASE-DEPENDENCY",
       "source_keywords": [
@@ -8832,7 +8832,7 @@
       "printed_pages": "618-619",
       "pdf_pages": "644-645",
       "normative_keyword": "none",
-      "zh_tw": "Data Placement 的支援、啟用、跨 reset 保留分屬三份位元向量。",
+      "zh_tw": "一份回覆，分三段說 Data Placement：支不支援、打開了沒、重設之後會不會留著。",
       "en": "Figure 705, \"Identify Directive – Return Parameters Data Structure\": Data Placement support, enablement and reset persistence occupy separate vectors.",
       "scope_entry_id": "FDP-BASE-DEPENDENCY",
       "source_keywords": [
@@ -8863,7 +8863,7 @@
       "printed_pages": "620",
       "pdf_pages": "646",
       "normative_keyword": "none",
-      "zh_tw": "Enable 的 target DTYPE=02h 配 ENDIR=1，得到 CDW12=00000201h。",
+      "zh_tw": "這一格寫要打開哪一種 Directive。2 是 Data Placement。",
       "en": "Figure 706, \"Enable Directive – Command Dword 12\": Enable target DTYPE=02h and ENDIR=1 encode CDW12=00000201h.",
       "scope_entry_id": "FDP-BASE-DEPENDENCY",
       "source_keywords": [
