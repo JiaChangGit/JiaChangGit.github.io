@@ -8,150 +8,149 @@ def example(number,takeaway,worked,en):
 
 def group(key,title,relation,numbers,*rows):
     ident='ege-'+key
-    GUIDES[ident]=dict(id=ident,title=title,relation=relation,rows=list(rows),headers=['欄位與位置','讀值時要確認什麼','具體例子與判斷'])
+    GUIDES[ident]=dict(id=ident,title=title,relation=relation,rows=list(rows),headers=['表裡寫的', '意思', '容易看錯的地方'])
     for n in numbers: MEMBERS[n]=ident
 
 def lesson(figure): return EXAMPLES[int(figure['number'])]
 def guide(figure): return GUIDES[MEMBERS[int(figure['number'])]]
 
-example(69,'外層虛線框決定耐用度管理的範圍，Set 內外的未配置容量不可混加。',
- '原圖 Set A、B 都在 Group Y 內，而 Set C 在 Group Z 內。Y 裡、A／B 外的灰色區才是未分給 Set 的容量；A 內的灰色區雖尚未配置給 namespace，仍然已屬於 Set A。',
+example(69,'最外面的虛線框是一起算壽命的一群。空白的容量要看它在哪個框裡，才知道是誰的。',
+ '同樣畫成灰色的空間，在 Set 外面，是還沒分給任何 Set；在 Set 裡面，是這個 Set 已經拿到、只是還沒建 namespace。兩種不能加在一起。',
  'The outer group boundary defines shared endurance management; unallocated capacity inside a set differs from unallocated capacity outside all sets.')
-group('containment','從外框讀出容量歸屬','Figure 69 是包含關係示意，顏色與面積不是容量數值，也不是資料移動方向。',[69],
- ('Endurance Group Y／Z','虛線外框各包住一個耐用度管理範圍；每個 Group 只屬於一個 domain。','Y 包含兩個 Set，Z 包含一個；不能據此推論每個 Group 必須相同配置。'),
- ('NVM Set A／B／C 與 NS','實線框內的 NS 是 namespace；同一 Set 的儲存屬於相同 Group。','A1 與 B1 的 namespace 不同，卻都在 Y 的耐用度管理範圍內。'),
- ('Unallocated 的所在位置','Group 內、Set 外：未分給任何 Set；Set 內、NS 外：Set 已取得但尚未分給 namespace。','UEGCAP 對應前者；不可把 A、B 內的灰色空間全部當作 Group 未配置容量。'))
+group('containment','三層框：Group、Set、namespace','Endurance Group 是一起計算壽命的一群儲存空間。這張圖只畫誰包含誰，顏色和大小不代表容量，也沒有畫資料怎麼移動。',[69],
+ ('Endurance Group Y／Z','虛線框，每個框是一個 Group。一個 Group 只屬於一個 domain。','圖上 Y 有兩個 Set、Z 有一個。每個 Group 的配置可以不同。'),
+ ('NVM Set A／B／C，還有 NS','實線框是 Set，裡面的 NS 是 namespace。同一個 Set 整個在同一個 Group 裡。','A 和 B 的 namespace 不同，但都在 Y，所以一起算壽命。'),
+ ('Unallocated','還沒用到的空間。在 Group 裡、Set 外，是還沒分給 Set；在 Set 裡、NS 外，是還沒分給 namespace。','健康資料裡的 UEGCAP 說的是前面那一種。'))
 
-example(338,'支援位元、同時等待的 AER 數與 Group ID 上限分別回答不同問題。',
- '若 EGS=1、EGEAN=1、AERL=3、ENDGIDMAX=9，表示支援相關能力、最多 4 個 AER 同時未完成，以及 Group ID 不超過 9；仍不能宣稱現在有 9 個 Group 或 9 個事件。',
+example(338,'這幾格分別說：有沒有這個功能、能不能通知、最多等幾個通知、Group 的編號最大到多少。',
+ '編號最大到 9，不代表現在有 9 個 Group，更不代表有 9 件事要處理。它只告訴你，編號不會比 9 更大。',
  'Support bits, the outstanding-AER limit and the group-identifier ceiling answer different questions; none is the current pending-event count.')
-group('controller','只取本篇需要的 Identify Controller 欄位','Figure 338 很長；以下列出本篇需要的 byte 位置與 bit。其他能力位元不是保留，也不應被本篇的遮罩檢查清除。',[338],
- ('CTRATT bytes 99:96，EGS bit 4','1 表示支援 Endurance Groups。測試這個 bit，不要求整個 CTRATT 等於 10h。','CTRATT=30h 仍包含 EGS；另外的 bit 5 不改變 bit 4 的支援判斷。'),
- ('OAES bytes 95:92，EGEAN bit 14','1 表示支援 Endurance Group Event Aggregate Log Page Change Notices。','OAES 的 00004000h 位元為 1 只表示可支援通知，還要用 FID0Bh 啟用。'),
- ('AERL byte 259','同時未完成 AER 的上限採數量減 1 編碼。','3 還原成 4；不是已經發生 3 個事件，也不是要讀 4 筆清單。'),
- ('ENDGIDMAX bytes 341:340','有效 Group ID 的最大值；實際支援的 Group 數小於或等於此值。','上限 9 可用來預留 8+2×9 bytes 清單內容，不表示 ID1～9 都存在。'),
- ('ONCS bytes 521:520，SSFS bit 4','控制是否支援 Set Features 非零 SV 與 Get Features 非零 SEL。','先確認 SSFS 再使用 SEL=3；支援這個命令欄位，也不代表每個 Feature 都可保存。'))
+group('controller','五格，說的都是能力和上限','這幾格在 Identify Controller 的回覆裡。這裡只列這一篇用得到的，其他位元各有自己的意思，不是空的。',[338],
+ ('CTRATT：bytes 99:96，EGS bit 4','1 是支援 Endurance Group。','只看這一個 bit，不要拿整格的數字去比。'),
+ ('OAES：bytes 95:92，EGEAN bit 14','1 是支援「有 Group 出事了」這種通知。','支援，不等於已經打開。要另外設定（Figure 474）。'),
+ ('AERL：byte 259','主機最多可以同時掛著幾個等通知的命令（Asynchronous Event Request，AER）。填的是數量減 1。','不是已經發生幾件事。'),
+ ('ENDGIDMAX：bytes 341:340','有效的 Group 編號，最大到多少。實際的 Group 數不會比它多。','可以用來估計清單最多有多長，不能當成真的有那麼多。'),
+ ('ONCS：bytes 521:520，SSFS bit 4','1 是支援進階的讀法和存法：讀的時候 SEL、改的時候 SV 才能填 0 以外的值。','支援這種命令，不代表每個設定都可以存。'))
 
-example(224,'ENDGID 位於 LSI 內，再由 LSI 放進 CDW11 的高 16 bits。',
- '查 Group7：LSI=0007h、NUMDU=0，所以 CDW11=00070000h。Figure 224 的 bits 15:0 是 LSI 內的位置；不能直接把整個 CDW11 填成 00000007h，後者會改到傳輸長度的高半部。',
+example(224,'要看哪個 Group，就把它的編號填進 LSI。LSI 本身放在 CDW11 的前半段。',
+ '想看第 7 個 Group，7 要填在前半段。填到後半段，會變成「要讀更長的資料」，而不是換一個 Group。',
  'ENDGID occupies the 16-bit LSI, which in turn occupies the upper half of CDW11; the two coordinate systems must not be confused.')
-group('selector','兩層欄位座標：LSI 裡的 ID、命令裡的 LSI','Figure 224 定義 LSI 的內容；Figure 205 定義 LSI 在命令中的位置。配合讀一次即可，不必為兩張圖重複解釋同一個 Group。',[224],
- ('LSI bits 15:0 → ENDGID','選擇 LID09h 要回覆哪個 Group 的資料，使用有效且存在的 Group ID。','0007h 選 Group7；不是 namespace 7，也不是清單第 7 筆。'),
- ('CDW11 bits 31:16 → LSI','在命令層級左移 16 bits；低半部保留給 NUMDU。','(7<<16)|0 = 00070000h。'),
- ('固定 512 bytes 的回覆','每次取得的是指定 Group 的資料結構；LID 仍在 CDW10 選 09h。','從 offset0 取完整資料：128 dwords，NUMD=127。RAE=1 的 CDW10 是 007F8009h。'))
+group('selector','Group 編號 → LSI → CDW11 的前半段','這張圖只說 LSI 裡放什麼。LSI 在命令的哪個位置，要看 Figure 205。',[224],
+ ('LSI bits 15:0：ENDGID','要看哪個 Group 的健康資料。','不是 namespace 的編號，也不是清單的第幾筆。'),
+ ('CDW11 bits 31:16：LSI','LSI 放在這裡。後半段 bits 15:0 是長度的一部分。','第 7 個 Group、讀 512 bytes，這一格是 00070000h。'),
+ ('回來的資料','固定 512 bytes，只說這一個 Group。','要看另一個 Group，就換編號再問一次。'))
 
-example(225,'先分清狀態、估計、累積量與容量，再按每欄的單位解讀。',
- '同一份資料可以同時有 EGCW=05h、PUSED=103、DUW=3、TEGCAP=1,000,000,000。它們依序是警告遮罩、已用壽命百分比、取整的累積寫入量與精確以 bytes 回報的總容量，不能互相代算。',
+example(225,'一份資料裡有警告、百分比、累積的量和容量。相鄰兩格的單位可能不一樣，要一格一格看。',
+ '一顆用了很久的 SSD，「用掉的壽命」寫 103%。這不是壞了，也不是空間用了 103%，只表示已經超過廠商當初估計的壽命。能不能寫，要看另外的警告。',
  'Interpret state, estimates, cumulative activity and capacity separately; adjacent fields do not necessarily share units or zero semantics.')
-group('health-fields','完整讀懂 512-byte Endurance Group Information','Figure 225 跨 PDF264～265。先讀前 8 bytes 的狀態，再讀從 byte32 開始的 16-byte 數值。所有 byte 位置都相對本 log 起點；多 byte 整數依低位元組在前的表示方式讀取。',[225],
- ('EGCW byte 0：bits 0／2／3','EGASB：備用容量低於門檻；EGDR：重大媒體或內部錯誤造成可靠度下降；EGRO：整組 namespace 因非寫入保護設定的原因唯讀。','05h=0101b 表示前兩種警告；0Dh 則連唯讀也成立。這是處理讀 log 當時的狀態。'),
- ('EGCW 保留 bits 1、7:4','不是新的可選警告；不得在 FID18h 啟用其對應 mask bit。','0Fh 包含保留 bit1；要選全部已定義警告，使用 0Dh。'),
- ('EGFEAT byte 1，EGRMEDIA bit 0','1 表示資料儲存在旋轉媒體，0 表示不是旋轉媒體；bits 7:1 保留。','它描述媒體種類，不是健康程度，也不是警告 bit。SSD 情境不能把 1 解成「SSD 正常」。'),
- ('AVSP byte 3／AVSPT byte 4','剩餘備用容量與其門檻均為正規化百分比；門檻的 101～255 保留。低於門檻才符合此警告條件。','AVSP8、AVSPT10：8<10；AVSP10 與 AVSPT10 相等，不是低於。'),
- ('PUSED byte 5','廠商估計的生命週期已使用百分比，可超過 100；超過 254 以 255 表示。非 sleep 時每通電小時更新。','103 不表示 103% 儲存空間被佔用，也不自動等於唯讀；255 不能反推精確原始百分比。'),
- ('DID bytes 7:6','Group 所屬 domain 的識別值；支援多 domain 時必須非零，0 表示不支援多 domain。','DID=2、ENDGID=7 同時存在不矛盾：一個選管理範圍，一個選範圍內的 Group。'),
- ('EE bytes 47:32','整個 Group 生命週期可寫入 byte 數的估計，假設 write amplification=1；十億 bytes 向上取整，0 不回報。','EE=1000 是取整後的總壽命估計，不是還可再寫 1000 GB 的保證。'),
- ('DUR bytes 63:48','累積讀取 byte 數，不含控制器內部讀取；十億 bytes 向上取整，0 不回報。','DUR=2 的區間為 1,000,000,001～2,000,000,000 bytes；垃圾回收內部讀取不另加進此欄。'),
- ('DUW bytes 79:64','累積寫入 byte 數，不含控制器內部寫入；十億 bytes 向上取整，0 不回報。','DUW=3 不是 3 個 dword、3 個命令或 3 GiB。'),
- ('MUW bytes 95:80','主機加控制器內部寫入總量；十億 bytes 向上取整，0 不回報。','MUW=5 而 DUW=3 可以反映內部工作量，但取整讓 5/3 不是精確寫入放大率。'),
- ('HRC bytes 111:96','已完成的 Endurance Group Host Read Commands 筆數，成員由所用 I/O Command Set 定義。','1000 代表命令計數，不是 1000 GB；不從這個欄位假設每筆長度相同。'),
- ('HWC bytes 127:112','已完成的 User Data Out Commands 筆數，分類同樣由所用 I/O Command Set 定義。','一筆搬移更多資料的命令仍是一筆，不能要求 HWC 和 DUW 相等。'),
- ('MDIE bytes 143:128','未恢復的資料完整性錯誤次數，例如無法修正的 ECC、CRC 檢查失敗或 LBA tag 不符。','這是累積次數；現在 EGCW 為 0 不會據此把歷史 MDIE 歸零。'),
- ('NEILE bytes 159:144','控制器生命週期內，屬於這個 Group 的 Error Information Log 項目數。','計數值 20 不代表現在的 Error Information log 還保留完整 20 筆，也不等於 MDIE 必須為 20。'),
- ('TEGCAP bytes 175:160','Group 總 NVM 容量，單位是 bytes；0 表示不回報。','1,000,000,000 直接是一十億 bytes，不再乘十億。'),
- ('UEGCAP bytes 191:176','Group 中尚未配置給 NVM Set 的 NVM 容量，單位 bytes；0 表示不回報。','0 不能證明未配置空間已耗盡；Set 內未建 namespace 的空間也不是本欄的同一概念。'),
- ('保留區 byte 2、bytes 31:8、511:192','這些位置不提供上述屬性；保留區使下一個欄位仍位於規定的 offset。','EE 從 byte32 開始，不能因為 DID 在 byte7 結束，就從 byte8 讀 EE。'))
+group('health-fields','一個 Group 的健康資料，從頭到尾','前面幾格是現在的狀態，byte 32 開始是很大的數字，每個 16 bytes。跨 PDF 264 和 265 兩頁。',[225],
+ ('EGCW：byte 0','現在有哪些警告，可以同時好幾個。bit 0（EGASB）備用容量低於門檻；bit 2（EGDR）因為嚴重的媒體錯誤或內部錯誤，可靠度變差；bit 3（EGRO）整個 Group 的 namespace 都變成只能讀。bit 1 和 bits 7:4 保留。','說的是你來讀的這一刻，不一定和通知發生時一樣。你自己把 namespace 設成寫入保護，不會讓 EGRO 變成 1。'),
+ ('EGFEAT：byte 1，EGRMEDIA bit 0','1 是資料存在會轉動的媒體（例如硬碟），0 是沒有。bits 7:1 保留。','這是媒體的種類，不是健康狀態。'),
+ ('AVSP：byte 3；AVSPT：byte 4','剩下的備用容量，和警告的門檻，都是 0% 到 100%。門檻的 101 到 255 保留。','低於門檻才算，剛好相等不算。'),
+ ('PUSED：byte 5','估計用掉多少壽命，由廠商估算。100 是估計的壽命用完了，但不一定故障。可以超過 100，超過 254 一律寫 255。控制器沒有在睡眠時，每通電一小時更新一次。','不是空間用了多少。看到 255，也推不回真正的數字。'),
+ ('DID：bytes 7:6','這個 Group 屬於哪個 domain。支援多個 domain 時，一定不是 0；是 0 就表示不支援多個。','和 Group 的編號是兩回事。'),
+ ('EE：bytes 47:32','估計這個 Group 一輩子可以寫多少資料，假設裝置沒有額外的內部寫入。單位是十億 bytes，無條件進位。0 是沒有回報。','是從頭到尾的總量，不是還剩多少，也不是保證。'),
+ ('DUR：bytes 63:48','累積讀了多少資料。單位是十億 bytes，無條件進位。0 是沒有回報。','裝置自己整理資料時的讀取，不算在裡面。'),
+ ('DUW：bytes 79:64','累積寫了多少資料，單位和進位一樣。0 是沒有回報。','裝置自己整理資料時的寫入，不算在裡面。寫 3，是介於 2,000,000,001 到 3,000,000,000 bytes。'),
+ ('MUW：bytes 95:80','真正寫進媒體的總量，主機寫的和裝置自己寫的都算。單位和進位一樣。0 是沒有回報。','和 DUW 相除，只能大概看出多寫了幾倍，因為兩個數字都進位過。'),
+ ('HRC：bytes 111:96','完成了幾個讀取類的命令。哪些命令算，由命令集規定；NVM 命令集是 Compare、Copy、Read、Verify。','是次數，不是資料量。'),
+ ('HWC：bytes 127:112','完成了幾個寫入類的命令。NVM 命令集是 Copy、Write。','一個命令寫很多資料，也只算一次。'),
+ ('MDIE：bytes 143:128','遇到幾次救不回來的資料錯誤，例如無法修正的 ECC、CRC 檢查失敗、LBA tag 不符。','是累積的次數。警告消失了，這個數字也不會歸零。'),
+ ('NEILE：bytes 159:144','控制器從以前到現在，記了幾筆和這個 Group 有關的錯誤紀錄。','不是現在還查得到幾筆，也不一定等於 MDIE。'),
+ ('TEGCAP：bytes 175:160','這個 Group 的總容量，單位是 byte。0 是沒有回報。','單位和前面不同，不用再乘十億。'),
+ ('UEGCAP：bytes 191:176','還沒分出去的容量，單位是 byte。0 是沒有回報。','0 不能當成「已經分完了」。'),
+ ('Reserved','byte 2、bytes 31:8、bytes 511:192 保留。','EE 從 byte 32 開始，不是接在 DID 後面。'))
 
-example(213,'SMART 的 Critical Warning 和單組 EGCW 有對應 bit，但觀察範圍不同。',
- '所有 Group 的 EGDR bit2 都為 1 時，SMART byte0 的 NDR bit2 必須為 1。若只有 Group7 為 1，不能僅憑這條規則就斷言所有 Group 都有可靠度下降。',
+example(213,'SMART 說的是整顆裝置，這一篇的健康資料只說一個 Group。兩邊的警告位置互相對應。',
+ '每一個 Group 都說可靠度變差，SMART 的同一個警告就一定會亮。反過來，只有一個 Group 變差，不能從這條規則推論 SMART 會不會亮。',
  'SMART Critical Warning uses corresponding bits at a broader scope; the all-groups propagation rule must not be read backward.')
-group('smart','只比較警告的對應，不展開整份 SMART log','Figure 213 本篇只用 byte0 的 bits 0、2、3 來對照 Figure 225。其他欄位有自己的規則，不能把 LID09h 的十億-byte 單位套過去。',[213],
- ('bit0：ASCBT ↔ EGASB','兩者都是備用容量低於門檻的警告，分別位於 SMART CW 與單組 EGCW。','先確認正在讀的是哪一份 log，再對照同一類警告。'),
- ('bit2：NDR ↔ EGDR','可靠度下降的對應位元；所有 Group 都設定同一 bit 時，SMART 對應 bit 必須設定。','Group7 有、Group9 沒有，不符合「所有 Group」條件。'),
- ('bit3：AMRO ↔ EGRO','唯讀條件仍需排除 namespace write protection 狀態變更所造成的唯讀。','把軟體設定為唯讀與媒體原因的唯讀分開，不只看最終能否寫入。'))
+group('smart','三個警告，兩份資料各有一份','這裡只看 SMART 的 byte 0 裡三個 bit，用來和 Figure 225 對照。SMART 的其他欄位有自己的單位和規則。',[213],
+ ('bit 0：ASCBT 對應 EGASB','備用容量低於門檻。','先看清楚自己讀的是哪一份。'),
+ ('bit 2：NDR 對應 EGDR','可靠度變差。全部的 Group 這個 bit 都是 1，SMART 的同一個 bit 就一定是 1。另外兩個 bit 也一樣。','只有部分 Group 是 1，不符合這條規則的條件。'),
+ ('bit 3：AMRO 對應 EGRO','變成只能讀。','因為寫入保護而不能寫，不算在裡面。'))
 
-example(493,'高 8-bit mask 選警告，低 16-bit ID 選 Group；兩者都不是實際健康狀態。',
- '00050007h 解為 mask05h、Group7。Get Features 的目前值回覆如果也是這個數字，只證明通知設定如此，不表示 Group7 此刻已發生 05h 警告。',
+example(493,'前面選哪些警告要記下來，後面選哪個 Group。這是設定，不是現在的狀態。',
+ '讀回來寫著「第 7 個 Group，要記備用容量和可靠度這兩種」。這只表示你設定過，不表示第 7 個 Group 現在有問題。',
  'The mask selects warning causes and the identifier selects the group; reading back this feature reports configuration, not actual health.')
-example(464,'SV 決定是否要求保存，FID 才決定要設定哪項功能。',
- '本例採 SV=0，所以 Set Features CDW10=00000018h。不能為了「啟用通知」就把 SV 設成 1；SV 是保存要求，不是啟用 bit。',
+example(464,'FID 選哪一種設定，SV 選要不要存起來。SV 不是「打開」的開關。',
+ '想要打開警告，是在 Figure 493 那一格選。SV 填 0，警告一樣會打開，只是沒有另外要求把設定存起來。',
  'SV requests persistence and FID selects the feature; setting SV is not how event reporting is enabled.')
-example(198,'SEL 改變查詢種類，也可能改變完成結果的格式。',
- 'Get Features CDW10=00000018h 查目前設定；00000318h 查支援能力，前提是控制器支援非零 SEL。兩者都查 FID18h，但不能用同一套 DW0 欄位解碼。',
+example(198,'SEL 選要問哪一個：現在的、預設的、存起來的，或是「能不能改、能不能存」。',
+ '問現在的設定，回來的是警告和 Group 編號。問「能不能改」，回來的是另一種格式，不能用同一張表看。',
  'SEL chooses the query kind and can change the completion format; current attributes and supported capabilities require different decoders.')
-example(201,'能力回覆的低 3 bits 不包含 ENDGID 或 EGCW。',
- 'SEL3 成功回 DW0=4：CHANG=1、NSSPEC=0、SVBL=0，表示可變更、不是 namespace 專屬且不可保存；0 在 NSSPEC 不代表必然是 controller scope。',
+example(201,'問能力的時候，回來三個「是或不是」：能不能改、是不是每個 namespace 各自設定、能不能存。',
+ '回來說「不是每個 namespace 各自設定」。這不表示它管整個控制器，因為這個設定是以 Group 為單位，要看 Figure 466 才知道。',
  'The low three capability bits describe changeability, namespace specificity and saveability; they do not contain ENDGID or EGCW.')
-example(466,'18h 的範圍是 Group，0Bh 的範圍是 controller；持續性 No 要搭配註腳2。',
- '設定 Group7 的 FID18h 不會設定 Group9。若 FID18h 不可保存，表內 No 表示目前值不跨斷電與重設保留；若可保存，該欄不適用，要用保存規則。',
+example(466,'兩個設定要一起用：一個以 Group 為單位，一個以控制器為單位。',
+ '替第 7 個 Group 選好警告，第 9 個不會跟著改。要不要通知主機，又是另一個設定，管的是這個控制器。',
  'FID18h is group-scoped and FID0Bh controller-scoped; the persistence column applies only when a feature is not saveable.')
-group('feature-fields','設定、查回與保存能力放在同一組看','Figures 493／464／198／201／466 描述同一功能在不同命令階段的欄位；以下共用一次，避免反覆抄同一個 mask 例子。',[493,464,198,201,466],
- ('Figure493：CDW11 bits 15:0','ENDGID 指定存在的 Group；0 時 EGCW 不使用，沒有全體設定語意。不存在的 Group 使 Set／Get Features 必須失敗。','Group7 與 Group9 分別設定；不用 0 或 ENDGIDMAX 代指全部。'),
- ('bits23:16：EGCW／bits31:24 保留','EGCW 的 0／2／3 bits 對應實際警告；啟用保留 bit 必須回 Invalid Field in Command。','05h 選兩種；0Dh 選三種；0Fh 多了保留 bit1，無效。'),
- ('Get Features 的 Figure493 格式回覆','SEL≠3 且成功時，命令中的 EGCW 不使用；CQE DW0 回屬性。','查 Group7 送 CDW11=00000007h，不必在輸入重填目前 mask。'),
- ('Figure464：CDW10 FID7:0、SV31','SV=0 不要求保存；SV=1 需控制器支援，且此 Feature 可保存，否則有 Feature Identifier Not Saveable 的規則。bits30:8 保留。','本例00000018h 只選 FID18h，不要求持續性；不使用資料 buffer 來傳 mask。'),
- ('Figure198：CDW10 SEL10:8、FID7:0','SEL0目前、1預設、2保存、3能力；其他值保留，bits31:11 保留。SEL2 沒有保存值或不可保存時按預設值處理。','00000318h 是能力查詢，須先確認 ONCS.SSFS。'),
- ('Figure201：DW0 bits2／1／0','CHANG 表可變更、NSSPEC 表 namespace 專屬、SVBL 表可保存。NSSPEC=0 時範圍由 Feature 定義；bits31:3 保留。','FID18h 的範圍是 Group，不能由 NSSPEC0 推成整個 controller。'),
- ('Figure466：18h／0Bh 兩列與註腳2','18h 是 Group scope，0Bh 是 controller scope；兩者均不使用屬性資料 buffer。No 持續性只在不可保存時解讀。','先查 SVBL，再判斷 No 的適用情況；可保存時改看 saved／default／current 的規則。'))
+group('feature-fields','選警告、選 Group，再看設定能不能留住','這五張表說的是同一個設定：什麼時候填、怎麼問、能不能存。',[493,464,198,201,466],
+ ('Figure 493：ENDGID，CDW11 bits 15:0','要設定哪個 Group。填 0 的話，選的警告不會用到。','0 不是「全部」。填了不存在的 Group，命令一定會被中止，原因是 Invalid Field in Command。'),
+ ('Figure 493：EGCW，CDW11 bits 23:16','哪些警告出現時，要在清單裡記一筆。bit 0、2、3 和 Figure 225 的 EGCW 一樣。bits 31:24 保留。','選了保留的 bit，命令一定會被中止，原因是 Invalid Field in Command。選的時候警告已經存在，也會馬上送出事件。'),
+ ('讀目前的設定','SEL 不是 3 的話，成功時同樣的格式放在完成通知的 DW0。','問的時候只要填 Group 編號，警告那一段不會用到。'),
+ ('Figure 464：CDW10 的 FID bits 7:0、SV bit 31','FID 填 18h，就是選這個設定。SV 填 1 是要求存起來。bits 30:8 保留。','要控制器支援進階的存法，而且這個設定可以存，SV 才能填 1。不可以存的話，會得到 Feature Identifier Not Saveable。'),
+ ('Figure 198：CDW10 的 SEL bits 10:8','0 現在的，1 預設的，2 存起來的，3 能力，其他保留。沒有存過，或不可保存的時候，問 2 會改用預設值回答。','要控制器支援進階的讀法（SSFS），才能填 0 以外的值。'),
+ ('Figure 201：DW0 的 bit 2、1、0','CHANG 能不能改，NSSPEC 是不是每個 namespace 各自設定，SVBL 能不能存。bits 31:3 保留。','NSSPEC 是 0，管的範圍就由這個設定自己規定。'),
+ ('Figure 466：18h 和 0Bh 兩列','18h 選警告，以 Group 為單位。0Bh 選要不要通知，以控制器為單位。兩個都不用另外附資料。','斷電後能不能留住那一欄寫 No，但註腳 2 說：只有不可保存的時候，才看這一欄。先確認能不能存。'))
 
-example(474,'bit14 控制清單新增項目的通知，不取代每 Group 的警告選擇。',
- 'FID18h 已替 Group7 啟用 mask05h，但 FID0Bh bit14=0，清單仍可記下該組待處理事件；主機沒有因此取得這種新增通知。只在要啟用這一類通知且其他 bit 全0 的例子，CDW11 才是 00004000h。',
+example(474,'這是最後一道開關：清單有新的 Group 時，要不要通知主機。',
+ '第 7 個 Group 的警告已經選好了，但這個開關沒開。出事的時候，清單還是會記下來，只是主機不會收到通知，要自己去查。',
  'FID0Bh bit14 enables aggregate-entry-addition notices; it does not replace the per-group warning selection in FID18h.')
-group('notice-enable','兩層選擇的最後一層：是否通知主機','Figure 474 只取 EGEALCN bit14；其他 bit 是其他事件的選擇，既有設定不應因本篇示例而被清除。',[474],
- ('EGEALCN bit14=1','有 Group 項目新增至 LID0Fh 時，啟用這類主機通知；主機仍需提供 AER 接收。','配合 FID18h 才能從指定警告走到通知；不是只開任一個就完成設定。'),
- ('EGEALCN bit14=0','控制器不得送這種清單變更通知；此 bit 不負責清除 Group 的實際警告。','主機仍可主動查已支援的 log，輪詢不需要等 AER 完成。'),
- ('支援檢查','若要求 bit14=1，但 CTRATT.EGS=0 或 OAES.EGEAN=0，必須以 Invalid Field in Command 中止。','先測兩個能力 bit，再修改通知設定；支援、啟用與目前事件各自不同。'))
+group('notice-enable','選好警告之後，還要打開通知','這張表很長，每個 bit 是一種事件。這裡只看其中一個，改它的時候，不要把其他事件的設定清掉。',[474],
+ ('EGEALCN：bit 14 是 1','清單多了一個 Group，就通知主機。主機要先送出等通知的命令。','還要配合 Figure 493 選好警告，只開這一個不夠。'),
+ ('EGEALCN：bit 14 是 0','控制器一定不會送這種通知。','警告本身不會消失。主機還是可以主動去查。'),
+ ('不支援的時候','CTRATT 的 EGS 或 OAES 的 EGEAN 有一個是 0，這裡卻填 1，命令一定會被中止，原因是 Invalid Field in Command。','先看有沒有支援，再打開。'))
 
-example(261,'NUMENT 決定有幾筆，2-byte 內容才決定要查哪個 Group。',
- '3 筆清單的 header 是 03 00 00 00 00 00 00 00，後接 01 00、02 00、07 00。第 3 筆起點為 byte12，內容是 7；補到 16-byte 傳輸的尾端零不是第 4 筆。',
+example(261,'開頭寫有幾筆，後面每一筆是一個 Group 的編號。清單只說「是誰」，不說「怎麼了」。',
+ '寫著有 3 筆：1、2、7。最後一個是 7，不表示有 7 筆。想知道第 7 個 Group 怎麼了，要再去讀它的健康資料。',
  'NUMENT gives the count, while each two-byte entry supplies a group identifier; alignment padding is not another entry.')
-group('aggregate-fields','用 [1,2,7] 讀出 header、項目與長度','Figure 261 不包含時間戳記、警告內容或每組事件次數。清單按識別值排序，所以要保留「筆數、位置、內容」三層意思。',[261],
- ('NUMENT bytes7:0','8-byte 直接計數，0 表沒有待處理項目；最大筆數受 ENDGIDMAX 限制。','NUMENT3 就是 3 筆，不加1；ENDGIDMAX9 不表示本次有9筆。'),
- ('Entry k，k從1起算','規格位置是 bytes(2×k+7):(2×k+6)，每筆是一個16-bit ENDGID。','k3→bytes13:12，讀出7；最大ID不一定等於筆數。'),
- ('程式 index i，i從0起算','起點 offset=8+2×i，與規格 Entry k 的 k=i+1 對應。','i2→offset12；ID7 位於該處，不是 index7。'),
- ('傳輸尾端補齊','內容8+2×NUMENT bytes；傳輸向上補4-byte整數倍，NUMD=傳輸bytes/4−1。此log尾端外補0。','NUMENT3→14 bytes→16 bytes→NUMD3；只解析3筆。'),
- ('移除單組項目的條件','成功讀取那一組 LID09h，且RAE=0；不是只讀彙整清單。','09h/7 成功確認後移除7，不代替1或2的處理。'))
+group('aggregate-fields','一份清單：哪些 Group 有事情要看','照編號從小排到大。裡面沒有時間、沒有是哪種警告，也沒有發生幾次。',[261],
+ ('NUMENT：bytes 7:0','有幾筆，0 是沒有。最多幾筆，和 ENDGIDMAX 有關。','寫 3 就是 3 筆，不用加 1。'),
+ ('Entry k','k 從 1 開始數，每一筆 2 bytes，第一筆在 bytes 9:8。內容是 Group 的編號。','編號最大的那個數字，不等於有幾筆。'),
+ ('程式裡從 0 開始數的時候','第 i 筆的起點是 8+2×i。','第幾筆、從哪個 byte 開始、Group 編號，是三個不同的數字。'),
+ ('讀的長度比清單長','傳輸以 4 bytes 為單位。超過清單的部分，這份清單規定要補 0。','後面補的 0 不是多一個 Group。'),
+ ('什麼時候會從清單拿掉','成功讀了那個 Group 自己的健康資料（LID 09h），而且 RAE 填 0。','只讀這份清單，不會拿掉任何一筆。讀了第 7 個，也只拿掉第 7 個。'))
 
-example(204,'NUMDL 選傳多少、RAE 選是否確認、LID 選哪種 log，三者不可混讀。',
- '讀512 bytes LID09h、RAE1：NUMDL=127，因此 CDW10=007F8009h。改成007F0009h只把RAE清0，沒有減少回覆資料量。',
+example(204,'這一格有三件事：讀多長、讀完算不算處理過、讀哪一種紀錄。',
+ '同樣讀第 7 個 Group 的健康資料：只想看一下，RAE 填 1，那件事還留著。處理好了，RAE 填 0 再讀一次，才算處理過。兩次讀到的長度一樣。',
  'NUMDL controls length, RAE controls acknowledgement and LID selects the log; clearing RAE does not shorten the transfer.')
-example(205,'CDW11 上半部的識別值與下半部的長度各有自己的數值。',
- '09h/Group7 使用00070000h：LSI7、NUMDU0。0Fh 沒有定義用LSI選單一Group，不能把相同00070000h拿來表示只取清單裡的7。',
+example(205,'前半段選 Group，後半段是長度的一部分。',
+ '讀健康資料時，前半段填 Group 編號。讀清單的時候，前半段不能用來選 Group，清單一次就是全部。',
  'CDW11 separates the log-specific identifier from the upper transfer-count bits; LID0Fh does not use LSI to filter one group.')
-example(206,'byte offset 是從資料開頭跳過多少 bytes，不能拿 Group ID 當位置。',
- '讀LID09h的DUW可定位byte64；不是因Group7就從offset7開始。要從開頭取完整512 bytes，本例LPOL=0。',
+example(206,'這一格說從第幾個 byte 開始讀，不是第幾個 Group。',
+ '想看第 7 個 Group，填 7 是錯的，那會變成跳過前面 7 個 byte。從頭讀，這一格就是 0。',
  'A byte offset is a distance from the data start, not a group identifier; full LID09h reads begin at offset zero.')
-example(207,'LPOU 接在 LPOL 上方組成一個位置，不是第二段回覆長度。',
- 'LPOL=64、LPOU=0表示byte64；若LPOU=1，位置變成4,294,967,360，已遠超這份512-byte資料。',
+example(207,'起點的數字太大、一格放不下的時候，剩下的放這裡。',
+ '這一篇的資料都很小，所以這一格一律填 0。不小心填了 1，起點會跳到 40 億 bytes 以後，遠遠超過整份資料。',
  'LPOU forms the upper half of one offset, not another length; setting it changes the position by multiples of 2^32.')
-example(208,'OT 決定位置的單位；本篇用 byte offset，不假設支援 index offset。',
- '本例CDW14=0，OT0表示byte位置。index2的entry位於byte12，不能只把LPOL填2而仍保留OT0；那會變成未對齊的byte位置。',
+example(208,'這一格選起點用什麼單位算：byte，或是第幾筆。',
+ '選了用 byte 算，卻填 2 想看第 2 筆，會變成從第 2 個 byte 開始。要用「第幾筆」，得先確認這份紀錄支援。',
  'OT determines the offset unit. The examples use byte offsets and do not assume index-offset support.')
-example(209,'09h 和 0Fh 的資料範圍與回復出廠預設內容的屬性不同，不能因為相鄰就當作相同 log。',
- '此表09h的Restore to Default Content為N，0Fh為Y。它不是說09h每個欄位永遠不變，而是區分是否回復出廠預設內容；不是一般reset規則。兩列CSI均為N，不用CSI選另一種格式。',
+example(209,'一張表列出所有紀錄。這裡只看兩種：單一 Group 的健康資料，和有事情的 Group 清單。',
+ '把裝置恢復出廠設定，清單會回到出廠內容，健康資料不會。這一欄說的是恢復出廠，不是一般 reset 或斷電之後會怎樣。',
  'LID09h and LID0Fh differ in restore-to-default behavior; both ignore CSI, and a No restore entry does not make live health fields immutable.')
-group('getlog-fields','讀取命令：先選資料，再設定長度與確認方式','Figures 204～209 共用這組命令欄位解釋。例子從offset0讀取，以已配置且足夠大的主機接收緩衝區接收資料，不展開記憶體頁描述機制。',[204,205,206,207,208,209],
- ('Figure204：NUMDL31:16／RAE15','NUMDL與NUMDU合成數量減1。RAE1保留、RAE0成功後確認；若失敗，事件必須保留。','512/4−1=127；RAE1不等於取消讀取或少傳1個dword。'),
- ('LSP14:8／LID7:0','LID09h與0Fh各選一種資料；沒有定義的LSP是保留。','本例LSP0，09h單組、0Fh待處理清單。'),
- ('Figure205：LSI31:16／NUMDU15:0','09h的LSI依Figure224選ENDGID；0Fh未定義LSI選組。NUMDU是NUMD高16bits。','512-byte讀取NUMDU0；不得把7填到低半部而誤增傳輸量。'),
- ('Figure206：LPOL31:0','OT0表示byte offset低32bits，需4-byte對齊；超過log大小的offset必須失敗。未對齊時可報Invalid Field；若不報，需視低2bits為0。','本例全頁讀offset0。定位DUW是byte64；offset7不是合法對齊。'),
- ('Figure207：LPOU31:0','offset高32bits，完整位置為LPOU×2^32+LPOL。','本篇小型資料以0為高半部，與NUMDU的長度用途不同。'),
- ('Figure208：OT23、CSI31:24','OT0是byte；OT1是index，需該log另行支援且定義entry。本篇不假設此能力。09h／0Fh不使用CSI。','CDW14=0選byte模式；UIDX6:0本例0表示不選UUID，bits22:7保留。'),
- ('Figure209：09h／0Fh兩列','資料為domain／subsystem範圍：多domain時對應接收命令控制器所在domain；單domain時相當於subsystem。CSI欄N表示不使用。','LID09h內仍用ENDGID選特定Group；scope不是忽略Group選擇。'),
- ('Restore to Default Content欄','09h=N、0Fh=Y；註腳9限定為回復出廠預設內容，不能拿來判斷Feature是否saveable。','此欄不定義一般斷電或reset的結果；清單空也不能證明媒體恢復。'))
+group('getlog-fields','讀紀錄的命令：讀哪一種、哪個 Group、多長、算不算處理過','Get Log Page 是所有紀錄共用的命令。這裡都從頭開始讀，準備的記憶體也夠大。',[204,205,206,207,208,209],
+ ('Figure 204：NUMDL，bits 31:16','和 NUMDU 合起來是要讀多長：有幾個 4-byte，再減 1。讀 512 bytes 就是 127。','不是清單有幾筆。'),
+ ('Figure 204：RAE，bit 15','1 是讀完還留著這件事，0 是成功讀完就算處理過。','讀取失敗，那件事一定還留著。RAE 不影響讀多長。'),
+ ('Figure 204：LSP bits 14:8，LID bits 7:0','LID 選哪一種：09h 是單一 Group 的健康資料，0Fh 是清單。LSP 這兩種都沒有用到，屬於保留。','兩種的格式完全不同。'),
+ ('Figure 205：LSI bits 31:16，NUMDU bits 15:0','讀 09h 時，LSI 填 Group 編號。NUMDU 是長度的前半部分數字，這裡填 0。','讀 0Fh 時，LSI 不能拿來選 Group。'),
+ ('Figure 206：LPOL，bits 31:0','從第幾個 byte 開始，要對齊 4 bytes。沒有對齊，控制器可以回報 Invalid Field in Command；不回報的話，一定要當成最低兩個 bit 是 0。','起點超過整份資料的大小，一定會被中止。'),
+ ('Figure 207：LPOU，bits 31:0','起點的另一半，接在 LPOL 上面。','和長度的 NUMDU 不是同一件事。'),
+ ('Figure 208：OT bit 23，CSI bits 31:24，UIDX bits 6:0','OT 填 0 是用 byte 算起點，填 1 是用第幾筆算，那份紀錄要支援才行。CSI 這兩種都用不到。UIDX 填 0 是不選廠商的定義。bits 22:7 保留。','這一篇整格都填 0。'),
+ ('Figure 209：09h 和 0Fh 的範圍','支援多個 domain 時，資料說的是收到命令的那個控制器所在的 domain；只有一個 domain 時，等於整個 NVM subsystem。','範圍是 domain，不表示可以不選 Group。讀 09h 還是要填編號。'),
+ ('Figure 209：Restore to Default Content 欄','恢復出廠設定時，這份紀錄會不會回到出廠內容。09h 是 N，0Fh 是 Y。','註腳 9 說得很清楚，只講恢復出廠。不能用來判斷設定能不能存。'))
 
-example(151,'AER 完成值給你事件類型與下一份 log，不含這次是哪個 ENDGID。',
- '000F0602h 的 bits23:16是0Fh，15:8是06h，2:0是2。低值2表示Notice，不是Group2；要讀0Fh才能知道實際Group。',
+example(151,'通知只告訴你「是哪一類的事、該讀哪一份紀錄」，沒有說是哪個 Group。',
+ '收到通知，最低的數字是 2。這是「一般通知」這一類，不是第 2 個 Group。照它寫的去讀清單，才知道是誰。',
  'The AER completion identifies the notice and associated log, not an ENDGID; AET=2 means Notice, not group 2.')
-example(155,'Notice 的 06h 指定清除清單變更通知的方法，與移除單組項目不同。',
- 'AET2、AEI06h對應Endurance Group Event Aggregate Log Page Change；成功讀0Fh且RAE0清除此notice。即使讀到[7]並完成這個動作，也還需要09h/7來確認Group7。',
+example(155,'這一種通知的意思是「清單多了 Group」。讀過清單，通知才算處理完。',
+ '讀了清單，看到第 7 個 Group，通知處理完了。但第 7 個 Group 那件事還在，要再去讀它的健康資料才算處理。',
  'Notice code 06h names aggregate-change acknowledgement through LID0Fh; that acknowledgement does not remove individual group entries.')
-group('aer-fields','通知的三個欄位，兩個不同的確認對象','Figures 151／155 只讀本篇Notice的格式與06h這列；其他事件不展開。規格把通知類型與清單中各組事件分開管理。',[151,155],
- ('Figure151：AET bits2:0','010b表示Notice；bits7:3及31:24保留。','000F0602h最低3bits為2，沒有編入Group ID。'),
- ('AEI bits15:8／LID bits23:16','AEI06h指明清單新增事件，LID0Fh指定要讀的log。','通知可以代表一組或多組新增項目；不能從單一CQE推算NUMENT。'),
- ('Figure155：Notice06h的確認','成功讀0Fh且RAE0清除這個notice，允許之後相關通知繼續被報告。','清單中每個Group仍需依09h的規則處理，讀0Fh不是逐組確認的捷徑。'))
+group('aer-fields','通知和清單，要分開處理','AER（Asynchronous Event Request）是主機先送出去等著的命令，有事情發生時才會回來。這裡只看清單多了 Group 的這一種。',[151,155],
+ ('Figure 151：AET，bits 2:0','2 是「一般通知」（Notice）。bits 7:3 和 bits 31:24 保留。','不是 Group 編號。'),
+ ('Figure 151：AEI bits 15:8，LID bits 23:16','AEI 是 06h，表示清單多了 Group。LID 是 0Fh，告訴你去讀哪一份。','一個通知可能代表好幾個 Group，看不出有幾個。'),
+ ('Figure 155：怎樣才算處理完通知','成功讀了清單（LID 0Fh），而且 RAE 填 0。之後再有同類的事，才會再通知。','清單裡的每個 Group，還是要各自讀健康資料才會拿掉。兩件事不能互相代替。'))
 
-# section, source PDF pages (focused for large figures), lesson unit, title.
 SOURCES={
  69:('3.2.3','109','model','NVM Sets and Associated Namespaces'),
  338:('5.2.14.2.1','368-372,379,388,397-398','model','Identify – Identify Controller Data Structure, I/O Command Set Independent'),

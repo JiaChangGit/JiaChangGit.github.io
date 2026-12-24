@@ -3040,7 +3040,7 @@
       "printed_pages": "83",
       "pdf_pages": "109",
       "normative_keyword": "none",
-      "zh_tw": "外層虛線框決定耐用度管理的範圍，Set 內外的未配置容量不可混加。",
+      "zh_tw": "最外面的虛線框是一起算壽命的一群。空白的容量要看它在哪個框裡，才知道是誰的。",
       "en": "Figure 69, \"NVM Sets and Associated Namespaces\": The outer group boundary defines shared endurance management; unallocated capacity inside a set differs from unallocated capacity outside all sets.",
       "scope_entry_id": "EGE-BASE-DEPENDENCY",
       "source_keywords": [
@@ -3068,7 +3068,7 @@
       "printed_pages": "184-185",
       "pdf_pages": "210-211",
       "normative_keyword": "none",
-      "zh_tw": "AER 完成值給你事件類型與下一份 log，不含這次是哪個 ENDGID。",
+      "zh_tw": "通知只告訴你「是哪一類的事、該讀哪一份紀錄」，沒有說是哪個 Group。",
       "en": "Figure 151, \"Asynchronous Event Request – Completion Queue Entry Dword 0\": The AER completion identifies the notice and associated log, not an ENDGID; AET=2 means Notice, not group 2.",
       "scope_entry_id": "EGE-BASE-DEPENDENCY",
       "source_keywords": [
@@ -3097,7 +3097,7 @@
       "printed_pages": "187",
       "pdf_pages": "213",
       "normative_keyword": "none",
-      "zh_tw": "Notice 的 06h 指定清除清單變更通知的方法，與移除單組項目不同。",
+      "zh_tw": "這一種通知的意思是「清單多了 Group」。讀過清單，通知才算處理完。",
       "en": "Figure 155, \"Asynchronous Event Information – Notice\": Notice code 06h names aggregate-change acknowledgement through LID0Fh; that acknowledgement does not remove individual group entries.",
       "scope_entry_id": "EGE-BASE-DEPENDENCY",
       "source_keywords": [
@@ -3124,7 +3124,7 @@
       "printed_pages": "209-210",
       "pdf_pages": "235-236",
       "normative_keyword": "none",
-      "zh_tw": "SEL 改變查詢種類，也可能改變完成結果的格式。",
+      "zh_tw": "SEL 選要問哪一個：現在的、預設的、存起來的，或是「能不能改、能不能存」。",
       "en": "Figure 198, \"Get Features – Command Dword 10\": SEL chooses the query kind and can change the completion format; current attributes and supported capabilities require different decoders.",
       "scope_entry_id": "EGE-BASE-DEPENDENCY",
       "source_keywords": [
@@ -3166,7 +3166,7 @@
       "printed_pages": "212",
       "pdf_pages": "238",
       "normative_keyword": "none",
-      "zh_tw": "能力回覆的低 3 bits 不包含 ENDGID 或 EGCW。",
+      "zh_tw": "問能力的時候，回來三個「是或不是」：能不能改、是不是每個 namespace 各自設定、能不能存。",
       "en": "Figure 201, \"Completion Queue Entry Dword 0 when Select is set to 11b\": The low three capability bits describe changeability, namespace specificity and saveability; they do not contain ENDGID or EGCW.",
       "scope_entry_id": "EGE-BASE-DEPENDENCY",
       "source_keywords": [
@@ -3207,7 +3207,7 @@
       "printed_pages": "213",
       "pdf_pages": "239",
       "normative_keyword": "none",
-      "zh_tw": "NUMDL 選傳多少、RAE 選是否確認、LID 選哪種 log，三者不可混讀。",
+      "zh_tw": "這一格有三件事：讀多長、讀完算不算處理過、讀哪一種紀錄。",
       "en": "Figure 204, \"Get Log Page – Command Dword 10\": NUMDL controls length, RAE controls acknowledgement and LID selects the log; clearing RAE does not shorten the transfer.",
       "scope_entry_id": "EGE-BASE-DEPENDENCY",
       "source_keywords": [
@@ -3244,7 +3244,7 @@
       "printed_pages": "214",
       "pdf_pages": "240",
       "normative_keyword": "none",
-      "zh_tw": "CDW11 上半部的識別值與下半部的長度各有自己的數值。",
+      "zh_tw": "前半段選 Group，後半段是長度的一部分。",
       "en": "Figure 205, \"Get Log Page – Command Dword 11\": CDW11 separates the log-specific identifier from the upper transfer-count bits; LID0Fh does not use LSI to filter one group.",
       "scope_entry_id": "EGE-BASE-DEPENDENCY",
       "source_keywords": [
@@ -3281,7 +3281,7 @@
       "printed_pages": "214",
       "pdf_pages": "240",
       "normative_keyword": "none",
-      "zh_tw": "byte offset 是從資料開頭跳過多少 bytes，不能拿 Group ID 當位置。",
+      "zh_tw": "這一格說從第幾個 byte 開始讀，不是第幾個 Group。",
       "en": "Figure 206, \"Get Log Page – Command Dword 12\": A byte offset is a distance from the data start, not a group identifier; full LID09h reads begin at offset zero.",
       "scope_entry_id": "EGE-BASE-DEPENDENCY",
       "source_keywords": [
@@ -3318,7 +3318,7 @@
       "printed_pages": "214",
       "pdf_pages": "240",
       "normative_keyword": "none",
-      "zh_tw": "LPOU 接在 LPOL 上方組成一個位置，不是第二段回覆長度。",
+      "zh_tw": "起點的數字太大、一格放不下的時候，剩下的放這裡。",
       "en": "Figure 207, \"Get Log Page – Command Dword 13\": LPOU forms the upper half of one offset, not another length; setting it changes the position by multiples of 2^32.",
       "scope_entry_id": "EGE-BASE-DEPENDENCY",
       "source_keywords": [
@@ -3355,7 +3355,7 @@
       "printed_pages": "214-215",
       "pdf_pages": "240-241",
       "normative_keyword": "none",
-      "zh_tw": "OT 決定位置的單位；本篇用 byte offset，不假設支援 index offset。",
+      "zh_tw": "這一格選起點用什麼單位算：byte，或是第幾筆。",
       "en": "Figure 208, \"Get Log Page – Command Dword 14\": OT determines the offset unit. The examples use byte offsets and do not assume index-offset support.",
       "scope_entry_id": "EGE-BASE-DEPENDENCY",
       "source_keywords": [
@@ -3392,7 +3392,7 @@
       "printed_pages": "215-216",
       "pdf_pages": "241-242",
       "normative_keyword": "none",
-      "zh_tw": "09h 和 0Fh 的資料範圍與回復出廠預設內容的屬性不同，不能因為相鄰就當作相同 log。",
+      "zh_tw": "一張表列出所有紀錄。這裡只看兩種：單一 Group 的健康資料，和有事情的 Group 清單。",
       "en": "Figure 209, \"Get Log Page – Log Page Identifiers\": LID09h and LID0Fh differ in restore-to-default behavior; both ignore CSI, and a No restore entry does not make live health fields immutable.",
       "scope_entry_id": "EGE-BASE-DEPENDENCY",
       "source_keywords": [
@@ -3428,7 +3428,7 @@
       "printed_pages": "221",
       "pdf_pages": "247",
       "normative_keyword": "none",
-      "zh_tw": "SMART 的 Critical Warning 和單組 EGCW 有對應 bit，但觀察範圍不同。",
+      "zh_tw": "SMART 說的是整顆裝置，這一篇的健康資料只說一個 Group。兩邊的警告位置互相對應。",
       "en": "Figure 213, \"SMART / Health Information Log Page\": SMART Critical Warning uses corresponding bits at a broader scope; the all-groups propagation rule must not be read backward.",
       "scope_entry_id": "EGE-BASE-DEPENDENCY",
       "source_keywords": [
@@ -3461,7 +3461,7 @@
       "printed_pages": "237",
       "pdf_pages": "263",
       "normative_keyword": "none",
-      "zh_tw": "ENDGID 位於 LSI 內，再由 LSI 放進 CDW11 的高 16 bits。",
+      "zh_tw": "要看哪個 Group，就把它的編號填進 LSI。LSI 本身放在 CDW11 的前半段。",
       "en": "Figure 224, \"Endurance Group Identifier - Log Specific Identifier\": ENDGID occupies the 16-bit LSI, which in turn occupies the upper half of CDW11; the two coordinate systems must not be confused.",
       "scope_entry_id": "EGE-BASE-INCLUDE",
       "source_keywords": [
@@ -3495,7 +3495,7 @@
       "printed_pages": "238-239",
       "pdf_pages": "264-265",
       "normative_keyword": "none",
-      "zh_tw": "先分清狀態、估計、累積量與容量，再按每欄的單位解讀。",
+      "zh_tw": "一份資料裡有警告、百分比、累積的量和容量。相鄰兩格的單位可能不一樣，要一格一格看。",
       "en": "Figure 225, \"Endurance Group Information Log Page\": Interpret state, estimates, cumulative activity and capacity separately; adjacent fields do not necessarily share units or zero semantics.",
       "scope_entry_id": "EGE-BASE-INCLUDE",
       "source_keywords": [
@@ -3537,7 +3537,7 @@
       "printed_pages": "270",
       "pdf_pages": "296",
       "normative_keyword": "none",
-      "zh_tw": "NUMENT 決定有幾筆，2-byte 內容才決定要查哪個 Group。",
+      "zh_tw": "開頭寫有幾筆，後面每一筆是一個 Group 的編號。清單只說「是誰」，不說「怎麼了」。",
       "en": "Figure 261, \"Endurance Group Event Aggregate Log Page\": NUMENT gives the count, while each two-byte entry supplies a group identifier; alignment padding is not another entry.",
       "scope_entry_id": "EGE-BASE-INCLUDE",
       "source_keywords": [
@@ -3568,7 +3568,7 @@
       "printed_pages": "342-346,353,362,371-372",
       "pdf_pages": "368-372,379,388,397-398",
       "normative_keyword": "none",
-      "zh_tw": "支援位元、同時等待的 AER 數與 Group ID 上限分別回答不同問題。",
+      "zh_tw": "這幾格分別說：有沒有這個功能、能不能通知、最多等幾個通知、Group 的編號最大到多少。",
       "en": "Figure 338, \"Identify – Identify Controller Data Structure, I/O Command Set Independent\": Support bits, the outstanding-AER limit and the group-identifier ceiling answer different questions; none is the current pending-event count.",
       "scope_entry_id": "EGE-BASE-DEPENDENCY",
       "source_keywords": [
@@ -3606,7 +3606,7 @@
       "printed_pages": "457",
       "pdf_pages": "483",
       "normative_keyword": "none",
-      "zh_tw": "SV 決定是否要求保存，FID 才決定要設定哪項功能。",
+      "zh_tw": "FID 選哪一種設定，SV 選要不要存起來。SV 不是「打開」的開關。",
       "en": "Figure 464, \"Set Features – Command Dword 10\": SV requests persistence and FID selects the feature; setting SV is not how event reporting is enabled.",
       "scope_entry_id": "EGE-BASE-DEPENDENCY",
       "source_keywords": [
@@ -3647,7 +3647,7 @@
       "printed_pages": "458-459",
       "pdf_pages": "484-485",
       "normative_keyword": "none",
-      "zh_tw": "18h 的範圍是 Group，0Bh 的範圍是 controller；持續性 No 要搭配註腳2。",
+      "zh_tw": "兩個設定要一起用：一個以 Group 為單位，一個以控制器為單位。",
       "en": "Figure 466, \"Set Features – Feature Identifiers\": FID18h is group-scoped and FID0Bh controller-scoped; the persistence column applies only when a feature is not saveable.",
       "scope_entry_id": "EGE-BASE-DEPENDENCY",
       "source_keywords": [
@@ -3690,7 +3690,7 @@
       "printed_pages": "467",
       "pdf_pages": "493",
       "normative_keyword": "none",
-      "zh_tw": "bit14 控制清單新增項目的通知，不取代每 Group 的警告選擇。",
+      "zh_tw": "這是最後一道開關：清單有新的 Group 時，要不要通知主機。",
       "en": "Figure 474, \"Asynchronous Event Configuration – Command Dword 11\": FID0Bh bit14 enables aggregate-entry-addition notices; it does not replace the per-group warning selection in FID18h.",
       "scope_entry_id": "EGE-BASE-DEPENDENCY",
       "source_keywords": [
@@ -3719,7 +3719,7 @@
       "printed_pages": "478",
       "pdf_pages": "504",
       "normative_keyword": "none",
-      "zh_tw": "高 8-bit mask 選警告，低 16-bit ID 選 Group；兩者都不是實際健康狀態。",
+      "zh_tw": "前面選哪些警告要記下來，後面選哪個 Group。這是設定，不是現在的狀態。",
       "en": "Figure 493, \"Endurance Group Event Configuration – Command Dword 11\": The mask selects warning causes and the identifier selects the group; reading back this feature reports configuration, not actual health.",
       "scope_entry_id": "EGE-BASE-INCLUDE",
       "source_keywords": [

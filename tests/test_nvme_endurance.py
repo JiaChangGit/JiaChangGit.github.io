@@ -86,8 +86,8 @@ class EnduranceReportTest(unittest.TestCase):
         for rule in ['LID 09h 且 RAE=0','RAE=1 保留事件','讀取失敗','不能代替','不代表']:
             self.assertIn(rule,text)
         self.assertIn('出廠',EXAMPLES[209]['example'])
-        self.assertIn('一般reset',EXAMPLES[209]['example'])
-        self.assertIn('註腳9',str(GUIDES['ege-getlog-fields']))
+        self.assertIn('一般 reset',EXAMPLES[209]['example'])
+        self.assertIn('註腳 9',str(GUIDES['ege-getlog-fields']))
         self.assertIn('不可保存',str(GUIDES['ege-feature-fields']))
 
     def test_bilingual_parity_and_forward_post_only_route(self):
