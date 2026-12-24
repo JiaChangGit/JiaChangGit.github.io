@@ -86,6 +86,8 @@ REPORT = {
              'To store a file, send a write and wait for it to complete. The data may still be in the cache of the SSD; to be sure that it survives a power failure, send a Flush. Some admin work takes longer: for erasing the drive or a self-test, success of the command is only the start, and the end is reported elsewhere.')],
     'picture': two_roads,
     'terms': {
+        'RRL': ('Relative Read Latency', '這個電源狀態讀取延遲的排名，數字越小，延遲越低', 'how the read latency of this power state ranks; a smaller number means lower latency'),
+        'STS': ('Storage Tag Size；Status Info', '說格式的時候，是保護資訊裡的標籤有幾個 bit；錯誤紀錄裡是當時的狀態碼', 'in a format: the size of the storage tag in bits; in the error log: the status at the time'),
         'STC': ('Self-test Code；Storage Tag Check', '自我測試命令裡是「要做哪一種測試」；讀寫命令裡是「要不要檢查 Storage Tag」', 'in the self-test command: which test to run; in read and write commands: whether to check the Storage Tag'),
         'AL': ('Allocation Length', '主機準備了多大的空間來收回覆', 'how much room the host has prepared for the reply'),
         'SEL': ('Select', 'Get Features 要問哪一種：目前值、預設值、存起來的值，或能力', 'in Get Features: current, default, saved, or capabilities'),

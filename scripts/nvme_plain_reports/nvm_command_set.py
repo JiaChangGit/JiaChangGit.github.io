@@ -98,7 +98,9 @@ REPORT = {
             ('後面每一節都是在這張圖上多問一個問題：格子多大（格式）、兩個人同時寫怎麼辦（原子性）、內容壞了怎麼發現（保護資訊）、搬大量資料能不能不經過主機（Copy）。先看有興趣的就好，不必照順序。',
              'Each section asks one more question about this picture: how large is a block (format), what if two hosts write at once (atomicity), how is damage noticed (protection information), can large amounts be moved without the host (Copy)? Start where you like; the order does not matter.')],
     'picture': one_write,
-    'terms': {'PRACT': ('Protection Information Action', '保護資訊由主機準備，還是由控制器處理', 'whether the host prepares the protection information or the controller handles it')},
+    'terms': {'CSS': ('Command Sets Supported', 'CAP 裡的一個欄位，說支援哪幾種命令集', 'the field in CAP that lists the command sets supported'),
+              'STC': ('Storage Tag Check', '要不要檢查 Storage Tag', 'whether to check the Storage Tag'),
+              'PRACT': ('Protection Information Action', '保護資訊由主機準備，還是由控制器處理', 'whether the host prepares the protection information or the controller handles it')},
     'modules': {
         'nvmcs-foundation': {
             'title': ('一格有多大', 'How large is a block?'),

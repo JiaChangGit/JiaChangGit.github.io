@@ -47,6 +47,7 @@ def two_modes():
 
 
 REPORT = {
+    'terms': {'STC': ('Storage Tag Check', '要不要檢查 Storage Tag', 'whether to check the Storage Tag')},
     'id': 'base-sanitize',
     'summary': 'SSD 要轉手或報廢時，怎麼讓裝置把資料真的清掉，又怎麼知道它做完了。',
     'intro': ('公司汰換一批 SSD，準備轉賣。刪掉檔案不夠：SSD 會把資料搬來搬去，舊的那一份可能還留在別的地方，主機看不到，拆開晶片卻讀得出來。Sanitize 就是請裝置自己動手，把所有可能藏著使用者資料的地方都處理掉，讓舊資料再也找不回來。',

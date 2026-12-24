@@ -86,7 +86,7 @@ example(499,'打開這個功能時，先說是哪一群空間。',
  '填 2，是第 2 群（Endurance Group）。要用哪一種配置，填在下一格。',
  'FID 1Dh CDW11 selects ENDGID, not NSID or the configuration index.')
 example(500,'這一格選用哪一種配置，還有開或關。',
- '選清單裡的第 1 種，並且打開，是 00000101h。打開 Directive 的命令裡，也可能看到一樣的數字，但是意思完全不同。',
+ '選清單裡的第二種（編號從 0 算，填 1），並且打開，是 00000101h。打開 Directive 的命令裡，也可能看到一樣的數字，但是意思完全不同。',
  'FDPE and FDPCIDX select FDP state; the Save bit is in common CDW10.')
 group('feature','打開 FDP','這是一個設定（FID 1Dh），以一整群空間為單位。',[499,500],
  ('CDW11 bits 15:0：ENDGID','要設定哪一群。bits 31:16 保留。','不是 namespace 的編號。'),
@@ -357,5 +357,5 @@ example(129,'一次可以說多少，有三個上限：幾段、一段多長、�
 group('deallocation','資料不用了，告訴裝置','這個命令叫 Dataset Management。它是建議，裝置不一定馬上處理。',[45,46,47,129],
  ('CDW10：NR bits 7:0；CDW11：AD bit 2','NR 是有幾段，減 1，最多 256 段。AD 是 1，表示這些範圍可以還給裝置。','只填 AD 的話，CDW11 是 4。'),
  ('每一段 16 bytes：CATTR bytes 3:0、LLB bytes 7:4、SLBA bytes 15:8','LLB 是幾個 block，直接寫數量。SLBA 是起點。CATTR 是另外的提示，這裡填 0。','LLB 不用減 1。'),
- ('DMRL byte 3、DMRSL bytes 7:4、DMSL bytes 15:8','最多幾段、一段最多幾個 block、總共最多幾個 block。超過的部分可能不處理。','寫 0 的時候要看 NVMDSMSV。NVMDSMSV=1 是沒有回報這個上限，NVMDSMSV=0 是不支援這個命令。'),
+ ('DMRL byte 3、DMRSL bytes 7:4、DMSL bytes 15:8','最多幾段、一段最多幾個 block、總共最多幾個 block。超過的話，NVMDSMSV=1 是超過的部分不處理，NVMDSMSV=0 是整個命令失敗。','寫 0 的時候要看 NVMDSMSV。NVMDSMSV=1 是沒有回報這個上限，NVMDSMSV=0 是不支援這個命令。'),
  ('和清掉資料的關係','裝置知道哪些不用了，回收時就可以少搬。','不保證馬上回收，也不等於安全清除（Sanitize）。把手已經換到新的一塊，舊資料的範圍還是要說。'),source='nvm')

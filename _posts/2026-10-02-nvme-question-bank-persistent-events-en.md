@@ -40,7 +40,7 @@ last_modified_at: 2026-12-20
 </article>
 <article class="qv-question" id="q-208" data-question="208" data-merged="209"><span class="qv-anchor" id="q-209"></span><h2><span class="qv-number">Q208 · Q209</span>Which event should you look for when tracing something in the past?</h2>
 <h3>Answer</h3><p>Ask first who caused it. For commands the host sent, look at Firmware Commit, Change Namespace, Format and Sanitize. For what befell the device itself, look at power-on, hardware errors and temperature.</p>
-<h3>Why</h3><p>Format and Sanitize each have a start and a completion event. A start without a completion means that something happened in between.</p>
+<h3>Why</h3><p>Format and Sanitize each have a start and a completion event. A start without a completion means that it is still running, or that something cut it short.</p>
 <h3>Easily confused</h3><p>The firmware event is recorded for failures too, along with the status at the time.</p>
 <p class="qv-source">Read from: Base 2.4 <a href="/nvme/figure-reference/logs/en/#figure-b236">Figure 236</a> (p. 251), Figure 238 (p. 252), §5.2.13.1.14.2.6 (p. 258), §5.2.13.1.14.2.1 (p. 251–252)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/persistent-events.html#q-208">Detailed explanation with figures (Chinese)</a></p>

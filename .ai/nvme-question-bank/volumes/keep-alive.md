@@ -207,7 +207,7 @@ This does not prove that the controller is broken. Recovery is the same as for a
 --- answer
 controller 會停止處理命令、設定 CSTS.CFS，並在 Error Information 記下 Keep Alive Timeout Expired。Host 看到的是命令都沒有回應。它認為 Host 已經不在了，繼續處理舊命令可能有危險，所以選擇停下來。
 
-這不一定是 controller 壞了。恢復的方法和其他 CFS 一樣，先重設，再重新初始化。重設之前，先把 Error Information 讀出來。
+這不一定是 controller 壞了。恢復的方法和其他 CFS 一樣，先重設，再重新初始化。
 --- figures
 B §3.9.5 134-135 | 列出的動作 | controller 逾時後一定要做哪幾件事
 B §5.2.14.2.1 F338 366 | CQT 欄位 | 停下所有命令預期最久要多久
@@ -230,9 +230,9 @@ caption 依 Base 2.4 §3.9.5 和 §9.5 整理。方框內三件事沒有表示�
 
 ① 的原因在 Host 沒有送消息。② 的三件事都做完，controller 就停在那裡，不會自己恢復。③ 要由 Host 動手。
 
-所以線索很清楚。Error Information 裡有 Keep Alive Timeout Expired，表示 controller 是因為太久沒收到消息才停下來，接著要查 Host 為什麼沒送，例如程式卡住，或者誤以為一般讀寫就夠了（[[Q219]]）。沒有這一筆，CFS 卻是 1，才往 controller 內部的錯誤去查。
+所以線索很清楚。Error Information 裡有 Keep Alive Timeout Expired，表示 controller 是因為太久沒收到消息才停下來，接著要查 Host 為什麼沒送，例如程式卡住，或者誤以為一般讀寫就夠了（[[Q219]]）。沒讀到這一筆，還不能說是 controller 內部的錯誤，因為紀錄可能已經清掉了。
 
-看紀錄要趕快。重設之後，Error Information 的內容建議清空，所以先讀再重設。
+麻煩的是，這份紀錄常常讀不到。controller 已經停止處理命令，重設之前去讀，多半沒有回應；重設之後，它的內容又建議清空。所以 Host 自己要記下最後一次送 Keep Alive 的時間，再看重設後還在的 Persistent Event Log，那時有沒有 Controller Fatal Status 的事件。
 
 還沒完成的命令也要小心。controller 說它停止了，不代表那些命令都沒做。Host 想改由另一個 controller 重送寫入時，要先確定舊的不會再生效，理由和例子在 [[Q115]]。
 --- confuse

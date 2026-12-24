@@ -44,7 +44,7 @@ last_modified_at: 2026-12-20
 <h3>Answer</h3><p>Read Identify Namespace. It holds a list of formats, each with the size of an LBA, the metadata that comes with it and its relative performance. FLBAS points to the one in use.</p>
 <h3>Why</h3><p>The list only says what can be chosen. Changing to another format takes a Format command, and the existing data is lost.</p>
 <h3>Easily confused</h3><p>An entry whose LBA size is 0 is supported but not available at the moment.</p>
-<p class="qv-source">Read from: NVM Command Set 1.3 <a href="/nvme/figure-reference/identify/en/#figure-n123">Figure 123</a> (p. 86), Figure 124 (p. 94), Figure 192 (p. 161), Figure 193 (p. 162)</p>
+<p class="qv-source">Read from: NVM Command Set 1.3 <a href="/nvme/figure-reference/identify/en/#figure-n123">Figure 123</a> (p. 86), <a href="/nvme/figure-reference/identify/en/#figure-n125">Figure 125</a> (p. 94), Figure 192 (p. 161), Figure 193 (p. 162)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/identify.html#q-339">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-045" data-question="45" data-merged=""><h2><span class="qv-number">Q45</span>How do the active and allocated namespace lists differ?</h2>

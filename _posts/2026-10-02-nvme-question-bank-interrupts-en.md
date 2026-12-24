@@ -56,7 +56,7 @@ last_modified_at: 2026-12-20
 <h3>Answer</h3><p>The vector of a CQ is fixed at creation. To change it, delete the CQ and create it again. A vector may be taken back once no other CQ uses it.</p>
 <h3>Why</h3><p>A Controller Reset deletes every I/O CQ, but the MSI-X table belongs to the PCI registers and stays. After an FLR or a Conventional Reset both sides have to be set up again.</p>
 <h3>Easily confused</h3><p>Do not forget coalescing. It is off by default and, unless saved, has to be set again after a reset.</p>
-<p class="qv-source">Read from: Base 2.4 Figure 573 (p. 528), §3.7.2 (p. 122–123), §5.2.30.2.1 (p. 514), <a href="/nvme/figure-reference/features/en/#figure-b543">Figure 543</a> (p. 515); PCIe Transport 1.4 §3.3 (p. 11)</p>
+<p class="qv-source">Read from: Base 2.4 Figure 573 (p. 528), §3.7.2 (p. 122–123), §5.2.30.2.1 (p. 515), <a href="/nvme/figure-reference/features/en/#figure-b543">Figure 543</a> (p. 515); PCIe Transport 1.4 §3.3 (p. 11)</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/interrupts.html#q-293">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-296" data-question="296" data-merged=""><h2><span class="qv-number">Q296</span>A result without an interrupt, or an interrupt without a result: where is the fault?</h2>

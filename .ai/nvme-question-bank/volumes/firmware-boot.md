@@ -103,7 +103,7 @@ caption 依 Base 2.4 §3.11 和 §5.2.10 繪製。長度只是示意。
 
 ① 首尾相接，從 0 開始，順序亂了也沒關係。② 少送一段，每筆 Download 都可能成功，到 Commit 才會發現。③ 範圍有交集，controller 在下載時就可以回 Overlapping Range。
 
-開頭的例子，要看被退回的那一筆是什麼 Status。是 Overlapping Range，就是 ③；是 Invalid Field in Command，多半是這段的 offset 或長度不符合那台自己的 FWUG，因為每台要求的粒度可能不同。
+開頭的例子，要看被退回的那一筆是什麼 Status。是 Overlapping Range，多半是 ③，但也可能是 offset 或長度不符合那台自己的 FWUG；是 Invalid Field in Command，多半是 FWUG 的問題，因為每台要求的粒度可能不同。
 
 Commit 時，controller 會驗證最後下載的 image，②、③ 和不從 0 開始的都視為無效，也可以再用廠商自己的檢查，例如 checksum 或簽章。
 
@@ -234,7 +234,7 @@ caption 依 Base 2.4 §3.11、§5.2.9 和 Figure 215 整理。
 --- confuse
 Commit 的 Status 是 Success，就代表新版已經在跑 | Success 只說 Commit 完成，要不要等重設，由動作和 slot log 決定
 NAFS 是 0，就沒有韌體在等 | 0 只表示 controller 沒有指出，要回頭看 Commit 的動作和 Status
-Firmware Activation Requires 開頭的 Status 是失敗 | 開頭就寫 commit 成功了，只是要等指定的重設，細節見 [[Q94]]
+Firmware Activation Requires 開頭的 Status 是失敗 | 開頭就寫 commit 成功了。寫著某種 Reset 的，等那種重設就好；寫 Maximum Time Violation 的，要再送一次 Commit 去啟用。細節見 [[Q94]]
 重設之後版本沒變，一定是沒有做 Commit | 也可能是新 image 載入失敗，controller 退回了舊的
 
 === 142 143

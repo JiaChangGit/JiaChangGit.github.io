@@ -394,6 +394,8 @@ caption 依 Base 2.4 §9.1、§9.5 和 §3.7.3 整理的選擇方式，規格沒
 
 ① 先看 CFS 和 Admin Queue。有一個不行，就直接重設。開頭的例子屬於這一種：Abort 也沒有回應，表示 Admin Queue 可能不通了。規格對類似的情況說得很清楚，刪除 queue 的命令沒有回覆，就應該重設整個 controller。
 
+Controller Reset 沒有用，才輪到 NVM Subsystem Reset。它可能讓 PCIe 的 link 斷掉，有些作業系統會因此當掉；主機承受不了，就不要用。
+
 ② 只有一筆慢，其他都正常，用 Abort 影響最小。③ 整個 queue 都不動，刪除再重建，其他 queue 照常運作。
 
 每種方法的代價不同：
@@ -499,12 +501,12 @@ B §5.2.14.2.1 F338 366 | CQT 欄位 | controller 停下命令需要多久
 --- explain
 SSD 的其中一條連線斷了，應用程式在等寫入的結果，越快換到另一條路徑越好。可是太早重送，舊的寫入可能蓋掉新資料（[[Q115]]）。到底多早才算太早？
 
-```draw 760 220 | 時間軸。從最後一次 Keep Alive 開始，先等 controller 發現失聯，兩倍或三倍 KATT；再等 CQT，讓 controller 停下命令；之後才能重送寫入。
+```draw 760 220 | 時間軸。從最後一次送出 Keep Alive（用流量計算的，是最後一筆命令）開始，先等 controller 發現失聯，兩倍或三倍 KATT；再等 CQT，讓 controller 停下命令；之後才能重送寫入。
 line 20 100 740 100 arrow
 line 60 84 60 116 accent
 line 360 84 360 116 accent
 line 580 84 580 116 accent
-text 70 46 "① 最後一次\nKeep Alive" middle
+text 70 46 "① 最後一次送出\nKeep Alive 或命令" middle
 text 210 92 "② 等它發現失聯" middle accent
 text 210 130 "兩倍或三倍 KATT" middle muted
 text 470 92 "③ 等它停下命令" middle accent
@@ -513,7 +515,7 @@ text 580 150 "④ 可以重送寫入" middle strong
 caption 依 Base 2.4 §9.6.2.1 繪製，長度不代表實際時間。
 ```
 
-① 是計時的起點。② Host 知道斷線了，controller 卻不一定知道，它可能還在執行舊的命令。等過了 Keep Alive 的期限，controller 才會發現 Host 不見了。期限為什麼要乘上兩倍或三倍？因為命令在路上會延遲，controller 也需要時間才偵測得到。
+① 是計時的起點：用命令計算的，從最後一次 Keep Alive 算起；用流量計算的，從最後一筆送出的命令算起，任何命令都算。② Host 知道斷線了，controller 卻不一定知道，它可能還在執行舊的命令。等過了 Keep Alive 的期限，controller 才會發現 Host 不見了。期限為什麼要乘上兩倍或三倍？因為命令在路上會延遲，controller 也需要時間才偵測得到。
 
 ② 也有比較快的辦法，例如直接收到 PCIe link 意外中斷的通知，就不必等 KATT。
 

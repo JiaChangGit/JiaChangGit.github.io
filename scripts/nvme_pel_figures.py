@@ -61,7 +61,7 @@ group('event-types','有哪些種類，哪些一定會記','「必備」指的�
  ('01h、02h、03h、04h','健康快照、韌體、時間改變、開機或重設。都是必備，版本是 1。','必備不代表紀錄裡一定看得到。'),
  ('05h；06h；07h、08h','05h 硬體錯誤是必備，版本 2。06h namespace 改變、07h 和 08h 格式化的開始和完成，支援那個命令就必備。06h、08h 是版本 2，07h 是版本 1。','版本不同，內容的位置就不同。'),
  ('09h、0Ah','安全清除的開始和完成。支援那個命令就必備，版本 2。','舊版的格式沒有 namespace 編號。'),
- ('0Bh 到 10h、DEh','改設定、Telemetry、溫度、讀取驗證、裝置特性、對外提供的 subsystem 改變、廠商自己的。都是選用，版本 1。','選用就是裝置可以不記。'),
+ ('0Bh 到 10h、DEh','改設定、Telemetry、溫度、清除後等人檢查、裝置特性、對外提供的 subsystem 改變、廠商自己的。都是選用，版本 1。','選用就是裝置可以不記。'),
  ('DFh 和其他','DFh 選用，格式由另一個組織 TCG 規定。00h、11h 到 DDh、E0h 到 FFh 保留。','看不懂的種類就跳過，不要猜成最接近的那一種。'))
 
 example('B237','健康快照這種事件，內容就是當時整份 512 bytes 的健康資料。',
@@ -98,7 +98,7 @@ example('B223','控制器自己收集的那一種：範圍在 byte 381。',
  'Controller-Initiated scope is at381; TCDA tracks update acknowledgement, not payload size.')
 group('telemetry','兩種開頭，只有兩格不同','Telemetry 是給廠商除錯用的資料。這筆事件保存的是當時的開頭，內容要去讀 Telemetry 自己的紀錄。',['B254','B221','B223'],
  ('LID byte 0；IEEE bytes 7:5','LID 是 07h，主機要求的；08h，控制器自己收集的。IEEE 是哪一家能看懂這份資料，0 是沒有提供。bytes 4:1 保留。','先看 LID，才知道後面用哪一張表。'),
- ('DA1LB 9:8；DA2LB 11:10；DA3LB 13:12；DA4LB 19:16','資料分成四個範圍，各寫到第幾塊，一塊 512 bytes。後面的範圍包含前面的。第一個範圍是 0，就是沒有資料。bytes 15:14 保留。','四個數字不能相加。'),
+ ('DA1LB 9:8；DA2LB 11:10；DA3LB 13:12；DA4LB 19:16','資料分成四個範圍，各寫到第幾塊，一塊 512 bytes。後面的範圍包含前面的。哪一個範圍是 0，就是那個範圍沒有資料；第一個是 0，後面的還是可能有。bytes 15:14 保留。','四個數字不能相加。'),
  ('主機要求的：THS byte 380、THDGN byte 381','THS 是範圍：1 控制器、2 整個 subsystem，2.0 版以後不能是 0。THDGN 是第幾次，FFh 之後回到 0。bytes 379:20 保留。','THDGN 只有 8 bits，和 GNUM 是兩個不同的計數。'),
  ('控制器自己的：TCS byte 381','範圍，數字的意思和上面一樣。bytes 380:20 保留。','只差一個 byte 的位置，很容易看錯。'),
  ('兩種都有：TCDA byte 382、TCDGN byte 383','TCDA 是控制器收集的那一份有沒有還沒確認過的更新。TCDGN 是第幾次。','這是當時的複本。讀這本紀錄，不會把 Telemetry 標成讀過。'),
@@ -229,7 +229,7 @@ group('sanitize-fields','安全清除：對誰、怎麼清、結果如何','這�
  ('SSTAT：PRGD bit 11；bits 15:12 保留','有沒有達到 Purge 等級。裝置支援、命令有要求、而且成功了，才看這個 bit。','其他時候都是 0，不代表清除失敗。'))
 
 example('B454','只清一個 namespace 時，命令那一格的格式不同，同一個設定換了位置。',
- 'SCDW10=0000041Ch，用這張表看，是丟掉金鑰、可以直接離開失敗狀態、要求回報 Purge、成功後先檢查。用錯表，會以為是覆寫 1 次。',
+ 'SCDW10=0000041Ch，用這張表看，是丟掉金鑰、可以直接離開失敗狀態、要求回報 Purge、成功後先檢查。用錯表，會把「要求回報 Purge」看成覆寫次數，漏掉這個要求。',
  'Namespace Sanitize places PREQ at bit4 rather than ordinary Sanitize bit11.')
 group('namespace-sanitize','先看對誰，再選用哪一張表','同一種事件記兩種清除。NSID 是一個 namespace 的編號，就用這張表。',['B454'],
  ('SANACT bits 2:0','1 離開失敗狀態，4 丟掉金鑰，5 離開檢查狀態，其他保留。','單一 namespace 沒有覆寫，也沒有「清掉每一塊」。'),
@@ -269,7 +269,7 @@ group('pcie-errors','抄下來的 PCIe 狀態','這裡的 AER 是 PCIe 的錯誤
  ('每一個 bit 的意思','寫在 PCIe 的規格裡，不在這張表。','這張表只說抄了哪些、放在哪裡。'))
 
 example('B246','控制器啟用太久還沒準備好，會記下是哪一部分沒準備好。',
- '控制器本身和 namespace 都太久沒準備好。兩個等的時間上限不一樣，不能用同一個數字去看。',
+ '控制器本身和 namespace 都太久沒準備好。等的時間上限要先看 CC.CRIME：是 1，控制器看 CRIMT，namespace 看 CRWMT；是 0，兩個都看 CRWMT。',
  'CRIME captures ready mode; other bits describe which readiness deadlines were exceeded.')
 group('ready-timeout','等了多久，在等誰','從主機啟用控制器（CC.EN 變成 1）開始算。上限寫在控制器的 CRTO 裡，有兩個：CRIMT 和 CRWMT。bytes 3:1 保留。',['B246'],
  ('CST bit 3：CNR','控制器在時間內，連一個命令都沒辦法順利處理。模式 0 用 CRWMT，模式 1 用 CRIMT。','不是說每個 namespace 都壞了。'),

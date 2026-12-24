@@ -49,7 +49,7 @@ last_modified_at: 2026-12-20
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/media.html#q-270">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-271" data-question="271" data-merged=""><h2><span class="qv-number">Q271</span>寫入時，怎麼說「這筆放那一堆」？</h2>
-<h3>答案</h3><p>在寫入命令附上 Placement Identifier，裡面是 Reclaim Group 和 Placement Handle。沒有附的話，就用 Placement Handle 0，Reclaim Group 由 controller 選。</p>
+<h3>答案</h3><p>先打開 Data Placement 這種 Directive，再在寫入命令附上 Placement Identifier，裡面是 Reclaim Group 和 Placement Handle。沒有附的話，就用 Placement Handle 0，Reclaim Group 由 controller 選。</p>
 <h3>原因</h3><p>Placement Handle 是這個 namespace 自己的編號，建立 namespace 時才對應到真正的 RU Handle。</p>
 <h3>容易搞混</h3><p>填錯編號，寫入不會因此失敗。controller 會自己選一個地方，並且可以留下一筆 FDP 事件。</p>
 <p class="qv-source">答案來自：Base 2.4 Figure 730（649 頁）、§8.1.12.1（648 頁）；NVM Command Set 1.3 §4.1.6（110–111 頁）</p>

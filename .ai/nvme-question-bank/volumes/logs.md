@@ -20,7 +20,7 @@ A failed read does not always mean no support, so check the status. Invalid Log 
 
 The list is not fixed. Another interface or another command set may give a different one.
 --- answer
-讀 Supported Log Pages。它逐一列出每種 Log，LSUPP 位元說明支不支援。這份目錄本身是選配的，沒有的話，改看 Identify Controller 的 LPA。
+讀 Supported Log Pages。它逐一列出每種 Log，LSUPP 位元說明支不支援。現在的規格規定一定要有這份目錄；NVMe 1.4 版和更早的裝置可能沒有，那就看 Identify Controller 的 LPA。
 
 讀取失敗不一定是不支援，要看 Status：Invalid Log Page 是沒有這種 Log；Invalid Field in Command 是有這種 Log，但指定的方式不對，例如 NSID 或起始位置。
 --- figures

@@ -35,7 +35,7 @@ context(['base-device-self-test'], 'nvm', [111], 'selftest-flba', '哪一個 blo
      ('NSID／LBA format／FLBA', '哪個 namespace、一個 block 多大、第幾個。', '一個 4096 bytes，第 123 個就從第 503,808 個 byte 開始（我算的例子）。這不是晶片上的位置。'))
 context(['base-namespace-management'], 'base', [36], 'command-set-selection', '用哪一套命令集',
      '控制器說支援哪些，主機在啟用前選好，建立 namespace 時再說這一個用哪一套。',
-     ('CAP.CSS／CC.CSS／Create CSI', '支援哪些、選了哪一種、這個 namespace 用哪一套。', '建立時填 0 是 NVM 命令集。和 CC 裡的 0 意思不同，不能互相照抄。'))
+     ('CAP.CSS／CC.CSS／Create CSI', '支援哪些、選了哪一種、這個 namespace 用哪一套。', '建立時填 0 是 NVM 命令集，CC.CSS 填 000b 選的也是它。其他的數字兩邊編法不同，不能照抄。'))
 context(['base-namespace-management'], 'base', [139], 'controller-list', '要接到哪些控制器，寫成一張清單',
      '命令裡寫 namespace 的編號，清單裡寫控制器的編號，不要填反。',
      ('NUMCIDS／Controller Identifier entries', '有幾個，後面一個一個列。', '命令寫 7，清單寫 2 個：3 和 5。意思是把 7 號 namespace 接到 3 號和 5 號控制器。'),
@@ -115,7 +115,7 @@ context(['base-namespace-management'], 'nvm', [123,127,134], 'namespace-payload'
      ('共享 RUH／Format Index／Reserved', '共用同一個的 namespace，格式要一樣。沒有打開 FDP 時，這幾格是保留的，要填 0。', '第一個用格式 2，第二個想用格式 3 又要共用，會回 Invalid Format。'))
 context(['base-namespace-management'], 'nvm', [132,133], 'namespace-granularity', '做成多大比較不浪費',
      '裝置會說它喜歡的倍數。先找到你的格式要看哪一筆，再把大小換成 bytes 來比。',
-     ('NGA.GDM／ND／Format Index', '全部格式共用一筆，還是每種格式各一筆；一共有幾筆（少寫 1）；你用第幾種格式。', '各有一筆、一共 4 筆。用格式 2，就看第 2 筆，不是挑最大的。'),
+     ('NGA.GDM／ND／Format Index', '全部格式共用一筆，還是每種格式各一筆；一共有幾筆（少寫 1）；你用第幾種格式。', '各有一筆、一共 4 筆，編號 0 到 3。用格式 2，就看編號 2 那一筆，不是挑最大的。'),
      ('LBAFEE／16 或 64 個描述子', '主機說看得懂新格式，最多 64 筆；沒有說，最多 16 筆。', '後面沒有用到的不要看，照前面寫的筆數就好。'),
      ('NSG／NCG／0h', '建議的大小和建議的容量，都是 bytes。寫 0 是沒有說。', '1000 個 4 KiB 的 block 是 4000 KiB，不是 1 MiB 的倍數。這只是建議，不會只因為這樣就失敗。'))
 
@@ -146,7 +146,7 @@ context(['base-boot-partitions'], 'base', [187,188,189,190,191,192,193], 'boot-u
      '和換韌體一樣，先一段一段傳，再下另一個命令說要做什麼。',
      ('DPTR／NUMD／OFST', '這一段在主機的哪裡、有多長、是整份的第幾個位置。', '傳 4096 bytes 填 1023，下一段的位置加 1024。'),
      ('CA=110b／BPID', '把傳過來的內容寫進 0 號或 1 號。鎖著的話寫不進去，內容和順序也要對。', '傳過去成功，不代表已經寫進分割區。'),
-     ('CA=111b／BPID／ABPID', '選開機要用哪一塊，是另一個動作。', '先寫 1 號，再選 1 號。選好了沒，看 ABPID；內容對不對，要讀回來比。'),
+     ('CA=111b／BPID／ABPID', '選開機要用哪一塊，是另一個動作。', '先寫 1 號，讀回來比對沒有錯，再選 1 號。選好了沒，看 ABPID。'),
      ('MUD／命令專屬狀態', '有沒有和別人撞在一起，還有失敗的原因。', '鎖著不能寫、檔案不對、兩段重疊，三種錯誤要改的地方都不同。'))
 context(['base-sanitize'], 'base', [151,152,156], 'sanitize-events', '清除有進展時的通知',
      '通知只說發生了哪一種事，細節要去讀清除的紀錄。',

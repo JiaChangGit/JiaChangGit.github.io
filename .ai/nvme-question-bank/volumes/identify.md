@@ -140,7 +140,7 @@ An entry whose LBA size is 0 is supported but not available at the moment.
 要換格式，得執行 Format NVM，原來的資料也會跟著消失。LBA 大小填 0 的項目，表示支援但目前不能用。
 --- figures
 N §4.1.5.1 F123 86 | NLBAF、FLBAS | 清單有幾項，目前用哪一項
-N §4.1.5.1 F124 94 | LBADS、MS、RP | 每一種格式的大小、metadata 和相對效能
+N §4.1.5.1 F125 94 | LBADS、MS、RP | 每一種格式的大小、metadata 和相對效能
 N §5.6 F192 161 | 清單的兩個部分 | 共用屬性和各自不同屬性的格式怎麼排列
 N §5.6 F193 162 | CNS 對照表 | 各自不同的格式要用哪個 CNS 查
 --- explain
@@ -155,7 +155,7 @@ line 125 200 125 146 arrow accent
 text 125 222 "① FLBAS：現在用這一種" middle accent
 line 375 200 375 146 arrow
 text 375 222 "② 可以換成這一種" middle
-caption 依 NVM Command Set 1.3 Figure 123、Figure 124 和 §5.6 舉例，數值是假設的。
+caption 依 NVM Command Set 1.3 Figure 123、Figure 125 和 §5.6 舉例，數值是假設的。
 ```
 
 ① FLBAS 是目前的狀態，清單是可以選的範圍，兩個要分開看。② 想換格式，就從清單裡挑一項，用 Format NVM 重新格式化。資料會跟著消失，所以先備份，見 [[Q118]]。

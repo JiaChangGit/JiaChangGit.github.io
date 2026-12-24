@@ -48,7 +48,7 @@ last_modified_at: 2026-12-20
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/media.html#q-270">Detailed explanation with figures (Chinese)</a></p>
 </article>
 <article class="qv-question" id="q-271" data-question="271" data-merged=""><h2><span class="qv-number">Q271</span>How does a write say which pile it belongs to?</h2>
-<h3>Answer</h3><p>Attach a Placement Identifier, which holds a Reclaim Group and a Placement Handle. Without one, Placement Handle 0 is used and the controller picks the Reclaim Group.</p>
+<h3>Answer</h3><p>Enable the Data Placement Directive first. Then attach a Placement Identifier to the write; it holds a Reclaim Group and a Placement Handle. Without one, Placement Handle 0 is used and the controller picks the Reclaim Group.</p>
 <h3>Why</h3><p>A Placement Handle is a number private to the namespace. It is tied to a real Reclaim Unit Handle when the namespace is created.</p>
 <h3>Easily confused</h3><p>A wrong number does not make the write fail. The controller picks a place itself and may leave an FDP event.</p>
 <p class="qv-source">Read from: Base 2.4 Figure 730 (p. 649), §8.1.12.1 (p. 648); NVM Command Set 1.3 §4.1.6 (p. 110–111)</p>

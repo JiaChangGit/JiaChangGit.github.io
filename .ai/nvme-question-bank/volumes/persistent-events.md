@@ -108,19 +108,19 @@ en: Which event should you look for when tracing something in the past?
 --- zh
 先想那件事是誰引起的。Host 下過的命令，找 Firmware Commit、Change Namespace、Format 和 Sanitize 這幾種。裝置自己遇到的狀況，找上電、硬體錯誤和溫度。
 
-Format 和 Sanitize 各有開始和完成兩種事件，只有開始沒有完成，就是中途出了事。
+Format 和 Sanitize 各有開始和完成兩種事件，只有開始沒有完成，可能還在進行，也可能中途出了事。
 
 更新韌體的事件連失敗的也會記，而且附上當時的 Status。
 --- en
 Ask first who caused it. For commands the host sent, look at Firmware Commit, Change Namespace, Format and Sanitize. For what befell the device itself, look at power-on, hardware errors and temperature.
 
-Format and Sanitize each have a start and a completion event. A start without a completion means that something happened in between.
+Format and Sanitize each have a start and a completion event. A start without a completion means that it is still running, or that something cut it short.
 
 The firmware event is recorded for failures too, along with the status at the time.
 --- answer
 先想那件事是誰引起的。Host 下過的命令，找 Firmware Commit、Change Namespace、Format 和 Sanitize 這幾種。裝置自己遇到的狀況，找上電、硬體錯誤和溫度。
 
-Format 和 Sanitize 各有開始和完成兩種事件，只有開始沒有完成，就是中途出了事。更新韌體的事件連失敗的也會記，而且附上當時的 Status。
+Format 和 Sanitize 各有開始和完成兩種事件，只有開始沒有完成，可能還在進行，也可能中途出了事。更新韌體的事件連失敗的也會記，而且附上當時的 Status。
 --- figures
 B §5.2.13.1.14.1 F236 251 | 整張表 | 一共有哪些事件
 B §5.2.13.1.14.2.2 F238 252 | OFR、NFR、SRFCC | 更新前後的版本，以及那筆命令的結果

@@ -301,8 +301,8 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASE12-FIG-005 -->
 <article class="field-note" id="figure-BASE12-FIG-005"><h4>Base Figure 5 · Types of NVMe Command Sets</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE12-FIG-005-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base5-1">Base5-1</span><span class="paragraph-text">命令分兩大類：管理裝置的，和讀寫資料的。</span></p><details class="source-note"><summary>來源：Base 2.4 §2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §2, Figure 5, 文件頁 21, PDF 頁 47</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base5-2">Base5-2</span><span class="paragraph-text">建立一條 queue 是管理，讀一段資料是讀寫。兩類送出的方法一樣，用途不同。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base5-1">Base5-1</span><span class="paragraph-text">命令分三類：管理裝置的、讀寫資料的，還有不走 PCIe、走網路時才用的那一類。</span></p><details class="source-note"><summary>來源：Base 2.4 §2</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §2, Figure 5, 文件頁 21, PDF 頁 47</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base5-2">Base5-2</span><span class="paragraph-text">建立一條 queue 是管理，讀一段資料是讀寫。電腦裡用 PCIe 接的 SSD，只會用到前兩類。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-specs">欄位、條件與相關細節：哪一本規格管哪一段 →</a></div></article>
 </details>
 <details open class="figure-reading-group" id="reading-objects"><summary>圖表組 02 · 儲存空間怎麼分層，怎麼走進去 · 12 張圖表</summary>
@@ -393,7 +393,7 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <article class="field-note" id="figure-BASE12-FIG-021"><h4>Base Figure 21 · NVM Subsystem with Two Controllers and Two Ports</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASE12-FIG-021-CLAIM -->
 <p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base21-1">Base21-1</span><span class="paragraph-text">兩個連接口，就有兩條路可以走。</span></p><details class="source-note"><summary>來源：Base 2.4 §2.4.1</summary><p>來源：NVME-BASE-2.4, Rev. 2.4, §2.4.1, Figure 21, 文件頁 36, PDF 頁 62</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base21-2">Base21-2</span><span class="paragraph-text">和上一張圖比，控制器還是兩個，只是連接口變成兩個。一條線壞了，另一條還在。</span></p></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="Base21-2">Base21-2</span><span class="paragraph-text">和上一張圖比，控制器還是兩個，只是連接口變成兩個。一條線壞了，兩邊共用的 namespace B 還能從另一條走；只接在壞掉那邊的，就到不了。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-base-objects">欄位、條件與相關細節：是哪一份資料，和從哪條路過去 →</a></div></article>
 
 <!-- figure-table:BASE12-FIG-022 -->

@@ -67,7 +67,7 @@ caption 依 Base 2.4 Figure 103、165、449 整理，省略 domain 這一層。
 
 Completion Queue Invalid 和 Invalid Queue Identifier 的差別，見 [[Q15]]。
 
-韌體的 Status 要分成兩群。Invalid Firmware Slot 和 Invalid Firmware Image 是真的沒有做成。Firmware Activation Requires 開頭的三個，意思是韌體已經存好，但要經過名稱後半寫的那種重設才會開始使用；做了範圍比較小的重設，裝置會繼續用原來的韌體。換成 Sanitize 回這種 Status，說的又是「有韌體在等重設，所以清除沒有開始」。
+韌體的 Status 要分成兩群。Invalid Firmware Slot 和 Invalid Firmware Image 是真的沒有做成。Firmware Activation Requires 開頭、後面寫著某種 Reset 的三個，意思是韌體已經存好，但要經過那種重設才會開始使用；做了範圍比較小的重設，裝置會繼續用原來的韌體。還有一個 Requires Maximum Time Violation，韌體也存好了，但是啟用要花的時間超過 controller 公布的上限（MTFA），所以沒有啟用；接著可以再送一次 Commit，動作選 010b。換成 Sanitize 回這種 Status，說的又是「有韌體在等重設，所以清除沒有開始」。
 --- confuse
 看到容量不夠，就刪掉一些資料 | 先看是哪一層不夠。建立 namespace 時缺的是還沒分配出去的容量
 Firmware Activation Requires 開頭的都是更新失敗 | 對 Firmware Commit 來說，韌體已經存好，只是還沒啟用

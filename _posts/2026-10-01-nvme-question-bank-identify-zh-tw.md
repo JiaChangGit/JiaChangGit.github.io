@@ -45,7 +45,7 @@ last_modified_at: 2026-12-20
 <h3>答案</h3><p>查 Identify Namespace。裡面有一張格式清單，每一項寫著 LBA 有多大、附帶多少 metadata、效能相對如何；FLBAS 指出目前用的是哪一項。</p>
 <h3>原因</h3><p>清單只說可以選什麼。要換成別的格式，得執行 Format，原來的資料也會跟著消失。</p>
 <h3>容易搞混</h3><p>清單裡 LBA 大小填 0 的項目，表示支援但目前不能用。</p>
-<p class="qv-source">答案來自：NVM Command Set 1.3 <a href="/nvme/figure-reference/identify/zh-tw/#figure-n123">Figure 123</a>（86 頁）、Figure 124（94 頁）、Figure 192（161 頁）、Figure 193（162 頁）</p>
+<p class="qv-source">答案來自：NVM Command Set 1.3 <a href="/nvme/figure-reference/identify/zh-tw/#figure-n123">Figure 123</a>（86 頁）、<a href="/nvme/figure-reference/identify/zh-tw/#figure-n125">Figure 125</a>（94 頁）、Figure 192（161 頁）、Figure 193（162 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/identify.html#q-339">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-045" data-question="45" data-merged=""><h2><span class="qv-number">Q45</span>Active 和 Allocated 的 namespace 清單差在哪裡？</h2>

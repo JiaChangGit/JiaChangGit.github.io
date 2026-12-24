@@ -652,7 +652,7 @@ line 665 64 665 126 arrow dash
 caption 依 Base 2.4 §5.2.30.1.12、§5.2.30.1.15、§8.1.23 和 NVM Command Set 1.3 §4.1.3.3 整理。
 ```
 
-① 屬於 namespace，只對支援 Limited Retry 的命令有效。② 屬於 NVM Set，同一個 Set 裡的 namespace 用相同的等級；編號越大，花的力氣越少，最不花力氣的叫 Fast Fail。像上面的例子，可以把時間上限設短，或選比較不花力氣的等級。
+① 屬於 namespace，只對支援 Limited Retry 的命令有效，而且 Host 要在那一筆命令把 LR 設成 1；沒有設，controller 應該用盡辦法救資料。② 屬於 NVM Set，同一個 Set 裡的 namespace 用相同的等級；編號越大，花的力氣越少，最不花力氣的叫 Fast Fail。像上面的例子，可以把時間上限設短、在讀取命令設 LR，或選比較不花力氣的等級。
 
 ③ 的方向剛好相反，是 Host 介紹自己，見 [[Q341]]。例如 controller 想回「這次先中斷，請再送一次」，要先知道 Host 看得懂。
 

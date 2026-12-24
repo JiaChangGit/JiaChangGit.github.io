@@ -57,7 +57,7 @@ last_modified_at: 2026-12-20
 <h3>答案</h3><p>CQ 用哪個 vector，建立之後就不能改，要換就得刪掉重建。沒有其他 CQ 使用這個 vector 了，才可以收回它。</p>
 <h3>原因</h3><p>Controller Reset 會刪除所有 I/O CQ，但 MSI-X 的表屬於 PCI 暫存器，會保留。FLR 和 Conventional Reset 則兩邊都要重新設定。</p>
 <h3>容易搞混</h3><p>合併的設定也不能忘。它的預設是不合併，沒有保存的話，重設後要再設一次。</p>
-<p class="qv-source">答案來自：Base 2.4 Figure 573（528 頁）、§3.7.2（122–123 頁）、§5.2.30.2.1（514 頁）、<a href="/nvme/figure-reference/features/zh-tw/#figure-b543">Figure 543</a>（515 頁）；PCIe Transport 1.4 §3.3（11 頁）</p>
+<p class="qv-source">答案來自：Base 2.4 Figure 573（528 頁）、§3.7.2（122–123 頁）、§5.2.30.2.1（515 頁）、<a href="/nvme/figure-reference/features/zh-tw/#figure-b543">Figure 543</a>（515 頁）；PCIe Transport 1.4 §3.3（11 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/interrupts.html#q-293">看詳細版的圖表和解說</a></p>
 </article>
 <article class="qv-question" id="q-296" data-question="296" data-merged=""><h2><span class="qv-number">Q296</span>有結果卻沒有中斷，或有中斷卻沒有結果，問題在哪裡？</h2>

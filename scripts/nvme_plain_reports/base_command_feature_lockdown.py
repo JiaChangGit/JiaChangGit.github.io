@@ -44,7 +44,8 @@ REPORT = {
             ('鎖的是「執行命令」，不是資料。讀寫檔案、加密都不受影響。要保護資料內容，要用別的功能，例如 Namespace Write Protection 或加密。',
              'A lock concerns the execution of a command, not data. Reading, writing, and encryption are not affected. To protect the data itself use other features, such as Namespace Write Protection or encryption.')],
     'picture': doors,
-    'terms': {'CFILA': ('Command and Feature Identifier List Attributes', '這是哪一種清單', 'which list this is'), 'LNGTH': ('Length', '清單有幾個 bytes', 'the length of the list in bytes'),
+    'terms': {'CSS': ('Controller Select Specific', '指定是哪一個控制器', 'which controller is meant'),
+              'CFILA': ('Command and Feature Identifier List Attributes', '這是哪一種清單', 'which list this is'), 'LNGTH': ('Length', '清單有幾個 bytes', 'the length of the list in bytes'),
               'CFIL': ('Command and Feature Identifier List', '清單本身', 'the list itself'), 'CFI': ('Command and Feature Identifier', '清單裡的一個編號', 'one number in the list'),
               'NCFID': ('Number of Command and Feature Identifier Descriptors', '清單有幾項', 'the number of entries'), 'CFIDS': ('Command and Feature Identifier Descriptors Size', '每一項有多長', 'the size of each entry')},
     'modules': {

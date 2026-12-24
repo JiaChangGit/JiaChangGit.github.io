@@ -167,19 +167,19 @@ RU Handle 就是某一塊固定的空間 | 它是指標，指到的那一塊會�
 zh: 寫入時，怎麼說「這筆放那一堆」？
 en: How does a write say which pile it belongs to?
 --- zh
-在寫入命令附上 Placement Identifier，裡面是 Reclaim Group 和 Placement Handle。沒有附的話，就用 Placement Handle 0，Reclaim Group 由 controller 選。
+先打開 Data Placement 這種 Directive，再在寫入命令附上 Placement Identifier，裡面是 Reclaim Group 和 Placement Handle。沒有附的話，就用 Placement Handle 0，Reclaim Group 由 controller 選。
 
 Placement Handle 是這個 namespace 自己的編號，建立 namespace 時才對應到真正的 RU Handle。
 
 填錯編號，寫入不會因此失敗。controller 會自己選一個地方，並且可以留下一筆 FDP 事件。
 --- en
-Attach a Placement Identifier, which holds a Reclaim Group and a Placement Handle. Without one, Placement Handle 0 is used and the controller picks the Reclaim Group.
+Enable the Data Placement Directive first. Then attach a Placement Identifier to the write; it holds a Reclaim Group and a Placement Handle. Without one, Placement Handle 0 is used and the controller picks the Reclaim Group.
 
 A Placement Handle is a number private to the namespace. It is tied to a real Reclaim Unit Handle when the namespace is created.
 
 A wrong number does not make the write fail. The controller picks a place itself and may leave an FDP event.
 --- answer
-在寫入命令附上 Placement Identifier，裡面是 Reclaim Group 和 Placement Handle。沒有附的話，就用 Placement Handle 0，Reclaim Group 由 controller 選。
+先打開 Data Placement 這種 Directive，再在寫入命令附上 Placement Identifier，裡面是 Reclaim Group 和 Placement Handle。沒有附的話，就用 Placement Handle 0，Reclaim Group 由 controller 選。
 
 Placement Handle 是這個 namespace 自己的編號，建立 namespace 時才對應到真正的 RU Handle。填錯編號，寫入不會因此失敗，controller 會自己選一個地方，並且可以留下一筆 FDP 事件。
 --- figures

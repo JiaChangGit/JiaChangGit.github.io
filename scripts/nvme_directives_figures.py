@@ -164,7 +164,7 @@ group('error-location', '用位置找回是哪一格填錯',
  ('什麼時候會指到 DOPER', 'namespace 所在的群組已經打開 Flexible Data Placement，就一定不能再打開 Streams。因為這個原因留下錯誤紀錄時，指的就是 DOPER。', '兩種把資料分組的方法，不能同時用。'))
 
 example(708, '這張圖是大小的關係：好幾個小單位組成一個大單位，一條串流又由好幾個大單位組成。',
- '圖上只畫了第一個和最後一個，中間用點點帶過。這不是說只能寫頭尾兩筆，中間的都要寫。',
+ '圖上只畫了第一個和最後一個，中間用點點帶過，表示中間還有好幾個一樣大的單位。規格沒有要求一次全部寫滿。',
  'A stream-granularity unit contains multiple SWS units, and a complete stream can span multiple granularity units.')
 group('sizes', '寫多大最好：小單位和大單位',
  '圖上沒有位址，也沒有時間，只有大小。真正的數字要看 Figure 712。', [708],

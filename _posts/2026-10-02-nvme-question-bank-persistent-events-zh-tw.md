@@ -41,7 +41,7 @@ last_modified_at: 2026-12-20
 </article>
 <article class="qv-question" id="q-208" data-question="208" data-merged="209"><span class="qv-anchor" id="q-209"></span><h2><span class="qv-number">Q208 · Q209</span>想查一件過去的事，該找哪一種事件？</h2>
 <h3>答案</h3><p>先想那件事是誰引起的。Host 下過的命令，找 Firmware Commit、Change Namespace、Format 和 Sanitize 這幾種。裝置自己遇到的狀況，找上電、硬體錯誤和溫度。</p>
-<h3>原因</h3><p>Format 和 Sanitize 各有開始和完成兩種事件，只有開始沒有完成，就是中途出了事。</p>
+<h3>原因</h3><p>Format 和 Sanitize 各有開始和完成兩種事件，只有開始沒有完成，可能還在進行，也可能中途出了事。</p>
 <h3>容易搞混</h3><p>更新韌體的事件連失敗的也會記，而且附上當時的 Status。</p>
 <p class="qv-source">答案來自：Base 2.4 <a href="/nvme/figure-reference/logs/zh-tw/#figure-b236">Figure 236</a>（251 頁）、Figure 238（252 頁）、§5.2.13.1.14.2.6（258 頁）、§5.2.13.1.14.2.1（251–252 頁）</p>
 <p class="qv-more"><a href="/DOCS/nvme-question-bank/persistent-events.html#q-208">看詳細版的圖表和解說</a></p>

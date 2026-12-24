@@ -252,17 +252,17 @@ en: When one controller is reset, can other paths still reach the same namespace
 
 NVM Subsystem Reset 不同，範圍內的所有 controller 都會做 Controller Level Reset。有多個 domain 時，範圍可能是一個 domain，也可能是全部。
 
-Cross-Controller Reset 命令也可以讓別的 controller 重設，所以不能一律說只影響自己。
+走網路的 NVMe over Fabrics 還有 Cross-Controller Reset 命令，可以讓別的 controller 重設，所以不能一律說只影響自己。
 --- en
 It depends on the kind of reset. The specification's example has two controllers on independent PCIe ports. Resetting one port affects only that controller, and neither the other controller nor the shared namespace is affected.
 
 An NVM Subsystem Reset is different: it starts a Controller Level Reset on every controller in its scope. With several domains, the scope may be one domain or all of them.
 
-A Cross-Controller Reset command can also reset another controller, so it cannot be said that a reset always affects only itself.
+NVMe over Fabrics also has a Cross-Controller Reset command that resets another controller, so it cannot be said that a reset always affects only itself.
 --- answer
 要看是哪一種重設。只重設一個 controller，或規格範例裡各自獨立的 PCIe port 重設其中一個，另一個 controller 和共享 namespace 都不受影響。
 
-NVM Subsystem Reset 則會影響範圍內的所有 controller。Cross-Controller Reset 命令會讓指定的另一個 controller 重設；primary 重設時，它底下的 secondary 也會下線。所以不能一律說只影響自己。
+NVM Subsystem Reset 則會影響範圍內的所有 controller。走網路的 NVMe over Fabrics 還有 Cross-Controller Reset 命令，會讓指定的另一個 controller 重設，用 PCIe 接的裝置沒有這個命令；primary 重設時，它底下的 secondary 也會下線。所以不能一律說只影響自己。
 --- figures
 B §2.4.1 F21 36 | 圖前面的說明 | 一個 port 重設，對另一個 controller 和共享 namespace 的影響
 B §3.7.1 120-121 | 發生 NVM Subsystem Reset 的那一段 | 它會讓哪些 controller 重設
@@ -300,7 +300,7 @@ caption 依 Base 2.4 §2.4.1 和 §3.7 繪製。
 | Controller Reset，也就是清除 CC.EN | 那個 controller 的 Controller Level Reset |
 | 範例中的獨立 port 重設 | 只有那個 port 的 controller |
 | NVM Subsystem Reset | 範圍內的所有 controller。有多個 domain 時，由實作決定是一個 domain 還是全部（[[Q8]]） |
-| Cross-Controller Reset 命令 | 被指定的另一個 controller |
+| Cross-Controller Reset 命令（只有 NVMe over Fabrics） | 被指定的另一個 controller |
 | 有 secondary 時，primary 被重設 | 它底下的 secondary 會變 Offline |
 
 改走另一條路徑時，要注意順序。A 在重設之前收到的寫入可能已經做了一部分，什麼時候可以從 B 重送，見 [[Q115]]。不同 controller 之間的先後，Host 必須自己維持。

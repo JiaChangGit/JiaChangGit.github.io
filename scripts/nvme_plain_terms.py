@@ -418,7 +418,7 @@ IFC | Interface | 從哪個入口進來的才鎖 | which entrance the lock appli
 PRHBT | Prohibit | 1 是鎖住，0 是解開 | one locks, zero unlocks
 OFI | Opcode or Feature Identifier | 要鎖的那個命令或設定的編號 | the number of the command or setting to lock
 CSEL | Controller Select | 鎖全部控制器，還是某一個 | whether all controllers or one are locked
-CSS | Controller Select Specific | 指定是哪一個控制器 | which controller is meant
+CSS | I/O Command Set Selected | 主機在 CC 裡選用哪一種命令集 | the command set the host has selected in CC
 ELPF | Enhanced Log Page Format | 1 表示要比較詳細的格式 | one asks for the more detailed format
 ACNTL | All Controllers | 1 表示每個控制器都有，0 表示只有一部分 | one means all controllers, zero only some of them
 LDPE | Lockdown Persistence Enable | 1 表示斷電後還要繼續鎖住 | one keeps locks across a power cycle
