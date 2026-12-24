@@ -329,8 +329,8 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASESELFTEST-FIG-111 -->
 <article class="field-note" id="figure-BASESELFTEST-FIG-111"><h4>NVM Figure 111 · Self-test Results Data Structure</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASESELFTEST-FIG-111-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="NVM111-1">NVM111-1</span><span class="paragraph-text">Self-test 的 FLBA 只有在有效性標記成立時才是有效故障位置。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.4.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.4.3, Figure 111, 文件頁 76, PDF 頁 76</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="NVM111-2">NVM111-2</span><span class="paragraph-text">紀錄中即使保留一個非零 FLBA，若對應有效 bit 沒有設定，就不能據此指認那個 LBA 壞掉。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="NVM111-1">NVM111-1</span><span class="paragraph-text">自我測試失敗時，這一格寫第一個出錯的 block。前面有一個 bit 說這一格能不能看。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.4.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.4.3, Figure 111, 文件頁 76, PDF 頁 76</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="NVM111-2">NVM111-2</span><span class="paragraph-text">寫著 500，但是前面說這一格無效，就不能說第 500 個 block 壞了。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-nvm-selftest-flba">欄位、條件與相關細節：把失敗位置連回有效旗標與 namespace 格式 →</a></div></article>
 <section class="field-guide" id="fields-base-selftest-result"><h4 id="fields-heading-base-selftest-result">目前進度與歷史結果使用不同欄位</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="03.08">03.08.</span><span class="paragraph-text">先由 log header 讀目前作業，再選一筆結果紀錄。紀錄內先看測試種類與結果，再按有效性旗標讀失敗欄位。</span></p>

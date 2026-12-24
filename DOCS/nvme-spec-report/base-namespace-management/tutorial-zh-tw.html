@@ -332,8 +332,8 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASENAMESPACE-FIG-123 -->
 <article class="field-note" id="figure-BASENAMESPACE-FIG-123"><h4>NVM Figure 123 · Identify - Identify Namespace Data Structure, NVM Command Set</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASENAMESPACE-FIG-123-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="NVM123-1">NVM123-1</span><span class="paragraph-text">Identify Namespace 同時描述容量、格式與資料操作能力。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>Identify Namespace</dt><dd>一個 namespace 的說明，例如多大、用什麼格式。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.5.1</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.5.1, Figure 123, 文件頁 85-87, PDF 頁 85-87</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="NVM123-2">NVM123-2</span><span class="paragraph-text">NSZE＝1000、NCAP＝800、NUSE＝600 分別表示可定址、最多可配置與目前已配置；換算 bytes 還要讀使用中的 LBA 格式。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>LBA</dt><dd>Logical Block Address。區塊的位址，從 0 開始編號。</dd></div></dl></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="NVM123-1">NVM123-1</span><span class="paragraph-text">namespace 的基本資料：多大、用了多少、block 有多大、支援什麼。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.5.1</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.5.1, Figure 123, 文件頁 85-87, PDF 頁 85-87</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="NVM123-2">NVM123-2</span><span class="paragraph-text">總共 1000 個 block，最多能用 800 個，現在用了 600 個。三個數字各說各的。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-nvm-namespace-payload">欄位、條件與相關細節：把建立資料、格式能力與資源配置逐項配對 →</a></div></article>
 <section class="field-guide" id="fields-nvm-namespace-granularity"><h4 id="fields-heading-nvm-namespace-granularity">先選描述子，再用 bytes 比較粒度</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="06.04">06.04.</span><span class="paragraph-text">粒度清單回答特定格式偏好的配置步幅。NGA.GDM 決定格式到描述子的對應，ND 決定有效數量，NSG 與 NCG 才提供 size、capacity 的 byte 粒度。</span></p>
@@ -344,15 +344,15 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASENAMESPACE-FIG-132 -->
 <article class="field-note" id="figure-BASENAMESPACE-FIG-132"><h4>NVM Figure 132 · Namespace Granularity List</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASENAMESPACE-FIG-132-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="NVM132-1">NVM132-1</span><span class="paragraph-text">Namespace Granularity List 說明有哪些配置粒度描述子。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.5.8</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.5.8, Figure 132, 文件頁 108, PDF 頁 108</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="NVM132-2">NVM132-2</span><span class="paragraph-text">先看模式與描述子數，再選符合情境的描述子；不能永遠只讀第一個 NSG／NCG。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="NVM132-1">NVM132-1</span><span class="paragraph-text">一份清單，說 namespace 做成多大比較不浪費。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.5.8</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.5.8, Figure 132, 文件頁 108, PDF 頁 108</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="NVM132-2">NVM132-2</span><span class="paragraph-text">清單可能只有一項，也可能每種格式各一項。先看是哪一種，才知道看哪一項。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-nvm-namespace-granularity">欄位、條件與相關細節：先選描述子，再用 bytes 比較粒度 →</a></div></article>
 
 <!-- figure-table:BASENAMESPACE-FIG-133 -->
 <article class="field-note" id="figure-BASENAMESPACE-FIG-133"><h4>NVM Figure 133 · Namespace Granularity Descriptor</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASENAMESPACE-FIG-133-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="NVM133-1">NVM133-1</span><span class="paragraph-text">NSG 與 NCG 分別提供 namespace 大小及容量的粒度提示。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.5.8</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.5.8, Figure 133, 文件頁 108, PDF 頁 108</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="NVM133-2">NVM133-2</span><span class="paragraph-text">若 NSG＝1 MiB、每個 block＝4 KiB，NSZE＝250 對應 1000 KiB，不是 1 MiB 的整數倍；這可能影響配置效率，但不能單憑未遵循提示就否決其他方面合法的 Create。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="NVM133-1">NVM133-1</span><span class="paragraph-text">建議的大小和容量，用 byte 來說。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.5.8</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.5.8, Figure 133, 文件頁 108, PDF 頁 108</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="NVM133-2">NVM133-2</span><span class="paragraph-text">建議是 1 MiB 的倍數。做成 1000 KiB 也可以，只是可能浪費一些空間。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-nvm-namespace-granularity">欄位、條件與相關細節：先選描述子，再用 bytes 比較粒度 →</a></div></article>
 <section class="field-guide" id="fields-base-namespace"><h4 id="fields-heading-base-namespace">建立資料物件與建立存取關係</h4>
 <p class="reader-paragraph"><span class="paragraph-number" aria-label="06.05">06.05.</span><span class="paragraph-text">Namespace Management 管理物件是否存在，Namespace Attachment 管理控制器能否存取。兩種命令各有 SEL，其編碼必須放在各自命令內解讀。</span></p>
@@ -374,8 +374,8 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASENAMESPACE-FIG-134 -->
 <article class="field-note" id="figure-BASENAMESPACE-FIG-134"><h4>NVM Figure 134 · Namespace Management - Host Specified Fields</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASENAMESPACE-FIG-134-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="NVM134-1">NVM134-1</span><span class="paragraph-text">Create payload 把主機選擇的容量、格式與放置參數交給控制器。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.6.4</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.6.4, Figure 134, 文件頁 112-113, PDF 頁 112-113</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="NVM134-2">NVM134-2</span><span class="paragraph-text">建立 1000 個 4 KiB blocks 的 namespace，先選對格式，再填 NSZE／NCAP；1000 代表 blocks，不是 1000 bytes。</span></p></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="NVM134-1">NVM134-1</span><span class="paragraph-text">建立 namespace 時，主機要填的東西：大小、容量、格式、能不能共用。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.6.4</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.6.4, Figure 134, 文件頁 112-113, PDF 頁 112-113</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="NVM134-2">NVM134-2</span><span class="paragraph-text">大小填 1000，是 1000 個 block，不是 1000 bytes。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-nvm-namespace-payload">欄位、條件與相關細節：把建立資料、格式能力與資源配置逐項配對 →</a></div></article>
 
 <!-- figure-table:BASENAMESPACE-FIG-445 -->
@@ -433,8 +433,8 @@ html[data-theme="light"] .nvme-note, html[data-theme="light"] .edition-tutorial 
 <!-- figure-table:BASENAMESPACE-FIG-127 -->
 <article class="field-note" id="figure-BASENAMESPACE-FIG-127"><h4>NVM Figure 127 · NVM Command Set I/O Command Set Specific Identify Namespace Data Structure</h4>
 <div class="figure-takeaway"><h5>一句話重點</h5><!-- claim:BASENAMESPACE-FIG-127-CLAIM -->
-<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="NVM127-1">NVM127-1</span><span class="paragraph-text">命令集專屬 Identify Namespace 補充 PI、格式與效能屬性。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>PI</dt><dd>Protection Information；用 Guard 與 tags 檢查資料及其關聯資訊的保護欄位。</dd></div></dl><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.5.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.5.3, Figure 127, 文件頁 97-101, PDF 頁 97-101</p></details></div>
-<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="NVM127-2">NVM127-2</span><span class="paragraph-text">基礎 Identify 已知每個 block 有 4 KiB，仍要到這裡看 ELBAF／PI 能力，才能完成 tag 的配置。</span></p><dl class="term-note" aria-label="本段名詞"><div><dt>ELBAF</dt><dd>Extended LBA Format；與相同 index 的 LBAF 配對，補充 PI 格式與 Storage Tag 大小。</dd></div></dl></div>
+<p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="NVM127-1">NVM127-1</span><span class="paragraph-text">namespace 的另一份資料：保護資訊有哪些選擇、更多的格式和效能建議。</span></p><details class="source-note"><summary>來源：NVM Command Set 1.3 §4.1.5.3</summary><p>來源：NVME-NVM-CS-1.3, Rev. 1.3, §4.1.5.3, Figure 127, 文件頁 97-101, PDF 頁 97-101</p></details></div>
+<div class="figure-example"><h5>用例子讀懂</h5><p class="reader-paragraph"><span class="paragraph-number figure-paragraph-number" aria-label="NVM127-2">NVM127-2</span><span class="paragraph-text">前一份只說 block 多大。想用比較長的保護碼，要看這一份。</span></p></div>
 <div class="figure-detail"><a class="reading-link" href="#fields-nvm-namespace-payload">欄位、條件與相關細節：把建立資料、格式能力與資源配置逐項配對 →</a></div></article>
 </details>
 <details open class="figure-reading-group" id="reading-namespace-lifecycle"><summary>圖表組 03 · 建立之後，還要附加 · 6 張圖表</summary>
