@@ -9067,7 +9067,7 @@
       "printed_pages": "201",
       "pdf_pages": "227",
       "normative_keyword": "none",
-      "zh_tw": "Receive 的 DPTR 指主機用來接收回覆資料的記憶體。",
+      "zh_tw": "用 Receive 拿資料時，這一格寫「放到主機記憶體的哪裡」。",
       "en": "Figure 181, \"Directive Receive – Data Pointer\": Directive Receive DPTR identifies the host destination for returned data.",
       "scope_entry_id": "STREAMS-BASE-INCLUDE",
       "source_keywords": [],
@@ -9089,7 +9089,7 @@
       "printed_pages": "201",
       "pdf_pages": "227",
       "normative_keyword": "none",
-      "zh_tw": "Receive 的 NUMD 用傳輸 Dword 數量減 1 表示長度。",
+      "zh_tw": "Receive 的這一格寫要拿多長，算的是有幾個 4-byte，再減 1。",
       "en": "Figure 182, \"Directive Receive – Command Dword 10\": Directive Receive NUMD encodes the requested Dword count minus one.",
       "scope_entry_id": "STREAMS-BASE-INCLUDE",
       "source_keywords": [],
@@ -9111,7 +9111,7 @@
       "printed_pages": "201",
       "pdf_pages": "227",
       "normative_keyword": "none",
-      "zh_tw": "Receive CDW11 的 DTYPE／DOPER 選回覆種類，DSPEC 依該操作決定是否使用。",
+      "zh_tw": "Receive 的這一格選類型和動作。DSPEC 用不用得到，看是哪一個動作。",
       "en": "Figure 183, \"Directive Receive – Command Dword 11\": Receive CDW11 selects the directive and operation; DSPEC usage depends on that operation.",
       "scope_entry_id": "STREAMS-BASE-INCLUDE",
       "source_keywords": [
@@ -9137,7 +9137,7 @@
       "printed_pages": "202",
       "pdf_pages": "228",
       "normative_keyword": "none",
-      "zh_tw": "Send 的 DPTR 只在操作需要傳送資料時，指出主機來源 buffer。",
+      "zh_tw": "Send 的這一格寫「資料從主機記憶體的哪裡拿」，有資料要送的時候才用得到。",
       "en": "Figure 184, \"Directive Send – Data Pointer\": Directive Send DPTR is a host-source pointer only when the selected operation transfers a buffer.",
       "scope_entry_id": "STREAMS-BASE-INCLUDE",
       "source_keywords": [],
@@ -9159,7 +9159,7 @@
       "printed_pages": "202",
       "pdf_pages": "228",
       "normative_keyword": "none",
-      "zh_tw": "Send 的 NUMD 是有資料傳輸時的長度格式，不是所有 Send 操作都要搬資料。",
+      "zh_tw": "Send 的這一格寫資料有多長，算法和 Receive 一樣。沒有資料要送的動作，不會用到。",
       "en": "Figure 185, \"Directive Send – Command Dword 10\": Send NUMD defines buffered-transfer length; the operation decides whether any transfer occurs.",
       "scope_entry_id": "STREAMS-BASE-INCLUDE",
       "source_keywords": [],
@@ -9181,7 +9181,7 @@
       "printed_pages": "202",
       "pdf_pages": "228",
       "normative_keyword": "none",
-      "zh_tw": "Send CDW11 同時選 Directive、動作與必要的特定參數。",
+      "zh_tw": "Send 的這一格選類型、動作，有些動作還要在 DSPEC 填編號。",
       "en": "Figure 186, \"Directive Send – Command Dword 11\": Send CDW11 combines directive type, operation, and any operation-specific DSPEC value.",
       "scope_entry_id": "STREAMS-BASE-INCLUDE",
       "source_keywords": [
@@ -9208,7 +9208,7 @@
       "printed_pages": "509",
       "pdf_pages": "535",
       "normative_keyword": "none",
-      "zh_tw": "EXHID 選 Host Identifier 的長度，支援能力與其他控制器的非零格式會限制這個選擇。",
+      "zh_tw": "主機要告訴裝置「我是誰」。這一格選身分的長度：64 bits 或 128 bits。",
       "en": "Figure 537, \"Host Identifier – Command Dword 11\": EXHID selects Host Identifier width, subject to supported widths and subsystem consistency.",
       "scope_entry_id": "STREAMS-BASE-INCLUDE",
       "source_keywords": [
@@ -9234,7 +9234,7 @@
       "printed_pages": "510",
       "pdf_pages": "536",
       "normative_keyword": "none",
-      "zh_tw": "HOSTID 是身分資料；64-bit 模式只使用低 8 bytes，128-bit 模式使用全部 16 bytes。",
+      "zh_tw": "真正的身分放在這裡。短的只用前面 8 bytes，長的用全部 16 bytes。",
       "en": "Figure 538, \"Host Identifier – Data Structure Entry\": HOSTID carries the identity: the lower eight bytes in 64-bit mode or all sixteen in extended mode.",
       "scope_entry_id": "STREAMS-BASE-INCLUDE",
       "source_keywords": [
@@ -9262,7 +9262,7 @@
       "printed_pages": "617",
       "pdf_pages": "643",
       "normative_keyword": "none",
-      "zh_tw": "Directive Type 選資訊交換的類型；Identify=00h 和 Streams=01h 在本篇分別負責管理與分組。",
+      "zh_tw": "Directive 有好幾種類型。這一篇用到兩種：Identify 負責查詢和開關，Streams 負責把資料分組。",
       "en": "Figure 702, \"Directive Types\": Directive Type selects the exchange: Identify 00h manages capabilities and Streams 01h carries grouping information.",
       "scope_entry_id": "STREAMS-BASE-INCLUDE",
       "source_keywords": [
@@ -9290,7 +9290,7 @@
       "printed_pages": "617",
       "pdf_pages": "643",
       "normative_keyword": "none",
-      "zh_tw": "I/O 的 DSPEC 必須由 DTYPE 解讀：Streams 下是串流編號，未使用 Directive 時沒有這個作用。",
+      "zh_tw": "寫入命令裡的 DSPEC 是什麼意思，要看 DTYPE。DTYPE 選了 Streams，DSPEC 才是串流編號。",
       "en": "Figure 703, \"Directive Specific Field Interpretation\": The I/O DTYPE determines whether DSPEC is a Stream Identifier or has no directive meaning.",
       "scope_entry_id": "STREAMS-BASE-INCLUDE",
       "source_keywords": [
@@ -9315,7 +9315,7 @@
       "printed_pages": "618",
       "pdf_pages": "644",
       "normative_keyword": "none",
-      "zh_tw": "Identify Directive 的 DOPER=01h，在 Receive 是查參數，在 Send 是啟用或停用。",
+      "zh_tw": "Identify 只有兩個動作：查詢，和打開或關掉。兩個的編號都是 01h，用不同的命令分辨。",
       "en": "Figure 704, \"Identify Directive – Directive Operations\": For the Identify Directive, DOPER=01h means Return Parameters on Receive and Enable Directive on Send.",
       "scope_entry_id": "STREAMS-BASE-INCLUDE",
       "source_keywords": [
@@ -9340,7 +9340,7 @@
       "printed_pages": "618-619",
       "pdf_pages": "644-645",
       "normative_keyword": "none",
-      "zh_tw": "Supported、Enabled、跨 reset 保留是三份獨立的位元向量。",
+      "zh_tw": "回覆分成三段：支援哪些、打開了哪些、重設之後會不會留著。",
       "en": "Figure 705, \"Identify Directive – Return Parameters Data Structure\": Supported, Enabled, and persistence across resets are three independent bit vectors.",
       "scope_entry_id": "STREAMS-BASE-INCLUDE",
       "source_keywords": [
@@ -9370,7 +9370,7 @@
       "printed_pages": "620",
       "pdf_pages": "646",
       "normative_keyword": "none",
-      "zh_tw": "Enable 的 CDW12 選目標 Directive 與開關，外層仍由 Identify Directive 承接。",
+      "zh_tw": "打開 Streams 時，這一格寫「要動哪一種」和「開還是關」。",
       "en": "Figure 706, \"Enable Directive – Command Dword 12\": Enable CDW12 selects the target directive and ENDIR while the outer command uses the Identify Directive.",
       "scope_entry_id": "STREAMS-BASE-INCLUDE",
       "source_keywords": [
@@ -9396,7 +9396,7 @@
       "printed_pages": "620",
       "pdf_pages": "646",
       "normative_keyword": "none",
-      "zh_tw": "Enable 可能因為沒有足夠資源而回 Stream Resource Allocation Failed。",
+      "zh_tw": "打開的時候，可能因為資源不夠而失敗。",
       "en": "Figure 707, \"Enable Directive – Command Specific Status Values\": Stream Resource Allocation Failed can report insufficient resources while enabling Streams.",
       "scope_entry_id": "STREAMS-BASE-INCLUDE",
       "source_keywords": [
@@ -9421,7 +9421,7 @@
       "printed_pages": "620",
       "pdf_pages": "646",
       "normative_keyword": "none",
-      "zh_tw": "一個 Stream Granularity 由多個 SWS 單位組成，完整串流又可跨多個 granularity 單位。",
+      "zh_tw": "這張圖是大小的關係：好幾個小單位組成一個大單位，一條串流又由好幾個大單位組成。",
       "en": "Figure 708, \"Directive Streams – Stream Alignment and Granularity\": A stream-granularity unit contains multiple SWS units, and a complete stream can span multiple granularity units.",
       "scope_entry_id": "STREAMS-BASE-INCLUDE",
       "source_keywords": [
@@ -9446,7 +9446,7 @@
       "printed_pages": "621",
       "pdf_pages": "647",
       "normative_keyword": "none",
-      "zh_tw": "Streams 的五種管理操作，依命令方向和 DOPER 選擇，各自回答不同問題。",
+      "zh_tw": "Streams 有五個管理動作：查參數、看開了哪些、要資源、釋放一條、釋放全部資源。",
       "en": "Figure 709, \"Streams – Directive Operations\": The five Streams management operations are selected by command direction and DOPER.",
       "scope_entry_id": "STREAMS-BASE-INCLUDE",
       "source_keywords": [
@@ -9471,7 +9471,7 @@
       "printed_pages": "622",
       "pdf_pages": "648",
       "normative_keyword": "none",
-      "zh_tw": "共享判斷先固定 namespace，再看相同非零 Host Identifier 與 SSID。",
+      "zh_tw": "四條路都用編號 1。算不算同一條串流，看是不是同一個 namespace、是不是同一台主機，和裝置允不允許共用。",
       "en": "Figure 710, \"Example Multi-Stream and NSSC\": Figure 710 groups equal stream numbers by namespace, nonzero Host Identifier, and SSID.",
       "scope_entry_id": "STREAMS-BASE-INCLUDE",
       "source_keywords": [],
@@ -9496,7 +9496,7 @@
       "printed_pages": "623",
       "pdf_pages": "649",
       "normative_keyword": "none",
-      "zh_tw": "Streams 的 7Fh 表示無法提供專用資源且沒有可用的 subsystem 資源。",
+      "zh_tw": "7Fh 是「沒有資源可以給你」。",
       "en": "Figure 711, \"Streams Directive – Command Specific Status Values\": Streams status 7Fh reports failure to allocate exclusive resources with no subsystem resources available.",
       "scope_entry_id": "STREAMS-BASE-INCLUDE",
       "source_keywords": [
@@ -9520,7 +9520,7 @@
       "printed_pages": "624-625",
       "pdf_pages": "650-651",
       "normative_keyword": "none",
-      "zh_tw": "Return Parameters 把上限、資源池、主機可見配置與大小提示放在不同欄位。",
+      "zh_tw": "這份回覆有好幾個數量，每一個數的東西都不一樣：上限、共用的、你專用的、已經打開的。",
       "en": "Figure 712, \"Streams Directive – Return Parameters Data Structure\": Return Parameters separates subsystem limits and pool usage, host-visible allocation, and size hints.",
       "scope_entry_id": "STREAMS-BASE-INCLUDE",
       "source_keywords": [
@@ -9557,7 +9557,7 @@
       "printed_pages": "626",
       "pdf_pages": "652",
       "normative_keyword": "none",
-      "zh_tw": "Get Status 先提供開啟數量，接著按數值由小到大列出 Stream Identifier。",
+      "zh_tw": "先寫開了幾條，後面照編號從小到大，一個一個列出來。",
       "en": "Figure 713, \"Streams Directive – Get Status Data Structure\": Get Status returns an open count followed by numerically sorted Stream Identifiers.",
       "scope_entry_id": "STREAMS-BASE-INCLUDE",
       "source_keywords": [
@@ -9586,7 +9586,7 @@
       "printed_pages": "626",
       "pdf_pages": "652",
       "normative_keyword": "none",
-      "zh_tw": "NSR 直接保存主機要求的專用資源數量，不使用數量減 1 的編碼。",
+      "zh_tw": "這一格寫想要幾個專用的資源。要幾個就寫幾，不用減 1。",
       "en": "Figure 714, \"Allocate Resources – Command Dword 12\": NSR is the direct requested allocation count, not a zero-based count.",
       "scope_entry_id": "STREAMS-BASE-INCLUDE",
       "source_keywords": [
@@ -9610,7 +9610,7 @@
       "printed_pages": "626",
       "pdf_pages": "652",
       "normative_keyword": "none",
-      "zh_tw": "Allocate 的 CQE DW0.NSA 回實際配置數量，不能只看成功狀態或原始 NSR。",
+      "zh_tw": "真正給了幾個，寫在完成通知裡，可能比你要的少。",
       "en": "Figure 715, \"Allocate Resources – Completion Queue Entry Dword 0\": Allocation CQE DW0.NSA reports the actual grant rather than echoing NSR.",
       "scope_entry_id": "STREAMS-BASE-INCLUDE",
       "source_keywords": [
@@ -9634,7 +9634,7 @@
       "printed_pages": "55-58",
       "pdf_pages": "81-84",
       "normative_keyword": "none",
-      "zh_tw": "CAP.MPSMIN 定義 MDTS 所使用的最小記憶體頁大小單位。",
+      "zh_tw": "這一格告訴你裝置用的「最小記憶體頁」有多大。算一次最多能傳多少，要用它當單位。",
       "en": "Figure 36, \"Offset 0h: CAP – Controller Capabilities\": CAP.MPSMIN supplies the minimum memory-page unit used by MDTS.",
       "scope_entry_id": "STREAMS-BASE-DEPENDENCY",
       "source_keywords": [
@@ -9663,7 +9663,7 @@
       "printed_pages": "54",
       "pdf_pages": "54",
       "normative_keyword": "none",
-      "zh_tw": "Write 的 SLBA 是資料寫入起點，不是串流編號。",
+      "zh_tw": "寫入命令的這一格是「寫到哪裡」，和串流編號無關。",
       "en": "Figure 70, \"Write – Command Dword 10 and Command Dword 11\": Write SLBA specifies the destination start independently of the Stream Identifier.",
       "scope_entry_id": "STREAMS-NVM-DEPENDENCY",
       "source_keywords": [],
@@ -9685,7 +9685,7 @@
       "printed_pages": "54",
       "pdf_pages": "54",
       "normative_keyword": "none",
-      "zh_tw": "Write CDW12 把 DTYPE、CETYPE 與 NLB 放在不同 bit 範圍。",
+      "zh_tw": "這一格同時放了 Directive 的類型，和要寫幾個 block。",
       "en": "Figure 71, \"Write – Command Dword 12\": Write CDW12 separates directive type, command extension selection, and zero-based block count.",
       "scope_entry_id": "STREAMS-NVM-DEPENDENCY",
       "source_keywords": [
@@ -9714,7 +9714,7 @@
       "printed_pages": "54-55",
       "pdf_pages": "54-55",
       "normative_keyword": "none",
-      "zh_tw": "CETYPE=0 時，Write CDW13 的高 16 bits 是 DSPEC，低位的 DSM 屬性是另一組提示。",
+      "zh_tw": "這一格的前半段放串流編號，後面是另外的提示，例如資料會不會常常改。",
       "en": "Figure 72, \"Write – Command Dword 13 if CETYPE is cleared to 0h\": For CETYPE=0, Write CDW13 places DSPEC in the upper sixteen bits, independently of DSM attributes.",
       "scope_entry_id": "STREAMS-NVM-DEPENDENCY",
       "source_keywords": [
@@ -9743,7 +9743,7 @@
       "printed_pages": "140-142",
       "pdf_pages": "166-168",
       "normative_keyword": "none",
-      "zh_tw": "共同格式把命令識別、namespace、資料地址與命令專屬控制欄位分開。",
+      "zh_tw": "每個命令都是 64 bytes，固定的位置放固定的東西：是什麼命令、對哪個 namespace、資料放哪裡、其他設定。",
       "en": "Figure 93, \"Common Command Format\": The common command format separates command identity, namespace, data pointers, and command-specific controls.",
       "scope_entry_id": "STREAMS-BASE-DEPENDENCY",
       "source_keywords": [
@@ -9773,7 +9773,7 @@
       "printed_pages": "176-177",
       "pdf_pages": "202-203",
       "normative_keyword": "none",
-      "zh_tw": "Admin opcode 表用來辨認 Directive Send／Receive，不是用來選某個 Streams 操作。",
+      "zh_tw": "管理 Directive 的命令只有兩個：一個送出要求，一個拿回資料。",
       "en": "Figure 143, \"Opcodes for Admin Commands\": The Admin opcode table identifies Directive Send/Receive; DTYPE and DOPER still select the operation.",
       "scope_entry_id": "STREAMS-BASE-DEPENDENCY",
       "source_keywords": [
@@ -9799,7 +9799,7 @@
       "printed_pages": "209",
       "pdf_pages": "235",
       "normative_keyword": "none",
-      "zh_tw": "Get Features 的 DPTR 是接收 HOSTID 結構的位置。",
+      "zh_tw": "讀身分的時候，答案會放到這一格指的記憶體。",
       "en": "Figure 197, \"Get Features – Data Pointer\": Get Features DPTR identifies the buffer used to return HOSTID for value queries.",
       "scope_entry_id": "STREAMS-BASE-DEPENDENCY",
       "source_keywords": [
@@ -9823,7 +9823,7 @@
       "printed_pages": "209-210",
       "pdf_pages": "235-236",
       "normative_keyword": "none",
-      "zh_tw": "Get Features CDW10 用 FID 選功能、SEL 選查詢種類。",
+      "zh_tw": "這一格選要讀哪一種設定，還有要問現在的值，或是「能不能改、能不能存」。",
       "en": "Figure 198, \"Get Features – Command Dword 10\": Get Features CDW10 selects the Feature Identifier and the requested value/capability class.",
       "scope_entry_id": "STREAMS-BASE-DEPENDENCY",
       "source_keywords": [
@@ -9849,7 +9849,7 @@
       "printed_pages": "210",
       "pdf_pages": "236",
       "normative_keyword": "none",
-      "zh_tw": "UIDX 是選擇相關 UUID 的索引，不能拿來存 Host Identifier。",
+      "zh_tw": "這一格用來選廠商自己的定義，和主機的身分沒有關係。",
       "en": "Figure 199, \"Get Features – Command Dword 14\": Get Features UIDX selects an associated UUID when applicable; it is not the Host Identifier.",
       "scope_entry_id": "STREAMS-BASE-DEPENDENCY",
       "source_keywords": [
@@ -9874,7 +9874,7 @@
       "printed_pages": "212",
       "pdf_pages": "238",
       "normative_keyword": "none",
-      "zh_tw": "SEL=3 的 CQE DW0 回覆 Feature 能力位元，不回覆 HOSTID 的數值。",
+      "zh_tw": "問能力的時候，回來三個「是或不是」：能不能改、是不是每個 namespace 各自設定、能不能存。",
       "en": "Figure 201, \"Completion Queue Entry Dword 0 when Select is set to 11b\": With SEL=3, CQE DW0 reports Feature capabilities rather than the numeric HOSTID.",
       "scope_entry_id": "STREAMS-BASE-DEPENDENCY",
       "source_keywords": [
@@ -9900,7 +9900,7 @@
       "printed_pages": "218-220",
       "pdf_pages": "244-246",
       "normative_keyword": "none",
-      "zh_tw": "Parameter Error Location 指命令參數的 byte／bit 位置，不是資料 LBA。",
+      "zh_tw": "出錯的時候，這一格指出是命令裡的哪個位置有問題。",
       "en": "Figure 212, \"Error Information Log Entry Data Structure\": Parameter Error Location identifies a command-field byte/bit location, not a data LBA.",
       "scope_entry_id": "STREAMS-BASE-DEPENDENCY",
       "source_keywords": [
@@ -9928,7 +9928,7 @@
       "printed_pages": "342, 345, 347, 353",
       "pdf_pages": "368, 371, 373, 379",
       "normative_keyword": "none",
-      "zh_tw": "DIRS、HIDS 與 MDTS 分別回答 Directives 支援、128-bit 身分支援、傳輸上限。",
+      "zh_tw": "三個能力要分開看：有沒有 Directives、能不能用長的身分、一次最多傳多少。",
       "en": "Figure 338, \"Identify – Identify Controller Data Structure, I/O Command Set Independent\": DIRS, HIDS, and MDTS independently describe Directives support, 128-bit identity support, and maximum transfer size.",
       "scope_entry_id": "STREAMS-BASE-DEPENDENCY",
       "source_keywords": [
@@ -9959,7 +9959,7 @@
       "printed_pages": "456",
       "pdf_pages": "482",
       "normative_keyword": "none",
-      "zh_tw": "Set Features 的 DPTR 指向主機提供的 HOSTID。",
+      "zh_tw": "設定身分的時候，這一格指出身分放在主機記憶體的哪裡。",
       "en": "Figure 463, \"Set Features – Data Pointer\": Set Features DPTR locates the host-supplied HOSTID data.",
       "scope_entry_id": "STREAMS-BASE-DEPENDENCY",
       "source_keywords": [
@@ -9984,7 +9984,7 @@
       "printed_pages": "457",
       "pdf_pages": "483",
       "normative_keyword": "none",
-      "zh_tw": "Set Features 的 SV 控制保存要求，但 FID 81h 本身不允許保存。",
+      "zh_tw": "這一格選要改哪一種設定，還有要不要存起來。主機的身分不能存。",
       "en": "Figure 464, \"Set Features – Command Dword 10\": Set Features SV requests saving, but Host Identifier is not a saveable Feature.",
       "scope_entry_id": "STREAMS-BASE-DEPENDENCY",
       "source_keywords": [
@@ -10010,7 +10010,7 @@
       "printed_pages": "457",
       "pdf_pages": "483",
       "normative_keyword": "none",
-      "zh_tw": "Set Features 的 UIDX 選 UUID 關聯，與 CDW11.EXHID 的長度選擇不同。",
+      "zh_tw": "改設定的時候，也有一格用來選廠商的定義，這裡一樣填 0。",
       "en": "Figure 465, \"Set Features – Command Dword 14\": Set Features UIDX selects UUID association separately from EXHID width selection.",
       "scope_entry_id": "STREAMS-BASE-DEPENDENCY",
       "source_keywords": [

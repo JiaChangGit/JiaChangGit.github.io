@@ -11,7 +11,7 @@ def example(n, takeaway, worked, en, source='base'):
 
 def group(key, title, relation, numbers, *rows, source='base'):
     ident = 'streams-' + key
-    GUIDES[ident] = dict(id=ident, title=title, relation=relation, rows=list(rows))
+    GUIDES[ident] = dict(id=ident, title=title, relation=relation, headers=['表裡寫的', '意思', '容易看錯的地方'], rows=list(rows))
     for n in numbers:
         MEMBERS[source, n] = ident
 
@@ -28,208 +28,208 @@ def guide(f):
     return GUIDES[MEMBERS[token(f)]]
 
 
-example(36, 'CAP.MPSMIN 定義 MDTS 所使用的最小記憶體頁大小單位。',
- 'MPSMIN=0 對應 2^(12+0)=4096 bytes；MDTS=5 再乘 2^5，得到 128 KiB。MPSMIN 不是 namespace 的 logical block 大小。',
+example(36, '這一格告訴你裝置用的「最小記憶體頁」有多大。算一次最多能傳多少，要用它當單位。',
+ '最小頁是 4 KiB，MDTS 填 5，就是 4 KiB 乘 32，一次最多傳 128 KiB。頁的大小和 logical block 的大小剛好一樣時，很容易以為是同一件事。',
  'CAP.MPSMIN supplies the minimum memory-page unit used by MDTS.')
-group('page-unit', '最小記憶體頁與 logical block 是不同單位',
- '這張能力表只取 MPSMIN，讓讀者能自己完成 MDTS 換算；不展開其他控制器寄存器。', [36],
- ('CAP[51:48] MPSMIN', '最小記憶體頁大小為 2^(12+MPSMIN) bytes，供 MDTS 的非零值當基底。', 'MPSMIN=0、MDTS=5 → 4096×32=131072 bytes。'),
- ('記憶體頁大小 vs. logical block 大小', '前者用於傳输上限與記憶體配置；後者用於 SWS、LBA、Write 的資料長度。', '例子中兩者都選 4096 bytes，是設定相同，不代表兩種單位永遠相同。'))
-example(143, 'Admin opcode 表用來辨認 Directive Send／Receive，不是用來選某個 Streams 操作。',
- '19h 選 Send、1Ah 選 Receive；接著還要讀 CDW11 的 DTYPE／DOPER，才能知道是 Release、查參數或配置資源。',
+group('page-unit', '記憶體頁和 logical block 是兩種單位',
+ '這張表很長，這裡只看 MPSMIN 一格，用來算一次最多能傳多少。', [36],
+ ('CAP bits 51:48：MPSMIN', '最小的記憶體頁有多大：2 的（12+MPSMIN）次方 bytes。填 0 就是 4096 bytes。', 'MDTS 不是 0 的時候，用這個頁當單位去乘。'),
+ ('頁的大小和 logical block 的大小', '頁用在記憶體和傳輸上限。logical block 用在寫入的位置和長度。', '這一篇的例子兩種都是 4096 bytes，只是剛好一樣。'))
+example(143, '管理 Directive 的命令只有兩個：一個送出要求，一個拿回資料。',
+ '看到 1Ah，只知道是 Directive Receive。要查支援、查參數，還是要資源，得再看命令裡的類型和動作。',
  'The Admin opcode table identifies Directive Send/Receive; DTYPE and DOPER still select the operation.')
-group('opcodes', '從 Admin 命令入口接到 Directive 操作',
- '這裡只讀 Directive Send 與 Directive Receive 兩列；不把整個 Admin 命令表納入本篇。', [143],
- ('19h／1Ah', '分別是 Directive Send／Directive Receive；opcode 低 bits 的資料方向不保證每個操作實際都有 buffer 傳輸。', 'Allocate Resources 位於 Receive，但實際沒有資料傳輸，結果在 CQE DW0。'),
- ('NSID Used 與支援欄', '兩者使用 NSID；實際合法值依操作定義。是否實作須看 Directives 支援，不能只因表列出 opcode 就假設可用。', 'Identify Return Parameters 不接受 FFFFFFFFh；Enable Streams 對它另有整體範圍。'))
+group('opcodes', '兩個命令，入口在 Admin 命令表',
+ '這張表列出全部的 Admin 命令。這裡只看 Directive Send 和 Directive Receive 兩列。', [143],
+ ('19h 和 1Ah', '19h 是 Directive Send，1Ah 是 Directive Receive。', '用 Receive 不一定會收到資料。例如要資源（Allocate Resources），結果放在完成通知裡，沒有另外傳資料。'),
+ ('要不要填 NSID、一定要支援嗎', '兩個都要填 NSID。能填什麼，由每個動作規定。有沒有支援，要看裝置有沒有說支援 Directives。', 'FFFFFFFFh 是「全部」。查支援哪些類型時不能填，打開 Streams 時可以填。'))
 
 
-example(702, 'Directive Type 選資訊交換的類型；Identify=00h 和 Streams=01h 在本篇分別負責管理與分組。',
- '主機要查 Streams 是否支援時，先選 Identify 的 00h；不能因為想查 Streams 就直接跳過 Identify 的支援位元向量。表中的 I/O Command Directive 欄表示是否能隨 I/O 命令使用，不代表目前已啟用。',
+example(702, 'Directive 有好幾種類型。這一篇用到兩種：Identify 負責查詢和開關，Streams 負責把資料分組。',
+ '想知道裝置有沒有 Streams，要問的是 Identify，不是 Streams。先問過、打開了，才輪到 Streams。',
  'Directive Type selects the exchange: Identify 00h manages capabilities and Streams 01h carries grouping information.')
-example(703, 'I/O 的 DSPEC 必須由 DTYPE 解讀：Streams 下是串流編號，未使用 Directive 時沒有這個作用。',
- 'Write 的 DTYPE=1、DSPEC=40，表示使用 stream 40；DTYPE=0、DSPEC=40 則不會因為 DSPEC 非零而自動建立 stream 40。',
+example(703, '寫入命令裡的 DSPEC 是什麼意思，要看 DTYPE。DTYPE 選了 Streams，DSPEC 才是串流編號。',
+ '兩筆寫入的 DSPEC 都填 40。第一筆選了 Streams，資料歸到第 40 條串流。第二筆沒有選，40 就沒有作用。',
  'The I/O DTYPE determines whether DSPEC is a Stream Identifier or has no directive meaning.')
-group('types', '先決定類型，再解讀同一個值',
- '兩張表建立類型與欄位的對應；它們不是命令執行順序，也不是裝置的實際能力清單。', [702, 703],
- ('管理 DTYPE：00h／01h', '00h 選 Identify Directive，01h 選 Streams；DSPEC 與 DOPER 的含義依類型決定。', 'Receive 00h/01h 查支援；Receive 01h/01h 查 Streams 參數。'),
- ('I/O DTYPE：4 bits；00h／01h', 'I/O 只容納 00h–0Fh，上方 4 bits 視為 0；00h 不使用 Directive，01h 使用 Streams。', 'Admin 8-bit 類型欄與 Write 4-bit 類型欄不能直接當作相同位置。'),
- ('I/O DSPEC：01h 類型下的編號', '0001h–FFFFh 是可用串流編號，0h 使該 I/O 如同沒有 Directive。', 'stream 1000 是一個編號，和要寫 1000 blocks 不同。'),
- ('02h／03h–0Eh／0Fh', '02h 是本篇不展開的 Data Placement；03h–0Eh 保留；0Fh 的行為由廠商定義。', '辨認這些值是為了讀懂表的邊界，不據此推論其操作或支援狀態。'))
+group('types', '先看類型，才知道後面的數字是什麼',
+ '一張是所有類型，一張是寫入命令裡怎麼填。表裡列出來，不代表你的裝置支援，也不代表已經打開。', [702, 703],
+ ('管理命令的 DTYPE：00h、01h', '00h 是 Identify，01h 是 Streams。後面的 DSPEC 和 DOPER 要照類型解讀。', '同樣是動作 01h，類型不同，做的事就不同。'),
+ ('讀寫命令的 DTYPE：4 bits', '00h 是不用 Directive，01h 是用 Streams。只有 4 bits，上面的 4 bits 當成 0。', '管理命令的類型有 8 bits，位置也不同，不能直接照抄。'),
+ ('讀寫命令的 DSPEC', '選了 Streams 時，0001h 到 FFFFh 是串流編號。填 0，就當成沒有用 Directive。', '編號 1000 不是寫 1000 個 block。'),
+ ('02h、03h 到 0Eh、0Fh', '02h 是 Data Placement，這一篇不講。03h 到 0Eh 保留。0Fh 由廠商自己定義。', '知道有這些值就好，不能推論裝置支援。'))
 
-example(93, '共同格式把命令識別、namespace、資料地址與命令專屬控制欄位分開。',
- 'CDW11 的 byte offset 是 11×4=44；這是命令內位置。DPTR 裡的 PRP 地址則指向主機 buffer；它不是「第 44 個 byte 的資料」。',
+example(93, '每個命令都是 64 bytes，固定的位置放固定的東西：是什麼命令、對哪個 namespace、資料放哪裡、其他設定。',
+ '說「CDW11 在第 44 個 byte」，指的是它在命令裡的位置。資料放在主機記憶體的哪裡，是 DPTR 說的，兩個是不同的地方。',
  'The common command format separates command identity, namespace, data pointers, and command-specific controls.')
-example(181, 'Receive 的 DPTR 指主機用來接收回覆資料的記憶體。',
- '讀 Streams 參數前準備 32-byte 有效接收區，DPTR 指向它；成功後從該區讀 MSL／NSSA 等欄位。DPTR 本身不含這些參數。',
+example(181, '用 Receive 拿資料時，這一格寫「放到主機記憶體的哪裡」。',
+ '想查 Streams 的參數，先準備 32 bytes 的空間，把位址填在這裡。成功之後，再到那塊空間去看答案。',
  'Directive Receive DPTR identifies the host destination for returned data.')
-example(182, 'Receive 的 NUMD 用傳輸 Dword 數量減 1 表示長度。',
- '要讀完整的 4096-byte Identify Directive 結構，NUMD=1023；只讀 32 bytes 則是 7，只能取得開頭的 Supported 向量，讀不到 Enabled 向量。',
+example(182, 'Receive 的這一格寫要拿多長，算的是有幾個 4-byte，再減 1。',
+ '查支援哪些類型，回覆分成三段。只拿前 32 bytes，就只看得到「支援什麼」，看不到「打開了什麼」。',
  'Directive Receive NUMD encodes the requested Dword count minus one.')
-example(183, 'Receive CDW11 的 DTYPE／DOPER 選回覆種類，DSPEC 依該操作決定是否使用。',
- 'Streams Get Status 使用 DTYPE=1、DOPER=2、DSPEC=0，即 CDW11=00000102h；不能把 DSPEC 填成要從第幾條串流繼續讀。',
+example(183, 'Receive 的這一格選類型和動作。DSPEC 用不用得到，看是哪一個動作。',
+ '想看現在開了哪些串流，DSPEC 用不到，填 0 就好。它不是「從第幾條開始列」。',
  'Receive CDW11 selects the directive and operation; DSPEC usage depends on that operation.')
-example(184, 'Send 的 DPTR 只在操作需要傳送資料時，指出主機來源 buffer。',
- '本篇的 Enable Directive 與兩個 Streams Release 操作都沒有資料傳輸。不能因為 Send 命令格式畫有 DPTR，就額外製造一份串流資料 payload。',
+example(184, 'Send 的這一格寫「資料從主機記憶體的哪裡拿」，有資料要送的時候才用得到。',
+ '打開 Streams、釋放一條串流、釋放資源，這三個動作都沒有資料要送。命令裡有這一格，不代表一定要準備一份資料。',
  'Directive Send DPTR is a host-source pointer only when the selected operation transfers a buffer.')
-example(185, 'Send 的 NUMD 是有資料傳輸時的長度格式，不是所有 Send 操作都要搬資料。',
- '若某個已定義的操作要送 16 bytes，格式上 NUMD=3；這是長度換算例，不是說本篇的 Release Identifier 需要送 16 bytes。',
+example(185, 'Send 的這一格寫資料有多長，算法和 Receive 一樣。沒有資料要送的動作，不會用到。',
+ '要送 16 bytes，就填 3。這只是示範怎麼算，這一篇用到的 Send 動作都不用送資料。',
  'Send NUMD defines buffered-transfer length; the operation decides whether any transfer occurs.')
-example(186, 'Send CDW11 同時選 Directive、動作與必要的特定參數。',
- 'Release Identifier 7 使用 DSPEC=7、DTYPE=1、DOPER=1，CDW11=00070101h；Release Resources 用 DOPER=2，不靠 DSPEC 指定要歸還幾個資源。',
+example(186, 'Send 的這一格選類型、動作，有些動作還要在 DSPEC 填編號。',
+ '「釋放第 7 條串流」要填 7。「釋放全部資源」不用填要還幾個，它一次還全部。',
  'Send CDW11 combines directive type, operation, and any operation-specific DSPEC value.')
-group('envelope', '命令裡的位置、資料的位置、資料的長度',
- '這組圖只定義共用容器，實際 buffer 結構與有無傳輸仍由後面的操作定義決定。', [93, 181, 182, 183, 184, 185, 186],
- ('OPC／CID／NSID', 'OPC 位於 CDW0[7:0]，CID 在 [31:16]，NSID 在 CDW1；命令身分與 namespace 對象分開。', 'Admin OPC=1Ah 表示 Receive，19h 表示 Send；同一個 NSID 可有多筆不同 CID 的要求。'),
- ('DPTR：CDW6–9，128 bits', '使用資料 buffer 時指定主機記憶體；PCIe Admin 用 PRP。它與命令內的欄位 offset 不同。', '接收 32 bytes 時，先準備足夠記憶體，再設定 NUMD=7；兩者共同限制安全的資料範圍。'),
- ('CDW10[31:0] NUMD', '有傳輸時，bytes=(NUMD+1)×4；Receive 超過結構大小不會得到額外資料。', 'NUMD=3 對應 16 bytes；對 32-byte 參數只能讀出前半部。'),
- ('CDW11[31:16] DSPEC／[15:8] DTYPE／[7:0] DOPER', 'CDW11=(DSPEC<<16)|(DTYPE<<8)|DOPER。DSPEC 不使用時不要把它解成長度或位移。', '釋放 stream 7：00070101h；查狀態：00000102h。'),
- ('CDW12／CDW13；其餘保留', '只有所選操作定義的欄位才使用；Enable 的 CDW12 和 Allocate 的 CDW12 是不同格式。', 'Enable CDW12=00000101h；要求 3 個資源的 Allocate CDW12=00000003h。'))
+group('envelope', '兩個命令共用的格式',
+ '這幾張表只說每一格放在哪裡。有沒有資料要傳、資料長什麼樣子，由後面每一個動作規定。', [93, 181, 182, 183, 184, 185, 186],
+ ('OPC、CID、NSID', 'OPC 在 CDW0 的 bits 7:0，說是什麼命令。CID 在 bits 31:16，是這筆命令的編號。NSID 在 CDW1，說對哪個 namespace。', '同一個 namespace 可以同時有好幾筆命令，用 CID 分辨。'),
+ ('DPTR：CDW6 到 CDW9', '有資料要傳時，主機記憶體的位址。走 PCIe 的 Admin 命令用 PRP 這種寫法。', '準備的空間，要放得下 NUMD 說的長度。'),
+ ('NUMD：CDW10 bits 31:0', '有幾個 4-byte，再減 1。Receive 要的比資料長，也不會多拿到東西。', '填 3 是 16 bytes。Streams 的參數有 32 bytes，這樣只拿到一半。'),
+ ('CDW11：DSPEC bits 31:16，DTYPE bits 15:8，DOPER bits 7:0', 'DTYPE 是類型，DOPER 是動作，DSPEC 看動作需不需要。', '釋放第 7 條串流是 00070101h。'),
+ ('CDW12、CDW13，和其他保留的位置', '有些動作會用到 CDW12，格式各不相同。沒有用到的保留。', '打開 Streams 的 CDW12，和要資源的 CDW12，是兩種格式。'))
 
-example(537, 'EXHID 選 Host Identifier 的長度，支援能力與其他控制器的非零格式會限制這個選擇。',
- 'HIDS=0 卻送 EXHID=1 會被拒絕。若兩種長度皆支援，C1 已使用非零 64-bit 值，C2 要登記 128-bit 值還需通過一致格式檢查。',
+example(537, '主機要告訴裝置「我是誰」。這一格選身分的長度：64 bits 或 128 bits。',
+ '裝置說兩種長度都支援。第一個控制器已經用了 64 bits 的身分，第二個控制器想改用 128 bits，還是會被拒絕，因為格式要一致。',
  'EXHID selects Host Identifier width, subject to supported widths and subsystem consistency.')
-example(538, 'HOSTID 是身分資料；64-bit 模式只使用低 8 bytes，128-bit 模式使用全部 16 bytes。',
- '例示識別值 1122334455667788h 在 64-bit 模式佔 bytes 7:0；bytes 15:8 保留。C1、C2 使用相同非零值才建立同一主機的關聯，兩個 0h 不會。',
+example(538, '真正的身分放在這裡。短的只用前面 8 bytes，長的用全部 16 bytes。',
+ '一台主機接了兩個控制器，兩邊填一樣的身分，裝置就知道是同一台主機。兩邊都填 0，不會被當成同一台。',
  'HOSTID carries the identity: the lower eight bytes in 64-bit mode or all sixteen in extended mode.')
-example(197, 'Get Features 的 DPTR 是接收 HOSTID 結構的位置。',
- '讀 FID 81h 的目前值時，不只看 CQE DW0，還要讀 DPTR 指向的 HOSTID buffer；SEL=3 的支援能力查詢則是另一種回覆。',
+example(197, '讀身分的時候，答案會放到這一格指的記憶體。',
+ '讀完只看完成通知，會找不到身分。身分在你準備的那塊記憶體裡。',
  'Get Features DPTR identifies the buffer used to return HOSTID for value queries.')
-example(198, 'Get Features CDW10 用 FID 選功能、SEL 選查詢種類。',
- 'FID=81h、SEL=0 查目前識別值；SEL=3 查可變更、scope 與可保存能力，不能把兩者的 DW0 當成同一結構。',
+example(198, '這一格選要讀哪一種設定，還有要問現在的值，或是「能不能改、能不能存」。',
+ '問現在的值，拿到的是身分。問能不能存，拿到的是幾個「是或不是」。兩種答案的格式不同。',
  'Get Features CDW10 selects the Feature Identifier and the requested value/capability class.')
-example(199, 'UIDX 是選擇相關 UUID 的索引，不能拿來存 Host Identifier。',
- '本篇一般 FID 81h 例子不使用 UUID 選擇，UIDX=0；真正的非零 HOSTID 放在資料 buffer。',
+example(199, '這一格用來選廠商自己的定義，和主機的身分沒有關係。',
+ '名字裡都有「識別」的意思，但是主機的身分不填在這裡。這一篇都填 0，就是不選。',
  'Get Features UIDX selects an associated UUID when applicable; it is not the Host Identifier.')
-example(201, 'SEL=3 的 CQE DW0 回覆 Feature 能力位元，不回覆 HOSTID 的數值。',
- '讀到 SVBL=0 表示不支援保存；它不是 Host Identifier=0h。CHANG 與 NSSPEC 分別回答可變更與 namespace 特定性，也不是串流數量。',
+example(201, '問能力的時候，回來三個「是或不是」：能不能改、是不是每個 namespace 各自設定、能不能存。',
+ '「能不能存」是 0，意思是斷電後不會留著，不是說現在的身分是 0。',
  'With SEL=3, CQE DW0 reports Feature capabilities rather than the numeric HOSTID.')
-example(463, 'Set Features 的 DPTR 指向主機提供的 HOSTID。',
- '要登記主機 A，先準備符合 EXHID 長度的身分資料，再由 DPTR 指向該 buffer；FID 81h 的控制值和身分值分開傳遞。',
+example(463, '設定身分的時候，這一格指出身分放在主機記憶體的哪裡。',
+ '先把身分寫進一塊記憶體，再把位址填在這裡。長度要和 Figure 537 選的一樣。',
  'Set Features DPTR locates the host-supplied HOSTID data.')
-example(464, 'Set Features 的 SV 控制保存要求，但 FID 81h 本身不允許保存。',
- '本篇用 FID=81h、SV=0；即使 Set 成功，也不能因為它是 Feature 就推論 power cycle 後還有同一值。',
+example(464, '這一格選要改哪一種設定，還有要不要存起來。主機的身分不能存。',
+ '身分設定成功，之後斷電再開機，身分就沒了，要重新設定。',
  'Set Features SV requests saving, but Host Identifier is not a saveable Feature.')
-example(465, 'Set Features 的 UIDX 選 UUID 關聯，與 CDW11.EXHID 的長度選擇不同。',
- 'UIDX=0、EXHID=1 分別表示不選 UUID 與使用 128-bit HOSTID；兩個值位於不同 CDW，不能互換。',
+example(465, '改設定的時候，也有一格用來選廠商的定義，這裡一樣填 0。',
+ '這一格填 0、身分長度那一格填 1，意思是「不選廠商的定義，用 128 bits 的身分」。兩個數字在不同的位置，不能對調。',
  'Set Features UIDX selects UUID association separately from EXHID width selection.')
-group('hostid', '一筆 FID 81h 請求：選功能、選長度、提供身分',
- 'Get／Set Features 共通圖只取本篇需要的欄位。Host Identifier 的值、格式與目前狀態共同決定是否可登記。', [197, 198, 199, 201, 463, 464, 465, 537, 538],
- ('FID：CDW10[7:0]；Get SEL：[10:8]', 'FID=81h；SEL=0／1／2／3 分別選目前／預設／保存／支援能力。FID 81h 不存在可保存值。', '讀目前 HOSTID 選 SEL=0；查功能能力才選 SEL=3。'),
- ('Set SV：CDW10[31]；UIDX：CDW14[6:0]', 'SV 表示保存要求；本例 SV=0。UIDX=0 不選 UUID，與 HOSTID 無關。其餘保留位元不可當作附加識別值。', 'FID 81h 的基本 Set CDW10=00000081h；HOSTID 不放進 CDW10。'),
- ('SEL=3 CQE DW0：CHANG[2]、NSSPEC[1]、SVBL[0]', '三個 bit 分別說功能是否可改、是否 namespace 特定、是否可保存。Feature 能力不是 Feature 的目前值。', 'SVBL=0 只表示不可保存，不能據此判斷目前 HOSTID 是否已初始化。'),
- ('EXHID：CDW11[0]；[31:1] 保留', '0 選 64-bit；1 選 128-bit。須符合裝置支援及已有非零 Host Identifier 的一致格式要求。', '主機要用 128-bit，先確認 CTRATT.HIDS=1；不能靠把 buffer 加長就略過能力檢查。'),
- ('HOSTID：bytes 15:0', '64-bit 用 bytes 7:0，其餘保留；128-bit 用整欄。非零目前值不能以另一筆 Set 直接覆寫。', '目前為非零 A，再 Set 成 B，回 Command Sequence Error。'),
- ('0h、相同非零值、saved value', '0h 不關聯其他控制器；相同非零值代表共同主機；PCIe 預設 0h 且此 Feature 不可保存。', '先用 0h 配置資源，再登記 A，不會自動讓那些資源變成 A 的配置。'))
+group('hostid', '告訴裝置「我是哪一台主機」',
+ '身分用一種叫 Host Identifier 的設定（FID 81h）。讀和改用的是共用的命令，這裡只看會用到的幾格。', [197, 198, 199, 201, 463, 464, 465, 537, 538],
+ ('FID：CDW10 bits 7:0；讀的時候 SEL：bits 10:8', 'FID 填 81h。SEL 填 0 問現在的，1 問預設的，2 問存起來的，3 問能力。', '這個設定沒有「存起來的值」。'),
+ ('改的時候 SV：CDW10 bit 31；UIDX：CDW14 bits 6:0', 'SV 是要不要存，這裡填 0。UIDX 填 0，不選廠商的定義。', '身分不放在 CDW10。'),
+ ('問能力時的 DW0：CHANG bit 2、NSSPEC bit 1、SVBL bit 0', '能不能改、是不是每個 namespace 各自設定、能不能存。', '這是能力，不能用來判斷身分設定了沒有。'),
+ ('EXHID：CDW11 bit 0', '0 是 64 bits，1 是 128 bits。bits 31:1 保留。', '要用 128 bits，先看裝置有沒有支援（HIDS）。已經有別的控制器設定過，格式也要一致。'),
+ ('HOSTID：bytes 15:0', '64 bits 的只用 bytes 7:0，其他保留。128 bits 的用整格。', '已經設定成別的身分（不是 0），就不能直接改成另一個，會得到 Command Sequence Error。'),
+ ('填 0、填一樣的值、斷電之後', '0 是沒有身分，不會和別的控制器算成同一台主機。填一樣而且不是 0，才算同一台。走 PCIe 的裝置一開始是 0，而且不能存。', '先用 0 要了資源，之後才設定身分，那些資源不會自動變成這個身分的。'))
 
-example(338, 'DIRS、HIDS 與 MDTS 分別回答 Directives 支援、128-bit 身分支援、傳輸上限。',
- 'DIRS=1 還需要 Identify Directive 查 SDIRS；HIDS=1 才支援 EXHID=1；MDTS=5、最小頁 4 KiB 時，最大傳輸為 128 KiB。三者不能相互推論。',
+example(338, '三個能力要分開看：有沒有 Directives、能不能用長的身分、一次最多傳多少。',
+ '裝置說支援 Directives，不等於支援 Streams。還要再問一次 Identify，才知道有哪些類型。',
  'DIRS, HIDS, and MDTS independently describe Directives support, 128-bit identity support, and maximum transfer size.')
-group('capabilities', '從 Identify Controller 只取會影響本篇判斷的能力',
- 'Figure 338 是很長的結構；本篇只追蹤下列欄位，不要求讀者把整張表一次背完。文件頁 342、345、347、353 提供本篇所用欄位。', [338],
- ('OACS：bytes 257:256，DIRS bit 5', '1 表示支援 Directives，並伴隨 Send／Receive／Identify Directive 的支援。', 'DIRS=1 不代表 SDIRS=1，仍要查 Streams 的個別支援。'),
- ('CTRATT：bytes 99:96，HIDS bit 0', '1 表示支援 128-bit Host Identifier。它不是目前 EXHID 或 HOSTID 的值。', '能力支援 128-bit，不等於主機已登記一個 128-bit 非零身分。'),
- ('CTRATT.RHII bit 18', '1 表示使用 reservations 需要非零 Host Identifier；0 表示未回報這項要求，不能直接推論所有零值情境都支援。', 'RHII 是 reservation 的身分要求；Streams 使用自己的 NSSC.SRNZID，不能把兩個 bit 互換。'),
- ('MDTS：byte 77', '非零值表示最小頁大小×2^MDTS；0h 表示沒有此最大值限制。頁大小另由 CAP.MPSMIN 定義。', '最小頁 4 KiB、MDTS=5 → 128 KiB；和換成 bytes 後的 SWS 比較。'))
+group('capabilities', '四格能力，說的都是「能不能」',
+ '這張表有好幾頁。這裡只看這一篇會用到的四格。', [338],
+ ('OACS：bytes 257:256，DIRS bit 5', '1 是支援 Directives，也就一定有 Send、Receive 和 Identify 這個類型。', 'Streams 要另外查。'),
+ ('CTRATT：bytes 99:96，HIDS bit 0', '1 是可以用 128 bits 的身分。', '可以用，不代表已經設定了。'),
+ ('CTRATT 的 RHII bit 18', '1 是使用 reservation（多台主機搶同一個 namespace 時的規則）之前，一定要先有不是 0 的身分。0 是沒有回報這個要求。', '這是 reservation 的規則。Streams 看的是另一格 SRNZID（Figure 712）。'),
+ ('MDTS：byte 77', '一次最多傳多少：最小的頁，乘 2 的 MDTS 次方。0 是沒有這個上限。', '頁有多大，要看 Figure 36。'))
 
-example(704, 'Identify Directive 的 DOPER=01h，在 Receive 是查參數，在 Send 是啟用或停用。',
- '讀能力用 Receive 00h/01h；啟用 Streams 用 Send 00h/01h，然後以 CDW12 選 Streams。操作碼相同不表示動作相同。',
+example(704, 'Identify 只有兩個動作：查詢，和打開或關掉。兩個的編號都是 01h，用不同的命令分辨。',
+ '想查，用 Receive。想打開，用 Send。只說「動作 01h」，還不知道是哪一個。',
  'For the Identify Directive, DOPER=01h means Return Parameters on Receive and Enable Directive on Send.')
-example(705, 'Supported、Enabled、跨 reset 保留是三份獨立的位元向量。',
- 'SDIRS=1、SDIRE=0 表示裝置有能力但這個 namespace 還沒啟用；SDIRCLR=0 又是另一個問題，不能把它當成不支援。',
+example(705, '回覆分成三段：支援哪些、打開了哪些、重設之後會不會留著。',
+ 'Streams 支援，但還沒打開：第一段是 1，第二段是 0。第三段一直是 0，表示每次重設之後都要再打開一次。',
  'Supported, Enabled, and persistence across resets are three independent bit vectors.')
-example(706, 'Enable 的 CDW12 選目標 Directive 與開關，外層仍由 Identify Directive 承接。',
- 'CDW12=00000101h 是 target DTYPE=1、ENDIR=1；00000100h 是停用同一類型；00000001h 不是「啟用第一種類型」，而是非法地要求改變 Identify。',
+example(706, '打開 Streams 時，這一格寫「要動哪一種」和「開還是關」。',
+ '要動的是 Streams，但是外面的命令寫的是 Identify，因為開關由 Identify 負責。兩個地方都有類型，意思不一樣。',
  'Enable CDW12 selects the target directive and ENDIR while the outer command uses the Identify Directive.')
-example(707, 'Enable 可能因為沒有足夠資源而回 Stream Resource Allocation Failed。',
- 'SDIRS=1 只能證明支援，不能保證此刻啟用一定成功。收到 command-specific status 7Fh，要按「啟用 Streams 的資源不足」理解，不是 NUMD=7Fh。',
+example(707, '打開的時候，可能因為資源不夠而失敗。',
+ '裝置說支援 Streams，打開時卻得到 7Fh。這不是不支援，是現在沒有足夠的資源。',
  'Stream Resource Allocation Failed can report insufficient resources while enabling Streams.')
-group('enable', '能力位元如何連到啟用要求',
- '先讀能力，再發正確的 Identify 操作；位元位置從各向量起點計算，不是全部從結構 byte 0 計算。', [704, 705, 706, 707],
- ('4096-byte 回覆：bytes 31:0／63:32／95:64', '依序是 Supported、Enabled、Persistent Across Controller Level Resets；bytes 4095:96 保留。', '讀 64 bytes 只有前兩組，尚未取得第三組。'),
- ('各向量 bit 0／1', 'bit 0 是 Identify，bit 1 是 Streams。Identify 的支援與啟用位元固定 1；Streams 的支援／啟用分開回報，跨 reset 保留狀態的 SDIRCLR 固定 0。', 'SDIRE 位於 byte 32 的 bit 1；SDIRCLR 位於 byte 64 的 bit 1。'),
- ('各向量 bit 2／15；其他保留', 'bit 2 描述本篇不展開的 Data Placement，bit 15 描述廠商類型。支援／啟用／保留使用相同 bit 位置，意義由向量決定。', 'VSDIRCLR 表示廠商類型是否跨 reset 保留，不能把廠商結論套到 Streams；DPDIRCLR 在支援該類型時為 1。'),
- ('Identify 的 IDIRCLR bit 0', '主機不能改變 Identify 的啟用狀態，因此其保留位元為 0；不是 reset 後不再支援 Identify。', '重設後仍從 Identify Directive 查詢其餘類型。'),
- ('CDW11 DTYPE=00h／DOPER=01h；CDW12 DTYPE[15:8]／ENDIR[0]', '外層選 Identify 的 Enable；內層 01h 選 Streams。CDW12[31:16] 與 [7:1] 保留。', '啟用：CDW11=00000001h，CDW12=00000101h；沒有資料 buffer。'),
- ('NSID／Host Identifier／SRNZID', '啟用狀態跟 namespace 與主機關聯；SRNZID=1 時，Host Identifier 必須先非零。', '單一 namespace 使用其 NSID；Streams 啟用的 FFFFFFFFh 是 subsystem 範圍，不能誤當為查詢的通用值。'),
- ('失敗條件與狀態', '不支援的類型或非法目標為 Invalid Field in Command；未初始化的必要身分為 Host Identifier Not Initialized；資源不足可為 command-specific 7Fh。', '先確認哪一個操作失敗，再解釋 status，不能只讀數值 7Fh。'))
+group('enable', '先查支援，再打開',
+ '查詢會拿到 4096 bytes，前面三段各 32 bytes，每一段用同樣的位置代表同樣的類型。', [704, 705, 706, 707],
+ ('bytes 31:0、63:32、95:64', '依序是支援哪些、打開了哪些、控制器重設之後會不會留著。bytes 4095:96 保留。', '只讀 64 bytes，看不到第三段。'),
+ ('每一段的 bit 0 和 bit 1', 'bit 0 是 Identify，永遠支援、永遠開著。bit 1 是 Streams，支援和打開分開回報；重設之後一定不會留著。', '位置從每一段的開頭算，不是從整份資料的開頭。'),
+ ('每一段的 bit 2 和 bit 15', 'bit 2 是 Data Placement，支援的話，重設之後一定會留著。bit 15 是廠商自己的類型，會不會留著由廠商回報。其他保留。', '別種類型的規則不能套到 Streams。'),
+ ('Identify 的第三段是 0', '因為主機本來就不能關掉它，沒有狀態要留。', '不是重設後就不能用。'),
+ ('打開的命令：CDW11 和 CDW12', 'CDW11 是 00000001h，選 Identify 的「打開或關掉」。CDW12 的 bits 15:8 寫要動哪一種，bit 0（ENDIR）1 是開、0 是關。', '打開 Streams 是 00000101h。沒有資料要傳。bits 31:16 和 bits 7:1 保留。'),
+ ('NSID、主機的身分、SRNZID', '打開是對一個 namespace。身分相同而且不是 0 的其他控制器，也一起生效。NSID 填 FFFFFFFFh 是整個 NVM subsystem。', 'SRNZID 是 1 的話，身分還是 0 就打開，會得到 Host Identifier Not Initialized。'),
+ ('不成功的時候', '類型不支援，或是想開關 Identify 自己，會得到 Invalid Field in Command。資源不夠，可能得到 7Fh。', '同一個數字在不同命令有不同意思，要先看是哪個命令失敗。'))
 
-example(212, 'Parameter Error Location 指命令參數的 byte／bit 位置，不是資料 LBA。',
- 'Streams 的互斥啟用限制若產生 Error Information 紀錄，§8.1.9.3 指定 PEL 指向 DOPER。DOPER 位於 CDW11 的低 byte，因此 byte offset=44、bit offset=0，PEL=002Ch。',
+example(212, '出錯的時候，這一格指出是命令裡的哪個位置有問題。',
+ '打開 Streams 被拒絕，錯誤紀錄寫 44。這是命令裡的第 44 個 byte，不是資料的第 44 個 block。',
  'Parameter Error Location identifies a command-field byte/bit location, not a data LBA.')
-group('error-location', '把錯誤位置對回原命令欄位',
- '本篇只取 Figure 212 的 PEL。它是 §8.1.9.3 對特定拒絕情境的必要引用，不展開其他 Error Information 欄位或額外錯誤排查流程。', [212],
- ('PEL：Error Entry bytes 15:14', '適用時指向出錯參數的最低有效 byte／bit；不是特定命令的錯誤時，必須設為 FFFFh。', '先確認紀錄確實對應此筆命令，才對回原 SQE。'),
- ('PEL.BYTLOC[7:0]／BITLOC[10:8]', '前者是命令內 byte offset，後者是該 byte 中的 bit offset；PEL[15:11] 保留。', 'CDW11 的位置是 11×4=44；DOPER 從 bit 0 開始，因此 PEL=44=002Ch。'),
- ('啟用限制與欄位編碼', '若 namespace 所屬群組已啟用 Flexible Data Placement，Streams 不得啟用；若因該拒絕建立紀錄，規則要求指出 DOPER。', '這項錯誤定位要求不改變 Figures 704／706 的 Enable 編碼：外層仍是 Identify，CDW12 才選 Streams。'))
+group('error-location', '用位置找回是哪一格填錯',
+ '錯誤紀錄有很多欄，這裡只看「錯在哪裡」這一格。', [212],
+ ('PEL：bytes 15:14', '出錯的那一格，從哪個 byte、哪個 bit 開始。和特定命令無關的錯誤，一定是 FFFFh。', '先確認這筆紀錄說的是你送的那個命令。'),
+ ('BYTLOC bits 7:0，BITLOC bits 10:8', '前面是第幾個 byte，後面是那個 byte 裡的第幾個 bit。bits 15:11 保留。', 'DOPER 在 CDW11 的開頭，CDW11 從第 44 個 byte 開始，所以寫成 002Ch。'),
+ ('什麼時候會指到 DOPER', 'namespace 所在的群組已經打開 Flexible Data Placement，就一定不能再打開 Streams。因為這個原因留下錯誤紀錄時，指的就是 DOPER。', '兩種把資料分組的方法，不能同時用。'))
 
-example(708, '一個 Stream Granularity 由多個 SWS 單位組成，完整串流又可跨多個 granularity 單位。',
- 'SWS=8 blocks、SGS=4 時，一個 granularity 是 32 blocks。上層圖有「first／last」不代表主機只能送第一筆和最後一筆 Write；它是在畫大小的組成。',
+example(708, '這張圖是大小的關係：好幾個小單位組成一個大單位，一條串流又由好幾個大單位組成。',
+ '圖上只畫了第一個和最後一個，中間用點點帶過。這不是說只能寫頭尾兩筆，中間的都要寫。',
  'A stream-granularity unit contains multiple SWS units, and a complete stream can span multiple granularity units.')
-group('sizes', '把圖中的大小統一成 logical blocks 與 bytes',
- 'Figure 708 沒有地址與時間軸，它是大小關係圖；欄位值見 Figure 712，SWS 單位見 NVM §5.13。', [708],
- ('SWS first…last → 一個 Stream Granularity', 'SGS 的數值是包含多少個 SWS；SGS×SWS 才是 logical block 數。', '8 blocks/SWS × 4 SWS = 32 blocks；4096 bytes/block 時是 128 KiB。'),
- ('SGS first…last → Complete Stream', '完整串流可包含多個粒度單位，並不是只有一筆命令大小。', '同一 stream 可以由多筆符合 SWS 的 Write 持續增加資料。'),
- ('Write 對齊／解除配置對齊', 'Write 起點與長度用 SWS 比較；對相關資料的解除配置建議使用換算後的 Stream Granularity。', 'LBA 136 是 8 的倍數卻不是 32 的倍數；兩種最佳化條件不同。'))
+group('sizes', '寫多大最好：小單位和大單位',
+ '圖上沒有位址，也沒有時間，只有大小。真正的數字要看 Figure 712。', [708],
+ ('SWS 組成 Stream Granularity', 'SWS 是每次寫入最適合的大小，用 logical block 算。SGS 是一個大單位裡有幾個 SWS。', 'SWS 是 8 個 block、SGS 是 4，大單位就是 32 個 block。'),
+ ('Stream Granularity 組成一條串流', '一條串流可以有很多個大單位，用很多筆寫入慢慢加上去。', '串流沒有規定要一次寫完。'),
+ ('寫入看小單位，釋放看大單位', '寫入的起點和長度，對齊 SWS 比較好。要把空間還給裝置（deallocate）時，對齊大單位比較好。', '對齊了小單位，不一定也對齊大單位。'))
 
-example(709, 'Streams 的五種管理操作，依命令方向和 DOPER 選擇，各自回答不同問題。',
- '想知道開了哪些編號用 Receive/02h；想取得專用容量用 Receive/03h；兩者都不是 Send/01h 的結束單一編號。',
+example(709, 'Streams 有五個管理動作：查參數、看開了哪些、要資源、釋放一條、釋放全部資源。',
+ '想知道現在開了哪幾條，用「看狀態」。想先替自己留幾個位置，用「要資源」。兩個都是 Receive，只差動作編號。',
  'The five Streams management operations are selected by command direction and DOPER.')
-example(711, 'Streams 的 7Fh 表示無法提供專用資源且沒有可用的 subsystem 資源。',
- '要求專用資源沒拿到時，要分清：可能失敗回 7Fh，也可能因仍有共用資源而成功回 NSA=0。兩者不是同一結果。',
+example(711, '7Fh 是「沒有資源可以給你」。',
+ '要 4 個專用的資源，可能得到兩種結果。一種是失敗，回 7Fh。另一種是成功，但給你 0 個，意思是你可以用大家共用的。',
  'Streams status 7Fh reports failure to allocate exclusive resources with no subsystem resources available.')
-example(712, 'Return Parameters 把上限、資源池、主機可見配置與大小提示放在不同欄位。',
- 'MSL=8、NSSA=5、NSSO=2、NSA=3、NSO=1 時，5 是非專用資源池大小，2 是其中開啟數，3 是本例專用配置，1 是本例已開啟數。不能把 5 當成完全閒置的資源數。',
+example(712, '這份回覆有好幾個數量，每一個數的東西都不一樣：上限、共用的、你專用的、已經打開的。',
+ '共用的寫 5，已經打開的寫 2。這 5 個包含那 2 個，不是另外還有 5 個空位。',
  'Return Parameters separates subsystem limits and pool usage, host-visible allocation, and size hints.')
-example(714, 'NSR 直接保存主機要求的專用資源數量，不使用數量減 1 的編碼。',
- '要求 4 個資源填 CDW12=00000004h；如果習慣性減 1 填 3，控制器看到的就是要求 3 個。',
+example(714, '這一格寫想要幾個專用的資源。要幾個就寫幾，不用減 1。',
+ '很多欄位都要減 1，寫習慣了，想要 4 個就填 3。這裡會真的只要到 3 個。',
  'NSR is the direct requested allocation count, not a zero-based count.')
-example(715, 'Allocate 的 CQE DW0.NSA 回實際配置數量，不能只看成功狀態或原始 NSR。',
- 'NSR=4、成功 CQE 的 NSA=3，表示實際取得 3 個專用資源；NSA=0 則要按可使用 subsystem 資源的分支理解。',
+example(715, '真正給了幾個，寫在完成通知裡，可能比你要的少。',
+ '要 4 個，命令成功，但是只給了 3 個。只看「成功」就以為有 4 個，之後會不夠用。',
  'Allocation CQE DW0.NSA reports the actual grant rather than echoing NSR.')
-group('resources', '五個數量欄位，分別在數什麼',
- 'Return Parameters 是 32 bytes。先分欄位的作用範圍，再比較數值；不能把同名的 NSA 回覆與請求 NSR 混為一個值。', [709, 711, 712, 714, 715],
- ('MSL bytes 1:0／NSSA 3:2／NSSO 5:4', 'MSL 是 subsystem 同時開啟上限；NSSA 是未專用配置的資源池大小；NSSO 是使用該池的開啟串流數。', 'MSL=8，專用配置總數為 3，則池有 5；其中用掉 2 時，NSSA 仍是 5、NSSO 是 2。'),
- ('NSSC byte 6：SRNZID[1]／SSID[0]', 'SRNZID 決定啟用前是否必須有非零主機身分；SSID 決定不同非零主機是否可共享編號。', 'SRNZID=1、SSID=0 同時表示必須初始化身分、不同主機的同號串流分開。'),
- ('SWS bytes 19:16／SGS 21:20', 'SWS 在 NVM 以 logical blocks 計；SGS 以 SWS 計。SWS 可能因重新格式化改變。', 'SWS=8、SGS=4 → 32 blocks；不是 8+4，也不是 4 bytes。'),
- ('NSA bytes 23:22／NSO 25:24', 'NSA 是指定 namespace 在本次主機關聯下的專用配置數；NSO 是同一可見範圍的開啟數。SSID 影響可見的主機集合。', '先配置 3 尚未寫入時，NSA=3、NSO=0 完全合理。'),
- ('NSID=FFFFFFFFh 的 Return Parameters', 'subsystem 欄位仍回覆；共同適用的 namespace 值可回覆，其他 namespace 特定欄位清 0；SWS 無法單一表示時可為 0、SGS 可為 0。', '此時 NSA=0 不足以證明每一個 namespace 都沒有專用配置；需要查特定 NSID。'),
- ('NSR：CDW12[15:0] → NSA：CQE DW0[15:0]', '兩者都是直接計數，實際授予可小於要求。兩個 Dword 的高 16 bits 保留；本操作沒有資料傳輸。', 'NSR=4 得 NSA=3 時，之後以 3 安排追蹤容量。'),
- ('既有專用配置／配置失敗', '已有配置再申請會回 Invalid Field in Command；要改數量先全部釋放，再請求完整新數量。', '從 3 改 5 不能只再送 NSR=2；也不能把 7Fh 失敗當成成功取得 0 個的分支。'),
- ('保留區 bytes 15:7、31:26；NSSC[7:2]', '這些位置不提供本篇定義的參數；不要拿殘留 buffer 值當成更多資源欄位。', '從 32-byte 結構外讀到舊的非零資料，不是額外的 Streams 能力。'))
+group('resources', '專用的、共用的、已經打開的',
+ '查參數會拿到 32 bytes。每個數量先看清楚：說的是整個 NVM subsystem，還是一個 namespace。', [709, 711, 712, 714, 715],
+ ('MSL bytes 1:0、NSSA bytes 3:2、NSSO bytes 5:4', 'MSL 是整個 NVM subsystem 最多同時開幾條。NSSA 是沒有被專用、大家可以用的有幾個。NSSO 是用共用的資源開了幾條。', 'NSSA 不會因為有人打開就變少。'),
+ ('NSSC byte 6：SRNZID bit 1，SSID bit 0', 'SRNZID 是 1，要先有身分才能打開。SSID 是 1，不同主機的同一個編號可以算同一條；是 0 就各算各的。', '兩個 bit 說的是兩件事。bits 7:2 保留。'),
+ ('SWS bytes 19:16、SGS bytes 21:20', '最適合的寫入大小，和一個大單位有幾個 SWS。', 'namespace 重新格式化成另一種格式，SWS 可能會變。'),
+ ('NSA bytes 23:22、NSO bytes 25:24', 'NSA 是這個 namespace 專用的有幾個，0 就是沒有專用的，可以用共用的。NSO 是這個 namespace 開了幾條。', '剛要到資源、還沒寫入，NSA 是 3、NSO 是 0，很正常。SSID 決定算不算其他主機的。'),
+ ('NSID 填 FFFFFFFFh 去查', '整個 NVM subsystem 的數字照樣回報。每個 namespace 都相同的值可以回報，其他和 namespace 有關的都是 0。', '這時候 NSA 是 0，不代表沒有任何 namespace 有專用的資源。'),
+ ('要幾個 NSR：CDW12 bits 15:0；給幾個 NSA：完成通知 DW0 bits 15:0', '都是直接寫數量，給的可能比較少。兩邊的 bits 31:16 都保留。', '沒有另外傳資料，答案就在完成通知裡。'),
+ ('已經有了，還想要更多', '不能直接再要，會得到 Invalid Field in Command。應該先全部釋放，再要新的總數。', '從 3 個變成 5 個，不是再要 2 個。'),
+ ('Reserved', 'bytes 15:7 和 bytes 31:26 保留。', '這裡如果有數字，不是多出來的功能。'))
 
-example(710, '共享判斷先固定 namespace，再看相同非零 Host Identifier 與 SSID。',
- '原圖 C1、C2 皆屬 A，C3 屬 B、C4 屬 C，四條路徑都用編號 1。SSID=0 得到 A／B／C 三組，SSID=1 才合成同一組；圖上的 a、b、c、d 是路徑標示。',
+example(710, '四條路都用編號 1。算不算同一條串流，看是不是同一個 namespace、是不是同一台主機，和裝置允不允許共用。',
+ '圖上有三台主機、四個控制器。不允許共用時，三台主機就是三條串流。允許共用時，四條路全部算同一條。',
  'Figure 710 groups equal stream numbers by namespace, nonzero Host Identifier, and SSID.')
-group('sharing', '四條路徑，為什麼可能是三條串流或一條串流',
- '圖內 controller 數量和 stream 數量沒有固定的一比一關係；原圖所有路徑都連到同一 namespace。', [710],
- ('Host A → Controllers 1、2', '相同非零 Host Identifier A 代表同一主機，對共同 namespace 的同號串流共享。', '兩條路徑各送一筆 stream 1 的 Write，仍屬同一串流。'),
- ('Host B／Host C → Controllers 3、4', '不同非零身分是否合併，由 NSSC.SSID 決定。SSID=0 不合併；SSID=1 合併同一 namespace 的同號串流。', '固定同號 1：SSID=0 為 3 組，SSID=1 為 1 組。'),
- ('NSID 與 0h 身分邊界', '改成不同 namespace 就不能沿用同一組；0h 也不加入非零身分共享。', '即使 SSID=1，C4 的身分改為 0h，不能仍把它當成原先共同串流的一條路徑。'))
+group('sharing', '同一個編號，什麼時候算同一條',
+ '圖上每一條路都連到同一個 namespace。控制器有幾個，和串流有幾條沒有關係。', [710],
+ ('主機 A，接控制器 1 和 2', '兩邊的身分一樣，而且不是 0，所以是同一台主機。同一個編號就是同一條串流。', '從兩個控制器各寫一筆，資料還是歸在一起。'),
+ ('主機 B 和 C，接控制器 3 和 4', '身分不同，要看 SSID。0 是各算各的，1 是同一個編號就算同一條。', '這是裝置的能力，不是主機可以選的。'),
+ ('換 namespace，或是身分是 0', '不同的 namespace，編號一樣也不是同一條。身分是 0，也不會和別人共用。', '就算 SSID 是 1，這兩個條件還是要成立。'))
 
-example(70, 'Write 的 SLBA 是資料寫入起點，不是串流編號。',
- 'SLBA=128，CDW10=00000080h、CDW11=0；stream 7 另放 DSPEC。這筆寫入從 LBA 128 開始，不會因 stream=7 改成 LBA 7。',
+example(70, '寫入命令的這一格是「寫到哪裡」，和串流編號無關。',
+ '從第 128 個 block 開始寫，標成第 7 條串流。資料還是寫在第 128 個，不會跑到第 7 個。',
  'Write SLBA specifies the destination start independently of the Stream Identifier.', source='nvm')
-example(71, 'Write CDW12 把 DTYPE、CETYPE 與 NLB 放在不同 bit 範圍。',
- '本例 DTYPE=1、CETYPE=0、NLB=7，其他示範位元為 0，得到 00100007h。NLB 的 7 表示 8 blocks；不是要求 7 個串流。',
+example(71, '這一格同時放了 Directive 的類型，和要寫幾個 block。',
+ '最後的數字是 7，意思是寫 8 個 block，因為這裡要減 1。它不是第 7 條串流。',
  'Write CDW12 separates directive type, command extension selection, and zero-based block count.', source='nvm')
-example(72, 'CETYPE=0 時，Write CDW13 的高 16 bits 是 DSPEC，低位的 DSM 屬性是另一組提示。',
- 'DSPEC=7、DSM=0 得 CDW13=00070000h；DSM=0 只表示不提供這些屬性資訊，不會取消高 16 bits 的 stream 7。',
+example(72, '這一格的前半段放串流編號，後面是另外的提示，例如資料會不會常常改。',
+ '後面的提示全部填 0，只是「沒有特別要說的」。前面的串流編號照樣有效。',
  'For CETYPE=0, Write CDW13 places DSPEC in the upper sixteen bits, independently of DSM attributes.', source='nvm')
-group('write', 'Write 的地址、數量與串流標記如何組合',
- '本組是必要引用，只教一般 CETYPE=0 Write 連到 Streams 的欄位，以及讀表時必須分開的其他提示。其他完整 Write 功能不在這裡重講。', [70, 71, 72],
- ('SLBA：CDW10／11', '低 32 bits 在 CDW10，高 32 bits 在 CDW11，合成 64-bit 起始 logical block address。', 'SLBA=128、NLB=7 → LBA 128–135。'),
- ('CDW12 DTYPE[23:20]／CETYPE[19:16]／NLB[15:0]', 'DTYPE=1 是 Streams；本例 CETYPE=0；NLB 保存 blocks−1。其他 Write 控制位元依其功能處理，不由 stream 編號決定。', 'DTYPE=1、NLB=7 → 本例 CDW12=00100007h。'),
- ('CDW13 DSPEC[31:16]／保留[15:8]／DSM[7:0]', 'DSPEC 指串流編號；低 8 bits 的 DSM 是額外工作負載提示，不是 Dataset Management 命令本身。', 'stream 40 放在高 16 bits；本例 DSM=0，表示不額外提供這些屬性資訊。'),
- ('DSM 的 INCPRS[7]／SEQREQ[6]／AL[5:4]／AF[3:0]', '分別描述不可壓縮、連續寫入請求、預期延遲與頻率；全 0 表示未提供相關資訊，和 DSPEC 獨立。', '是否提供順序寫入提示，不會改變同一 namespace 上 stream 7 的身分判斷。'),
- ('FUA 與資料持久保存', 'FUA 位於 CDW12[30]，它的持久保存要求獨立於 DTYPE；Streams 本身不新增排序或持久性保證。', '本例 FUA=0，不能把「有 stream」當成「已強制寫到非揮發媒體」。'), source='nvm')
+group('write', '寫入命令：寫到哪裡、寫多少、歸到哪一條',
+ '這裡只看寫入命令裡和 Streams 有關的幾格。寫入命令的其他功能不在這一篇。', [70, 71, 72],
+ ('SLBA：CDW10 和 CDW11', '從第幾個 block 開始寫。CDW10 是後半部分，CDW11 是前半部分。', '從 128 開始寫 8 個，就是 128 到 135。'),
+ ('CDW12：DTYPE bits 23:20，CETYPE bits 19:16，NLB bits 15:0', 'DTYPE 填 1 是用 Streams。CETYPE 這裡填 0。NLB 是幾個 block，再減 1。', '用 Streams 寫 8 個 block，是 00100007h。'),
+ ('CDW13：DSPEC bits 31:16，DSM bits 7:0', 'DSPEC 是串流編號。DSM 是另外的提示。bits 15:8 保留。', '第 7 條串流、沒有提示，是 00070000h。DSM 和 Dataset Management 命令是兩回事。'),
+ ('DSM 裡面：INCPRS bit 7、SEQREQ bit 6、AL bits 5:4、AF bits 3:0', '依序是：1 表示資料壓不小、1 表示是一連串寫入的一部分、預計多快要用到、多常存取。0 是沒有說。', '怎麼填都不會改變資料歸到哪一條串流。'),
+ ('FUA：CDW12 bit 30', '1 是要等資料真的寫進不怕斷電的地方才算完成。', '這和 Streams 無關。用了 Streams，不保證順序，也不保證已經存好。'), source='nvm')
 
-example(713, 'Get Status 先提供開啟數量，接著按數值由小到大列出 Stream Identifier。',
- 'OSC=3、後續 7／40／1000 共需要 2+3×2=8 bytes，NUMD=1 可取得這個前綴。若 OSC 比可容納數更多，這次讀取就是部分清單。',
+example(713, '先寫開了幾條，後面照編號從小到大，一個一個列出來。',
+ '開了三條：7、40、1000。最大的編號是 1000，不代表開了 1000 條。',
  'Get Status returns an open count followed by numerically sorted Stream Identifiers.')
-group('status', '清單的數量、位置與身分範圍',
- '這張表的 SID1、SID2 是「第幾個回覆欄位」，不是要求它的值必須是 1、2；每個欄位皆為 2 bytes。', [713],
- ('OSC bytes 1:0', '直接表示目前開啟數量；與 NSID／Host Identifier／SSID 選到的可見範圍一起解讀。', 'OSC=3、SID1=7、SID2=40、SID3=1000 → 3 條串流，最高編號不是數量。'),
- ('SIDk：byte offset 2×k，k 從 1 起算', '每筆 2 bytes，依數值遞增；第 1 筆位於 bytes 3:2，最後可至 bytes 131071:131070。', '第 3 筆從 offset 6 開始，占 bytes 7:6；這裡的 index 和 identifier 不同。'),
- ('NUMD 與有效前綴', '總結構上限 131072 bytes；可按需要讀前綴，但至少要有 OSC 才知道清單是否完整。傳輸長度以 4 bytes 為單位。', '要容納 4 個編號需要 10 bytes，向上取 12 bytes，NUMD=2；只解讀實際有效的 4 筆。'),
- ('NSID=FFFFFFFFh／SSID', '整體查詢只列使用非專用 subsystem 資源的編號，跨 namespace 的重複值只回一次；特定 NSID 查詢依主機可見範圍回覆。', 'namespace 1 與 2 的共用資源都開啟 7，整體清單只列一個 7，不能用它分辨兩個 namespace 的細節。'))
+group('status', '現在開了哪幾條',
+ 'SID1、SID2 的 1 和 2 是「清單裡的第幾個」，不是串流編號。', [713],
+ ('OSC：bytes 1:0', '現在開了幾條。', '算不算其他主機開的，看 SSID。'),
+ ('SIDk：從 byte 2×k 開始', '第 k 個打開的串流編號，每個 2 bytes，從小排到大。最多 65,535 個。', '第 3 個從 byte 6 開始，和它的編號是多少無關。'),
+ ('只讀前面一段', '整份最長 131072 bytes，可以只讀需要的長度。長度以 4 bytes 為單位。', '先看 OSC，才知道讀到的是不是全部。要放 4 個編號，至少讀 12 bytes。'),
+ ('NSID 填 FFFFFFFFh', '列出用共用資源打開的串流。不同 namespace 都有同一個編號時，只列一次。', '看不出是哪個 namespace 開的，要一個一個查。'))
