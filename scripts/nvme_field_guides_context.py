@@ -109,7 +109,7 @@ context(['base-namespace-management'], 'nvm', [123,127,134], 'namespace-payload'
      '要填的在 Figure 134，每一格是什麼意思在 Figure 123，保護資訊的選擇在 Figure 127。三張要對照看，但只送一份要求單。',
      ('NSZE／NCAP／FLBAS／NSFEAT.THINP', '多大、最多用多少、哪一種格式，還有能不能大小和容量不同。現在用了多少（NUSE）不用填。', '填 250，4 KiB 的格式是 1000 KiB。換成 512 bytes 的格式，就只剩 125 KiB。'),
      ('DPS／LBAFEE／LBSTM／Storage Tag Masking Level', '哪一種保護、主機有沒有說看得懂新格式、標籤要看哪幾個 bit、裝置准許到什麼程度。', '用比較長的檢查碼，或最短的檢查碼但有 Storage Tag，主機卻沒有先說看得懂，會回 Invalid Namespace or Format。標籤的 bit 填得不合規定，是 Invalid Field in Command。'),
-     ('NMIC／ANAGRPID／NVMSETID／ENDGID', '能不能給好幾個控制器用，還有放在哪一組。後面三個填 0，是讓裝置決定；裝置沒有那個功能，就不看。', 'ENDGID 也決定要看哪一群有沒有打開 FDP。打開的話，就不能用 NVM Set。'),
+     ('NMIC／ANAGRPID／NVMSETID／ENDGID', '能不能給好幾個控制器用，還有放在哪一組。後面三個填 0，是讓裝置決定；但只填 NVMSETID、ENDGID 卻留 0，命令會被中止。', 'ENDGID 也決定要看哪一群有沒有打開 FDP。打開的話，就不能用 NVM Set。'),
      ('NPHNDLS／Placement Handle List', '要用幾個放置編號，每一個對到裝置的哪一個。不能超過裝置有的，也不能超過 128，而且不能重複。', '裝置有 4 個，編號是 0 到 3。填 1 和 3 可以；填 1 和 1 重複了；填 1 和 4 超出範圍。還要看有沒有被別人占用。'),
      ('NPHNDLS=0／控制器選定的 RUH', '填 0 是讓裝置選。它會選一個別人沒有指定的，之後填 0 的 namespace 都一起用那一個。', '填 0 不是不用。後來的人自己指定時，也不能搶那一個。'),
      ('共享 RUH／Format Index／Reserved', '共用同一個的 namespace，格式要一樣。沒有打開 FDP 時，這幾格是保留的，要填 0。', '第一個用格式 2，第二個想用格式 3 又要共用，會回 Invalid Format。'))
