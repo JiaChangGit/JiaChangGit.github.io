@@ -9,166 +9,166 @@ def context(reports, source, numbers, key, title, relation, *rows):
             OVERRIDES[(report, source, number)] = value
 
 
-context(['base-device-self-test'], 'base', [176,177,178,179,180], 'selftest-request', '依目前作業與新要求，逐步判斷接受或中止',
-        '先用 DSTO.SDSO 決定「已有測試」是看收到命令的控制器，還是看整個 subsystem，再以 STC 選互動表的一列。NSID 與 DSTP 則分別決定對象及適用參數。',
-        ('STC bits 3:0／DSTP','STC=1h、2h、3h 分別是 short、extended、Host-Initiated Refresh；Eh 是廠商測試；Fh 是中止。DSTP 只有 Eh 使用廠商定義，其餘為保留。','要求 short test 時，不能在 DSTP 填一個自訂「測試次數」；此處並沒有這個標準用途。'),
-        ('已有作業 + STC=1h／2h／3h','新命令以 Device Self-test in Progress 結束，不會因新命令而排入下一個標準測試。','Extended 正在執行，再送 short：第二筆要求被拒絕，不能把它的 status 當成第一筆測試已發現故障。'),
-        ('已有作業 + STC=Fh','依序中止作業、建立最新結果紀錄、更新目前狀態，再成功完成中止命令。','中止命令成功後，應到歷史結果找被中止作業的紀錄，不能把成功 CQE 解釋成測試通過。'),
-        ('沒有作業 + STC=1h／2h／3h 或 Fh','啟動要求先驗證參數並建立目前作業；Fh 則成功完成而不修改 log。Eh 的處理由廠商定義。','沒有測試時送 Abort，不會憑空新增一筆測試失敗紀錄。'),
-        ('NSID=0h／單一 NSID／FFFFFFFFh','0h 只含控制器，單一值選指定 namespace，FFFFFFFFh 選作業開始時經該控制器可存取的所有已附加 namespaces。Refresh 忽略 NSID。','識別碼 invalid 回 Invalid Namespace or Format；inactive 回 Invalid Field in Command。兩者要按 Base 的有效性及附加關係區分。'))
-context(['base-device-self-test'], 'base', [700,701], 'selftest-interactions', '測試區段與 Format 影響範圍如何一起判斷',
-        'Figure 700 是測試切分的說明性範例；Figure 701 則是 Format 對測試的中止條件表。前者不要求所有廠商使用相同區段，後者要依 SES 選擇 FNS 或 SENS 分支。',
-        ('segment／test performed／failure criteria／SEGN','區段、測試內容與失敗判準描述一次內部檢查；結果紀錄的 SEGN 在有效時指向失敗區段。','SEGN=2 不足以直接推論某顆 NAND die 壞掉，仍需廠商對區段的定義。'),
-        ('SES=000b → FNS；SES=001b／010b → SENS','沒有 secure erase 時看 FNS，有 secure erase 時看 SENS；相應位元為 1 時，表中要求中止，不再以兩筆 NSID 的相同與否作限制。','不要同時把 FNS 與 SENS 都當成必要條件，應先由 SES 選對那一欄。'),
-        ('單一 Format NSID／單一測試 NSID','相應範圍位元為 0 時，兩個 NSID 相同才落入表中的必須中止條件。','Format NSID=7、測試 NSID=7，與 Format NSID=8、測試 NSID=7 的判斷不同。'),
-        ('FFFFFFFFh／Optional','Format 全部 namespace 時中止；單一 Format 對上涵蓋所有 namespace 的測試時，表中部分列是 Optional。','Optional 表示允許中止但不要求中止，不能改寫成一定中止或一定繼續。'))
+context(['base-device-self-test'], 'base', [176,177,178,179,180], 'selftest-request', '送出自我測試，裝置會接受嗎',
+     '先看是不是已經有測試在做。有的裝置只看這一個控制器，有的看整顆，由 DSTO.SDSO 決定。再看你要做哪一種、測誰。',
+     ('STC bits 3:0／DSTP', '1 是短測試、2 是長測試、3 是 Host-Initiated Refresh、E 是廠商自己的、F 是停掉。DSTP 只有廠商的測試會用到，其他時候保留。', '做短測試時，DSTP 不是「要測幾次」。'),
+     ('已有作業 + STC=1h／2h／3h', '新的會被拒絕，回答「已經有測試在做」，也不會排隊等。', '長測試做到一半，再送短測試。被拒絕的是短的，長的還在做，也不表示它找到問題。'),
+     ('已有作業 + STC=Fh', '先停掉、寫一筆結果、更新目前的狀態，然後才回答成功。', '「成功」是停掉成功，不是測試通過。'),
+     ('沒有作業 + STC=1h／2h／3h 或 Fh', '檢查你填的內容，沒問題就開始。送停掉的話，會成功，但是什麼都不記。廠商自己的測試由廠商決定。', '沒有測試時送停掉，不會多出一筆失敗的紀錄。'),
+     ('NSID=0h／單一 NSID／FFFFFFFFh', '0 是只測控制器，填一個編號是加上那個 namespace，全部是 F 是加上開始時這個控制器用得到的每一個。做 Refresh 時不看這一格。', '編號根本不可能有，回 Invalid Namespace or Format。編號可以有、但沒有接上，回 Invalid Field in Command。'))
+context(['base-device-self-test'], 'base', [700,701], 'selftest-interactions', '測試做到一半，有人來格式化',
+     '前一張圖是「測試可以怎麼分段」的例子，每家可以不同。後一張表說，格式化會不會讓測試停下來。',
+     ('segment／test performed／failure criteria／SEGN', '第幾段、測什麼、怎樣算失敗；SEGN 是失敗在第幾段。', '在第 2 段失敗，要知道廠商第 2 段測什麼，才知道是哪裡有問題。'),
+     ('SES=000b → FNS；SES=001b／010b → SENS', '格式化沒有要求清除，看 FNS；有要求清除，看 SENS。那個 bit 是 1，測試就一定會停。', '兩個只看其中一個，不用兩個都是 1。'),
+     ('單一 Format NSID／單一測試 NSID', '上面那個 bit 是 0 的時候，兩邊是同一個 namespace，測試就會停。', '格式化 7 號、測試也是 7 號，會停。格式化 8 號，就不在「一定要停」裡面。'),
+     ('FFFFFFFFh／Optional', '格式化全部，測試一定會停。只格式化一個，但是測試是測全部，有些情況停不停都可以。', 'Optional 是「可以停，也可以不停」。'))
 
 
-context(['base-device-self-test'], 'base', [338], 'selftest-capability', '從支援能力決定測試計畫',
-        '這份 Identify Controller 結構很長，本篇需要的是測試支援、同時執行限制與延伸測試時間；其他功能欄位不參與這次判讀。',
-        ('OACS.DSTS','Device Self-test 支援位元決定能否使用命令。','DSTS=0 時，不能因 LID 06h 有固定編號就假定能啟動測試。'),
-        ('DSTO.SDSO','指出 subsystem 的單一 Device Self-test 作業限制。','兩個控制器都支援命令，不等於可各自同時啟動一個作業；仍需確認共享的作業限制。'),
-        ('EDSTT','延伸測試完成時間以分鐘表示，供安排測試使用。','EDSTT=10 表示時間資訊是 10 分鐘；它不是目前完成百分比，也不能當作第 10 分鐘必定通過的保證。'))
-context(['base-device-self-test'], 'nvm', [111], 'selftest-flba', '把失敗位置連回有效旗標與 namespace 格式',
-        'NVM Figure 111 補上 Base 結果紀錄中 FLBA 的命令集語意。它不另外建立一份測試結果，必須回到同一筆 Base Figure 219 紀錄內判讀。',
-        ('VDINFO 的 FLBA Valid → FLBA bytes 23:16','有效旗標成立時，FLBA 才表示造成失敗的一個 logical block。','FLBA=123、有效旗標=0：不能採用 123。有效旗標=1：才可將它作為其中一個失敗位置。'),
-        ('NSID／LBA format／FLBA','NSID 確定儲存對象，格式決定該 LBA 代表多少資料；多個失敗區塊可能只回報其中之一。','每個 block 4096 bytes 時，LBA 123 的資料起點是 503808 bytes。這是 logical address 的換算，不是 NAND 實體頁地址。'))
-context(['base-namespace-management'], 'base', [36], 'command-set-selection', '確認目前啟用的命令集組合',
-        'CAP.CSS 回報控制器支援的命令集選擇方式，CC.CSS 是初始化時的選擇；Namespace Create 的 CSI 則指定這個新 namespace 的命令集。',
-        ('CAP.CSS／CC.CSS／Create CSI','先確認控制器支援與目前選擇，再決定建立資料如何解讀。','Create 的 CSI=00h 指 NVM Command Set；不能把 CSI 的 00h 當成 CC.CSS 的通用寫值。'))
-context(['base-namespace-management'], 'base', [139], 'controller-list', '清單選控制器，NSID 選儲存物件',
-        'Namespace Attachment 的資料指標連到 Controller List。清單中的識別碼與命令 NSID 各選一種對象，不能互換。',
-        ('NUMCIDS／Controller Identifier entries','NUMCIDS 是有效控制器項目數；每個 entry 保存一個 Controller Identifier。','NSID=7、NUMCIDS=2、清單為 3 和 5：對 namespace 7 改變它與控制器 3、5 的關係。'),
-        ('4096-byte 結構／DPTR／page boundary','傳輸緩衝區要符合 Attachment 對單頁資料的要求；不能只配置有效識別碼佔用的幾個 bytes 就忽略外框。','主機先準備完整清單及其對齊，再把 DPTR 指向它，而不是把第一個控制器編號填進 DPTR。'))
-context(['base-namespace-management'], 'base', [338], 'namespace-capability', '建立與還原前要先查的能力',
-        '這裡從 Identify Controller 取出 namespace 管理、預設配置還原及配置上限所需欄位。它們限制不同資源，不能拿一個數值代替全部能力檢查。',
-        ('OACS.NMS／RDNCS','前者回報 Namespace Management／Attachment 支援，後者回報還原預設 namespace 配置的能力。','能 Create 不代表任何控制器都能 Restore；還原前要另外確認 RDNCS。'),
-        ('MAXDNA／MAXCNA','MAXDNA 限制 domain 內合計的 namespace 附加數；MAXCNA 限制單一 I/O controller 的附加數。兩個非零上限分別檢查。','容量仍有剩餘但已達可附加數量上限時，不能只用剩餘 bytes 推論 Attach 會成功。'))
-context(['base-namespace-management'], 'base', [155,474], 'namespace-notices', '先啟用通知，再刷新正確的清單',
-        '通知指出哪一類資訊可能已改變；它不取代 Identify。Base Figure 474 選通知類別，Figure 155 說明事件所代表的變動。',
-        ('NAN bit 8／Attached Namespace Attribute Changed','啟用目前控制器的已附加 namespace 屬性變動通知。','收到事件後，依變動查 active namespace 清單或相關屬性；不能直接由事件數量推算新 NSID。'),
-        ('ANSAN bit 19／Allocated Namespace Attribute Changed','啟用已配置 namespace 屬性變動通知，關心的是配置集合。','Create 與 Attach 改變不同集合：CNS 10h 查 allocated，CNS 02h 查 active，查錯清單可能漏掉剛建立但尚未附加的物件。'))
-context(['base-boot-partitions'], 'base', [36,338], 'boot-capability', '有 Boot 讀取能力，不等於所有保護機制都支援',
-        'CAP.BPS 說控制器有沒有開機分割區。能不能用紀錄頁讀、支援哪一種鎖的管法，要另外查。multi-domain 說的是裝置怎麼組成，不是一種鎖的狀態。',
-        ('CAP.BPS／LID 15h 的 LSUPP','CAP.BPS 說有沒有開機分割區。能不能用紀錄頁 LID 15h 讀，看 Supported Log Pages 紀錄頁裡 LID 15h 那一項的 LSUPP（LID Supported）。','CAP.BPS=1 只保證有開機分割區；LID 15h 是選用的，要另外確認支援。'),
-        ('BPCAP','回報 Set Features 與 RPMB Boot 保護能力；啟用哪一個機制還要看目前控制狀態。','同時支援兩套機制時，不是把兩個解鎖命令都送一次；先確認現在由誰控制。'),
-        ('CTRATT.MDS／分割區共享關係','MDS=1 且分割區跨控制器共享，才形成這裡的 until-power-cycle 限制條件。','A、B 共享 BP0 的 multi-domain subsystem：不得把 BP0 設為 Write Locked Until Power Cycle；正常讀取 BP0 並未因此被禁止。'))
-context(['base-telemetry'], 'base', [338,491], 'telemetry-capability', '讓控制器支援與主機可理解的資料區一致',
-        'Identify 回報 Telemetry 與 Area 4 的能力，Host Behavior Support 則宣告主機是否能處理延伸資料區。兩邊條件配合後，Area 4 欄位才按適用規則使用。',
-        ('LPA：Telemetry 支援／DA4S','Telemetry 的基本支援與 Data Area 4 支援是不同能力。','能取得 LID 07h 不代表一定能取得 Area 4；先檢查 DA4S。'),
-        ('Host Behavior Support.ETDAS','主機以 ETDAS 宣告能理解延伸 Telemetry Data Area。','若控制器支援 Area 4 但主機未作相應宣告，不能直接使用 Area 4 大小推算應讀的最大範圍。'))
-context(['base-telemetry'], 'base', [151,152,155,474], 'telemetry-notice', '從資料可用事件走到紀錄讀取',
-        'Asynchronous Event Request 留下一筆等待事件的命令；完成資訊指出事件種類與要讀的 log，詳細資料仍在 Telemetry log 內。',
-        ('FID 0Bh.TLN bit 10／TCDA 0→1','TLN 決定當 Controller-Initiated Data Available 由 0 變成 1 時是否傳送 Telemetry Log Changed 事件。','停用 TLN 是停用該通知，不能據此認定沒有 Telemetry 資料。'),
-        ('AET／AEI／LID／EVNTSP','事件類型、事件資訊與 LID 共同辨認通知；EVNTSP 的解讀取決於事件種類。','收到指向 LID 08h 的通知後，去讀 TCDA、TCDGN 與資料範圍，不把 AER 的完成項目當成完整 capture。'))
-context(['base-sanitize'], 'base', [338], 'sanitize-capability', '方法支援、解除配置與清除保證分別檢查',
-        'SANICAP 的不同位元回答不同問題：能執行哪種方法、能否保留配置、以及是否支援更進一步的要求與回報。',
-        ('CES／BES／OWS','分別回報 Crypto Erase、Block Erase 與 Overwrite 支援。','主機選 SANACT 前，先檢查對應方法位元；不能只看到 SANICAP 非零便使用任意方法。'),
-        ('NDI／NODMMAS → NDAS／NODRM／估計時間','NDI 表示 No-Deallocate 是否被禁止；NODMMAS 補充不解除配置時是否還要修改媒體。','NDAS=1 且 NDI=1 時，NODRM 決定拒絕或以警告模式處理；若需要額外媒體修改，再使用對應時間欄位。'),
-        ('SPRRS／PREQ','支援 Purge Request and Reporting 時，PREQ 才按清除要求解讀。','SPRRS=1、PREQ=1，而作業未達 Purge 要求時，應依規格回報作業失敗；命令被接受不保證已達此要求。'))
-context(['base-sanitize'], 'base', [311], 'reservation-notification', '清除造成的存取狀態變動使用另一份 log',
-        'Reservation Notification 回報 reservation 相關事件。本篇引用它是為了解釋清除流程中的存取狀態變動；清除進度仍由 LID 81h 取得。',
-        ('Log Page Count／Notification Type／NSID','計數辨認通知紀錄，類型說明 reservation 變動，NSID 指向受影響對象。','通知中的 NSID=7 是要刷新存取狀態的 namespace，不表示 namespace 7 的 Sanitize 已完成 7%。'))
-context(['base-sanitize'], 'base', [312], 'sanitize-status', '把作業狀態、要求參數與時間估計接起來',
-        '同一份 log 同時保留狀態與補充資訊。讀取順序是目標、狀態、有效欄位、數值；不要從一個進度值直接跳到「資料已清除」的結論。',
-        ('SSTAT.SOS／SPROG','SOS 區分從未開始、完成、進行中、失敗及非預期解除配置。SPROG 依有效條件表示進度。','SOS=010b 仍可能處於 Media Verification 或 Post-Verification Deallocation，不能說清除後的完整流程已結束。'),
-        ('SSTAT.OPC／GDE／NDE／MVCNCLD／PRGD','OPC 是已完成覆寫次數；GDE 與 NDE 分別涉及 subsystem 與 namespace 資料狀態；MVCNCLD 記錄驗證是否取消；PRGD 在有效條件下回報 Purge 結果。','覆寫次數已達要求時，仍要讀 SOS 與後續狀態，不能只靠 OPC 宣告回到 Idle。'),
-        ('SCDW10','保存啟動相關作業的命令 CDW10，讓狀態與 SANACT、NDAS、EMVS 等原始要求對得上。','先前選 Overwrite 時才把 OPC 當覆寫 pass 數；不要用 Crypto Erase 的紀錄解釋它。'),
-        ('ETO／ETBE／ETCE／ETODMM／ETBENMM／ETCENMM／ETPVDS','時間以秒表示；依方法、NDAS 與 NODMMAS 選欄位，驗證後解除配置另有估計。ETO 以 16 passes 為基礎。','FFFFFFFFh 表示未回報時間，不能換算成數十年的剩餘等待；估計也不取代實際完成狀態。'),
-        ('SSI.SANS／FAILS／VERS','支援驗證狀態資訊時，SANS 回報目前狀態；FAILS 在 SOS 指出失敗時補充失敗發生的狀態。','SANS 與 FAILS 的數字可能不同，因為前者是現在，後者是失敗發生時。'),
-        ('MNSOIP／STNSID','MNSOIP 是允許同時執行的 namespace sanitize 作業數上限；STNSID 確認此次查詢目標。','MNSOIP=4 不表示現在有 4 個作業。查 subsystem 時 STNSID=0；查 namespace 時 STNSID 回應要求的 NSID。'))
-context(['base-sanitize'], 'base', [451,452,453,454,492], 'sanitize-options', '每個選項會在哪一階段改變結果',
-        'SANACT 先決定動作，再判斷其他位元是否適用。Sanitize Namespace 的欄位集合較小，不能複製整份 subsystem 命令參數而不檢查。',
-        ('SANACT／AUSE','SANACT 選方法或控制動作；AUSE 決定失敗後的受限處理路徑。','同樣的 Block Erase，AUSE 選擇不同會走向不同失敗狀態；它不改變方法本身。'),
-        ('OWPASS bits 7:4／OIPBP／OVRPAT','OWPASS=0 表示 16 passes，其餘非零編碼直接表示 pass 數；OIPBP=1 還要依總 pass 數的奇偶決定第一遍樣式。','要求 2 passes、樣式 00000000h、反相=1：第一遍 FFFFFFFFh，第二遍 00000000h，最後一遍回到指定樣式。'),
-        ('PREQ／SPRRS','PREQ 提出 Purge 要求；SPRRS=0 時該位元為保留位元。','SPRRS=1 且 PREQ=1，若未達規定的 Purge 保證，作業應失敗；不能只靠讀回零來替代這項判斷。'),
-        ('NDAS／SANICAP.NDI／FID 17h.NODRM','只有 NDI=1 且要求 NDAS=1 時，NODRM 才決定該衝突的回應。','NODRM=0：Invalid Field in Command；NODRM=1：處理命令，成功時 SOS=100b，告知仍發生解除配置。NDI=0 時 NODRM 不影響行為。'),
-        ('EMVS／GDE／後續狀態','EMVS 要求在 sanitize processing 成功後進入 Media Verification；它是要求值，GDE 與狀態是結果資訊。','EMVS=1 不能直接當成現在已進入驗證，仍需查詢 SANS。'),
-        ('PMR enabled／pending firmware activation／controller suspended','這些條件可能阻止開始 subsystem Sanitize，各自有命令專屬狀態。','PMR 尚啟用與韌體待 reset 是不同原因；後者還需分辨所要求的 reset 類型。'))
+context(['base-device-self-test'], 'base', [338], 'selftest-capability', '做測試之前先看這三個',
+     '控制器的自我介紹很長，做自我測試只要看這幾格。',
+     ('OACS.DSTS', '支不支援自我測試。', '規格裡有這個命令，不代表你的裝置有。'),
+     ('DSTO.SDSO', '是不是整顆同時只能做一個測試。', '有兩個控制器，也可能只能有一個在測。'),
+     ('EDSTT', '長測試大概要多久，單位是分鐘。', '寫 10 是大概 10 分鐘，不是做了 10%，也不保證 10 分鐘後會通過。'))
+context(['base-device-self-test'], 'nvm', [111], 'selftest-flba', '哪一個 block 出錯了',
+     '這一格是 NVM 命令集補充的，要和 Base Figure 219 的同一筆結果一起看。',
+     ('VDINFO 的 FLBA Valid → FLBA bytes 23:16', '先看這一格能不能看，再看是第幾個 block。', '寫著 123，但是前面說不能看，就不要用它。能看的話，也只是其中一個壞掉的。'),
+     ('NSID／LBA format／FLBA', '哪個 namespace、一個 block 多大、第幾個。', '一個 4096 bytes，第 123 個就從第 503,808 個 byte 開始（我算的例子）。這不是晶片上的位置。'))
+context(['base-namespace-management'], 'base', [36], 'command-set-selection', '用哪一套命令集',
+     '控制器說支援哪些，主機在啟用前選好，建立 namespace 時再說這一個用哪一套。',
+     ('CAP.CSS／CC.CSS／Create CSI', '支援哪些、選了哪一種、這個 namespace 用哪一套。', '建立時填 0 是 NVM 命令集。和 CC 裡的 0 意思不同，不能互相照抄。'))
+context(['base-namespace-management'], 'base', [139], 'controller-list', '要接到哪些控制器，寫成一張清單',
+     '命令裡寫 namespace 的編號，清單裡寫控制器的編號，不要填反。',
+     ('NUMCIDS／Controller Identifier entries', '有幾個，後面一個一個列。', '命令寫 7，清單寫 2 個：3 和 5。意思是把 7 號 namespace 接到 3 號和 5 號控制器。'),
+     ('4096-byte 結構／DPTR／page boundary', '清單固定是 4096 bytes，要準備一整份，也要照規定對齊。', 'DPTR 填的是清單放在哪裡，不是控制器的編號。'))
+context(['base-namespace-management'], 'base', [338], 'namespace-capability', '建立之前先看能力',
+     '能不能建立、能不能恢復成出廠、最多可以接幾個，都要先問。',
+     ('OACS.NMS／RDNCS', '能不能建立和接上，還有能不能恢復成出廠的安排。', '可以建立，不代表可以恢復。'),
+     ('MAXDNA／MAXCNA', '整個 domain 一共可以接幾次，還有一個控制器最多接幾個。兩個都要看，寫 0 是沒有說上限。', '空間還有很多，但是個數到了上限，一樣接不上。'))
+context(['base-namespace-management'], 'base', [155,474], 'namespace-notices', 'namespace 變了，怎麼知道',
+     '先打開通知。收到之後要自己再問一次，通知不會說新的內容是什麼。',
+     ('NAN bit 8／Attached Namespace Attribute Changed', '已經接上的 namespace 有變，要不要通知。', '收到通知，再去讀清單，看是哪一個變了。'),
+     ('ANSAN bit 19／Allocated Namespace Attribute Changed', '已經建立的 namespace 有變，要不要通知，不管有沒有接上。', '剛建立、還沒接上的，要用 CNS 10h 才看得到。用 CNS 02h 只看得到接上的。'))
+context(['base-boot-partitions'], 'base', [36,338], 'boot-capability', '有開機分割區，不代表每一種功能都有',
+     '有沒有開機分割區、能不能用紀錄讀、可以用哪一種鎖，是三件事，要分開查。',
+     ('CAP.BPS／LID 15h 的 LSUPP', '有沒有開機分割區，還有能不能用 LID 15h 這份紀錄來讀。', '前一個是 1，後一個還是可能沒有。'),
+     ('BPCAP', '支援哪一種鎖的管法：一般設定，或是 RPMB。', '兩種都支援時，要先看現在是誰在管，不是兩邊都送一次解鎖。'),
+     ('CTRATT.MDS／分割區共享關係', '裝置分成好幾個 domain，而且分割區由好幾個控制器共用，就不能用「鎖到斷電」。', '不能用的只有那一種鎖，要讀還是可以讀。'))
+context(['base-telemetry'], 'base', [338,491], 'telemetry-capability', '第四個範圍要兩邊都說可以',
+     '除錯資料的第四個範圍是後來才加的。裝置要支援，主機也要說看得懂，才會用到。',
+     ('LPA：Telemetry 支援／DA4S', '有沒有除錯資料，還有有沒有第四個範圍。', '讀得到紀錄，不代表有第四個範圍。'),
+     ('Host Behavior Support.ETDAS', '主機說：我看得懂第四個範圍。', '主機沒有先說，就不能照第四個範圍的大小去讀。'))
+context(['base-telemetry'], 'base', [151,152,155,474], 'telemetry-notice', '裝置怎麼告訴你有新的除錯資料',
+     '主機先放一個「有事再回答」的命令。裝置有新資料時，它才會回來，告訴你去讀哪份紀錄。',
+     ('FID 0Bh.TLN bit 10／TCDA 0→1', '要不要在資料從沒有變成有的時候通知。', '沒有打開通知，不代表沒有資料，還是可以自己去看。'),
+     ('AET／AEI／LID／EVNTSP', '哪一類、哪一件事、去讀哪份紀錄、補充資料。', '看到 LID 是 08h，就去讀那份紀錄，資料不在通知裡面。'))
+context(['base-sanitize'], 'base', [338], 'sanitize-capability', '裝置會哪幾種清除方法',
+     '每個 bit 說一件事：會不會這種方法、能不能不要還給裝置、能不能回報達到 Purge。',
+     ('CES／BES／OWS', '會不會丟掉金鑰、會不會抹掉、會不會覆寫。', '只有其中一個是 1，就只能用那一種。'),
+     ('NDI／NODMMAS → NDAS／NODRM／估計時間', '前面說裝置能不能「清完不還」、這樣做要不要多動一次媒體；後面是主機的要求，和做不到時怎麼辦。', '要求清完不還，但裝置做不到，就看 NODRM 決定要拒絕，還是照做但給警告。需要多動一次媒體的話，要看另外的估計時間。'),
+     ('SPRRS／PREQ', '支不支援「回報有沒有達到 Purge」，還有主機要不要這樣要求。', '要求了卻沒有達到，就要算失敗。命令被接受，不代表已經達到。'))
+context(['base-sanitize'], 'base', [311], 'reservation-notification', '「保留」有變化的通知，是另一份紀錄',
+     '清除可能會影響別台主機的保留。那份紀錄說的是保留，清到哪裡要看 LID 81h。',
+     ('Log Page Count／Notification Type／NSID', '第幾則、哪一種變化、哪一個 namespace。', '編號寫 7，是 7 號的保留有變，不是清了 7%。'))
+context(['base-sanitize'], 'base', [312], 'sanitize-status', '清除的紀錄，怎麼一格一格看',
+     '先看說的是誰，再看結果，然後看哪些格子可以用，最後才看數字。',
+     ('SSTAT.SOS／SPROG', '結果有幾種：沒做過、成功、做到一半、失敗、成功但是空間被還給裝置了。後面是進度。', '「做到一半」也可能是停在檢查，或是檢查完在整理空間，不一定還在清。'),
+     ('SSTAT.OPC／GDE／NDE／MVCNCLD／PRGD', '覆寫了幾次、整顆有沒有再寫過資料、這個 namespace 有沒有再寫過、檢查有沒有被取消、有沒有達到 Purge。', '覆寫次數做完了，也要看結果，後面可能還有事。'),
+     ('SCDW10', '當初下的命令原樣留著，可以對照用了哪一種方法和選項。', '不是用覆寫的話，「覆寫了幾次」就不用看。'),
+     ('ETO／ETBE／ETCE／ETODMM／ETBENMM／ETCENMM／ETPVDS', '各種方法大概要幾秒。清完不還給裝置的，有另外的時間；檢查完整理空間，也有一個。覆寫的是以 16 次來算。', '全部是 F，是沒有說，不是要等一百多年。'),
+     ('SSI.SANS／FAILS／VERS', '現在在哪一個狀態、失敗的時候是在哪一個狀態、有沒有支援檢查。', '現在是「失敗」，失敗發生在「清除中」，兩格不同是正常的。'),
+     ('MNSOIP／STNSID', '最多可以同時清幾個 namespace，還有這份紀錄說的是誰。', '寫 4，不是現在有 4 個在清。問整顆的時候，後一格是 0。'))
+context(['base-sanitize'], 'base', [451,452,453,454,492], 'sanitize-options', '下清除命令時的選項',
+     '先選方法，再看其他選項有沒有用。只清一個 namespace 的命令，選項比較少，不能照抄。',
+     ('SANACT／AUSE', '用什麼方法，還有失敗之後可不可以直接離開。', '方法一樣，後面這個選得不同，失敗之後能做的事就不同。'),
+     ('OWPASS bits 7:4／OIPBP／OVRPAT', '寫幾次（0 是 16 次）、每次要不要反過來、寫什麼。', '寫 2 次、每次反過來、內容是 0。第一次全部寫 1，第二次才是 0，最後一次一定是你指定的。'),
+     ('PREQ／SPRRS', '要求回報有沒有達到 Purge，還有裝置支不支援。不支援的話，這個 bit 保留。', '沒有達到就要算失敗，不能只看讀起來是 0。'),
+     ('NDAS／SANICAP.NDI／FID 17h.NODRM', '要求清完不還、裝置做不到、做不到時怎麼辦。三個要一起看。', 'NODRM 是 0，直接拒絕（Invalid Field in Command）。是 1，照做，成功時 SOS 是 100b，告訴你空間還是被還了。裝置做得到的話，NODRM 就沒有影響。'),
+     ('EMVS／GDE／後續狀態', '要求清完停下來檢查；後面兩個是結果。', '要求了，不代表現在已經停在檢查，要看 SANS。'),
+     ('PMR enabled／pending firmware activation／controller suspended', '有這些情況，清整顆就不能開始，每一種有自己的錯誤。', '持久記憶區要先關掉。韌體在等重設的話，要先看它要的是哪一種重設。'))
 
-context(['base-sanitize'], 'base', [772,773,775,777], 'sanitize-entry-failure', '先選處理模式，再理解失敗後可走的路',
-        '總狀態圖的箭頭代號要對回 transition 表。AUSE 決定 restricted 或 unrestricted 路徑；Idle 是狀態，不是每一種情況下都代表最近一次清除成功。',
-        ('A1／B1：Idle → Processing','AUSE=0 走 Restricted Processing，AUSE=1 走 Unrestricted Processing；開始時 SPROG 清為 0，MVCNCLD 清為 0。','同樣的方法可以走不同完成模式；先前進度 80% 不能延用到新作業。'),
-        ('A2：Restricted Failure → Restricted Processing','失敗後要以 AUSE=0 開始後續清除，不能用 Exit Failure Mode 直接回 Idle，也不能改成 AUSE=1 迴避限制。','受限失敗後送 Exit Failure Mode，依目標得到 Sanitize Failed 或 Sanitize Namespace Failed。'),
-        ('A3／B2：Unrestricted Failure → Processing','可用 AUSE=0 重新進入 Restricted Processing，或 AUSE=1 進入 Unrestricted Processing。','選 A3 是重新開始受限模式的清除，不表示上一次資料已被成功清除。'),
-        ('E：Unrestricted Failure → Idle','Exit Failure Mode 可以讓狀態回 Idle，命令成功表示完成這項退出動作。','因此只讀 SANS=Idle 不足以證明 sanitize 成功；還要讀 SOS 的最近作業結果。'))
-context(['base-sanitize'], 'base', [774,776], 'sanitize-processing-exit', '處理結束後，成功、失敗與驗證分三條路',
-        'Restricted 與 Unrestricted Processing 的成功分支使用相同的 EMVS／MVCNCLD 條件；失敗時才分別進入不同的 Failure state。',
-        ('C1／C2 → Idle','處理成功且 EMVS=0，或 EMVS=1 但 MVCNCLD=1 且要求的解除配置成功完成時，回到 Idle。','原本要求驗證但後來被取消，不能省略解除配置條件就直接宣告回 Idle。'),
-        ('F1／F2 → Media Verification','處理成功、EMVS=1 且 MVCNCLD=0，才進入驗證。','兩個條件要一起成立：只看命令 EMVS=1，仍不知道驗證是否被後續事件取消。'),
-        ('D1／D2 → Failure；SSI.FAILS','處理失敗時，依原模式進入 Restricted 或 Unrestricted Failure；FAILS 分別記 1h 或 3h，指出失敗發生在 processing。','目前 SANS 是 Failure，但 FAILS 是 Processing，這是目前狀態與失敗來源的差別。'),
-        ('GDE／NDE／SANS／事件通知','成功轉移依 subsystem 或 namespace 目標更新相應 log 與資料狀態，並傳送相應完成或進入驗證事件。','清除單一 namespace 不能直接把其他 namespace 的 NDE 一起當成已更新。'))
-context(['base-sanitize'], 'base', [778,779], 'sanitize-verification-exit', '驗證結束後，還有解除配置的完成點',
-        'Media Verification 允許依命令集規則讀取來驗證清除。離開此狀態後，必須追蹤 Post-Verification Deallocation，不能將退出驗證命令的成功回覆當成所有後續工作完成。',
-        ('G：Media Verification → Post-Verification Deallocation','指定目標的 Exit Media Verification、適用的 NVM Subsystem Reset／transport reset，或使驗證無法繼續的組態變動都可能觸發此轉移。','namespace 目標要檢查被 reset 的控制器與該 namespace 的附加關係，不能將任何控制器 reset 一概視為同一條件。'),
-        ('SPROG／MVCNCLD','轉入後續解除配置時 SPROG 清為 0；適用的 reset 或組態變動也會設 MVCNCLD。','進度從先前數值回到 0，可能是開始新階段；先讀 SANS，再判斷是不是同一階段倒退。'),
-        ('H → Idle','成功解除配置該目標中所有已配置的 user-data media 後才回 Idle。','只收到 Exit Media Verification 的成功 CQE，仍需等待這個背景階段的結果。'),
-        ('I1／I2 → Failure','解除配置失敗時，依啟動作業的 AUSE=0 或 1 分別回 Restricted 或 Unrestricted Failure。','同樣是後續解除配置失敗，允許的退出／重試路徑仍由原本模式決定；不能隨意選較寬鬆的 failure state。'))
+context(['base-sanitize'], 'base', [772,773,775,777], 'sanitize-entry-failure', '開始清除，和失敗之後',
+     '圖上的線都有代號，要對照表看。回到「閒著」，不一定是清除成功。',
+     ('A1／B1：Idle → Processing', '走嚴格的路，或走寬鬆的路，看 AUSE。開始的時候，進度和「檢查被取消」都歸零。', '上次做到 80%，這次還是從 0 開始。'),
+     ('A2：Restricted Failure → Restricted Processing', '嚴格的路失敗了，只能用嚴格的方式再清一次。', '想直接離開，會回 Sanitize Failed，或 Sanitize Namespace Failed。改成寬鬆的也不行。'),
+     ('A3／B2：Unrestricted Failure → Processing', '寬鬆的路失敗了，可以選嚴格的或寬鬆的，再清一次。', '選哪一條，都是重新開始，不是上次成功了。'),
+     ('E：Unrestricted Failure → Idle', '也可以直接離開，回到「閒著」。', '命令成功，是離開成功。清除成不成功，要看 SOS。'))
+context(['base-sanitize'], 'base', [774,776], 'sanitize-processing-exit', '清完之後，往哪裡走',
+     '成功的走法，嚴格和寬鬆一樣。失敗了，才分成兩邊。',
+     ('C1／C2 → Idle', '沒有要求檢查，清完就結束。有要求檢查、但是被取消了，要等空間也還給裝置，才算結束。', '檢查被取消，不是馬上就結束。'),
+     ('F1／F2 → Media Verification', '有要求檢查，而且沒有被取消，才會停下來。', '兩個條件都要成立，只看當初有沒有要求是不夠的。'),
+     ('D1／D2 → Failure；SSI.FAILS', '清除失敗，看當初走哪條路，就到哪一種失敗。FAILS 會寫 1 或 3，表示是在清除中失敗的。', '現在是「失敗」，FAILS 寫的是「在哪裡失敗」，兩個意思不同。'),
+     ('GDE／NDE／SANS／事件通知', '成功之後，更新紀錄，也發通知。清整顆和清一個 namespace，更新的地方不同。', '清了 1 號，不會連 2 號的紀錄也一起更新。'))
+context(['base-sanitize'], 'base', [778,779], 'sanitize-verification-exit', '檢查完，還有最後一步',
+     '停下來檢查時，主機可以照規定去讀。離開之後，裝置還要整理空間，這一步做完才真的結束。',
+     ('G：Media Verification → Post-Verification Deallocation', '主機叫它離開、某些重設、或是裝置的組成變了沒辦法再檢查，都會離開。', '只清一個 namespace 時，要看被重設的控制器有沒有接著它，不是任何重設都算。'),
+     ('SPROG／MVCNCLD', '進入最後一步時，進度會歸零。如果是因為重設或組成改變而離開，還會記下「檢查被取消」。', '進度變回 0，是換到下一步，不是倒退。'),
+     ('H → Idle', '這個目標的空間全部還給裝置，才回到「閒著」。', '叫它離開檢查，回答成功，還要再等這一步做完。'),
+     ('I1／I2 → Failure', '最後一步失敗，也看當初走哪條路，到哪一種失敗。', '當初走嚴格的，這時候也只能照嚴格的規定做。'))
 
-context(['base-namespace-management'], 'nvm', [123,127,134], 'namespace-payload', '把建立資料、格式能力與資源配置逐項配對',
-        'NVM Figure 134 列出主機在 Create 時提出的設定；Figure 123 與 Figure 127 提供欄位語意及格式能力。這些結構需要對照閱讀，但不是三份可以相加的建立 buffer。',
-        ('NSZE／NCAP／FLBAS／NSFEAT.THINP','FLBAS 選格式，所以容量值必須乘所選格式的資料 bytes；THINP 等能力影響容量要求。NUSE 是查詢到的使用量，不由此 Create payload 指定。','NSZE=250、4 KiB/block 是 1000 KiB；換成 512-byte 格式後，不能繼續沿用同一 byte 容量結論。'),
-        ('DPS／LBAFEE／LBSTM／Storage Tag Masking Level','DPS 選保護配置，LBAFEE 決定進階格式是否可用；LBSTM 必須符合允許遮罩與層級限制。','32b／64b Guard 或帶非零 STS 的 16b Guard 建立要求，若 LBAFEE 未設 1，回 Invalid Namespace or Format；遮罩要求不符則是 Invalid Field in Command。'),
-        ('NMIC／ANAGRPID／NVMSETID／ENDGID','共享能力與資源歸屬要配合支援條件。後三者填 0 表示由控制器決定，未支援對應功能時忽略。','ENDGID 還決定要檢查哪個 Endurance Group 的 FDP 狀態；FDP 啟用時不支援 NVM Sets。'),
-        ('NPHNDLS／Placement Handle List','FDP 啟用時，非零 NPHNDLS 不得超過支援 RUH 數或 128；清單值需在範圍內、不得重複。','支援 4 個 RUH 時，2 筆清單 [1,3] 數量及範圍符合這兩項要求；[1,1] 重複、[1,4] 超出索引範圍，仍須另檢查資源占用與格式。'),
-        ('NPHNDLS=0／控制器選定的 RUH','首次此類配置由控制器選未被非零清單 namespace 使用的 RUH；既有 NPHNDLS=0 namespaces 則依規則共享同一個 RUH。','0 不是沒有 handle。主機後來提出非零清單時，也不能占用這個由控制器為零清單配置保留的 RUH。'),
-        ('共享 RUH／Format Index／Reserved','共享 RUH 的 namespaces 必須使用相同 user-data Format Index；FDP 未啟用時依表註作保留欄位處理，不能把控制器忽略欄位理解成主機可以填任意值。','RUH 已由 Format Index 2 的 namespace 使用，新 namespace 指定 Format Index 3 卻共用它，會是 Invalid Format。'))
-context(['base-namespace-management'], 'nvm', [132,133], 'namespace-granularity', '先選描述子，再用 bytes 比較粒度',
-        '粒度清單回答特定格式偏好的配置步幅。NGA.GDM 決定格式到描述子的對應，ND 決定有效數量，NSG 與 NCG 才提供 size、capacity 的 byte 粒度。',
-        ('NGA.GDM／ND／Format Index','GDM=0 時 descriptor 0 適用全部格式且 ND=0；GDM=1 時，描述子 index 對應同一 Format Index。ND 是數量減 1。','GDM=1、ND=3 表示 4 個有效描述子；使用 Format Index 2 時讀 descriptor 2，而非挑最大的粒度。'),
-        ('LBAFEE／16 或 64 個描述子','Host Behavior Support 的延伸格式宣告決定最多回報 16 或 64 個粒度描述子；清單後方未用項目不代表更多有效格式。','即使傳輸 buffer 足夠長，也不能越過 ND 所界定的有效項目使用數值。'),
-        ('NSG／NCG／0h','NSG 用於 size、NCG 用於 capacity，單位都是 bytes；0h 表示未回報粒度。','NSZE=1000、4 KiB/block 得到 4000 KiB，不是 1 MiB 的整數倍；此差異是配置效率提示，不是單獨拒絕有效 Create 的理由。'))
+context(['base-namespace-management'], 'nvm', [123,127,134], 'namespace-payload', '建立 namespace 的要求單，一格一格看',
+     '要填的在 Figure 134，每一格是什麼意思在 Figure 123，保護資訊的選擇在 Figure 127。三張要對照看，但只送一份要求單。',
+     ('NSZE／NCAP／FLBAS／NSFEAT.THINP', '多大、最多用多少、哪一種格式，還有能不能大小和容量不同。現在用了多少（NUSE）不用填。', '填 250，4 KiB 的格式是 1000 KiB。換成 512 bytes 的格式，就只剩 125 KiB。'),
+     ('DPS／LBAFEE／LBSTM／Storage Tag Masking Level', '哪一種保護、主機有沒有說看得懂新格式、標籤要看哪幾個 bit、裝置准許到什麼程度。', '用比較長的檢查碼，或最短的檢查碼但有 Storage Tag，主機卻沒有先說看得懂，會回 Invalid Namespace or Format。標籤的 bit 填得不合規定，是 Invalid Field in Command。'),
+     ('NMIC／ANAGRPID／NVMSETID／ENDGID', '能不能給好幾個控制器用，還有放在哪一組。後面三個填 0，是讓裝置決定；裝置沒有那個功能，就不看。', 'ENDGID 也決定要看哪一群有沒有打開 FDP。打開的話，就不能用 NVM Set。'),
+     ('NPHNDLS／Placement Handle List', '要用幾個放置編號，每一個對到裝置的哪一個。不能超過裝置有的，也不能超過 128，而且不能重複。', '裝置有 4 個，編號是 0 到 3。填 1 和 3 可以；填 1 和 1 重複了；填 1 和 4 超出範圍。還要看有沒有被別人占用。'),
+     ('NPHNDLS=0／控制器選定的 RUH', '填 0 是讓裝置選。它會選一個別人沒有指定的，之後填 0 的 namespace 都一起用那一個。', '填 0 不是不用。後來的人自己指定時，也不能搶那一個。'),
+     ('共享 RUH／Format Index／Reserved', '共用同一個的 namespace，格式要一樣。沒有打開 FDP 時，這幾格是保留的，要填 0。', '第一個用格式 2，第二個想用格式 3 又要共用，會回 Invalid Format。'))
+context(['base-namespace-management'], 'nvm', [132,133], 'namespace-granularity', '做成多大比較不浪費',
+     '裝置會說它喜歡的倍數。先找到你的格式要看哪一筆，再把大小換成 bytes 來比。',
+     ('NGA.GDM／ND／Format Index', '全部格式共用一筆，還是每種格式各一筆；一共有幾筆（少寫 1）；你用第幾種格式。', '各有一筆、一共 4 筆。用格式 2，就看第 2 筆，不是挑最大的。'),
+     ('LBAFEE／16 或 64 個描述子', '主機說看得懂新格式，最多 64 筆；沒有說，最多 16 筆。', '後面沒有用到的不要看，照前面寫的筆數就好。'),
+     ('NSG／NCG／0h', '建議的大小和建議的容量，都是 bytes。寫 0 是沒有說。', '1000 個 4 KiB 的 block 是 4000 KiB，不是 1 MiB 的倍數。這只是建議，不會只因為這樣就失敗。'))
 
-context(['base-hmb-emulation'], 'base', [338], 'hmb-capability', '記憶體建議、最小要求與描述子限制',
-        'Identify 提供主機規劃 HMB 所需的大小與描述子限制；AVSCC 與 ICSVSCC 則是本篇另一主題的廠商命令格式能力，不能當成 HMB 啟用條件。',
-        ('HMPRE／HMMIN','偏好與最小容量使用固定 4 KiB 單位；實際 HSIZE 使用 CC.MPS 指定的頁大小。','HMPRE=64 是 256 KiB；若 page 是 8 KiB，提供同樣容量的 HSIZE 是 32。'),
-        ('HMMINDS／HMMAXD','分別限制描述子所描述區域的最小大小與清單描述子數量；仍需按各欄位的零值及有效性規則使用。','總容量已達要求，但被切成過多小區域，仍可能不符合描述子限制。'),
-        ('CTRATT.HMBR／HMNARE／HMNAR','能力決定是否支援 non-operational 狀態下的 HMB 存取限制；設定政策與目前限制狀態分別觀察。','能力存在不等於目前限制已生效；也不能把主機發起的 Admin 作業與控制器自主活動混為一類。'),
-        ('AVSCC.VSCF／ICSVSCC.SNVSCF','分別描述 Admin 與 I/O 廠商命令採用的格式約定。','先辨認命令種類和支援格式，再使用對應長度欄位；不能因 Admin 有標準格式就推論 I/O 廠商命令相同。'))
-context(['base-power-features'], 'base', [338], 'power-capability', '從可選狀態數到可設定的熱管理範圍',
-        '讀 Power State Descriptor 前，先由 Identify 確認狀態數、自動轉移支援與熱管理能力；這些欄位負責告訴主機後面哪些設定有意義。',
-        ('NPSS／APSTA','NPSS 是支援狀態數減 1；APSTA 回報 APST 能力。','NPSS=3 表示 PS0–PS3 共 4 個狀態，但仍要看每個描述子的 NOPS，才能知道哪些可以當 ITPS。'),
-        ('HCTMA／MNTMT／MXTMT','HCTMA 回報 HCTM 支援，最小與最大溫度界定可設定的門檻，單位是 Kelvin。','設定 TMT1、TMT2 前先確認它們在此範圍內，再檢查相對順序及停用值規則。'),
-        ('WCTEMP／溫度事件門檻','警告複合溫度資訊與主機設定的事件／管理門檻用途不同。','不要把 WCTEMP 原值直接當成全部感測器的 TMT1；先確定要控制或觀察哪一項。'),
-        ('RTD3E／RTD3R','分別提供進入 RTD3 與恢復所需的預估延遲資訊；不等於某個 NVMe PS 的 ENLAT／EXLAT。','考慮移除主要電源時，比較兩段延遲與預期閒置時間；不能把 D3cold 當成 PS3 的別名。'))
-context(['base-admin-fw-logs'], 'base', [338], 'firmware-capability', '把更新策略連到裝置實際提供的能力',
-        '規劃更新時要一起查可用 slot、更新粒度與啟用方式。版本字串只描述目前回報的版本，不能代替能力檢查。',
-        ('FR／FRMW.NOFS／FFSRO／FAWR','FR 是版本資訊；NOFS 是 slot 數，FFSRO 說明第一個 slot 的唯讀性，FAWR 描述不需 reset 的啟用能力。','有多個 slot 不表示第一個一定可覆寫，也不保證任意映像都能立即啟用。'),
-        ('FWUG／MDTS／MTFA','更新粒度、最大傳輸量與最大啟用時間涉及不同階段。','分段大小先受傳輸與粒度限制；不能把啟用時間 MTFA 拿來算 Download 每段 bytes。'),
-        ('MDS／DID／SMUD／MPTFAWR','多 domain 的識別、同步更新支援及多次更新後啟用的相關能力，決定是否需要協調多個控制器。','存在多個 domain 時，不能只由其中一個 controller 的版本回報推論整個 subsystem 已同步完成更新。'))
-context(['base-admin-fw-logs'], 'base', [155,474], 'firmware-notice', '啟用通知提醒主機觀察版本切換',
-        'FID 0Bh 的 Firmware Activation Notices 控制對應通知，事件代表韌體啟用正在開始；目前 active slot 與版本仍需由 LID 03h 重新確認。',
-        ('FAN bit 9／Firmware Activation Starting','啟用相應通知後，適用事件告知主機啟用活動開始。','收到事件並不代表新的 firmware 已完成所有必要的 reset 或切換，仍需沿啟用流程查看。'))
-context(['base-admin-fw-logs'], 'base', [347,348], 'firmware-uuid', '查詢 log 時，UUID 的清單位置與值分開',
-        '需要 UUID 選擇的命令，以 UIDX 選 Identify 回傳的清單項目；UUID List 與其中的 Entry 結構共同定義這個對應。',
-        ('UIDX／UUID List Entry／IDASSOC／UUID','索引選項目，識別關聯指出項目的用途，128-bit UUID 是項目所保存的識別值。','UIDX=2 不等於 UUID=2；應找到該項目的完整 UUID 與關聯，再決定是否適用本次查詢。'))
-context(['base-boot-partitions'], 'base', [187,188,189,190,191,192,193], 'boot-update-fields', '從下載片段走到指定 Boot Partition',
-        '這裡只使用 Firmware Download／Commit 與 Boot 更新有關的分支。下載的來源記憶體、完整映像中的位置、目標分割區與啟用選擇是不同座標。',
-        ('DPTR／NUMD／OFST','資料指標指本次主機 buffer；NUMD 是傳輸 Dword 數減 1；OFST 是完整映像中的 Dword 位移。','傳 4096 bytes 用 NUMD=1023，接續下一段的 OFST 增加 1024。'),
-        ('CA=110b／BPID','將下載內容替換指定 Boot Partition 的內容，仍需滿足寫入保護、映像與下載順序等要求。','BPID=1 選 BP1；若它仍受寫入保護，不能因 Download 成功就推論 BP1 已被改寫。'),
-        ('CA=111b／BPID／ABPID','選 active Boot Partition 是另一個 Commit 動作，與替換內容分開。','先替換 BP1 再選它為 active；讀回 ABPID 確认啟用選擇，與讀回映像核對內容是不同觀察。'),
-        ('MUD／命令專屬狀態','完成資訊需按動作與能力判讀；Boot Partition Write Prohibited、Invalid Firmware Image 與下載 Overlapping Range 分別針對不同條件。','同樣未完成預期更新，可能是分割區保護、映像驗證或傳輸範圍問題，不能全歸為「映像壞掉」。'))
-context(['base-sanitize'], 'base', [151,152,156], 'sanitize-events', '事件引導主機讀取作業的詳細狀態',
-        'Asynchronous Event 的完成資訊指出事件種類與相關 log；Sanitize Status 才提供目標、作業狀態與原始要求等內容。',
-        ('AET／AEI／LID／EVNTSP','事件類別、事件資訊及 log identifier 一起指向相應結果；事件專屬資訊依該種類定義讀取。','收到清除相關事件後，先確認所指目標及 LID 81h 的狀態，不從 AER 的 Successful Completion 直接推論清除成功。'),
-        ('Operation Completed／Unexpected Deallocation／Entered Media Verification','這三種事件區分作業結束、非預期解除配置及進入驗證階段。','Entered Media Verification 代表接下來可依規則驗證，與已回到 Idle 的完成通知不同。'))
-context(['nvm-command-set-1.3'], 'base', [338], 'nvm-capability', '由共同 Identify 結構查 NVM 操作的前提',
-        'Base Identify Controller 提供跨命令使用的能力與限制；NVM 命令集的 Identify 結構再補上格式與命令專屬能力。兩份資料需要按同一控制器配對。',
-        ('ONCS','各位元回報特定選用 NVM 命令或功能的支援，應按所選操作檢查相應位元。','Compare 支援不能替代 Copy 支援；不能只看 ONCS 非零就使用所有選用命令。'),
-        ('MDTS／CAP.MPSMIN','非零 MDTS 以最小 memory page 大小為基礎計算最大傳輸量，與 namespace 的 LBA 大小不同。','MDTS=5、最小 page=4096 bytes，最大傳輸量是 4096×2^5=128 KiB；再換成所選格式的 blocks。'),
-        ('CTRATT／SANICAP','前者提供控制器屬性，後者提供清除方法及相關能力；命令專屬設定要沿對應位元分支確認。','準備 Crypto Erase 時查 CES，再依目標與後續要求檢查其餘條件；不由支援 Block Erase 推論其他方法。'))
+context(['base-hmb-emulation'], 'base', [338], 'hmb-capability', '要借多少記憶體給裝置',
+     '裝置會說希望借多少、最少要多少、一段至少多大、最多幾段。',
+     ('HMPRE／HMMIN', '希望借多少、最少要多少，固定用 4 KiB 來算。真正借的時候，是用你選的頁大小算。', '寫 64 是 256 KiB。頁大小是 8 KiB 的話，要填 32。'),
+     ('HMMINDS／HMMAXD', '一段至少多大、最多幾段。', '加起來夠了，但是切得太碎，還是可能不行。'),
+     ('CTRATT.HMBR／HMNARE／HMNAR', '能不能要求「省電的時候不要碰」、有沒有這樣要求、現在是不是正在不能碰。', '可以要求，不代表現在就不能碰。主機自己送的管理命令是例外，還是可以碰。'),
+     ('AVSCC.VSCF／ICSVSCC.SNVSCF', '廠商自己的管理命令、自己的讀寫命令，是不是照規格的格式。這和借記憶體無關，是這一篇的另一個主題。', '管理命令照格式，不代表讀寫命令也是。'))
+context(['base-power-features'], 'base', [338], 'power-capability', '省電和溫度，先看裝置會什麼',
+     '有幾種省電狀態、會不會自己省電、可不可以設定放慢的溫度。',
+     ('NPSS／APSTA', '有幾種（少寫 1），會不會自動省電。', '寫 3 是有 4 種，第 0 到第 3。哪幾種不能讀寫，要再看每一種的說明。'),
+     ('HCTMA／MNTMT／MXTMT', '能不能設定放慢的溫度，最低和最高可以設多少，單位是 K。', '設定之前，先看有沒有在這個範圍內。'),
+     ('WCTEMP／溫度事件門檻', '裝置自己覺得太熱的溫度，和主機設定的溫度，是兩回事。', '不能直接把前一個拿去當放慢的溫度。'),
+     ('RTD3E／RTD3R', '完全斷電前要多久、再打開要多久。', '這是整顆斷電，不是 NVMe 的第 3 種省電狀態。'))
+context(['base-admin-fw-logs'], 'base', [338], 'firmware-capability', '換韌體之前先看能力',
+     '有幾格可以放、第一格能不能蓋掉、一段要多大、要不要重設。',
+     ('FR／FRMW.NOFS／FFSRO／FAWR', '現在的版本、有幾格、第一格是不是只能讀、可不可以不用重設就換。', '有好幾格，第一格也可能不能動。'),
+     ('FWUG／MDTS／MTFA', '一段要是多大的倍數、一次最多傳多少、換的時候最久要停多久。', '最後一個是時間，和一段多大沒有關係。'),
+     ('MDS／DID／SMUD／MPTFAWR', '裝置有沒有分成好幾個 domain、這是哪一個、會不會發現有人同時更新、還有一個和換韌體時間有關的能力。', '分成好幾個 domain 時，一邊換好了，另一邊不一定也換了。'))
+context(['base-admin-fw-logs'], 'base', [155,474], 'firmware-notice', '裝置開始換韌體時的通知',
+     '打開之後，裝置開始換就會通知。換好了沒，要再去看韌體那份紀錄。',
+     ('FAN bit 9／Firmware Activation Starting', '要不要收到「開始換韌體」的通知。', '收到是「開始」，不是「換好了」。'))
+context(['base-admin-fw-logs'], 'base', [347,348], 'firmware-uuid', '用清單的第幾個，選廠商的哪一套定義',
+     '識別碼很長，所以先列成清單，命令裡只要寫第幾個。',
+     ('UIDX／UUID List Entry／IDASSOC／UUID', '第幾個、那一項、它和誰有關、識別碼本身。', '填 2 是用第 2 個，不是識別碼等於 2。'))
+context(['base-boot-partitions'], 'base', [187,188,189,190,191,192,193], 'boot-update-fields', '更新開機分割區，借用換韌體的命令',
+     '和換韌體一樣，先一段一段傳，再下另一個命令說要做什麼。',
+     ('DPTR／NUMD／OFST', '這一段在主機的哪裡、有多長、是整份的第幾個位置。', '傳 4096 bytes 填 1023，下一段的位置加 1024。'),
+     ('CA=110b／BPID', '把傳過來的內容寫進 0 號或 1 號。鎖著的話寫不進去，內容和順序也要對。', '傳過去成功，不代表已經寫進分割區。'),
+     ('CA=111b／BPID／ABPID', '選開機要用哪一塊，是另一個動作。', '先寫 1 號，再選 1 號。選好了沒，看 ABPID；內容對不對，要讀回來比。'),
+     ('MUD／命令專屬狀態', '有沒有和別人撞在一起，還有失敗的原因。', '鎖著不能寫、檔案不對、兩段重疊，三種錯誤要改的地方都不同。'))
+context(['base-sanitize'], 'base', [151,152,156], 'sanitize-events', '清除有進展時的通知',
+     '通知只說發生了哪一種事，細節要去讀清除的紀錄。',
+     ('AET／AEI／LID／EVNTSP', '哪一類、哪一件事、讀哪份紀錄、說的是誰。', '通知本身寫「成功」，是通知送到了，不是清除成功。'),
+     ('Operation Completed／Unexpected Deallocation／Entered Media Verification', '做完了、空間不小心被還了、停下來等檢查。', '最後一種還沒結束，檢查完要叫它繼續。'))
+context(['nvm-command-set-1.3'], 'base', [338], 'nvm-capability', '用命令之前先看這幾格',
+     '有些能力寫在共同的自我介紹，有些寫在命令集自己的那一份，兩份都要看。',
+     ('ONCS', '每個 bit 說一種選用的命令支不支援。', '支援 Compare，不代表支援 Copy。'),
+     ('MDTS／CAP.MPSMIN', '一次最多可以傳多少，用最小的記憶體頁來算，寫的是 2 的幾次方。', '寫 5，最小頁是 4096 bytes，就是 4096 乘 32，等於 128 KiB（我算的例子）。'),
+     ('CTRATT／SANICAP', '控制器有哪些特性，還有會哪幾種清除方法。', '會抹掉，不代表會丟掉金鑰，要看各自的 bit。'))
 
-context(['base-sanitize'], 'base', [770], 'sanitize-targets', '沿資料所在位置，比較兩種清除目標',
-        '先選 subsystem 或單一 namespace，再沿表的資料類別逐列比較。對每個 namespace 都執行清除，仍不等同執行一次 subsystem 清除。',
-        ('已配置與已解除配置的媒體','subsystem 涵蓋整體相應媒體；namespace 涵蓋配置給目標使用、以及先前配置給它後又解除配置的媒體。','只看目前 LBA 對應的配置不足以理解範圍，先前已解除配置的資料也需要依此規則處理。'),
-        ('volatile／non-volatile caches／其他內部 buffers','兩種目標都要處理對應 user data；namespace 範圍依曾對該目標讀寫的資料限定。','資料暫存在內部 buffer，不會因尚未寫入最終媒體就自動落在清除範圍之外。'),
-        ('不可寫媒體／不可改寫的 subsystem 資訊','含 user data 但不能寫入的媒體仍需達到不可取回要求；序號等不可寫 subsystem 資訊則不受影響。','「不可寫」不是所有資料的免除條件：含舊 user data 的區域與裝置序號是兩個不同類別。'),
-        ('Features／Log pages','依功能及目標需要修改相關資訊，避免從它們恢復 user data；namespace 的 Purge Namespace Metadata 與 Namespace Admin Label 另有指定處理。','不能只清除一般 Read 的資料區，卻忽略可能留在 log 或功能值裡的 user data。'),
-        ('Boot／HMB／Firmware／security credentials／RPMB','這些列不因 Sanitize 自動變成已清除；規格對 Boot、HMB、firmware、認證資訊等列有無影響的界線。','subsystem Sanitize 成功不表示 Boot 映像被抹除，不能用它代替 Boot 更新。'),
-        ('CMB／PMR／NVMe-MI PDA','namespace 清除不影響這三類；subsystem 清除修改 CMB 中非佇列資料，佇列是否修改由實作決定，PMR 與 PDA 資料另在相應範圍內。','PMR 必須先停用才允許開始 subsystem Sanitize；逐一清除 namespaces 不能替代這項 PMR 資料處理。'))
-context(['base-sanitize'], 'base', [771], 'sanitize-overwrite-passes', '從第一遍樣式推到最後一遍與 PI',
-        '這張表同時使用反相選項、總遍數的奇偶、目前是第幾遍，以及資料是否為 PI。第一遍並非所有情況都使用命令給的樣式。',
-        ('OIPBP=0','每一遍的 user data 都使用指定 Overwrite Pattern，PI 的每個 byte 設為 FFh。','OVRPAT=12345678h 時，增加 pass 數不會在相鄰 passes 之間自動反相。'),
-        ('OIPBP=1／總遍數為偶數','第一遍 user data 使用指定樣式的反相，PI bytes 從 00h 開始；後續每遍將前一遍各 bit 反相。','OVRPAT=00000000h、2 passes：user data 為 FFFFFFFFh→00000000h；PI byte 為 00h→FFh。'),
-        ('OIPBP=1／總遍數為奇數','第一遍 user data 使用指定樣式，PI bytes 從 FFh 開始；後續同樣逐遍反相。','OVRPAT=00000000h、3 passes：user data 為 00000000h→FFFFFFFFh→00000000h；PI byte 為 FFh→00h→FFh。'),
-        ('最後一遍／metadata 中的 PI','奇偶規則讓最後一遍回到指定 user-data 樣式，PI bytes 為 FFh；非 PI 的 user-data 部分按另一欄處理。','不要把 user-data 的 32-bit OVRPAT 直接套到所有 PI bytes，兩欄的起始規則不同。'))
+context(['base-sanitize'], 'base', [770], 'sanitize-targets', '清整顆，和清一個 namespace，差在哪裡',
+     '把每個 namespace 都清一次，還是不等於清整顆，因為有些地方只有清整顆才會清到。',
+     ('已配置與已解除配置的媒體', '現在在用的，和以前用過、已經還回去的，都要清。', '刪掉的檔案，資料可能還在晶片上，也算在裡面。'),
+     ('volatile／non-volatile caches／其他內部 buffers', '快取和裝置裡的暫存也要清。清一個 namespace 時，只清和它有關的。', '還沒寫到晶片的資料，也不能留下。'),
+     ('不可寫媒體／不可改寫的 subsystem 資訊', '不能寫、但是有放過資料的地方，也要做到拿不回來。序號這種本來就不能改的，不受影響。', '「不能寫」不是可以不清的理由。'),
+     ('Features／Log pages', '設定和紀錄裡，可能留下看得出資料的東西，也要處理。清一個 namespace 時，它的附加資料和管理用的名字另有規定。', '只清資料區是不夠的。'),
+     ('Boot／HMB／Firmware／security credentials／RPMB', '開機分割區、借來的記憶體、韌體、密碼和金鑰、RPMB，都不會清。', '清完整顆，開機的內容還在。'),
+     ('CMB／PMR／NVMe-MI PDA', '清一個 namespace，這三個都不動。清整顆的話，第一個除了 queue 以外都會改（queue 由廠商決定），後面兩個放過的資料會清掉。', '持久記憶區要先關掉，才能開始清整顆。'))
+context(['base-sanitize'], 'base', [771], 'sanitize-overwrite-passes', '每一次覆寫，寫的是什麼',
+     '看三件事：要不要每次反過來、一共寫幾次、這是第幾次。最後一次一定是你指定的內容。',
+     ('OIPBP=0', '每次都寫你指定的，保護資訊每個 byte 都寫 FFh。', '寫幾次，內容都一樣。'),
+     ('OIPBP=1／總遍數為偶數', '第一次寫反過來的，保護資訊從 00h 開始，之後每次都反過來。', '指定 0、寫 2 次：先全部是 1，再全部是 0。保護資訊先 00h，再 FFh。'),
+     ('OIPBP=1／總遍數為奇數', '第一次就寫你指定的，保護資訊從 FFh 開始，之後每次反過來。', '指定 0、寫 3 次：0、1、0。保護資訊是 FFh、00h、FFh。'),
+     ('最後一遍／metadata 中的 PI', '最後一次，資料是你指定的，保護資訊是 FFh。metadata 裡不是保護資訊的部分，照資料的規則。', '資料和保護資訊的規則不同，不能套同一個。'))

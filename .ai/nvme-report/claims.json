@@ -25711,7 +25711,7 @@
       "printed_pages": "736",
       "pdf_pages": "762",
       "normative_keyword": "none",
-      "zh_tw": "除錯資料分成三個範圍，後面的包含前面的。",
+      "zh_tw": "這個例子有三個範圍，後面的包含前面的。",
       "en": "Figure 780, \"Telemetry Log Example - All Data Areas Populated\": Areas ending at 65/1000/30000 share prefixes; Area 3 includes Areas 1 and 2, so do not sum their lengths.",
       "scope_entry_id": "BASE-BTS-INCLUDE",
       "source_keywords": [],
