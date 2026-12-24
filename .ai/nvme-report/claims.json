@@ -3913,7 +3913,7 @@
       "printed_pages": "81",
       "pdf_pages": "107",
       "normative_keyword": "none",
-      "zh_tw": "先讀 namespace 的包含關係，才知道 SQ 應該服務哪一個 Set。",
+      "zh_tw": "圖上的外框是 Set，框裡是 namespace。先看 namespace 在哪個框，才知道命令該放進哪一條 SQ。",
       "en": "Figure 67, \"NVM Sets and Associated Namespaces\": Namespace containment determines the set an SQ should serve; completion destinations do not change storage membership.",
       "scope_entry_id": "SQA-BASE-DEPENDENCY",
       "source_keywords": [],
@@ -3943,7 +3943,7 @@
       "printed_pages": "337",
       "pdf_pages": "363",
       "normative_keyword": "none",
-      "zh_tw": "CDW10 的 CNS 選擇要問哪個問題，CNTID 不是 namespace 的編號。",
+      "zh_tw": "CNS 選要問什麼問題，CNTID 是控制器的編號。要問某個 namespace，編號不是填在這一格。",
       "en": "Figure 333, \"Identify – Command Dword 10\": CNS in CDW10 chooses the question; CNTID is not a namespace identifier.",
       "scope_entry_id": "SQA-BASE-DEPENDENCY",
       "source_keywords": [
@@ -3976,7 +3976,7 @@
       "printed_pages": "337",
       "pdf_pages": "363",
       "normative_keyword": "none",
-      "zh_tw": "CDW11 低 16 bits 的意思由 CNS 決定，不是每次 Identify 都在選 Set。",
+      "zh_tw": "CDW11 後半段的意思，看 CNS 選了什麼才知道。",
       "en": "Figure 334, \"Identify – Command Dword 11\": CDW11’s low 16 bits depend on CNS; they are not a set selector for every Identify query.",
       "scope_entry_id": "SQA-BASE-DEPENDENCY",
       "source_keywords": [
@@ -4009,7 +4009,7 @@
       "printed_pages": "338-339",
       "pdf_pages": "364-365",
       "normative_keyword": "none",
-      "zh_tw": "先用 CNS 列選回覆結構，再用 Y／N 判斷 NSID、CNTID、CSI 是否參與這次查詢。",
+      "zh_tw": "先用 CNS 找到那一列，再看 Y 和 N：這次要不要填 namespace 編號、控制器編號和命令集。",
       "en": "Figure 336, \"Identify – CNS Values\": Choose the response using the CNS row, then read Y/N for whether each selector is used.",
       "scope_entry_id": "SQA-BASE-DEPENDENCY",
       "source_keywords": [
@@ -4040,7 +4040,7 @@
       "printed_pages": "344-346",
       "pdf_pages": "370-372",
       "normative_keyword": "none",
-      "zh_tw": "CTRATT 的三個 bit 回答支援能力，沒有回報 SQ 關聯清單或目前工作視窗。",
+      "zh_tw": "三個 bit 回答「有沒有這個功能」。它們沒有告訴你哪一條 SQ 對應到哪個 Set。",
       "en": "Figure 338, \"Identify – Identify Controller Data Structure, I/O Command Set Independent\": The three CTRATT bits report support, not a list of queue associations or the current window.",
       "scope_entry_id": "SQA-BASE-DEPENDENCY",
       "source_keywords": [
@@ -4070,7 +4070,7 @@
       "printed_pages": "388",
       "pdf_pages": "414",
       "normative_keyword": "none",
-      "zh_tw": "清單的起點是 Set 識別值下限，而且包含等於該值的 entry。",
+      "zh_tw": "填的是「從哪個 Set 編號開始」，而且包含那個編號。",
       "en": "Figure 343, \"Command Dword 11 - CNS Specific Identifier\": The starting identifier is an inclusive lower bound, not an entry index or page number.",
       "scope_entry_id": "SQA-BASE-DEPENDENCY",
       "source_keywords": [
@@ -4105,7 +4105,7 @@
       "printed_pages": "389",
       "pdf_pages": "415",
       "normative_keyword": "none",
-      "zh_tw": "NUMENT 是直接筆數，entry 位置則由固定 header 與 128-byte 步距計算。",
+      "zh_tw": "開頭寫有幾筆，後面一筆接一筆，每筆一樣長。",
       "en": "Figure 344, \"NVM Set List\": NUMENT is a direct count; record locations use a 128-byte header and 128-byte stride.",
       "scope_entry_id": "SQA-BASE-DEPENDENCY",
       "source_keywords": [
@@ -4141,7 +4141,7 @@
       "printed_pages": "389",
       "pdf_pages": "415",
       "normative_keyword": "none",
-      "zh_tw": "同一筆 entry 同時有識別值、效能參考與儲存容量，必須分開使用。",
+      "zh_tw": "一筆資料裡有三種東西：Set 的編號、速度的參考值、容量。用途不一樣，不能混用。",
       "en": "Figure 345, \"NVM Set Attributes Entry\": One entry combines identity, performance references and storage capacity; the values have different uses and units.",
       "scope_entry_id": "SQA-BASE-DEPENDENCY",
       "source_keywords": [
@@ -4177,7 +4177,7 @@
       "printed_pages": "390,393",
       "pdf_pages": "416,419",
       "normative_keyword": "none",
-      "zh_tw": "查特定 NSID 的 NVMSETID，才能把 I/O 對象接到正確的 Set。",
+      "zh_tw": "問一個 namespace，回答裡會寫它在哪個 Set。",
       "en": "Figure 346, \"I/O Command Set Independent Identify Namespace Data Structure\": NVMSETID for a specific active NSID supplies membership; an all-namespaces capability query does not.",
       "scope_entry_id": "SQA-BASE-DEPENDENCY",
       "source_keywords": [
@@ -4210,7 +4210,7 @@
       "printed_pages": "529",
       "pdf_pages": "555",
       "normative_keyword": "none",
-      "zh_tw": "PRP1 的內容由 PC 決定，描述的是 SQ 記憶體，不是 namespace 資料位置。",
+      "zh_tw": "PRP1 寫的是「這條 SQ 放在主機記憶體哪裡」，和 namespace 的資料放在哪裡沒有關係。",
       "en": "Figure 575, \"Create I/O Submission Queue – PRP Entry 1\": PC determines whether PRP1 names contiguous queue memory or a PRP List; neither is a namespace address.",
       "scope_entry_id": "SQA-BASE-DEPENDENCY",
       "source_keywords": [
@@ -4255,7 +4255,7 @@
       "printed_pages": "529",
       "pdf_pages": "555",
       "normative_keyword": "none",
-      "zh_tw": "QSIZE 選數量、QID 選名稱，64 筆 SQ3 要編成 003F0003h。",
+      "zh_tw": "前半段填要放幾個命令，後半段填這條 SQ 的編號。",
       "en": "Figure 576, \"Create I/O Submission Queue – Command Dword 10\": QSIZE encodes count minus one, while QID names the queue: 003F0003h creates a 64-entry SQ3.",
       "scope_entry_id": "SQA-BASE-DEPENDENCY",
       "source_keywords": [
@@ -4300,7 +4300,7 @@
       "printed_pages": "529-530",
       "pdf_pages": "555-556",
       "normative_keyword": "none",
-      "zh_tw": "CQID 決定後續 I/O 的完成去處；PC 與 QPRIO 分別影響記憶體描述與仲裁。",
+      "zh_tw": "CQID 決定命令做完之後，通知送到哪一條 CQ。同一格裡還有記憶體的放法和優先順序。",
       "en": "Figure 577, \"Create I/O Submission Queue – Command Dword 11\": CQID selects the completion destination; PC describes memory and QPRIO matters only under its specified arbitration mechanism.",
       "scope_entry_id": "SQA-BASE-DEPENDENCY",
       "source_keywords": [
@@ -4345,7 +4345,7 @@
       "printed_pages": "530",
       "pdf_pages": "556",
       "normative_keyword": "none",
-      "zh_tw": "NVMSETID 在建立 SQ 時提供 Set 關聯，0 在這個命令明確表示沒有特定關聯。",
+      "zh_tw": "把 SQ 對應到 Set，就是在建立 SQ 的時候填這一格。填 0 是不對應任何一個。",
       "en": "Figure 578, \"Create I/O Submission Queue – Command Dword 12\": NVMSETID supplies the set association at creation; zero explicitly means no specific association in this command.",
       "scope_entry_id": "SQA-BASE-DEPENDENCY",
       "source_keywords": [
@@ -4390,7 +4390,7 @@
       "printed_pages": "530-531",
       "pdf_pages": "556-557",
       "normative_keyword": "none",
-      "zh_tw": "建立命令的錯誤值要搭配錯誤類別與觸發欄位，不能當作後續 I/O 的分流檢查表。",
+      "zh_tw": "建立失敗的原因有三種。它們說的是「建立」這件事，和之後命令放對 SQ 沒有，是兩回事。",
       "en": "Figure 579, \"Create I/O Submission Queue – Command Specific Status Values\": Creation status values must be read with their status category and triggering fields; they do not specify later I/O routing validation.",
       "scope_entry_id": "SQA-BASE-DEPENDENCY",
       "source_keywords": [
@@ -4436,7 +4436,7 @@
       "printed_pages": "682-683",
       "pdf_pages": "708-709",
       "normative_keyword": "none",
-      "zh_tw": "DTWIN 與 NDWIN 表示同一 Set 沿時間經過的不同工作視窗，不是兩個 Set。",
+      "zh_tw": "綠色和紅色是同一個 Set 在不同時間的狀態，不是兩個 Set。",
       "en": "Figure 751, \"Deterministic and Non-Deterministic Windows\": DTWIN and NDWIN are successive operating windows of a set, not two different sets or fixed-duration slots.",
       "scope_entry_id": "SQA-BASE-DEPENDENCY",
       "source_keywords": [

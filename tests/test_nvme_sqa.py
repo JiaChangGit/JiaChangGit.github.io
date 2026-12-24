@@ -47,7 +47,7 @@ class SQAssociationsReportTest(unittest.TestCase):
         self.assertEqual([struct.unpack_from('<H',data,128+i*128)[0] for i in range(data[0])],[7,9])
         self.assertEqual(128+1*128,256)
         self.assertNotEqual(1,9);self.assertNotEqual(256,9)
-        for value in ['128+i×128','NUMENT=0','120×100 ns=12 μs']:
+        for value in ['128+i×128','開頭寫 0，就是一筆都沒有','120×100 ns=12 μs']:
             self.assertIn(value,self.outputs['sqa-tutorial-html'])
         self.assertEqual((1<<8)|(1<<5)|(1<<2),0x124)
         for ctratt,expected in [(0x124,True),(0x324,True),(0x224,False)]:

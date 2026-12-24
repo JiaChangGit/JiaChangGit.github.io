@@ -10,7 +10,7 @@ def example(number, takeaway, worked, en):
 
 def group(key, title, relation, numbers, *rows):
     ident = 'sqa-' + key
-    GUIDES[ident] = dict(id=ident, title=title, relation=relation, rows=list(rows))
+    GUIDES[ident] = dict(id=ident, title=title, relation=relation, headers=['表裡寫的', '意思', '容易看錯的地方'], rows=list(rows))
     for number in numbers:
         MEMBERS[number] = ident
 
@@ -23,108 +23,109 @@ def guide(figure):
     return GUIDES[MEMBERS[int(figure['number'])]]
 
 
-example(67, '先讀 namespace 的包含關係，才知道 SQ 應該服務哪一個 Set。',
- '原圖中 NS A1、A2、A3 都在 NVM Set A 的外框內；若一個 SQ 關聯到 A，它預期承載這三個 namespace 的 I/O。圖上的 Set B 不會因為某筆命令經同一個 CQ 完成，就變成 A 的一部分。',
+example(67, '圖上的外框是 Set，框裡是 namespace。先看 namespace 在哪個框，才知道命令該放進哪一條 SQ。',
+ 'A1、A2、A3 三個 namespace 都在 Set A 的框裡，所以給它們的讀寫命令，可以共用同一條對應到 Set A 的 SQ。不用一個 namespace 開一條。',
  'Namespace containment determines the set an SQ should serve; completion destinations do not change storage membership.')
-group('membership-fields','儲存外框與命令對象的關係',
- 'Figure 67 是儲存配置示意，沒有表示 SQ 或 CQ，也沒有要求每個 Set 的 namespace 數量相等。', [67],
- ('NVM Set A／B／C','外框代表彼此邏輯分開的儲存集合；字母是示意名稱。','實際關聯使用 16-bit Set 識別值，例如 7。'),
- ('NS A1～A3、B1～B2、C1','每個具有已格式化儲存空間的 namespace 完整位於一個 Set。','A1 與 A2 可使用同一個關聯到 A 的 SQ；不需要一個 namespace 獨占一個 SQ。'),
- ('Unallocated','Set 內尚未配置給 namespace 的容量。','它沒有可供一般 I/O 指定的 namespace 對象；不是另一個待選的 Set 或空 SQ。'))
+group('membership-fields','外框是 Set，裡面的格子是 namespace',
+ '這張圖只畫儲存空間怎麼分，沒有畫 SQ 或 CQ。SQ（Submission Queue）是主機放命令的佇列，CQ（Completion Queue）是控制器放完成通知的佇列。', [67],
+ ('NVM Set A／B／C','外框是 Set：把儲存空間在邏輯上分成好幾塊，每一塊是一個 Set。A、B、C 只是圖上的代稱。','真正設定的時候用編號，例如 7，不是用字母。'),
+ ('NS A1～A3、B1～B2、C1','NS 就是 namespace。已經格式化、有儲存空間的 namespace，整個放在同一個 Set 裡，不會跨兩個。','每個 Set 裡的 namespace 數量可以不一樣。'),
+ ('Unallocated','這個 Set 裡還沒有分給任何 namespace 的空間。','它不是另一個 Set，也不是空的 SQ，不能對它下讀寫命令。'))
 
-example(338, 'CTRATT 的三個 bit 回答支援能力，沒有回報 SQ 關聯清單或目前工作視窗。',
- '0124h 的相關位元是 bit 8、5、2；0224h 雖然也有 bit 5、2，卻沒有 bit 8，不能當作 SQA 支援。對整個 CTRATT 應使用遮罩，避免其他能力位元干擾判斷。',
+example(338, '三個 bit 回答「有沒有這個功能」。它們沒有告訴你哪一條 SQ 對應到哪個 Set。',
+ '一個控制器支援 Set，也支援可預測延遲模式，但是 SQA 那個 bit 是 0。這時候就算三個 bit 有兩個是 1，還是不能用 SQ 對應 Set 的功能。',
  'The three CTRATT bits report support, not a list of queue associations or the current window.')
-group('capability-fields','先確認能做，再談是否已做',
- '只取 Figure 338 的 CTRATT bytes 99:96 中 SQA、PLM、NSETS。其餘 bit 不是本篇內容，也不能一律當成保留。',[338],
- ('SQA bit 8','1 支援 SQ Associations；0 不支援。','0124h & 0100h 非零，表示此能力受支援。'),
- ('PLM bit 5','1 支援 Predictable Latency Mode；支援 SQA 時必須同時為 1。','此 bit 不能證明 Set 7 當下已啟用模式。'),
- ('NSETS bit 2','1 支援 NVM Sets；支援 SQA 時必須同時為 1。','只看到 NSETS=1，不足以推論 SQA=1。'),
- ('三者合併檢查','遮罩 0124h=(1<<8)|(1<<5)|(1<<2)，檢查與遮罩相 AND 的結果。','CTRATT=0324h 仍通過三 bit 檢查；額外 bit 9 不改變這個結論。'))
+group('capability-fields','三個 bit 都是 1，才能用這個功能',
+ '這三個 bit 在 Identify Controller 回覆裡的 CTRATT（Controller Attributes）那一格，bytes 99:96。這裡只列這一篇要用的，其他 bit 各有自己的意思，不是空的。',[338],
+ ('SQA（SQ Associations）：bit 8','1 是支援「把 SQ 對應到某個 Set」，0 是不支援。','1 只表示會做，不表示已經有 SQ 對應好了。'),
+ ('PLM（Predictable Latency Mode）：bit 5','1 是支援可預測延遲模式。有 SQA 的控制器，這個 bit 也一定要是 1。','不能從這裡看出哪個 Set 已經打開這個模式。反過來，要用這個模式，不一定要有 SQA。'),
+ ('NSETS（NVM Sets）：bit 2','1 是支援把儲存空間分成 Set。有 SQA 的控制器，這個 bit 也一定要是 1。','支援 Set，不等於支援 SQA。'),
+ ('怎麼一起檢查','只看這三個 bit，三個都是 1 就可以用。','其他 bit 是 0 或 1 都沒關係，不要拿整格的數字去比。'))
 
-example(751, 'DTWIN 與 NDWIN 表示同一 Set 沿時間經過的不同工作視窗，不是兩個 Set。',
- 'Set 7 原本在綠色 DTWIN，之後為準備下一個視窗進入紅色 NDWIN。SQ3 仍可保持關聯 Set 7；視窗改變不代表 SQ3 自動改去 Set 9。原圖沒有時間刻度，不能從方塊寬度算毫秒。',
+example(751, '綠色和紅色是同一個 Set 在不同時間的狀態，不是兩個 Set。',
+ '一個 Set 本來在「延遲可以預測」的時段，後來要整理資料，就換到另一個時段。對應到它的 SQ 沒有變，還是對應同一個 Set。',
  'DTWIN and NDWIN are successive operating windows of a set, not two different sets or fixed-duration slots.')
-group('window-fields','沿時間讀兩種視窗與切換條件',
- '本篇只補 Figure 751 所需的模式背景；SQA 的選用提示不能代替模式啟用與視窗條件。',[751],
- ('綠色 DTWIN','Set 能提供確定性讀寫延遲；仍需符合該視窗的工作量與時間限制。','兩個關聯同 Set 的 SQ 要共同計入該 Set 的負載。'),
- ('紅色 NDWIN','準備後續 DTWIN 所需的工作使 Set 無法提供確定性讀寫延遲。','例如進行媒體背景操作；不是主機必須把資料移到另一個 Set。'),
- ('橫向交替與 Legend','時間由左往右，圖例把顏色對應到狀態；未給固定週期或長度。','DTWIN 畫得較長，不代表它固定是 NDWIN 的某個倍數。'),
- ('DTWIN → NDWIN','主機可要求切換；操作屬性超過典型或最大值，或發生 Deterministic Excursion 時，Set 可自行轉入 NDWIN。','有關聯而且送對 SQ，仍不能忽略視窗的讀取量、寫入量與時間條件。'))
+group('window-fields','同一個 Set，輪流在兩種時段工作',
+ '時間從左往右走。圖上沒有寫時間刻度，所以不能用方塊的寬度算出一段有多久。',[751],
+ ('綠色：DTWIN（Deterministic Window）','這段時間，Set 的讀寫延遲可以預測。主機要遵守讀取量、寫入量和時間的限制，才能留在這裡。','兩條 SQ 對應同一個 Set，用掉的量要合起來算。'),
+ ('紅色：NDWIN（Non-Deterministic Window）','這段時間，Set 在為下一個綠色時段做準備，延遲不能預測。例如在背景整理儲存媒體。','不是壞掉，也不用把資料搬到別的 Set。'),
+ ('從綠色換到紅色','三種情形會換：主機自己要求；用量超過典型值或最大值；發生 Deterministic Excursion，也就是很少見、控制器必須馬上處理的狀況。後兩種由 Set 自己換。','SQ 對應得對，命令也放對了，用量超過還是可能換過去。'),
+ ('圖例和方塊寬度','顏色代表時段。規格沒有給固定的長度，也沒有給兩種時段的比例。','綠色畫得比較長，不代表它一定比較久。'))
 
-example(333, 'CDW10 的 CNS 選擇要問哪個問題，CNTID 不是 namespace 的編號。',
- '查 Set List 用 CDW10=00000004h，查 namespace 歸屬用 00000008h。後者的 NSID=21 放在共同命令的 NSID 欄，不能填到 CDW10 高 16 bits 的 CNTID。',
+example(333, 'CNS 選要問什麼問題，CNTID 是控制器的編號。要問某個 namespace，編號不是填在這一格。',
+ '想知道第 21 個 namespace 在哪個 Set，要把 21 填在命令共同的 NSID 那一格。填到 CNTID，意思就變成「第 21 個控制器」。',
  'CNS in CDW10 chooses the question; CNTID is not a namespace identifier.')
-example(334, 'CDW11 低 16 bits 的意思由 CNS 決定，不是每次 Identify 都在選 Set。',
- 'CNS=04h、CDW11=00000007h 表示從 Set ID 7 開始列舉；換成 CNS=08h 查 NSID21 的歸屬時，不再把 7 填成篩選條件，CNSSID 在該選項未定義。',
+example(334, 'CDW11 後半段的意思，看 CNS 選了什麼才知道。',
+ '問 Set 清單的時候，後半段填的是「從哪個 Set 編號開始列」。改問一個 namespace 的時候，後半段沒有定義，要留 0，不能拿來指定 Set。',
  'CDW11’s low 16 bits depend on CNS; they are not a set selector for every Identify query.')
-example(336, '先用 CNS 列選回覆結構，再用 Y／N 判斷 NSID、CNTID、CSI 是否參與這次查詢。',
- '01h 問控制器能力，04h 問 Set 清單，08h 問指定 namespace。只有這三列中的 08h 對 NSID 標 Y；不可因為 Identify 命令帶有 NSID 欄，就認為所有選項都使用它。',
+example(336, '先用 CNS 找到那一列，再看 Y 和 N：這次要不要填 namespace 編號、控制器編號和命令集。',
+ '問控制器會什麼、問 Set 清單，兩種都不看 namespace 編號。問一個 namespace 的共同資料，才會看。命令裡有那一格，不表示每次都用得到。',
  'Choose the response using the CNS row, then read Y/N for whether each selector is used.')
-group('identify-command-fields','同一個 Identify 命令的三種查詢',
- '只取 CNS 01h／04h／08h，以及命令中解釋這三種查詢所需的欄位。',[333,334,336],
- ('Figure 333：CNS bits 7:0','01h 回控制器資料；04h 回 Set 清單；08h 回指定 namespace 的跨命令集共用資料。','三者沒有相同的回覆布局，不能把 04h 的回覆當 08h 解。'),
- ('Figure 333：CNTID bits 31:16','這三種 CNS 都不使用 CNTID；主機必須清 0，控制器必須忽略。bits 15:8 保留。','要查 NSID21，填共同 NSID 欄；不是 CNTID=21。'),
- ('Figure 334：CSI bits 31:24','三種 CNS 均不使用 CSI；主機宜清 0，控制器宜忽略。若非零，控制器可回 Invalid Field in Command。','相容的組合在此填 0；不能因「不使用」就隨意留下其他值。'),
- ('Figure 334：CNSSID bits 15:0','CNS=04h 用作清單起始 Set ID；01h／08h 未定義，屬保留。bits 23:16 保留。','04h 配 7 是找 ID≥7；08h 的目標由 NSID 決定。'),
- ('Figure 336：O／M 與 Y／N','O／M 為選用／必備支援；Y／N 為該輸入欄是否使用。01h、08h 為 M，04h 為 O。','04h 的 O 不等於主機可以忽略回覆內容；支援 SQA 的情境需要 Set 資訊。'),
- ('NSID 欄與回覆','01h／04h 不用 NSID；08h 使用 NSID，對 active NSID 回傳對應資料。','本例依序查 11、12、21，得到 7、7、9；不是只做一次查詢就取得整張 namespace 對照。'))
+group('identify-command-fields','同一個 Identify 命令，可以問三種問題',
+ '這一篇只用到三種：控制器會什麼、有哪些 Set、一個 namespace 在哪個 Set。CDW（Command Dword）是命令裡 4 個 byte 的一格，後面的數字是第幾格。',[333,334,336],
+ ('Figure 333：CNS，bits 7:0','01h 問控制器會什麼，04h 問 Set 清單，08h 問一個 namespace 的共同資料。bits 15:8 保留。','三種回答的格式都不一樣，問哪一種就照哪一種的表讀。'),
+ ('Figure 333：CNTID，bits 31:16','這三種問題都用不到。主機必須填 0，控制器必須忽略它。','0 本身也是有效的控制器編號，所以看到 0，不能當成主機指定了控制器。'),
+ ('Figure 334：CSI，bits 31:24','選命令集用的，這三種問題都用不到。主機應該填 0，控制器應該忽略它。','沒有填 0，控制器可以中止命令，原因是 Invalid Field in Command。'),
+ ('Figure 334：CNSSID，bits 15:0','問 Set 清單時，填「從哪個編號開始」。另外兩種問題沒有定義，屬於保留。bits 23:16 也保留。','填 7 是從 7 開始往上找，不是只問 7 這一個。'),
+ ('Figure 336：O／M 和 Y／N','M 是一定要支援，O 是可以不支援。Y 是這次會用到那一格，N 是不會。01h 和 08h 是 M，04h 是 O。','Set 清單標 O，但要把 SQ 對應到 Set，就需要清單裡的編號。'),
+ ('NSID','只有 08h 會用到：填哪個 namespace，就回答那一個。','一次只回答一個。要知道三個 namespace 各在哪個 Set，就要問三次。'))
 
-example(343, '清單的起點是 Set 識別值下限，而且包含等於該值的 entry。',
- '可存取的 Set 為 7、9、37，要求起點 9 會從 9 開始，不會跳過它。若上一批最後值為 37，下一批可從 38 查；不是把「已讀 31 筆」直接當下一個 Set ID。',
+example(343, '填的是「從哪個 Set 編號開始」，而且包含那個編號。',
+ '有 7、9、37 三個 Set，從 9 開始問，會拿到 9 和 37。接著要問後面還有沒有，就從 38 開始。編號不一定連續，下一個可能是 100。',
  'The starting identifier is an inclusive lower bound, not an entry index or page number.')
-example(344, 'NUMENT 是直接筆數，entry 位置則由固定 header 與 128-byte 步距計算。',
- 'NUMENT=2 時只讀 Entry 0、1。Entry 1 起點=128+1×128=256，結束=383；剩餘補零不能再被當成有效 Set。NUMENT=0 就沒有 entry，不是 1 筆。',
+example(344, '開頭寫有幾筆，後面一筆接一筆，每筆一樣長。',
+ '開頭寫 2，就只讀前兩筆。後面補的 0 不是第三個 Set。開頭寫 0，就是一筆都沒有，不是有一筆。',
  'NUMENT is a direct count; record locations use a 128-byte header and 128-byte stride.')
-example(345, '同一筆 entry 同時有識別值、效能參考與儲存容量，必須分開使用。',
- '假設 NSETID=9、R4KRT=120、TNVMSC=1,048,576,000。9 可用於建立 SQ 關聯；120 代表特定測量條件下典型 12 μs；容量則是 bytes，不能拿來設定 SQ 深度。',
+example(345, '一筆資料裡有三種東西：Set 的編號、速度的參考值、容量。用途不一樣，不能混用。',
+ '編號 9 可以拿來建立 SQ 的對應。典型讀取時間的單位是 100 奈秒，寫 120 就是 12 微秒。容量的單位是 byte，和 SQ 要開多長沒有關係。',
  'One entry combines identity, performance references and storage capacity; the values have different uses and units.')
-group('set-list-fields','先找 entry，再讀其中的實際 Set ID',
- 'Figure 343 選清單起點，344 定位一筆資料，345 才讀該 Set 的欄位。清單依 ID 排序，只包含處理查詢的控制器可存取的 Set。',[343,344,345],
- ('Figure 343：CDW11 bits 15:0','NVMSETID 是起始識別值，下限為含等號的 ≥。最大值 FFFFh；繼續列舉時不可回繞。','上一筆為 37，下一次可從 38 開始；可能直接取得 100，ID 不必連續。'),
- ('Figure 344：byte 0／bytes 127:1','NUMENT=0～31；其餘 header 保留。','31 筆加 header 為 128+31×128=4096 bytes。'),
- ('Figure 344：Entry i','i 是從 0 起算的 index；起點 128+i×128，末位為起點+127。','i=1 對應 byte offset 256，不能把 256 當作 Set ID。'),
- ('Figure 345：NSETID bytes 1:0／ENDGID bytes 3:2','前者識別本 Set；後者指出其耐用度群組。這裡的 byte 位置都相對 entry 起點。','Entry 1 的 NSETID 在整份清單 bytes 257:256；ENDGID 在 259:258。'),
- ('R4KRT bytes 11:8','每單位 100 ns；僅指 DTWIN 中、每個 Set 只有 1 筆 outstanding 命令時的 4 KiB 隨機讀取典型時間。','120×100 ns=12 μs，是典型值。兩個 SQ 同屬一 Set、各有 1 筆未完成，合計是 2，已非此測量條件。'),
- ('OWS bytes 15:12','最佳寫入大小以 bytes 表示；0 表示未指定。不同 namespace 格式不能共用 OWS 時，此欄宜為 0。','OWS=65536 表示 64 KiB，並非 65536 個 logical blocks，也不是允許的 SQ 項目數。'),
- ('TNVMSC bytes 31:16／UNVMSC bytes 47:32','均是 16-byte 容量值、單位為 bytes：一個是總容量，一個是未配置容量。','總容量 1,000,000、未配置 250,000，說明有部分空間尚未分給 namespace；與 64-entry SQ 的記憶體無關。'),
- ('entry 的保留區','bytes 7:4 與 127:48 不提供本篇可使用的屬性；保留區不納入容量或時間換算。','解析下一筆時直接移動 128 bytes，不能把最後一個已知欄位結尾當下一筆起點。'))
+group('set-list-fields','先問清單，再從每一筆裡找出 Set 的編號',
+ '三張表接著看：Figure 343 填從哪裡開始，Figure 344 找到每一筆的位置，Figure 345 讀一筆裡的內容。清單照編號從小排到大，只列出回答的這個控制器用得到的 Set。',[343,344,345],
+ ('Figure 343：NVMSETID，CDW11 bits 15:0','從哪個編號開始列，包含它自己。','要接著問，就填上一批最後一個編號加 1。已經是最大的 FFFFh，就不要再加，不然會回到開頭。'),
+ ('Figure 344：NUMENT，byte 0','這次有幾筆，0 到 31。bytes 127:1 保留。','寫多少就是多少，不用再加 1。'),
+ ('Figure 344：第 i 筆的位置','i 從 0 開始數。起點是 128+i×128，每一筆長 128 bytes。','第幾筆、從哪個 byte 開始、Set 的編號，是三個不同的數字。'),
+ ('Figure 345：NSETID bytes 1:0，ENDGID bytes 3:2','NSETID 是這個 Set 的編號。ENDGID 是它屬於哪個 Endurance Group，也就是一起計算壽命的一群。','bytes 的位置是從這一筆的開頭算，不是從整份清單的開頭算。'),
+ ('R4KRT：bytes 11:8','隨機讀 4 KiB 的典型時間，單位 100 奈秒。例如 120×100 ns=12 μs。條件是：Set 在綠色時段，而且整個 Set 只有一個命令還沒完成。','兩條 SQ 各有一個命令沒完成，加起來就是兩個，已經不符合這個條件。'),
+ ('OWS：bytes 15:12','一次寫多大最有效率，單位是 byte。0 是沒有說。','同一個 Set 裡的 namespace 格式不同、沒辦法給出共同的大小時，這一格應該是 0。它不是 SQ 可以放幾個命令。'),
+ ('TNVMSC bytes 31:16，UNVMSC bytes 47:32','整個 Set 的容量，和還沒分出去的容量，單位都是 byte。','兩個相減，才是已經分出去的。'),
+ ('Reserved：bytes 7:4、127:48','保留，不要拿來解讀。','下一筆從 128 bytes 之後開始，不是接在最後一個有用的欄位後面。'))
 
-example(346, '查特定 NSID 的 NVMSETID，才能把 I/O 對象接到正確的 Set。',
- 'CNS=08h、NSID21 的回覆在 bytes 11:10 為 09 00，解為 Set 9。若把 NSID 改成 FFFFFFFFh，這是能力查詢；若查詢成功，這個不回報的欄位為 0，不能拿來判斷 NSID21 的歸屬。',
+example(346, '問一個 namespace，回答裡會寫它在哪個 Set。',
+ '回答寫 9，所以這個 namespace 的命令要放進對應到 Set 9 的 SQ。改成問「全部的 namespace」，這一格一定是 0，看不出誰在哪個 Set。',
  'NVMSETID for a specific active NSID supplies membership; an all-namespaces capability query does not.')
-group('namespace-fields','回覆條件與相鄰兩種歸屬',
- '僅解釋 Figure 346 的 NVMSETID／ENDGID、查詢 NSID 與 Reported 欄，其他 namespace 屬性不影響此處的 Set 路由。',[346],
- ('CNS=08h／active NSID','查詢指定且目前可透過該控制器存取的 namespace，才回對應資料。inactive NSID 回全零結構。','全零回覆不能直接當成「這是一個正常的 Set 0 namespace」。'),
- ('NVMSETID bytes 11:10','NSID≠FFFFFFFFh 時表示 namespace 所屬 Set；不支援 NVM Sets 或沒有已格式化儲存空間時清 0。','本例為 09 00 → 0009h；選 SQ5，而不是因 NSID21 就找 SQ21。'),
- ('ENDGID bytes 13:12','同樣在特定 NSID 下指出其 Endurance Group；不支援該能力或無已格式化儲存空間時清 0。','同一個 Group 可能包含多個 Set，Group 相同不能代替 Set 相同。'),
- ('Reported：No','這兩個欄位在成功的 NSID=FFFFFFFFh 能力查詢中不回報歸屬，回覆為 0。不支援 Namespace Management 時，該查詢可被以 Invalid Namespace or Format 中止。','要路由 NSID21 的 I/O，重新查 21；不能用 FFFFFFFFh 的共同能力代替。'))
+group('namespace-fields','回答裡有兩種歸屬：哪個 Set、哪個 Endurance Group',
+ '這是 CNS 08h 的回答，每個命令集都通用。這裡只看兩格，再加上表裡 Reported 那一欄。',[346],
+ ('先看問的是誰','要問一個正在使用中（active）的 namespace，才會有它的資料。問到沒在使用的，回來全部是 0。','全部是 0，不能當成「它在 Set 0」。'),
+ ('NVMSETID：bytes 11:10','這個 namespace 在哪個 Set。控制器不支援 Set，或這個 namespace 沒有格式化好的儲存空間，就是 0。','SQ 要照這裡的 Set 編號選，不是照 namespace 的編號選。'),
+ ('ENDGID：bytes 13:12','這個 namespace 屬於哪個 Endurance Group。不支援這個功能，或沒有格式化好的儲存空間，就是 0。','一個 Group 可以有好幾個 Set。Group 一樣，不代表 Set 一樣。'),
+ ('Reported 欄：No','問「全部的 namespace」（NSID 填 FFFFFFFFh）時，這兩格不會回答，都是 0。','控制器不支援 Namespace Management 的話，這樣問可能直接被中止，原因是 Invalid Namespace or Format。'))
 
-example(575, 'PRP1 的內容由 PC 決定，描述的是 SQ 記憶體，不是 namespace 資料位置。',
- 'PC=1、4 KiB 記憶體頁時，00100000h 是對齊的 SQ 基底範例；00100080h 帶有 128-byte offset，違反這個對齊要求。PC=0 時則要把 PRP1 解成頁面清單的位址。',
+example(575, 'PRP1 寫的是「這條 SQ 放在主機記憶體哪裡」，和 namespace 的資料放在哪裡沒有關係。',
+ 'SQ 在記憶體裡是連續的一整塊，PRP1 就直接寫它的開頭。如果分散在好幾頁，PRP1 寫的是一張清單的位置，清單裡才寫每一頁在哪裡。',
  'PC determines whether PRP1 names contiguous queue memory or a PRP List; neither is a namespace address.')
-example(576, 'QSIZE 選數量、QID 選名稱，64 筆 SQ3 要編成 003F0003h。',
- '高 16 bits 003Fh=63，還原筆數為 63+1=64；低 16 bits 0003h 選 SQ3。若高半部直接填 64，要求的會是 65 筆，而不是把 SQ3 改名成 SQ64。',
+example(576, '前半段填要放幾個命令，後半段填這條 SQ 的編號。',
+ '想要第 3 條 SQ 可以放 64 個命令，前半段要填 63，因為這一格是從 0 開始算。填 64 的話，會變成 65 個。',
  'QSIZE encodes count minus one, while QID names the queue: 003F0003h creates a 64-entry SQ3.')
-example(577, 'CQID 決定後續 I/O 的完成去處；PC 與 QPRIO 分別影響記憶體描述與仲裁。',
- '00020001h 表示 CQ2、PC=1、QPRIO=00b。若採一般 round robin，QPRIO 被忽略，不能只看 00b 就宣稱這個 SQ 享有 Urgent 優先級。',
+example(577, 'CQID 決定命令做完之後，通知送到哪一條 CQ。同一格裡還有記憶體的放法和優先順序。',
+ '第 3 條 SQ 可以指定把通知送到第 2 條 CQ，兩個編號不用一樣。優先順序那兩個 bit 填 0 是最急，但控制器沒有用「加權輪流」的話，這個值會被忽略。',
  'CQID selects the completion destination; PC describes memory and QPRIO matters only under its specified arbitration mechanism.')
-example(578, 'NVMSETID 在建立 SQ 時提供 Set 關聯，0 在這個命令明確表示沒有特定關聯。',
- '支援 SQA 且清單含 7 時，CDW12=00000007h 要求關聯 Set 7；改成 0 則沒有特定關聯。清單沒有 99 卻填 99，必須回 Invalid Field in Command。',
+example(578, '把 SQ 對應到 Set，就是在建立 SQ 的時候填這一格。填 0 是不對應任何一個。',
+ '清單裡有 Set 7，建立 SQ 時填 7，這條 SQ 就對應到它。填 99，但清單裡沒有，控制器會拒絕建立。',
  'NVMSETID supplies the set association at creation; zero explicitly means no specific association in this command.')
-example(579, '建立命令的錯誤值要搭配錯誤類別與觸發欄位，不能當作後續 I/O 的分流檢查表。',
- 'CQ2 在合法編號範圍內卻未建立，對應 Completion Queue Invalid（此表 0h）；SQID3 已被使用，對應 Invalid Queue Identifier（1h）。不存在的 Set 使用 Figure 578 的 Invalid Field 規則，並不是這張表的 0h。',
+example(579, '建立失敗的原因有三種。它們說的是「建立」這件事，和之後命令放對 SQ 沒有，是兩回事。',
+ '指定的 CQ 還沒建立，是一種原因。SQ 的編號已經有人用了，是另一種。填了不存在的 Set 不在這張表裡，它用的是一般的 Invalid Field in Command。',
  'Creation status values must be read with their status category and triggering fields; they do not specify later I/O routing validation.')
-group('create-command-fields','把建立命令的參數拆成四個問題',
- '這裡以一般主機記憶體為前提，Figures 575～579 分別回答「佇列放哪、多少項、結果送哪、服務哪個 Set」。相關條件在此共用一次。',[575,576,577,578,579],
- ('Figure 575：PRP1 bits 63:0／PC','PC=1 指向實體連續 SQ 的基底；PC=0 指向 PRP List。兩者按 CC.MPS 對齊且 offset 必須為 0，非連續佇列的每個 PRP 也須為 0。','任一非零 offset 時，控制器宜回 PRP Offset Invalid。4 KiB 頁的基底範例是 00100000h。'),
- ('PRP List 的生命週期','若採 PC=0，主機必須維持清單位置及值，直到對應 Delete I/O SQ 成功或控制器重設。','建立成功不代表清單立即可改寫；控制器之後仍可能用它存取 SQ。'),
- ('Figure 576：QSIZE bits 31:16','深度採項目數減 1；0 或大於支援值時，控制器宜回 Invalid Queue Size。','64 筆填 003Fh；還需先完成 CC.IOSQES 初始化，並符合 CAP.MQES。'),
- ('Figure 576：QID bits 15:0','為新 SQ 指定編號，不得超過 Number of Queues 回報範圍；0、超出範圍或已使用時宜回 Invalid Queue Identifier。','SQ3 尚未建立且配置允許編號 3，才使用 QID=3。'),
- ('Figure 577：CQID bits 31:16','0 或超出支援範圍時必須回 Invalid Queue Identifier；範圍內但尚未建立時必須回 Completion Queue Invalid。','I/O 完成送 CQ2；Create I/O SQ 這條 Admin 命令本身的完成結果仍送 Admin CQ。'),
- ('QPRIO bits 2:1／PC bit 0','加權輪詢且含 Urgent class 時，00／01／10／11 分別為 Urgent／High／Medium／Low；其他仲裁必須忽略 QPRIO。PC=0 且 CAP.CQR=1 時宜回 Invalid Field。','round robin、CQ2、PC1 合成 00020001h，不表示設定了 Urgent 仲裁。bits 15:3 保留。'),
- ('Figure 578：NVMSETID bits 15:0','0 或 SQA 不受支援：沒有特定關聯。支援 SQA 且非零值不在 Set List：必須以 Invalid Field in Command 中止。','選 Set 7 填 00000007h；高 16 bits 保留。NSID 在建立命令中不負責選這個 Set。'),
- ('Figure 579：命令專用 0h／1h／2h','依序表示完成佇列未建立、佇列編號無效、佇列深度或項目大小初始化條件不符。','此表 0h 是命令專用狀態碼，不等於通用狀態類別的成功碼；需連同類別解讀。'))
+group('create-command-fields','建立 SQ 要回答四件事',
+ '放在哪裡、放幾個命令、通知送到哪裡、對應哪個 Set。五張表照這個順序看。這裡先假設 SQ 放在主機的記憶體。',[575,576,577,578,579],
+ ('Figure 575：PRP1，bits 63:0','PC 是 1，填連續記憶體的開頭；PC 是 0，填頁面清單（PRP List）的位置。兩種都要對齊記憶體的一頁，頁有多大看 CC.MPS。','頁內的偏移必須是 0，清單裡的每一項也是。不是 0 的話，控制器應該回報 PRP Offset Invalid。'),
+ ('PRP List 要留多久','SQ 刪除成功，或控制器重設之前，主機必須讓清單留在原來的位置，內容也不能改。','SQ 建立成功了，清單還是不能動。改了會怎樣，規格沒有定義。'),
+ ('Figure 576：QSIZE，bits 31:16','這條 SQ 可以放幾個命令，填「數量減 1」。','填 0，或超過控制器支援的大小，控制器應該中止，原因是 Invalid Queue Size。'),
+ ('Figure 576：QID，bits 15:0','這條 SQ 的編號，必須在 Number of Queues 回報的範圍裡。','填 0、超過範圍，或編號已經有人用，控制器應該中止，原因是 Invalid Queue Identifier。'),
+ ('Figure 577：CQID，bits 31:16','命令做完，通知送到哪一條 CQ。那條 CQ 要先建立好。','填 0 或超出範圍，一定會被中止，原因是 Invalid Queue Identifier；範圍內但還沒建立，也一定會被中止，原因是 Completion Queue Invalid。建立 SQ 這個命令自己的通知，還是送到管理用的 CQ。'),
+ ('Figure 577：QPRIO，bits 2:1','優先順序：0 是 Urgent，1 是 High，2 是 Medium，3 是 Low。','控制器用的是「加權輪流，而且有 Urgent 一級」才有用，不然一定會被忽略。bits 15:3 保留。'),
+ ('Figure 577：PC，bit 0','1 是 SQ 在記憶體裡連續，0 是分散在好幾頁。','控制器要求一定要連續（CAP.CQR 是 1）時填 0，控制器應該回報 Invalid Field in Command。'),
+ ('Figure 578：NVMSETID，bits 15:0','這條 SQ 對應到哪個 Set。填 0，或控制器不支援 SQA，就是不對應任何一個。bits 31:16 保留。','支援 SQA，填的編號又不在清單裡，一定會被中止，原因是 Invalid Field in Command。對應好之後，主機不應該把別的 Set 的命令放進來。'),
+ ('Figure 579：0h、1h、2h','0h 是 CQ 還沒建立，1h 是佇列編號無效，2h 是大小無效，或還沒先設定好 CC.IOSQES（一個命令佔多大）。','這裡的 0h 是失敗，不是成功。狀態碼要連同類別一起看。'))
 
 SOURCES = {
  67: ('3.2.2','107','model','NVM Sets and Associated Namespaces'),
