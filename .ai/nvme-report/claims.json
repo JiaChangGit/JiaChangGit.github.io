@@ -18506,7 +18506,7 @@
       "printed_pages": "26",
       "pdf_pages": "26",
       "normative_keyword": "none",
-      "zh_tw": "查詢還能寫多少時，每一筆說的是哪個編號、還剩幾個 block。",
+      "zh_tw": "每一個放置編號現在寫到哪一塊、還剩多少可以寫。",
       "en": "Figure 21, \"Reclaim Unit Handle Status Descriptor\": Use PID for Placement Handle/Reclaim Group, then interpret RUHID, estimated time remaining, and writable blocks. RUAMW is not a fixed nominal RU size.",
       "scope_entry_id": "NVMCS13-INCLUDE",
       "source_keywords": [
@@ -20726,7 +20726,7 @@
       "printed_pages": "68",
       "pdf_pages": "68",
       "normative_keyword": "none",
-      "zh_tw": "「哪些 block 狀態變了」的紀錄，多久更新、多久通知一次。",
+      "zh_tw": "「哪些 block 可能讀不回來」這份紀錄，兩次讀取至少隔多久、裝置至少等多久才通知。",
       "en": "Figure 100, \"LBA Status Information Attributes – Command Dword 11\": High16 LSIPI is the unchangeable poll interval, low16 LSIRI the report interval. Both use 100 ms units; Set returns the nearest supported value.",
       "scope_entry_id": "NVMCS13-INCLUDE",
       "source_keywords": [
@@ -21096,7 +21096,7 @@
       "printed_pages": "77-78",
       "pdf_pages": "77-78",
       "normative_keyword": "none",
-      "zh_tw": "「哪些 block 狀態變了」的紀錄，開頭說整份有多長、有幾個 namespace。",
+      "zh_tw": "「哪些 block 可能讀不回來」的紀錄，開頭說整份有多長、有幾個 namespace。",
       "en": "Figure 113, \"LBA Status Information Log Page\": Read byte length and namespace-element count first. NLSLNE=0 with nonzero ESTULB still warrants investigation; LSGC is a wrapping 16-bit counter.",
       "scope_entry_id": "NVMCS13-INCLUDE",
       "source_keywords": [
@@ -21183,7 +21183,7 @@
       "printed_pages": "79",
       "pdf_pages": "79",
       "normative_keyword": "none",
-      "zh_tw": "裝置把壞掉的地方換掉時，會記一筆。有一個 bit 說寫的位置能不能看。",
+      "zh_tw": "裝置自己把主機寫過的資料搬到別塊時，會記一筆：搬了幾個 block、其中一個是第幾個。",
       "en": "Figure 116, \"Media Reallocated - Event Type Specific Data Structure\": Validate LBAV before using LBA. NLBAM=0 means unreported and FFFFh means at least that many, not exactly 65535 moved blocks.",
       "scope_entry_id": "NVMCS13-INCLUDE",
       "source_keywords": [
@@ -21982,7 +21982,7 @@
       "printed_pages": "121",
       "pdf_pages": "121",
       "normative_keyword": "none",
-      "zh_tw": "一個例子：先看紀錄，知道哪幾段要再查。",
+      "zh_tw": "一個例子：先看「可能讀不回來」的紀錄，知道哪幾段要再查。",
       "en": "Figure 142, \"Example LBA Status Log Namespace Element returned by LBA Status Information\": The example namespace element supplies two candidate ranges and RATYPE=11h as input to later queries, not a final diagnosis for every candidate block.",
       "scope_entry_id": "NVMCS13-INCLUDE",
       "source_keywords": [
@@ -23052,7 +23052,7 @@
       "printed_pages": "153",
       "pdf_pages": "153",
       "normative_keyword": "none",
-      "zh_tw": "這張圖說一份參考用的設定，分成控制器的和 namespace 的兩部分。",
+      "zh_tw": "這是一份範本：不同廠牌都照它做出一個虛擬的 SSD，搬到別家的裝置上也能用。這張表說設定分成兩部分。",
       "en": "Figure 183, \"Reference Exported Configuration State\": Separate the fixed 364-byte controller configuration from the 48-byte namespace configuration: 412 bytes total, set once in one command.",
       "scope_entry_id": "NVMCS13-INCLUDE",
       "source_keywords": [
@@ -23078,7 +23078,7 @@
       "printed_pages": "153",
       "pdf_pages": "153",
       "normative_keyword": "none",
-      "zh_tw": "參考設定裡，控制器的能力要填什麼。",
+      "zh_tw": "範本裡，控制器的能力要填什麼。",
       "en": "Figure 184, \"Reference Controller Capabilities Register Values\": Unlisted CAP bits are zero. CSS indicates NVM only, TO=FFh means 127.5 seconds, queues must be physically contiguous, and MQES is bounded by the underlying controller. The figure labels the contiguous-queue field CQE.",
       "scope_entry_id": "NVMCS13-INCLUDE",
       "source_keywords": [
@@ -23106,7 +23106,7 @@
       "printed_pages": "153",
       "pdf_pages": "153",
       "normative_keyword": "none",
-      "zh_tw": "參考設定裡，版本要填什麼。",
+      "zh_tw": "範本裡，版本要填什麼。",
       "en": "Figure 185, \"Reference Version Register Values\": The template fixes VS=020300h, meaning 2.3.0; do not change it to 2.4 because that is the supplied Base revision.",
       "scope_entry_id": "NVMCS13-INCLUDE",
       "source_keywords": [
@@ -23133,7 +23133,7 @@
       "printed_pages": "154",
       "pdf_pages": "154",
       "normative_keyword": "none",
-      "zh_tw": "參考設定裡，韌體那份紀錄要填什麼。",
+      "zh_tw": "範本裡，韌體那份紀錄要填什麼。",
       "en": "Figure 186, \"Reference Firmware Slot Information Log Page\": The active firmware slot is fixed to 1. Other firmware-log values follow the zeroing rule and the configuration-state FR exception.",
       "scope_entry_id": "NVMCS13-INCLUDE",
       "source_keywords": [
@@ -23158,7 +23158,7 @@
       "printed_pages": "155",
       "pdf_pages": "155",
       "normative_keyword": "none",
-      "zh_tw": "參考設定裡，每個設定一開始是多少。",
+      "zh_tw": "範本裡，每個設定一開始是多少。",
       "en": "Figure 187, \"Reference Feature Default Values\": Composite over/under thresholds default to FFFFh/0. IV=0 has CD=1, other vectors CD=0. Number of Queues depends on requested and allocated counts, not a fixed zero.",
       "scope_entry_id": "NVMCS13-INCLUDE",
       "source_keywords": [
@@ -23188,7 +23188,7 @@
       "printed_pages": "156",
       "pdf_pages": "156",
       "normative_keyword": "none",
-      "zh_tw": "參考設定裡，自我介紹的每一格要填什麼。",
+      "zh_tw": "範本裡，自我介紹的每一格要填什麼。",
       "en": "Figure 188, \"Reference Identify Controller or Namespace Data Structures\": Identify permits the listed exceptions: NCAP=NSZE, SQES=66h for 64-byte SQEs, CQES=44h for 16-byte CQEs, and NVM VER=1.2.0 in CNS06h.",
       "scope_entry_id": "NVMCS13-INCLUDE",
       "source_keywords": [
@@ -23220,7 +23220,7 @@
       "printed_pages": "157-158",
       "pdf_pages": "157-158",
       "normative_keyword": "none",
-      "zh_tw": "參考設定裡，控制器那一部分要存哪些東西。",
+      "zh_tw": "範本裡，控制器那一部分有哪些可以選。",
       "en": "Figure 189, \"Reference Exported Controller Configuration State\": ECNTLID=0 and limits must not exceed underlying support. Read the fields zero-based NCQS/NSQS. WZS/DSMS must correspond to underlying support and reported Commands Supported and Effects.",
       "scope_entry_id": "NVMCS13-INCLUDE",
       "source_keywords": [
@@ -23255,7 +23255,7 @@
       "printed_pages": "158-159",
       "pdf_pages": "158-159",
       "normative_keyword": "none",
-      "zh_tw": "參考設定裡，每個 namespace 要存哪些東西。",
+      "zh_tw": "範本裡，namespace 那一部分有哪些可以選。",
       "en": "Figure 190, \"Reference Exported Controller Configuration State\": Despite Controller in the caption, this is namespace configuration: ENSID=1, MS=0, RP=0, with LBADS matching the underlying namespace. A zero NGUID requires a valid NUUID.",
       "scope_entry_id": "NVMCS13-INCLUDE",
       "source_keywords": [
@@ -23286,7 +23286,7 @@
       "printed_pages": "159-160",
       "pdf_pages": "159-160",
       "normative_keyword": "none",
-      "zh_tw": "把上面幾份放在一起，才是完整的參考設定。",
+      "zh_tw": "搬家的時候，要帶走的現況：每個設定現在的值，還有控制器那時候是不是停著。",
       "en": "Figure 191, \"Reference Exported NVM Subsystem State\": A 64-byte header precedes NVMECSS×4 bytes of NVMECS, absent at zero length. CP=1 establishes suspension throughout Receive processing; nested VER must be 1h.",
       "scope_entry_id": "NVMCS13-INCLUDE",
       "source_keywords": [
@@ -23370,7 +23370,7 @@
       "printed_pages": "163-164",
       "pdf_pages": "163-164",
       "normative_keyword": "none",
-      "zh_tw": "搬資料的時候，一筆紀錄說哪些 block 要搬、或是已經被改過。",
+      "zh_tw": "搬資料的時候，一筆紀錄說哪些 block 被改過了。",
       "en": "Figure 194, \"LBA Migration Queue Entry Type 0\": The final byte of a 32-byte entry carries range applicability, deallocation, sequence, and phase. Check LBACIR before using SLBA/NLB; NLB is zero-based.",
       "scope_entry_id": "NVMCS13-INCLUDE",
       "source_keywords": [

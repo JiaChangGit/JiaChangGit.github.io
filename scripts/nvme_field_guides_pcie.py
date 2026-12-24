@@ -5,58 +5,58 @@ def install(guide):
     def p(numbers, key, title, relation, *rows):
         guide('pcie', numbers, key, title, relation, list(rows))
 
-    p([1,2,3,4,8], 'transport', '從命令的意思走到 PCIe 上的實際傳送',
-      '命令集決定 Read 要做什麼，Base 定義 SQE、CQE 等共同結構；PCIe Transport 再把佇列、MMIO 與中斷接起來。讀分層圖時，沿一筆命令穿過各層，便能看出每層負責的工作。',
-      ('SQE／DMA／CQE','主機先在可供控制器存取的記憶體放好命令，控制器取走命令並搬運資料，最後寫回完成項目。','Read 的資料進入 DPTR 指向的 buffer；CQE 則回到 CQ，兩者不是同一份資料。'),
-      ('Controller Properties／PCI Configuration Space','PCI 組態空間負責辨識與配置裝置，BAR 指向 NVMe 暫存器所在的 MMIO 空間。','先從組態空間取得 BAR，再以該基底加上 NVMe property offset 找到暫存器。'))
-    p([5,6], 'doorbell', '由佇列編號算出 Doorbell 位址',
-      'SQ Tail 與 CQ Head Doorbell 交錯排列。CAP.DSTRD 決定相鄰 Doorbell 的 byte 距離，佇列編號 y 決定要選哪一對；寫入值則是新的佇列索引。',
-      ('CAP.DSTRD／y','間距是 4 << DSTRD bytes，SQ 使用 2y，CQ 使用 2y+1。','DSTRD=0、y=2：SQ offset=1000h+4×4=1010h，CQ offset=1014h。'),
-      ('SQT／CQH','SQT 通告已提交到哪裡；CQH 通告主機已消費到哪裡。','寫入 Doorbell 的 3 是佇列索引 3，不是要控制器移動 3 bytes，也不是命令完成碼。'))
-    p([7,9,27,34,35,36,37,38,39,40,41,42,43,44,45,46], 'interrupts', '從 CQ 找到中斷向量與訊息',
-      '先選中斷機制，再由 Create I/O CQ 的 IV 連到向量。MSI 的訊息設定位於 capability；MSI-X 用表格保存各向量的位址、資料及遮罩。向量是通知路徑，CQE 才保存命令結果。',
-      ('IV／MME／MMC','MSI 的 MMC 回報能力、MME 選已啟用向量數；IV 不能超出實際可用範圍。','裝置能支援多個向量，不表示驅動程式已啟用全部向量。'),
-      ('MA／MUA／MD／C64','MA 與必要的 MUA 組合訊息目的位址，MD 是寫往該位址的資料；C64 決定位址結構。','控制器以訊息寫入觸發中斷，主機再讀 CQ；不能把 MD 當成 NVMe status。'),
-      ('PVM／MMASK／MPEND','能力決定是否有逐向量遮罩；MASK 控制通知，PEND 表示被遮罩期間待處理的通知。','解除遮罩前仍需按照所用機制處理 pending，不能假設遮罩會清除 CQE。'),
-      ('MXE／FM／TS','MSI-X enable、整體遮罩與表格大小共同決定哪些向量可使用；TS 是從 0 起算的大小編碼。','TS=3 對應 4 個 table entries；其中某筆仍可能被單獨遮罩。'),
-      ('TBIR／TO／PBIR／PBAO','BIR 選 BAR，offset 選該 BAR 空間中的 Table 或 Pending Bit Array。','若 Table 與 PBA 選不同 BAR，必須分別加到各自基底，不能沿用同一個地址。'),
-      ('IPIN／ILINE／NEXT／CID','傳統中斷資訊與 capability 串列提供不同機制的入口；NEXT 串起 capability，CID 辨識類型。','先沿 capability 串列確認 MSI-X 是否存在，再讀它的 MXC；不要依固定絕對 offset 猜位置。'))
-    p(list(range(10,27))+[28,29], 'configuration', '先辨識裝置，再配置可存取的資源',
-      '組態空間圖是一張地圖：識別欄位讓軟體選擇驅動程式，BAR 描述 MMIO 資源，Command 控制存取方式，Status 記錄裝置狀況。舊式 PCI 相容欄位仍在版面中，但不代表 NVMe 要用它們處理 I/O。',
-      ('VID／DID／RID／SSVID／SSID','廠商、裝置、revision 與 subsystem 識別分別描述不同層次。','同樣的 DID 可以出現在不同板卡配置；不能只由它推論 firmware 版本。'),
-      ('BCC／SCC／PI／HTYPE','Class Code 辨識裝置類別及介面，Header Type 決定後續組態版面。','這裡的 PI 是 Programming Interface，不是資料保護資訊 Protection Information。'),
-      ('CMD／STS','Command 中的存取控制與 bus mastering 等位元決定裝置可以採取的動作；Status 記錄條件及錯誤。','改變控制位元與清除可寫 1 清除的狀態位元是不同操作，不能對整個區塊任意回寫讀值。'),
-      ('MLBAR／MUBAR／BA／TP／PF／RTE','64-bit 記憶體 BAR 由高低部分組合，低位的型別屬性不屬於基底地址。','先遮去 BAR0 的屬性位元，再與 BAR1 組成基底，最後加上 NVMe register offset。'),
-      ('BAR2／EROM／RBA／CAP.CP','其他 BAR、選用 ROM 與 capability pointer 各有自己的用途及存在條件。','CAP.CP 指向 capability 串列，與 NVMe CAP controller property 是兩個不同位置。'),
-      ('BIST／CLS／MLT／CCPTR／MGNT／MLAT','依各圖的固定值、選用性及存取屬性讀取相容欄位；PCI BIST 與 NVMe Device Self-test 不是同一個命令機制。','欄位存在於 PCI header，不足以證明控制器支援 NVMe 延伸自我測試。'))
-    p([30,31,32,33], 'pci-power', 'PCI 電源狀態與 NVMe Power State 分開讀',
-      'PCI Power Management capability 先回報支援哪些 PCI D-states，再透過 PMCS 控制狀態及喚醒事件；NVMe 的 PS0、PS1 則由另一組命令與描述子管理。',
-      ('PC.D1S／D2S／PSUP／PMCS.PS','能力與要求狀態要配合，不能選未支援的狀態。','PMCS.PS 的 D3 編碼不是 NVMe PS3；兩者的數字碰巧相同不代表同一層。'),
-      ('PMEE／PMES／NSFRST','PME Enable 控制事件通知，PME Status 記錄事件，重設相關欄位補充狀態轉移後的行為。','通知被停用不表示事件狀態從來沒有成立；讀值與清除規則分別查表。'))
-    p(list(range(47,58)), 'link-device', '支援上限、要求設定與實際鏈路結果',
-      'Capability 說明能做什麼，Control 說明軟體選了什麼，Status 說明目前發生什麼。把三者並排，就能避免用宣告上限代替實際速度或寬度。',
-      ('PFS／MPS／MRRS','支援的 payload 上限、選定 payload 大小及最大 read request 大小影響不同交易。','MRRS 的 read request 大小不等於每一個返回 completion 都有同樣大小。'),
-      ('FLRC／IFLR／TP','能力決定能否發動 Function Level Reset，控制位元提出要求，Transaction Pending 補充未完成交易狀態。','支援 FLR 與目前已執行過 FLR 是不同結論。'),
-      ('PXLCAP／PXLC／PXLS.NLW／CLS','鏈路能力、ASPM 等控制及協商出的寬度速度需要一起看。','支援 x4 的裝置目前 NLW=x2 時，要以 x2 說明此次連線。'),
-      ('L0SL／L1L／L0SEL／L1EL／ASPMC','裝置可接受延遲與鏈路退出延遲配合省電狀態控制。','較深省電狀態要計入退出時間，不能只比較活動功耗。'),
-      ('PXDS.CED／NFED／FED／URD','狀態分開記錄可修正、非致命、致命及不支援要求等情況，完整原因可再對照 AER。','PCIe 錯誤狀態不會直接等同 CQE 的 SC。'),
-      ('PXDCAP2／PXDC2：LTR、OBFF、Completion Timeout','第 2 組能力與控制延續相同配對：先確認支援，再解讀啟用及數值選擇。','有 LTRS 才能依對應條件使用 LTRME；不能看到控制位元就省略能力檢查。'))
-    p(list(range(58,68)), 'aer', '把錯誤是否發生、是否通報與嚴重程度分開',
-      'AER 用相同錯誤類型在多張暫存器表中對齊。Status 記錄發生，Mask 決定通報，Severity 決定不可修正錯誤的分類；Header Log 則保留相關交易的內容。',
-      ('AERUCES／AERUCEM／AERUCESEV','以同一個錯誤位元位置讀 status、mask、severity，不能把三張表當成三種獨立錯誤。','例如 Completion Timeout：先查是否發生，再查是否被遮罩，最後查 fatal／non-fatal 分類。'),
-      ('AERCES／AERCEM','可修正錯誤也把記錄與遮罩分開，清除 status 要遵循 RWC 等存取屬性。','遮罩一種錯誤不代表從硬體上消除造成錯誤的條件。'),
-      ('FEP／MHRC／MHRE／ECC／ECE／EGC／EGE','第一筆錯誤指標、多重 header 記錄，以及 ECRC 檢查／產生的能力和啟用位元補充診斷關係。','先有對應 capability，再解讀 enable；不能把 enable=0 當作不支援。'),
-      ('HB0–HB7／TPL prefix','Header Log 與選用 Prefix Log 保存封包相關片段，需按有效性及 log 格式重組。','這是 PCIe 交易資訊，不是 NVMe Error Information Log 的一筆紀錄。'))
-    p([68,70,71,72,73,74,75,76,77], 'eye', '從量測要求走到每條 Lane 的眼圖',
-      '先送出量測動作，再讀表頭確認結果與總長度，最後依 descriptor 大小逐條讀 Lane。眼圖代表接收端訊號餘裕；有效狀態與量測條件必須和圖一起保存。',
-      ('ACT／MQUAL／TC／EOMIP','動作、品質與目標控制量測；進行中狀態決定結果是否已可使用。','發動量測後，先確認完成，再使用本次 lane descriptors；不能把舊結果當成新量測。'),
-      ('Header／descriptor count／descriptor size','表頭給出解析整份 log 所需的大小與數量；Get Log offset 指向 log 內位置。','取得表頭後計算下一段的 offset 與長度，避免把 Printable Eye 區誤認成下一個 descriptor。'),
-      ('LN／MSTAT／MSCS／TOP／BTM／LFT／RGT','Lane number 指定對象，狀態與量測步數影響數值是否可用，四個方向描述開口邊界。','比較兩條 lane 前先確認量測成功及相同條件，再比較上下左右的餘裕。'),
-      ('EYE／Printable Eye','圖形是量測資料的呈現；座標、字元格式與縮放需依來源說明讀取。','圖看起來較寬不一定代表不同測試條件下的訊號更好，先核對量測尺度。'))
-    p([69], 'interface-report', '裝置介面回報中的範圍與內容',
-      '這份報告把處理當時的 NVMe 控制器設定與狀態記錄下來，並提供佇列狀態的雜湊。先確認格式版本，再將每個快照欄位連回它所代表的 property。',
-      ('TNI／TI.VER','TNI 固定為 4E564D65h，VER=1h 辨認此資料結構版本。','先確認識別值與版本，再讀後面的位元配置；版本不是 firmware revision。'),
-      ('IOCQESV／IOSQESV／MPSV／CSSV','保存當時佇列項目大小、記憶體頁大小與命令集選擇欄位的值，需按各原始欄位編碼換算。','IOSQESV=6 表示項目大小編碼對應 64 bytes，不是 6 bytes。'),
-      ('STV／SHSTV／SHNV／ENV／ACPS','前四者保存關機與啟用狀態；ACPS 另描述從最近 controller reset 到 CONFIG_LOCKED 之間的 Admin 命令處理狀況。','ACPS=1 包含未處理 Admin 命令及相應 head／tail 為 0 的條件，不能只讀 ENV 就代替這段歷史。'),
-      ('AQV／ASV／ACV／CV／PMV／PCV','分別對回 AQA、ASQ、ACQ、CMBMSC、PMRMSC、PMRCTL 的回報值。','以報告規定的欄位寬度及版本讀取快照，不將整段 bytes 直接當作一般 MMIO 空間重新映射。'),
-      ('CU／VU／QH','CU、VU 指出產生 Queue Hash 所採用的 Controller State 格式；QH 對依序串接的相關欄位計算 SHA-384。','比較兩個 QH 前先確認它們使用的狀態格式及時點；QH 不會直接列出哪筆命令完成。'))
+    p([1,2,3,4,8], 'transport', '一個命令怎麼在 PCIe 上跑一趟',
+     '主機把命令放在自己的記憶體，通知裝置。裝置過來拿命令、搬資料、寫回結果，再發中斷。',
+     ('SQE／DMA／CQE', '命令、裝置自己搬資料、結果。', '讀出來的資料放在你指定的地方，結果放在另一條 queue，兩個不在一起。'),
+     ('Controller Properties／PCI Configuration Space', 'NVMe 的暫存器，和 PCIe 的設定空間，是兩個地方。', '先從 PCIe 的設定空間讀到 BAR，才知道 NVMe 的暫存器在哪裡。'))
+    p([5,6], 'doorbell', '通知裝置的格子在哪裡',
+     '每條 queue 有自己的一格，送命令的和收結果的交錯排。算出位置，把「到第幾格了」寫進去。',
+     ('CAP.DSTRD／y', '兩格之間隔多遠，還有是第幾條 queue。第 y 條的送命令是第 2y 格，收結果是第 2y+1 格。', '隔 4 bytes 時，第 2 條送命令的在 1010h，收結果的在 1014h（我算的例子）。'),
+     ('SQT／CQH', '主機放到第幾格、看到第幾格。', '寫 3 是到第 3 格了，不是往前走 3 步。'))
+    p([7,9,27,34,35,36,37,38,39,40,41,42,43,44,45,46], 'interrupts', '裝置做完了，怎麼叫主機',
+     '每條收結果的 queue 選一個中斷。中斷只說「去看一下」，結果在 queue 裡。',
+     ('IV／MME／MMC', '這條 queue 用第幾個中斷、打開了幾個、最多可以幾個。', '最多可以 8 個，但只打開 4 個，就不能選第 5 個。'),
+     ('MA／MUA／MD／C64', '中斷要寫到哪個位址（分兩格）、寫什麼數字、支不支援 64-bit 位址。', '寫的那個數字是用來認中斷的，不是命令成不成功。'),
+     ('PVM／MMASK／MPEND', '可不可以一個一個關、關了哪些、關掉的時候有誰來過。', '關掉的是通知，結果還是在 queue 裡。'),
+     ('MXE／FM／TS', '打開 MSI-X、先全部關掉、表有幾筆（少寫 1）。', '寫 3 是 4 筆。每一筆還可以自己關掉。'),
+     ('TBIR／TO／PBIR／PBAO', '中斷的表在哪個 BAR 的哪裡，「誰來過」的表在哪個 BAR 的哪裡。', '兩張表可以在不同的 BAR，要分開算。'),
+     ('IPIN／ILINE／NEXT／CID', '最舊的中斷怎麼接；下一塊能力在哪裡、這一塊是什麼。', '要照順序一塊一塊找，不能假設 MSI-X 一定在某個位置。'))
+    p(list(range(10,27))+[28,29], 'configuration', '電腦怎麼認出這是一顆 SSD',
+     '每個 PCIe 裝置前面都有一份固定的資料，說自己是誰、暫存器放在哪裡。有些欄位是以前留下來的，NVMe 不用。',
+     ('VID／DID／RID／SSVID／SSID', '做晶片的廠商、哪一種裝置、第幾次改版、做成產品的廠商、哪一個產品。', '裝置一樣，產品可以不同。韌體是哪一版，不在這裡看。'),
+     ('BCC／SCC／PI／HTYPE', '大類、小類、用什麼方式溝通、後面的資料怎麼排。', '這裡的 PI 是「用什麼方式溝通」，和保護資訊的 PI 只是同名。'),
+     ('CMD／STS', '打開裝置的能力，和裝置的狀況。', '有些狀況是寫 1 才會清掉。整份讀出來再寫回去，會不小心把它清掉。'),
+     ('MLBAR／MUBAR／BA／TP／PF／RTE', '暫存器的位址分兩格，後面三個是說明種類的 bit。', '先把說明種類的 bit 拿掉，再把兩格接起來。'),
+     ('BAR2／EROM／RBA／CAP.CP', '另一塊空間、開機程式放哪裡、第一塊能力在哪裡。', '這裡的 CAP 是 PCIe 的，和 NVMe 控制器的 CAP 不同。'),
+     ('BIST／CLS／MLT／CCPTR／MGNT／MLAT', '以前的 PCI 留下來的，NVMe 幾乎都不用。', '第一個是 PCI 自己的自我測試，不是 NVMe 的。'))
+    p([30,31,32,33], 'pci-power', 'PCIe 這一層的省電',
+     'PCIe 的省電是 D0 到 D3，NVMe 的省電是第 0 到第 31 種狀態，兩個分開管。',
+     ('PC.D1S／D2S／PSUP／PMCS.PS', '支援哪幾種，和現在是哪一種。', '這裡的 3 是 D3，不是 NVMe 的第 3 種省電狀態。'),
+     ('PMEE／PMES／NSFRST', '要不要通知、有沒有事、醒來的時候會不會跟著重設。', '沒有打開通知，不代表沒有事發生。'))
+    p(list(range(47,58)), 'link-device', '可以多快，和現在多快',
+     '同一件事常常分成三格：能做到多少、主機選多少、現在是多少。',
+     ('PFS／MPS／MRRS', '一個封包最多可以帶多少、選了多少、一次最多要求讀多少。', '一次要求 512 bytes，回來時可能分成好幾個封包。'),
+     ('FLRC／IFLR／TP', '能不能單獨重設這個功能、開始重設、還有沒有事沒做完。', '可以重設，不代表已經重設過。'),
+     ('PXLCAP／PXLC／PXLS.NLW／CLS', '線的能力、設定，還有現在用幾條通道、多快。', '可以 4 條，現在只有 2 條，速度就少一半。'),
+     ('L0SL／L1L／L0SEL／L1EL／ASPMC', '裝置可以等多久、線醒來要多久、要不要讓線休息。', '休息得越深越省電，醒來也越慢。'),
+     ('PXDS.CED／NFED／FED／URD', '有沒有出過錯：自己修好的、普通的、嚴重的、聽不懂的要求。', '想知道細節，要去看 AER 的紀錄。它和命令成不成功是兩回事。'),
+     ('PXDCAP2／PXDC2：LTR、OBFF、Completion Timeout', '後來加的能力和設定：告訴主機可以等多久、什麼時候傳比較省電、等多久算逾時。', '先看有沒有支援，再看有沒有打開。'))
+    p(list(range(58,68)), 'aer', 'PCIe 的錯誤紀錄',
+     '同一種錯誤，在每張表都是同一個 bit。一張說有沒有發生，一張說要不要通報，一張說嚴不嚴重。',
+     ('AERUCES／AERUCEM／AERUCESEV', '修不好的錯誤：發生過嗎、不要通報嗎、算嚴重嗎。', '找到是第幾個 bit，三張表都看同一個。'),
+     ('AERCES／AERCEM', '已經自己修好的錯誤：發生過嗎、不要通報嗎。', '不通報，不會讓問題不見。清掉紀錄要寫 1，不是寫 0。'),
+     ('FEP／MHRC／MHRE／ECC／ECE／EGC／EGE', '第一個發生的是哪一種；能不能記很多筆、有沒有打開；額外的檢查碼能不能用、有沒有打開。', '沒有打開，和不支援，是兩回事。'),
+     ('HB0–HB7／TPL prefix', '出錯的那個封包，前面長什麼樣子。', '這是 PCIe 的封包，不是 NVMe 的命令。'))
+    p([68,70,71,72,73,74,75,76,77], 'eye', '量訊號好不好',
+     '叫裝置量一次，再讀結果。畫出來像一隻眼睛，中間的洞越大，訊號越好。',
+     ('ACT／MQUAL／TC／EOMIP', '要做什麼、要量多仔細、量哪個控制器接的連接口、量好了沒。', '還沒量好就讀，只有開頭，沒有結果。'),
+     ('Header／descriptor count／descriptor size', '開頭說有幾筆、一筆多長。', '先讀開頭，再算後面要讀多少。'),
+     ('LN／MSTAT／MSCS／TOP／BTM／LFT／RGT', '第幾條通道、量的結果、有沒有量成功，還有洞的上下左右到哪裡。', '沒有量成功的，四個數字不要看。'),
+     ('EYE／Printable Eye', '是第幾隻眼，還有用文字符號畫出來的圖。', '兩張圖要用同樣的條件量，才能比大小。'))
+    p([69], 'interface-report', '把控制器安全地交給虛擬機之前',
+     '控制器會交出一份報告，說自己現在怎麼設定，虛擬機可以自己核對。',
+     ('TNI／TI.VER', '固定的記號，表示「這是 NVMe 的報告」，還有報告是第幾版。', '這個版本不是韌體的版本。'),
+     ('IOCQESV／IOSQESV／MPSV／CSSV', '那時候的設定：結果一筆多大、命令一筆多大、記憶體頁多大、用哪一套命令集。', '命令寫 6，是 2 的 6 次方，等於 64 bytes。'),
+     ('STV／SHSTV／SHNV／ENV／ACPS', '整顆還是一個控制器在關機、關到哪裡、有沒有要求關機、有沒有啟用；最後一個說從重設之後，有沒有處理過管理命令。', '最後一個是 1，表示重設之後還沒有人送過管理命令。只看有沒有啟用，看不出這件事。'),
+     ('AQV／ASV／ACV／CV／PMV／PCV', '管理用的 queue 有多長、放在哪裡，還有裝置自己的記憶體怎麼設定。', '這是做報告那時候的值，不是現在的。'),
+     ('CU／VU／QH', '用哪一種格式算的，還有把全部 queue 的設定算在一起的檢查碼。', '檢查碼不同，只知道有東西變了，不知道是哪一個。'))
