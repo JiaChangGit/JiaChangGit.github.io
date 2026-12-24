@@ -56,16 +56,16 @@ class PersistentEventLogTest(unittest.TestCase):
         flbas,dps=0x12,0x01
         self.assertEqual((((flbas>>5)&3)<<4)|(flbas&15),2)
         self.assertEqual(((flbas>>4)&1,dps&7,(dps>>3)&1),(1,1,0))
-        self.assertIn('byte32',EXAMPLES['N112']['example'])
-        self.assertIn('byte26',EXAMPLES['N112']['example'])
-        self.assertIn('Delete All保留',str(GUIDES['pel-namespace-fields']))
+        self.assertIn('事件的 byte 32',EXAMPLES['N112']['example'])
+        self.assertIn('Identify 裡是 byte 26',EXAMPLES['N112']['example'])
+        self.assertIn('全部刪掉時保留',str(GUIDES['pel-namespace-fields']))
 
     def test_namespace_sanitize_does_not_reuse_subsystem_preq_position(self):
         from scripts.nvme_pel_figures import EXAMPLES
         raw=int(re.search(r'SCDW10=([0-9A-F]+)h',EXAMPLES['B454']['example'])[1],16)
         self.assertEqual((raw&7,(raw>>3)&1,(raw>>4)&1,(raw>>10)&1),(4,1,1,1))
         self.assertEqual((raw>>11)&1,0)
-        self.assertIn('SOS3',EXAMPLES['B251']['example'])
+        self.assertIn('SOS 是 3',EXAMPLES['B251']['example'])
         self.assertIn('失敗',EXAMPLES['B251']['example'])
 
     def test_context_existing_and_source_inconsistency_are_not_silently_rewritten(self):
@@ -75,8 +75,8 @@ class PersistentEventLogTest(unittest.TestCase):
         self.assertIn('ACT3已建立',q['answer']['zh'])
         self.assertIn('ACT0',q['answer']['zh'])
         header=str(GUIDES['pel-log-header'])
-        self.assertIn('不能自行宣稱SEB bit16',header)
-        self.assertIn('FFFFh加1回0',header)
+        self.assertIn('不能自己說 SEB 的 bit 16',header)
+        self.assertIn('FFFFh 加 1 回到 0',header)
 
     def test_parity_and_single_forward_document_switch(self):
         from scripts.nvme_pel import ROUTE

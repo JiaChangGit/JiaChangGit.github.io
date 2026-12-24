@@ -366,7 +366,7 @@
       "printed_pages": "63",
       "pdf_pages": "63",
       "normative_keyword": "none",
-      "zh_tw": "NVM補定Format命令的bits8:4，沒有改變Base的SES和格式編號位置。",
+      "zh_tw": "NVM 命令集在同一格裡，再補上 metadata 和資料保護的選擇。",
       "en": "Figure 91, \"Format NVM – Command Dword 10 – NVM Command Set Specific Fields\": NVM defines Format command bits8:4 without changing Base SES or index positions.",
       "scope_entry_id": "PEL-NVM-DEPENDENCY",
       "source_keywords": [
@@ -391,7 +391,7 @@
       "printed_pages": "144",
       "pdf_pages": "170",
       "normative_keyword": "none",
-      "zh_tw": "完整CQE至少16bytes，命令專屬回覆與通用狀態分開。",
+      "zh_tw": "每個命令完成時，會回一份完成通知，至少 16 bytes。",
       "en": "Figure 97, \"Common Completion Queue Entry Layout – Admin and All I/O Command Sets\": A full CQE separates command-specific results from common completion metadata.",
       "scope_entry_id": "PEL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -421,7 +421,7 @@
       "printed_pages": "144",
       "pdf_pages": "170",
       "normative_keyword": "none",
-      "zh_tw": "SQID與SQHD各回答命令從哪個queue來與當時消耗到哪裡。",
+      "zh_tw": "這一格說命令從哪個 queue 來，裝置當時處理到哪裡。",
       "en": "Figure 98, \"Completion Queue Entry: DW 2\": SQID identifies the source queue; SQHD captures its consumption position.",
       "scope_entry_id": "PEL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -451,7 +451,7 @@
       "printed_pages": "145",
       "pdf_pages": "171",
       "normative_keyword": "none",
-      "zh_tw": "CID要配SQID識別命令，Phase只用來辨認queue entry更新。",
+      "zh_tw": "命令有自己的編號，要和 queue 一起看，才知道是哪一個。",
       "en": "Figure 99, \"Completion Queue Entry: DW 3\": Combine CID with SQID; Phase describes queue-entry freshness rather than operation success.",
       "scope_entry_id": "PEL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -476,7 +476,7 @@
       "printed_pages": "145-146",
       "pdf_pages": "171-172",
       "normative_keyword": "none",
-      "zh_tw": "Status先拆SCT與SC，再讀重試及更多資訊位元。",
+      "zh_tw": "成功或失敗，要看兩個數字：哪一類，和那一類的第幾個。",
       "en": "Figure 101, \"Completion Queue Entry: Status Field\": Decode SCT/SC together, then retry and additional-information flags.",
       "scope_entry_id": "PEL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -502,7 +502,7 @@
       "printed_pages": "77",
       "pdf_pages": "77",
       "normative_keyword": "none",
-      "zh_tw": "NVM只補定事件byte32／33的來源與格式，沒有再加一個namespace header。",
+      "zh_tw": "NVM 命令集補充兩格：資料格式，和資料保護的設定。",
       "en": "Figure 112, \"Change Namespace Event Data Format (Event Type 06h)\": NVM specializes event bytes32/33 without adding another namespace header.",
       "scope_entry_id": "PEL-NVM-INCLUDE",
       "source_keywords": [
@@ -530,7 +530,7 @@
       "printed_pages": "85-87",
       "pdf_pages": "85-87",
       "normative_keyword": "none",
-      "zh_tw": "FLBAS的格式編號與metadata方式共用一個byte，DPS另外選PI類型。",
+      "zh_tw": "一個 byte 裡放了兩件事：第幾種格式，和 metadata 怎麼傳。",
       "en": "Figure 123, \"Identify – Identify Namespace Data Structure, NVM Command Set\": FLBAS packs the format index and metadata mode; DPS separately selects protection information.",
       "scope_entry_id": "PEL-NVM-DEPENDENCY",
       "source_keywords": [
@@ -563,7 +563,7 @@
       "printed_pages": "112-113",
       "pdf_pages": "112-113",
       "normative_keyword": "none",
-      "zh_tw": "Create輸入與事件輸出的位置不同，而且不是整個輸入buffer都會留在事件裡。",
+      "zh_tw": "建立時主機給的資料很長，事件只留下其中幾格，而且換了位置。",
       "en": "Figure 134, \"Namespace Management – Host Specified Fields\": Create inputs move to different offsets in the event; the entire input buffer is not preserved.",
       "scope_entry_id": "PEL-NVM-DEPENDENCY",
       "source_keywords": [
@@ -594,7 +594,7 @@
       "printed_pages": "203",
       "pdf_pages": "229",
       "normative_keyword": "none",
-      "zh_tw": "CA／FS先從命令bit欄取值，再分別放入韌體事件的整個bytes。",
+      "zh_tw": "韌體事件裡的「動作」和「第幾格」，是從命令的同一格拆出來的。",
       "en": "Figure 187, \"Firmware Commit – Command Dword 10\": CA and FS are extracted from command bits before being stored as separate event bytes.",
       "scope_entry_id": "PEL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -619,7 +619,7 @@
       "printed_pages": "204",
       "pdf_pages": "230",
       "normative_keyword": "none",
-      "zh_tw": "需要reset的完成碼可表示提交成功，但啟用尚待指定reset。",
+      "zh_tw": "有些完成碼看起來像錯誤，其實是「成功了，但要重設才會生效」。",
       "en": "Figure 189, \"Firmware Commit – Command Specific Status Values\": A reset-required completion may mean successful commitment but deferred activation.",
       "scope_entry_id": "PEL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -645,7 +645,7 @@
       "printed_pages": "208-209",
       "pdf_pages": "234-235",
       "normative_keyword": "none",
-      "zh_tw": "Format index被拆成高低欄位，SES則另選安全清除動作。",
+      "zh_tw": "格式化命令裡，分開寫要用第幾種格式，和要不要順便清除。",
       "en": "Figure 195, \"Format NVM – Command Dword 10\": Format index spans upper/lower fields; SES separately selects secure erase.",
       "scope_entry_id": "PEL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -673,7 +673,7 @@
       "printed_pages": "213",
       "pdf_pages": "239",
       "normative_keyword": "none",
-      "zh_tw": "DPTR指向接收資料的buffer，不是PEL內的事件offset。",
+      "zh_tw": "這一格寫紀錄要放到主機記憶體的哪裡。",
       "en": "Figure 203, \"Get Log Page – Data Pointer\": DPTR addresses host output memory rather than selecting an offset inside PEL.",
       "scope_entry_id": "PEL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -701,7 +701,7 @@
       "printed_pages": "213",
       "pdf_pages": "239",
       "normative_keyword": "none",
-      "zh_tw": "NUMDL用Dwords且從0計數，LSP則放本log的ACT。",
+      "zh_tw": "這一格選哪一種紀錄、用哪一種做法、讀多長。",
       "en": "Figure 204, \"Get Log Page – Command Dword 10\": NUMDL is a zero-based Dword count, while LSP carries the log-specific action.",
       "scope_entry_id": "PEL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -729,7 +729,7 @@
       "printed_pages": "214",
       "pdf_pages": "240",
       "normative_keyword": "none",
-      "zh_tw": "NUMDU補長度高位，LSI是另一個log專屬選擇欄。",
+      "zh_tw": "長度很大的時候，前半部分放在這裡。",
       "en": "Figure 205, \"Get Log Page – Command Dword 11\": NUMDU extends length; LSI is a separate log-specific selector.",
       "scope_entry_id": "PEL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -757,7 +757,7 @@
       "printed_pages": "214",
       "pdf_pages": "240",
       "normative_keyword": "none",
-      "zh_tw": "OT0時LPOL是byte位置，OT1才是表內項目編號。",
+      "zh_tw": "從第幾個 byte 開始讀。",
       "en": "Figure 206, \"Get Log Page – Command Dword 12\": With OT0, LPOL is a byte position, not a Dword count or entry index.",
       "scope_entry_id": "PEL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -785,7 +785,7 @@
       "printed_pages": "214",
       "pdf_pages": "240",
       "normative_keyword": "none",
-      "zh_tw": "LPOU是同一個64-bit位置的高32bits，不是第二個獨立offset。",
+      "zh_tw": "起點的另一半，紀錄超過 4 GiB 才會用到。",
       "en": "Figure 207, \"Get Log Page – Command Dword 13\": LPOU supplies the upper half of one 64-bit position.",
       "scope_entry_id": "PEL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -813,7 +813,7 @@
       "printed_pages": "214-215",
       "pdf_pages": "240-241",
       "normative_keyword": "none",
-      "zh_tw": "OT與UIDX各有用途，CSI也不是PEL事件種類。",
+      "zh_tw": "選起點用 byte 算，還是用第幾筆算。這一篇一律用 byte。",
       "en": "Figure 208, \"Get Log Page – Command Dword 14\": OT and UIDX select offset interpretation and UUID context, not event type.",
       "scope_entry_id": "PEL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -841,7 +841,7 @@
       "printed_pages": "215-217",
       "pdf_pages": "241-243",
       "normative_keyword": "none",
-      "zh_tw": "LID0Dh屬subsystem範圍，不由CSI挑事件格式。",
+      "zh_tw": "這本紀錄是整個 subsystem 共用一本。",
       "en": "Figure 209, \"Get Log Page – Log Page Identifiers\": LID0Dh has subsystem scope and does not use CSI as an event-format selector.",
       "scope_entry_id": "PEL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -866,7 +866,7 @@
       "printed_pages": "217",
       "pdf_pages": "243",
       "normative_keyword": "none",
-      "zh_tw": "支援清單每LID固定4bytes，可用LID算出描述子位置。",
+      "zh_tw": "一張清單列出支援哪些紀錄，照編號排，每筆 4 bytes。",
       "en": "Figure 210, \"Supported Log Pages Log Page\": The supported-log list has four bytes per LID, making descriptor location computable.",
       "scope_entry_id": "PEL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -891,7 +891,7 @@
       "printed_pages": "217-218",
       "pdf_pages": "243-244",
       "normative_keyword": "none",
-      "zh_tw": "先確認LSUPP，再看IOS與LIDSP，不能把未支援列的其他bits當能力。",
+      "zh_tw": "清單的每一筆，先看有沒有支援，再看其他能力。",
       "en": "Figure 211, \"LID Supported and Effects Data Structure\": Check LSUPP before interpreting IOS and log-specific capability bits.",
       "scope_entry_id": "PEL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -918,7 +918,7 @@
       "printed_pages": "221-225",
       "pdf_pages": "247-251",
       "normative_keyword": "none",
-      "zh_tw": "SMART同時有狀態、累計量與時間，零值與單位必須逐欄判斷。",
+      "zh_tw": "同一份健康資料裡，有的數字是現在的狀態，有的是累積的量，單位也不一樣。",
       "en": "Figure 213, \"SMART / Health Information Log Page\": SMART mixes status, counters and durations, each with its own units and zero semantics.",
       "scope_entry_id": "PEL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -951,7 +951,7 @@
       "printed_pages": "225",
       "pdf_pages": "251",
       "normative_keyword": "none",
-      "zh_tw": "每個溫度sensor是16-bit Kelvin值，0代表沒有實作。",
+      "zh_tw": "每個溫度感測器一個數字，用 Kelvin 表示。0 是沒有這個感測器。",
       "en": "Figure 214, \"Temperature Sensor Data Structure\": A sensor is a 16-bit Kelvin value; zero means unimplemented, not a physical absolute-zero reading.",
       "scope_entry_id": "PEL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -976,7 +976,7 @@
       "printed_pages": "234",
       "pdf_pages": "260",
       "normative_keyword": "none",
-      "zh_tw": "Host-Initiated header的scope在byte380，generation在381。",
+      "zh_tw": "主機要求收集的那一種：範圍在 byte 380，第幾次在 byte 381。",
       "en": "Figure 221, \"Telemetry Host-Initiated Log Page\": Host-Initiated scope is at byte380 and its generation at381; areas share the same starting block.",
       "scope_entry_id": "PEL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -1001,7 +1001,7 @@
       "printed_pages": "236-237",
       "pdf_pages": "262-263",
       "normative_keyword": "none",
-      "zh_tw": "Controller-Initiated的scope在381，TCDA是更新是否已確認，不能當資料大小。",
+      "zh_tw": "控制器自己收集的那一種：範圍在 byte 381。",
       "en": "Figure 223, \"Telemetry Controller-Initiated Log Page\": Controller-Initiated scope is at381; TCDA tracks update acknowledgement, not payload size.",
       "scope_entry_id": "PEL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -1027,7 +1027,7 @@
       "printed_pages": "246",
       "pdf_pages": "272",
       "normative_keyword": "none",
-      "zh_tw": "ACT選擇的是context動作，不是想讀哪一種事件。",
+      "zh_tw": "讀這本紀錄之前，先說你要做什麼：接著讀、固定一份、放掉、或是有就用沒有就固定。",
       "en": "Figure 232, \"Persistent Event Log Specific Parameter Field\": ACT selects a context operation, not an event type.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1052,7 +1052,7 @@
       "printed_pages": "247-249",
       "pdf_pages": "273-275",
       "normative_keyword": "none",
-      "zh_tw": "TLL是整份長度，TNEV是事件筆數，LHL要加20才是header大小。",
+      "zh_tw": "開頭先說整份多長、有幾筆，之後才說是哪一顆裝置、支援記哪些事。",
       "en": "Figure 233, \"Persistent Event Log Page\": TLL measures the report, TNEV counts events, and LHL excludes the first twenty header bytes.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1085,7 +1085,7 @@
       "printed_pages": "249-250",
       "pdf_pages": "275-276",
       "normative_keyword": "none",
-      "zh_tw": "EL已包含VSI；用EHL+3+EL前進，才會落在下一筆事件開頭。",
+      "zh_tw": "每一筆都有同樣的開頭，寫著是什麼事、什麼時候、後面有多長。",
       "en": "Figure 234, \"Persistent Event Format\": EL includes VSI; advance by EHL+3+EL to reach the next record.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1114,7 +1114,7 @@
       "printed_pages": "251",
       "pdf_pages": "277",
       "normative_keyword": "none",
-      "zh_tw": "ECRH在Supported Log Pages的能力描述子內，並不放在PEL事件header。",
+      "zh_tw": "裝置會先說，支不支援第 3 種做法。",
       "en": "Figure 235, \"Persistent Event LID Specific Parameter Field\": ECRH belongs to the Supported Log Pages capability descriptor, not an event header.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1139,7 +1139,7 @@
       "printed_pages": "251",
       "pdf_pages": "277",
       "normative_keyword": "none",
-      "zh_tw": "支援要求與ETR分別回答「要不要有」和「怎麼解」。",
+      "zh_tw": "一張總表：每一種事件一定要支援、還是選用，現在用的是第幾版格式。",
       "en": "Figure 236, \"Persistent Event Log Event Types\": Support requirements and ETR answer whether a type is required and how to decode it.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1164,7 +1164,7 @@
       "printed_pages": "252",
       "pdf_pages": "278",
       "normative_keyword": "none",
-      "zh_tw": "這512 bytes是事件當時的完整SMART資料，不是取PEL當下的健康值。",
+      "zh_tw": "健康快照這種事件，內容就是當時整份 512 bytes 的健康資料。",
       "en": "Figure 237, \"SMART / Health Log Snapshot Event Data Format (Event Type 01h)\": These 512 bytes are the historical SMART snapshot, not current health at PEL retrieval.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1188,7 +1188,7 @@
       "printed_pages": "252",
       "pdf_pages": "278",
       "normative_keyword": "none",
-      "zh_tw": "韌體事件保留提交要求與完成狀態；NFR不是已啟用版本的證明。",
+      "zh_tw": "韌體事件記的是：原本哪一版、想換成哪一版、換的命令結果如何。",
       "en": "Figure 238, \"Firmware Commit Event Data Format (Event Type 02h)\": The firmware event records a commit request and completion, not proof that NFR is already active.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1212,7 +1212,7 @@
       "printed_pages": "253",
       "pdf_pages": "279",
       "normative_keyword": "none",
-      "zh_tw": "PTSTP是變更前，外層ETSTP是變更後，MSR才是從reset起算的間隔。",
+      "zh_tw": "時間被改過，會記下改之前的時間，還有距離上次重設多久。",
       "en": "Figure 239, \"Timestamp Change Event Format (Event Type 03h)\": PTSTP is the previous time, the enclosing ETSTP is the new time, and MSR measures time since reset.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1236,7 +1236,7 @@
       "printed_pages": "253",
       "pdf_pages": "279",
       "normative_keyword": "none",
-      "zh_tw": "FREV後面接的是多份reset描述子，不是只有一個controller狀態。",
+      "zh_tw": "開機或重設，會記下要用的韌體版本，和每個控制器當時的狀況。",
       "en": "Figure 240, \"Power-on or Reset Event (Event Type 04h)\": FREV is followed by a list of reset descriptors, potentially covering several controllers.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1262,7 +1262,7 @@
       "printed_pages": "253-254",
       "pdf_pages": "279-280",
       "normative_keyword": "none",
-      "zh_tw": "FA描述這個controller的韌體啟用結果，POM則是累積通電時間。",
+      "zh_tw": "每個控制器一份：韌體有沒有換成功、電源開關過幾次、通電多久。",
       "en": "Figure 241, \"Controller Reset Information descriptor\": FA describes firmware activation for this controller; POM is lifetime power-on time, not reset latency.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1289,7 +1289,7 @@
       "printed_pages": "254",
       "pdf_pages": "280",
       "normative_keyword": "none",
-      "zh_tw": "ET05的ED先有子類代碼，再有由子類選定的AHEI。",
+      "zh_tw": "硬體錯誤有很多種。前面兩個 byte 說是哪一種，後面的格式跟著變。",
       "en": "Figure 242, \"NVM Subsystem Hardware Error Event Format (Event Type 05h)\": ET05 ED starts with a subtype code that determines its AHEI layout.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1315,7 +1315,7 @@
       "printed_pages": "254-255",
       "pdf_pages": "280-281",
       "normative_keyword": "none",
-      "zh_tw": "子類表是格式分派表，不是錯誤嚴重程度由小排到大。",
+      "zh_tw": "這張表說每一種硬體錯誤，要用哪一張表看後面的內容。",
       "en": "Figure 243, \"NVM Subsystem Hardware Error Event Codes\": The subtype table selects layouts, not a numeric ranking of severity.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1341,7 +1341,7 @@
       "printed_pages": "256",
       "pdf_pages": "282",
       "normative_keyword": "none",
-      "zh_tw": "UPLOA只標一種帶外管理造成的特殊掉電條件，不是所有非預期掉電的總開關。",
+      "zh_tw": "意外斷電會記下是第幾次，還有一種很特別的情況。",
       "en": "Figure 244, \"Additional Hardware Error Information for Unexpected Power Loss Errors\": UPLOA marks a specific out-of-band condition, not whether all unexpected power loss occurred.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1367,7 +1367,7 @@
       "printed_pages": "256-257",
       "pdf_pages": "282-283",
       "normative_keyword": "none",
-      "zh_tw": "PCIEAERS決定AER資訊能否讀；error code再決定correctable或uncorrectable的register。",
+      "zh_tw": "PCIe 錯誤的時候，把 PCIe 自己的幾個暫存器抄一份下來。",
       "en": "Figure 245, \"Additional Hardware Error Information for correctable and uncorrectable PCIe\": PCIEAERS gates AER data, while the subtype selects correctable or uncorrectable registers.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1392,7 +1392,7 @@
       "printed_pages": "258",
       "pdf_pages": "284",
       "normative_keyword": "none",
-      "zh_tw": "CRIME保存當時ready模式，其他位元描述各範圍是否超過等待限制。",
+      "zh_tw": "控制器啟用太久還沒準備好，會記下是哪一部分沒準備好。",
       "en": "Figure 246, \"Additional Hardware Error Information for Controller Ready Timeout Exceeded errors\": CRIME captures ready mode; other bits describe which readiness deadlines were exceeded.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1420,7 +1420,7 @@
       "printed_pages": "258-259",
       "pdf_pages": "284-285",
       "normative_keyword": "none",
-      "zh_tw": "先看NMCDW10的動作與NSID，才能決定容量和格式欄位是否有效。",
+      "zh_tw": "建立或刪除 namespace，會記下當時的大小、格式和編號。",
       "en": "Figure 247, \"Change Namespace Event Data Format (Event Type 06h)\": The management action and NSID determine whether capacity and format fields are meaningful.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1452,7 +1452,7 @@
       "printed_pages": "260",
       "pdf_pages": "286",
       "normative_keyword": "none",
-      "zh_tw": "Format開始事件保存已通過參數驗證的要求與當時能力，還沒有修改結果。",
+      "zh_tw": "格式化開始時，記下要求是什麼、裝置當時有什麼能力。結果還不知道。",
       "en": "Figure 248, \"Format NVM Start Event Data Format (Event Type 07h)\": The Format-start event preserves a validated request and capabilities, before modification results exist.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1482,7 +1482,7 @@
       "printed_pages": "260-261",
       "pdf_pages": "286-287",
       "normative_keyword": "none",
-      "zh_tw": "完成事件的INCPLTF和FNVME一起區分「改過資料卻失敗」。",
+      "zh_tw": "格式化結束時，記下成功或失敗，還有失敗前有沒有動到資料。",
       "en": "Figure 249, \"Format NVM Completion Event Data Format (Event Type 08h)\": INCPLTF and FNVME distinguish a failed operation that already modified data.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1513,7 +1513,7 @@
       "printed_pages": "261",
       "pdf_pages": "287",
       "normative_keyword": "none",
-      "zh_tw": "Sanitize Start保存啟動參數與清除對象，不回報完成進度。",
+      "zh_tw": "安全清除開始時，記下對誰、要用什麼方法。還不知道結果。",
       "en": "Figure 250, \"Sanitize Start Event Data Format (Event Type 09h)\": Sanitize Start preserves initiation parameters and target, not completion progress.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1539,7 +1539,7 @@
       "printed_pages": "261-262",
       "pdf_pages": "287-288",
       "normative_keyword": "none",
-      "zh_tw": "Sanitize Completion要讀SOS；SPROG最大值不等於成功。",
+      "zh_tw": "安全清除結束時，要看結果那一格。進度寫滿，不等於成功。",
       "en": "Figure 251, \"Sanitize Completion Event Data Format (Event Type 0Ah)\": Sanitize Completion requires SOS; maximum SPROG does not establish success.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1566,7 +1566,7 @@
       "printed_pages": "262-263",
       "pdf_pages": "288-289",
       "normative_keyword": "none",
-      "zh_tw": "每一格說的是Feature事件的記錄政策，不是在宣告能否使用Feature。",
+      "zh_tw": "改了設定要不要記下來，每一種設定的規定不同，這張表就是那份規定。",
       "en": "Figure 252, \"Feature Persistent Event Logging Requirements\": Each cell specifies feature-event logging policy, not whether the feature itself is supported.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1591,7 +1591,7 @@
       "printed_pages": "264",
       "pdf_pages": "290",
       "normative_keyword": "none",
-      "zh_tw": "DWC算Dwords、MBC算bytes、LCCDW0只決定是否再有4 bytes。",
+      "zh_tw": "改設定的事件，把當時的命令、附上的資料和結果接在一起，長度寫在最前面。",
       "en": "Figure 253, \"Set Feature Event Data Format\": DWC counts Dwords, MBC counts bytes, and LCCDW0 adds an optional four-byte result.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1618,7 +1618,7 @@
       "printed_pages": "264",
       "pdf_pages": "290",
       "normative_keyword": "none",
-      "zh_tw": "Telemetry事件只複製header，資料區的最後block編號不是事件內的資料。",
+      "zh_tw": "Telemetry 事件只留下開頭的 512 bytes，沒有真正的除錯資料。",
       "en": "Figure 254, \"Telemetry Log Created Event Data Format (Event Type 0Ch)\": The telemetry event copies only the header; advertised data blocks are not included.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1643,7 +1643,7 @@
       "printed_pages": "265-266",
       "pdf_pages": "291-292",
       "normative_keyword": "none",
-      "zh_tw": "THRESH決定事件類型，OTMP只是相對門檻的溫差。",
+      "zh_tw": "溫度事件只有兩格：跨過哪一條線，和差幾度。",
       "en": "Figure 255, \"Thermal Excursion Event Data Format (Event Type 0Dh)\": THRESH selects the thermal event; OTMP is a difference relative to the relevant threshold.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1668,7 +1668,7 @@
       "printed_pages": "267",
       "pdf_pages": "293",
       "normative_keyword": "none",
-      "zh_tw": "PS的requested freeze與change error要合讀，PED再依PERID解。",
+      "zh_tw": "裝置特性改變的事件，記的是「要求什麼」和「有沒有出錯」。",
       "en": "Figure 256, \"CDP Change Event Data Format (Event Type 0Fh)\": Read requested freeze alongside change error, then interpret PED by PERID.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1693,7 +1693,7 @@
       "printed_pages": "267-268",
       "pdf_pages": "293-294",
       "normative_keyword": "none",
-      "zh_tw": "EEID與UEID分別是呈現出去與底層的識別值，寬度還要看OTYP。",
+      "zh_tw": "裝置對外提供的東西改變了：對外的編號，和裡面真正的編號，各記一個。",
       "en": "Figure 257, \"Exported NVM Subsystem Change Event Data Format (Event Type 10h)\": EEID and UEID identify exported and underlying objects, with widths selected by OTYP.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1718,7 +1718,7 @@
       "printed_pages": "269",
       "pdf_pages": "295",
       "normative_keyword": "none",
-      "zh_tw": "ETDE的ED是描述子串列，描述子數量由長度走到末端而得。",
+      "zh_tw": "廠商自己的事件，裡面可以有好幾項，一項接一項。",
       "en": "Figure 258, \"Vendor Specific Event Format (Event Type DEh)\": ETDE ED is a descriptor list whose end follows from lengths, not a separate count field.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1744,7 +1744,7 @@
       "printed_pages": "269",
       "pdf_pages": "295",
       "normative_keyword": "none",
-      "zh_tw": "每個描述子有6-byte前綴，VSEDL只計後面的資料。",
+      "zh_tw": "每一項的開頭 6 bytes，寫著是什麼、什麼型別、後面有多長。",
       "en": "Figure 259, \"Vendor Specific Event Descriptor Format\": Each descriptor has a six-byte prefix excluded from VSEDL.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1770,7 +1770,7 @@
       "printed_pages": "269-270",
       "pdf_pages": "295-296",
       "normative_keyword": "none",
-      "zh_tw": "相同bytes可以因VSEDT不同而有完全不同的讀法。",
+      "zh_tw": "型別決定後面的內容怎麼看。",
       "en": "Figure 260, \"Vendor Specific Event Data Type Codes\": Identical bytes can mean different things under different VSEDT types.",
       "scope_entry_id": "PEL-BASE-INCLUDE",
       "source_keywords": [
@@ -1796,7 +1796,7 @@
       "printed_pages": "314-316",
       "pdf_pages": "340-342",
       "normative_keyword": "none",
-      "zh_tw": "SSTAT把作業結果、覆寫輪次、驗證與清除範圍狀態放在不同bits。",
+      "zh_tw": "結果、覆寫了幾次、之後有沒有再寫過資料，都在同一格裡。",
       "en": "Figure 312, \"Sanitize Status Log Page\": SSTAT separates outcome, overwrite passes, verification and erased-scope state.",
       "scope_entry_id": "PEL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -1822,7 +1822,7 @@
       "printed_pages": "355,357,361-362,364,373",
       "pdf_pages": "381,383,387-388,390,399",
       "normative_keyword": "none",
-      "zh_tw": "Identify提供的是能力與上限；事件內保存的副本則反映當時值。",
+      "zh_tw": "能力表寫的是現在裝置能做什麼。事件裡抄下來的，是當時的。",
       "en": "Figure 338, \"Identify – Identify Controller Data Structure, I/O Command Set Independent\": Identify supplies capabilities and limits; copies embedded in events describe the captured state.",
       "scope_entry_id": "PEL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -1860,7 +1860,7 @@
       "printed_pages": "446-447",
       "pdf_pages": "472-473",
       "normative_keyword": "none",
-      "zh_tw": "SEL是低4-bit的管理動作，不是NSID，也不是Get Features的SEL。",
+      "zh_tw": "這一格說是建立、刪除，還是恢復成預設。",
       "en": "Figure 446, \"Namespace Management – Command Dword 10\": The low four-bit SEL is a management action, distinct from NSID and Get Features selection.",
       "scope_entry_id": "PEL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -1887,7 +1887,7 @@
       "printed_pages": "450",
       "pdf_pages": "476",
       "normative_keyword": "none",
-      "zh_tw": "SANACT先選清除方法，OWPASS與OIPBP只在overwrite有意義。",
+      "zh_tw": "清除命令的這一格，先選方法。有些設定只有用覆寫的方法才有意義。",
       "en": "Figure 451, \"Sanitize – Command Dword 10\": SANACT selects the method; overwrite pass count and inversion apply only to overwrite.",
       "scope_entry_id": "PEL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -1912,7 +1912,7 @@
       "printed_pages": "451",
       "pdf_pages": "477",
       "normative_keyword": "none",
-      "zh_tw": "SCDW11保存overwrite pattern，不是byte長度或完成碼。",
+      "zh_tw": "覆寫時要寫進去的 32-bit 內容。",
       "en": "Figure 452, \"Sanitize – Command Dword 11\": SCDW11 is the overwrite pattern, not a transfer length or completion code.",
       "scope_entry_id": "PEL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -1936,7 +1936,7 @@
       "printed_pages": "453",
       "pdf_pages": "479",
       "normative_keyword": "none",
-      "zh_tw": "Namespace Sanitize的PREQ在bit4，不在一般Sanitize的bit11。",
+      "zh_tw": "只清一個 namespace 時，命令那一格的格式不同，同一個設定換了位置。",
       "en": "Figure 454, \"Sanitize Namespace – Command Dword 10\": Namespace Sanitize places PREQ at bit4 rather than ordinary Sanitize bit11.",
       "scope_entry_id": "PEL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -1961,7 +1961,7 @@
       "printed_pages": "470-471",
       "pdf_pages": "496-497",
       "normative_keyword": "none",
-      "zh_tw": "48-bit毫秒值需要連同Origin與SYNC讀，不能一律當UTC。",
+      "zh_tw": "時間不只一個數字，還要看從哪裡開始算、中間有沒有停過。",
       "en": "Figure 480, \"Timestamp – Data Structure for Get Features\": Interpret the 48-bit millisecond value with Origin and SYNC rather than assuming UTC.",
       "scope_entry_id": "PEL-BASE-DEPENDENCY",
       "source_keywords": [
@@ -1987,7 +1987,7 @@
       "printed_pages": "678",
       "pdf_pages": "704",
       "normative_keyword": "none",
-      "zh_tw": "Power Measurement Type說明量哪個對象，不決定Watt縮放倍率。",
+      "zh_tw": "功率要看量的是什麼：整個 subsystem，還是廠商自己定義的部分。",
       "en": "Figure 745, \"Power Measurement Types\": Power Measurement Type selects the measured object, independently of the Watt scale.",
       "scope_entry_id": "PEL-BASE-DEPENDENCY",
       "source_keywords": [
